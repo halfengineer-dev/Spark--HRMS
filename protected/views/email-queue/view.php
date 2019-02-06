@@ -1,0 +1,81 @@
+<?php
+use app\components\useraction\UserAction;
+
+/* @var $this yii\web\View */
+/* @var $model app\models\EmailQueue */
+
+/* $this->title = $model->label() .' : ' . $model->id; */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Email Queues'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
+?>
+
+<div class="wrapper">
+	<div class=" panel ">
+
+		<div class="email-queue-view panel-body">
+			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+
+
+
+		</div>
+	</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+			<div class="email-queue">
+    <?php
+    
+    echo \app\components\TDetailView::widget([
+        'id' => 'email-queue-detail-view',
+        'model' => $model,
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
+        'attributes' => [
+            'id',
+            'subject',
+            'from_email:email',
+            'to_email:email',
+            'date_published:datetime',
+            'last_attempt:datetime',
+            'date_sent:datetime',
+            'attempts',
+            // 'model_id',
+            'model_type'
+        ]
+    ])?>
+<div class=" panel ">
+					<div class=" panel-body ">
+						<div class="col-md-8 col-md-offset-2">
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
+	</div>
+
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+
+			<iframe src="<?php echo $model->getUrl('show')?>" width="80%"
+				height="500px" frameborder="0"></iframe>
+		</div>
+
+	</div>
+</div>

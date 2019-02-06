@@ -1,0 +1,13 @@
+.project
+.settings
+uploads/
+assets/
+protected/config/db-dev.php
+protected/runtime
+.buildpath
+tests/_output
+protected/modules
+protected/uploads
+protected/components
+vendor
+protected/db/db_backup*
