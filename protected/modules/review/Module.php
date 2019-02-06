@@ -1,0 +1,48 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+namespace app\modules\review;
+use app\components\TController;
+use app\components\TModule;
+use app\models\User;
+/**
+ * review module definition class
+ */
+class Module extends TModule
+{
+    const NAME = 'review';
+
+    public $controllerNamespace = 'app\modules\review\controllers';
+	
+	//public $defaultRoute = 'review';
+	
+
+
+    public static function subNav()
+    {
+        return TController::addMenu(\Yii::t('app', 'Reviews'), '#', 'key ', Module::isAdmin(), [
+           // TController::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', Module::isAdmin()),
+        ]);
+    }
+    /*
+    public static function dbFile()
+    {
+        return __DIR__ . '/db/install.sql';
+    }
+    */
+    
+   /* public static function getRules()
+    {
+        return [
+            
+            'review/<id:\d+>/<title>' => 'review/post/view',
+           // 'review/post/<id:\d+>/<file>' => 'review/post/image',
+           //'review/category/<id:\d+>/<title>' => 'review/category/type'
+        
+        ];
+    }
+    */
+    
+}

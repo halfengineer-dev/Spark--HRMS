@@ -1,0 +1,48 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+namespace app\modules\hris;
+use app\components\TController;
+use app\components\TModule;
+use app\models\User;
+/**
+ * hris module definition class
+ */
+class Module extends TModule
+{
+    const NAME = 'hris';
+
+    public $controllerNamespace = 'app\modules\hris\controllers';
+	
+	//public $defaultRoute = 'hris';
+	
+
+
+    public static function subNav()
+    {
+        return TController::addMenu(\Yii::t('app', 'Hris'), '#', 'key ', Module::isAdmin(), [
+           // TController::addMenu(\Yii::t('app', 'Home'), '//hris', 'lock', Module::isAdmin()),
+        ]);
+    }
+    /*
+    public static function dbFile()
+    {
+        return __DIR__ . '/db/install.sql';
+    }
+    */
+    
+   /* public static function getRules()
+    {
+        return [
+            
+            'hris/<id:\d+>/<title>' => 'hris/post/view',
+           // 'hris/post/<id:\d+>/<file>' => 'hris/post/image',
+           //'hris/category/<id:\d+>/<title>' => 'hris/category/type'
+        
+        ];
+    }
+    */
+    
+}
