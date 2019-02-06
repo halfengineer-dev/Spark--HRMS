@@ -1,50 +1,50 @@
 [submodule "protected/components"]
 	path = protected/components
-	url = http://192.168.10.23/yii2/components.git
+	url = http://192.168.10.21/yii2/components.git
 [submodule "protected/modules/installer"]
 	path = protected/modules/installer
-	url = http://192.168.10.23/yii2/modules/installer.git
+	url = http://192.168.10.21/yii2/modules/installer.git
 [submodule "protected/modules/backup"]
 	path = protected/modules/backup
-	url = http://192.168.10.23/yii2/modules/backup.git	
+	url = http://192.168.10.21/yii2/modules/backup.git	
 [submodule "protected/modules/sitemap"]
 	path = protected/modules/sitemap
-	url = http://192.168.10.23/yii2/modules/sitemap.git
+	url = http://192.168.10.21/yii2/modules/sitemap.git
 [submodule "protected/modules/emailreader"]
 	path = protected/modules/emailreader
-	url = http://192.168.10.23/yii2/modules/emailreader.git
+	url = http://192.168.10.21/yii2/modules/emailreader.git
 [submodule "protected/modules/massemailer"]
 	path = protected/modules/massemailer
-	url = http://192.168.10.23/yii2/modules/massemailer.git
+	url = http://192.168.10.21/yii2/modules/massemailer.git
 [submodule "protected/modules/support"]
 	path = protected/modules/support
-	url = http://192.168.10.23/yii2/modules/support.git
+	url = http://192.168.10.21/yii2/modules/support.git
 [submodule "protected/modules/security"]
 	path = protected/modules/security
-	url = http://192.168.10.23/yii2/modules/security.git
+	url = http://192.168.10.21/yii2/modules/security.git
 [submodule "protected/modules/blog"]
 	path = protected/modules/blog
-	url = http://192.168.10.23/yii2/modules/blog.git
+	url = http://192.168.10.21/yii2/modules/blog.git
 [submodule "protected/modules/seo"]
 	path = protected/modules/seo
-	url = http://192.168.10.23/yii2/modules/seo.git
+	url = http://192.168.10.21/yii2/modules/seo.git
 [submodule "protected/modules/wiki"]
 	path = protected/modules/wiki
-	url = http://192.168.10.23/yii2/modules/wiki.git
+	url = http://192.168.10.21/yii2/modules/wiki.git
 [submodule "protected/modules/social"]
 	path = protected/modules/social
-	url = http://192.168.10.23/yii2/modules/social.git
+	url = http://192.168.10.21/yii2/modules/social.git
 [submodule "protected/modules/shadow"]
 	path = protected/modules/shadow
-	url = http://192.168.10.23/yii2/modules/shadow.git
+	url = http://192.168.10.21/yii2/modules/shadow.git
 [submodule "protected/modules/comment"]
 	path = protected/modules/comment
-	url = http://192.168.10.23/yii2/modules/comment.git
+	url = http://192.168.10.21/yii2/modules/comment.git
 [submodule "protected/modules/notification"]
 	path = protected/modules/notification
-	url = http://192.168.10.23/yii2/modules/notification.git
-[submodule "protected/modules/fileshare"]
-	path = protected/modules/fileshare
-	url = http://192.168.10.23/yii2/modules/fileshare.git
+	url = http://192.168.10.21/yii2/modules/notification.git
+[submodule "protected/modules/contact"]
+	path = protected/modules/contact
+	url = http://192.168.10.21/yii2/modules/contact.git
 
 

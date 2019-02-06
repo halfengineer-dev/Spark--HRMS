@@ -4,10 +4,10 @@
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 return [
-    'company' => 'jiWeb Technologies LLP',
-    'companyUrl' => 'https://jiWebTech.com',
-    'adminEmail' => 'support@jipanel.com',
+    'company' => 'ToXSL Technologies',
+    'companyUrl' => 'https://toxsl.com',
+    'adminEmail' => 'admin@promis.one',
     'user.passwordResetTokenExpire' => 3600,
-    'domain'=>'jipanel.com'
+    //'domain'=>'promis.one'
 
 ];

@@ -37,6 +37,7 @@ class TBaseController extends Controller
 
     public $nav_left = [];
 
+    protected $_author = '@ToXSL';
     // nav-left-medium';
     protected $_pageCaption = '';
 

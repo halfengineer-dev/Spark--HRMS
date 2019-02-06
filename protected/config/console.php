@@ -82,28 +82,22 @@ $config['modules']['emailreader'] = [
 $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'
 ];
-$config['modules']['wiki'] = [
-    'class' => 'app\modules\wiki\Module'
-];
-$config['modules']['blog'] = [
-    'class' => 'app\modules\blog\Module'
-];
-$config['modules']['seo'] = [
-    'class' => 'app\modules\seo\Module'
-];
-$config['modules']['sitemap'] = [
-    'class' => 'app\modules\sitemap\Module'
-];
+
 $config['modules']['support'] = [
     'class' => 'app\modules\support\Module'
 ];
-$config['modules']['social'] = [
-    'class' => 'app\modules\social\Module'
-];
+
 $config['modules']['notification'] = [
     'class' => 'app\modules\notification\Module'
 ];
 $config['modules']['fileshare'] = [
     'class' => 'app\modules\fileshare\Module'
 ];
+$config['modules']['pms'] = [
+    'class' => 'app\modules\pms\Module'
+];
+$config['modules']['report'] = [
+    'class' => 'app\modules\report\Module'
+];
+
 return $config;

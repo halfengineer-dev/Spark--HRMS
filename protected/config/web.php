@@ -12,7 +12,6 @@ $config = [
     'bootstrap' => [
         'log',
         'app\components\TBootstrap'
-    
     ],
     'vendorPath' => VENDOR_PATH,
     'timeZone' => date_default_timezone_get(),
@@ -89,7 +88,7 @@ $config = [
         'view' => [
             'theme' => [
                 'class' => 'app\components\AppTheme',
-                'name' => 'new' // 'admin_pro' 'new'
+                'name' => 'new'
                                     
             // 'style'=>'green'
             ]
@@ -215,5 +214,11 @@ $config['modules']['notification'] = [
 ];
 $config['modules']['fileshare'] = [
     'class' => 'app\modules\fileshare\Module'
+];
+$config['modules']['pms'] = [
+    'class' => 'app\modules\pms\Module'
+];
+$config['modules']['report'] = [
+    'class' => 'app\modules\report\Module'
 ];
 return $config;

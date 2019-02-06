@@ -134,35 +134,8 @@ class SiteController extends TController
 
     public function actionContact()
     {
-        $this->layout = 'guest-main';
-        $model = new ContactForm();
-        if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
-            Yii::$app->response->format = Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load(Yii::$app->request->post())) {
-            $sub = 'New Contact: ' . $model->subject;
-            $from = $model->email;
-            $message = \yii::$app->view->renderFile('@app/mail/contact.php', [
-                'user' => $model
-            ]);
             
-            EmailQueue::sendEmailToAdmins([
-                'from' => $from,
-                'subject' => $sub,
-                'html' => $message
-            
-            ], true);
-            
-            Yii::$app->session->setFlash('contactFormSubmitted');
-            return $this->redirect([
-                '/site/thankyou'
-            ]);
-        }
-        
-        return $this->render('contact', [
-            'model' => $model
-        ]);
+        return $this->render('contact');
     }
     
     public function actionThankyou()
