@@ -1,0 +1,48 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+namespace app\modules\company;
+use app\components\TController;
+use app\components\TModule;
+use app\models\User;
+/**
+ * company module definition class
+ */
+class Module extends TModule
+{
+    const NAME = 'company';
+
+    public $controllerNamespace = 'app\modules\company\controllers';
+	
+	//public $defaultRoute = 'company';
+	
+
+
+    public static function subNav()
+    {
+        return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'key ', Module::isAdmin(), [
+           // TController::addMenu(\Yii::t('app', 'Home'), '//company', 'lock', Module::isAdmin()),
+        ]);
+    }
+    /*
+    public static function dbFile()
+    {
+        return __DIR__ . '/db/install.sql';
+    }
+    */
+    
+   /* public static function getRules()
+    {
+        return [
+            
+            'company/<id:\d+>/<title>' => 'company/post/view',
+           // 'company/post/<id:\d+>/<file>' => 'company/post/image',
+           //'company/category/<id:\d+>/<title>' => 'company/category/type'
+        
+        ];
+    }
+    */
+    
+}

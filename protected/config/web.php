@@ -215,8 +215,17 @@ $config['modules']['notification'] = [
 $config['modules']['fileshare'] = [
     'class' => 'app\modules\fileshare\Module'
 ];
+$config['modules']['employee'] = [
+    'class' => 'app\modules\employee\Module'
+];
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
+];
+$config['modules']['skill'] = [
+    'class' => 'app\modules\skill\Module'
+];
+$config['modules']['poll'] = [
+    'class' => 'app\modules\poll\Module'
 ];
 $config['modules']['report'] = [
     'class' => 'app\modules\report\Module'
