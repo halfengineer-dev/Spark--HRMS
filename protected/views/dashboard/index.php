@@ -3,19 +3,19 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+use Codeception\Util\Template;
 use app\components\notice\Notices;
 use app\models\EmailQueue;
-use app\models\Interview;
-use app\models\Project;
-use app\models\Template;
 use app\models\User;
-use app\models\Vacancy;
-use app\models\Verification;
 use app\modules\emailreader\models\Email;
 use app\modules\emailreader\models\Rule;
 use app\modules\massemailer\models\Campaign;
-use miloschuman\highcharts\Highcharts;
+use app\modules\pms\models\Project;
 use yii\helpers\Url;
+use app\modules\pms\models\Task;
+use app\modules\pms\models\Invoice;
+use app\models\File;
+use app\models\Log;
 
 /* @var $this yii\web\View */
 // $this->title = Yii::t ( 'app', 'Dashboard' );
@@ -77,8 +77,8 @@ $this->params['breadcrumbs'][] = [
 						<i class="fa fa-list"></i>
 					</div>
 					<div class="value gray">
-						<h3 data-speed="3000" data-to="2345" data-from="0" class="timer"><?php 	echo Interview::find ()->count ();?></h3>
-						<p><?php 	echo Interview::label(2);?> </p>
+						<h3 data-speed="3000" data-to="2345" data-from="0" class="timer"><?php 	echo Task::find ()->count ();?></h3>
+						<p><?php 	echo Task::label(2);?> </p>
 					</div>
 				</section>
 			</div>
@@ -92,7 +92,7 @@ $this->params['breadcrumbs'][] = [
 						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php
     
     echo Project::find()->where([
-        'state_id' => Project::STATE_NEW
+        'state_id' => Project::STATE_ACTIVE
     ])->count();
     ?></h3>
 						<p><?php 	echo "New Project";?></p>
@@ -122,7 +122,7 @@ $this->params['breadcrumbs'][] = [
 					</div>
 				</section>
 			</div>
-		</a> <a href="<?php echo Url::toRoute(['interview/index']);?>">
+		</a> <a href="<?php echo Url::toRoute(['pms/task/index']);?>">
 			<div class="col-md-2">
 				<section class="panel green">
 					<div class="symbol green-color">
@@ -130,8 +130,8 @@ $this->params['breadcrumbs'][] = [
 					</div>
 					<div class="value gray">
 						<h3 data-speed="3000" data-to="2345" data-from="0" class="timer"><?php
-    echo Interview::find()->where([
-        'state_id' => Interview::STATE_SCHEDULED
+    echo Task::find()->where([
+        'state_id' => Task::STATE_ACTIVE
     ])->count();
     ?></h3>
 						<p><?php echo "Scheduled Interviews";?> </p>
@@ -153,7 +153,7 @@ $this->params['breadcrumbs'][] = [
 					</div>
 				</section>
 			</div>
-		</a> <a href="<?php echo Url::toRoute(['verification/index']);?>">
+		</a> <a href="<?php echo Url::toRoute(['/test/request/index']);?>">
 			<div class="col-md-2">
 				<section class="panel green ">
 					<div class="symbol">
@@ -162,9 +162,7 @@ $this->params['breadcrumbs'][] = [
 					<div class="value white">
 						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php
     
-    echo Verification::find()->where([
-        'state_id' => Verification::STATE_INACTIVE
-    ])->count();
+    echo File::find()->count();
     ?></h3>
 						<p><?php 	echo "Pending Verification";?></p>
 					</div>
@@ -177,8 +175,8 @@ $this->params['breadcrumbs'][] = [
 						<i class="fa fa-copy"></i>
 					</div>
 					<div class="value white">
-						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php 	echo Template::find ()->count ();?></h3>
-						<p><?php 	echo Template::label(2);?></p>
+						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php 	echo Log::find ()->count ();?></h3>
+						<p><?php 	echo Log::label(2);?></p>
 					</div>
 				</section>
 			</div>
@@ -201,15 +199,15 @@ $this->params['breadcrumbs'][] = [
 			</div>
 		</a> 
 		<?php }?>
-		<a href="<?php echo Url::toRoute(['vacancy/index']);?>">
+		<a href="<?php echo Url::toRoute(['/pms/invoice/index']);?>">
 			<div class="col-md-2">
 				<section class="panel green ">
 					<div class="symbol">
 						<i class="fa fa-envelope"></i>
 					</div>
 					<div class="value white">
-						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php 	echo Vacancy::findActive ()->count();?></h3>
-						<p><?php 	echo Vacancy::label(2);?></p>
+						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php 	echo Invoice::findActive ()->count();?></h3>
+						<p><?php 	echo Invoice::label(2);?></p>
 					</div>
 				</section>
 			</div>
@@ -230,7 +228,7 @@ $this->params['breadcrumbs'][] = [
 	<div class="panel">
 		<div class="panel-body">
 				<?php
-    $searchModel = new UserSearch();
+    $searchModel = new \app\models\search\User();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams, true);
     $dataProvider->pagination = false;
     ?>

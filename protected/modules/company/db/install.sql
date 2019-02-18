@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS `tbl_company` (
   `name` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
   `logo_file` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `address` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `country` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `create_user_id` int(11) DEFAULT NULL,

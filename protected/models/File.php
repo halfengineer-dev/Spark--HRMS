@@ -29,7 +29,12 @@ use yii\web\UploadedFile;
 
 class File extends \app\components\TActiveRecord
 {
-
+    const STATE_INACTIVE = 0;
+    
+    const STATE_ACTIVE = 1;
+    
+    const STATE_DELETED = 2;
+    
     const TYPE_FILE = 0;
 
     const TYPE_LINK = 1;

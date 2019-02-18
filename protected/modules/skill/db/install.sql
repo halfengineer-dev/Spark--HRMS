@@ -35,10 +35,10 @@ CREATE TABLE IF NOT EXISTS `tbl_skill_type` (
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
--- TABLE `tbl_user_skill`
+-- TABLE `tbl_skill_user`
 -- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_user_skill`;
-CREATE TABLE IF NOT EXISTS `tbl_user_skill` (
+DROP TABLE IF EXISTS `tbl_skill_user`;
+CREATE TABLE IF NOT EXISTS `tbl_skill_user` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
   `skill_id` int(11) NOT NULL,
@@ -55,6 +55,19 @@ CREATE TABLE IF NOT EXISTS `tbl_user_skill` (
   CONSTRAINT `fk_user_skill_skill_id` FOREIGN KEY (`skill_id`) REFERENCES `tbl_skill` (`id`),
   CONSTRAINT `fk_user_skill_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_skill_type` (`id`),
   CONSTRAINT `fk_user_skill_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+
+-- -------------------------------------------
+-- TABLE `tbl_pms_project_skill`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_skill_project`;
+CREATE TABLE IF NOT EXISTS `tbl_skill_project` (
+  `project_id` int(11) NOT NULL,
+  `skill_id` int(11) NOT NULL,
+  PRIMARY KEY (`project_id`,`skill_id`),
+  KEY `fk_project_skill_skill` (`skill_id`),
+  KEY `fk_project_skill_project` (`project_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 

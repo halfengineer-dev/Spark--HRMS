@@ -111,13 +111,7 @@ abstract class TBaseController extends Controller
         $this->nav_left = [
             
             self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'tachometer', (! User::isGuest())),
-            'Review' => self::addMenu(Yii::t('app', 'HRIS'), '#', 'database', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Projects'), '//review/project/index', 'file', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Task'), '//review/task/index', 'history', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Skills'), '//review/skill/index', 'retweet', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Platform'), '//review/platform/index', 'shield', (User::isAdmin()))
-            
-            ]),
+
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', (User::isManager())),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'tasks', User::isAdmin()),
@@ -149,20 +143,20 @@ abstract class TBaseController extends Controller
             
             ]),
             'HRIS' => self::addMenu(Yii::t('app', 'HRIS'), '#', 'database', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Projects'), '//pms/project/index', 'file', (User::isAdmin())),
+                self::addMenu(Yii::t('app', 'Projects'), '//hris/project/index', 'file', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Task'), '//pms/task/index', 'history', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Skills'), '//pms/skill/index', 'retweet', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Platform'), '//pms/platform/index', 'shield', (User::isAdmin()))
             
             ]),
-            'QA' => self::addMenu(Yii::t('app', 'HRIS'), '#', 'database', User::isUser(), [
+            'QA' => self::addMenu(Yii::t('app', 'QA'), '#', 'database', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Projects'), '//test/project/index', 'file', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Task'), '//test/task/index', 'history', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Skills'), '//test/skill/index', 'retweet', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Platform'), '//test/platform/index', 'shield', (User::isAdmin()))
             
             ]),
-            'Reports' => self::addMenu(Yii::t('app', 'HRIS'), '#', 'database', User::isUser(), [
+            'Reports' => self::addMenu(Yii::t('app', 'Reports'), '#', 'database', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Projects'), '//report/project/index', 'file', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Task'), '//report/task/index', 'history', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Skills'), '//report/skill/index', 'retweet', (User::isAdmin())),

@@ -22,7 +22,11 @@ class Module extends TModule
     // public $defaultRoute = 'employee';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Employees'), '#', 'key ', Module::isAdmin(), [            // TController::addMenu(\Yii::t('app', 'Home'), '//employee', 'lock', Module::isAdmin()),
+        return TController::addMenu(\Yii::t('app', 'Employees'), '#', 'key ', User::isUser(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//employee', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Profiles'), '//employee/profile', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Address'), '//employee/address', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Exit'), '//employee/exit', 'lock', Module::isAdmin())
         ]);
     }
 

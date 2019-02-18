@@ -46,11 +46,7 @@ AppAsset::register($this);
 <!-- Theme CSS -->
 <link id="theme-style" rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('assets/css/styles.css')?>">
-<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-<!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+
 
 </head>
 <body class="home-page">
@@ -63,7 +59,7 @@ AppAsset::register($this);
 			<h1 class="logo pull-left">
 				<a href="<?= Url::home();?>"> <img
 					src="<?= $this->theme->getUrl('img/logo.png');?>" width="130px"
-					alt="jiTalent">
+					alt="<?= Yii::$app->name ?>">
 				</a>
 			</h1>
 			<!--//logo-->
@@ -101,7 +97,7 @@ AppAsset::register($this);
 			<div class="row">
 				<div class="col-md-12">
 					<div class="hk_tiny_footer">
-						<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
+						<p>&copy; 2016-<?php echo date('Y')?>  <?= Yii::$app->name ?> <a target="_blank"
 								href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
 							| All Rights Reserved
 						</p>
