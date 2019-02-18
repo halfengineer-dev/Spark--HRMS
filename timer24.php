@@ -12,9 +12,7 @@ function dlog($str) {
 }
 function cmd($application, $cmd) {
 	try {
-		ob_start ();
 		$application->runAction ( $cmd );
-		dlog ( ob_get_clean () );
 	} catch ( \Exception $ex ) {
 		dlog ( $ex->getMessage () );
 		dlog ( $ex->getTraceAsString () );
@@ -22,3 +20,8 @@ function cmd($application, $cmd) {
 }
 
 cmd ( $application, 'timer/backup');
+cmd ( $application, 'timer/expire' );
+cmd ( $application, 'timer/today' );
+cmd ( $application, 'pms/project/update' );
+cmd ( $application, 'clear/email-queue' );
+

@@ -1,5 +1,7 @@
 <?php
 // This is global bootstrap for autoloading
+
+
 require __DIR__ . '/../common.php';
 
 $config = require (DB_CONFIG_PATH . '/web.php');

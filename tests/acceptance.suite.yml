@@ -8,7 +8,7 @@ class_name: AcceptanceTester
 modules:
     enabled:
         - PhpBrowser:
-            url: http://localhost/promis-one-1066/
+            url: http://localhost/jitalent-tms-web-659/
             cookies:
                 test:
                    Name: codeception

@@ -23,7 +23,7 @@ class ContactForm extends Model {
 	 * @return array the validation rules.
 	 */
 	public function rules() {
-		return [
+		return [ 
 				// name, email, subject and body are required
 				[ 
 						[ 

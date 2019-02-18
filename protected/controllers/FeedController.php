@@ -15,7 +15,6 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\VarDumper;
 
 /**
  * FeedController implements the CRUD actions for Feed model.
@@ -27,29 +26,41 @@ class FeedController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => [
                     [
                         'actions' => [
-                            'index',
-                            // 'add',
                             'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            'delete',
                             'ajax',
-                            'mass',
-                            'more'
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isUser();
+                            return User::isAdmin();
                         }
                     ]
+                
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::className(),
+                'class' => \yii\filters\VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -57,6 +68,26 @@ class FeedController extends TController
                 ]
             ]
         ];
+    }
+
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids');
+        foreach ($Ids as $Id) {
+            $model = $this->findModel($Id);
+            
+            if ($action == 'delete') {
+                if (! $model->delete()) {
+                    return $response['status'] = 'NOK';
+                }
+            }
+        }
+        
+        $response['status'] = 'OK';
+        
+        return $response;
     }
 
     /**
@@ -67,8 +98,8 @@ class FeedController extends TController
     public function actionIndex()
     {
         $searchModel = new FeedSearch();
-        $this->updateMenuItems();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -84,8 +115,10 @@ class FeedController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
-        $url = $model->getModel()->getUrl();
-        return $this->redirect($url);
+        $this->updateMenuItems($model);
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
@@ -98,7 +131,7 @@ class FeedController extends TController
     {
         $model = new Feed();
         $model->loadDefaultValues();
-        $model->state_id = Feed::STATE_ACTIVE;
+        // $model->state_id = Feed::STATE_ACTIVE;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -110,6 +143,7 @@ class FeedController extends TController
                 'id' => $model->id
             ]);
         }
+        $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
         ]);
@@ -137,6 +171,7 @@ class FeedController extends TController
                 'id' => $model->id
             ]);
         }
+        $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
         ]);
@@ -183,19 +218,52 @@ class FeedController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            case 'index':
+            
+            case 'add':
                 {
-                    $this->menu['clear'] = array(
-                        'label' => '<span class=" glyphicon glyphicon-remove"></span>',
-                        'title' => Yii::t('app', 'Clear'),
+                    $this->menu['manage'] = array(
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
                         'url' => [
-                            'clear'
-                            /* 'id' => $model->id */
-                        ],
-                        'visible' => User::isAdmin()
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                 }
                 break;
+            case 'index':
+                {
+                    $this->menu['add'] = array(
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    );
+                }
+                break;
+            case 'update':
+                {
+                    $this->menu['add'] = array(
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'add'),
+                        'url' => [
+                            'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    );
+                    $this->menu['manage'] = array(
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    );
+                }
+                break;
+            default:
             case 'view':
                 {
                     $this->menu['manage'] = array(
@@ -207,6 +275,15 @@ class FeedController extends TController
                         'visible' => User::isAdmin()
                     );
                     if ($model != null) {
+                        $this->menu['update'] = array(
+                            'label' => '<span class="glyphicon glyphicon-pencil"></span>',
+                            'title' => Yii::t('app', 'Update'),
+                            'url' => [
+                                'update',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::isAdmin()
+                        );
                         $this->menu['delete'] = array(
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
@@ -219,13 +296,5 @@ class FeedController extends TController
                     }
                 }
         }
-    }
-
-    public function actionMore()
-    {
-        $dataProvider = Feed::getRecentFeeds(null, true);
-        return $this->render('more', [
-            'dataProvider' => $dataProvider
-        ]);
     }
 }

@@ -26,5 +26,4 @@ namespace app\models;
 
 
 class EmailQueue extends \app\components\TEmailQueue
-{
-}
+{}

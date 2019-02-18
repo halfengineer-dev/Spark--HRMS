@@ -1,28 +1,28 @@
 <?php
 
 /**
+ * Company: ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ * Author : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+
+/**
  * This is the model class for table "tbl_feed".
  *
  * @property integer $id
  * @property string $content
+ * @property integer $state_id
+ * @property integer $type_id
  * @property string $model_type
  * @property integer $model_id
  * @property integer $project_id
- * @property integer $state_id
- * @property integer $type_id
  * @property string $created_on
- * @property string $updated_on
- * @property integer $created_by_id
- 
- * === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property User $createdBy
- * @property Project $project
+ * @property Project $Project
  */
 namespace app\models;
 
 use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\StringHelper;
 
 class Feed extends \app\components\TActiveRecord
 {
@@ -38,12 +38,61 @@ class Feed extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    const TYPE_HR = 1;
+
+    const TYPE_DEVELOPER = 3;
+
+    const TYPE_IT = 4;
+
+    const TYPE_BDE = 5;
+
+    const TYPE_ADMIN = 6;
+
+    /*
+     * public static function getStatusOptions($id = null) {
+     * $list = array (
+     * "Draft",
+     * "Published",
+     * "Archive"
+     * );
+     * if ($id == null)
+     * return $list;
+     * if (is_numeric ( $id ))
+     * return $list [$id];
+     * return $id;
+     * }
+     */
+    /*
+     * public static function getTypeOptions($id = null) {
+     * $list = array (
+     * "TYPE1",
+     * "TYPE2",
+     * "TYPE3"
+     * );
+     * if ($id == null)
+     * return $list;
+     * if (is_numeric ( $id ))
+     * return $list [$id];
+     * return $id;
+     * }
+     */
+    public static function getTypeOptions()
+    {
+        return [
+            self::TYPE_HR => "HR",
+            self::TYPE_DEVELOPER => "Developer",
+            self::TYPE_IT => "IT",
+            self::TYPE_BDE => "BDE",
+            self::TYPE_ADMIN => "Admin"
+        ];
+    }
+
     public static function getStateOptions()
     {
         return [
             self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Archived"
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -65,35 +114,20 @@ class Feed extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getTypeOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
-    }
-
     public function getType()
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
             if (! isset($this->created_on))
                 $this->created_on = date('Y-m-d H:i:s');
-            if (! isset($this->updated_on))
-                $this->updated_on = date('Y-m-d H:i:s');
             if (! isset($this->created_by_id))
                 $this->created_by_id = Yii::$app->user->id;
-        } else {
-            $this->updated_on = date('Y-m-d H:i:s');
-        }
+        } else {}
         return parent::beforeValidate();
     }
 
@@ -119,26 +153,24 @@ class Feed extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'model_type',
-                    'model_id'
-                    // 'project_id'
-                ],
-                'required'
-            ],
-            [
-                [
-                    'model_id',
-                    'project_id',
                     'state_id',
                     'type_id',
+                    'model_id',
+                    'project_id',
                     'created_by_id'
                 ],
                 'integer'
             ],
             [
                 [
-                    'created_on',
-                    'updated_on'
+                    'model_type',
+                    'model_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -155,7 +187,7 @@ class Feed extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -166,7 +198,7 @@ class Feed extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Project::className(),
+                'targetClass' => Project::class,
                 'targetAttribute' => [
                     'project_id' => 'id'
                 ]
@@ -202,13 +234,12 @@ class Feed extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'content' => Yii::t('app', 'Content'),
+            'state_id' => Yii::t('app', 'State'),
+            'type_id' => Yii::t('app', 'Type'),
             'model_type' => Yii::t('app', 'Model Type'),
             'model_id' => Yii::t('app', 'Model'),
             'project_id' => Yii::t('app', 'Project'),
-            'state_id' => Yii::t('app', 'State'),
-            'type_id' => Yii::t('app', 'Type'),
             'created_on' => Yii::t('app', 'Created On'),
-            'updated_on' => Yii::t('app', 'Updated On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -219,7 +250,7 @@ class Feed extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -233,6 +264,12 @@ class Feed extends \app\components\TActiveRecord
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
         ]);
+    }
+
+    public function getModel()
+    {
+        $modelType = $this->model_type;
+        return $modelType::findOne($this->model_id);
     }
 
     public static function getHasManyRelations()
@@ -255,6 +292,11 @@ class Feed extends \app\components\TActiveRecord
             'id'
         ];
         return $relations;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        return true; // return parent::afterSave ($insert, $changedAttributes);
     }
 
     public function beforeDelete()
@@ -345,16 +387,5 @@ class Feed extends \app\components\TActiveRecord
             ]
         ]);
         return $dataProvider;
-    }
-
-    public function getUser()
-    {
-        return $this->hasOne(User::className(), [
-            'id' => 'created_by_id'
-        ]);
-    }
-    public function getModel()
-    {
-        return $this->model_type::findOne($this->model_id);
     }
 }

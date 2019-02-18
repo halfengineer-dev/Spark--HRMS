@@ -67,7 +67,7 @@ class User extends UserModel {
 		// bypass scenarios() implementation in the parent class
 		return Model::scenarios ();
 	}
-	public function beforeValidate(){
+	public function beforeValidate() {
 		return true;
 	}
 	/**

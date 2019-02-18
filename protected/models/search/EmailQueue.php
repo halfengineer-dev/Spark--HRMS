@@ -56,14 +56,6 @@ class EmailQueue extends EmailQueueModel
         return Model::scenarios();
     }
 
-    public function beforeValidate()
-    {
-        if ($this->isNewRecord) {
-            if (! isset($this->state_id))
-                $this->state_id = self::STATE_PENDING;
-        } else {}
-        return parent::beforeValidate();
-    }
 
     /**
      * Creates data provider instance with search query applied

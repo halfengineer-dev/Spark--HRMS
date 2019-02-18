@@ -26,12 +26,12 @@ class Module extends TModule
            // TController::addMenu(\Yii::t('app', 'Home'), '//skill', 'lock', Module::isAdmin()),
         ]);
     }
-    /*
+
     public static function dbFile()
     {
         return __DIR__ . '/db/install.sql';
     }
-    */
+  
     
    /* public static function getRules()
     {

@@ -8,8 +8,9 @@ use yii\helpers\Html;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="panel-heading">
-                            <?php // echo strtoupper(Yii::$app->controller->action->id); ?>
+                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
+<div class="panel-body">
 
     <?php
     $form = TActiveForm::begin([
@@ -22,7 +23,7 @@ use yii\helpers\Html;
 <?= $form->errorSummary($model); ?>
 
 
-<div class="col-md-12 text-left">
+<div class="col-md-6">
 	
 			
 		 <?php echo $form->field($model, 'full_name')->textInput(['maxlength' => 256]) ?>
@@ -41,7 +42,7 @@ use yii\helpers\Html;
 
 		
 		 <?php
-// echo $form->field($model, 'date_of_birth')->widget(yii\jui\DatePicker::className(),
+// echo $form->field($model, 'date_of_birth')->widget(yii\jui\DatePicker::class,
 ([
     // 'dateFormat' => 'php:Y-m-d',
     'options' => [
@@ -102,7 +103,7 @@ use yii\helpers\Html;
 	 		
 
 	</div>
-	<div class="col-md-12 text-left">
+	<div class="col-md-6">
 
 				
 		 <?php //echo $form->field($model, 'language')->textInput(['maxlength' => 255]) ?>
@@ -122,7 +123,7 @@ use yii\helpers\Html;
 		
 		 <?php //echo $form->field($model, 'role_id')->textInput() ?>
 		 
-		 <?php if (User::isAdmin()){?>
+		 <?php if (User::isManager()){?>
 	 		
 	 		<?php echo $form->field($model, 'role_id')->dropDownList($model->getRoleOptions(), ['prompt' => '']) ?>
 	 		
@@ -138,7 +139,7 @@ use yii\helpers\Html;
 
 		
 		 <?php
-// echo $form->field($model, 'last_visit_time')->widget(yii\jui\DatePicker::className(),
+// echo $form->field($model, 'last_visit_time')->widget(yii\jui\DatePicker::class,
 [
     // 'dateFormat' => 'php:Y-m-d',
     'options' => [
@@ -155,7 +156,7 @@ use yii\helpers\Html;
 
 		
 		 <?php
-// echo $form->field($model, 'last_action_time')->widget(yii\jui\DatePicker::className(),
+// echo $form->field($model, 'last_action_time')->widget(yii\jui\DatePicker::class,
 [
     // 'dateFormat' => 'php:Y-m-d',
     'options' => [
@@ -172,7 +173,7 @@ use yii\helpers\Html;
 
 		
 		 <?php
-// echo $form->field($model, 'last_password_change')->widget(yii\jui\DatePicker::className(),
+// echo $form->field($model, 'last_password_change')->widget(yii\jui\DatePicker::class,
 [
     // 'dateFormat' => 'php:Y-m-d',
     'options' => [
@@ -207,11 +208,11 @@ use yii\helpers\Html;
 
 	<div class="form-group">
 		<div
-			class="col-md-12  text-right">
+			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'user-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
 
     <?php TActiveForm::end(); ?>
 
-
+</div>

@@ -1,25 +1,24 @@
 <?php
-
-/**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
-use app\components\TRichTextEditorInline;
+use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
-
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Page */
 
-/*$this->title =  $model->label() .' : ' . $model->title; */
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Pages'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+/* $this->title = $model->label() .' : ' . $model->title; */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Pages'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
+
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="project-invoice-view panel-body">
+		<div class="page-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
@@ -29,48 +28,71 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
- <?php echo \app\components\TDetailView::widget([
+    <?php
+    
+    echo \app\components\TDetailView::widget([
+        'id' => 'page-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
-            'title',
-            /*'description:html',*/
-            [ 
-					'attribute' => 'state_id',
-					'format' => 'raw',
-					'value' => $model->getStateBadge () 
-			],
+            // 'title',
+            /* 'description:html', */
+            /*
+             * [
+             * 'attribute' => 'state_id',
+             * 'format' => 'raw',
+             * 'value' => $model->getStateBadge()
+             * ],
+             */
             [
-			'attribute' => 'type_id', 
-			'value' => $model->getType(), 	
-			],
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
             'created_on:datetime',
             'updated_on:datetime',
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
-        ],
-    ]) ;
-				
-				TRichTextEditorInline::begin ( [ 
-						'preset' => 'full',
-						'id' => 'page-' . $model->id,
-						'saveUrl' => $model->getUrl ( 'save' ) 
-				] );		
-				echo $model->description;
-				
-				TRichTextEditorInline::end ();
-				?>
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
 
+				<?php
+    
+    /*
+     * TRichTextEditorInline::begin ( [
+     * 'preset' => 'full',
+     * 'id' => 'page-' . $model->id,
+     * 'saveUrl' => $model->getUrl ( 'save' )
+     * ] );
+     */
+    ?>
+				<?php
+    
+    echo $model->description;
+    ?>
+				
+				<?php
+    
+    /* TRichTextEditorInline::end (); */
+    ?>
+ 			<div>
+		<?php
 
-<?php  ?>
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
+		</div>
+	</div>
 	<div class=" panel ">
 		<div class=" panel-body ">
 
@@ -78,4 +100,3 @@ $this->params['breadcrumbs'][] = (string)$model;
 			</div>
 	</div>
 </div>
-

@@ -10,11 +10,8 @@ $resetLink = Yii::$app->urlManager->createAbsoluteUrl ( [
 		'token' => $user->password_reset_token 
 ] );
 ?>
-
-<?= $this->render ( 'header.php' );?>
 Hello <?= $user->username ?>,
 
 Follow the link below to reset your password:
 
 <?= $resetLink?>
-<?= $this->render ( 'footer.php' );?>

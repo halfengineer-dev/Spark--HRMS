@@ -9,12 +9,10 @@ namespace app\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\LoginForm;
-use app\models\PasswordResetRequestForm;
 use app\models\User;
 use app\models\search\User as UserSearch;
-use app\modules\notification\models\Notification;
+use Exception;
 use Yii;
-use yii\base\Exception;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
@@ -32,27 +30,84 @@ class UserController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => [
                     [
                         'actions' => [
                             'view',
-                            'update',
                             'logout',
                             'changepassword',
+                            'resetpassword',
                             'profileImage',
                             'toggle',
                             'download',
-                            'confirm-email',
+                            'clear',
+                            'dashboard',
+                            'recover',
+                            'add-admin',
+                            'image-manager',
+                            'image-upload',
                             'login',
-                            'clear'
+                            'mass',
+                            'auto-responder',
+                            'interview-scheduling',
+                            'automatic-attachment',
+                            'download-apk',
+                            'theme-param'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'shadow',
+                            'view',
+                            'update',
+                            'delete',
+                            'logout',
+                            'changepassword',
+                            'resetpassword',
+                            'dashboard',
+                            'profileImage',
+                            'toggle',
+                            'download',
+                            'clear',
+                            'dashboard',
+                            'recover',
+                            'add-admin',
+                            'image-manager',
+                            'image-upload',
+                            'login',
+                            'auto-responder',
+                            'interview-scheduling',
+                            'automatic-attachment'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isUser() || User::isManager();
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            'changepassword',
+                            'auto-responder',
+                            'interview-scheduling',
+                            'automatic-attachment'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isManager();
                         }
                     ],
                     
@@ -60,12 +115,16 @@ class UserController extends TController
                         'actions' => [
                             'login',
                             'signup',
-                            'resetpassword',
                             'recover',
-                            'add-admin',
+                            'resetpassword',
+                            // 'dashboard',
                             'profileImage',
-                            'confirm-email',
-                            'add-admin'
+                            'download',
+                            'add-admin',
+                            'auto-responder',
+                            'interview-scheduling',
+                            'automatic-attachment'
+                        
                         ],
                         'allow' => true,
                         'roles' => [
@@ -76,7 +135,7 @@ class UserController extends TController
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::className(),
+                'class' => \yii\filters\VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -95,33 +154,69 @@ class UserController extends TController
         return $this->goBack();
     }
 
+    /**
+     * Lists all User models.
+     *
+     * @return mixed
+     */
     public function actionIndex()
     {
         $searchModel = new UserSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
-        
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
 
+    /**
+     * Displays a single User model.
+     *
+     * @param integer $id
+     * @return mixed
+     */
     public function actionView($id)
     {
         $model = $this->findModel($id);
-        
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+        $this->updateMenuItems($model);
+        return $this->render('view', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionAddAdmin()
+    {
+        $this->layout = "guest-main";
+        $count = User::find()->count();
+        if ($count != 0) {
             return $this->redirect([
-                'view',
-                'id' => $model->id
-            ]);
-        } else {
-            $this->updateMenuItems($model);
-            return $this->render('view', [
-                'model' => $model
+                '/'
             ]);
         }
+        $model = new User();
+        $model->scenario = 'signup';
+        if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
+            
+            Yii::$app->response->format = Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load(Yii::$app->request->post())) {
+            $model->role_id = User::ROLE_ADMIN;
+            $model->state_id = User::STATE_ACTIVE;
+            if ($model->validate()) {
+                $model->setPassword($model->password);
+                $model->generatePasswordResetToken();
+                if ($model->save(false)) {
+                    return $this->redirect([
+                        'login'
+                    ]);
+                }
+            }
+        }
+        return $this->render('signup', [
+            'model' => $model
+        ]);
     }
 
     /**
@@ -137,14 +232,12 @@ class UserController extends TController
         $model->role_id = User::ROLE_USER;
         $model->state_id = User::STATE_ACTIVE;
         $model->scenario = 'add';
-        
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
             
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load(Yii::$app->request->post())) {
-            $model->role_id = User::ROLE_USER;
             $model->state_id = User::STATE_ACTIVE;
             $image = UploadedFile::getInstance($model, 'profile_file');
             if (! empty($image)) {
@@ -155,7 +248,7 @@ class UserController extends TController
             }
             if ($model->validate()) {
                 $model->generatePasswordResetToken();
-                $model->sendRegistrationPasswordMailtoUser($model);
+                $model->sendRegistrationMailtoUser();
                 $model->setPassword($model->password);
                 if ($model->save()) {
                     Yii::$app->getSession()->setFlash('success', ' User Added Successfully.');
@@ -175,26 +268,39 @@ class UserController extends TController
     public function actionRecover()
     {
         $this->layout = 'guest-main';
-        $show = true;
-        $model = new PasswordResetRequestForm();
+        $model = new User();
         $model->scenario = 'token_request';
-        if (isset($_POST['PasswordResetRequestForm'])) {
-            $email = trim($_POST['PasswordResetRequestForm']['email']);
+        if (isset($_POST['User'])) {
+            $email = trim($_POST['User']['email']);
             if ($email != null) {
+                
                 $user = User::findOne([
                     'email' => $email
                 ]);
                 if ($user) {
+                    
                     $user->generatePasswordResetToken();
                     if (! $user->save()) {
                         throw new Exception("Cant Generate Authentication Key");
                     }
-                    $user->sendPasswordResetEmail();
+                    $email = $user->email;
+                    $view = "passwordResetToken";
+                    $sub = "Recover Your Account at: " . \Yii::$app->params['company'];
+                    
+                    Yii::$app->mailer->compose([
+                        'html' => 'passwordResetToken'
+                    ], [
+                        'user' => $user
+                    ])
+                        ->setTo($email)
+                        ->setFrom(\Yii::$app->params['adminEmail'])
+                        ->setSubject($sub)
+                        ->send();
+                    
                     \Yii::$app->session->setFlash('success', 'Please check your email to reset your password.');
-                    $show = false;
                 } else {
+                    
                     \Yii::$app->session->setFlash('error', 'Email is not registered.');
-                    $show = false;
                 }
             } else {
                 $model->addError('email', 'Email cannot be blank');
@@ -202,38 +308,32 @@ class UserController extends TController
         }
         $this->updateMenuItems($model);
         return $this->render('requestPasswordResetToken', [
-            'model' => $model,
-            'show' => $show
+            'model' => $model
         ]);
     }
 
     public function actionResetpassword($token)
     {
         $this->layout = 'guest-main';
-        $show = true;
         $model = User::findByPasswordResetToken($token);
         if (! ($model)) {
             \Yii::$app->session->setFlash('error', 'This URL is expired.');
-            $show = false;
         }
         $newModel = new User([
             'scenario' => 'resetpassword'
         ]);
-        if ($newModel->load(Yii::$app->request->post()) && $newModel->validate() && ! empty($model)) {
+        if ($newModel->load(Yii::$app->request->post()) && $newModel->validate()) {
             $model->setPassword($newModel->password);
             $model->removePasswordResetToken();
             if ($model->save()) {
-                $show = false;
                 \Yii::$app->session->setFlash('success', 'New password is saved successfully.');
             } else {
-                $show = false;
                 \Yii::$app->session->setFlash('error', 'Error while saving new password.');
             }
         }
         $this->updateMenuItems($model);
         return $this->render('resetpassword', [
-            'model' => $newModel,
-            'show' => $show
+            'model' => $newModel
         ]);
     }
 
@@ -302,26 +402,24 @@ class UserController extends TController
         ]);
     }
 
-    public function actionConfirmEmail($id)
+    public function actionMass($action = 'delete')
     {
-        $user = User::find()->where([
-            'activation_key' => $id
-        ])->one();
-        if (! empty($user)) {
-            $user->email_verified = User::EMAIL_VERIFIED;
-            if ($user->save()) {
-                \Yii::$app->getSession()->setFlash('success', 'Congratulations! your email is verified');
-                
-                return $this->redirect([
-                    '/dashboard'
-                ]);
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids');
+        foreach ($Ids as $Id) {
+            $model = $this->findModel($Id);
+            
+            if ($action == 'delete') {
+                if (! $model->delete()) {
+                    return $response['status'] = 'NOK';
+                }
             }
-        } else {
-            \Yii::$app->getSession()->setFlash('expired', 'Token is Expired Please Resend Again');
-            return $this->redirect([
-                'dashboard'
-            ]);
         }
+        
+        $response['status'] = 'OK';
+        
+        return $response;
     }
 
     public function actionSignup()
@@ -338,27 +436,16 @@ class UserController extends TController
         if ($model->load(Yii::$app->request->post())) {
             $model->state_id = User::STATE_ACTIVE;
             $model->role_id = User::ROLE_USER;
-            $model->tos = true;
-            $model->email_verified = User::EMAIL_NOT_VERIFIED;
             if ($model->validate()) {
-                $model->scenario = 'add';
                 $model->setPassword($model->password);
                 $model->generatePasswordResetToken();
-                if ($model->save()) {
-                    $model->sendVerificationMailtoUser();
+                $model->state_id = User::STATE_ACTIVE;
+                $model->role_id = User::ROLE_USER;
+                if ($model->save(false)) {
                     $model->sendRegistrationMailtoAdmin();
-                    $admin = User::find()->where([
-                        'role_id' => User::ROLE_ADMIN
-                    ])->one();
-                    Notification::create([
-                        'to_user_id' => $admin->id,
-                        'created_by_id' => $model->id,
-                        'model' => $model,
-                        'title' => 'New User Registerd Successfully.'
-                    ]);
-                    \Yii::$app->user->login($model, 3600 * 24 * 30);
+                    \Yii::$app->user->login($model);
                     return $this->redirect([
-                        '/dashboard'
+                        'dashboard'
                     ]);
                 }
             }
@@ -379,6 +466,7 @@ class UserController extends TController
         $model = new LoginForm();
         
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
+            // TODO: change redirect to return url
             return $this->goBack([
                 'dashboard/index'
             ]);
@@ -431,47 +519,48 @@ class UserController extends TController
         ]);
     }
 
-    public function actionDashboard()
-    {
-        return $this->redirect([
-            'dashboard/index'
-        ]);
-    }
-
-    public function actionAddAdmin()
+    public function actionAutoResponder()
     {
         $this->layout = "guest-main";
-        $count = User::find()->count();
-        if ($count != 0) {
-            return $this->redirect([
-                '/'
-            ]);
+        return $this->render('auto-responder');
+    }
+
+    public function actionInterviewScheduling()
+    {
+        $this->layout = "guest-main";
+        return $this->render('interview-scheduling');
+    }
+
+    public function actionAutomaticAttachment()
+    {
+        $this->layout = "guest-main";
+        return $this->render('automatic-attachment');
+    }
+
+    public function actionDashboard()
+    {
+        return $this->render("/dashboard/index");
+    }
+
+    public function actionDownloadApk()
+    {
+        /*
+         * $model = User::findOne ( [
+         * 'profile_file' => $profile_file
+         * ] );
+         */
+        $file = UPLOAD_PATH . '../../apk/ji_talent_app.apk';
+        
+        if (file_exists($file)) {
+            Yii::$app->response->sendFile($file);
         }
-        $model = new User();
-        $model->scenario = 'signup';
-        if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
-            
-            Yii::$app->response->format = Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load(Yii::$app->request->post())) {
-            $model->role_id = User::ROLE_ADMIN;
-            $model->state_id = User::STATE_ACTIVE;
-            $model->email_verified = User::EMAIL_VERIFIED;
-            if ($model->validate()) {
-                $model->setPassword($model->password);
-                $model->generatePasswordResetToken();
-                if ($model->save(false)) {
-                    \Yii::$app->user->login($model);
-                    return $this->redirect([
-                        '/dashboard'
-                    ]);
-                }
-            }
-        }
-        return $this->render('signup', [
-            'model' => $model
-        ]);
+    }
+
+    public function actionThemeParam()
+    {
+        $is_collapsed = Yii::$app->session->get('is_collapsed', 'sidebar-collapsed');
+        $is_collapsed = empty($is_collapsed) ? 'sidebar-collapsed' : '';
+        Yii::$app->session->set('is_collapsed', $is_collapsed);
     }
 
     protected function findModel($id)
@@ -514,10 +603,10 @@ class UserController extends TController
                     );
                 }
                 break;
-            
+            default:
             case 'view':
                 
-                if ($model != null)
+                if ($model != null && $model->id != 1)
                     $this->menu['shadow'] = array(
                         'label' => '<span class="glyphicon glyphicon-refresh ">Shadow</span>',
                         'title' => Yii::t('app', 'Login as ' . $model),
@@ -525,20 +614,18 @@ class UserController extends TController
                             '/shadow/session/login',
                             'id' => $model->id
                         ],
-                        'visible' => User::isAdmin() && !$model->isSelf()
+					/* 'htmlOptions'=>[], */
+					'visible' => User::isManager()
                     );
                 
-                if ($model != null)
-                    $this->menu['rule'] = array(
-                        'label' => '<span class="glyphicon glyphicon-plus">Rule</span>',
-                        'title' => Yii::t('app', 'Add Rule'),
-                        'url' => [
-                            'security/rule/add',
-                            'id' => $model->id
-                        ],
-                        
-                        'visible' => User::isAdmin()
-                    );
+                $this->menu['add'] = array(
+                    'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                    'title' => Yii::t('app', 'Add'),
+                    'url' => [
+                        'add'
+                    ],
+                    'visible' => User::isManager()
+                );
                 
                 if ($model != null)
                     $this->menu['changepassword'] = array(
@@ -549,7 +636,7 @@ class UserController extends TController
                             'id' => $model->id
                         ],
                         
-                        'visible' => $model->isAllowed()
+                        'visible' => User::isManager()
                     );
                 if ($model != null)
                     $this->menu['update'] = array(
@@ -560,17 +647,17 @@ class UserController extends TController
                             'id' => $model->id
                         ],
                         
-                        'visible' => $model->isAllowed()
+                        'visible' => User::isManager()
                     );
-                if ($model != null)
-                    $this->menu['manage'] = array(
-                        'label' => '<span class="glyphicon glyphicon-list"></span>',
-                        'title' => Yii::t('app', 'Manage'),
-                        'url' => [
-                            'index'
-                        ],
-                        'visible' => User::isAdmin() && !$model->isSelf()
-                    );
+                
+                $this->menu['manage'] = array(
+                    'label' => '<span class="glyphicon glyphicon-list"></span>',
+                    'title' => Yii::t('app', 'Manage'),
+                    'url' => [
+                        'index'
+                    ],
+                    'visible' => User::isManager()
+                );
                 if ($model != null)
                     $this->menu['delete'] = array(
                         'label' => '<span class="glyphicon glyphicon-trash"></span>',
@@ -580,7 +667,7 @@ class UserController extends TController
                             'id' => $model->id
                         ],
                         
-                        'visible' =>User::isAdmin() && !$model->isSelf()
+                        'visible' => User::isAdmin()
                     );
         }
     }

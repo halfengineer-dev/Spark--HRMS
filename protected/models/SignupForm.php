@@ -5,7 +5,6 @@
  */
 namespace app\models;
 
-use app\models\User;
 use yii\base\Model;
 
 /**

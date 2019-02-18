@@ -6,6 +6,9 @@
  */
 namespace app\controllers;
 
+use alexantr\elfinder\CKEditorAction;
+use alexantr\elfinder\ConnectorAction;
+use alexantr\elfinder\InputFileAction;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\File;
@@ -14,9 +17,9 @@ use app\models\search\File as FileSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\web\UploadedFile;
 
 /**
  * FileController implements the CRUD actions for File model.
@@ -24,13 +27,52 @@ use yii\web\UploadedFile;
 class FileController extends TController
 {
 
+    public function actions()
+    {
+        return [
+            'connector' => [
+                'class' => ConnectorAction::class,
+                'options' => [
+                    'roots' => [
+                        [
+                            'driver' => 'LocalFileSystem',
+                            'path' => UPLOAD_PATH,
+                            'URL' => Url::to(['/file/files']),
+                            'mimeDetect' => 'internal',
+                            'imgLib' => 'gd',
+                            'debug' => true,
+                            'accessControl' => function ($attr, $path) {
+                                // hide files/folders which begins with dot
+                                return (strpos(basename($path), '.') === 0) ? ! ($attr == 'read' || $attr == 'write') : null;
+                            }
+                        ]
+                    ]
+                ]
+            ],
+            'input' => [
+                'class' => InputFileAction::class,
+                'connectorRoute' => 'connector'
+            ],
+            'ckeditor' => [
+                'class' => CKEditorAction::class,
+                'connectorRoute' => 'connector'
+            ] /*
+               * ,
+               * 'tinymce' => [
+               * 'class' => TinyMCEAction::class,
+               * 'connectorRoute' => 'connector',
+               * ],
+               */
+        ];
+    }
+
     public function behaviors()
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => [
                     [
@@ -41,18 +83,42 @@ class FileController extends TController
                             'update',
                             'delete',
                             'ajax',
-                            'upload',
+                            'clear',
+                            'files',
+                            'connector',
+                            'input',
+                            'ckeditor'
+                        
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isUser();
+                            return User::isAdmin();
                         }
+                    ],
+                    [
+                        'actions' => [
+                            'files',
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
                     ]
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::className(),
+                'class' => \yii\filters\VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -71,41 +137,25 @@ class FileController extends TController
     {
         $searchModel = new FileSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
 
-    public function actionUpload()
+    public function actionFiles($file)
     {
-        \Yii::$app->response->format = 'json';
-        $response = [];
-        $response['status'] = 'NOK';
-        $model = new File();
-        if ($model->load(\Yii::$app->request->post())) {
-            $image = UploadedFile::getInstance($model, 'key');
-            if (! empty($image)) {
-                $image->saveAs(UPLOAD_PATH . $image->baseName . '_' . time() . '.' . $image->extension);
-                
-                $model->name = $image->baseName . '_' . time() . '.' . $image->extension;
-                
-                $model->key = $image->baseName . '_' . time() . '.' . $image->extension;
-                $model->size = $image->size;
-                if ($model->save()) {
-                    $response['image'] = \Yii::$app->urlManager->createAbsoluteUrl([
-                        'user/download',
-                        'profile_file' => $model->key
-                    ]);
-                    $response['id'] = $model->id;
-                    $response['status'] = 'OK';
-                } else {
-                    $response['error'] = $model->getErrorsString();
-                }
-            }
+        if ( strstr($file,'..'))
+        {
+            throw new NotFoundHttpException(\Yii::t('app', "File not found"));
         }
-        
-        return $response;
+        $image_path = UPLOAD_PATH  . $file;
+        if (! file_exists($image_path))
+        {
+            throw new NotFoundHttpException(\Yii::t('app', "File not found" . $image_path));
+        }
+        return \yii::$app->response->sendFile($image_path, $file);
     }
 
     /**
@@ -117,7 +167,7 @@ class FileController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id, false);
-        $file = UPLOAD_PATH . $model->key . '/' . $model->name;
+        $file = $model->getFullPath() ;
         
         if (file_exists($file))
             return Yii::$app->response->sendFile($file);
@@ -143,10 +193,10 @@ class FileController extends TController
         if ($model->load($post)) {
             if ($model->save()) {
                 \Yii::$app->getSession()->setFlash('success', \Yii::t('app', 'File Added Successfully.'));
-                return $this->redirect([
-                    'view',
-                    'id' => $model->id
-                ]);
+            return $this->redirect([
+                'view',
+                'id' => $model->id
+            ]);
             } else {
                 \Yii::$app->getSession()->setFlash('error', "Error !!" . $model->getErrorsString());
             }
@@ -176,14 +226,15 @@ class FileController extends TController
         if ($model->load($post)) {
             if ($model->save()) {
                 \Yii::$app->getSession()->setFlash('success', \Yii::t('app', 'File Updated Successfully.'));
-                return $this->redirect([
-                    'view',
-                    'id' => $model->id
-                ]);
+            return $this->redirect([
+                'view',
+                'id' => $model->id
+            ]);
             } else {
                 \Yii::$app->getSession()->setFlash('error', "Error !!" . $model->getErrorsString());
             }
         }
+        $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
         ]);
@@ -233,6 +284,52 @@ class FileController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
+            
+            case 'add':
+                {
+                    $this->menu['manage'] = array(
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    );
+                }
+                break;
+            case 'index':
+                {
+                    $this->menu['add'] = array(
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    );
+                }
+                break;
+            case 'update':
+                {
+                    $this->menu['add'] = array(
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'add'),
+                        'url' => [
+                            'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    );
+                    $this->menu['manage'] = array(
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    );
+                }
+                break;
+            default:
             case 'view':
                 {
                     $this->menu['manage'] = [

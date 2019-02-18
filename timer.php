@@ -28,10 +28,9 @@ function cmd($application, $cmd)
     }
 }
 
-cmd($application, '/emailreader/email/send');
 cmd($application, '/emailreader/email/read');
 cmd($application, '/emailreader/email/sync');
-cmd($application, '/massemailer/campaign/process');
+cmd($application, '/emailreader/email/clean');
 
 flock($fp, LOCK_UN);
 

@@ -1,5 +1,6 @@
 <?php
 use app\components\useraction\UserAction;
+use app\modules\comment\widgets\CommentsWidget;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\LoginHistory */
@@ -15,14 +16,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel panel-info">
-		<div class="panel-heading">
+	<div class=" panel ">
+
+		<div class="login-history-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
 
 		</div>
+	</div>
 
+	<div class=" panel ">
 		<div class=" panel-body ">
     <?php
     
@@ -34,31 +38,49 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-            [
+           /*  [
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('user_id')
-            ],
+            ], */
             'user_ip',
-            'user_agent',
-            // 'failer_reason',
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ],
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
+            'failer_reason',
+            /* [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'value' => $model->getStateBadge()
+            ], */
             'code',
+            'user_agent',
             'created_on:datetime'
         ]
     ])?>
-</div>
-	</div>
 
 
 <?php  ?>
 
+ 			<div>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
+
+		</div>
+		</div>
+	</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+
+<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+			</div>
+	</div>
 </div>

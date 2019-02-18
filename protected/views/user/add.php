@@ -12,17 +12,12 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
-<div class="wrapper">
 <div class="user-create">
-  <div class="panel panel-info">
-   <div class="panel-heading">
-	<?=  \app\components\PageHeader::widget(); ?>
-	</div>
 
+<?=  \app\components\PageHeader::widget(); ?>
+</div>
+<div class="wrapper">
+	<div class="content-section clearfix panel">
+		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
+</div>
 
-	<div class="panel-body">
-		<?= $this->render ( '_form', [ 'model' => $model ] )?>
-	</div>
-</div>
-</div>
-</div>

@@ -9,7 +9,7 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(); ?>
+<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'email-queue-pjax-grid']); ?>
     <?php
     
     echo TGridView::widget([
@@ -31,9 +31,9 @@ use yii\widgets\Pjax;
             /* 'last_attempt:datetime',*/
              'date_sent:datetime',
             /* 'attempts',*/
-             [
+            /* [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
+			'value' => function ($data) { return $data->getStateBadge();  },],*/
             /* 'model_id',*/
             /* 'model_type',*/
 

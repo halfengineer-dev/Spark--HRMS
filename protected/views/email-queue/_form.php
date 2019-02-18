@@ -43,7 +43,7 @@ use app\components\TActiveForm;
 
 		 <?php 
 /*
-       * echo $form->field($model, 'date_published')->widget(yii\jui\DatePicker::className(),
+       * echo $form->field($model, 'date_published')->widget(yii\jui\DatePicker::class,
        * [
        * //'dateFormat' => 'php:Y-m-d',
        * 'options' => [ 'class' => 'form-control' ],
@@ -58,7 +58,7 @@ use app\components\TActiveForm;
 
 		 <?php 
 /*
-       * echo $form->field($model, 'last_attempt')->widget(yii\jui\DatePicker::className(),
+       * echo $form->field($model, 'last_attempt')->widget(yii\jui\DatePicker::class,
        * [
        * //'dateFormat' => 'php:Y-m-d',
        * 'options' => [ 'class' => 'form-control' ],
@@ -76,7 +76,7 @@ use app\components\TActiveForm;
 		
 		 <?php 
 /*
-       * echo $form->field($model, 'date_sent')->widget(yii\jui\DatePicker::className(),
+       * echo $form->field($model, 'date_sent')->widget(yii\jui\DatePicker::class,
        * [
        * //'dateFormat' => 'php:Y-m-d',
        * 'options' => [ 'class' => 'form-control' ],

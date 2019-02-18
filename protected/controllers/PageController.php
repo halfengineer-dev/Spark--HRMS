@@ -27,9 +27,9 @@ class PageController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => [
                     [
@@ -45,13 +45,22 @@ class PageController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isUser() || User::isManager();
+                            return User::isManager();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'delete'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
                         }
                     ]
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::className(),
+                'class' => \yii\filters\VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -61,6 +70,25 @@ class PageController extends TController
         ];
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids');
+        foreach ($Ids as $Id) {
+            $model = $this->findModel($Id);
+            
+            if ($action == 'delete') {
+                if (! $model->delete()) {
+                    return $response['status'] = 'NOK';
+                }
+            }
+        }
+        
+        $response['status'] = 'OK';
+        
+        return $response;
+    }
 
     /**
      * Lists all Page models.
@@ -206,8 +234,8 @@ class PageController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ],
-                        'visible' => User::isManager()
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                 }
                 break;
@@ -218,8 +246,8 @@ class PageController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ],
-                        'visible' => User::isManager()
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                 }
                 break;
@@ -230,16 +258,16 @@ class PageController extends TController
                         'title' => Yii::t('app', 'add'),
                         'url' => [
                             'add'
-                        ],
-                        'visible' => User::isManager()
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                     $this->menu['manage'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ],
-                        'visible' => User::isManager()
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                 }
                 break;
@@ -252,8 +280,8 @@ class PageController extends TController
                             'title' => Yii::t('app', 'Manage'),
                             'url' => [
                                 'index'
-                            ],
-                            'visible' => User::isManager()
+                            ]
+                            // 'visible' => User::isAdmin ()
                         );
                         $this->menu['update'] = array(
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
@@ -261,8 +289,8 @@ class PageController extends TController
                             'url' => [
                                 'update',
                                 'id' => $model->id
-                            ],
-                            'visible' => User::isManager()
+                            ]
+                            // 'visible' => User::isAdmin ()
                         );
                         $this->menu['delete'] = array(
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
@@ -270,8 +298,8 @@ class PageController extends TController
                             'url' => [
                                 'delete',
                                 'id' => $model->id
-                            ],
-                            'visible' => User::isAdmin()
+                            ]
+                            // 'visible' => User::isAdmin ()
                         );
                     }
                 }

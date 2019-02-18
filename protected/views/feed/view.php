@@ -16,11 +16,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel panel-info ">
-		<div class="panel-heading">
+	<div class=" panel ">
+
+		<div class="feed-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
+
+
 		</div>
+	</div>
+
+	<div class=" panel ">
 		<div class=" panel-body ">
     <?php
     
@@ -32,25 +38,25 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-            /*'content:html',*/
-            'model_type',
-            'model_id',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id')
             ],
-            [
+            /*'content:html',*/
+            /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
-            ],
+            ], */
+            'model_type',
+            'model_id',
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
+            
             'created_on:datetime',
-            'updated_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -61,11 +67,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 
 <?php  echo $model->content;?>
-<div class=" panel ">
-				<div class=" panel-body ">
-					<div class="col-md-8 col-md-offset-2">
 
-
+ 			<div>
 		<?php
 
 echo UserAction::widget([
@@ -74,14 +77,16 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-				</div>
-
-				</div>
-			</div>
 
 		</div>
+
+		</div>
+
 	</div>
- 
-	
+	<div class=" panel ">
+		<div class=" panel-body ">
+
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
+			</div>
+	</div>
 </div>

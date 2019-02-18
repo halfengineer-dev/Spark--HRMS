@@ -26,12 +26,15 @@ use Yii;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use yii\web\UploadedFile;
-use yii\helpers\FileHelper;
 
 class File extends \app\components\TActiveRecord
 {
 
-    public $filedata;
+    const TYPE_FILE = 0;
+
+    const TYPE_LINK = 1;
+
+    const TYPE_URL = 2;
 
     public function __toString()
     {
@@ -41,10 +44,9 @@ class File extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "Attachments",
-            "Uploads",
-            "Extra",
-            "Share"
+            self::TYPE_FILE => "File",
+            self::TYPE_LINK => "SybolicLink",
+            self::TYPE_URL => "URL"
         ];
     }
 
@@ -68,6 +70,7 @@ class File extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public static function tableName()
@@ -76,6 +79,7 @@ class File extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -83,6 +87,7 @@ class File extends \app\components\TActiveRecord
         return [
             [
                 [
+                    'name',
                     'size',
                     'key',
                     'model_type',
@@ -91,13 +96,6 @@ class File extends \app\components\TActiveRecord
                     'created_by_id'
                 ],
                 'required'
-            ],
-            [
-                [
-                    'filedata'
-                ],
-                'required',
-                'on' => 'share'
             ],
             [
                 [
@@ -111,9 +109,7 @@ class File extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time',
-                    'name',
-                    'filedata'
+                    'create_time'
                 ],
                 'safe'
             ],
@@ -158,6 +154,7 @@ class File extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -172,8 +169,7 @@ class File extends \app\components\TActiveRecord
             'project_id' => Yii::t('app', 'Project'),
             'type_id' => Yii::t('app', 'Type'),
             'create_time' => Yii::t('app', 'Create Time'),
-            'created_by_id' => Yii::t('app', 'Created By'),
-            'filedata' => Yii::t('app', 'File')
+            'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
 
@@ -196,8 +192,11 @@ class File extends \app\components\TActiveRecord
 
     public function beforeDelete()
     {
-        if (file_exists(UPLOAD_PATH . $this->name)) {
-            unlink(UPLOAD_PATH . $this->name);
+        $path = $this->getFullPath();
+        self::log("File full Path:" . $path);
+        if (is_file($path)) {
+            
+            unlink($path);
         }
         return parent::beforeDelete();
     }
@@ -231,127 +230,156 @@ class File extends \app\components\TActiveRecord
         }
         return $json;
     }
-    public function getFullPath()
-    {
-        return UPLOAD_PATH . $this->key;
-    }
+
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
 
-
-    public static function add($project, $files, $filename = null)
+    public static function addLink($model, $file)
     {
-        $flag = true;
-        if (isset($files)) {
-            $project_id = null;
-            if ($project instanceof Project) {
-                $project_id = $project->id;
-            } else if ($project->hasAttribute('project_id')) {
-                $project_id = $project->project_id;
-            }
-            //VarDumper::dump($project_id);
-            if (! is_null($project_id)) {
-                $path = UPLOAD_PATH . $project_id . '/';
-            } else {
-                $path = UPLOAD_PATH . 'SharedFiles' . '/';
-            }
-            
-            if (! @is_dir($path)) {
-                FileHelper::createDirectory($path);
-            }
-            if (! is_array($files))
-                $files = [
-                    $files
-                ];
-            
-            foreach ($files as $uploaded_file) {
-                
-                if ($uploaded_file instanceof UploadedFile) {
-                    $imagefile = new File();
-                    $fileName = $uploaded_file->name;
-                    $fileName = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $fileName);
-                    $name = $fileName;
-                    $filename = $path . $fileName;
-                    if (file_exists($filename))
-                        $filename = $path . time() . '.' . $fileName;
-                    $uploaded_file->saveAs($filename);
-                    $imagefile->name = $name;
-                    $imagefile->model_id = (! is_null($project->id)) ? $project->id : \Yii::$app->user->id;
-                    $imagefile->type_id = 1;
-                    $imagefile->model_type = (get_class($project) != get_class(new File())) ? get_class($project) : get_class(new User());
-                    $imagefile->project_id = $project_id;
-                    $imagefile->created_by_id = $project->created_by_id;
-                    $imagefile->size = $uploaded_file->size;
-                    $imagefile->key = (str_replace(UPLOAD_PATH . '', $filename, $project_id)) ? str_replace(UPLOAD_PATH . '', $filename, $project_id) : 'SharedFiles';
-                    
-                    if (! $imagefile->save()) {
-                        $flag = false;
-                        break;
-                    }
-                } elseif ($uploaded_file instanceof File) {
-                    
-                    // TODO
-                    $imagefile = new File();
-                    $fileName = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $uploaded_file->key);
-                    $filename = $path . $fileName;
-                    if (file_exists($filename))
-                    $filename = $path . time() . '.' . $fileName;
-                    $imagefile->name = $uploaded_file->name;
-                    file_put_contents($filename, file_get_contents($uploaded_file));
-                    $imagefile->size = @filesize($filename);
-                    $imagefile->key = basename($filename);
-                    $imagefile->save();
-                    
-                }
-            }
+        $attachment = new File();
+        $attachment->loadDefaultValues();
+        $attachment->model_id = $model->id;
+        $attachment->model_type = get_class($model);
+        $attachment->type_id = File::TYPE_LINK;
+        
+        if (\Yii::$app instanceof yii\console\Application || User::isGuest()) {
+            $attachment->created_by_id = User::find()->select([
+                'id'
+            ])->scalar();
         }
-        return $flag;
+        
+        if ($model instanceof Project) {
+            $attachment->project_id = $model->id;
+        }
+        
+        $attachment->name = $file->name;
+        
+        $filename = UPLOAD_PATH . StringHelper::basename($attachment->model_type) . '/' . $attachment->model_id . '_' . $attachment->name;
+        //$filename = str_replace(' ', '-', $filename);
+$filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
+        if (is_file($filename)) {
+            unlink($filename);
+        }
+        symlink($file->getFullPath(), $filename);
+        
+        $attachment->size = $file->size;
+        
+        $attachment->key = basename($filename);
+        
+        if (! $attachment->save()) {
+            VarDumper::dump($attachment->errors);
+            return null;
+        }
     }
 
-    public static function UploadFiles($model, $attribute)
+    public static function add($model, $data = null, $filename = null)
     {
-        $files = UploadedFile::getInstances($model, $attribute);
-        (self::add($model, $files)) && false;
+        $old = File::find()->where([
+            'model_type' => get_class($model),
+            'model_id' => $model->id,
+            'name' => basename($filename)
+        ])->one();
+        
+        if ($old) {
+            return $old;
+        }
+        $attachment = new File();
+        $attachment->loadDefaultValues();
+        $attachment->model_id = $model->id;
+        $attachment->model_type = get_class($model);
+        $attachment->type_id = File::TYPE_FILE;
+        
+        if (\Yii::$app instanceof yii\console\Application)
+            $attachment->created_by_id = User::find()->select([
+                'id'
+            ])->scalar();
+        
+        else if (User::isGuest())
+            $attachment->created_by_id = User::find()->select([
+                'id'
+            ])->scalar();
+        
+        if ($model instanceof Project) {
+            $attachment->project_id = $model->id;
+            $attachment->type_id = 1;
+        }
+        $dir = StringHelper::basename($attachment->model_type);
+        
+        if (! is_dir(UPLOAD_PATH . $dir)) {
+            @mkdir(UPLOAD_PATH . $dir, true);
+        }
+        
+        if ($data) {
             
+            if ($data instanceof UploadedFile) {
+                $attachment->name = $data->basename . '.' . $data->extension;
+                $filename = $dir . '/' . $attachment->model_id . '_' . $attachment->name;
+                $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
+                if (file_exists(UPLOAD_PATH . $filename))
+                    unlink(UPLOAD_PATH . $filename);
+                $data->saveAs(UPLOAD_PATH . $filename);
+            } else {
+                
+                $attachment->name = basename($filename);
+                $filename = $dir . '/' . $attachment->model_id . '_' . $attachment->name;
+                $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
+                if (file_exists(UPLOAD_PATH . $filename))
+                    unlink(UPLOAD_PATH . $filename);
+                @file_put_contents(UPLOAD_PATH . $filename, $data);
+            }
+        }
+        $attachment->size = @filesize(UPLOAD_PATH . $filename);
+        $attachment->key = $filename;
+        
+        if (! $attachment->save()) {
+            VarDumper::dump($attachment->errors);
+            return null;
+        }
+        return $attachment;
     }
     public function getModel()
     {
-        return $this->model_type::findOne($this->model_id);
+        $modelType = $this->model_type;
+        return $modelType::findOne($this->model_id);
+    }
+    public function getFullPath()
+    {
+        return UPLOAD_PATH . $this->key;
     }
 
-    public function scenarios()
+    public function rename()
     {
-        $scenarios = parent::scenarios();
-        $scenarios['share'] = [
-            'filedata',
-            'name',
-            'model_id',
-            'type_id',
-            'model_type',
-            'created_by_id',
-            'size',
-            'key'
-        ];
-        return $scenarios;
-    }
-
-    public function addAttachmentFile()
-    {}
-    public static function getImage($model, $all = false)
-    {
-        $file = self::find()->where([
-            'model_id' => $model->id,
-            'model_type' => get_class($model)
-        ]);
-        if ($all == true) {
-            $file = $file->all();
-        } else {
-            $file = $file->one();
+        $path = $this->getFullPath();
+        
+        if (is_file($path)) {
+            File::log("Update file :" . $this->id . ' - ' . $this . '==>' . $path);
+            $dir = dirname($this->key);
+            if (empty($dir) || $dir == '.') {
+                // We Must Move
+                $dir = StringHelper::basename($this->model_type);
+                if (! is_dir(UPLOAD_PATH . $dir)) {
+                    @mkdir(UPLOAD_PATH . $dir, true);
+                }
+                $path_dst = str_replace('/' . $dir . '_', '/' . $dir . '/', $path);
+                if (rename($path, $path_dst)) {
+                    File::log("New file :" . $this->id . ' - ' . $this . '==>' . $path_dst);
+                    $this->key = str_replace(UPLOAD_PATH, '', $path_dst);
+                    $this->updateAttributes([
+                        'key'
+                    ]);
+                }
+                if ( !isset($this->project_id)  && $dir == 'Project')
+                {
+                    $this->project_id = $this->model_id;
+                    $this->updateAttributes([
+                        'project_id'
+                    ]);
+                }
+            }
         }
-        return $file;
     }
 }

@@ -7,15 +7,8 @@
 namespace app\controllers;
 
 use app\components\TController;
-use app\models\Platform;
-use app\models\ProjectRole;
-use app\models\ProjectType;
-use app\models\SkillType;
-use app\models\TaskType;
-use app\models\User;
-use app\modules\support\models\SupportType;
 use yii\filters\AccessControl;
-use app\models\Project;
+use app\models\User;
 
 class DashboardController extends TController
 {
@@ -24,8 +17,7 @@ class DashboardController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
-                
+                'class' => AccessControl::class,
                 'rules' => [
                     [
                         'actions' => [
@@ -35,31 +27,13 @@ class DashboardController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isUser() || User::isAdmin();
+                            return User::isUser();
                         }
                     ]
                 
                 ]
             ]
         ];
-    }
-
-    public function actionIndex()
-    {
-        $this->updateMenuItems();
-        
-        if(\Yii::$app->user->isAdminMode){
-            return $this->redirect(['admin/dashboard/index']);
-        }
-        
-        if (! \Yii::$app->user->identity->email_verified && ! User::isAdmin())
-            \Yii::$app->getSession()->setFlash('error', 'Your email is not verified yet. Kindly check your email.');
-        
-        $data = Project::MonthlyProjects();
-        
-        return $this->render('dashboard_user', [
-            'data' => $data
-        ]);
     }
 
     public function actionWelcome()
@@ -69,24 +43,18 @@ class DashboardController extends TController
         ]);
     }
 
-    public static function MonthlySignups()
+    public function actionIndex()
     {
-        $date = new \DateTime();
-        $date->modify('-12 months');
-        $last = $date;
-        $dates = array();
-        $count = array();
-        for ($i = 1; $i <= 12; $i ++) {
-            $date->modify('+1 months');
-            $month = $date->format('Y-m');
-            
-            $count[$month] = (int) User::find()->where([
-                'like',
-                'created_on',
-                $month
-            ])->count();
-        }
-        return $count;
+        $this->updateMenuItems();
+        
+        return $this->render('index');
+    }
+
+    public function actionReport()
+    {
+        $this->updateMenuItems();
+        
+        return $this->render('report');
     }
 
     public function actionDefaultData()

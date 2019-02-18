@@ -14,12 +14,7 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->controller->action->id);
 ?>
-
-<div class="container">
-	<div class="card card-container">
-		<h3 id="profile-name" class="profile-name-card">Reset Password</h3>
-
-		<div class="box-header with-border">
+<div class="box-header with-border">
     <?php if (Yii::$app->session->hasFlash('success')): ?>
 <div class="alert alert-success">
     <?php echo Yii::$app->session->getFlash('success') ?>
@@ -30,17 +25,21 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
     <?php echo Yii::$app->session->getFlash('error') ?>
 </div>
 <?php endif; ?>
-<?php if ($show): ?>
-			<p class="text-center">Please fill out your email. A link to reset
-				password will be sent there.</p>
+
+<div class="container">
+		<div class="card card-container">
+			<p id="profile-name" class="profile-name-card">Reset Password</p>
+			<br>
+			<p>Please fill out your email. A link to reset password will be sent
+				there.</p>
             <?php $form = ActiveForm::begin(['id' => 'request-password-reset-form']); ?>
                 <?= $form->field($model, 'email') ?>
                 <div class="form-group">
-                    <?= Html::submitButton('Send', ['name'=>'send-button','class' => 'btn btn-success btn-block ']) ?>
+                    <?= Html::submitButton('Send', ['name'=>'send-button','class' => 'btn btn-primary btn-block btn-signin']) ?>
                 </div>
-                <?php ActiveForm::end(); ?>
-		
-<?php endif; ?>
-</div>
+		</div>
 	</div>
 </div>
+<?php ActiveForm::end(); ?>
+
+	

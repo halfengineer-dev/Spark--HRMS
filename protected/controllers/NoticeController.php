@@ -26,9 +26,9 @@ class NoticeController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => [
                     [
@@ -40,11 +40,26 @@ class NoticeController extends TController
                         'roles' => [
                             '@'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            'delete',
+                            'ajax',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::className(),
+                'class' => \yii\filters\VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -192,8 +207,8 @@ class NoticeController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ],
-                        'visible' => User::isAdmin ()
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                 }
                 break;
@@ -204,8 +219,8 @@ class NoticeController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ],
-                         'visible' => User::isAdmin ()
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                 }
                 break;
@@ -216,16 +231,16 @@ class NoticeController extends TController
                         'title' => Yii::t('app', 'add'),
                         'url' => [
                             'add'
-                        ],
-                        'visible' => User::isAdmin ()
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                     $this->menu['manage'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ],
-                        'visible' => User::isAdmin ()
+                        ]
+                        // 'visible' => User::isAdmin ()
                     );
                 }
                 break;

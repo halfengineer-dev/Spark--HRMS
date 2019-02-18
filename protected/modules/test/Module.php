@@ -26,23 +26,23 @@ class Module extends TModule
            // TController::addMenu(\Yii::t('app', 'Home'), '//test', 'lock', Module::isAdmin()),
         ]);
     }
-    /*
+   
     public static function dbFile()
     {
         return __DIR__ . '/db/install.sql';
     }
-    */
+  
     
-   /* public static function getRules()
+    public static function getRules()
     {
         return [
             
-            'test/<id:\d+>/<title>' => 'test/post/view',
+            'test/<id:\d+>/<title>' => 'test/request/view',
            // 'test/post/<id:\d+>/<file>' => 'test/post/image',
            //'test/category/<id:\d+>/<title>' => 'test/category/type'
         
         ];
     }
-    */
+
     
 }

@@ -27,9 +27,9 @@ class LoginHistoryController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => [
                     [
@@ -40,8 +40,8 @@ class LoginHistoryController extends TController
                             'update',
                             'delete',
                             'ajax',
-                            'mass',
-                            'clear'
+                            'clear',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -51,7 +51,7 @@ class LoginHistoryController extends TController
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::className(),
+                'class' => \yii\filters\VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -75,26 +75,6 @@ class LoginHistoryController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
-    }
-
-    public function actionMask()
-    {
-        \Yii::$app->response->format = 'json';
-        $response['status'] = 'NOK';
-        $deleted = true;
-        $userIds = Yii::$app->request->post('ids');
-        foreach ($userIds as $userId) {
-            $model = $this->findModel($userId);
-            if (! $model->delete()) {
-                $deleted = false;
-            }
-        }
-        
-        if ($deleted) {
-            $response['status'] = 'OK';
-        }
-        
-        return $response;
     }
 
     /**
@@ -138,6 +118,26 @@ class LoginHistoryController extends TController
         return $this->render('add', [
             'model' => $model
         ]);
+    }
+
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids');
+        foreach ($Ids as $Id) {
+            $model = $this->findModel($Id);
+            
+            if ($action == 'delete') {
+                if (! $model->delete()) {
+                    return $response['status'] = 'NOK';
+                }
+            }
+        }
+        
+        $response['status'] = 'OK';
+        
+        return $response;
     }
 
     /**
@@ -243,5 +243,3 @@ class LoginHistoryController extends TController
         }
     }
 }
-
-

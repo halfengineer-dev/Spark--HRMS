@@ -6,6 +6,7 @@
  */
 namespace app\models;
 
+use app\modules\emailreader\models\EmailAccount;
 use Yii;
 use yii\base\Model;
 
@@ -61,10 +62,15 @@ class PasswordResetRequestForm extends Model
             'email' => $this->email
         ]);
         
-        if (empty($user)) {
+        if (! $user) {
             return false;
         }
-        
+        $account = EmailAccount::find()->where([
+            'state_id' => EmailAccount::STATE_ACTIVE
+        ])
+            ->limit(1)
+            ->orderBy('updated_on asc')
+            ->one();
         if (! User::isPasswordResetTokenValid($user->activation_key)) {
             $user->generatePasswordResetToken();
         }
@@ -79,7 +85,7 @@ class PasswordResetRequestForm extends Model
             'user' => $user
         ])
             ->setFrom([
-            \Yii::$app->params['adminEmail'] => \Yii::$app->name . ' robot'
+            $account->email => \Yii::$app->name . ' robot'
         ])
             ->setTo($this->email)
             ->setSubject('Password reset for ' . \Yii::$app->name)

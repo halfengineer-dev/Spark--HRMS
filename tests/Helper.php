@@ -3,10 +3,10 @@
 class Helper
 {
     private static $_faker = null;
-    public static $email = 'admin@toxsl.in';
+    public static $email = 'admin@toxsltech.com';
     public static $password = 'admin@123';
     
-    public static function login( $I)
+    public function login(AcceptanceTester $I)
     {
         $I->amOnPage('/user/login');
         $I->seeElement('#login-form');
@@ -16,14 +16,14 @@ class Helper
         $I->click('login-button');
         $I->dontseeElement('#login-form');
     }
-
+    
     public static function faker()
     {
         if (self::$_faker == null)
-            self::$_faker = Faker\Factory::create();
-        return self::$_faker;
+            self::$_faker = Faker\Factory::create('en-in');
+            return self::$_faker;
     }
-
+    
     public static function randomName()
     {
         {
@@ -38,7 +38,7 @@ class Helper
             return ucfirst($a);
         }
     }
-
+    
     public static function randomMail()
     {
         {
@@ -55,3 +55,4 @@ class Helper
         }
     }
 }
+

@@ -17,14 +17,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-			
+			<div class=" panel ">
 				<div class="file-index">
 
 <?=  \app\components\PageHeader::widget(); ?>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
   </div>
-			
+			</div>
 		</div>
 		<div class="panel panel-margin">
 			<div class="panel-body">

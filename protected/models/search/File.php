@@ -24,7 +24,7 @@ class File extends FileModel {
 								'id',
 								'size',
 								'model_id',
-								'resume_id',
+								'project_id',
 								'created_by_id' 
 						],
 						'integer' 
@@ -79,7 +79,7 @@ class File extends FileModel {
 				'id' => $this->id,
 				'size' => $this->size,
 				'model_id' => $this->model_id,
-				'resume_id' => $this->resume_id,
+				'project_id' => $this->project_id,
 				'create_time' => $this->create_time,
 				'created_by_id' => $this->created_by_id 
 		] );

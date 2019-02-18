@@ -3,12 +3,9 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-use app\components\BreadcrumbWidget;
-use app\models\Comment;
-use app\models\User;
-use yii\base\Widget;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\widgets\Breadcrumbs;
 $this->params['breadcrumbs'][] = $model->title;
 ?>
 <div class="page-title-container">
@@ -18,34 +15,40 @@ $this->params['breadcrumbs'][] = $model->title;
 			<h1 class="entry-title"><?php echo $model->title;?></h1>
 		</div>
 	</div>
-	<?php echo BreadcrumbWidget::widget(['params'=>$this->params])?>
+	<?php echo Breadcrumbs::widget(['params'=>$this->params])?>
 	
 	
 </div>
 <section id="content">
 	<div class="container">
 		<div id="main">
-		<div class="alert-wrapper">
+			<div class="alert-wrapper">
 	<?php if(Yii::$app->session->hasFlash('success')) {?>
-	<div style="margin-top:18px;" class="alert alert-success fade in">
-    <a title="close" aria-label="close" data-dismiss="alert" class="close" href="#"></a>
-	<strong>Success!</strong> <?php echo Yii::$app->session->getFlash('success');?>
+	<div style="margin-top: 18px;" class="alert alert-success fade in">
+					<a title="close" aria-label="close" data-dismiss="alert"
+						class="close" href="#"></a> <strong>Success!</strong> <?php echo Yii::$app->session->getFlash('success');?>
 	</div>
 	<?php }?>
 	</div>
 			<div class="blog-more-section">
-		<?php if(!Yii::$app->user->isGuest) {
-		
-			echo Html::a('<i class="fa fa-pencil"></i>Update',Url::to(['/blog/update','id'=>$model->id]),[
-					'class'=>'btn btn-success pull-right',
-					'target'=>'_blank'
-			]);
-		 }?>
+		<?php
+
+if (! Yii::$app->user->isGuest) {
+    
+    echo Html::a('<i class="fa fa-pencil"></i>Update', Url::to([
+        '/blog/update',
+        'id' => $model->id
+    ]), [
+        'class' => 'btn btn-success pull-right',
+        'target' => '_blank'
+    ]);
+}
+?>
 				<div class="more-discription">
-				<div class="col-sm-12 row">
-					<p><?php  echo $model->description;?> </p>
-</div>
-<div class="col-sm-2">
+					<div class="col-sm-12 row">
+						<p><?php  echo $model->description;?> </p>
+					</div>
+					<div class="col-sm-2">
 	<?php if(!empty($model->profile_file)){?>
 			<?php echo Html::img(['user/thumb','file'=>$model->profile_file,null,'h'=>150,'w'=>150],['class'=>'img-responsive','id'=>'image-', 'alt'=>$model]);?>
 			<?php }?>

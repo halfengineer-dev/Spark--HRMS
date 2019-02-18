@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -6,6 +7,8 @@
 namespace app\models\search;
 
 use app\models\Page as PageModel;
+use app\models\User;
+use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 
@@ -25,8 +28,8 @@ class Page extends PageModel
                 [
                     'id',
                     'state_id',
-                    'type_id',
-                    'created_by_id'
+                    'type_id'
+                
                 ],
                 'integer'
             ],
@@ -35,7 +38,8 @@ class Page extends PageModel
                     'title',
                     'description',
                     'created_on',
-                    'updated_on'
+                    'updated_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -65,7 +69,13 @@ class Page extends PageModel
      */
     public function search($params)
     {
-        $query = PageModel::find();
+        $query = PageModel::find()->alias('p')->joinWith('createdBy as c');
+        
+        if (! User::isGuest() && ! User::isAdmin()) {
+            $query->andWhere([
+                'p.created_by_id' => Yii::$app->user->id
+            ]);
+        }
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -81,22 +91,33 @@ class Page extends PageModel
         }
         
         $query->andFilterWhere([
-            'id' => $this->id,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_on' => $this->created_on,
-            'updated_on' => $this->updated_on,
-            'created_by_id' => $this->created_by_id
+            'p.id' => $this->id,
+            'p.state_id' => $this->state_id,
+            'p.type_id' => $this->type_id,
+            // 'created_on' => $this->created_on,
+            'p.updated_on' => $this->updated_on
+            // 'created_by_id' => $this->created_by_id,
         ]);
         
         $query->andFilterWhere([
             'like',
-            'title',
+            'p.title',
             $this->title
-        ])->andFilterWhere([
+        ])
+            ->andFilterWhere([
             'like',
-            'description',
+            'p.description',
             $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'p.created_on',
+            $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.full_name',
+            $this->created_by_id
         ]);
         
         return $dataProvider;

@@ -21,7 +21,7 @@ use yii\helpers\Html;
 
 <div class="col-md-8">
 	 		<?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-<?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'full' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); */ ?>
+<?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); */ ?>
 		 
 	 	</div>
 	<div class="col-md-4">

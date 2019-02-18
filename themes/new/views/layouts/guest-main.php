@@ -3,7 +3,6 @@ use app\assets\AppAsset;
 use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use app\models\Contact;
 use app\modules\blog\models\Post;
 use app\components\gdpr\Gdpr;
 
@@ -21,33 +20,27 @@ AppAsset::register($this);
 	content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta charset="<?= Yii::$app->charset ?>" />
     <?= Html::csrfMetaTags()?>
-    <title><?= Html::encode($this->title) ?></title>
+    <title> <?= Html::encode($this->title) ?></title>
     <?php $this->head()?>
+
 
 
 <link rel="shortcut icon"
 	href="<?= $this->theme->getUrl('img/favicon.ico')?>" type="image/png">
 
-
+<!-- Plugins CSS -->
 <link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('common-css/font-awesome.css')?>">
+	href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
 <link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('common-css/pe-icon-7-stroke.css')?>">
-
-<link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('front-style/plugins/animate-css/animate.min.css')?>">
-<link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('front-style/plugins/flexslider/flexslider.css')?>">
-
+	href="<?php echo $this->theme->getUrl('css/pe-icon-7-stroke.css')?>">
+<link
+	href="<?php echo $this->theme->getUrl('css/owl.carousel.min.css')?>"
+	rel="stylesheet">
 
 <!-- Theme CSS -->
 <link id="theme-style" rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('front-style/css/styles.css')?>">
-<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-<!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+	href="<?php echo $this->theme->getUrl('assets/css/styles.css')?>">
+
 
 </head>
 <body class="home-page">
@@ -59,8 +52,8 @@ AppAsset::register($this);
 		<div class="container">
 			<h1 class="logo pull-left">
 				<a href="<?= Url::home();?>"> <img
-					src="<?= $this->theme->getUrl('img/new.png');?>" width="130px"
-					alt="jipanel">
+					src="<?= $this->theme->getUrl('img/logo.png');?>" width="130px"
+					alt="jiTalent">
 				</a>
 			</h1>
 			<!--//logo-->
@@ -77,35 +70,37 @@ AppAsset::register($this);
 				<!--//navbar-header-->
 				<div class="navbar-collapse collapse" id="navbar-collapse">
 					<ul class="nav navbar-nav">
-
 						<li
-							class="<?php echo ( \Yii::$app->controller->id == 'site' && \Yii::$app->controller->action->id == 'features' ) ? 'active' : null; ?> nav-item"><a
+							class="<?php echo ( \Yii::$app->controller->id == 'site' && \Yii::$app->controller->action->id == 'index' ) ? 'active' : null; ?> nav-item"><a
+							href="<?= Url::home();?>">Home</a></li>
+						<li
+							class="<?php echo ( \Yii::$app->controller->id == 'feature' && \Yii::$app->controller->action->id == 'index' ) ? 'active' : null; ?> nav-item"><a
 							href="<?=Url::to(['/features']);?>">Features</a></li>
+
 						<li
 							class="<?php echo ( \Yii::$app->controller->id == 'site' && \Yii::$app->controller->action->id == 'pricing' ) ? 'active' : null; ?> nav-item"><a
 							href="<?=Url::to(['/pricing']);?>">Pricing</a></li>
+						<li
+							class="<?php echo ( \Yii::$app->controller->id == 'blog' && \Yii::$app->controller->action->id == 'index' ) ? 'active' : null; ?> nav-item"><a
+							href="<?=Url::to(['/blog']);?>">Blog</a></li>
 
 						<li
-							class="<?php echo ( \Yii::$app->controller->id == 'site' && \Yii::$app->controller->action->id == 'case' ) ? 'active' : null; ?> nav-item"><a
-							href="<?=Url::to(['/blog']);?>">Blog</a></li>
-						
-						<li
 							class="<?php echo ( \Yii::$app->controller->id == 'site' && \Yii::$app->controller->action->id == 'contact' ) ? 'active' : null; ?> nav-item"><a
-							href="<?=Url::to(['/contactus']);?>">Contact Us</a></li>
+							href="<?=Url::to(['/contact']);?>">Contact Us</a></li>
+
 
                             <?php   if(User::isGuest()){?>
 						<li class="nav-item nav-item-cta last"><a
 							href="<?php echo Url::to(['/user/signup']);?>"><button
-									type="button" class="btn btn-success">SIGNUP</button></a></li>
+									type="button" class="btn btn-cta btn-cta-primary">SignUp</button></a></li>
 						<li class="nav-item nav-item-cta last"><a
 							href="<?php echo Url::to(['/user/login']);?>"><button
-									type="button" class="btn btn-success">LOGIN</button></a></li>
+									type="button" class="btn btn-cta btn-cta-primary">Login</button></a></li>
 
 						<?php
                             } else {
                                 ?>
-							<li><a class="btn btn-success"
-							href="<?php echo Url::to(['/dashboard']);?>">Dashboard</a></li>
+							<li><a href="<?php echo Url::to(['user/dashboard']);?>">Dashboard</a></li>
 
 
 					<?php 	}?>
@@ -121,76 +116,55 @@ AppAsset::register($this);
 		<!--//container-->
 	</header>
 	<!--//header-->
-
+            <?= Gdpr::widget();?>
 	<!-- body content start-->
-	<div class="container">
-		<script async
-			src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-		<!-- jisro.com -->
-		<ins class="adsbygoogle" style="display: block"
-			data-ad-client="ca-pub-9362046175667477" data-ad-slot="6140484055"
-			data-ad-format="auto"></ins>
-		<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-	</div>
-	
 	<div class="main_wrapper">
                  <?= $content?>
-                 <?= Gdpr::widget()?>
-    </div>
-    
-    <div class="container">
-		<script async
-			src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-		<!-- jisro side1 -->
-		<ins class="adsbygoogle"
-			style="display: inline-block; width: 728px; height: 90px"
-			data-ad-client="ca-pub-9362046175667477" data-ad-slot="8440356096"></ins>
-		<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-	</div>
+        </div>
 	<!--body wrapper end-->
 
 	<footer>
-		<div class="hk_footer_wrapper section-padding">
+		<div class="hk_footer_wrapper hk_section_padding">
 			<div class="container">
 				<div class="row">
-
-					<div class="col-md-4 col-sm-4 col-xs-12">
+					<div class="col-md-3 col-sm-3 col-xs-12">
 						<div class="hk_about_us_wrapper">
 							<div class="hk_footer_logo">
-								<img class="hk_svg"
-									src="<?= $this->theme->getUrl('img/new.png');?>" alt="jipanel"
-									style="width: 120px;">
+								<a href="<?= Url::home();?>"> <img
+									src="<?= $this->theme->getUrl('img/jitalent_white.png');?>"
+									width="130px" alt="jiTalent">
+								</a>
+
 							</div>
 							<div class="hk_about_us">
-								<p>jiPanel is a project management portal for today's complex
-									workplace, especially for organizations.</p>
-								<a href="<?php echo Url::to(['/aboutus']);?>"
-									class="hk_read_more">Read More</a>
-							</div>
-							<ul class="footer-socials list-inline">
-								<li><a class="tooltips facbook" data-toggle="tooltip"
-									data-placement="top" title="" data-original-title="Facebook"
-									href="https://www.facebook.com/Jipanel-502309263280600/"
-									target="_blank"><i class="fa fa-facebook"></i></a></li>
-								<li><a class="tooltips google" data-toggle="tooltip"
-									data-placement="top" title="" data-original-title="google"
-									href="https://plus.google.com/u/0/106825193792852979877/posts"
-									target="_blank"><i class="fa fa-google-plus"></i></a></li>
+								<p>
+									jiTalent allows organizations to manage their complete talent
+									acquisition process within a single platform.<br />
+									<a href="<?php echo Url::to(['/aboutus']);?>"
+										class="hk_read_more">Read More</a>
+								</p>
 
+							</div>
+
+							<ul class="footer_social list-inline">
+
+								<li><a href="https://www.facebook.com/jiTalent/" target="blank"><i
+										class="fa fa-facebook"></i></a></li>
+								<li><a href="https://plus.google.com/+Bemployable"
+									target="blank"><i class="fa fa-google-plus"></i></a></li>
+								<li><a href="https://twitter.com/jitalent" target="blank"><i
+										class="fa fa-twitter"></i></a></li>
 							</ul>
 						</div>
 					</div>
 
-					<div class="col-md-4 col-sm-4">
+
+					<div class="col-md-3 col-sm-3">
 						<div class="hk_footer_widgets">
 							<div class="hk_widget_title headline ">
 								<h4>Quick Links</h4>
 							</div>
-							<div class="hk_footer_links q-links">
+							<div class="hk_footer_links">
 								<ul>
 									<li><a href="<?php echo Url::to(['/terms']);?>">Terms of
 											services</a></li>
@@ -203,7 +177,7 @@ AppAsset::register($this);
 						</div>
 					</div>
 
-					<div class="col-md-4 col-sm-4">
+					<div class="col-md-3 col-sm-3">
 						<div class="hk_footer_widgets">
 							<div class="hk_widget_title headline ">
 								<h4>Recent Blog</h4>
@@ -225,13 +199,18 @@ AppAsset::register($this);
 								
 									<li><a href="<?php echo $blog->url;?>">
 											<div class="row">
-												<div class="col-md-3">
+												<div class="col-md-4">
+													<div class="post-img">
 									  <?php
                 
-                echo Html::img($blog->imageUrl, []);
+                echo Html::img($blog->imageUrl, [
+                    
+                    'class' => 'img-responsive'
+                ]);
                 ?>
-									 </div>
-												<div class="col-md-9">
+                </div>
+												</div>
+												<div class="col-md-8">
 									 <?php
                 
                 echo $blog->title;
@@ -250,6 +229,31 @@ AppAsset::register($this);
 					</div>
 
 
+
+					<div class="col-md-3 col-sm-3">
+						<div class="hk_footer_widgets">
+							<div class="hk_widget_title headline ">
+								<h4>Contact Info</h4>
+							</div>
+							<div class="hk_footer_links">
+								<ul>
+									<li><span class=""></span><a href="#"> jiTalent </a></li>
+									<li><a href="mailto:support@jiwebhosting.com"> <i
+											class="fa fa-map-marker"></i> jiTalent Technologies LLP.
+											C-127, 4th floor, Phase 8, Industrial Area, Sector 72,
+											Mohali, Punjab
+									</a></li>
+
+									<li><span class=""></span> <a href="tel:+91-9569227788"> <i
+											class="fa fa-phone"></i> +91-9569227788
+									</a></li>
+
+								</ul>
+							</div>
+						</div>
+					</div>
+
+
 				</div>
 			</div>
 		</div>
@@ -257,31 +261,65 @@ AppAsset::register($this);
 			<div class="row">
 				<div class="col-md-12">
 					<div class="hk_tiny_footer">
-						<p>&copy; 2014 - <?php echo date('Y')?> <a
-								href="<?= Url::home();?>"> jiPanel</a> . All Rights Reserved. A
-							Product of <a target="_blank"
+						<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
+								href="<?= Url::home();?>">jiTalent</a> | All Rights Reserved.
+
+							Powered By <a target="_blank"
 								href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
 						</p>
-
 					</div>
 				</div>
 			</div>
 		</div>
 	</footer>
 	<!-- Javascript -->
-
-
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('front-style/plugins/flexslider/jquery.flexslider-min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('front-style/js/main.js')?>"></script>
-
+	<script
+		src="<?php echo $this->theme->getUrl('js/owl.carousel.min.js')?>"></script>
 
 	<!--[if !IE]>-->
 
 	<!--<![endif]-->
     <?php $this->endBody()?>
- 
+    <!-- 	<script>
+    	
+	$(document).ready(function() {
+		  function setHeight() {
+		    windowHeight = $(window).innerHeight() -130;
+		    $('.main_wrapper').css('min-height', windowHeight);
+		  };
+		  setHeight();
+		  $(window).resize(function() {
+		    setHeight();
+		  });
+	});
+</script> -->
+
+	<script type="text/javascript">
+	
+  $(".testimonials-wrapper.owl-carousel").owlCarousel({
+    autoplay   : true,
+    loop       : true,
+    dots        : false,
+    responsive : {
+
+      0: {
+        items:1
+      },
+      480: {
+                 items:1
+      },
+      678: {
+                items:1
+      },
+      992: {
+                items :1
+      },
+      1160: {
+                items: 2
+      }
+    }
+  });
+</script>
 
 </body>
 <?php $this->endPage()?>

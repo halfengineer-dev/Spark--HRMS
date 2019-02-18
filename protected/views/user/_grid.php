@@ -1,9 +1,9 @@
 <?php
 use app\components\TGridView;
-use yii\widgets\Pjax;
 use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -12,13 +12,12 @@ use yii\helpers\Url;
  */
 
 ?>
-<?php Pjax::begin(['id' => 'user-pjax-grid']); ?>
+<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'user-pjax-grid']); ?>
 
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete-user"])?>
+<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete"])?>
     <?php
     
     echo TGridView::widget([
-        'id' => 'user-grid',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
@@ -86,38 +85,50 @@ use yii\helpers\Url;
 								
 								[
                 'class' => 'app\components\TActionColumn',
-                'template' => '{view}{update}{delete}',
+                'template' => '{view} {update} {delete}',
                 'header' => '<a>Actions</a>'
             ]
         ]
     ]);
     ?>
 <?php Pjax::end(); ?>
+<script>
 
-<script> 
-$('#bulk-delete-user').click(function(e) {
+$('#bulk-delete').click(function(e){
+	
 	e.preventDefault();
-	 var keys = $('#user-grid').yiiGridView('getSelectedRows');
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
+	 var keys = $('#w0').yiiGridView('getSelectedRows');
+	 //console.log('keys '+keys);
 
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['project/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#user-pjax-grid'});
-					}
+	 if ( keys != '' ){
+
+		 alert("Do you really want to delete these items?");
+		
+		 var url = '<?php echo Url::toRoute(['user/mass','action'=>'delete']);?>';
+			
+
+	     $.ajax({
+			url  : url,
+			type : "POST",
+			data : {"ids" : keys},
+			success : function( response ){
+				if ( response.status == "OK" ){
+					 $("#error_flash").show();
+					 
+					 $.pjax.reload({container: '#p0'});
+				}else{ 
+					 $("#error_flash").hide();
 				}
-		     });
-		}
-	 } else {
+			}
+	     });
+
+		 
+	 }else{
+		
 		alert('Please select items to delete');
 	 }
+	 
 });
 
 </script>
+

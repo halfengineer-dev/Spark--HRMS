@@ -22,12 +22,12 @@ use Yii;
 
 class Notice extends \app\components\TActiveRecord
 {
-    
+
     public function __toString()
     {
         return (string) $this->title;
     }
-    
+
     public static function getModelOptions()
     {
         return [
@@ -37,19 +37,19 @@ class Notice extends \app\components\TActiveRecord
         ];
         // return ArrayHelper::Map ( Model::findActive ()->all (), 'id', 'title' );
     }
-    
+
     public function getModel()
     {
         $list = self::getModelOptions();
         return isset($list[$this->model_id]) ? $list[$this->model_id] : 'Not Defined';
     }
-    
+
     const STATE_INACTIVE = 0;
-    
+
     const STATE_ACTIVE = 1;
-    
+
     const STATE_DELETED = 2;
-    
+
     public static function getStateOptions()
     {
         return [
@@ -58,13 +58,13 @@ class Notice extends \app\components\TActiveRecord
             self::STATE_DELETED => "Archived"
         ];
     }
-    
+
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-    
+
     public function getStateBadge()
     {
         $list = [
@@ -76,7 +76,7 @@ class Notice extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-    
+
     public static function getTypeOptions()
     {
         return [
@@ -86,13 +86,13 @@ class Notice extends \app\components\TActiveRecord
         ];
         // return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
     }
-    
+
     public function getType()
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-    
+
     public static function getCreatedByOptions()
     {
         return [
@@ -102,18 +102,18 @@ class Notice extends \app\components\TActiveRecord
         ];
         // return ArrayHelper::Map ( CreatedBy::findActive ()->all (), 'id', 'title' );
     }
-    
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
             if (! isset($this->created_on))
                 $this->created_on = date('Y-m-d H:i:s');
-                if (! isset($this->created_by_id))
-                    $this->created_by_id = Yii::$app->user->id;
+            if (! isset($this->created_by_id))
+                $this->created_by_id = Yii::$app->user->id;
         } else {}
         return parent::beforeValidate();
     }
-    
+
     /**
      * @inheritdoc
      */
@@ -121,7 +121,7 @@ class Notice extends \app\components\TActiveRecord
     {
         return '{{%notice}}';
     }
-    
+
     /**
      * @inheritdoc
      */
@@ -178,7 +178,7 @@ class Notice extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -206,7 +206,7 @@ class Notice extends \app\components\TActiveRecord
             ]
         ];
     }
-    
+
     /**
      * @inheritdoc
      */
@@ -224,24 +224,24 @@ class Notice extends \app\components\TActiveRecord
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
-    
+
     public static function getHasManyRelations()
     {
         $relations = [];
         return $relations;
     }
-    
+
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -252,8 +252,12 @@ class Notice extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-    
-    
+
+    public function beforeDelete()
+    {
+        return parent::beforeDelete();
+    }
+
     public function asJson($with_relations = false)
     {
         $json = [];

@@ -67,8 +67,8 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_address` (
 -- -------------------------------------------
 -- TABLE `tbl_employee_attribute`
 -- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_employee_attribute`;
-CREATE TABLE IF NOT EXISTS `tbl_employee_attribute` (
+DROP TABLE IF EXISTS `tbl_employee_attributes`;
+CREATE TABLE IF NOT EXISTS `tbl_employee_attributes` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `activities` varchar(1024) COLLATE utf8_unicode_ci DEFAULT NULL,
   `hobbies` varchar(1024) COLLATE utf8_unicode_ci DEFAULT NULL,
@@ -80,7 +80,8 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_attribute` (
   `create_time` datetime DEFAULT NULL,
   `user_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_user_attribute_user_id` (`user_id`)
+  KEY `fk_user_attribute_user_id` (`user_id`),
+  CONSTRAINT `fk_user_attribute_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------

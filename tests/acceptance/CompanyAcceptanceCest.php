@@ -1,21 +1,14 @@
 <?php
 
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
 class CompanyAcceptanceCest
 
 {
 
-    public $id;
-
-    protected $data = [];
-
-    public function _data()
-    {
-        $this->data['title'] = \Helper::faker()->name;
-        $this->data['name'] = \Helper::faker()->name;
-        $this->data['address'] = \Helper::faker()->address; 
-        $this->data['state_id'] = 0;
-        $this->data['type_id'] = 0;
-    }
+    public $id = null;
 
     public function _before(AcceptanceTester $I)
     {
@@ -30,7 +23,6 @@ class CompanyAcceptanceCest
         $I->amOnPage('/company/index');
         $I->canSeeResponseCodeIs(200);
         $I->seeElement('.grid-view');
-        $this->_data();
     }
 
     public function AddFormCanBeSubmittedEmpty(AcceptanceTester $I)
@@ -51,12 +43,17 @@ class CompanyAcceptanceCest
         $I->amOnPage('/company/add');
         $I->seeElement('#company-form');
         $I->amGoingTo('add form with right data');
-        $I->fillField('Company[title]', $this->data['title']);
-        $I->fillField('Company[name]', $this->data['name']);
-        $I->fillField('Company[address]', $this->data['address']);
+        $this->email = Helper::randomMail();
+        $I->fillField('Company[title]', 'Test string');
+        $I->fillField('Company[name]', 'Test string');
+        $I->fillField ('Company[address]','Test string');
+        $I->fillField ('Company[email]',$this->email);
+        $I->selectOption('Company[state_id]', '0');
         $I->click('#company-form-submit');
         $I->canSeeResponseCodeIs(200);
         $I->dontseeElement('#company-form');
+        $I->see('Test String', 'h1');
+        $I->seeElement('.table-bordered');
         $this->id = $I->grabFromCurrentUrl('/[=\/](\d+)/');
     }
 
@@ -65,6 +62,8 @@ class CompanyAcceptanceCest
         $I->amOnPage('/company/' . $this->id);
         $I->amGoingTo('View company details');
         $I->canSeeResponseCodeIs(200);
+        $I->see('Test String', 'h1');
+        $I->seeElement('.table-bordered');
     }
 
     public function UpdateWorks(AcceptanceTester $I)
@@ -73,11 +72,16 @@ class CompanyAcceptanceCest
         $I->seeElement('#company-form');
         $I->amGoingTo('add form with right data');
         
-        $I->fillField('Company[title]', $this->data['title']);
-        $I->fillField('Company[name]', $this->data['name']);
-        $I->fillField('Company[address]', $this->data['address']);
+        $I->fillField('Company[title]', 'Test string');
+        $I->fillField('Company[name]', 'Test string');
+        $I->fillField ('Company[address]','Test string');
+        $I->fillField ('Company[email]',$this->email);
+        $I->selectOption('Company[state_id]', '0');
         $I->click('#company-form-submit');
         $I->canSeeResponseCodeIs(200);
+        $I->dontseeElement('#company-form');
+        $I->see('Test String', 'h1');
+        $I->seeElement('.table-bordered');
     }
 
     public function DeleteWorks(AcceptanceTester $I)
@@ -87,5 +91,4 @@ class CompanyAcceptanceCest
         $I->amOnPage('/company/' . $this->id);
         $I->canSeeResponseCodeIs(404);
     }
-
 }

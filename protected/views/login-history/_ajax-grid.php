@@ -1,8 +1,6 @@
 <?php
 use app\components\TGridView;
 use yii\widgets\Pjax;
-use yii\helpers\Html;
-use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -11,7 +9,7 @@ use app\models\User;
  */
 
 ?>
-<?php Pjax::begin(); ?>
+<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'login-history-pjax-grid']); ?>
     <?php
     
     echo TGridView::widget([
@@ -55,20 +53,7 @@ use app\models\User;
             
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>',
-                'template' => '{rule} {view} {delete}',
-                'buttons' => [
-                    'rule' => function ($url, $model) {
-                        return Html::a('<span class="fa fa-arrow-download"></span>', [
-                            '/security/rule/add-history',
-                            'id' => $model->id
-                        ], [
-                            'title' => 'Rule',
-                            'data-pjax' => '0'
-                        ]);
-                    }
-                ],
-                'visible' => User::isAdmin()
+                'header' => '<a>Actions</a>'
             ]
         ]
     ]);

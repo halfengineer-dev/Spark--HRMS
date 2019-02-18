@@ -17,14 +17,16 @@ use yii\widgets\Pjax;
 <?php
 
 Pjax::begin([
-    'id' => 'login-pjax-grid'
+    "enablePushState" => false,
+    "enableReplaceState" => false,
+    'id' => 'login-history-pjax-grid'
 ]);
 echo TGridView::widget([
     'id' => 'login-history-grid-view',
     'dataProvider' => $dataProvider,
     'filterModel' => $searchModel,
     'tableOptions' => [
-        'class' => 'table table-bordered table-striped'
+        'class' => 'table table-bordered'
     ],
     'columns' => [
         [
@@ -65,20 +67,8 @@ echo TGridView::widget([
         
         [
             'class' => 'app\components\TActionColumn',
-            'header' => '<a>Actions</a>',
-            'template' => '{rule} {view} {delete}',
-            'buttons' => [
-                'rule' => function ($url, $model) {
-                    return Html::a('<span class="fa fa-arrow-download"></span>', [
-                        '/security/rule/add-history',
-                        'id' => $model->id
-                    ], [
-                        'title' => 'Rule',
-                        'data-pjax' => '0'
-                    ]);
-                }
-            ],
-            'visible' => User::isAdmin()
+            'template' => '{view} {delete}',
+            'header' => '<a>Actions</a>'
         ]
     ]
 ]);

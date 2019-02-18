@@ -1,11 +1,8 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -15,8 +12,8 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_feed-grid"])?>
-<?php Pjax::begin(['id'=>'feed-pjax-grid']); ?>
+<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'feed-pjax-grid']); ?>
+<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete"])?>
     <?php
     
     echo TGridView::widget([
@@ -24,26 +21,42 @@ use yii\widgets\Pjax;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
-            'class' => 'table table-bordered table-striped'
+            'class' => 'table table-bordered'
         ],
         'columns' => [
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             [
                 'name' => 'check',
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
             'id',
             'content:html',
-            /* [
-				'attribute' => 'project_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
-				],*/
-            /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },], */
+            /*  [ 
+										'attribute' => 'state_id',
+										'format' => 'raw',
+										'filter' => isset ( $searchModel ) ? $searchModel->getStateOptions () : null,
+										'value' => function ($data) {
+											return $data->getStateBadge ();
+										} 
+								],
+								[ 
+										'attribute' => 'type_id',
+										'filter' => isset ( $searchModel ) ? $searchModel->getTypeOptions () : null,
+										'value' => function ($data) {
+											return $data->getType ();
+										} 
+								],
+								'model_type',
+								'model_id',*/
+								[
+                'attribute' => 'project_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('project_id');
+                }
+            ],
             'created_on:datetime',
-            'updated_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -54,40 +67,48 @@ use yii\widgets\Pjax;
             
             [
                 'class' => 'app\components\TActionColumn',
-                'template' => '{view}{delete}',
                 'header' => '<a>Actions</a>'
-            
             ]
         ]
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_feed-grid').click(function(e) {
+<script>
+
+$('#bulk-delete').click(function(e){
+	
 	e.preventDefault();
 	 var keys = $('#feed-grid-view').yiiGridView('getSelectedRows');
+	 //console.log('keys '+keys);
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
+	 if ( keys != '' ){
 
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['feed/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#feed-pjax-grid'});
-					}
+		 alert("Do you really want to delete these items?");
+		
+		 var url = '<?php echo Url::toRoute(['feed/mass','action'=>'delete']);?>';
+			
+
+	     $.ajax({
+			url  : url,
+			type : "POST",
+			data : {"ids" : keys},
+			success : function( response ){
+				if ( response.status == "OK" ){
+					 $("#error_flash").show();
+					 
+					 $.pjax.reload({container: '#p0'});
+				}else{ 
+					 $("#error_flash").hide();
 				}
-		     });
-		}
-	 } else {
+			}
+	     });
+
+		 
+	 }else{
+		
 		alert('Please select items to delete');
 	 }
+	 
 });
 
 </script>
-

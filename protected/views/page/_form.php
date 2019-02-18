@@ -1,10 +1,7 @@
 <?php
-/**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
-use yii\helpers\Html;
 use app\components\TActiveForm;
+use yii\helpers\Html;
+use app\components\TRichTextEditor;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Page */
@@ -16,35 +13,44 @@ use app\components\TActiveForm;
 <div class="panel-body">
 
     <?php
-				$form = TActiveForm::begin ( [ 
-						//'layout' => 'horizontal',
-						'id' => 'page-form' 
-				] );
-				?>
-	
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'page-form'
+    ]);
+    ?>
 
 
 
-		
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
-	 		
-		
-		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'full' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); //$form->field($model, 'description')->widget(kartik\widgets\Html5Input::className(),[]); ?>
-	 		
+<div class="col-md-8">
 
-		
-		 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 		
-
-		
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-	 		
+		 <?php echo $form->field($model, 'title')->textInput() ?>
 
 
-	   <div class="form-group">
+
+		 <?php
+
+echo $form->field($model, 'description')->widget(TRichTextEditor::class, [
+    'options' => [
+        'rows' => 12
+    ],
+    'preset' => 'full'
+]);
+
+?>
+</div>
+	<div class="col-md-4">
+
+		 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+
+
+
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+</div>
+
+	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'page-form-submit' ,'class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'	=> 'page-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
 

@@ -56,22 +56,22 @@ class Setting extends \app\components\TActiveRecord
                 'value' => [
                     'companyUrl' => [
                         'type' => self::KEY_TYPE_STRING,
-                        'value' => 'https://www.jipanel.com',
+                        'value' => 'https://www.jitalent.com',
                         'required' => true
                     ],
                     'company' => [
                         'type' => self::KEY_TYPE_STRING,
-                        'value' => 'JiPanel Technologies',
+                        'value' => 'jiTalent Technologies',
                         'required' => true
                     ],
                     'companyEmail' => [
                         'type' => self::KEY_TYPE_STRING,
-                        'value' => ' info@jipanel.com',
+                        'value' => 'admin@jitalent.com',
                         'required' => true
                     ],
                     'companyContactEmail' => [
                         'type' => self::KEY_TYPE_STRING,
-                        'value' => 'info@jipanel.com',
+                        'value' => 'admin@jitalent.com',
                         'required' => false
                     ],
                     'companyContactNo' => [
@@ -205,6 +205,10 @@ class Setting extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
+            if (\Yii::$app instanceof yii\console\Application || Yii::$app->user->isGuest)
+                $this->created_by_id = User::find()->select([
+                    'id'
+                ])->scalar();
             if (! isset($this->created_by_id))
                 $this->created_by_id = Yii::$app->user->id;
         } else {}

@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'key',
             'model_type',
             'model_id',
-            'resume_id',
+            'project_id',
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
@@ -57,10 +57,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php  ?>
 
  			<div>
-
-				<div class=" panel ">
-					<div class=" panel-body ">
-						<div class="col-md-8 col-md-offset-2">
 		<?php
 
 echo UserAction::widget([
@@ -69,12 +65,8 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-	</div>
 
-					</div>
-				</div>
-
-			</div>
+		</div>
 
 		</div>
 

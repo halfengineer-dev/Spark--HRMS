@@ -1,33 +1,38 @@
 <?php
-/**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
-/* @var $this yii\web\View */
+use app\components\PageWidget;
 use app\models\Page;
 
-/* $this->params ['breadcrumbs'] [] = $this->title; */
+/* @var $this yii\web\View */
+/*
+ * $this->title = 'About';
+ * $this->params ['breadcrumbs'] [] = $this->title;
+ */
 ?>
-<section class="privacy-section">
-	<div class="container page_content no-bg">
-		<div class="row manage-table background">
-			<div class="col-md-12">
-				<div class="white_bg">
-					<h2 class="title text-center">Terms of Services</h2>
-					<?php //echo PageWidget::widget(['title'=>'Terms and Conditions'])?>
+<section><div id="heading">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="heading-content">
+                                <h1>Terms of services</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div></section>
+<div class="site-about">
+	<div class="container">
+		<div class="row other-wrapper ">
+	<?php echo PageWidget::widget(['title'=>'terms and condition'])?>
 	<?php
 $about = Page::find()->where([
-    'title' => 'Terms of Services'
+    'type_id' => Page::TYPE_TERMS_AND_CONDITION
 ])->one();
 if ($about) {
     echo $about->description;
 } else {
-    echo "Info will be available soon.";
+    echo "Info will soon be available";
 }
 ?>
-				</div>
-
-			</div>
-		</div>
 	</div>
-</section>
+	</div>
+</div>

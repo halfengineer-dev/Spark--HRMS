@@ -12,7 +12,7 @@ use yii\helpers\Url;
  */
 
 ?>
-<?php Pjax::begin(); ?>
+<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'email-queue-pjax-grid']); ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete"])?>
     <?php
     
@@ -21,7 +21,7 @@ use yii\helpers\Url;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
-            'class' => 'table table-bordered table-striped'
+            'class' => 'table table-bordered'
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
@@ -52,7 +52,7 @@ use yii\helpers\Url;
 
             [
                 'class' => 'app\components\TActionColumn',
-                'template' => '{view}{delete}',
+                'template' => '{view} {update} {delete}',
                 'header' => '<a>Actions</a>'
             ]
         ]

@@ -1,13 +1,9 @@
 actor: Tester
 include:
    - protected/modules/emailreader
-   - protected/modules/massmailer
+   - protected/modules/massemailer
+   - protected/modules/contact
    - protected/modules/blog
-   - protected/modules/seo
-   - protected/modules/wiki
-   - protected/modules/support
-   - protected/modules/sociallogin
-   
 paths:
     tests: tests
     log: tests/_output
@@ -16,7 +12,7 @@ paths:
     envs: tests/_envs
 settings:
     bootstrap: _bootstrap.php
-    colors: true
+    colors: false
     memory_limit: 1024M
 extensions:
     enabled:
@@ -27,7 +23,7 @@ modules:
             configFile: 'protected/config/web.php'
             cleanup: false
         Db:
-            dsn: 'mysql:host=localhost;dbname=jiPanel'
+            dsn: 'mysql:host=localhost;dbname=jitalent'
             user: 'root'
             password: ''
             dump: tests/_data/dump.sql

@@ -9,13 +9,11 @@ namespace app\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\ContactForm;
-use app\models\EmailQueue;
 use app\models\User;
 use Yii;
 use yii\filters\AccessControl;
 use yii\web\Response;
-use app\modules\blog\models\Post;
-use yii\data\ActiveDataProvider;
+use app\modules\massemailer\models\EmailQueue;
 
 class SiteController extends TController
 {
@@ -24,67 +22,25 @@ class SiteController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'rules' => [
                     [
                         'actions' => [
                             'index',
+                            'contact',
+                            'about',
                             'error',
                             'demo',
-                            'contact',
-                            'features',
                             'pricing',
-                            'story',
-                            'case',
-                            'technical',
-                            'how'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isUser();
-                        }
-                    ],
-                    [
-                        'actions' => [
                             'privacy',
                             'terms',
-                            'about',
-                            'contact'
+                            'captcha'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '@'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'index'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isManager();
-                        }
-                    ],
-                    [
-                        'actions' => [
-                            'index',
-                            'privacy',
-                            'terms',
-                            'about',
-                            'contact',
-                            'features',
-                            'pricing',
-                            'story',
-                            'case',
-                            'technical',
-                            'how',
-                            'terms',
-                            'thankyou'
-                        ],
-                        'allow' => true,
-                        'roles' => [
+                            '*',
                             '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]
@@ -102,8 +58,7 @@ class SiteController extends TController
             
             'captcha' => [
                 'class' => 'yii\captcha\CaptchaAction',
-                'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null
-            ]
+            ],
         ];
     }
 
@@ -116,32 +71,22 @@ class SiteController extends TController
         ]);
     }
 
-    public function actionIndex($home = 0)
+    public function actionIndex()
     {
-        $this->layout = 'guest-main';
         $this->updateMenuItems();
-        
-        /* this condition is used to check that normal Role_User do not pass to the guest view */
         if (! \Yii::$app->user->isGuest) {
-            if ($home && User::isAdmin()) {
-                return $this->render('index');
-            }
             $this->layout = 'main';
             return $this->redirect('dashboard/index');
+        } else {
+            $this->layout = 'guest-main';
+            return $this->render('index');
         }
-        return $this->render('index');
     }
 
     public function actionContact()
     {
-            
+        
         return $this->render('contact');
-    }
-    
-    public function actionThankyou()
-    {
-        $this->layout = "guest-main";
-        return $this->render('thankyou');
     }
 
     public function actionAbout()
@@ -156,12 +101,6 @@ class SiteController extends TController
         return $this->render('demo');
     }
 
-    public function actionFeatures()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('features');
-    }
-
     public function actionPricing()
     {
         $this->layout = 'guest-main';
@@ -172,41 +111,6 @@ class SiteController extends TController
     {
         $this->layout = 'guest-main';
         return $this->render('privacy');
-    }
-
-    public function actionStory()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('story');
-    }
-
-    public function actionCase()
-    {
-        $this->layout = 'guest-main';
-        $query = User::find();
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        return $this->render('case', [
-            'dataProvider' => $dataProvider
-        ]);
-    }
-
-    public function actionTechnical()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('technical');
-    }
-
-    public function actionHow()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('how');
     }
 
     public function actionTerms()

@@ -1,5 +1,6 @@
 <?php
 use app\components\useraction\UserAction;
+use app\modules\comment\widgets\CommentsWidget;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Log */
@@ -15,16 +16,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel panel-info">
-		<div class="panel-heading">
+	<div class=" panel ">
+
+		<div class="log-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
 
 		</div>
+	</div>
 
-
-
+	<div class=" panel ">
 		<div class=" panel-body ">
     <?php
     
@@ -37,15 +39,15 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             'error',
-            /* 'api:html', */
+            'api:html',
             /*'description:html',*/
-            [
+            /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
-            ],
+            ], */
             'link',
-          /*   [
+            /* [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ], */
@@ -62,7 +64,24 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 
 <?php  echo $model->description;?>
- 			
+
+ 			<div>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
+
+		</div>
+		</div>
 	</div>
+	<div class=" panel ">
+		<div class=" panel-body ">
+
+<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+			</div>
 	</div>
 </div>

@@ -14,21 +14,18 @@ $config = [
     'id' => PROJECT_ID,
     'name' => PROJECT_NAME,
     'basePath' => dirname(__DIR__),
+	'runtimePath' => RUNTIME_PATH,
     'bootstrap' => [
         'log'
     ],
     'vendorPath' => VENDOR_PATH,
-    'aliases' => [
-        '@bower' => '@vendor/bower-asset',
-        '@npm' => '@vendor/npm-asset'
-    ],
     'timeZone' => date_default_timezone_get(),
     'controllerNamespace' => 'app\commands',
     
     'components' => [
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
-            'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/ji-hrm-web-659/' : 'http://jipanel.com/',
+            'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.28/',
             'enablePrettyUrl' => true,
             'showScriptName' => false
         ],
@@ -49,7 +46,11 @@ $config = [
         'mailer' => require (MAILER_CONFIG_FILE_PATH)
     
     ],
-    'params' => $params
+    'params' => $params,
+    'aliases' => [
+        '@bower' => '@vendor/bower-asset',
+        '@npm'   => '@vendor/npm-asset',
+    ]
 ];
 
 if (file_exists(DB_CONFIG_FILE_PATH)) {
@@ -59,7 +60,9 @@ if (file_exists(DB_CONFIG_FILE_PATH)) {
 $config['modules']['backup'] = [
     'class' => 'app\modules\backup\Module'
 ];
-
+if (defined('ENABLE_LDAP')) {
+    $config['components']['ldap'] = @include ('ldap.php');
+}
 $config['modules']['installer'] = [
     'class' => 'app\modules\installer\Module',
     'sqlfile' => [
@@ -77,21 +80,10 @@ $config['modules']['massemailer'] = [
 $config['modules']['emailreader'] = [
     'class' => 'app\modules\emailreader\Module',
     'ruleActionHelper' => 'app\models\User'
-
+    
 ];
 $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'
-];
-
-$config['modules']['support'] = [
-    'class' => 'app\modules\support\Module'
-];
-
-$config['modules']['notification'] = [
-    'class' => 'app\modules\notification\Module'
-];
-$config['modules']['fileshare'] = [
-    'class' => 'app\modules\fileshare\Module'
 ];
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
@@ -100,4 +92,7 @@ $config['modules']['report'] = [
     'class' => 'app\modules\report\Module'
 ];
 
+$config['modules']['help'] = [
+    'class' => 'app\modules\help\Module'
+];
 return $config;

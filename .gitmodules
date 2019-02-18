@@ -1,12 +1,12 @@
 [submodule "protected/components"]
 	path = protected/components
 	url = http://192.168.10.21/yii2/components.git
+[submodule "protected/modules/backup"]
+	path = protected/modules/backup
+	url = http://192.168.10.21/yii2/modules/backup.git
 [submodule "protected/modules/installer"]
 	path = protected/modules/installer
 	url = http://192.168.10.21/yii2/modules/installer.git
-[submodule "protected/modules/backup"]
-	path = protected/modules/backup
-	url = http://192.168.10.21/yii2/modules/backup.git	
 [submodule "protected/modules/sitemap"]
 	path = protected/modules/sitemap
 	url = http://192.168.10.21/yii2/modules/sitemap.git
@@ -31,20 +31,27 @@
 [submodule "protected/modules/wiki"]
 	path = protected/modules/wiki
 	url = http://192.168.10.21/yii2/modules/wiki.git
+[submodule "protected/modules/comment"]
+	path = protected/modules/comment
+	url = http://192.168.10.21/yii2/modules/comment.git
 [submodule "protected/modules/social"]
 	path = protected/modules/social
 	url = http://192.168.10.21/yii2/modules/social.git
 [submodule "protected/modules/shadow"]
 	path = protected/modules/shadow
-	url = http://192.168.10.21/yii2/modules/shadow.git
-[submodule "protected/modules/comment"]
-	path = protected/modules/comment
-	url = http://192.168.10.21/yii2/modules/comment.git
-[submodule "protected/modules/notification"]
-	path = protected/modules/notification
-	url = http://192.168.10.21/yii2/modules/notification.git
+	url = http://192.168.10.21/yii2/modules/shadow.git			
 [submodule "protected/modules/contact"]
 	path = protected/modules/contact
 	url = http://192.168.10.21/yii2/modules/contact.git
-
-
+[submodule "protected/modules/feature"]
+	path = protected/modules/feature
+	url = http://192.168.10.21/yii2/modules/feature.git
+[submodule "protected/modules/help"]
+	path = protected/modules/help
+	url = http://192.168.10.21/yii2/modules/help.git
+[submodule "protected/modules/asset"]
+	path = protected/modules/asset
+	url = http://192.168.10.21/yii2/modules/asset.git
+[submodule "protected/modules/brand"]
+	path = protected/modules/brand
+	url = http://192.168.10.21/yii2/modules/brand.git	

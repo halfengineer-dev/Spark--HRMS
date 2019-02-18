@@ -8,11 +8,6 @@ $this->params['breadcrumbs'][] = $this->title;
 <br>
 <br>
 <br>
-
-<section class="login-section">
-	<div class="container">
-		<div class="card card-container">
-			<h3 id="profile-name" class="profile-name-card">Change Password</h3>
 <?php if (Yii::$app->session->hasFlash('success')): ?>
 <div class="alert alert-success">
     <?php echo Yii::$app->session->getFlash('success')?>
@@ -23,26 +18,51 @@ $this->params['breadcrumbs'][] = $this->title;
     <?php echo Yii::$app->session->getFlash('error')?>
 </div>
 <?php endif; ?>
+<div class="container">
+	<div class="site-changepassword">
 
-			
-<?php if ($show): ?>			
-			<span id="reauth-email" class="reauth-email"></span>
-			<p>Please fill out the following fields to change password :</p>
+
+		<div class="page-head">
+			<h3>
+				<strong> change password </strong>
+			</h3>
+
+
+		</div>
+		<br>
+
+		<p>Please fill out the following fields to change password :</p>
+		<br>
+   
     <?php
+    
     $form = ActiveForm::begin([
         'id' => 'changepassword-form',
         'options' => [
             'class' => 'form-horizontal'
+        ],
+        'fieldConfig' => [
+            'template' => "{label}\n<div class=\"col-lg-3\">
+                        {input}</div>\n<div class=\"col-lg-5\">
+                        {error}</div>",
+            'labelOptions' => [
+                'class' => 'col-lg-2 control-label'
+            ]
         ]
     ]);
     ?>
-	<div class="col-md-12">
-         <?=$form->field ( $model, 'password', [ 'inputOptions' => [ 'placeholder' => '' ] ] )->label ()->passwordInput ()?>
-           <?=$form->field ( $model, 'confirm_password', [ 'inputOptions' => [ 'placeholder' => '' ] ] )->label ()->passwordInput ()?>
-    </div>	
-    <?=Html::submitButton ( 'Change password', [ 'class' => 'btn btn-success btn-block' ] )?>
+				
+				
+         <?=$form->field ( $model, 'password', [ 'inputOptions' => [ 'placeholder' => '' ] ] )->passwordInput ()?>
+          
+      
+        
+       
+        <div class="clearfix">
+			<div class="col-lg-offset-3 col-lg-2">
+                <?=Html::submitButton ( 'Change password', [ 'class' => 'btn btn-primary' ] )?>
+            </div>
+		</div>
     <?php ActiveForm::end(); ?>
-    <?php endif; ?>
 </div>
-	</div>
-</section>
+</div>

@@ -1,17 +1,20 @@
 {
-    "name": "jiPanel",
-    "description": "jiPanel Project",
-    "keywords": ["yii2", "framework"],
-    "homepage": "http://www.jipanel.com/",
-    "type": "project",
-    "license": "BSD-3-Clause",
-    "support": {
-        "issues": "https://github.com/yiisoft/yii2/issues?state=open",
-        "forum": "http://www.yiiframework.com/forum/",
-        "wiki": "http://www.yiiframework.com/wiki/",
-        "irc": "irc://irc.freenode.net/yii",
-        "source": "https://github.com/yiisoft/yii2"
-    },
+	"name" : "ProMIS.ONE",
+	"description" : "Project Management System",
+	"keywords" : [
+		"PMS",
+		"HRIS"
+	],
+	"homepage" : "http://ProMIS.ONE/",
+	"type" : "project",
+	"license" : "BSD-3-Clause",
+	"support" : {
+		"issues" : "https://github.com/yiisoft/yii2/issues?state=open",
+		"forum" : "http://www.yiiframework.com/forum/",
+		"wiki" : "http://www.yiiframework.com/wiki/",
+		"irc" : "irc://irc.freenode.net/yii",
+		"source" : "https://github.com/yiisoft/yii2"
+	},
 	"minimum-stability" : "stable",
 	"require" : {
 		"php" : ">=7.0.0",
@@ -21,34 +24,33 @@
 		"yiisoft/yii2-jui" : "*",
 		"yiisoft/yii2-imagine" : "*",
 		"yiisoft/yii2-authclient" : "*",
-		"2amigos/yii2-ckeditor-widget" : "*",
 		"2amigos/yii2-date-picker-widget" : "*",
 		"2amigos/yii2-date-time-picker-widget" : "*",
 		"miloschuman/yii2-highcharts-widget" : "*",
+		"alexeevdv/yii2-adldap" : "*",
 		"kartik-v/yii2-widget-rating" : "*",
 		"kartik-v/yii2-widget-fileinput" : "*",
 		"kartik-v/yii2-widget-select2" : "@dev",
-		"sunhater/kcfinder" : "dev-master",
-		"iutbay/yii2-kcfinder" : "dev-master",
-		"iutbay/yii2-fontawesome" : "dev-master",
+
 		"himiklab/yii2-sortable-grid-view-widget" : "*",
-		"bryglen/yii2-apns-gcm" : "*",
-		"bryglen/yii2-omnipay" : "*",
 		"kartik-v/yii2-mpdf" : "*",
+		"philippfrenzel/yii2fullcalendar" : "*",
 		"ruskid/yii2-csv-importer" : "dev-master",
 		"perminder-klair/yii2-dropzone" : "dev-master",
 		"phpoffice/phpspreadsheet" : "*",
 		"skeeks/yii2-assets-auto-compress" : "*",
-		"kartik-v/yii2-widget-datepicker" : "@dev",
-		"pheme/yii2-jui-timepicker" : "*"
+ "alexantr/yii2-elfinder": "^1.5",
+        "alexantr/yii2-ckeditor": "^2.2",
+        "yiisoft/yii2-bootstrap4": "^2.0"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
 		"yiisoft/yii2-gii" : "*",
 		"yiisoft/yii2-faker" : "*",
-		"codeception/base" : "^2.2.3",
-		"codeception/verify" : "~0.3.1",
-		"codeception/specify" : "~0.4.3"
+		"codeception/base" : "*",
+		"codeception/verify" : "*",
+		"codeception/specify" : "*",
+                "guzzlehttp/guzzle": ">=4.1.4 <7.0"
 	},
 	"config" : {
 		"process-timeout" : 1800,
@@ -56,29 +58,9 @@
 			"enabled" : false
 		}
 	},
-	"scripts" : {
-		"post-install-cmd" : "yii\\composer\\Installer::postInstall",
-		"post-create-project-cmd" : [
-			"yii\\composer\\Installer::postCreateProject",
-			"yii\\composer\\Installer::postInstall"
-		]
-	},
-	"extra" : {
-		"yii\\composer\\Installer::postCreateProject" : {
-			"setPermission" : [{
-					"runtime" : "0777",
-					"web/assets" : "0777",
-					"yii" : "0755"
-				}
-			]
-		},
-		"yii\\composer\\Installer::postInstall" : {
-			"generateCookieValidationKey" : [
-				"config/web.php"
-			]
-		}
-	},
-	"repositories" : [{
+
+    "repositories": [
+        {
 			"type" : "composer",
 			"url" : "https://asset-packagist.org"
 		}

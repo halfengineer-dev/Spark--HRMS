@@ -28,9 +28,9 @@ class LogController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => [
                     [
@@ -45,21 +45,32 @@ class LogController extends TController
                     ],
                     [
                         'actions' => [
+                            'index',
+                            'view',
+                            'mass',
+                            'clear',
+                            'delete'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
+                        ],
+                    [
+                        'actions' => [
                             'custom-error',
                             'view'
                         ],
                         'allow' => true,
                         'roles' => [
                             '@',
-                            '?',
                             '*'
                         ]
                     ]
-                
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::className(),
+                'class' => \yii\filters\VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -85,19 +96,16 @@ class LogController extends TController
         ]);
     }
 
-    public function actionClear($truncate = false)
+    public function actionClear($truncate = true)
     {
+        $query = Log::find();
+        foreach ($query->each() as $model) {
+            $model->delete();
+        }
         if ($truncate) {
             Log::truncate();
-        } else {
-            $query = Log::find();
-            
-            foreach ($query->batch() as $models) {
-                foreach ($models as $model) {
-                    $model->delete();
-                }
-            }
         }
+        \Yii::$app->session->setFlash('success', 'Done !!!');
         return $this->redirect([
             'index'
         ]);
@@ -105,6 +113,9 @@ class LogController extends TController
 
     public function actionCustomError()
     {
+        if (\Yii::$app->user->isGuest) {
+            $this->layout = "guest-out";
+        }
         $exception = Yii::$app->errorHandler->exception;
         
         if ($exception !== null && $exception->statusCode != 404) {

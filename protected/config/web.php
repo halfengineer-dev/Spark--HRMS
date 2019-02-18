@@ -6,11 +6,13 @@
 $params = require (__DIR__ . '/params.php');
 
 $config = [
-    'id' => PROJECT_NAME,
+     'id' => PROJECT_ID,
     'name' => PROJECT_NAME,
-    'basePath' => dirname(__DIR__),
+    'basePath' => PROTECTED_PATH,
+    'runtimePath' => RUNTIME_PATH,
     'bootstrap' => [
         'log',
+        'session',
         'app\components\TBootstrap'
     ],
     'vendorPath' => VENDOR_PATH,
@@ -58,30 +60,28 @@ $config = [
             'datetimeFormat' => 'php:Y-m-d h:i:s A',
             'dateFormat' => 'php:Y-m-d'
         ],
-        
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
+            
             'rules' => [
                 
+                [
+                    'pattern' => 'sitemap',
+                    'route' => 'sitemap/default/index',
+                    'suffix' => '.xml'
+                ],
                 [
                     'pattern' => 'aboutus',
                     'route' => 'site/about'
                 ],
-                [
-                    'pattern' => 'contactus',
-                    'route' => 'site/contact'
-                ],
-                [
-                    'pattern' => 'faq',
-                    'route' => 'support/faq'
-                ],
-                'image/files/<file>' => 'image/files',
-                '<action:thankyou|privacy|features|copyrights|terms|pricing>' => 'site/<action>',
+                '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
+               // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
+               // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view', 
                 '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
-                '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<controller>/<action>'
-            
+                '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<controller>/<action>',
+                '<action:about|careers|privacy|settings|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
             ]
         ],
         
@@ -89,47 +89,35 @@ $config = [
             'theme' => [
                 'class' => 'app\components\AppTheme',
                 'name' => 'new'
-                                    
-            // 'style'=>'green'
+                // 'style'=>'green'
             ]
         ]
     ],
     'params' => $params,
     
     'modules' => [
-        
+        'api' => [
+            'class' => 'app\modules\api\Api'
+        ],
         'sitemap' => [
             'class' => 'app\modules\sitemap\Module',
-            'models' => [
-                // your models
-                
-                'app\models\Page',
-                // 'app\models\Project',
-                'app\modules\blog\models\Post'
+            'models' => [ // your models
+                              // 'app\models\Post',
+                              // 'app\modules\blog\models\Post'
             ],
             
             'urls' => [
                 
                 [
-                    'loc' => '/',
-                    'priority' => '1.0'
+                    'loc' => '/site/about'
                 ],
+                
                 [
-                    'loc' => 'aboutus'
-                ],
-                [
-                    'loc' => 'terms'
-                ],
-                [
-                    'loc' => 'privacy'
-                ],
-                [
-                    'loc' => 'contactus'
+                    'loc' => '/site/contact'
                 ]
             ],
             'enableGzip' => true
         ]
-    
     ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
@@ -152,7 +140,14 @@ if (file_exists(DB_CONFIG_FILE_PATH)) {
 if (YII_ENV == 'dev') {
     // configuration adjustments for 'dev' environment
     $config['bootstrap'][] = 'debug';
-    $config['modules']['debug'] = 'yii\debug\Module';
+    $config['modules']['debug'] = [
+        'class' => 'yii\debug\Module',
+        'allowedIPs' => [
+            '127.0.0.1',
+            '::1',
+            '192.168.10.0/20'
+        ]
+    ];
     
     $config['modules']['tugii'] = [
         'class' => 'app\modules\tugii\Module'
@@ -160,16 +155,14 @@ if (YII_ENV == 'dev') {
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
     ];
-    $config['components']['errorHandler'] = [
-        'errorAction' => 'log/custom-error'
-    ];
 } else {
-    
     $config['components']['errorHandler'] = [
         'errorAction' => 'log/custom-error'
     ];
 }
-
+if (defined('ENABLE_LDAP')) {
+    $config['components']['ldap'] = @include ('ldap.php');
+}
 $config['modules']['backup'] = [
     'class' => 'app\modules\backup\Module'
 ];
@@ -195,9 +188,6 @@ $config['modules']['blog'] = [
 ];
 $config['modules']['seo'] = [
     'class' => 'app\modules\seo\Module'
-];
-$config['modules']['social'] = [
-    'class' => 'app\modules\social\Module'
 ];
 $config['modules']['shadow'] = [
     'class' => 'app\modules\shadow\Module'
@@ -229,5 +219,11 @@ $config['modules']['poll'] = [
 ];
 $config['modules']['report'] = [
     'class' => 'app\modules\report\Module'
+];
+$config['modules']['feature'] = [
+    'class' => 'app\modules\feature\Module'
+];
+$config['modules']['help'] = [
+    'class' => 'app\modules\help\Module'
 ];
 return $config;

@@ -15,21 +15,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-	  <div class="project-index">
-       <div class=" panel panel-info ">
-         <div class=" panel-heading "><?=  \app\components\PageHeader::widget(); ?> </div>
-
+<div class="user-index">
+<div class="panel">
+<?=  \app\components\PageHeader::widget(); ?>
+</div>
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+    
 
-	
-	
-		
-					<div class="panel-body">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> 
+		<div class="panel panel-body">
+			<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
 		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
-   </div>
-		
 </div>
+	</div>
 </div>
-</div>
-</div>
+

@@ -1,9 +1,9 @@
 <?php
 use app\components\TGridView;
-use yii\helpers\Html;
-use yii\widgets\Pjax;
 use app\models\User;
+use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -18,14 +18,16 @@ use yii\helpers\Url;
 <?php
 
 Pjax::begin([
-    'id' => 'page-pjax-grid'
+    "enablePushState" => false,
+    "enableReplaceState" => false,
+    'id' => 'log-pjax-grid'
 ]);
 echo TGridView::widget([
     'id' => 'log-grid-view',
     'dataProvider' => $dataProvider,
     'filterModel' => $searchModel,
     'tableOptions' => [
-        'class' => 'table table-bordered table-striped'
+        'class' => 'table table-bordered'
     ],
     'columns' => [
         [

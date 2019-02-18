@@ -42,7 +42,7 @@ use app\components\TActiveForm;
 	 		
 
 
-		 <?php /*echo $form->field($model, 'resume_id')->textInput() */ ?>
+		 <?php /*echo $form->field($model, 'project_id')->textInput() */ ?>
 	 		
 
 

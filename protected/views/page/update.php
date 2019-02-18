@@ -1,20 +1,31 @@
 <?php
 
-
 /* @var $this yii\web\View */
-/* @var $model app\models\ProjectInvoice */
+/* @var $model app\models\Page */
 
-/* $this->title = Yii::t('app', 'Update {modelClass}: ', [
- 'modelClass' => 'Project Invoice',
- ]) . ' ' . $model->id; */
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Pages'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
+/*
+ * $this->title = Yii::t('app', 'Update {modelClass}: ', [
+ * 'modelClass' => 'Page',
+ * ]) . ' ' . $model->title;
+ */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Pages'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => $model->title,
+    'url' => [
+        'view',
+        'id' => $model->id
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="wrapper">
 	<div class=" panel ">
-		<div
-			class="project-invoice-update">
+		<div class="page-update">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>

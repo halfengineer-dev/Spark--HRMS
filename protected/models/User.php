@@ -46,22 +46,14 @@
  */
 namespace app\models;
 
-use app\modules\blog\models\Category;
-use app\modules\blog\models\Post;
-use app\modules\comment\models\Comment;
-use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\emailreader\models\EmailAccount;
 use app\modules\emailreader\models\EmailAccountRule;
 use app\modules\emailreader\models\Rule;
-use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\massemailer\models\Campaign;
-use app\modules\support\models\Faq;
-use app\modules\support\models\Ticket;
 use Yii;
-use yii\helpers\Html;
 use yii\web\NotFoundHttpException;
 
-class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
+class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface
 {
 
     public $search;
@@ -87,10 +79,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     const TYPE_ON = 0;
 
     const TYPE_OFF = 1;
-
-    const EMAIL_NOT_VERIFIED = 0;
-
-    const EMAIL_VERIFIED = 1;
 
     public $confirm_password;
 
@@ -241,7 +229,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getEmailAccounts()
     {
-        return $this->hasMany(EmailAccount::className(), [
+        return $this->hasMany(EmailAccount::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -252,7 +240,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getEmailAccountRules()
     {
-        return $this->hasMany(EmailAccountRule::className(), [
+        return $this->hasMany(EmailAccountRule::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -263,7 +251,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getLoginHistories()
     {
-        return $this->hasMany(LoginHistory::className(), [
+        return $this->hasMany(LoginHistory::class, [
             'user_id' => 'id'
         ]);
     }
@@ -274,7 +262,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPages()
     {
-        return $this->hasMany(Page::className(), [
+        return $this->hasMany(Page::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -285,7 +273,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getRules()
     {
-        return $this->hasMany(Rule::className(), [
+        return $this->hasMany(Rule::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -294,10 +282,45 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getTemplates()
+    {
+        return $this->hasMany(Template::class, [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    public function getProjects()
+    {
+        return $this->hasMany(Project::class, [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    public function getInterviews()
+    {
+        return $this->hasMany(Interview::class, [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    public function getFeedbacks()
+    {
+        return $this->hasMany(Feedback::class, [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    public function getOfferLetters()
+    {
+        return $this->hasMany(OfferLetter::class, [
+            'created_by_id' => 'id'
+        ]);
+    }
+
     public function getCompanies()
     {
-        return $this->hasMany(Company::className(), [
-            'created_by_id' => 'id'
+        return $this->hasMany(Company::class, [
+            'create_user_id' => 'id'
         ]);
     }
 
@@ -314,7 +337,26 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'LoginHistory',
             'id'
         ];
-        
+        $relations['created_by_id'] = [
+            'Projects',
+            'Project',
+            'id'
+        ];
+        $relations['created_by_id'] = [
+            'Interviews',
+            'Interview',
+            'id'
+        ];
+        $relations['created_by_id'] = [
+            'Feedbacks',
+            'Feedback',
+            'id'
+        ];
+        $relations['created_by_id'] = [
+            'OfferLetters',
+            'OfferLetter',
+            'id'
+        ];
         return $relations;
     }
 
@@ -324,78 +366,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $relations;
     }
 
-    public function getLoginUrl()
-    {
-        return Yii::$app->urlManager->createAbsoluteUrl([
-            'user/login'
-        ]);
-    }
-
-    public function getVerified()
-    {
-        return Yii::$app->urlManager->createAbsoluteUrl([
-            'user/confirm-email',
-            'id' => $this->activation_key
-        ]);
-    }
-
-    public function sendVerificationMailtoUser()
-    {
-        $sub = "Welcome! Your new account is ready at " . \Yii::$app->name;
-        EmailQueue::add([
-            'model' => $this,
-            'from' => \Yii::$app->params['adminEmail'],
-            'to' => $this->email,
-            'subject' => $sub,
-            'html' => \Yii::$app->mailer->render('verification', [
-                'user' => $this
-            ])
-        ], true);
-    }
-
     public function sendRegistrationMailtoAdmin()
     {
-        $sub = 'New user registered';
-        $content = Html::a($this, \Yii::$app->urlManager->createAbsoluteUrl([
-            '/user/view',
-            'id' => $this->id
-        ]));
-        
+        $sub = 'New User Registerd Successfully';
+        $from = $this->email;
         EmailQueue::sendEmailToAdmins([
-            'from' => $this->email,
+            'from' => $from,
             'subject' => $sub,
-            'viewArgs' => [
-                'content' => $content
-            ]
-        ], true);
-    }
-
-    public function sendPasswordResetEmail()
-    {
-        EmailQueue::add([
-            'to' => $this->email,
-            'from' => \Yii::$app->params['adminEmail'],
-            'subject' => "Recover Your Account at: " . \Yii::$app->name,
-            'view' => 'passwordResetToken',
+            'view' => 'newUser',
             'viewArgs' => [
                 'user' => $this
-            ]
-        ], true);
-    }
-
-    public function sendRegistrationPasswordMailtoUser($model)
-    {
-        $email = $model->email;
-        $view = 'sendPassword';
-        $sub = "Welcome! Your new account is ready " . \Yii::$app->params['company'];
-        EmailQueue::add([
-            'to' => $email,
-            'from' => \Yii::$app->params['adminEmail'],
-            'subject' => $sub,
-            'view' => 'sendPassword',
-            'viewArgs' => [
-                'user' => $model,
-                'pass' => $model->password
             
             ]
         ], true);
@@ -403,13 +383,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function beforeDelete()
     {
-        if ($this->id == \Yii::$app->user->id)
-            return false;
-        
-        Comment::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Page::deleteRelatedAll([
+        Template::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
         LoginHistory::deleteRelatedAll([
@@ -424,66 +398,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         Rule::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
-        Feed::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
         Project::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
-        ProjectInvoice::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        ProjectMilestone::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        ProjectPlatform::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        ProjectRole::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        ProjectSkill::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        ProjectStatus::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        ProjectTeam::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        ProjectType::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Skill::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        SkillType::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Task::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        TaskType::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        ProjectInvitation::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Message::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Category::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Post::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Ticket::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Faq::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
+        \app\modules\massemailer\Module::beforeDelete($this->id);
+        \app\modules\emailreader\Module::beforeDelete($this->id);
+        \app\modules\legal\Module::beforeDelete($this->id);
+        \app\modules\training\Module::beforeDelete($this->id);
+        //\app\modules\calling\Module::beforeDelete($this->id);
         return parent::beforeDelete();
     }
 
@@ -569,14 +491,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'on' => 'changepassword'
             ],
             [
-                [
-                    'newPassword'
-                ],
-                'string',
-                'min' => 8,
-                'on' => 'changepassword'
-            ],
-            [
                 'confirm_password',
                 'compare',
                 'compareAttribute' => 'newPassword',
@@ -584,6 +498,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'on' => [
                     'changepassword'
                 ]
+            ],
+            [
+                'newPassword',
+                'app\components\TPasswordValidator'
             ],
             [
                 [
@@ -608,13 +526,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'password',
                 'app\components\TPasswordValidator'
             ],
-            [
-                [
-                    'password'
-                ],
-                'required',
-                'on' => 'resetpassword'
-            ],
+            
             [
                 [
                     'full_name'
@@ -622,13 +534,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'match',
                 'pattern' => '/^[a-zA-Z ]*$/'
             ],
-            [
-                [
-                    'full_name'
-                ],
-                'filter',
-                'filter' => 'ucwords'
-            ],
+            
             [
                 
                 'email',
@@ -1044,114 +950,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return \yii::$app->response->sendFile($image_path, $user->profile_file);
     }
 
-    public function isProjectUser($project_id)
-    {
-        $model = ProjectTeam::find()->where([
-            'user_id' => $this->id,
-            'project_id' => $project_id
-        ])->one();
-        if (! empty($model)) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public static function getUserById($id)
-    {
-        $user = User::find()->where([
-            'id' => $id
-        ]);
-        return $user;
-    }
-
-    public static function getEmails($states, $types)
-    {}
-
-    public static function checkExt($file)
-    {}
-
-    public static function getExtUrlBase()
-    {}
-
-    public static function handleAction($rule, $data)
-    {}
-
-    public static function findByEmail($email)
-    {
-        return static::findOne([
-            'email' => $email
-        ]);
-    }
-
     public function isActive()
     {
         return ($this->state_id == User::STATE_ACTIVE);
     }
-
-    public function getTasks()
-    {
-        return $this->hasMany(Task::className(), [
-            'assign_to_id' => 'id'
-        ]);
-    }
-
-    public function getProjectPlatforms()
-    {
-        return $this->hasMany(ProjectPlatform::className(), [
-            'project_id' => 'id'
-        ]);
-    }
-
-    public function getProjectSkills()
-    {
-        return $this->hasMany(ProjectSkill::className(), [
-            'project_id' => 'id'
-        ]);
-    }
-
-    public function getProjectStatuses()
-    {
-        return $this->hasMany(ProjectStatus::className(), [
-            'project_id' => 'id'
-        ]);
-    }
-
-    public function getUserFiles()
-    {
-        return $this->hasMany(File::className(), [
-            'created_by_id' => 'id'
-        ]);
-    }
-
-    public function getTickets()
-    {
-        return $this->hasMany(Ticket::className(), [
-            'created_by_id' => 'id'
-        ]);
-    }
-
-    public function getInvitations()
-    {
-        return $this->hasMany(ProjectInvitation::className(), [
-            'id' => 'id'
-        ]);
-    }
-
-    public function getProjects()
-    {
-        return $this->hasMany(Project::className(), [
-            'id' => 'id'
-        ]);
-    }
-
-    public function getMessages()
-    {
-        return $this->hasMany(Message::className(), [
-            'created_by_id' => 'id'
-        ]);
-    }
-
     public function getFeeds()
     {
         return $this->hasMany(Feed::className(), [
@@ -1167,25 +969,30 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'model_type' => self::className()
         ]);
     }
-
-    public function assignTaskMail($sub)
+    public function sendRegistrationMailtoUser()
     {
+        
+        $view = 'sendPassword';
+        $sub = "Welcome! You new account is ready " . \Yii::$app->name;
+        
+        
         EmailQueue::add([
-            'model' => $this,
-            'from' => \Yii::$app->user->identity->email,
             'to' => $this->email,
             'subject' => $sub,
-            'html' => \Yii::$app->controller->renderPartial('../../mail/taskstatus', [
-                'model' => $this
-            ])
-        
+            'view' => $view,
+            'viewArgs' => [
+                'user' => $this,
+            
+                'pass' => $this->password
+                
+            ]
         ], true);
     }
 
-    public function getSecurityRules()
+    public function getLoginUrl()
     {
-        return $this->hasMany(\app\modules\security\models\Rule::className(), [
-            'user_id' => 'id'
+        return Yii::$app->urlManager->createAbsoluteUrl([
+            'user/login'
         ]);
     }
 }

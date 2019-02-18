@@ -4,16 +4,16 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $user common\models\User */
 $module = Yii::$app->getModule('massemailer');
-$confirmLink = $module->emailImportHelper::getExtUrlBase() . 'candidate/confirm-offer/' . $model->id;
-$rescheuleLink = $module->emailImportHelper::getExtUrlBase() . 'candidate/reject-offer/' . $model->id;
-$pdf = $module->emailImportHelper::getExtUrlBase() . 'candidate/export-pdf/' . $model->id;
+$confirmLink = $module->emailImportHelper::getExtUrlBase() .'candidate/confirm-offer/' . $model->id;
+$rescheuleLink = $module->emailImportHelper::getExtUrlBase() .'candidate/reject-offer/' . $model->id;
+$pdf = $module->emailImportHelper::getExtUrlBase() .'candidate/export-pdf/' . $model->id;
 ?>
 <?= $this->render ( 'header.php' );?>
 <tr>
 	<td align="left"
 		style="font-family: Lato, sans-serif; padding-top: 30px; padding-bottom: 0; color: #333333;"><h3
 			style="margin: 0; font-weight: 500; font-size: 19px;">
-			Dear <b><?php echo  Html::encode($model->resume->full_name) ?></b>,
+			Dear <b><?php echo  Html::encode($model->Project->full_name) ?></b>,
 		</h3></td>
 </tr>
 <br>
@@ -48,7 +48,7 @@ $pdf = $module->emailImportHelper::getExtUrlBase() . 'candidate/export-pdf/' . $
 			<li>Relieving letter / Experience letter from last employer, if
 				applicable.</li>
 			<li>4 passport size latest colored photograph.</li>
-			<li>One copy of profile / resume / CV.</li>
+			<li>One copy of profile / Project / CV.</li>
 			<li>2 identity proofs – one personal with photo on it & one address
 				proof [Passport, Aadhar card, pan Card, driving incense etc.]</li>
 			<li>Pan card - If Pan Card not Available please provide- Proof of

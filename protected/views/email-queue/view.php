@@ -20,8 +20,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="email-queue-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
-
-
 		</div>
 	</div>
 
@@ -41,18 +39,21 @@ $this->params['breadcrumbs'][] = (string) $model;
             'subject',
             'from_email:email',
             'to_email:email',
+            'date_sent:datetime',
             'date_published:datetime',
             'last_attempt:datetime',
-            'date_sent:datetime',
             'attempts',
-            // 'model_id',
+           /*  [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'value' => $model->getStateBadge()
+            ], */
+            'model_id',
             'model_type'
         ]
     ])?>
-<div class=" panel ">
-					<div class=" panel-body ">
-						<div class="col-md-8 col-md-offset-2">
-		<?php
+
+<?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -60,12 +61,8 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-	</div>
 
-					</div>
-				</div>
-
-			</div>
+		</div>
 
 		</div>
 	</div>
@@ -74,7 +71,21 @@ echo UserAction::widget([
 		<div class=" panel-body ">
 
 			<iframe src="<?php echo $model->getUrl('show')?>" width="80%"
-				height="500px" frameborder="0"></iframe>
+				height="500px" ></iframe>
+		</div>
+
+	</div>
+		<div class=" panel ">
+		<div class=" panel-body ">
+			<div class="project-panel">
+
+<?php
+$this->context->startPanel();
+$this->context->addPanel('Emails', 'toEmails', 'EmailQueue', $model);
+$this->context->endPanel();
+?>
+</div>
+
 		</div>
 
 	</div>

@@ -3,7 +3,6 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-use app\models\User;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
@@ -11,24 +10,25 @@ use yii\helpers\Html;
 
 $Link = $user->getLoginUrl();
 ?>
+<?= $this->render ( 'header.php' );?>
 <div class="password-reset">
-	<p>Hello <?php echo  Html::encode($user->full_name) ?>,</p> Your credentials for Login into site of <?php echo Yii::$app->name ?> is
-<p>
+	<p>Hello <?php echo  Html::encode($user->full_name) ?>,</p>
+	<p>
 	Thank you for registering with <?php echo Yii::$app->name ?>.
 	Your login Credentials are
 	<br>
 	Email: <?php echo $user->email;?>
 	<br>
 	<?php
-			$password = Yii::$app->security->generateRandomString(8);
-
-			$user->setPassword($password, $password);
-			$user->save();
-			echo 'Password:-'.$password;?>
+echo 'Password: ' . $pass;
+?>
 	<br>
 	
-
-    <p>Follow the link :</p>
+	
+	<p>Follow the link :</p>
 
 	<p><?= Html::a(Html::encode($Link), $Link) ?></p>
 </div>
+<?= $this->render ( 'footer.php' );?>
+
+

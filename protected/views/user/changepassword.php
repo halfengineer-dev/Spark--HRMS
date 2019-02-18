@@ -13,11 +13,9 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 ?>
 
 <div class="wrapper">
-	<div class="panel panel-info">
-		<div class="panel-heading"> Please fill out the following fields to
-			change password </div>
-			
-			<div class="panel-body">
+	<div class="panel clearfix">
+		<header class="panel-heading"> Please fill out the following fields to
+			change password</header>
 		<div class="col-md-6 col-md-offset-3">
 
 			<div class="site-changepassword">
@@ -31,15 +29,15 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
     $form = ActiveForm::begin([
         'id' => 'changepassword-form',
         'enableAjaxValidation' => true,
-       /*  'options' => [
+        'options' => [
             'class' => 'form-horizontal'
-        ], */
+        ],
         'fieldConfig' => [
-            'template' => "{label}\n<div class=\"col-lg-7\">
+            'template' => "{label}\n<div class=\"col-lg-8\">
                         {input}</div>\n<div class=\"col-md-6 col-md-offset-4\">
                         {error}</div>",
             'labelOptions' => [
-                'class' => 'col-lg-12 control-label'
+                'class' => 'col-lg-4 control-label'
             ]
         ]
     
@@ -56,7 +54,7 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
         <?=$form->field ( $model, 'confirm_password', [ 'inputOptions' => [ 'placeholder' => '' ] ] )->label ()->passwordInput ()?>
        
         <div class="form-group">
-					<div class="col-md-6 col-md-offset-2">
+					<div class="col-md-6 col-md-offset-4">
 					      <?=Html::submitButton ( 'Change password', [ 'class' => 'btn btn-success tickt-btn','name' => 'changepassword-button' ] )?>
                 
             </div>
@@ -67,5 +65,4 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 
 		</div>
 	</div>
-</div>
 </div>

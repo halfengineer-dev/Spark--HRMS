@@ -16,7 +16,7 @@ class ResetPasswordForm extends Model {
 	
 	/**
 	 *
-	 * @var \app\models\User
+	 * @var \common\models\User
 	 */
 	private $_user;
 	

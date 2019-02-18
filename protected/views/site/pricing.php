@@ -1,27 +1,41 @@
 <?php
 use yii\helpers\Url;
 ?>
+
+<section><div id="heading">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="heading-content">
+                                <h1>Pricing</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div></section>
 <!-- ******PRICE PLAN****** -->
 <section id="price-plan" class="price-plan section">
 	<div class="container text-center">
-		<h1 class="title">Find a plan that’s right for you. </h1>
-		<p class="intro">jiPanel is a project management portal for today's complex workplace, especially for organizations.</p>
+		<h2 class="title">Find a plan that’s right for you..</h2>
+		<!-- <p class="intro">Our platform combines a robust suit of email and SMS
+			messaging services within a single, user-friendly solution. Happy
+			Sending!</p> -->
 		<div class="price-cols row">
 			<div class="item col-md-4 col-sm-4 col-xs-12">
-				<h3 class="heading">(Basic)</h3>
+				<h3 class="heading">Basic</h3>
 				<div class="content">
 					<p class="price-figure">
-						<span class="currency">$</span><span class="number">0</span><span
+						<span class="currency">$</span><span class="number">5</span><span
 							class="unit">/month</span>
 					</p>
 					<ul class="list-unstyled feature-list">
 						<li>1 user</li>
-						<li>1 GB storage</li>
+						<li>10 GB storage</li>
 						<li>Email support</li>
-						<li>Free update</li>
+						<li>Free updates</li>
 					</ul>
-					<a class="btn btn-success" href="<?=Url::to(['#']);?>">LEARN
-						MORE </a>
+					<!-- <a class="btn btn-cta btn-cta-primary" href="#">LEARN
+						MORE </a> -->
 				</div>
 				<!--//content-->
 			</div>
@@ -29,7 +43,7 @@ use yii\helpers\Url;
 
 			<div class="item col-md-4 col-sm-4 col-xs-12">
 				<h3 class="heading">
-					(Plus)
+					Plus <span class="label label-custom">Popular</span>
 				</h3>
 				<div class="content">
 					<p class="price-figure">
@@ -40,30 +54,30 @@ use yii\helpers\Url;
 						<li>10 users</li>
 						<li>30 GB storage</li>
 						<li>Email priority support</li>
-						<li>Free update</li>
+						<li>Free updates</li>
 					</ul>
-					<a class="btn btn-success" href="<?=Url::to(['#']);?>">LEARN
-						MORE</a>
+					<!-- <a class="btn btn-cta btn-cta-primary" href="#">LEARN
+						MORE</a> -->
 				</div>
 				<!--//content-->
 			</div>
 			<!--//item-->
 
 			<div class="item col-md-4 col-sm-4 col-xs-12">
-				<h3 class="heading">(Premium)</h3>
+				<h3 class="heading">Premium</h3>
 				<div class="content">
 					<p class="price-figure">
-						<span class="currency">$</span><span class="number">50</span><span
+						<span class="currency">$</span><span class="number">25</span><span
 							class="unit">/month</span>
 					</p>
 					<ul class="list-unstyled feature-list">
-						<li>Unlimited user</li>
+						<li>Unlimited users</li>
 						<li>100 GB storage</li>
 						<li>24/7 support</li>
-						<li>Free update</li>
+						<li>Free updates</li>
 					</ul>
-					<a class="btn btn-success" href="<?=Url::to(['#']);?>">LEARN
-						MORE </a>
+					<!-- <a class="btn btn-cta btn-cta-primary" href="#">LEARN
+						MORE </a> -->
 				</div>
 				<!--//content-->
 			</div>
@@ -74,3 +88,9 @@ use yii\helpers\Url;
 	<!--//container-->
 </section>
 <!--//price-plan-->
+
+
+
+
+
+

@@ -9,7 +9,7 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(); ?>
+<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'log-pjax-grid']); ?>
     <?php
     
     echo TGridView::widget([
@@ -35,13 +35,13 @@ use yii\widgets\Pjax;
                 }
             ],
             'link',
-            [
+            /* [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ],
+            ], */
             'created_on:datetime',
             
             [

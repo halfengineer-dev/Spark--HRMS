@@ -10,75 +10,23 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 -- -------------------------------------------
 
 -- -------------------------------------------
--- TABLE `tbl_comment`
+-- TABLE `tbl_company`
 -- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_comment`;
-CREATE TABLE IF NOT EXISTS `tbl_comment` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `comment` text COLLATE utf8_unicode_ci,
-  `model_type` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `model_id` int(11) NOT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `type_id` int(11) NOT NULL DEFAULT '0',
-  `created_on` datetime DEFAULT NULL,
-  `created_by_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_comment_created_by_id` (`created_by_id`),
-  CONSTRAINT `fk_comment_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
--- -------------------------------------------
--- TABLE `tbl_notice`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_notice`;
-CREATE TABLE IF NOT EXISTS `tbl_notice` (
+DROP TABLE IF EXISTS `tbl_company`;
+CREATE TABLE IF NOT EXISTS `tbl_company` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `content` text COLLATE utf8_unicode_ci,
-  `model_type` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `model_id` int(11) NOT NULL,
+  `name` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `logo_file` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `address` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `email` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `contact` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `url` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
-  `created_on` datetime DEFAULT NULL,
-  `created_by_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_notice_created_by` (`created_by_id`),
-  CONSTRAINT `fk_notice_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
--- -------------------------------------------
--- TABLE `tbl_country`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_country`;
-CREATE TABLE IF NOT EXISTS `tbl_country` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) NOT NULL,
-  `lat` varchar(255) NOT NULL,
-  `lng` varchar(255) NOT NULL,
-  `currency` varchar(255) DEFAULT NULL,
-  `state_id` int(11) DEFAULT '0',
-  `type_id` int(11) DEFAULT '0',
+  `create_user_id` int(11) DEFAULT NULL,
+  `create_time` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8;
-
-
--- -------------------------------------------
--- TABLE `tbl_currency`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_currency`;
-CREATE TABLE IF NOT EXISTS `tbl_currency` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(16) COLLATE utf8_unicode_ci NOT NULL,
-  `symbol` varchar(8) COLLATE utf8_unicode_ci NOT NULL,
-  `ex_rate` float NOT NULL DEFAULT '1',
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `type_id` int(11) NOT NULL DEFAULT '0',
-  `created_on` datetime DEFAULT NULL,
-  `updated_on` datetime DEFAULT NULL,
-  `created_by_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_currency_created_by_id` (`created_by_id`),
-  CONSTRAINT `fk_currency_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -116,10 +64,14 @@ CREATE TABLE IF NOT EXISTS `tbl_feed` (
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
-  `updated_on` datetime DEFAULT NULL,
   `created_by_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+  PRIMARY KEY (`id`),
+  KEY `fk_feed_created_by_id` (`created_by_id`),
+  KEY `fk_feed_project_id` (`project_id`),
+  CONSTRAINT `fk_feed_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_feed_rproject_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_project` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
 
 -- -------------------------------------------
 -- TABLE `tbl_file`
@@ -137,7 +89,7 @@ CREATE TABLE IF NOT EXISTS `tbl_file` (
   `create_time` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_log`
@@ -153,7 +105,7 @@ CREATE TABLE IF NOT EXISTS `tbl_log` (
   `type_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_login_history`
@@ -170,9 +122,27 @@ CREATE TABLE IF NOT EXISTS `tbl_login_history` (
   `code` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
+-- TABLE `tbl_notice`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_notice`;
+CREATE TABLE IF NOT EXISTS `tbl_notice` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `content` text COLLATE utf8_unicode_ci,
+  `model_type` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `model_id` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_notice_created_by` (`created_by_id`),
+  CONSTRAINT `fk_notice_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
 -- TABLE `tbl_page`
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_page`;
@@ -192,6 +162,24 @@ CREATE TABLE IF NOT EXISTS `tbl_page` (
 
 
 -- -------------------------------------------
+-- TABLE `tbl_calendar`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_calendar`;
+CREATE TABLE IF NOT EXISTS `tbl_calendar` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `day_time` datetime NOT NULL,
+  `event` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `model_type` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `model_id` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_calendar_created_by_id` (`created_by_id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+
 -- TABLE `tbl_setting`
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_setting`;
@@ -202,7 +190,7 @@ CREATE TABLE IF NOT EXISTS `tbl_setting` (
   `value` longtext DEFAULT NULL,
   `type_id` varchar(255) NOT NULL DEFAULT '0',
   `state_id` int(11) DEFAULT '0',
-  `created_by_id` int(11) DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
    PRIMARY KEY (`id`)
  ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
@@ -227,9 +215,8 @@ CREATE TABLE IF NOT EXISTS `tbl_user` (
   `country` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `zipcode` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `language` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `email_verified` tinyint(1) NOT NULL DEFAULT '0',
   `profile_file` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `tos` tinyint(1) DEFAULT NULL,
+  `tos` int(11) DEFAULT NULL,
   `role_id` int(11) NOT NULL,
   `state_id` int(11) NOT NULL,
   `type_id` int(11) DEFAULT '0',
@@ -245,47 +232,8 @@ CREATE TABLE IF NOT EXISTS `tbl_user` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
--- -------------------------------------------
--- TABLE `tbl_user_like`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_user_like`;
-CREATE TABLE IF NOT EXISTS `tbl_user_like` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `model_type` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `model_id` int(11) NOT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `create_time` datetime DEFAULT NULL,
-  `create_user_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_like_create_user` (`create_user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
--- -------------------------------------------
--- TABLE `tbl_user_rating`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_user_rating`;
-CREATE TABLE IF NOT EXISTS `tbl_user_rating` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `model_type` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `model_id` int(11) NOT NULL,
-  `points` int(11) NOT NULL DEFAULT '0',
-  `create_time` datetime DEFAULT NULL,
-  `user_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_user_rating_user` (`user_id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
--- -------------------------------------------
--- TABLE `tbl_user_role`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_user_role`;
-CREATE TABLE IF NOT EXISTS `tbl_user_role` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `description` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `rank_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

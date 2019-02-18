@@ -7,8 +7,11 @@
 namespace app\commands;
 
 use app\components\Settings;
-use app\models\EmailQueue;
+use app\models\Interview;
+use app\models\OfferLetter;
 use app\modules\backup\helpers\MysqlBackup;
+use app\modules\massemailer\models\EmailQueue;
+use Yii;
 use yii\console\Controller;
 use yii\helpers\FileHelper;
 
@@ -21,47 +24,6 @@ class TimerController extends Controller
     {
         echo $string . PHP_EOL;
     }
- 
-
-    public function actionClean()
-    {
-        $tables = [
-            'tbl_comment',
-            'tbl_emailreader_email',
-            'tbl_file',
-            'tbl_project',
-            'tbl_task',
-            'tbl_project_milestone',
-            'tbl_project_platform',
-            'tbl_project_team',
-            'tbl_project_invitation',
-            'tbl_project_invoice',
-            'tbl_project_status',
-            
-            'tbl_shadow',
-            'tbl_email_queue',
-            'tbl_log',
-            'tbl_login_history',
-            'tbl_notice',
-            'tbl_message',
-            'tbl_feed'
-        ];
-        \Yii::$app->db->createCommand()
-            ->checkIntegrity(false)
-            ->execute();
-        
-        foreach ($tables as $table) {
-            echo "Cleaning " . $table . PHP_EOL;
-            \Yii::$app->db->createCommand()
-                ->truncateTable($table)
-                ->execute();
-        }
-        \Yii::$app->db->createCommand()
-            ->checkIntegrity(true)
-            ->execute();
-        
-        FileHelper::removeDirectory(UPLOAD_PATH);
-    }
     public function actionEmail()
     {
         $mails = EmailQueue::findActive(\app\models\EmailQueue::STATE_PENDING)->limit(50)
@@ -72,6 +34,79 @@ class TimerController extends Controller
         }
         return true;
     }
+    public function actionExpire()
+    {
+        $interview = Interview::find()->where([
+            'in',
+            'state_id',
+            [
+                Interview::STATE_SCHEDULED,
+                Interview::STATE_CONFIRMED
+            ]
+        ])->andFilterWhere([
+            '<=',
+            'when',
+            date('Y-m-d')
+        ]);
+        
+        foreach ($interview->each() as $interview) {
+            $interview->state_id = Interview::STATE_EXPIRED;
+            $interview->save();
+        }
+        
+        return true;
+    }
+
+    public function actionTodayinterview()
+    {
+        $query = Interview::find()->where([
+            'in',
+            'state_id',
+            [
+                Interview::STATE_SCHEDULED,
+                Interview::STATE_CONFIRMED
+            ]
+        ])
+            ->andFilterWhere([
+            '=',
+            'DATE(`when`)',
+            date('Y-m-d')
+        ])
+            ->all();
+        $offers = OfferLetter::find()->where([
+            'in',
+            'state_id',
+            [
+                OfferLetter::STATE_ACCEPTED
+            ]
+        ])
+            ->andFilterWhere([
+            '=',
+            'DATE(`joining_date`)',
+            date('Y-m-d')
+        ])
+            ->all();
+        
+        /*
+         * $html = $this->renderPartial('//interview/_email', [
+         *
+         * 'model' => $query,
+         * 'offers' => $offers
+         * ]);
+         */
+        $html = Yii::$app->view->renderFile('@app/mail/jihrm-schedule.php', [
+            'model' => $query,
+            'offers' => $offers
+        ]);
+        
+        EmailQueue::add([
+            'from'=> 'hr@toxsl.com',
+            'to' => 'hr@toxsltech.com',
+            'subject' => 'TMS Schedule',
+            'html' => $html
+        ]);
+    }
+
     public function actionBackup()
     {
         $sql = new MysqlBackup();

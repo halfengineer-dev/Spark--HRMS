@@ -41,15 +41,8 @@ use yii\widgets\Pjax;
             'size:shortSize',
             'key',
             'model_type',
-            [
-                'attribute' => 'model_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getModel()->linkify();
-                }
-            ],
-                
-            /* 'resume_id',*/
+            'model_id',
+            /* 'project_id',*/
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -68,7 +61,7 @@ use yii\widgets\Pjax;
             
             [
                 'class' => 'app\components\TActionColumn',
-                'template' => '{view}{update}{delete}',
+                'template' => '{view}{delete}',
                 'header' => '<a>Actions</a>'
             ]
         ]
