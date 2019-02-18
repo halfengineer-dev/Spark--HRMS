@@ -111,9 +111,7 @@ if (method_exists($this->context, 'renderNav')) {
 
 				<!--logo and logo icon start-->
 				<div class="logo theme-logo-bg hidden-xs hidden-sm">
-					<a href="<?= Url::home();?>"> <img
-						src="<?= $this->theme->getUrl('img/logo.png');?>" width="130px"
-						alt="<?= Yii::$app->name ?>">
+					<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3>
 					</a>
 				</div>
 
