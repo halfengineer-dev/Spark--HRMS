@@ -1,0 +1,85 @@
+<?php
+
+use app\components\TGridView;
+use yii\helpers\Html;
+use yii\helpers\Url;
+
+use app\models\User;
+
+use yii\grid\GridView;
+use yii\widgets\Pjax;
+/**
+ * @var yii\web\View $this
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var app\modules\employee\models\search\Attributes $searchModel
+ */
+
+?>
+<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_attributes-grid"])?>
+<?php Pjax::begin(['id'=>'attributes-pjax-grid']); ?>
+    <?php echo TGridView::widget([
+    	'id' => 'attributes-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'tableOptions'=>['class'=>'table table-bordered'],
+        'columns' => [
+           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+           [ 
+								'name' => 'check',
+								'class' => 'yii\grid\CheckboxColumn',
+								'visible' => User::isAdmin () 
+						],
+
+            'id',
+            /* 'activities',*/
+            /* 'hobbies',*/
+            /* 'intrests',*/
+            'positive_strenghts',
+            'negative_strengths',
+            'achivements',
+            /* 'goal_in_life',*/
+            /* 'create_time:datetime',*/
+            [
+				'attribute' => 'created_by_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
+				],
+            [
+				'attribute' => 'employee_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('employee_id');  },
+				],
+
+            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
+        ],
+    ]); ?>
+<?php Pjax::end(); ?>
+<script> 
+$('#bulk_delete_attributes-grid').click(function(e) {
+	e.preventDefault();
+	 var keys = $('#attributes-grid-view').yiiGridView('getSelectedRows');
+
+	 if ( keys != '' ) {
+		var ok = confirm("Do you really want to delete these items?");
+
+		if( ok ) {
+			$.ajax({
+				url  : '<?php echo Url::toRoute(['attributes/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
+				type : "POST",
+				data : {
+					ids : keys,
+				},
+				success : function( response ) {
+					if ( response.status == "OK" ) {
+						 $.pjax.reload({container: '#attributes-pjax-grid'});
+					}
+				}
+		     });
+		}
+	 } else {
+		alert('Please select items to delete');
+	 }
+});
+
+</script>
+

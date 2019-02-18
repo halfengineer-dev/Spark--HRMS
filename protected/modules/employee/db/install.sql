@@ -290,8 +290,8 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_work_history` (
 -- -------------------------------------------
 -- TABLE `tbl_user_exit`
 -- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_employee_exit`;
-CREATE TABLE IF NOT EXISTS `tbl_employee_exit` (
+DROP TABLE IF EXISTS `tbl_employee_relieve`;
+CREATE TABLE IF NOT EXISTS `tbl_employee_relieve` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
   `employee_id` int(11) NOT NULL,
@@ -309,13 +309,30 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_exit` (
   `create_time` datetime NOT NULL,
   `create_user_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_employee_exit_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_employee_exit_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
-  KEY `fk_employee_exit_employee_id` (`employee_id`),
-    CONSTRAINT `fk_employee_exit_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
+  KEY `fk_employee_relieve_create_user_id` (`create_user_id`),
+  CONSTRAINT `fk_employee_relieve_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
+  KEY `fk_employee_relieve_employee_id` (`employee_id`),
+    CONSTRAINT `fk_employee_relieve_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
+DROP TABLE IF EXISTS `tbl_employee_award`;
+CREATE TABLE IF NOT EXISTS `tbl_employee_award` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `content` text COLLATE utf8_unicode_ci NOT NULL,
+  `employee_id` int(11) NOT NULL,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `remark` text COLLATE utf8_unicode_ci DEFAULT NULL,
+  `create_time` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_employee_award_employee_id` (`employee_id`),
+  KEY `fk_employee_award_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_employee_award_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_employee_award_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
 

@@ -1,0 +1,102 @@
+<?php
+
+use app\components\useraction\UserAction;
+use app\modules\comment\widgets\CommentsWidget;
+/* @var $this yii\web\View */
+/* @var $model app\modules\employee\models\Relieve */
+
+/*$this->title =  $model->label() .' : ' . $model->title; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Relieves'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = (string)$model;
+?>
+
+<div class="wrapper">
+	<div class=" panel ">
+
+		<div
+			class="relieve-view panel-body">
+			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+
+
+
+		</div>
+	</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+    <?php echo \app\components\TDetailView::widget([
+    	'id'	=> 'relieve-detail-view',
+        'model' => $model,
+        'options'=>['class'=>'table table-bordered'],
+        'attributes' => [
+            'id',
+            'title',
+            [
+			'attribute' => 'employee_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('employee_id'),
+			],
+            'submit_date:date',
+            'reason:html',
+            'last_working_date:date',
+            'settlement_date:date',
+            'settlement_amount',
+            'settlement_mode',
+            'reference_no',
+            'clearance_list',
+            [
+			'attribute' => 'type_id',
+			'value' => $model->getType(),
+			],
+            [
+			'attribute' => 'state_id',
+			'format'=>'raw',
+			'value' => $model->getStateBadge(),],
+            'conclusion:html',
+            'create_time:datetime',
+            [
+			'attribute' => 'create_user_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('create_user_id'),
+			],
+        ],
+    ]) ?>
+
+
+<?php  ?>
+
+
+		<?php				echo UserAction::widget ( [
+						'model' => $model,
+						'attribute' => 'state_id',
+						'states' => $model->getStateOptions ()
+				] );
+				?>
+
+		</div>
+</div>
+ 
+
+
+	<div class=" panel ">
+				<div class=" panel-body ">
+					<div
+						class="relieve-panel">
+
+<?php
+$this->context->startPanel();
+	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+
+$this->context->endPanel();
+?>
+				</div>
+				</div>
+			</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+
+<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+			</div>
+	</div>
+</div>
