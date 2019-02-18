@@ -165,8 +165,10 @@ abstract class TBaseController extends Controller
             ])
         
         ];
+		if (yii::$app->hasModule('rbac'))
+            $this->nav_left[] = \app\modules\rbac\Module::subNav();
         if (yii::$app->hasModule('blog'))
-            $this->nav_left[] = \app\modules\seo\Module::subNav();
+            $this->nav_left[] = \app\modules\blog\Module::subNav();
         if (yii::$app->hasModule('massemailer'))
             $this->nav_left[] = \app\modules\massemailer\Module::subNav();
         if (yii::$app->hasModule('emailreader'))
