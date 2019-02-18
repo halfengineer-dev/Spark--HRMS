@@ -5,7 +5,7 @@
  */
 return [
     'company' => 'jiWeb Technologies LLP',
-    'adminEmail' => 'admin@jiTalent.com',
+    'adminEmail' => 'admin@ProMIS.ONE',
     'companyUrl' => 'https://www.jiwebtech.com',
     'companyAddress' => 'C-127, 4th floor, Phase 8, Industrial Area, Sector 72, Mohali, Punjab',
     'facebook' => 'https://www.facebook.com/pages/jitalentcom/1561883114075857?fref=ts',

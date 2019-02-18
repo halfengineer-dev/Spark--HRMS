@@ -58,18 +58,6 @@ echo $this->theme->getUrl('css/style-responsive.css')?>"
 
 echo $this->theme->getUrl('css/font-awesome.css')?>"
 	rel="stylesheet">
-<!--theme color layout-->
-
-
-<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-<!--[if lt IE 9]>
-    <script src="js/html5shiv.js"></script>
-    <script src="js/respond.min.js"></script>
-    <![endif]-->
-
-<!--     <script src="< ?php echo $this->theme->getUrl ( 'js/jquery-ui.min.js' )?>"></script> -->
-
-
 
 </head>
 
@@ -88,7 +76,7 @@ $this->beginBody()?>
 			<div class="logo theme-logo-bg visible-xs-* visible-sm-*">
 				<a href="<?= Url::home();?>"> <img
 					src="<?= $this->theme->getUrl('img/logo.png');?>" width="130px"
-					alt="jiTalent">
+					alt="<?= Yii::$app->name ?>">
 				</a>
 
 
@@ -125,7 +113,7 @@ if (method_exists($this->context, 'renderNav')) {
 				<div class="logo theme-logo-bg hidden-xs hidden-sm">
 					<a href="<?= Url::home();?>"> <img
 						src="<?= $this->theme->getUrl('img/logo.png');?>" width="130px"
-						alt="jiTalent">
+						alt="<?= Yii::$app->name ?>">
 					</a>
 				</div>
 
@@ -294,7 +282,7 @@ if (method_exists($this->context, 'renderNav')) {
 
 				<div class="row text-center">
 					<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
-							href="<?= Url::home();?>">jiTalent</a> | All Rights Reserved.
+							href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights Reserved.
 
 						Powered By <a target="_blank"
 							href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>

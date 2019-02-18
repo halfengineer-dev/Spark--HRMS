@@ -54,4 +54,7 @@
 	url = http://192.168.10.21/yii2/modules/asset.git
 [submodule "protected/modules/brand"]
 	path = protected/modules/brand
-	url = http://192.168.10.21/yii2/modules/brand.git	
+	url = http://192.168.10.21/yii2/modules/brand.git
+[submodule "protected/modules/fileshare"]
+	path = protected/modules/fileshare
+	url = http://192.168.10.21/yii2/modules/fileshare.git

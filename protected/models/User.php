@@ -52,8 +52,10 @@ use app\modules\emailreader\models\Rule;
 use app\modules\massemailer\models\Campaign;
 use Yii;
 use yii\web\NotFoundHttpException;
+use app\modules\massemailer\helpers\EmailImportHelper;
+use app\modules\emailreader\helpers\RuleActionHelper;
 
-class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface
+class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
 
     public $search;
@@ -405,7 +407,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\emailreader\Module::beforeDelete($this->id);
         \app\modules\legal\Module::beforeDelete($this->id);
         \app\modules\training\Module::beforeDelete($this->id);
-        //\app\modules\calling\Module::beforeDelete($this->id);
+        // \app\modules\calling\Module::beforeDelete($this->id);
         return parent::beforeDelete();
     }
 
@@ -954,6 +956,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return ($this->state_id == User::STATE_ACTIVE);
     }
+
     public function getFeeds()
     {
         return $this->hasMany(Feed::className(), [
@@ -969,12 +972,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'model_type' => self::className()
         ]);
     }
+
     public function sendRegistrationMailtoUser()
     {
-        
         $view = 'sendPassword';
         $sub = "Welcome! You new account is ready " . \Yii::$app->name;
-        
         
         EmailQueue::add([
             'to' => $this->email,
@@ -982,9 +984,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'view' => $view,
             'viewArgs' => [
                 'user' => $this,
-            
-                'pass' => $this->password
                 
+                'pass' => $this->password
+            
             ]
         ], true);
     }
@@ -995,4 +997,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user/login'
         ]);
     }
+
+    public static function getEmails($states, $types)
+    {}
+
+    public static function checkExt($file)
+    {}
+
+    public static function handleAction($rule, $data)
+    {}
+
+    public static function findByEmail($email)
+    {}
 }

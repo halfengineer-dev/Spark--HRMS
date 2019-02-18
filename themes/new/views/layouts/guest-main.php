@@ -53,7 +53,7 @@ AppAsset::register($this);
 			<h1 class="logo pull-left">
 				<a href="<?= Url::home();?>"> <img
 					src="<?= $this->theme->getUrl('img/logo.png');?>" width="130px"
-					alt="jiTalent">
+					alt="<?= Yii::$app->name ?>">
 				</a>
 			</h1>
 			<!--//logo-->
@@ -262,7 +262,7 @@ AppAsset::register($this);
 				<div class="col-md-12">
 					<div class="hk_tiny_footer">
 						<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
-								href="<?= Url::home();?>">jiTalent</a> | All Rights Reserved.
+								href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights Reserved.
 
 							Powered By <a target="_blank"
 								href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
