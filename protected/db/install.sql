@@ -10,26 +10,6 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 -- -------------------------------------------
 
 -- -------------------------------------------
--- TABLE `tbl_company`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_company`;
-CREATE TABLE IF NOT EXISTS `tbl_company` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `name` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `logo_file` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `address` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `email` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `contact` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `url` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `type_id` int(11) NOT NULL DEFAULT '0',
-  `create_user_id` int(11) DEFAULT NULL,
-  `create_time` datetime NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
--- -------------------------------------------
 -- TABLE `tbl_email_queue`
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_email_queue`;

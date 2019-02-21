@@ -46,9 +46,11 @@ class Project extends ProjectModel
      */
     public function search($params)
     {
-        $query = ProjectModel::find();
+         $query = ProjectModel::find()->alias('t')
+            ->joinWith('createdBy as u')
+            ->joinWith('type as ty');
 
-		        $dataProvider = new ActiveDataProvider([
+	$dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
 						'defaultOrder' => [

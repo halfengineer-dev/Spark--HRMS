@@ -92,7 +92,7 @@ $this->params['breadcrumbs'][] = [
 						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php
     
     echo Project::find()->where([
-        'state_id' => Project::STATE_ACTIVE
+        'state_id' => Project::STATE_DEV
     ])->count();
     ?></h3>
 						<p><?php 	echo "New Project";?></p>
@@ -131,7 +131,7 @@ $this->params['breadcrumbs'][] = [
 					<div class="value gray">
 						<h3 data-speed="3000" data-to="2345" data-from="0" class="timer"><?php
     echo Task::find()->where([
-        'state_id' => Task::STATE_ACTIVE
+        'state_id' => Task::STATE_INPROGRESS
     ])->count();
     ?></h3>
 						<p><?php echo "Scheduled Interviews";?> </p>

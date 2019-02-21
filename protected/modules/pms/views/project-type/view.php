@@ -31,11 +31,11 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             'title',
-            /*'description:html',*/
+            /*'description:html',
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
-			],
+			],*/
             [
 			'attribute' => 'state_id',
 			'format'=>'raw',

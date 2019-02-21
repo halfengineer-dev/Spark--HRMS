@@ -17,7 +17,7 @@
  * @property string $start_date
  * @property string $end_date
  * @property integer $type_id
- * @property string $create_time
+ * @property string $created_on
  * @property integer $created_by_id
  * @property integer $employee_id === Related data ===
  * @property User $createdBy
@@ -70,8 +70,8 @@ class Education extends \app\components\TActiveRecord
             if (empty($this->end_date)) {
                 $this->end_date = date('Y-m-d');
             }
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
@@ -125,7 +125,7 @@ class Education extends \app\components\TActiveRecord
                 [
                     'start_date',
                     'end_date',
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -203,7 +203,7 @@ class Education extends \app\components\TActiveRecord
             'start_date' => Yii::t('app', 'Start Date'),
             'end_date' => Yii::t('app', 'End Date'),
             'type_id' => Yii::t('app', 'Type'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By'),
             'employee_id' => Yii::t('app', 'Employee')
         ];
@@ -300,7 +300,7 @@ class Education extends \app\components\TActiveRecord
         $json['start_date'] = $this->start_date;
         $json['end_date'] = $this->end_date;
         $json['type_id'] = $this->type_id;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         $json['employee_id'] = $this->employee_id;
         if ($with_relations) {

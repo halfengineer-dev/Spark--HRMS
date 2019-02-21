@@ -7,7 +7,7 @@ use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
-/*$this->title =  $model->label() .' : ' . $model->name; */
+/*$this->title =  $model->label() .' : ' . $model->id; */
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Profiles'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'name',
+            'full_name',
             'offered_designation',
             'job_description:html',
             'joining_date:date',
@@ -56,11 +56,11 @@ $this->params['breadcrumbs'][] = (string)$model;
             'in_night_shift:boolean',
             'working_hours',
             'resume_id',
-            'create_time:datetime',
+            'created_on:datetime',
             [
-			'attribute' => 'employee_id',
+			'attribute' => 'company_id',
 			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('employee_id'),
+			'value' => $model->getRelatedDataLink('company_id'),
 			],
             [
 			'attribute' => 'create_user_id',
@@ -109,16 +109,16 @@ echo $form->errorSummary($model);
 $this->context->startPanel();
 	$this->context->addPanel('Addresses', 'addresses', 'Address',$model /*,null,true*/);
 	$this->context->addPanel('Attributes0', 'attributes0', 'Attributes',$model /*,null,true*/);
+	$this->context->addPanel('Awards', 'awards', 'Award',$model /*,null,true*/);
 	$this->context->addPanel('Banks', 'banks', 'Bank',$model /*,null,true*/);
 	$this->context->addPanel('Documents', 'documents', 'Document',$model /*,null,true*/);
 	$this->context->addPanel('Educations', 'educations', 'Education',$model /*,null,true*/);
-	$this->context->addPanel('Exits', 'exits', 'Exit',$model /*,null,true*/);
 	$this->context->addPanel('Families', 'families', 'Family',$model /*,null,true*/);
 	$this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness',$model /*,null,true*/);
 	$this->context->addPanel('HealthCards', 'healthCards', 'HealthCard',$model /*,null,true*/);
 	$this->context->addPanel('Entities', 'entities', 'Identity',$model /*,null,true*/);
-	$this->context->addPanel('Profiles', 'profiles', 'Profile',$model /*,null,true*/);
 	$this->context->addPanel('References', 'references', 'Reference',$model /*,null,true*/);
+	$this->context->addPanel('Relieves', 'relieves', 'Relieve',$model /*,null,true*/);
 	$this->context->addPanel('Warnings', 'warnings', 'Warning',$model /*,null,true*/);
 	$this->context->addPanel('WorkHistories', 'workHistories', 'WorkHistory',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);

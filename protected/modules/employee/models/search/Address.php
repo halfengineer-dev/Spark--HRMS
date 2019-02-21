@@ -22,7 +22,7 @@ class Address extends AddressModel
     {
         return [
             [['id', 'type_id', 'pin_code', 'created_by_id', 'employee_id'], 'integer'],
-            [['address1', 'address2', 'address3', 'city', 'state', 'country', 'create_time'], 'safe'],
+            [['address1', 'address2', 'address3', 'city', 'state', 'country', 'created_on'], 'safe'],
         ];
     }
 
@@ -75,7 +75,7 @@ class Address extends AddressModel
             ->andFilterWhere(['like', 'city', $this->city])
             ->andFilterWhere(['like', 'state', $this->state])
             ->andFilterWhere(['like', 'country', $this->country])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

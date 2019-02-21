@@ -19,14 +19,13 @@ class Module extends TModule
 
     public $controllerNamespace = 'app\modules\employee\controllers';
 
-    // public $defaultRoute = 'employee';
+    //public $defaultRoute = 'profile';
     public static function subNav()
     {
         return TController::addMenu(\Yii::t('app', 'Employees'), '#', 'key ', User::isUser(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//employee', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Profiles'), '//employee/profile', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Address'), '//employee/address', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Exit'), '//employee/exit', 'lock', Module::isAdmin())
         ]);
     }
 

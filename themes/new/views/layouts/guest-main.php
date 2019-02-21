@@ -98,7 +98,7 @@ AppAsset::register($this);
 						<?php
                             } else {
                                 ?>
-							<li><a href="<?php echo Url::to(['user/dashboard']);?>">Dashboard</a></li>
+							<li><a href="<?php echo Url::to(['/dashboard']);?>">Dashboard</a></li>
 
 
 					<?php 	}?>

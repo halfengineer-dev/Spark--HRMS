@@ -22,7 +22,7 @@ class Identity extends IdentityModel
     {
         return [
             [['id', 'employee_id', 'create_user_id'], 'integer'],
-            [['adhaar_number', 'contact_no', 'passport_no', 'pan_number', 'epf_number', 'esi_number', 'create_time'], 'safe'],
+            [['adhaar_number', 'contact_no', 'passport_no', 'pan_number', 'epf_number', 'esi_number', 'created_on'], 'safe'],
         ];
     }
 
@@ -73,7 +73,7 @@ class Identity extends IdentityModel
             ->andFilterWhere(['like', 'pan_number', $this->pan_number])
             ->andFilterWhere(['like', 'epf_number', $this->epf_number])
             ->andFilterWhere(['like', 'esi_number', $this->esi_number])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

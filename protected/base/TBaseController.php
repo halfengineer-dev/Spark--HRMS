@@ -150,10 +150,8 @@ abstract class TBaseController extends Controller
             
             ]),
             'QA' => self::addMenu(Yii::t('app', 'QA'), '#', 'database', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Projects'), '//test/project/index', 'file', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Task'), '//test/task/index', 'history', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Skills'), '//test/skill/index', 'retweet', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Platform'), '//test/platform/index', 'shield', (User::isAdmin()))
+                self::addMenu(Yii::t('app', 'Requests'), '//test/request/index', 'file', (User::isAdmin())),
+                self::addMenu(Yii::t('app', 'TestCases'), '//test/case/index', 'history', (User::isAdmin())),
             
             ]),
             'Reports' => self::addMenu(Yii::t('app', 'Reports'), '#', 'database', User::isUser(), [
@@ -165,6 +163,8 @@ abstract class TBaseController extends Controller
             ])
         
         ];
+        if (yii::$app->hasModule('employee'))
+            $this->nav_left[] = \app\modules\employee\Module::subNav();
 		if (yii::$app->hasModule('rbac'))
             $this->nav_left[] = \app\modules\rbac\Module::subNav();
         if (yii::$app->hasModule('blog'))

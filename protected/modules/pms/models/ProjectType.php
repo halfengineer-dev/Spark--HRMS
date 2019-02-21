@@ -25,25 +25,12 @@ use Yii;
 class ProjectType extends \app\components\TActiveRecord
 {
 
+
     public function __toString()
     {
         return (string) $this->title;
     }
 
-    public static function getTypeOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getType()
-    {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
-    }
 
     const STATE_INACTIVE = 0;
 
@@ -154,13 +141,7 @@ class ProjectType extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            [
-                [
-                    'type_id'
-                ],
-                'in',
-                'range' => array_keys(self::getTypeOptions())
-            ],
+        
             [
                 [
                     'state_id'
@@ -253,7 +234,7 @@ class ProjectType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Project::deleteRelatedAll(['type_id'=>$this->id]);
+        Project::deleteRelatedAll(['type_id'=>$this->id]);
         return parent::beforeDelete();
     }
 
@@ -333,6 +314,19 @@ class ProjectType extends \app\components\TActiveRecord
             $model->description = \Helper::faker()->text(10);
             $model->type_id = 0;
             $model->state_id = 0;
+            $model->save();
+        }
+    }
+   public static function addProjectType($datas)
+    {
+        if (self::find()->count() != 0)
+            return;
+        
+        foreach ($datas as $key => $data) {
+            $model = new self();
+            $model->id = $data['id'];
+            $model->title = $data['title'];
+            $model->description = $data['description'];
             $model->save();
         }
     }

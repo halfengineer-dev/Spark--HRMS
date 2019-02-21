@@ -136,6 +136,17 @@ class Currency extends \app\components\TActiveRecord
                 ],
                 'integer'
             ],
+[
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
             [
                 [
                     'created_on'
@@ -198,6 +209,39 @@ class Currency extends \app\components\TActiveRecord
         ];
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getInvoices()
+    {
+        return $this->hasMany(Invoice::className(), [
+            'currency_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMilestones()
+    {
+        return $this->hasMany(Milestone::className(), [
+            'currency_id' => 'id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -207,12 +251,29 @@ class Currency extends \app\components\TActiveRecord
             'Feed',
             'model_id'
         ];
+       $relations['Invoices'] = [
+            'invoices',
+            'PInvoice',
+            'id',
+            'currency_id'
+        ];
+        $relations['Milestones'] = [
+            'milestones',
+            'Milestone',
+            'id',
+            'currency_id'
+        ];
         return $relations;
     }
 
     public static function getHasOneRelations()
     {
         $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
         return $relations;
     }
 
@@ -290,5 +351,103 @@ class Currency extends \app\components\TActiveRecord
             $model->type_id = 0;
             $model->save();
         }
+    }
+    public static function getByType($type)
+    {
+        if (is_numeric($type)) {
+            $modelold = self::find()->where([
+                'id' => $type
+                // 'state_id' => self::STATE_PUBLISHED
+            ]);
+            $type = $modelold->name;
+        }
+        
+        $model = Yii::$app->cache->get($type);
+        
+        if ($model == null) {
+            $model = self::find()->where([
+                'name' => $type,
+                'state_id' => self::STATE_PUBLISHED
+            ]);
+            Yii::$app->cache->set($type, $model);
+        }
+        return $model;
+    }
+
+    public static function getByName($name = 'USD')
+    {
+        $model = Yii::$app->cache->get($name);
+        
+        if ($model == null) {
+            $model = self::find()->where([
+                'name' => $name,
+                'state_id' => self::STATE_ACTIVE
+            ]);
+            Yii::$app->cache->set($name, $model);
+        }
+        return $model;
+    }
+
+    public static function sync()
+    {
+        $all = Currency::getActiveCurrencies();
+        $url = 'http://api.fixer.io/latest?base=USD&symbols=' . implode(',', $all);
+        
+        $response = @file_get_contents($url);
+        
+        $data = json_decode($response);
+        
+        foreach ($all as $name) {
+            
+            if (isset($data->rates->$name)) {
+                echo $data->rates->$name;
+                $c_model = Currency::getByName($name);
+                
+                $new_model = new Currency();
+                $new_model->name = trim($name);
+                $format = new \NumberFormatter('en_US', \NumberFormatter::CURRENCY);
+                
+                $new_model->symbol = self::get_currency_symbol($format->formatCurrency(123456789, $name));
+                $new_model->ex_rate = $data->rates->$name;
+                $new_model->state_id = self::STATE_ACTIVE;
+                $new_model->created_by_id = User::isAdmin();
+                
+                if (! $new_model->save()) {
+                    print_R($new_model->getErrorsString());
+                    exit();
+                }
+            }
+        }
+    }
+
+    public static function get_currency_symbol($string)
+    {
+        $symbol = '';
+        $length = mb_strlen($string, 'utf-8');
+        for ($i = 0; $i < $length; $i ++) {
+            $char = mb_substr($string, $i, 1, 'utf-8');
+            if (! ctype_digit($char) && ! ctype_punct($char))
+                $symbol .= $char;
+        }
+        return $symbol;
+    }
+
+    public static function getActiveCurrencies()
+    {
+        $all = self::find()->where([
+            'state_id' => self::STATE_ACTIVE
+        
+        ])->all();
+        
+        if ($all == null)
+            $all = [
+                'USD',
+                'AUD',
+                'SGD',
+                'EUR',
+                'INR',
+                'GBP'
+            ];
+        return $all;
     }
 }

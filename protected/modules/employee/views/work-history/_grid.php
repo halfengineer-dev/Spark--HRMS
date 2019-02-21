@@ -42,7 +42,7 @@ use yii\widgets\Pjax;
             /* 'leaving_reason',*/
             /* 'start_date:date',*/
             /* 'end_date:date',*/
-            /* 'create_time:datetime',*/
+            /* 'created_on:datetime',*/
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

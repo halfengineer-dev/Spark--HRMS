@@ -46,7 +46,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
-            'create_time:datetime',
+            'created_on:datetime',
             [
 			'attribute' => 'employee_id',
 			'format'=>'raw',

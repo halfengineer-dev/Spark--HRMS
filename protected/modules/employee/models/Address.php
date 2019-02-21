@@ -16,7 +16,7 @@
  * @property string $state
  * @property string $country
  * @property integer $pin_code
- * @property string $create_time
+ * @property string $created_on
  * @property integer $created_by_id
  * @property integer $employee_id === Related data ===
  * @property User $createdBy
@@ -63,8 +63,8 @@ class Address extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
@@ -113,7 +113,7 @@ class Address extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -188,7 +188,7 @@ class Address extends \app\components\TActiveRecord
             'state' => Yii::t('app', 'State'),
             'country' => Yii::t('app', 'Country'),
             'pin_code' => Yii::t('app', 'Pin Code'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By'),
             'employee_id' => Yii::t('app', 'Employee')
         ];
@@ -284,7 +284,7 @@ class Address extends \app\components\TActiveRecord
         $json['state'] = $this->state;
         $json['country'] = $this->country;
         $json['pin_code'] = $this->pin_code;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         $json['employee_id'] = $this->employee_id;
         if ($with_relations) {

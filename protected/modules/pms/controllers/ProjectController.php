@@ -16,6 +16,8 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Client;
+use app\modules\company\models\Company;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -110,24 +112,26 @@ class ProjectController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd( $id = null)
     {
         $model = new Project();
         $model->loadDefaultValues();
-        $model->state_id = Project::STATE_ACTIVE;
+        $model->state_id = Project::STATE_NSY;
         
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
+        if (is_numeric($id)) {
+            $user = Client::findOne($id);
+            if ($user == null) {
+                throw new NotFoundHttpException('The requested client does not exist.');
+            }
+            
+            $model->client_id = $id;
+        }
         
         $model->checkRelatedData([
-            'created_by_id' => User::class,
+            
+            //'manager_id' => User::class,
+            'client_id' => Client::class,
+            'company_id' => Company::class,
             'type_id' => ProjectType::class
         ]);
         $post = \yii::$app->request->post();

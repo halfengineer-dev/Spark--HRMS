@@ -378,8 +378,8 @@ if (method_exists($this->context, 'renderNav')) {
 
 
 
-        update();
-        setInterval(update, 10000);
+       // update();
+        //setInterval(update, 10000);
     });
   </script>
 	<script type="text/javascript">
