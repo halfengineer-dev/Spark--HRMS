@@ -103,19 +103,12 @@ class ProjectTypeController extends TController
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd()
     {
         $model = new ProjectType();
         $model->loadDefaultValues();
         $model->state_id = ProjectType::STATE_ACTIVE;
-        
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
-            if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
-        }*/
+
         
         $model->checkRelatedData([
        	'created_by_id' => User::class,

@@ -158,14 +158,17 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_agreement` (
   `is_deliverable` tinyint(1) NOT NULL,
   `state_id` int(11) DEFAULT '0',
   `type_id` int(11) DEFAULT '0',
-  `project_id` int(11) NOT NULL,
+  `project_id` int(11) DEFAULT NULL,
+  `client_id` int(11) NOT NULL,
   `created_by_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
+  KEY `fk_agreement_client_id` (`client_id`),
   KEY `fk_agreement_project_id` (`project_id`),
   KEY `fk_agreement_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_agreement_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_agreement_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
+  CONSTRAINT `fk_agreement_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
+  CONSTRAINT `fk_agreement_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -176,10 +179,10 @@ DROP TABLE IF EXISTS `tbl_pms_invoice`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `project_id` int(11) NOT NULL,
-  `ammount` int(32) NOT NULL,
-  `currency_type` int(32) NOT NULL DEFAULT '1',
-  `service_tax` int(11) DEFAULT NULL,
-  `invoiced_on` datetime NOT NULL,
+  `amount` int(32) NOT NULL,
+  `currency_type_id` int(32) NOT NULL DEFAULT '1',
+  `gst` int(11) DEFAULT NULL,
+  `invoiced_on` date NOT NULL,
   `paid_on` datetime DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
@@ -349,6 +352,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task` (
   `state_id` int(11) NOT NULL DEFAULT '0',
   `platform_id` int(11) DEFAULT NULL,
   `test_request_id` int(11) DEFAULT NULL,
+  `milestone_id` int(11) DEFAULT NULL,
   `duplicate_id` int(11) DEFAULT NULL,
   `conclusion` varchar(256) COLLATE utf8_unicode_ci,
   `priority_id` int(11) NOT NULL DEFAULT '0',

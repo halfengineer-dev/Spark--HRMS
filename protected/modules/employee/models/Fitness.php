@@ -18,7 +18,7 @@
  * @property string $major_illness
  * @property integer $type_id
  * @property integer $state_id
- * @property string $create_time
+ * @property string $created_on
  * @property integer $employee_id
  * @property integer $create_user_id === Related data ===
  * @property User $createUser
@@ -116,8 +116,8 @@ class Fitness extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->create_user_id)) {
                 $this->create_user_id = Yii::$app->user->id;
@@ -154,7 +154,7 @@ class Fitness extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time',
+                    'created_on',
                     'employee_id',
                     'create_user_id'
                 ],
@@ -162,7 +162,7 @@ class Fitness extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -248,7 +248,7 @@ class Fitness extends \app\components\TActiveRecord
             'major_illness' => Yii::t('app', 'Major Illness'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'employee_id' => Yii::t('app', 'Employee'),
             'create_user_id' => Yii::t('app', 'Create User')
         ];
@@ -346,7 +346,7 @@ class Fitness extends \app\components\TActiveRecord
         $json['major_illness'] = $this->major_illness;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['employee_id'] = $this->employee_id;
         $json['create_user_id'] = $this->create_user_id;
         if ($with_relations) {

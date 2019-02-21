@@ -11,7 +11,7 @@
  * @property string $card
  * @property string $company
  * @property string $expiring_on
- * @property string $create_time
+ * @property string $created_on
  * @property integer $employee_id
  * @property integer $create_user_id === Related data ===
  * @property User $createUser
@@ -52,8 +52,8 @@ class HealthCard extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->create_user_id)) {
                 $this->create_user_id = Yii::$app->user->id;
@@ -81,7 +81,7 @@ class HealthCard extends \app\components\TActiveRecord
             [
                 [
                     'expiring_on',
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -150,7 +150,7 @@ class HealthCard extends \app\components\TActiveRecord
             'card' => Yii::t('app', 'Card'),
             'company' => Yii::t('app', 'Company'),
             'expiring_on' => Yii::t('app', 'Expiring On'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'employee_id' => Yii::t('app', 'Employee'),
             'create_user_id' => Yii::t('app', 'Create User')
         ];
@@ -241,7 +241,7 @@ class HealthCard extends \app\components\TActiveRecord
         $json['card'] = $this->card;
         $json['company'] = $this->company;
         $json['expiring_on'] = $this->expiring_on;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['employee_id'] = $this->employee_id;
         $json['create_user_id'] = $this->create_user_id;
         if ($with_relations) {

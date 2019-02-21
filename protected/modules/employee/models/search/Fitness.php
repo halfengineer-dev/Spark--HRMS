@@ -22,7 +22,7 @@ class Fitness extends FitnessModel
     {
         return [
             [['id', 'blood_group', 'type_id', 'state_id', 'employee_id', 'create_user_id'], 'integer'],
-            [['allergic_to', 'bp', 'sugar', 'eyesight_left', 'eyesight_right', 'disability', 'major_illness', 'create_time'], 'safe'],
+            [['allergic_to', 'bp', 'sugar', 'eyesight_left', 'eyesight_right', 'disability', 'major_illness', 'created_on'], 'safe'],
         ];
     }
 
@@ -77,7 +77,7 @@ class Fitness extends FitnessModel
             ->andFilterWhere(['like', 'eyesight_right', $this->eyesight_right])
             ->andFilterWhere(['like', 'disability', $this->disability])
             ->andFilterWhere(['like', 'major_illness', $this->major_illness])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

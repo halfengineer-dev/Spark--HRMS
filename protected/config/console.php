@@ -95,4 +95,7 @@ $config['modules']['report'] = [
 $config['modules']['help'] = [
     'class' => 'app\modules\help\Module'
 ];
+$config['modules']['rbac'] = [
+    'class' => 'app\modules\rbac\Module'
+];
 return $config;

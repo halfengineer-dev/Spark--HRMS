@@ -90,7 +90,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 	}
 			public static function getProjectOptions()
 	{
-		return ["TYPE1","TYPE2","TYPE3"];
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
 				}
 
 				public function beforeValidate()
@@ -268,7 +268,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 		return $json;
 	}
 	
-		public function getUrl($action = 'view', $id = null)
+    public function getUrl($action = 'view', $id = null)
     {
         $params = [
             '/pms/' . $this->getControllerID() . '/' . $action

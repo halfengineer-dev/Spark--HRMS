@@ -13,7 +13,7 @@
  * @property string $contact
  * @property string $address
  * @property integer $emergency
- * @property string $create_time
+ * @property string $created_on
  * @property integer $created_by_id
  * @property integer $employee_id === Related data ===
  * @property User $createdBy
@@ -45,8 +45,8 @@ class Family extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
@@ -91,7 +91,7 @@ class Family extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -165,7 +165,7 @@ class Family extends \app\components\TActiveRecord
             'contact' => Yii::t('app', 'Contact'),
             'address' => Yii::t('app', 'Address'),
             'emergency' => Yii::t('app', 'Emergency'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By'),
             'employee_id' => Yii::t('app', 'Employee')
         ];
@@ -258,7 +258,7 @@ class Family extends \app\components\TActiveRecord
         $json['contact'] = $this->contact;
         $json['address'] = $this->address;
         $json['emergency'] = $this->emergency;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         $json['employee_id'] = $this->employee_id;
         if ($with_relations) {

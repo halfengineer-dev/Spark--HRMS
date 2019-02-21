@@ -6,7 +6,7 @@
 $params = require (__DIR__ . '/params.php');
 
 $config = [
-     'id' => PROJECT_ID,
+    'id' => PROJECT_ID,
     'name' => PROJECT_NAME,
     'basePath' => PROTECTED_PATH,
     'runtimePath' => RUNTIME_PATH,
@@ -37,6 +37,7 @@ $config = [
             'class' => 'app\components\WebUser'
         
         ],
+       
         
         'mailer' => require (MAILER_CONFIG_FILE_PATH),
         'log' => [
@@ -75,8 +76,8 @@ $config = [
                     'route' => 'site/about'
                 ],
                 '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
-               // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
-               // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view', 
+                // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
+                // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view',
                 '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
@@ -225,5 +226,8 @@ $config['modules']['feature'] = [
 ];
 $config['modules']['help'] = [
     'class' => 'app\modules\help\Module'
+];
+$config['modules']['rbac'] = [
+    'class' => 'app\modules\rbac\Module'
 ];
 return $config;

@@ -15,6 +15,7 @@
  * @property integer $state_id
  * @property integer $platform_id
  * @property integer $test_request_id
+ * @property integer $milestone_id
  * @property integer $duplicate_id
  * @property string $conclusion
  * @property integer $priority_id
@@ -37,32 +38,60 @@ namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
+use app\modules\pms\models\Project;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 class Task extends \app\components\TActiveRecord
 {
 
+    const PRIORITY_MEDIUM = 0;
+
+    const PRIORITY_LOW = 1;
+
+    const PRIORITY_HIGH = 2;
+
+    const PRIORITY_CRITICAL = 3;
+
+    const STATE_NEW = 0;
+
+    const STATE_ASSIGNED = 1;
+
+    const STATE_INPROGRESS = 2;
+
+    const STATE_UNDERREVIEW = 3;
+
+    const STATE_FIXED = 4;
+
+    const STATE_HOLD = 5;
+
+    const STATE_CLOSED = 6;
+
+    const IS_NOT_ARCHIVED = 0;
+
+    const IS_ARCHIVED = 1;
+
     public function __toString()
     {
-        return (string) $this->title;
+        return 'Task-' . $this->id . ':' . $this->title;
     }
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
     }
 
     public static function getTypeOptions()
     {
-       return ArrayHelper::Map(TaskType::findActive()->all(), 'id', 'title');
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
     }
-
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
@@ -130,9 +159,28 @@ class Task extends \app\components\TActiveRecord
         return isset($list[$this->test_request_id]) ? $list[$this->test_request_id] : 'Not Defined';
     }
 
+    public static function getMilestoneOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+    }
+
+    public function getMilestone()
+    {
+        $list = self::getMilestoneOptions();
+        return isset($list[$this->milestone_id]) ? $list[$this->milestone_id] : 'Not Defined';
+    }
+
     public static function getDuplicateOptions()
     {
-        ArrayHelper::Map(Task::findActive()->all(), 'id', 'title');
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
     }
 
     public function getDuplicate()
@@ -144,9 +192,10 @@ class Task extends \app\components\TActiveRecord
     public static function getPriorityOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::PRIORITY_MEDIUM => "Medium",
+            self::PRIORITY_LOW => "Low",
+            self::PRIORITY_HIGH => "High",
+            self::PRIORITY_CRITICAL => "Critical"
         ];
     }
 
@@ -224,6 +273,7 @@ class Task extends \app\components\TActiveRecord
                     'state_id',
                     'platform_id',
                     'test_request_id',
+                    'milestone_id',
                     'duplicate_id',
                     'priority_id',
                     'estimated_time',
@@ -240,6 +290,14 @@ class Task extends \app\components\TActiveRecord
                     'created_on'
                 ],
                 'safe'
+            ],
+            [
+                'end_date',
+                'compare',
+                'compareAttribute' => 'start_date',
+                'operator' => '>=',
+                'message' => "End date can not be less than Start date.",
+                'type' => 'date'
             ],
             [
                 [
@@ -332,6 +390,7 @@ class Task extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'platform_id' => Yii::t('app', 'Platform'),
             'test_request_id' => Yii::t('app', 'Test Request'),
+            'milestone_id' => Yii::t('app', 'Milestone'),
             'duplicate_id' => Yii::t('app', 'Duplicate'),
             'conclusion' => Yii::t('app', 'Conclusion'),
             'priority_id' => Yii::t('app', 'Priority'),
@@ -404,7 +463,7 @@ class Task extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getTaskLinks0()
+    public function getTaskLinks()
     {
         return $this->hasMany(TaskLink::className(), [
             'task_id' => 'id'
@@ -487,8 +546,8 @@ class Task extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // TaskLink::deleteRelatedAll(['task_id'=>$this->id]);
-        // Timer::deleteRelatedAll(['task_id'=>$this->id]);
+        TaskLink::deleteRelatedAll(['task_id'=>$this->id]);
+        Timer::deleteRelatedAll(['task_id'=>$this->id]);
         return parent::beforeDelete();
     }
 
@@ -497,11 +556,107 @@ class Task extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
-        
+
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_NEW:
+                    if ($old_state != self::STATE_ASSIGNED) {
+                        return false;
+                    }
+                    break;
+                case self::STATE_ASSIGNED:
+                    $this->conclusion = null;
+                    if ($old_state != self::STATE_NEW)
+                        return false;
+                    break;
+                case self::STATE_INPROGRESS:
+                    $this->start_date = date("Y-m-d H:i:s");
+                    break;
+                case self::STATE_UNDERREVIEW:
+                    if (! $this->isAllowed())
+                        return false;
+                    if (! isset($this->conclusion))
+                        Yii::$app->response->redirect([
+                            '/task/conclusion',
+                            'id' => $this->id
+                        ])->send();
+                    $this->end_date = date('Y-m-d H:i:s');
+                    break;
+                case self::STATE_FIXED:
+                    $this->end_date = date("Y-m-d H:i:s");
+                    break;
+                case self::STATE_HOLD:
+                    $this->start_date = date("Y-m-d H:i:s");
+                    break;
+                case self::STATE_CLOSED:
+                    $this->end_date = date("Y-m-d H:i:s");
+                    break;
+            }
+        }
+        if ($this->isNewRecord) {
+            if (isset($this->assign_to_id) && $this->state_id == self::STATE_NEW)
+                $this->state_id = self::STATE_ASSIGNED;
+        }
         return true;
     }
 
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            $sub = $this->getSubject();
+            $content = $this->getContent($old_state);
+            switch ($this->state_id) {
+                case self::STATE_NEW:
+                    break;
+                case self::STATE_ASSIGNED:
+                    $sub = 'New Task Assigned : ' . $this->id . $this->title;
+                    $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assign;
+                    $this->assign->assignTaskMail($sub);
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_INPROGRESS:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_UNDERREVIEW:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_FIXED:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_HOLD:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_CLOSED:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+            }
+            $to = $this->project->created_by_id;
+            if (\Yii::$app->user->id == $this->project->created_by_id) {
+                $to = $this->assign_to_id;
+            }
+            Notification::create([
+                'to_user_id' => $to,
+                'created_by_id' => \Yii::$app->user->id,
+                'model' => $this,
+                'title' => 'Task [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
+            ]);
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function getSubject()
+    {
+        $subject = '[' . $this . ']' . $this->title . ' State Changed to ' . $this->getState();
+        return $subject;
+    }
+
+    public function getContent($old_state)
+    {
+        $msg = 'TASK: [' . $this->id . '] ' . $this->title . ' <br><br> State Changed : from ' . $this->getStateName($old_state) . ' to ' . $this->getStateName($this->state_id);
+        return $msg;
+    }
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -513,6 +668,7 @@ class Task extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['platform_id'] = $this->platform_id;
         $json['test_request_id'] = $this->test_request_id;
+        $json['milestone_id'] = $this->milestone_id;
         $json['duplicate_id'] = $this->duplicate_id;
         $json['conclusion'] = $this->conclusion;
         $json['priority_id'] = $this->priority_id;
@@ -636,22 +792,101 @@ class Task extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-            $model->title = \Helper::faker()->text(10);
-            $model->description = \Helper::faker()->text;
+            $model->title = $faker->text(10);
+            $model->description = $faker->text;
             $model->project_id = 1;
             $model->type_id = 0;
             $model->state_id = 0;
             $model->platform_id = 1;
             $model->test_request_id = 1;
+            $model->milestone_id = 1;
             $model->duplicate_id = 1;
-            $model->conclusion = \Helper::faker()->text(10);
+            $model->conclusion = $faker->text(10);
             $model->priority_id = 1;
-            $model->start_date = \Helper::faker()->dateTime($max = 'now', $timezone = null);
-            $model->end_date = \Helper::faker()->dateTime($max = 'now', $timezone = null);
-            $model->estimated_time = \Helper::faker()->text(10);
-            $model->actual_time = \Helper::faker()->text(10);
+            $model->start_date = $faker->dateTime($max = 'now', $timezone = null);
+            $model->end_date = $faker->dateTime($max = 'now', $timezone = null);
+            $model->estimated_time = $faker->text(10);
+            $model->actual_time = $faker->text(10);
             $model->assign_to_id = 1;
             $model->save();
+        }
+    }
+   public static function pendingTasks()
+    {
+        $projectid = ProjectTeam::find()->select([
+            'project_id'
+        ])->where([
+            'user_id' => \Yii::$app->user->id
+        ]);
+        $task = self::find()->Where([
+            'not in',
+            'state_id',
+            [
+                Task::STATE_CLOSED,
+                self::STATE_FIXED
+            ]
+        ])->andWhere([
+            'in',
+            'project_id',
+            $projectid
+        ]);
+        return $task;
+    }
+
+    public static function completeTasks()
+    {
+        $projectid = ProjectTeam::find()->select([
+            'project_id'
+        ])->where([
+            'user_id' => \Yii::$app->user->id
+        ]);
+        $task = self::find()->Where([
+            'state_id' => Task::STATE_CLOSED
+        ])->andWhere([
+            'in',
+            'project_id',
+            $projectid
+        ]);
+        return $task;
+    }
+
+    public function getTeamUsers()
+    {
+        $data = [];
+        $models = ProjectTeam::find()->where([
+            'project_id' => $this->project_id
+        ]);
+        if (! empty($models)) {
+            foreach ($models->batch() as $models) {
+                foreach ($models as $model) {
+                    $data[$model->user_id] = $model->user;
+                }
+            }
+        }
+        return $data;
+    }
+
+    protected function processFeed($insert, $changedAttributes)
+    {
+        if ($insert)
+            $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
+        else {
+            $msg = 'Modified ' . $this->label();
+            foreach ($changedAttributes as $key => $change) {
+                if (! empty($change)) {
+                    if ($key == 'state_id') {
+                        $change = $this->getState();
+                    }
+                    if ($key == 'type_id') {
+                        $change = $this->getType();
+                    }
+                    $msg .= " " . Inflector::camel2words($key) . " : $change ,";
+                }
+            }
+        }
+        
+        if ($this->hasAttribute('id')) {
+            $this->updateFeeds($msg);
         }
     }
 }

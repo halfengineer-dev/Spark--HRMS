@@ -15,7 +15,7 @@
  * @property string $negative_strengths
  * @property string $achivements
  * @property string $goal_in_life
- * @property string $create_time
+ * @property string $created_on
  * @property integer $created_by_id
  * @property integer $employee_id === Related data ===
  * @property User $createdBy
@@ -47,8 +47,8 @@ class Attributes extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
@@ -85,7 +85,7 @@ class Attributes extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -167,7 +167,7 @@ class Attributes extends \app\components\TActiveRecord
             'negative_strengths' => Yii::t('app', 'Negative Strengths'),
             'achivements' => Yii::t('app', 'Achivements'),
             'goal_in_life' => Yii::t('app', 'Goal In Life'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By'),
             'employee_id' => Yii::t('app', 'Employee')
         ];
@@ -262,7 +262,7 @@ class Attributes extends \app\components\TActiveRecord
         $json['negative_strengths'] = $this->negative_strengths;
         $json['achivements'] = $this->achivements;
         $json['goal_in_life'] = $this->goal_in_life;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         $json['employee_id'] = $this->employee_id;
         if ($with_relations) {

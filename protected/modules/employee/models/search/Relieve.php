@@ -22,7 +22,7 @@ class Relieve extends RelieveModel
     {
         return [
             [['id', 'employee_id', 'type_id', 'state_id', 'create_user_id'], 'integer'],
-            [['title', 'submit_date', 'reason', 'last_working_date', 'settlement_date', 'settlement_amount', 'settlement_mode', 'reference_no', 'clearance_list', 'conclusion', 'create_time'], 'safe'],
+            [['title', 'submit_date', 'reason', 'last_working_date', 'settlement_date', 'settlement_amount', 'settlement_mode', 'reference_no', 'clearance_list', 'conclusion', 'created_on'], 'safe'],
         ];
     }
 
@@ -79,7 +79,7 @@ class Relieve extends RelieveModel
             ->andFilterWhere(['like', 'reference_no', $this->reference_no])
             ->andFilterWhere(['like', 'clearance_list', $this->clearance_list])
             ->andFilterWhere(['like', 'conclusion', $this->conclusion])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

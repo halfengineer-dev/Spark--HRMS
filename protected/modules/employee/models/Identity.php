@@ -15,7 +15,7 @@
     * @property string $pan_number
     * @property string $epf_number
     * @property string $esi_number
-    * @property string $create_time
+    * @property string $created_on
     * @property integer $employee_id
     * @property integer $create_user_id
 
@@ -50,7 +50,7 @@ public static function getEmployeeOptions()
 	{
 		if($this->isNewRecord)
 		{
-				if ( empty( $this->create_time )){ $this->create_time = date( 'Y-m-d H:i:s');}
+				if ( empty( $this->created_on )){ $this->created_on = date( 'Y-m-d H:i:s');}
 				if ( empty( $this->create_user_id )){ $this->create_user_id = Yii::$app->user->id;}
 			}else{
 					}
@@ -73,7 +73,7 @@ public static function getEmployeeOptions()
 	{
 		return [
             [['adhaar_number', 'contact_no', 'employee_id', 'create_user_id'], 'required'],
-            [['create_time'], 'safe'],
+            [['created_on'], 'safe'],
             [['employee_id', 'create_user_id'], 'integer'],
             [['adhaar_number', 'passport_no'], 'string', 'max' => 255],
             [['contact_no'], 'string', 'max' => 20],
@@ -99,7 +99,7 @@ public static function getEmployeeOptions()
 				    'pan_number' => Yii::t('app', 'Pan Number'),
 				    'epf_number' => Yii::t('app', 'Epf Number'),
 				    'esi_number' => Yii::t('app', 'Esi Number'),
-				    'create_time' => Yii::t('app', 'Create Time'),
+				    'created_on' => Yii::t('app', 'Created On'),
 				    'employee_id' => Yii::t('app', 'Employee'),
 				    'create_user_id' => Yii::t('app', 'Create User'),
 				];
@@ -175,7 +175,7 @@ public static function getEmployeeOptions()
 			$json['pan_number'] 	= $this->pan_number;
 			$json['epf_number'] 	= $this->epf_number;
 			$json['esi_number'] 	= $this->esi_number;
-			$json['create_time'] 	= $this->create_time;
+			$json['created_on'] 	= $this->created_on;
 			$json['employee_id'] 	= $this->employee_id;
 			$json['create_user_id'] 	= $this->create_user_id;
 			if ($with_relations)

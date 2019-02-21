@@ -76,12 +76,28 @@ class CurrencyController extends TController
      */
     public function actionIndex()
     {
+        $model = new Currency();
         $searchModel = new CurrencySearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $model->loadDefaultValues();
+        $model->state_id = Currency::STATE_ACTIVE;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect([
+                'index',
+                'id' => $model->id
+            ]);
+        }
+        
  		$this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'model' => $model
         ]);
     }
 
@@ -103,22 +119,11 @@ class CurrencyController extends TController
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd()
     {
         $model = new Currency();
         $model->loadDefaultValues();
         $model->state_id = Currency::STATE_ACTIVE;
-        
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
-            if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
-        }*/
-        
-        $model->checkRelatedData([
-               ]);
 		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {
 			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -311,5 +316,13 @@ class CurrencyController extends TController
                     }
                 }
         }
+
+    public function actionSync()
+    {
+        Currency::sync();
+        
+        $this->redirect(array(
+            'index'
+        ));
     }
 }
