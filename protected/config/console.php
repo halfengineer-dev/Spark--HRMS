@@ -111,4 +111,10 @@ $config['modules']['gitlab'] = [
 $config['modules']['asset'] = [
     'class' => 'app\modules\asset\Module'
 ];
+$config['modules']['inventory'] = [
+    'class' => 'app\modules\inventory\Module'
+];
+$config['modules']['finance'] = [
+    'class' => 'app\modules\finance\Module'
+];
 return $config;

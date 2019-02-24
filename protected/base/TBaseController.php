@@ -170,6 +170,10 @@ abstract class TBaseController extends Controller
             $this->nav_left[] = \app\modules\help\Module::subNav();
         if (yii::$app->hasModule('asset'))
             $this->nav_left[] = \app\modules\asset\Module::subNav();
+        if (yii::$app->hasModule('inventory'))
+            $this->nav_left[] = \app\modules\inventory\Module::subNav();
+        if (yii::$app->hasModule('finance'))
+            $this->nav_left[] = \app\modules\finance\Module::subNav();
         if (yii::$app->hasModule('gitlab'))
             $this->nav_left[] = \app\modules\gitlab\Module::subNav();
         return $this->nav_left;
