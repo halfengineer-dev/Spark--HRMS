@@ -288,7 +288,24 @@ class Team extends \app\components\TActiveRecord
         }
         return $json;
     }
-
+    public static function myProjects()
+    {
+        $pid = [];
+        $ids = Team::find()->joinWith('project as p')
+        
+        ->select ('p.id')
+        ->where([
+            'user_id' => \Yii::$app->user->id
+        ])->all();
+        
+        if (! empty($ids)) {
+            foreach ($ids as $id) {
+                $pid[] = $id->project_id;
+            }
+        }
+        return $pid;
+    }
+    
     public function getUrl($action = 'view', $id = null)
     {
         $params = [

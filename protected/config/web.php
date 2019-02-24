@@ -37,7 +37,6 @@ $config = [
             'class' => 'app\components\WebUser'
         
         ],
-       
         
         'mailer' => require (MAILER_CONFIG_FILE_PATH),
         'log' => [
@@ -212,11 +211,17 @@ $config['modules']['employee'] = [
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
 ];
+$config['modules']['qa'] = [
+    'class' => 'app\modules\qa\Module'
+];
 $config['modules']['skill'] = [
     'class' => 'app\modules\skill\Module'
 ];
 $config['modules']['poll'] = [
     'class' => 'app\modules\poll\Module'
+];
+$config['modules']['attendance'] = [
+    'class' => 'app\modules\attendance\Module'
 ];
 $config['modules']['report'] = [
     'class' => 'app\modules\report\Module'
@@ -229,5 +234,16 @@ $config['modules']['help'] = [
 ];
 $config['modules']['rbac'] = [
     'class' => 'app\modules\rbac\Module'
+];
+$config['modules']['company'] = [
+    'class' => 'app\modules\company\Module'
+];
+
+$config['modules']['gitlab'] = [
+    'class' => 'app\modules\gitlab\Module'
+];
+
+$config['modules']['asset'] = [
+    'class' => 'app\modules\asset\Module'
 ];
 return $config;

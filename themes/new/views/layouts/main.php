@@ -54,7 +54,8 @@ echo $this->theme->getUrl('css/style-admin.css')?>"
 
 echo $this->theme->getUrl('css/style-responsive.css')?>"
 	rel="stylesheet">
-<link href="<?php
+<link
+	href="<?php
 
 echo $this->theme->getUrl('css/font-awesome.css')?>"
 	rel="stylesheet">
@@ -111,8 +112,7 @@ if (method_exists($this->context, 'renderNav')) {
 
 				<!--logo and logo icon start-->
 				<div class="logo theme-logo-bg hidden-xs hidden-sm">
-					<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3>
-					</a>
+					<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3> </a>
 				</div>
 
 
@@ -149,33 +149,6 @@ if (method_exists($this->context, 'renderNav')) {
 					<div class="right-notification">
 						<ul class="notification-menu">
 
-
-							<li><a
-								href="<?=Yii::$app->urlManager->createAbsoluteUrl('/apk/ji_talent_app.apk');?>"> <span class="fa fa-android"></span> APK
-							</a></li>
-
-
-
-							<li><a
-								href="<?php
-        
-        echo Url::toRoute([
-            '/resume/add/'
-        
-        ]);
-        ?>"> <span class="fa fa-plus"></span> Add Resume
-							</a></li>
-
-							<li><a
-								href="<?php
-        
-        echo Url::toRoute([
-            '/resume/upload/'
-        
-        ]);
-        ?>"> <span class="fa fa-upload"></span> Upload
-							</a></li>
-
 							<li><a
 								href="<?php
         
@@ -187,22 +160,15 @@ if (method_exists($this->context, 'renderNav')) {
 							</a></li>
 							<li><a href="javascript:;"
 								class="btn btn-default dropdown-toggle" data-toggle="dropdown">
-
-
-								                 <?php
-                        
-                        /*
-                         * echo Html::img ( [
-                         * '/user/download',
-                         * 'profile_file' => Yii::$app->user->identity->profile_file
-                         * ], [
-                         * 'height' => '50',
-                         * 'width' => '50'
-                         * ] )
-                         */
-                        ?>
-
-
+					<?php
+    
+    echo Html::img([
+        '/user/download',
+        'profile_file' => Yii::$app->user->identity->profile_file
+    ], [
+        'height' => '50',
+        'width' => '50'
+    ])?>
 
 
                                 <?php
@@ -280,9 +246,8 @@ if (method_exists($this->context, 'renderNav')) {
 
 				<div class="row text-center">
 					<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
-							href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights Reserved.
-
-						Powered By <a target="_blank"
+							href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights
+						Reserved. Powered By <a target="_blank"
 							href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
 					</p>
 

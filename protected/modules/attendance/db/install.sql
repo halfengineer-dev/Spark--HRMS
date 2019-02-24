@@ -1,0 +1,84 @@
+-- -------------------------------------------
+SET AUTOCOMMIT=0;
+START TRANSACTION;
+SET SQL_QUOTE_SHOW_CREATE = 1;
+SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+
+-- -------------------------------------------
+-- TABLE `tbl_attendance`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_attendance_record`;
+CREATE TABLE IF NOT EXISTS `tbl_attendance_record` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `day` date DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `in_time` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `out_time` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `total_working_hours` time NOT NULL,
+  `is_verified` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_attendance_record_user` (`user_id`),
+  KEY `fk_attendance_record_created_by` (`created_by_id`),
+  CONSTRAINT `fk_attendance_record_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_attendance_record_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- -------------------------------------------
+-- TABLE `tbl_attendance_event`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_attendance_event`;
+CREATE TABLE IF NOT EXISTS `tbl_attendance_event` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `event_type_id` int(11) NOT NULL,
+  `date` date NOT NULL,
+  `time` time NOT NULL,
+  `machine_event_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_attendance_event_user` (`user_id`),
+  KEY `fk_attendance_event_created_by` (`created_by_id`),
+  CONSTRAINT `fk_attendance_event_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_attendance_event_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+
+DROP TABLE IF EXISTS `tbl_attendance_holiday`;
+CREATE TABLE IF NOT EXISTS `tbl_attendance_holiday` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `day` date NOT NULL,
+  `title` varchar(256) NOT NULL,
+  `is_working` tinyint(1) NOT NULL DEFAULT '0',
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_attendance_holiday_created_by` (`created_by_id`),
+  CONSTRAINT `fk_attendance_holiday_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+DROP TABLE IF EXISTS `tbl_attendance_leave_request`;
+CREATE TABLE IF NOT EXISTS `tbl_attendance_leave_request` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `start_date` text COLLATE utf8_unicode_ci NOT NULL,
+  `end_date` datetime DEFAULT NULL,
+  `is_halfday` tinyint(1) NOT NULL DEFAULT '0',
+  `is_shortleave` int(11) NOT NULL DEFAULT '0',
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `description` text COLLATE utf8_unicode_ci NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+   PRIMARY KEY (`id`),
+  KEY `fk_attendance_leave_created_by` (`created_by_id`),
+  CONSTRAINT `fk_attendance_leave_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+COMMIT;

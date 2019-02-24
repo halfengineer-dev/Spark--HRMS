@@ -238,7 +238,9 @@ class TaskType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        Task::deleteRelatedAll(['type_id'=>$this->id]);
+        Task::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return parent::beforeDelete();
     }
 
@@ -321,17 +323,18 @@ class TaskType extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function addTaskType($datas)
     {
         if (self::find()->count() != 0)
             return;
-            
-            foreach ($datas as $key => $data) {
-                $model = new self();
-                // $model->id = $data['id'];
-                $model->title = $data['title'];
-                $model->save();
-            }
+        
+        foreach ($datas as $key => $data) {
+            $model = new self();
+            // $model->id = $data['id'];
+            $model->title = $data['title'];
+            $model->save();
+        }
     }
 }
 

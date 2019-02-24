@@ -3,27 +3,25 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-namespace app\modules\test;
+namespace app\modules\qa;
 use app\components\TController;
 use app\components\TModule;
-use app\models\User;
 /**
  * test module definition class
  */
 class Module extends TModule
 {
-    const NAME = 'test';
+    const NAME = 'qa';
 
-    public $controllerNamespace = 'app\modules\test\controllers';
+    public $controllerNamespace = 'app\modules\qa\controllers';
 	
 	//public $defaultRoute = 'test';
-	
-
 
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Tests'), '#', 'key ', Module::isAdmin(), [
-           // TController::addMenu(\Yii::t('app', 'Home'), '//test', 'lock', Module::isAdmin()),
+        return TController::addMenu(\Yii::t('app', 'QA'), '#', 'key ', Module::isAdmin(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', Module::isAdmin()),
         ]);
     }
    

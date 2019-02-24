@@ -25,12 +25,10 @@ use Yii;
 class ProjectType extends \app\components\TActiveRecord
 {
 
-
     public function __toString()
     {
         return (string) $this->title;
     }
-
 
     const STATE_INACTIVE = 0;
 
@@ -141,7 +139,7 @@ class ProjectType extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-        
+            
             [
                 [
                     'state_id'
@@ -234,7 +232,9 @@ class ProjectType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        Project::deleteRelatedAll(['type_id'=>$this->id]);
+        Project::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return parent::beforeDelete();
     }
 
@@ -317,7 +317,8 @@ class ProjectType extends \app\components\TActiveRecord
             $model->save();
         }
     }
-   public static function addProjectType($datas)
+
+    public static function addProjectType($datas)
     {
         if (self::find()->count() != 0)
             return;

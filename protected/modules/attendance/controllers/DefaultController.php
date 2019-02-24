@@ -3,12 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-namespace app\modules\test\controllers;
+namespace app\modules\attendance\controllers;
 
 use app\components\TController;
 
 /**
- * Default controller for the `test` module
+ * Default controller for the `attendance` module
  */
 class DefaultController extends TController
 {

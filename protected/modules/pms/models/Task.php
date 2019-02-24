@@ -40,6 +40,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\pms\models\Project;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Task extends \app\components\TActiveRecord
 {
@@ -77,28 +78,24 @@ class Task extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     public static function getTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(TaskType::findActive()->all(), 'id', 'title');
     }
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_NEW => "New",
+            self::STATE_ASSIGNED => "Assigned",
+            self::STATE_INPROGRESS => "In-Progress",
+            self::STATE_UNDERREVIEW => "In-Review",
+            self::STATE_FIXED => "Fixed",
+            self::STATE_HOLD => "Hold",
+            self::STATE_CLOSED => "Closed"   
         ];
     }
 
@@ -111,9 +108,13 @@ class Task extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_NEW => "default",
+            self::STATE_ASSIGNED => "info",
+            self::STATE_INPROGRESS => "primary",
+            self::STATE_UNDERREVIEW => "default",
+            self::STATE_FIXED => "success",
+            self::STATE_HOLD => "warning",
+            self::STATE_CLOSED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -122,71 +123,81 @@ class Task extends \app\components\TActiveRecord
 
     public static function getActionOptions()
     {
-        return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
-        ];
+        if (User::isAdmin()) {
+            
+            return [
+                self::STATE_NEW => "New",
+                self::STATE_ASSIGNED => "Assigned",
+                self::STATE_INPROGRESS => "In-Progress",
+                self::STATE_UNDERREVIEW => "In-Review",
+                self::STATE_FIXED => "Fixed",
+                self::STATE_HOLD => "Hold",
+                self::STATE_CLOSED => "Closed"
+            ];
+        }
+        if (User::isManager()) {
+            return [
+                self::STATE_NEW => "New",
+                self::STATE_ASSIGNED => "Assigned",
+                self::STATE_INPROGRESS => "In-Progress",
+                self::STATE_UNDERREVIEW => "In-Review",
+                self::STATE_FIXED => "Fixed",
+                self::STATE_HOLD => "Hold"
+            ];
+        }
+        if (User::isUser()) {
+            return [
+                self::STATE_UNDERREVIEW => "In-Review"
+            ];
+        }
     }
 
     public static function getPlatformOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Platform::findActive()->all(), 'id', 'title');
     }
 
     public function getPlatform()
     {
-        $list = self::getPlatformOptions();
-        return isset($list[$this->platform_id]) ? $list[$this->platform_id] : 'Not Defined';
+        return $this->hasOne(Platform::className(), [
+            'id' => 'platform_id'
+        ]);
     }
 
     public static function getTestRequestOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map ( $this->project->getTestRequests(), 'id', 'title' );
     }
 
     public function getTestRequest()
     {
-        $list = self::getTestRequestOptions();
-        return isset($list[$this->test_request_id]) ? $list[$this->test_request_id] : 'Not Defined';
+        return $this->hasOne(Request::className(), [
+            'id' => 'test_request_id'
+        ]);
     }
 
     public static function getMilestoneOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map ( $this->project->getMilestoneOptions(), 'id', 'title' );
     }
 
     public function getMilestone()
     {
-        $list = self::getMilestoneOptions();
-        return isset($list[$this->milestone_id]) ? $list[$this->milestone_id] : 'Not Defined';
+        return $this->hasOne(Milestone::className(), [
+            'id' => 'milestone_id'
+        ]);
     }
 
     public static function getDuplicateOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map($this->project->getTasks(), 'id', 'full_name');
     }
 
     public function getDuplicate()
     {
-        $list = self::getDuplicateOptions();
-        return isset($list[$this->duplicate_id]) ? $list[$this->duplicate_id] : 'Not Defined';
+        return $this->hasOne(Task::className(), [
+            'id' => 'duplicate_id'
+        ]);
     }
 
     public static function getPriorityOptions()
@@ -207,11 +218,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getAssignToOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map($this->project->getTeam(), 'id', 'full_name');
     }
 
     public function beforeValidate()
@@ -546,8 +553,12 @@ class Task extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        TaskLink::deleteRelatedAll(['task_id'=>$this->id]);
-        Timer::deleteRelatedAll(['task_id'=>$this->id]);
+        TaskLink::deleteRelatedAll([
+            'task_id' => $this->id
+        ]);
+        Timer::deleteRelatedAll([
+            'task_id' => $this->id
+        ]);
         return parent::beforeDelete();
     }
 
@@ -556,7 +567,7 @@ class Task extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -657,6 +668,7 @@ class Task extends \app\components\TActiveRecord
         $msg = 'TASK: [' . $this->id . '] ' . $this->title . ' <br><br> State Changed : from ' . $this->getStateName($old_state) . ' to ' . $this->getStateName($this->state_id);
         return $msg;
     }
+
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -811,7 +823,8 @@ class Task extends \app\components\TActiveRecord
             $model->save();
         }
     }
-   public static function pendingTasks()
+
+    public static function pendingTasks()
     {
         $projectid = ProjectTeam::find()->select([
             'project_id'
@@ -835,7 +848,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function completeTasks()
     {
-        $projectid = ProjectTeam::find()->select([
+        $projectid = Team::find()->select([
             'project_id'
         ])->where([
             'user_id' => \Yii::$app->user->id
@@ -848,22 +861,6 @@ class Task extends \app\components\TActiveRecord
             $projectid
         ]);
         return $task;
-    }
-
-    public function getTeamUsers()
-    {
-        $data = [];
-        $models = ProjectTeam::find()->where([
-            'project_id' => $this->project_id
-        ]);
-        if (! empty($models)) {
-            foreach ($models->batch() as $models) {
-                foreach ($models as $model) {
-                    $data[$model->user_id] = $model->user;
-                }
-            }
-        }
-        return $data;
     }
 
     protected function processFeed($insert, $changedAttributes)

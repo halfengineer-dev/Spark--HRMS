@@ -15,18 +15,35 @@ use app\modules\pms\models\ProjectType as ProjectTypeModel;
  */
 class ProjectType extends ProjectTypeModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['title', 'description'], 'safe'],
+            [
+                [
+                    'id',
+                    'type_id',
+                    'state_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'description'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +51,12 @@ class ProjectType extends ProjectTypeModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -47,30 +67,42 @@ class ProjectType extends ProjectTypeModel
     public function search($params)
     {
         $query = ProjectTypeModel::find();
-
-		        $dataProvider = new ActiveDataProvider([
+        
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
-
-        if (!($this->load($params) && $this->validate())) {
+        
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        
         $query->andFilterWhere([
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'created_by_id' => $this->created_by_id
         ]);
-
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'description', $this->description]);
-
+        
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'description',
+            $this->description
+        ]);
+        
         return $dataProvider;
     }
 }

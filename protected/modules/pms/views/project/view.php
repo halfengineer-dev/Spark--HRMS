@@ -2,6 +2,7 @@
 
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\pms\models\Project;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -21,7 +22,23 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		</div>
 	</div>
-
+	<div class="row">
+		<?php if($model->state_id == Project::STATE_HOLD){?>
+		<div class="alert alert-danger"
+			style="text-align: center; color: red;">
+			<h3>ON HOLD</h3>
+			<p>Please contact Business Team regarding this Project</p>
+		</div> 
+	<?php }?>
+	<?php if($model->is_archived == Project::STATE_ARCHIVED) {?>
+	  <div class="alert alert-danger"
+			style="text-align: center; color: red;">
+			<h3>ARCHIVED</h3>
+			<p>Please contact Business Team regarding this Project</p>
+			<p>Read Only.Please do not create anything.</p>
+		</div>
+	<?php }?>
+	</div>
 	<div class=" panel ">
 		<div class=" panel-body ">
     <?php echo \app\components\TDetailView::widget([

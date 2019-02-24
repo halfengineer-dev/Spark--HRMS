@@ -1,0 +1,58 @@
+<?php
+
+use yii\helpers\Html;
+use app\components\TActiveForm;
+use app\models\User;
+
+/* @var $this yii\web\View */
+/* @var $model app\modules\attendance\models\Holiday */
+/* @var $form yii\widgets\ActiveForm */
+?>
+<header class="panel-heading">
+                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+                        </header>
+<div class="panel-body">
+
+    <?php 
+$form = TActiveForm::begin([
+					 'layout' => 'horizontal',
+						'id'	=> 'holiday-form',
+						]);
+						
+						
+echo $form->errorSummary($model);	
+?>
+
+
+
+
+
+		 <?php echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class,
+			[
+					//'dateFormat' => 'php:Y-m-d',
+	 				'options' => [ 'class' => 'form-control' ],
+	 				'clientOptions' =>
+	 				[
+			//'minDate' => 0,
+			'changeMonth' => true,'changeYear' => true ] ]) ?>
+	 		
+
+
+		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
+	 		
+
+
+		 <?php echo $form->field($model, 'is_working')->checkbox()//$form->field($model, 'is_working')->widget(kartik\widgets\SwitchInput::class,[]) ?>
+	 		
+
+
+	   <div class="form-group">
+		<div
+			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'holiday-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+    </div>
+	</div>
+
+    <?php TActiveForm::end(); ?>
+
+</div>

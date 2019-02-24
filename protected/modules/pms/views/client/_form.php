@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use app\components\World;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
@@ -42,18 +43,18 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'alternate_email')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'alternate_email')->textInput(['maxlength' => 255])  ?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'company_name')->textInput(['maxlength' => 512]) */ ?>
+		 <?php echo $form->field($model, 'company_name')->textInput(['maxlength' => 512])  ?>
 	 		
 
 	</div>
 	<div class="col-md-6">
 
 		
-		 <?php /*echo $form->field($model, 'skype_id')->dropDownList($model->getSkypeOptions(), ['prompt' => '']) */ ?>
+		 <?php echo $form->field($model, 'skype_id')->textInput(['maxlength' => 128]) ?>
 	 		
 
 
@@ -61,7 +62,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'country')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'country')->dropDownList(World::countries(), ['prompt' => '']) ?>
 	 		
 
 

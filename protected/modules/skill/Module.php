@@ -16,14 +16,15 @@ class Module extends TModule
 
     public $controllerNamespace = 'app\modules\skill\controllers';
 	
-	//public $defaultRoute = 'skill';
+	public $defaultRoute = 'skill';
 	
 
 
     public static function subNav()
     {
         return TController::addMenu(\Yii::t('app', 'Skills'), '#', 'key ', Module::isAdmin(), [
-           // TController::addMenu(\Yii::t('app', 'Home'), '//skill', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Home'), '//skill', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Type'), '//skill/type', 'lock', Module::isAdmin()),
         ]);
     }
 
@@ -33,16 +34,15 @@ class Module extends TModule
     }
   
     
-   /* public static function getRules()
+    public static function getRules()
     {
         return [
             
-            'skill/<id:\d+>/<title>' => 'skill/post/view',
-           // 'skill/post/<id:\d+>/<file>' => 'skill/post/image',
-           //'skill/category/<id:\d+>/<title>' => 'skill/category/type'
+            'skill/<id:\d+>/<title>' => 'skill/skill/view',
+            'skill/type/<id:\d+>/<title>' => 'skill/type/view'
         
         ];
     }
-    */
+  
     
 }

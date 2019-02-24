@@ -60,4 +60,7 @@
 	url = http://192.168.10.21/yii2/modules/fileshare.git
 [submodule "protected/modules/rbac"]
 	path = protected/modules/rbac
-	url = http://192.168.10.21/yii2/modules/rbac.git	
+	url = http://192.168.10.21/yii2/modules/rbac.git
+[submodule "protected/modules/gitlab"]
+	path = protected/modules/gitlab
+	url = http://192.168.10.21/yii2/modules/gitlab.git		

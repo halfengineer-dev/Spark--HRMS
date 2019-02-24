@@ -20,6 +20,8 @@ namespace app\modules\pms\models;
 
 use app\models\Feed;
 use Yii;
+use app\models\User;
+use yii\helpers\VarDumper;
 
 class Currency extends \app\components\TActiveRecord
 {
@@ -136,7 +138,7 @@ class Currency extends \app\components\TActiveRecord
                 ],
                 'integer'
             ],
-[
+            [
                 [
                     'created_by_id'
                 ],
@@ -251,7 +253,7 @@ class Currency extends \app\components\TActiveRecord
             'Feed',
             'model_id'
         ];
-       $relations['Invoices'] = [
+        $relations['Invoices'] = [
             'invoices',
             'PInvoice',
             'id',
@@ -352,6 +354,7 @@ class Currency extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function getByType($type)
     {
         if (is_numeric($type)) {
@@ -376,13 +379,13 @@ class Currency extends \app\components\TActiveRecord
 
     public static function getByName($name = 'USD')
     {
-        $model = Yii::$app->cache->get($name);
+        $model = false; // Yii::$app->cache->get($name);
         
-        if ($model == null) {
+        if ($model == false) {
             $model = self::find()->where([
                 'name' => $name,
                 'state_id' => self::STATE_ACTIVE
-            ]);
+            ])->one();
             Yii::$app->cache->set($name, $model);
         }
         return $model;
@@ -391,37 +394,52 @@ class Currency extends \app\components\TActiveRecord
     public static function sync()
     {
         $all = Currency::getActiveCurrencies();
-        $url = 'http://api.fixer.io/latest?base=USD&symbols=' . implode(',', $all);
-        
-        $response = @file_get_contents($url);
-        
-        $data = json_decode($response);
         
         foreach ($all as $name) {
+            $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
             
-            if (isset($data->rates->$name)) {
-                echo $data->rates->$name;
-                $c_model = Currency::getByName($name);
+            $response = @file_get_contents($url);
+            // var_dump ( $response );
+            $data = json_decode($response, true);
+            
+            if (isset($data['USD_' . $name])) {
+                
+                $model = Currency::getByName($name);
                 
                 $new_model = new Currency();
                 $new_model->name = trim($name);
-                $format = new \NumberFormatter('en_US', \NumberFormatter::CURRENCY);
                 
-                $new_model->symbol = self::get_currency_symbol($format->formatCurrency(123456789, $name));
-                $new_model->ex_rate = $data->rates->$name;
+                $new_model->symbol = self::getCurrencySymbol($name);
+                $new_model->ex_rate = $data['USD_' . $name];
                 $new_model->state_id = self::STATE_ACTIVE;
-                $new_model->created_by_id = User::isAdmin();
+                $new_model->created_by_id = 1;
                 
                 if (! $new_model->save()) {
                     print_R($new_model->getErrorsString());
                     exit();
                 }
+                if ($model != null) {
+                    VarDumper::dump($model);
+                    $model->state_id = self::STATE_DELETED;
+                    $model->updateAttributes([
+                        'state_id'
+                    ]);
+                }
+                self::log(VarDumper::dumpAsString($new_model->attributes));
             }
         }
     }
 
+    public static function getCurrencySymbol($currencyCode, $locale = 'en_US')
+    {
+        $formatter = new \NumberFormatter($locale . '@currency=' . $currencyCode, \NumberFormatter::CURRENCY);
+        return $formatter->getSymbol(\NumberFormatter::CURRENCY_SYMBOL);
+    }
+
     public static function get_currency_symbol($string)
     {
+        $format = new \NumberFormatter('en_US', \NumberFormatter::CURRENCY);
+        $string = $format->formatCurrency(123456789, $string);
         $symbol = '';
         $length = mb_strlen($string, 'utf-8');
         for ($i = 0; $i < $length; $i ++) {

@@ -29,6 +29,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Client extends \app\components\TActiveRecord
 {
@@ -97,11 +98,7 @@ class Client extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
     }
 
     public function beforeValidate()

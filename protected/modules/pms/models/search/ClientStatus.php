@@ -15,18 +15,37 @@ use app\modules\pms\models\ClientStatus as ClientStatusModel;
  */
 class ClientStatus extends ClientStatusModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'project_id', 'state_id', 'type_id', 'created_by_id'], 'integer'],
-            [['date', 'content', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'project_id',
+                    'state_id',
+                    'type_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'date',
+                    'content',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +53,12 @@ class ClientStatus extends ClientStatusModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -47,32 +69,48 @@ class ClientStatus extends ClientStatusModel
     public function search($params)
     {
         $query = ClientStatusModel::find();
-
-		        $dataProvider = new ActiveDataProvider([
+        
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
-
-        if (!($this->load($params) && $this->validate())) {
+        
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        
         $query->andFilterWhere([
             'project_id' => $this->project_id,
             'state_id' => $this->state_id,
             'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id,
+            'created_by_id' => $this->created_by_id
         ]);
-
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'date', $this->date])
-            ->andFilterWhere(['like', 'content', $this->content])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
-
+        
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'date',
+            $this->date
+        ])
+            ->andFilterWhere([
+            'like',
+            'content',
+            $this->content
+        ])
+            ->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ]);
+        
         return $dataProvider;
     }
 }

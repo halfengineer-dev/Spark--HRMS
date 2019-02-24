@@ -91,7 +91,7 @@ class Project extends \app\components\TActiveRecord
 
     public static function getClientOptions()
     {
-        return ArrayHelper::Map(Client::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
     }
 
     public function getClient()
@@ -166,9 +166,6 @@ class Project extends \app\components\TActiveRecord
         $list = self::getCompanyOptions();
         return isset($list[$this->company_id]) ? $list[$this->company_id] : 'Not Defined';
     }
-
-    public function getProgress()
-    {}
 
     public static function getManagerOptions()
     {
@@ -416,7 +413,6 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
-
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -536,6 +532,22 @@ class Project extends \app\components\TActiveRecord
         return $this->hasMany(Task::className(), [
             'project_id' => 'id'
         ]);
+    }
+
+    public function getTeamUsers()
+    {
+        $data = [];
+        $models = Team::findActive()->andWhere([
+            'project_id' => $this->id
+        ])->all();
+        if (! empty($models)) {
+            foreach ($models->batch() as $models) {
+                foreach ($models as $model) {
+                    $data[$model->user_id] = $model->user;
+                }
+            }
+        }
+        return $data;
     }
 
     /**
@@ -690,20 +702,38 @@ class Project extends \app\components\TActiveRecord
         if (! parent::beforeDelete()) {
             return false;
         }
-        // TODO : start here
-        // Agreement::deleteRelatedAll(['project_id'=>$this->id]);
-        // ClientFeedback::deleteRelatedAll(['project_id'=>$this->id]);
-        // ClientStatus::deleteRelatedAll(['project_id'=>$this->id]);
-        // DevPlatform::deleteRelatedAll(['project_id'=>$this->id]);
-        // Invoice::deleteRelatedAll(['project_id'=>$this->id]);
-        // Milestone::deleteRelatedAll(['project_id'=>$this->id]);
-        // ProjectStatus::deleteRelatedAll(['project_id'=>$this->id]);
-        // ReleaseSheetItem::deleteRelatedAll(['project_id'=>$this->id]);
-        // Task::deleteRelatedAll(['project_id'=>$this->id]);
-        // Team::deleteRelatedAll(['project_id'=>$this->id]);
+        Agreement::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        ClientFeedback::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        ClientStatus::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        DevPlatform::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        Invoice::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        Milestone::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        ProjectStatus::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        ReleaseSheetItem::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        Task::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        Team::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
         return parent::beforeDelete();
     }
-
 
     public function asJson($with_relations = false)
     {
@@ -876,14 +906,13 @@ class Project extends \app\components\TActiveRecord
         }
         return $json;
     }
-    
+
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
-
+        
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -997,7 +1026,7 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-    public function getProjectProgress()
+    public function getProgress()
     {
         $total = Milestone::find()->where([
             'project_id' => $this->id
@@ -1017,41 +1046,31 @@ class Project extends \app\components\TActiveRecord
         $this->progress_id = $progress;
     }
 
-    public function getProjectPerformance()
+    public function getPerformance()
     {
         $per = 0;
-        $paid_amount = Invoice::getPaid($this->id);
+        $paid_amount = $this->getPaidInvoices();
         $total_hr = $this->getTotalTime();
         
         if ($total_hr == 0) {
-            $per = 0;
-        } else {
-            $per = ($paid_amount / $total_hr) * 10;
+            $total_hr = 1;
         }
+        $per = ($paid_amount / $total_hr) * 10;
+        
         return round($per);
     }
 
-    public function getCompletedMilestone()
+    public function getMilestonesAmount($state = Milestone::STATE_COMPLETED)
     {
-        $amount = 0;
-        $models = Milestone::find()->select('amount')
-            ->where([
+        return Milestone::find()->where([
             'project_id' => $this->id,
-            'state_id' => Milestone::STATE_COMPLETED
-        ])
-            ->all();
-        if (! empty($models)) {
-            foreach ($models as $model) {
-                $amount += $model->amount;
-            }
-        }
-        return $amount;
+            'state_id' => $state
+        ])->sum('amount');
     }
 
-    public function getPendingMilestone()
+    public function getPendingMilestones()
     {
-        $amount = 0;
-        $models = Milestone::find()->select('amount')
+        return  Milestone::find()
             ->where([
             'project_id' => $this->id
         ])
@@ -1060,16 +1079,10 @@ class Project extends \app\components\TActiveRecord
             'state_id',
             Milestone::STATE_COMPLETED
         ])
-            ->all();
-        if (! empty($models)) {
-            foreach ($models as $model) {
-                $amount += $model->amount;
-            }
-        }
-        return $amount;
+        ->sum('amount');
     }
 
-    public function getPaidInvoice()
+    public function getPaidInvoices()
     {
         $model = Invoice::find()->select('amount')
             ->where([
@@ -1082,9 +1095,9 @@ class Project extends \app\components\TActiveRecord
         return 0;
     }
 
-    public function getPendingInvoice()
+    public function getPendingInvoices()
     {
-        $model = Invoice::find()->select('amount')
+        return Invoice::find()->select('amount')
             ->where([
             'project_id' => $this->id
         ])
@@ -1094,19 +1107,16 @@ class Project extends \app\components\TActiveRecord
                 'state_id' => Invoice::STATE_PAID
             ]
         ])
-            ->one();
-        if (! empty($model))
-            return $model->amount;
-        return 0;
+        ->sum('amount');
     }
 
-    public function getPendingTask()
+    public function getPendingTasks()
     {
-        $models = Task::findActive(Task::STATE_ASSIGNED)->where([
+        return Task::find()->where([
             'project_id' => $this->id
-        ])->count();
-        
-        return $models;
+        ])
+        ->andWehere(['in','project_id',[Task::STATE_ASSIGNED]])
+        ->count();
     }
 
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
@@ -1136,7 +1146,7 @@ class Project extends \app\components\TActiveRecord
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
 
-    public function isProjectOwner()
+    public function isOwner()
     {
         return ($this->created_by_id == \Yii::$app->user->id);
     }
