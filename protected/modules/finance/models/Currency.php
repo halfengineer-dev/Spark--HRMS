@@ -193,6 +193,29 @@ class Currency extends \app\components\TActiveRecord
         ];
     }
 
+/**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getInvoices()
+    {
+        return $this->hasMany(Invoice::className(), [
+            'currency_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMilestones()
+    {
+        return $this->hasMany(Milestone::className(), [
+            'currency_id' => 'id'
+        ]);
+    }
+
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -218,6 +241,18 @@ class Currency extends \app\components\TActiveRecord
             'feeds',
             'Feed',
             'model_id'
+        ];
+        $relations['Invoices'] = [
+            'invoices',
+            'PInvoice',
+            'id',
+            'currency_id'
+        ];
+        $relations['Milestones'] = [
+            'milestones',
+            'Milestone',
+            'id',
+            'currency_id'
         ];
         return $relations;
     }
@@ -315,5 +350,119 @@ class Currency extends \app\components\TActiveRecord
             $model->type_id = 0;
             $model->save();
         }
+    }
+
+    public static function getByType($type)
+    {
+        if (is_numeric($type)) {
+            $modelold = self::find()->where([
+                'id' => $type
+                // 'state_id' => self::STATE_PUBLISHED
+            ]);
+            $type = $modelold->name;
+        }
+        
+        $model = Yii::$app->cache->get($type);
+        
+        if ($model == null) {
+            $model = self::find()->where([
+                'name' => $type,
+                'state_id' => self::STATE_PUBLISHED
+            ]);
+            Yii::$app->cache->set($type, $model);
+        }
+        return $model;
+    }
+
+    public static function getByName($name = 'USD')
+    {
+        $model = false; // Yii::$app->cache->get($name);
+        
+        if ($model == false) {
+            $model = self::find()->where([
+                'name' => $name,
+                'state_id' => self::STATE_ACTIVE
+            ])->one();
+            Yii::$app->cache->set($name, $model);
+        }
+        return $model;
+    }
+
+    public static function sync()
+    {
+        $all = Currency::getActiveCurrencies();
+        
+        foreach ($all as $name) {
+            $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
+            
+            $response = @file_get_contents($url);
+            // var_dump ( $response );
+            $data = json_decode($response, true);
+            
+            if (isset($data['USD_' . $name])) {
+                
+                $model = Currency::getByName($name);
+                
+                $new_model = new Currency();
+                $new_model->name = trim($name);
+                
+                $new_model->symbol = self::getCurrencySymbol($name);
+                $new_model->ex_rate = $data['USD_' . $name];
+                $new_model->state_id = self::STATE_ACTIVE;
+                $new_model->created_by_id = 1;
+                
+                if (! $new_model->save()) {
+                    print_R($new_model->getErrorsString());
+                    exit();
+                }
+                if ($model != null) {
+                    VarDumper::dump($model);
+                    $model->state_id = self::STATE_DELETED;
+                    $model->updateAttributes([
+                        'state_id'
+                    ]);
+                }
+                self::log(VarDumper::dumpAsString($new_model->attributes));
+            }
+        }
+    }
+
+    public static function getCurrencySymbol($currencyCode, $locale = 'en_US')
+    {
+        $formatter = new \NumberFormatter($locale . '@currency=' . $currencyCode, \NumberFormatter::CURRENCY);
+        return $formatter->getSymbol(\NumberFormatter::CURRENCY_SYMBOL);
+    }
+
+    public static function get_currency_symbol($string)
+    {
+        $format = new \NumberFormatter('en_US', \NumberFormatter::CURRENCY);
+        $string = $format->formatCurrency(123456789, $string);
+        $symbol = '';
+        $length = mb_strlen($string, 'utf-8');
+        for ($i = 0; $i < $length; $i ++) {
+            $char = mb_substr($string, $i, 1, 'utf-8');
+            if (! ctype_digit($char) && ! ctype_punct($char))
+                $symbol .= $char;
+        }
+        return $symbol;
+    }
+
+    public static function getActiveCurrencies()
+    {
+        $all = self::find()->where([
+            'state_id' => self::STATE_ACTIVE
+        
+        ])->all();
+        
+        if ($all == null)
+            $all = [
+                'USD',
+                'AUD',
+                'SGD',
+                'EUR',
+                'INR',
+                'GBP'
+            ];
+        return $all;
     }
 }

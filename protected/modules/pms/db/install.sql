@@ -6,25 +6,6 @@ SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 
 -- -------------------------------------------
--- TABLE `tbl_pms_currency`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_pms_currency`;
-CREATE TABLE IF NOT EXISTS `tbl_pms_currency` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(512) COLLATE utf8_unicode_ci NOT NULL,
-  `symbol` varchar(512) COLLATE utf8_unicode_ci NOT NULL,
-  `ex_rate` float NOT NULL DEFAULT '1.0',
-  `state_id` int(11) NOT NULL DEFAULT '1',
-  `type_id` int(11) NOT NULL DEFAULT '0',
-  `created_on` datetime DEFAULT NULL,
-  `created_by_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  INDEX(`name`),
-  KEY `fk_currency_created_by_id` (`created_by_id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
-
--- -------------------------------------------
 -- TABLE `tbl_pms_project_type`
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_pms_project_type`;
@@ -48,31 +29,35 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
   `description` text COLLATE utf8_unicode_ci,
-  `client_id` int(11) DEFAULT NULL,
-  `type_id` int(11) DEFAULT NULL,
-  `is_public` int(11) DEFAULT '0',
-  `is_archived` tinyint(1) NOT NULL,
+  `client_id` int(11) NOT NULL,
+  `is_public` int(11) DEFAULT '1',
+  `is_archived` tinyint(1) DEFAULT '0',
   `planned_start_date` date DEFAULT NULL,
   `planned_end_date` date DEFAULT NULL,
   `actual_start_date` datetime DEFAULT NULL,
   `actual_end_date` datetime DEFAULT NULL,
-  `lead_id` int(11) DEFAULT NULL,
-  `old_project_id` int(11) DEFAULT NULL,
+
   `conclusion` text COLLATE utf8_unicode_ci,
+
+  `type_id` int(11) DEFAULT '0',  
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL DEFAULT '1',
   `progress_id` int(11) DEFAULT NULL,
   `avg_rate` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `total_time` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `manager_id` int(11) NOT NULL DEFAULT '3',
-  `created_on` datetime DEFAULT NULL,
+  `lead_id` int(11) DEFAULT NULL,
+  `old_project_id` int(11) DEFAULT NULL,  
+  `manager_id` int(11) NOT NULL ,
+  `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
   KEY `fk_project_type` (`type_id`),
   KEY `fk_project_create_user` (`created_by_id`),
   CONSTRAINT `fk_project_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_project_type` FOREIGN KEY (`type_id`) REFERENCES `tbl_pms_project_type` (`id`)
+  CONSTRAINT `fk_project_type` FOREIGN KEY (`type_id`) REFERENCES `tbl_pms_project_type` (`id`),
+    KEY `fk_pms_project_company_id` (`company_id`),
+  CONSTRAINT `fk_pms_project_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -94,7 +79,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client` (
   `created_by_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
-  INDEX(`title`),
+  INDEX(`name`),
   INDEX(`email`),
   INDEX(`country`),
   KEY `fk_pms_client_created_by_id` (`created_by_id`),
@@ -136,7 +121,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client_status` (
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  INDEX(`title`),
+  INDEX(`date`),
   KEY `fk_client_status_create_user` (`created_by_id`),
   KEY `fk_client_status_project_id` (`project_id`),
     CONSTRAINT `fk_client_status_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
@@ -171,12 +156,12 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_agreement` (
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
-  KEY `fk_agreement_client_id` (`client_id`),
-  KEY `fk_agreement_project_id` (`project_id`),
-  KEY `fk_agreement_created_by_id` (`created_by_id`),
-  CONSTRAINT `fk_agreement_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_agreement_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
-  CONSTRAINT `fk_agreement_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`)
+  KEY `fk_pms_agreement_client_id` (`client_id`),
+  KEY `fk_pms_agreement_project_id` (`project_id`),
+  KEY `fk_pms_agreement_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_pms_agreement_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_pms_agreement_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
+  CONSTRAINT `fk_pms_agreement_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -186,7 +171,6 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_agreement` (
 DROP TABLE IF EXISTS `tbl_pms_invoice`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `project_id` int(11) NOT NULL, 
   `amount` int(32) NOT NULL,
   `currency_type_id` int(32) NOT NULL DEFAULT '1',
   `gst` int(11) DEFAULT NULL,
@@ -195,16 +179,21 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `description` text COLLATE utf8_unicode_ci,
+  `project_id` int(11) NOT NULL,
   `milestone_id` int(11) DEFAULT NULL,
-  `client_id` int(11) DEFAULT NULL,
-  `company_id` int(11) DEFAULT NULL,  
+  `client_id` int(11) NOT NULL,
+  `company_id` int(11) NOT NULL,
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_invoice_create_user` (`created_by_id`),
-  KEY `fk_invoice_project` (`project_id`),
-  CONSTRAINT `fk_invoice_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_invoice_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
+  KEY `fk_pms_invoice_create_user` (`created_by_id`),
+  KEY `fk_pms_invoice_project` (`project_id`),
+  CONSTRAINT `fk_pms_invoice_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_pms_invoice_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
+  KEY `fk_pms_invoice_client_id` (`client_id`),
+  CONSTRAINT `fk_pms_invoice_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`),
+  KEY `fk_pms_invoice_company_id` (`company_id`),
+  CONSTRAINT `fk_pms_invoice_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_pms_company` (`id`),  
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 

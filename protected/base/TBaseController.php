@@ -53,14 +53,7 @@ abstract class TBaseController extends Controller
 
     public function beforeAction($action)
     {
-        if (! file_exists(DB_CONFIG_FILE_PATH)) {
-            if ($this->module->id != 'installer') {
-                $this->redirect([
-                    "/installer"
-                ]);
-                return false;
-            }
-        }
+       
         if ('YII_ENV' == 'dev') {
             if (! $this->checkIPAccess() && ! in_array(\Yii::$app->controller->id, [
                 'log',
@@ -72,11 +65,7 @@ abstract class TBaseController extends Controller
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.' . Yii::$app->request->userIP));
             }
         }
-        if (User::find()->count() == 0 && $this->id != 'user' && $action != 'add-admin') {
-            return $this->redirect([
-                '/user/add-admin'
-            ]);
-        }
+
         if (! \Yii::$app->user->isGuest) {
             $this->layout = 'main';
         }

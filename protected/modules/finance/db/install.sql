@@ -47,7 +47,6 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_projection` (
   CONSTRAINT `fk_finance_projection_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
-
 -- -------------------------------------------
 -- TABLE `tbl_finance_expense_type`
 -- -------------------------------------------

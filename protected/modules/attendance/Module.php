@@ -23,6 +23,7 @@ class Module extends TModule
     public static function subNav()
     {
         return TController::addMenu(\Yii::t('app', 'Attendance'), '#', 'key ', Module::isAdmin(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//attendance', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', Module::isAdmin())
         ]);
