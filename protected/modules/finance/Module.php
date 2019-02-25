@@ -7,7 +7,6 @@ namespace app\modules\finance;
 
 use app\components\TController;
 use app\components\TModule;
-use app\models\User;
 
 /**
  * finance module definition class

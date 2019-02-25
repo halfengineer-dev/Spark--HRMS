@@ -13,14 +13,14 @@ CREATE TABLE IF NOT EXISTS `tbl_payroll_item` (
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
-  `create_time` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_payroll_item_company_id` (`company_id`),
   KEY `fk_payroll_item_user_id` (`user_id`),
-  KEY `fk_payroll_item_create_user_id` (`create_user_id`),
+  KEY `fk_payroll_item_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_payroll_item_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
-  CONSTRAINT `fk_payroll_item_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_payroll_item_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_payroll_item_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
@@ -37,14 +37,14 @@ CREATE TABLE IF NOT EXISTS `tbl_payroll_salary` (
   `head_type` int(11) NOT NULL,
   `company_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
-  `create_time` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_payroll_salary_company_id` (`company_id`),
   KEY `fk_payroll_salary_user_id` (`user_id`),
-  KEY `fk_payroll_salary_create_user_id` (`create_user_id`),
+  KEY `fk_payroll_salary_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_payroll_salary_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
-  CONSTRAINT `fk_payroll_salary_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_payroll_salary_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_payroll_salary_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
@@ -57,11 +57,11 @@ CREATE TABLE IF NOT EXISTS `tbl_payroll_setting` (
   `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `key` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `value` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `create_user_id` int(11) NOT NULL,
-  `create_time` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_payroll_setting_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_payroll_setting_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`)
+  KEY `fk_payroll_setting_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_payroll_setting_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -76,13 +76,13 @@ CREATE TABLE IF NOT EXISTS `tbl_payroll_transfer` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
-  `create_time` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_payroll_transfer_company_id` (`company_id`),
-  KEY `fk_payroll_transfer_create_user_id` (`create_user_id`),
+  KEY `fk_payroll_transfer_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_payroll_transfer_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
-  CONSTRAINT `fk_payroll_transfer_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`)
+  CONSTRAINT `fk_payroll_transfer_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -102,13 +102,13 @@ CREATE TABLE IF NOT EXISTS `tbl_payroll_transfer_item` (
   `state_id` int(11) NOT NULL DEFAULT '0',
   `user_id` int(11) NOT NULL,
   `transfer_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
-  `create_time` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_payroll_transfer_item_transfer_id` (`transfer_id`),
   KEY `fk_payroll_transfer_item_user_id` (`user_id`),
-  KEY `fk_payroll_transfer_item_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_payroll_transfer_item_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
+  KEY `fk_payroll_transfer_item_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_payroll_transfer_item_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_payroll_transfer_item_transfer_id` FOREIGN KEY (`transfer_id`) REFERENCES `tbl_payroll_transfer` (`id`),
   CONSTRAINT `fk_payroll_transfer_item_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;

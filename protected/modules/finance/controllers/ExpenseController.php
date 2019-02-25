@@ -5,88 +5,95 @@
  */
 namespace app\modules\finance\controllers;
 
-use Yii;
-use app\modules\finance\models\Expense;
-use app\modules\finance\models\search\Expense as ExpenseSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\models\User;
+use app\modules\company\models\Company;
+use app\modules\finance\models\Currency;
+use app\modules\finance\models\Expense;
+use app\modules\finance\models\ExpenseType;
+use app\modules\finance\models\search\Expense as ExpenseSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
+
 /**
  * ExpenseController implements the CRUD actions for Expense model.
  */
 class ExpenseController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												//'delete',
-												'ajax',
-												'mass'
-										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
-
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            // 'delete',
+                            'ajax',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all Expense models.
+     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new ExpenseSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single Expense model.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -94,13 +101,15 @@ class ExpenseController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new Expense model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
     public function actionAdd(/* $id*/)
@@ -109,82 +118,87 @@ class ExpenseController extends TController
         $model->loadDefaultValues();
         $model->state_id = Expense::STATE_ACTIVE;
         
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
-            if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
-        }*/
+        /*
+         * if (is_numeric($id)) {
+         * $resume = Resume::findOne($id);
+         * if ($resume)
+         * $model->id = $id;
+         * else
+         * throw new NotFoundHttpException('The requested resume does not exist.');
+         * }
+         */
         
         $model->checkRelatedData([
-       	'created_by_id' => User::class,
-	'type_id' => ExpenseType::class,
-	'company_id' => Company::class,
-	'currency_id' => Currency::class,
+            'created_by_id' => User::class,
+            'type_id' => ExpenseType::class,
+            'company_id' => Company::class,
+            'currency_id' => Currency::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Updates an existing Expense model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Deletes an existing Expense model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
+
     /**
      * Truncate an existing Expense model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -206,6 +220,7 @@ class ExpenseController extends TController
     /**
      * Finds the Expense model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return Expense the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -213,16 +228,17 @@ class ExpenseController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Expense::findOne($id)) !== null) {
-
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
-
+            
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
             
@@ -278,7 +294,7 @@ class ExpenseController extends TController
                     ];
                 }
                 break;
- 
+            
             default:
             case 'view':
                 {
@@ -300,7 +316,7 @@ class ExpenseController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
