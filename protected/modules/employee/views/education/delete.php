@@ -44,7 +44,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
-            'create_time:datetime',
+            'created_on:datetime',
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',

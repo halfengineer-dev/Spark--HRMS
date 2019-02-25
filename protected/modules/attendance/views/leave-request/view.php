@@ -1,0 +1,92 @@
+<?php
+
+use app\components\useraction\UserAction;
+use app\modules\comment\widgets\CommentsWidget;
+/* @var $this yii\web\View */
+/* @var $model app\modules\attendance\models\LeaveRequest */
+
+/*$this->title =  $model->label() .' : ' . $model->id; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Leave Requests'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = (string)$model;
+?>
+
+<div class="wrapper">
+	<div class=" panel ">
+
+		<div
+			class="leave-request-view panel-body">
+			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+
+
+
+		</div>
+	</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+    <?php echo \app\components\TDetailView::widget([
+    	'id'	=> 'leave-request-detail-view',
+        'model' => $model,
+        'options'=>['class'=>'table table-bordered'],
+        'attributes' => [
+            'id',
+            'start_date:html',
+            'end_date:datetime',
+            'is_halfday:boolean',
+            'is_shortleave',
+            [
+			'attribute' => 'type_id',
+			'value' => $model->getType(),
+			],
+            /*'description:html',*/
+            [
+			'attribute' => 'state_id',
+			'format'=>'raw',
+			'value' => $model->getStateBadge(),],
+            'created_on:datetime',
+            [
+			'attribute' => 'created_by_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('created_by_id'),
+			],
+        ],
+    ]) ?>
+
+
+<?php  echo $model->description;?>
+
+
+		<?php				echo UserAction::widget ( [
+						'model' => $model,
+						'attribute' => 'state_id',
+						'states' => $model->getStateOptions ()
+				] );
+				?>
+
+		</div>
+</div>
+ 
+
+
+	<div class=" panel ">
+				<div class=" panel-body ">
+					<div
+						class="leave-request-panel">
+
+<?php
+$this->context->startPanel();
+	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+
+$this->context->endPanel();
+?>
+				</div>
+				</div>
+			</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+
+<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+			</div>
+	</div>
+</div>

@@ -51,7 +51,7 @@ use yii\widgets\Pjax;
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],*/
             /* 'conclusion:html',*/
-            /* 'create_time:datetime',*/
+            /* 'created_on:datetime',*/
             /* [
 				'attribute' => 'create_user_id',
 				'format'=>'raw',

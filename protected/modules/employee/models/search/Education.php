@@ -22,7 +22,7 @@ class Education extends EducationModel
     {
         return [
             [['id', 'stream', 'type_id', 'created_by_id', 'employee_id'], 'integer'],
-            [['course', 'institute', 'university', 'marks', 'remark', 'start_date', 'end_date', 'create_time'], 'safe'],
+            [['course', 'institute', 'university', 'marks', 'remark', 'start_date', 'end_date', 'created_on'], 'safe'],
         ];
     }
 
@@ -76,7 +76,7 @@ class Education extends EducationModel
             ->andFilterWhere(['like', 'remark', $this->remark])
             ->andFilterWhere(['like', 'start_date', $this->start_date])
             ->andFilterWhere(['like', 'end_date', $this->end_date])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

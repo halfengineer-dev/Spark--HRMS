@@ -31,7 +31,7 @@ use yii\widgets\Pjax;
 						],
 
             'id',
-            'name',
+            'full_name',
             /* 'offered_designation',*/
             /* 'job_description:html',*/
             'joining_date:date',
@@ -52,11 +52,11 @@ use yii\widgets\Pjax;
             /* 'in_night_shift:boolean',*/
             /* 'working_hours',*/
             /* 'resume_id',*/
-            /* 'create_time:datetime',*/
+            /* 'created_on:datetime',*/
             /* [
-				'attribute' => 'employee_id',
+				'attribute' => 'company_id',
 				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('employee_id');  },
+				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
 				],*/
             /* [
 				'attribute' => 'create_user_id',

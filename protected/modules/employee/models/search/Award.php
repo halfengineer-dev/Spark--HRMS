@@ -22,7 +22,7 @@ class Award extends AwardModel
     {
         return [
             [['id', 'employee_id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['title', 'content', 'remark', 'create_time'], 'safe'],
+            [['title', 'content', 'remark', 'created_on'], 'safe'],
         ];
     }
 
@@ -72,7 +72,7 @@ class Award extends AwardModel
             ->andFilterWhere(['like', 'title', $this->title])
             ->andFilterWhere(['like', 'content', $this->content])
             ->andFilterWhere(['like', 'remark', $this->remark])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

@@ -4,45 +4,46 @@
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 namespace app\modules\pms;
+
 use app\components\TController;
 use app\components\TModule;
-use app\models\User;
+
 /**
  * pms module definition class
  */
 class Module extends TModule
 {
+
     const NAME = 'pms';
 
     public $controllerNamespace = 'app\modules\pms\controllers';
-	
-	//public $defaultRoute = 'pms';
-	
 
-
+    // public $defaultRoute = 'pms';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Pms'), '#', 'key ', Module::isAdmin(), [
-           // TController::addMenu(\Yii::t('app', 'Home'), '//pms', 'lock', Module::isAdmin()),
+        return TController::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', Module::isAdmin(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//pms', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Tasks'), '//pms/task', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Clients'), '//pms/client', 'lock', Module::isAdmin()),
         ]);
     }
- 
+
     public static function dbFile()
     {
         return __DIR__ . '/db/install.sql';
     }
-  
     
- /*  public static function getRules()
-    {
-        return [
-            
-            'pms/<id:\d+>/<title>' => 'pms/post/view',
-           // 'pms/post/<id:\d+>/<file>' => 'pms/post/image',
-           //'pms/category/<id:\d+>/<title>' => 'pms/category/type'
-        
-        ];
-    } */
- 
-    
+    /*
+     * public static function getRules()
+     * {
+     * return [
+     *
+     * 'pms/<id:\d+>/<title>' => 'pms/post/view',
+     * // 'pms/post/<id:\d+>/<file>' => 'pms/post/image',
+     * //'pms/category/<id:\d+>/<title>' => 'pms/category/type'
+     *
+     * ];
+     * }
+     */
 }

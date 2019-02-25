@@ -12,7 +12,7 @@
  * @property string $bank_account
  * @property string $passbook_name
  * @property string $ifsc_no
- * @property string $create_time
+ * @property string $created_on
  * @property integer $created_by_id
  * @property integer $employee_id === Related data ===
  * @property User $createdBy
@@ -44,8 +44,8 @@ class Bank extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
@@ -72,7 +72,7 @@ class Bank extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -164,7 +164,7 @@ class Bank extends \app\components\TActiveRecord
             'bank_account' => Yii::t('app', 'Bank Account'),
             'passbook_name' => Yii::t('app', 'Passbook Name'),
             'ifsc_no' => Yii::t('app', 'Ifsc No'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By'),
             'employee_id' => Yii::t('app', 'Employee')
         ];
@@ -256,7 +256,7 @@ class Bank extends \app\components\TActiveRecord
         $json['bank_account'] = $this->bank_account;
         $json['passbook_name'] = $this->passbook_name;
         $json['ifsc_no'] = $this->ifsc_no;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         $json['employee_id'] = $this->employee_id;
         if ($with_relations) {

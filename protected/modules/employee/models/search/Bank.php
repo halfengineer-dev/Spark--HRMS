@@ -22,7 +22,7 @@ class Bank extends BankModel
     {
         return [
             [['id', 'created_by_id', 'employee_id'], 'integer'],
-            [['bank_name', 'bank_account', 'passbook_name', 'ifsc_no', 'create_time'], 'safe'],
+            [['bank_name', 'bank_account', 'passbook_name', 'ifsc_no', 'created_on'], 'safe'],
         ];
     }
 
@@ -71,7 +71,7 @@ class Bank extends BankModel
             ->andFilterWhere(['like', 'bank_account', $this->bank_account])
             ->andFilterWhere(['like', 'passbook_name', $this->passbook_name])
             ->andFilterWhere(['like', 'ifsc_no', $this->ifsc_no])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

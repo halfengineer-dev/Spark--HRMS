@@ -1,23 +1,3 @@
--- -------------------------------------------
--- TABLE `tbl_payroll_esi`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_payroll_esi`;
-CREATE TABLE IF NOT EXISTS `tbl_payroll_esi` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `esi_number` int(11) NOT NULL,
-  `enrollment_date` date NOT NULL,
-  `exit_date` date DEFAULT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `type_id` int(11) NOT NULL DEFAULT '0',
-  `user_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
-  `create_time` datetime NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_payroll_esi_user_id` (`user_id`),
-  KEY `fk_payroll_esi_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_payroll_esi_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_payroll_esi_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_payroll_item`
@@ -42,27 +22,6 @@ CREATE TABLE IF NOT EXISTS `tbl_payroll_item` (
   CONSTRAINT `fk_payroll_item_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
   CONSTRAINT `fk_payroll_item_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_payroll_item_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
--- -------------------------------------------
--- TABLE `tbl_payroll_pf`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_payroll_pf`;
-CREATE TABLE IF NOT EXISTS `tbl_payroll_pf` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `pf_number` int(11) NOT NULL,
-  `enrollment_date` date NOT NULL,
-  `exit_date` date DEFAULT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `type_id` int(11) NOT NULL DEFAULT '0',
-  `user_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
-  `create_time` datetime NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_payroll_pf_user_id` (`user_id`),
-  KEY `fk_payroll_pf_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_payroll_pf_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_payroll_pf_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------

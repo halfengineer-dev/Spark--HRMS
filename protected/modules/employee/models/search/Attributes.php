@@ -22,7 +22,7 @@ class Attributes extends AttributesModel
     {
         return [
             [['id', 'created_by_id', 'employee_id'], 'integer'],
-            [['activities', 'hobbies', 'intrests', 'positive_strenghts', 'negative_strengths', 'achivements', 'goal_in_life', 'create_time'], 'safe'],
+            [['activities', 'hobbies', 'intrests', 'positive_strenghts', 'negative_strengths', 'achivements', 'goal_in_life', 'created_on'], 'safe'],
         ];
     }
 
@@ -74,7 +74,7 @@ class Attributes extends AttributesModel
             ->andFilterWhere(['like', 'negative_strengths', $this->negative_strengths])
             ->andFilterWhere(['like', 'achivements', $this->achivements])
             ->andFilterWhere(['like', 'goal_in_life', $this->goal_in_life])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

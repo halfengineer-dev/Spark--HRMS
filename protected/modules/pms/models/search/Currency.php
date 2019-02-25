@@ -15,19 +15,42 @@ use app\modules\pms\models\Currency as CurrencyModel;
  */
 class Currency extends CurrencyModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'state_id', 'type_id', 'created_by_id'], 'integer'],
-            [['name', 'symbol', 'created_on'], 'safe'],
-            [['ex_rate'], 'number'],
+            [
+                [
+                    'id',
+                    'state_id',
+                    'type_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'name',
+                    'symbol',
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'ex_rate'
+                ],
+                'number'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -35,9 +58,12 @@ class Currency extends CurrencyModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -48,32 +74,48 @@ class Currency extends CurrencyModel
     public function search($params)
     {
         $query = CurrencyModel::find();
-
-		        $dataProvider = new ActiveDataProvider([
+        
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
-
-        if (!($this->load($params) && $this->validate())) {
+        
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        
         $query->andFilterWhere([
             'ex_rate' => $this->ex_rate,
             'state_id' => $this->state_id,
             'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id,
+            'created_by_id' => $this->created_by_id
         ]);
-
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'name', $this->name])
-            ->andFilterWhere(['like', 'symbol', $this->symbol])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
-
+        
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'name',
+            $this->name
+        ])
+            ->andFilterWhere([
+            'like',
+            'symbol',
+            $this->symbol
+        ])
+            ->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ]);
+        
         return $dataProvider;
     }
 }

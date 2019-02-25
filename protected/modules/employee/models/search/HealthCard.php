@@ -22,7 +22,7 @@ class HealthCard extends HealthCardModel
     {
         return [
             [['id', 'employee_id', 'create_user_id'], 'integer'],
-            [['card', 'company', 'expiring_on', 'create_time'], 'safe'],
+            [['card', 'company', 'expiring_on', 'created_on'], 'safe'],
         ];
     }
 
@@ -70,7 +70,7 @@ class HealthCard extends HealthCardModel
             ->andFilterWhere(['like', 'card', $this->card])
             ->andFilterWhere(['like', 'company', $this->company])
             ->andFilterWhere(['like', 'expiring_on', $this->expiring_on])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

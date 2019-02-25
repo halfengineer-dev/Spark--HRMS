@@ -28,12 +28,9 @@
 
 namespace app\modules\company\models;
 
-use Yii;
 use app\models\Feed;
-use app\models\Company;
 use app\models\User;
-
-use yii\helpers\ArrayHelper;
+use Yii;
 
 class Bank extends \app\components\TActiveRecord
 {

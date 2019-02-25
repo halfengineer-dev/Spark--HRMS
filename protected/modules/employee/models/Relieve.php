@@ -21,7 +21,7 @@
  * @property integer $type_id
  * @property integer $state_id
  * @property string $conclusion
- * @property string $create_time
+ * @property string $created_on
  * @property integer $create_user_id === Related data ===
  * @property User $createUser
  * @property Profile $employee
@@ -127,8 +127,8 @@ class Relieve extends \app\components\TActiveRecord
             if (empty($this->settlement_date)) {
                 $this->settlement_date = date('Y-m-d');
             }
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->create_user_id)) {
                 $this->create_user_id = Yii::$app->user->id;
@@ -167,7 +167,7 @@ class Relieve extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'conclusion',
-                    'create_time',
+                    'created_on',
                     'create_user_id'
                 ],
                 'required'
@@ -186,7 +186,7 @@ class Relieve extends \app\components\TActiveRecord
                     'submit_date',
                     'last_working_date',
                     'settlement_date',
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -284,7 +284,7 @@ class Relieve extends \app\components\TActiveRecord
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'conclusion' => Yii::t('app', 'Conclusion'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'create_user_id' => Yii::t('app', 'Create User')
         ];
     }
@@ -384,7 +384,7 @@ class Relieve extends \app\components\TActiveRecord
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['conclusion'] = $this->conclusion;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['create_user_id'] = $this->create_user_id;
         if ($with_relations) {
             // createUser

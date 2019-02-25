@@ -1,195 +1,298 @@
 <?php
 /**
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author    : Shiv Charan Panjeta < shiv@toxsl.com >
-*/
- 
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
 
 /**
-* This is the model class for table "tbl_pms_project_status".
-*
-    * @property integer $id
-    * @property string $date
-    * @property string $release_info
-    * @property string $work_done
-    * @property string $work_pending
-    * @property integer $work_time
-    * @property string $rate
-    * @property integer $state_id
-    * @property integer $type_id
-    * @property integer $project_id
-    * @property string $created_on
-    * @property integer $created_by_id
-
-* === Related data ===
-    * @property User $createdBy
-    * @property Project $project
-    */
-
+ * This is the model class for table "tbl_pms_project_status".
+ *
+ * @property integer $id
+ * @property string $date
+ * @property string $release_info
+ * @property string $work_done
+ * @property string $work_pending
+ * @property integer $work_time
+ * @property string $rate
+ * @property integer $state_id
+ * @property integer $type_id
+ * @property integer $project_id
+ * @property string $created_on
+ * @property integer $created_by_id === Related data ===
+ * @property User $createdBy
+ * @property Project $project
+ */
 namespace app\modules\pms\models;
 
-use Yii;
 use app\models\Feed;
 use app\models\User;
-use app\models\Project;
-
+use Yii;
 use yii\helpers\ArrayHelper;
 
 class ProjectStatus extends \app\components\TActiveRecord
 {
-	public  function __toString()
-	{
-		return (string)$this->date;
-	}
-	const STATE_INACTIVE 	= 0;
-	const STATE_ACTIVE	 	= 1;
-	const STATE_DELETED 	= 2;
 
-	public static function getStateOptions()
-	{
-		return [
-				self::STATE_INACTIVE		=> "New",
-				self::STATE_ACTIVE 			=> "Active" ,
-				self::STATE_DELETED 		=> "Deleted",
-		];
-	}
-	public function getState()
-	{
-		$list = self::getStateOptions();
-		return isset($list [$this->state_id])?$list [$this->state_id]:'Not Defined';
+    public function __toString()
+    {
+        return (string) $this->date;
+    }
 
-	}
-	public function getStateBadge()
-	{
-		$list = [
-				self::STATE_INACTIVE 		=> "default",
-				self::STATE_ACTIVE 			=> "success" ,
-				self::STATE_DELETED 		=> "danger",
-		];
-		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
-	}
+    const STATE_DRAFT = 0;
+    
+    const STATE_SUBMITTED = 1;
+    
+    const STATE_APPROVED = 2;
+    
+    const STATE_REJECTED = 3;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_DRAFT => "Draft",
+            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_APPROVED => "Approved",
+            self::STATE_REJECTED => "Rejected"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_DRAFT => "default",
+            self::STATE_SUBMITTED => "primary",
+            self::STATE_APPROVED => "success",
+            self::STATE_REJECTED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DRAFT => "Draft",
+            self::STATE_SUBMITTED => "Submit",
+            self::STATE_APPROVED => "Approve",
+            self::STATE_REJECTED => "Reject"
         ];
     }
 
-		public static function getTypeOptions()
-	{
-		return ["TYPE1","TYPE2","TYPE3"];
-				}
-
-	 	public function getType()
-	{
-		$list = self::getTypeOptions();
-		return isset($list [$this->type_id])?$list [$this->type_id]:'Not Defined';
-
-	}
-			public static function getProjectOptions()
-	{
-		return ["TYPE1","TYPE2","TYPE3"];
-				}
-
-				public function beforeValidate()
-	{
-		if($this->isNewRecord)
-		{
-					if ( empty( $this->created_on )){ $this->created_on = date( 'Y-m-d H:i:s');}
-				if ( empty( $this->created_by_id )){ $this->created_by_id = Yii::$app->user->id;}
-			}else{
-						}
-		return parent::beforeValidate();
-	}
-
-
-	/**
-	* @inheritdoc
-	*/
-	public static function tableName()
-	{
-		return '{{%pms_project_status}}';
-	}
-
-	/**
-	* @inheritdoc
-	*/
-	public function rules()
-	{
-		return [
-            [['date', 'release_info', 'work_done', 'work_time', 'created_by_id'], 'required'],
-            [['date', 'created_on'], 'safe'],
-            [['release_info', 'work_done', 'work_pending'], 'string'],
-            [['work_time', 'state_id', 'type_id', 'project_id', 'created_by_id'], 'integer'],
-            [['rate'], 'string', 'max' => 255],
-            [['created_by_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by_id' => 'id']],
-            [['project_id'], 'exist', 'skipOnError' => true, 'targetClass' => Project::className(), 'targetAttribute' => ['project_id' => 'id']],
-            [['rate'], 'trim'],
-            [['state_id'], 'in', 'range' => array_keys(self::getStateOptions())],
-            [['type_id'], 'in', 'range' => array_keys (self::getTypeOptions())]
+    public static function getTypeOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
         ];
-	}
+    }
 
-	/**
-	* @inheritdoc
-	*/
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
 
+    public static function getProjectOptions()
+    {
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+    }
 
-	public function attributeLabels()
-	{
-		return [
-				    'id' => Yii::t('app', 'ID'),
-				    'date' => Yii::t('app', 'Date'),
-				    'release_info' => Yii::t('app', 'Release Info'),
-				    'work_done' => Yii::t('app', 'Work Done'),
-				    'work_pending' => Yii::t('app', 'Work Pending'),
-				    'work_time' => Yii::t('app', 'Work Time'),
-				    'rate' => Yii::t('app', 'Rate'),
-				    'state_id' => Yii::t('app', 'State'),
-				    'type_id' => Yii::t('app', 'Type'),
-				    'project_id' => Yii::t('app', 'Project'),
-				    'created_on' => Yii::t('app', 'Created On'),
-				    'created_by_id' => Yii::t('app', 'Created By'),
-				];
-	}
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%pms_project_status}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'date',
+                    'release_info',
+                    'work_done',
+                    'work_time',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'date',
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'release_info',
+                    'work_done',
+                    'work_pending'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'work_time',
+                    'state_id',
+                    'type_id',
+                    'project_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'rate'
+                ],
+                'string',
+                'max' => 255
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'project_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Project::className(),
+                'targetAttribute' => [
+                    'project_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'rate'
+                ],
+                'trim'
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'date' => Yii::t('app', 'Date'),
+            'release_info' => Yii::t('app', 'Release Info'),
+            'work_done' => Yii::t('app', 'Work Done'),
+            'work_pending' => Yii::t('app', 'Work Pending'),
+            'work_time' => Yii::t('app', 'Work Time'),
+            'rate' => Yii::t('app', 'Rate'),
+            'state_id' => Yii::t('app', 'State'),
+            'type_id' => Yii::t('app', 'Type'),
+            'project_id' => Yii::t('app', 'Project'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCreatedBy()
     {
-    	return $this->hasOne(User::className(), ['id' => 'created_by_id']);
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
     }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getProject()
     {
-    	return $this->hasOne(Project::className(), ['id' => 'project_id']);
+        return $this->hasOne(Project::className(), [
+            'id' => 'project_id'
+        ]);
     }
+
     public static function getHasManyRelations()
     {
-    	$relations = [];
-
-    	$relations['id'] = [
+        $relations = [];
+        
+        $relations['id'] = [
             'feeds',
             'Feed',
             'model_id'
         ];
-		return $relations;
-	}
+        return $relations;
+    }
+
     public static function getHasOneRelations()
     {
-    	$relations = [];
-		$relations['created_by_id'] = ['createdBy','User','id'];
-		$relations['project_id'] = ['project','Project','id'];
-		return $relations;
-	}
-	
-	public function getFeeds()
+        $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['project_id'] = [
+            'project',
+            'Project',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function getFeeds()
     {
         return $this->hasMany(Feed::class, [
             'model_id' => 'id'
@@ -198,77 +301,70 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
     }
 
-	public function beforeDelete() {
-	    if (! parent::beforeDelete()) {
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
             return false;
         }
-        //TODO : start here
-		return parent::beforeDelete ();
-	}
-	
-  	public function beforeSave($insert)
+        // TODO : start here
+        return parent::beforeDelete();
+    }
+
+    public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        //TODO : start here
+        // TODO : start here
         
         return true;
     }
-    public function asJson($with_relations=false)
-	{
-		$json = [];
-			$json['id'] 	= $this->id;
-			$json['date'] 	= $this->date;
-			$json['release_info'] 	= $this->release_info;
-			$json['work_done'] 	= $this->work_done;
-			$json['work_pending'] 	= $this->work_pending;
-			$json['work_time'] 	= $this->work_time;
-			$json['rate'] 	= $this->rate;
-			$json['state_id'] 	= $this->state_id;
-			$json['type_id'] 	= $this->type_id;
-			$json['project_id'] 	= $this->project_id;
-			$json['created_on'] 	= $this->created_on;
-			$json['created_by_id'] 	= $this->created_by_id;
-			if ($with_relations)
-		    {
-				// createdBy
-				$list = $this->createdBy;
 
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['createdBy'] 	= $relationData;
-				}
-				else
-				{
-					$json['CreatedBy'] 	= $list;
-				}
-				// project
-				$list = $this->project;
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['date'] = $this->date;
+        $json['release_info'] = $this->release_info;
+        $json['work_done'] = $this->work_done;
+        $json['work_pending'] = $this->work_pending;
+        $json['work_time'] = $this->work_time;
+        $json['rate'] = $this->rate;
+        $json['state_id'] = $this->state_id;
+        $json['type_id'] = $this->type_id;
+        $json['project_id'] = $this->project_id;
+        $json['created_on'] = $this->created_on;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // createdBy
+            $list = $this->createdBy;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['CreatedBy'] = $list;
+            }
+            // project
+            $list = $this->project;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['project'] = $relationData;
+            } else {
+                $json['Project'] = $list;
+            }
+        }
+        return $json;
+    }
 
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['project'] 	= $relationData;
-				}
-				else
-				{
-					$json['Project'] 	= $list;
-				}
-			}
-		return $json;
-	}
-	
-		public function getUrl($action = 'view', $id = null)
+    public function getUrl($action = 'view', $id = null)
     {
         $params = [
             '/pms/' . $this->getControllerID() . '/' . $action
@@ -284,7 +380,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             $params['title'] = (string) $this;
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
-		
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -292,16 +388,16 @@ class ProjectStatus extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-						$model->date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-			$model->release_info = \Helper::faker()->text;
-			$model->work_done = \Helper::faker()->text;
-			$model->work_pending = \Helper::faker()->text;
-			$model->work_time = \Helper::faker()->text(10);
-			$model->rate = \Helper::faker()->text(10);
-			$model->state_id = 0;
-			$model->type_id = 0;
-			$model->project_id = 1;
-        	$model->save();
+            $model->date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
+            $model->release_info = \Helper::faker()->text;
+            $model->work_done = \Helper::faker()->text;
+            $model->work_pending = \Helper::faker()->text;
+            $model->work_time = \Helper::faker()->text(10);
+            $model->rate = \Helper::faker()->text(10);
+            $model->state_id = 0;
+            $model->type_id = 0;
+            $model->project_id = 1;
+            $model->save();
         }
-	}
+    }
 }

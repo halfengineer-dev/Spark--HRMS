@@ -21,8 +21,8 @@ class Profile extends ProfileModel
     public function rules()
     {
         return [
-            [['id', 'emp_id', 'gender_type_id', 'matrial_state_id', 'notice_period_days', 'time_tracking_required', 'resume_id', 'employee_id', 'create_user_id'], 'integer'],
-            [['name', 'offered_designation', 'job_description', 'joining_date', 'profile_image', 'contact_no', 'private_email_id', 'date_of_birth', 'exit_date', 'alternate_contact', 'in_night_shift', 'working_hours', 'create_time'], 'safe'],
+            [['id', 'emp_id', 'gender_type_id', 'matrial_state_id', 'notice_period_days', 'time_tracking_required', 'resume_id', 'company_id', 'create_user_id'], 'integer'],
+            [['full_name', 'offered_designation', 'job_description', 'joining_date', 'profile_image', 'contact_no', 'private_email_id', 'date_of_birth', 'exit_date', 'alternate_contact', 'in_night_shift', 'working_hours', 'created_on'], 'safe'],
         ];
     }
 
@@ -68,12 +68,12 @@ class Profile extends ProfileModel
             'notice_period_days' => $this->notice_period_days,
             'time_tracking_required' => $this->time_tracking_required,
             'resume_id' => $this->resume_id,
-            'employee_id' => $this->employee_id,
+            'company_id' => $this->company_id,
             'create_user_id' => $this->create_user_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'name', $this->name])
+            ->andFilterWhere(['like', 'full_name', $this->full_name])
             ->andFilterWhere(['like', 'offered_designation', $this->offered_designation])
             ->andFilterWhere(['like', 'job_description', $this->job_description])
             ->andFilterWhere(['like', 'joining_date', $this->joining_date])
@@ -85,7 +85,7 @@ class Profile extends ProfileModel
             ->andFilterWhere(['like', 'alternate_contact', $this->alternate_contact])
             ->andFilterWhere(['like', 'in_night_shift', $this->in_night_shift])
             ->andFilterWhere(['like', 'working_hours', $this->working_hours])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

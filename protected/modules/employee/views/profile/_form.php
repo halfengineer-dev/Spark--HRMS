@@ -30,7 +30,7 @@ echo $form->errorSummary($model);
 <div class="col-md-6">
 
 	
-		 <?php echo $form->field($model, 'name')->textInput(['maxlength' => 128]) ?>
+		 <?php echo $form->field($model, 'full_name')->textInput(['maxlength' => 128]) ?>
 	 		
 
 
@@ -126,7 +126,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
 	 			</div>
 
 	

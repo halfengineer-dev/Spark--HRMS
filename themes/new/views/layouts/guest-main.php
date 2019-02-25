@@ -51,9 +51,7 @@ AppAsset::register($this);
 	<header id="header" class="header">
 		<div class="container">
 			<h1 class="logo pull-left">
-				<a href="<?= Url::home();?>"> <img
-					src="<?= $this->theme->getUrl('img/logo.png');?>" width="130px"
-					alt="<?= Yii::$app->name ?>">
+				<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3>
 				</a>
 			</h1>
 			<!--//logo-->
@@ -100,7 +98,7 @@ AppAsset::register($this);
 						<?php
                             } else {
                                 ?>
-							<li><a href="<?php echo Url::to(['user/dashboard']);?>">Dashboard</a></li>
+							<li><a href="<?php echo Url::to(['/dashboard']);?>">Dashboard</a></li>
 
 
 					<?php 	}?>

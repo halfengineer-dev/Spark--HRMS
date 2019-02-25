@@ -69,9 +69,6 @@ $config['modules']['installer'] = [
         DB_BACKUP_FILE_PATH . '/install.sql'
     
     ],
-    'exts' => [
-        'imap'
-    ]
 ];
 $config['modules']['massemailer'] = [
     'class' => 'app\modules\massemailer\Module',
@@ -88,11 +85,36 @@ $config['modules']['security'] = [
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
 ];
+$config['modules']['qa'] = [
+    'class' => 'app\modules\qa\Module'
+];
 $config['modules']['report'] = [
     'class' => 'app\modules\report\Module'
 ];
-
+$config['modules']['attendance'] = [
+    'class' => 'app\modules\attendance\Module'
+];
 $config['modules']['help'] = [
     'class' => 'app\modules\help\Module'
+];
+$config['modules']['rbac'] = [
+    'class' => 'app\modules\rbac\Module'
+];
+$config['modules']['company'] = [
+    'class' => 'app\modules\company\Module'
+];
+
+$config['modules']['gitlab'] = [
+    'class' => 'app\modules\gitlab\Module'
+];
+
+$config['modules']['asset'] = [
+    'class' => 'app\modules\asset\Module'
+];
+$config['modules']['inventory'] = [
+    'class' => 'app\modules\inventory\Module'
+];
+$config['modules']['finance'] = [
+    'class' => 'app\modules\finance\Module'
 ];
 return $config;

@@ -22,7 +22,7 @@ class Family extends FamilyModel
     {
         return [
             [['id', 'created_by_id', 'employee_id'], 'integer'],
-            [['full_name', 'relation', 'contact', 'address', 'emergency', 'create_time'], 'safe'],
+            [['full_name', 'relation', 'contact', 'address', 'emergency', 'created_on'], 'safe'],
         ];
     }
 
@@ -72,7 +72,7 @@ class Family extends FamilyModel
             ->andFilterWhere(['like', 'contact', $this->contact])
             ->andFilterWhere(['like', 'address', $this->address])
             ->andFilterWhere(['like', 'emergency', $this->emergency])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

@@ -111,7 +111,7 @@ abstract class TBaseController extends Controller
         $this->nav_left = [
             
             self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'tachometer', (! User::isGuest())),
-
+            
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', (User::isManager())),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'tasks', User::isAdmin()),
@@ -124,36 +124,11 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Emails In Queue'), '//email-queue/', 'retweet', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'retweet', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Currencies'), '//currency/index', 'money', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Seo manager'), '//seo/manager/', 'retweet', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Seo analytics'), '//seo/analytics/', 'retweet', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Seo redirect'), '//seo/redirect/', 'retweet', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Skill'), '//pms/skill-type/index', 'graduation-cap', (User::isAdmin())),
+                self::addMenu(Yii::t('app', 'Skill'), '//skill/skill-type/index', 'graduation-cap', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Project'), '//pms/project-type/index', 'database', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Task'), '//pms/task-type/index', 'tumblr-square', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Role'), '//pms/project-role/index', 'newspaper-o', (User::isAdmin()))
-            
-            ]),
-            'PMS' => self::addMenu(Yii::t('app', 'PMS'), '#', 'database', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Projects'), '//pms/project/index', 'file', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Task'), '//pms/task/index', 'history', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Skills'), '//pms/skill/index', 'retweet', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Platform'), '//pms/platform/index', 'shield', (User::isAdmin()))
-            
-            ]),
-            'HRIS' => self::addMenu(Yii::t('app', 'HRIS'), '#', 'database', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Projects'), '//hris/project/index', 'file', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Task'), '//pms/task/index', 'history', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Skills'), '//pms/skill/index', 'retweet', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Platform'), '//pms/platform/index', 'shield', (User::isAdmin()))
-            
-            ]),
-            'QA' => self::addMenu(Yii::t('app', 'QA'), '#', 'database', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Projects'), '//test/project/index', 'file', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Task'), '//test/task/index', 'history', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Skills'), '//test/skill/index', 'retweet', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Platform'), '//test/platform/index', 'shield', (User::isAdmin()))
+                self::addMenu(Yii::t('app', 'Task'), '//pms/task-type/index', 'tumblr-square', (User::isAdmin()))
             
             ]),
             'Reports' => self::addMenu(Yii::t('app', 'Reports'), '#', 'database', User::isUser(), [
@@ -165,8 +140,20 @@ abstract class TBaseController extends Controller
             ])
         
         ];
-		if (yii::$app->hasModule('rbac'))
+        if (yii::$app->hasModule('pms'))
+            $this->nav_left[] = \app\modules\pms\Module::subNav();
+        if (yii::$app->hasModule('qa'))
+            $this->nav_left[] = \app\modules\qa\Module::subNav();
+        if (yii::$app->hasModule('employee'))
+            $this->nav_left[] = \app\modules\employee\Module::subNav();
+        if (yii::$app->hasModule('attendance'))
+            $this->nav_left[] = \app\modules\attendance\Module::subNav();
+        if (yii::$app->hasModule('rbac'))
             $this->nav_left[] = \app\modules\rbac\Module::subNav();
+        if (yii::$app->hasModule('poll'))
+            $this->nav_left[] = \app\modules\poll\Module::subNav();
+        if (yii::$app->hasModule('company'))
+            $this->nav_left[] = \app\modules\company\Module::subNav();
         if (yii::$app->hasModule('blog'))
             $this->nav_left[] = \app\modules\blog\Module::subNav();
         if (yii::$app->hasModule('massemailer'))
@@ -181,6 +168,14 @@ abstract class TBaseController extends Controller
             $this->nav_left[] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
             $this->nav_left[] = \app\modules\help\Module::subNav();
+        if (yii::$app->hasModule('asset'))
+            $this->nav_left[] = \app\modules\asset\Module::subNav();
+        if (yii::$app->hasModule('inventory'))
+            $this->nav_left[] = \app\modules\inventory\Module::subNav();
+        if (yii::$app->hasModule('finance'))
+            $this->nav_left[] = \app\modules\finance\Module::subNav();
+        if (yii::$app->hasModule('gitlab'))
+            $this->nav_left[] = \app\modules\gitlab\Module::subNav();
         return $this->nav_left;
     }
 }

@@ -12,7 +12,7 @@ DROP TABLE IF EXISTS `tbl_company`;
 CREATE TABLE IF NOT EXISTS `tbl_company` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `name` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `full_name` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
   `logo_file` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `address` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `country` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
@@ -20,7 +20,12 @@ CREATE TABLE IF NOT EXISTS `tbl_company` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `create_user_id` int(11) DEFAULT NULL,
   `create_time` datetime NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  KEY `fk_company_bank_company_id` (`company_id`),
+  KEY `fk_company_bank_create_user_id` (`create_user_id`),
+  CONSTRAINT `fk_company_bank_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
+  CONSTRAINT `fk_company_bank_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -41,6 +46,7 @@ CREATE TABLE IF NOT EXISTS `tbl_company_bank` (
   `company_id` int(11) NOT NULL,
   `create_user_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`title`),
   KEY `fk_company_bank_company_id` (`company_id`),
   KEY `fk_company_bank_create_user_id` (`create_user_id`),
   CONSTRAINT `fk_company_bank_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),

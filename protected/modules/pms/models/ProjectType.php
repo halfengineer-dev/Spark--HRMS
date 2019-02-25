@@ -1,78 +1,68 @@
 <?php
 /**
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author    : Shiv Charan Panjeta < shiv@toxsl.com >
-*/
- 
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
 
 /**
-* This is the model class for table "tbl_pms_project_type".
-*
-    * @property integer $id
-    * @property string $title
-    * @property string $description
-    * @property integer $type_id
-    * @property integer $state_id
-    * @property integer $created_by_id
-
-* === Related data ===
-    * @property Project[] $projects
-    * @property User $createdBy
-    */
-
+ * This is the model class for table "tbl_pms_project_type".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property string $description
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property integer $created_by_id === Related data ===
+ * @property Project[] $projects
+ * @property User $createdBy
+ */
 namespace app\modules\pms\models;
 
-use Yii;
 use app\models\Feed;
-use app\models\Project;
 use app\models\User;
-
-use yii\helpers\ArrayHelper;
+use Yii;
 
 class ProjectType extends \app\components\TActiveRecord
 {
-	public  function __toString()
-	{
-		return (string)$this->title;
-	}
-public static function getTypeOptions()
-	{
-		return ["TYPE1","TYPE2","TYPE3"];
-				}
 
-	 	public function getType()
-	{
-		$list = self::getTypeOptions();
-		return isset($list [$this->type_id])?$list [$this->type_id]:'Not Defined';
+    public function __toString()
+    {
+        return (string) $this->title;
+    }
 
-	}
-				const STATE_INACTIVE 	= 0;
-	const STATE_ACTIVE	 	= 1;
-	const STATE_DELETED 	= 2;
+    const STATE_INACTIVE = 0;
 
-	public static function getStateOptions()
-	{
-		return [
-				self::STATE_INACTIVE		=> "New",
-				self::STATE_ACTIVE 			=> "Active" ,
-				self::STATE_DELETED 		=> "Deleted",
-		];
-	}
-	public function getState()
-	{
-		$list = self::getStateOptions();
-		return isset($list [$this->state_id])?$list [$this->state_id]:'Not Defined';
+    const STATE_ACTIVE = 1;
 
-	}
-	public function getStateBadge()
-	{
-		$list = [
-				self::STATE_INACTIVE 		=> "default",
-				self::STATE_ACTIVE 			=> "success" ,
-				self::STATE_DELETED 		=> "danger",
-		];
-		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
-	}
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
     public static function getActionOptions()
     {
         return [
@@ -82,93 +72,152 @@ public static function getTypeOptions()
         ];
     }
 
-			public function beforeValidate()
-	{
-		if($this->isNewRecord)
-		{
-				if ( empty( $this->created_by_id )){ $this->created_by_id = Yii::$app->user->id;}
-			}else{
-				}
-		return parent::beforeValidate();
-	}
-
-
-	/**
-	* @inheritdoc
-	*/
-	public static function tableName()
-	{
-		return '{{%pms_project_type}}';
-	}
-
-	/**
-	* @inheritdoc
-	*/
-	public function rules()
-	{
-		return [
-            [['title', 'created_by_id'], 'required'],
-            [['type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['title', 'description'], 'string', 'max' => 255],
-            [['created_by_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by_id' => 'id']],
-            [['title', 'description'], 'trim'],
-            [['type_id'], 'in', 'range' => array_keys (self::getTypeOptions())],
-            [['state_id'], 'in', 'range' => array_keys(self::getStateOptions())]
-        ];
-	}
-
-	/**
-	* @inheritdoc
-	*/
-
-
-	public function attributeLabels()
-	{
-		return [
-				    'id' => Yii::t('app', 'ID'),
-				    'title' => Yii::t('app', 'Title'),
-				    'description' => Yii::t('app', 'Description'),
-				    'type_id' => Yii::t('app', 'Type'),
-				    'state_id' => Yii::t('app', 'State'),
-				    'created_by_id' => Yii::t('app', 'Created By'),
-				];
-	}
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%pms_project_type}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'title',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'type_id',
+                    'state_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'description'
+                ],
+                'string',
+                'max' => 255
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'title',
+                    'description'
+                ],
+                'trim'
+            ],
+            
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'title' => Yii::t('app', 'Title'),
+            'description' => Yii::t('app', 'Description'),
+            'type_id' => Yii::t('app', 'Type'),
+            'state_id' => Yii::t('app', 'State'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getProjects()
     {
-    	return $this->hasMany(Project::className(), ['type_id' => 'id']);
+        return $this->hasMany(Project::className(), [
+            'type_id' => 'id'
+        ]);
     }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCreatedBy()
     {
-    	return $this->hasOne(User::className(), ['id' => 'created_by_id']);
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
     }
+
     public static function getHasManyRelations()
     {
-    	$relations = [];
-
-		$relations['Projects'] = ['projects','Project','id','type_id'];
-    	$relations['id'] = [
+        $relations = [];
+        
+        $relations['Projects'] = [
+            'projects',
+            'Project',
+            'id',
+            'type_id'
+        ];
+        $relations['id'] = [
             'feeds',
             'Feed',
             'model_id'
         ];
-		return $relations;
-	}
+        return $relations;
+    }
+
     public static function getHasOneRelations()
     {
-    	$relations = [];
-		$relations['created_by_id'] = ['createdBy','User','id'];
-		return $relations;
-	}
-	
-	public function getFeeds()
+        $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function getFeeds()
     {
         return $this->hasMany(Feed::class, [
             'model_id' => 'id'
@@ -177,72 +226,67 @@ public static function getTypeOptions()
         ]);
     }
 
-	public function beforeDelete() {
-	    if (! parent::beforeDelete()) {
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
             return false;
         }
-        //TODO : start here
-		//Project::deleteRelatedAll(['type_id'=>$this->id]);
-		return parent::beforeDelete ();
-	}
-	
-  	public function beforeSave($insert)
+        // TODO : start here
+        Project::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
+        return parent::beforeDelete();
+    }
+
+    public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        //TODO : start here
+        // TODO : start here
         
         return true;
     }
-    public function asJson($with_relations=false)
-	{
-		$json = [];
-			$json['id'] 	= $this->id;
-			$json['title'] 	= $this->title;
-			$json['description'] 	= $this->description;
-			$json['type_id'] 	= $this->type_id;
-			$json['state_id'] 	= $this->state_id;
-			$json['created_by_id'] 	= $this->created_by_id;
-			if ($with_relations)
-		    {
-				// projects
-				$list = $this->projects;
 
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['projects'] 	= $relationData;
-				}
-				else
-				{
-					$json['Projects'] 	= $list;
-				}
-				// createdBy
-				$list = $this->createdBy;
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['title'] = $this->title;
+        $json['description'] = $this->description;
+        $json['type_id'] = $this->type_id;
+        $json['state_id'] = $this->state_id;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // projects
+            $list = $this->projects;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['projects'] = $relationData;
+            } else {
+                $json['Projects'] = $list;
+            }
+            // createdBy
+            $list = $this->createdBy;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['CreatedBy'] = $list;
+            }
+        }
+        return $json;
+    }
 
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['createdBy'] 	= $relationData;
-				}
-				else
-				{
-					$json['CreatedBy'] 	= $list;
-				}
-			}
-		return $json;
-	}
-	
-		public function getUrl($action = 'view', $id = null)
+    public function getUrl($action = 'view', $id = null)
     {
         $params = [
             '/pms/' . $this->getControllerID() . '/' . $action
@@ -258,7 +302,7 @@ public static function getTypeOptions()
             $params['title'] = (string) $this;
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
-		
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -266,11 +310,25 @@ public static function getTypeOptions()
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-						$model->title = \Helper::faker()->text(10);
-			$model->description = \Helper::faker()->text(10);
-			$model->type_id = 0;
-			$model->state_id = 0;
-        	$model->save();
+            $model->title = \Helper::faker()->text(10);
+            $model->description = \Helper::faker()->text(10);
+            $model->type_id = 0;
+            $model->state_id = 0;
+            $model->save();
         }
-	}
+    }
+
+    public static function addProjectType($datas)
+    {
+        if (self::find()->count() != 0)
+            return;
+        
+        foreach ($datas as $key => $data) {
+            $model = new self();
+            $model->id = $data['id'];
+            $model->title = $data['title'];
+            $model->description = $data['description'];
+            $model->save();
+        }
+    }
 }

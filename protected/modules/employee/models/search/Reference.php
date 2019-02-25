@@ -22,7 +22,7 @@ class Reference extends ReferenceModel
     {
         return [
             [['id', 'created_by_id', 'employee_id'], 'integer'],
-            [['name', 'company', 'designation', 'contact', 'relation', 'create_time'], 'safe'],
+            [['name', 'company', 'designation', 'contact', 'relation', 'created_on'], 'safe'],
         ];
     }
 
@@ -72,7 +72,7 @@ class Reference extends ReferenceModel
             ->andFilterWhere(['like', 'designation', $this->designation])
             ->andFilterWhere(['like', 'contact', $this->contact])
             ->andFilterWhere(['like', 'relation', $this->relation])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

@@ -22,7 +22,7 @@ class WorkHistory extends WorkHistoryModel
     {
         return [
             [['id', 'relieving_type_id', 'created_by_id', 'employee_id'], 'integer'],
-            [['company_name', 'is_current_job', 'designation', 'salary', 'work_description', 'projects_done', 'leaving_reason', 'start_date', 'end_date', 'create_time'], 'safe'],
+            [['company_name', 'is_current_job', 'designation', 'salary', 'work_description', 'projects_done', 'leaving_reason', 'start_date', 'end_date', 'created_on'], 'safe'],
         ];
     }
 
@@ -77,7 +77,7 @@ class WorkHistory extends WorkHistoryModel
             ->andFilterWhere(['like', 'leaving_reason', $this->leaving_reason])
             ->andFilterWhere(['like', 'start_date', $this->start_date])
             ->andFilterWhere(['like', 'end_date', $this->end_date])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

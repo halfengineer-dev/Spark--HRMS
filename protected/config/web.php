@@ -6,7 +6,7 @@
 $params = require (__DIR__ . '/params.php');
 
 $config = [
-     'id' => PROJECT_ID,
+    'id' => PROJECT_ID,
     'name' => PROJECT_NAME,
     'basePath' => PROTECTED_PATH,
     'runtimePath' => RUNTIME_PATH,
@@ -75,8 +75,8 @@ $config = [
                     'route' => 'site/about'
                 ],
                 '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
-               // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
-               // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view', 
+                // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
+                // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view',
                 '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
@@ -211,11 +211,17 @@ $config['modules']['employee'] = [
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
 ];
+$config['modules']['qa'] = [
+    'class' => 'app\modules\qa\Module'
+];
 $config['modules']['skill'] = [
     'class' => 'app\modules\skill\Module'
 ];
 $config['modules']['poll'] = [
     'class' => 'app\modules\poll\Module'
+];
+$config['modules']['attendance'] = [
+    'class' => 'app\modules\attendance\Module'
 ];
 $config['modules']['report'] = [
     'class' => 'app\modules\report\Module'
@@ -225,5 +231,25 @@ $config['modules']['feature'] = [
 ];
 $config['modules']['help'] = [
     'class' => 'app\modules\help\Module'
+];
+$config['modules']['rbac'] = [
+    'class' => 'app\modules\rbac\Module'
+];
+$config['modules']['company'] = [
+    'class' => 'app\modules\company\Module'
+];
+
+$config['modules']['gitlab'] = [
+    'class' => 'app\modules\gitlab\Module'
+];
+
+$config['modules']['asset'] = [
+    'class' => 'app\modules\asset\Module'
+];
+$config['modules']['inventory'] = [
+    'class' => 'app\modules\inventory\Module'
+];
+$config['modules']['finance'] = [
+    'class' => 'app\modules\finance\Module'
 ];
 return $config;

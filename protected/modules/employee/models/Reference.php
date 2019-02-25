@@ -13,7 +13,7 @@
  * @property string $designation
  * @property string $contact
  * @property string $relation
- * @property string $create_time
+ * @property string $created_on
  * @property integer $created_by_id
  * @property integer $employee_id === Related data ===
  * @property User $createdBy
@@ -45,8 +45,8 @@ class Reference extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
@@ -82,7 +82,7 @@ class Reference extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -158,7 +158,7 @@ class Reference extends \app\components\TActiveRecord
             'designation' => Yii::t('app', 'Designation'),
             'contact' => Yii::t('app', 'Contact'),
             'relation' => Yii::t('app', 'Relation'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By'),
             'employee_id' => Yii::t('app', 'Employee')
         ];
@@ -251,7 +251,7 @@ class Reference extends \app\components\TActiveRecord
         $json['designation'] = $this->designation;
         $json['contact'] = $this->contact;
         $json['relation'] = $this->relation;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         $json['employee_id'] = $this->employee_id;
         if ($with_relations) {

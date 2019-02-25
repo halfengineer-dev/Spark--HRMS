@@ -41,7 +41,7 @@ use yii\widgets\Pjax;
             /* 'end_date:date',*/
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
-            /* 'create_time:datetime',*/
+            /* 'created_on:datetime',*/
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

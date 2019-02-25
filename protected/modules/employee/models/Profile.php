@@ -8,7 +8,7 @@
  * This is the model class for table "tbl_employee_profile".
  *
  * @property integer $id
- * @property string $name
+ * @property string $full_name
  * @property string $offered_designation
  * @property string $job_description
  * @property string $joining_date
@@ -26,23 +26,23 @@
  * @property integer $in_night_shift
  * @property string $working_hours
  * @property integer $resume_id
- * @property string $create_time
- * @property integer $employee_id
+ * @property string $created_on
+ * @property integer $company_id
  * @property integer $create_user_id === Related data ===
  * @property Address[] $addresses
  * @property Attributes[] $attributes0
+ * @property Award[] $awards
  * @property Bank[] $banks
  * @property Document[] $documents
  * @property Education[] $educations
- * @property Exit[] $exits
  * @property Family[] $families
  * @property Fitness[] $fitnesses
  * @property HealthCard[] $healthCards
  * @property Identity[] $entities
+ * @property Company $company
  * @property User $createUser
- * @property Profile $employee
- * @property Profile[] $profiles
  * @property Reference[] $references
+ * @property Relieve[] $relieves
  * @property Warning[] $warnings
  * @property WorkHistory[] $workHistories
  */
@@ -50,6 +50,7 @@ namespace app\modules\employee\models;
 
 use app\models\Feed;
 use app\models\User;
+use app\modules\company\models\Company;
 use Yii;
 
 class Profile extends \app\components\TActiveRecord
@@ -57,17 +58,9 @@ class Profile extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->name;
+        return (string) $this->full_name;
     }
 
-    public static function getEmpOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
 
     public function getEmp()
     {
@@ -75,20 +68,6 @@ class Profile extends \app\components\TActiveRecord
         return isset($list[$this->emp_id]) ? $list[$this->emp_id] : 'Not Defined';
     }
 
-    public static function getPrivateEmailOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getPrivateEmail()
-    {
-        $list = self::getPrivateEmailOptions();
-        return isset($list[$this->private_email_id]) ? $list[$this->private_email_id] : 'Not Defined';
-    }
 
     public static function getGenderTypeOptions()
     {
@@ -105,31 +84,9 @@ class Profile extends \app\components\TActiveRecord
         return isset($list[$this->gender_type_id]) ? $list[$this->gender_type_id] : 'Not Defined';
     }
 
-    public static function getResumeOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
 
-    public function getResume()
-    {
-        $list = self::getResumeOptions();
-        return isset($list[$this->resume_id]) ? $list[$this->resume_id] : 'Not Defined';
-    }
 
-    public static function getEmployeeOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public static function getCreateUserOptions()
+    public static function getCompanyOptions()
     {
         return [
             "TYPE1",
@@ -141,14 +98,14 @@ class Profile extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->joining_date)) {
+      /*       if (empty($this->joining_date)) {
                 $this->joining_date = date('Y-m-d');
             }
             if (empty($this->exit_date)) {
                 $this->exit_date = date('Y-m-d');
-            }
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            } */
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->create_user_id)) {
                 $this->create_user_id = Yii::$app->user->id;
@@ -175,7 +132,8 @@ class Profile extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'name',
+                    'id',
+                    'full_name',
                     'job_description',
                     'joining_date',
                     'contact_no',
@@ -183,11 +141,26 @@ class Profile extends \app\components\TActiveRecord
                     'gender_type_id',
                     'matrial_state_id',
                     'working_hours',
-                    'create_time',
-                    'employee_id',
+                    'created_on',
+                    'company_id',
                     'create_user_id'
                 ],
                 'required'
+            ],
+            [
+                [
+                    'id',
+                    'emp_id',
+                    'gender_type_id',
+                    'matrial_state_id',
+                    'notice_period_days',
+                    'time_tracking_required',
+                    'in_night_shift',
+                    'resume_id',
+                    'company_id',
+                    'create_user_id'
+                ],
+                'integer'
             ],
             [
                 [
@@ -200,27 +173,13 @@ class Profile extends \app\components\TActiveRecord
                     'joining_date',
                     'date_of_birth',
                     'exit_date',
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
             [
                 [
-                    'emp_id',
-                    'gender_type_id',
-                    'matrial_state_id',
-                    'notice_period_days',
-                    'time_tracking_required',
-                    'in_night_shift',
-                    'resume_id',
-                    'employee_id',
-                    'create_user_id'
-                ],
-                'integer'
-            ],
-            [
-                [
-                    'name',
+                    'full_name',
                     'offered_designation',
                     'working_hours'
                 ],
@@ -245,6 +204,23 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'id'
+                ],
+                'unique'
+            ],
+            [
+                [
+                    'company_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Company::className(),
+                'targetAttribute' => [
+                    'company_id' => 'id'
+                ]
+            ],
+            [
+                [
                     'create_user_id'
                 ],
                 'exist',
@@ -256,18 +232,7 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'employee_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => Profile::className(),
-                'targetAttribute' => [
-                    'employee_id' => 'id'
-                ]
-            ],
-            [
-                [
-                    'name',
+                    'full_name',
                     'offered_designation',
                     'working_hours',
                     'profile_image',
@@ -280,7 +245,7 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'name'
+                    'full_name'
                 ],
                 'app\components\TNameValidator'
             ],
@@ -302,7 +267,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'name' => Yii::t('app', 'Name'),
+            'full_name' => Yii::t('app', 'Full Name'),
             'offered_designation' => Yii::t('app', 'Offered Designation'),
             'job_description' => Yii::t('app', 'Job Description'),
             'joining_date' => Yii::t('app', 'Joining Date'),
@@ -320,8 +285,8 @@ class Profile extends \app\components\TActiveRecord
             'in_night_shift' => Yii::t('app', 'In Night Shift'),
             'working_hours' => Yii::t('app', 'Working Hours'),
             'resume_id' => Yii::t('app', 'Resume'),
-            'create_time' => Yii::t('app', 'Create Time'),
-            'employee_id' => Yii::t('app', 'Employee'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'company_id' => Yii::t('app', 'Company'),
             'create_user_id' => Yii::t('app', 'Create User')
         ];
     }
@@ -344,6 +309,17 @@ class Profile extends \app\components\TActiveRecord
     public function getAttributes0()
     {
         return $this->hasMany(Attributes::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAwards()
+    {
+        return $this->hasMany(Award::className(), [
             'employee_id' => 'id'
         ]);
     }
@@ -377,17 +353,6 @@ class Profile extends \app\components\TActiveRecord
     public function getEducations()
     {
         return $this->hasMany(Education::className(), [
-            'employee_id' => 'id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getRelieves()
-    {
-        return $this->hasMany(Relieve::className(), [
             'employee_id' => 'id'
         ]);
     }
@@ -440,6 +405,17 @@ class Profile extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getCompany()
+    {
+        return $this->hasOne(Company::className(), [
+            'id' => 'company_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCreateUser()
     {
         return $this->hasOne(User::className(), [
@@ -451,20 +427,9 @@ class Profile extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getEmployee()
+    public function getReferences()
     {
-        return $this->hasOne(Profile::className(), [
-            'id' => 'employee_id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getProfiles()
-    {
-        return $this->hasMany(Profile::className(), [
+        return $this->hasMany(Reference::className(), [
             'employee_id' => 'id'
         ]);
     }
@@ -473,9 +438,9 @@ class Profile extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getReferences()
+    public function getRelieves()
     {
-        return $this->hasMany(Reference::className(), [
+        return $this->hasMany(Relieve::className(), [
             'employee_id' => 'id'
         ]);
     }
@@ -518,6 +483,12 @@ class Profile extends \app\components\TActiveRecord
             'id',
             'employee_id'
         ];
+        $relations['Awards'] = [
+            'awards',
+            'Award',
+            'id',
+            'employee_id'
+        ];
         $relations['Banks'] = [
             'banks',
             'Bank',
@@ -533,12 +504,6 @@ class Profile extends \app\components\TActiveRecord
         $relations['Educations'] = [
             'educations',
             'Education',
-            'id',
-            'employee_id'
-        ];
-        $relations['Exits'] = [
-            'exits',
-            'Exit',
             'id',
             'employee_id'
         ];
@@ -566,15 +531,15 @@ class Profile extends \app\components\TActiveRecord
             'id',
             'employee_id'
         ];
-        $relations['Profiles'] = [
-            'profiles',
-            'Profile',
-            'id',
-            'employee_id'
-        ];
         $relations['References'] = [
             'references',
             'Reference',
+            'id',
+            'employee_id'
+        ];
+        $relations['Relieves'] = [
+            'relieves',
+            'Relieve',
             'id',
             'employee_id'
         ];
@@ -601,14 +566,14 @@ class Profile extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
+        $relations['company_id'] = [
+            'company',
+            'Company',
+            'id'
+        ];
         $relations['create_user_id'] = [
             'createUser',
             'User',
-            'id'
-        ];
-        $relations['employee_id'] = [
-            'employee',
-            'Profile',
             'id'
         ];
         return $relations;
@@ -631,16 +596,16 @@ class Profile extends \app\components\TActiveRecord
         // TODO : start here
         // Address::deleteRelatedAll(['employee_id'=>$this->id]);
         // Attributes::deleteRelatedAll(['employee_id'=>$this->id]);
+        // Award::deleteRelatedAll(['employee_id'=>$this->id]);
         // Bank::deleteRelatedAll(['employee_id'=>$this->id]);
         // Document::deleteRelatedAll(['employee_id'=>$this->id]);
         // Education::deleteRelatedAll(['employee_id'=>$this->id]);
-        // Exit::deleteRelatedAll(['employee_id'=>$this->id]);
         // Family::deleteRelatedAll(['employee_id'=>$this->id]);
         // Fitness::deleteRelatedAll(['employee_id'=>$this->id]);
         // HealthCard::deleteRelatedAll(['employee_id'=>$this->id]);
         // Identity::deleteRelatedAll(['employee_id'=>$this->id]);
-        // Profile::deleteRelatedAll(['employee_id'=>$this->id]);
         // Reference::deleteRelatedAll(['employee_id'=>$this->id]);
+        // Relieve::deleteRelatedAll(['employee_id'=>$this->id]);
         // Warning::deleteRelatedAll(['employee_id'=>$this->id]);
         // WorkHistory::deleteRelatedAll(['employee_id'=>$this->id]);
         return parent::beforeDelete();
@@ -660,7 +625,7 @@ class Profile extends \app\components\TActiveRecord
     {
         $json = [];
         $json['id'] = $this->id;
-        $json['name'] = $this->name;
+        $json['full_name'] = $this->full_name;
         $json['offered_designation'] = $this->offered_designation;
         $json['job_description'] = $this->job_description;
         $json['joining_date'] = $this->joining_date;
@@ -681,8 +646,8 @@ class Profile extends \app\components\TActiveRecord
         $json['in_night_shift'] = $this->in_night_shift;
         $json['working_hours'] = $this->working_hours;
         $json['resume_id'] = $this->resume_id;
-        $json['create_time'] = $this->create_time;
-        $json['employee_id'] = $this->employee_id;
+        $json['created_on'] = $this->created_on;
+        $json['company_id'] = $this->company_id;
         $json['create_user_id'] = $this->create_user_id;
         if ($with_relations) {
             // addresses
@@ -708,6 +673,18 @@ class Profile extends \app\components\TActiveRecord
                 $json['attributes0'] = $relationData;
             } else {
                 $json['Attributes0'] = $list;
+            }
+            // awards
+            $list = $this->awards;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['awards'] = $relationData;
+            } else {
+                $json['Awards'] = $list;
             }
             // banks
             $list = $this->banks;
@@ -744,18 +721,6 @@ class Profile extends \app\components\TActiveRecord
                 $json['educations'] = $relationData;
             } else {
                 $json['Educations'] = $list;
-            }
-            // exits
-            $list = $this->exits;
-            
-            if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
-                $json['exits'] = $relationData;
-            } else {
-                $json['Exits'] = $list;
             }
             // families
             $list = $this->families;
@@ -805,6 +770,18 @@ class Profile extends \app\components\TActiveRecord
             } else {
                 $json['Entities'] = $list;
             }
+            // company
+            $list = $this->company;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['company'] = $relationData;
+            } else {
+                $json['Company'] = $list;
+            }
             // createUser
             $list = $this->createUser;
             
@@ -817,30 +794,6 @@ class Profile extends \app\components\TActiveRecord
             } else {
                 $json['CreateUser'] = $list;
             }
-            // employee
-            $list = $this->employee;
-            
-            if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
-                $json['employee'] = $relationData;
-            } else {
-                $json['Employee'] = $list;
-            }
-            // profiles
-            $list = $this->profiles;
-            
-            if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
-                $json['profiles'] = $relationData;
-            } else {
-                $json['Profiles'] = $list;
-            }
             // references
             $list = $this->references;
             
@@ -852,6 +805,18 @@ class Profile extends \app\components\TActiveRecord
                 $json['references'] = $relationData;
             } else {
                 $json['References'] = $list;
+            }
+            // relieves
+            $list = $this->relieves;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['relieves'] = $relationData;
+            } else {
+                $json['Relieves'] = $list;
             }
             // warnings
             $list = $this->warnings;
@@ -905,7 +870,7 @@ class Profile extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-            $model->name = $faker->text(10);
+            $model->full_name = $faker->name;
             $model->offered_designation = $faker->text(10);
             $model->job_description = $faker->text;
             $model->joining_date = $faker->date($format = 'Y-m-d', $max = 'now');
@@ -923,7 +888,7 @@ class Profile extends \app\components\TActiveRecord
             $model->in_night_shift = $faker->boolean;
             $model->working_hours = $faker->text(10);
             $model->resume_id = 1;
-            $model->employee_id = 1;
+            $model->company_id = 1;
             $model->create_user_id = 1;
             $model->save();
         }

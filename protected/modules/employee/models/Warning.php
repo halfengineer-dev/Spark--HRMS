@@ -14,7 +14,7 @@
  * @property integer $type_id
  * @property integer $state_id
  * @property string $remark
- * @property string $create_time
+ * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  * @property Profile $employee
@@ -102,8 +102,8 @@ class Warning extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
@@ -133,7 +133,7 @@ class Warning extends \app\components\TActiveRecord
                     'title',
                     'content',
                     'employee_id',
-                    'create_time',
+                    'created_on',
                     'created_by_id'
                 ],
                 'required'
@@ -156,7 +156,7 @@ class Warning extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -226,7 +226,7 @@ class Warning extends \app\components\TActiveRecord
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'remark' => Yii::t('app', 'Remark'),
-            'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -319,7 +319,7 @@ class Warning extends \app\components\TActiveRecord
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['remark'] = $this->remark;
-        $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy

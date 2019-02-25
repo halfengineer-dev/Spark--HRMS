@@ -16,7 +16,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-<div class="panel">
+	<div class="panel">
 <?php
 
 echo \app\components\PageHeader::widget([
@@ -41,7 +41,7 @@ echo \app\components\PageHeader::widget([
         ],
         'attributes' => [
             'id',
-            //'full_name',
+            // 'full_name',
             'email:email',
             /*'password',
             'date_of_birth:date',
@@ -117,10 +117,8 @@ if (User::isAdmin()) {
     $this->context->addPanel('Companies', 'companies', 'Company', $model);
 }
 $this->context->addPanel('Projects', 'Projects', 'Project', $model);
-$this->context->addPanel('Interviews', 'interviews', 'Interview', $model);
 $this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model);
-$this->context->addPanel('OfferLetters', 'offerLetters', 'OfferLetter', $model);
-$this->context->addPanel('Templates', 'templates', 'Template', $model);
+
 $this->context->addPanel('LoginHistories', 'loginHistories', 'LoginHistory', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->addPanel('Comments', 'comments', 'Comment', $model);

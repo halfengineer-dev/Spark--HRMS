@@ -46,14 +46,18 @@
  */
 namespace app\models;
 
+use Codeception\Util\Template;
+use app\modules\company\models\Company;
+use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\emailreader\models\EmailAccount;
 use app\modules\emailreader\models\EmailAccountRule;
 use app\modules\emailreader\models\Rule;
+use app\modules\help\models\Feedback;
+use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\massemailer\models\Campaign;
+use app\modules\pms\models\Project;
 use Yii;
 use yii\web\NotFoundHttpException;
-use app\modules\massemailer\helpers\EmailImportHelper;
-use app\modules\emailreader\helpers\RuleActionHelper;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -298,12 +302,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getInterviews()
-    {
-        return $this->hasMany(Interview::class, [
-            'created_by_id' => 'id'
-        ]);
-    }
 
     public function getFeedbacks()
     {
@@ -312,12 +310,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getOfferLetters()
-    {
-        return $this->hasMany(OfferLetter::class, [
-            'created_by_id' => 'id'
-        ]);
-    }
 
     public function getCompanies()
     {
@@ -405,9 +397,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
         \app\modules\massemailer\Module::beforeDelete($this->id);
         \app\modules\emailreader\Module::beforeDelete($this->id);
-        \app\modules\legal\Module::beforeDelete($this->id);
-        \app\modules\training\Module::beforeDelete($this->id);
-        // \app\modules\calling\Module::beforeDelete($this->id);
+        \app\modules\employee\Module::beforeDelete($this->id);
+        \app\modules\pms\Module::beforeDelete($this->id);
+        \app\modules\company\Module::beforeDelete($this->id);
         return parent::beforeDelete();
     }
 
