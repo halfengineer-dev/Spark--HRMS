@@ -20,11 +20,11 @@ CREATE TABLE IF NOT EXISTS `tbl_monthly_user_feedback` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `create_time` datetime DEFAULT NULL,
   `department_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_monthly_user_feedback_department_id` (`department_id`),
   KEY `fk_monthly_user_feedback_user_id` (`user_id`),
-  KEY `fk_monthly_user_feedback_create_user_id` (`create_user_id`)
+  KEY `fk_monthly_user_feedback_created_by_id` (`created_by_id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -53,12 +53,12 @@ CREATE TABLE IF NOT EXISTS `tbl_review_feedback` (
   `manager_id` int(11) DEFAULT NULL,
   `department_id` int(11) DEFAULT NULL,
   `rating` int(11) NOT NULL DEFAULT '0',
-  `create_user_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
   `create_time` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_review_feedback_goal_id` (`goal_id`),
-  KEY `fk_review_feedback_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_review_feedback_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
+  KEY `fk_review_feedback_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_review_feedback_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_review_feedback_goal_id` FOREIGN KEY (`goal_id`) REFERENCES `tbl_review_goal` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
@@ -80,13 +80,13 @@ CREATE TABLE IF NOT EXISTS `tbl_review_goal` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `manager_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
-  `create_user_id` int(11) DEFAULT NULL,
+  `created_by_id` int(11) DEFAULT NULL,
   `create_time` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_review_goal_user_id` (`user_id`),
   KEY `fk_review_goal_manager_id` (`manager_id`),
-  KEY `fk_review_goal_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_review_goal_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
+  KEY `fk_review_goal_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_review_goal_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_review_goal_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_review_goal_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -114,12 +114,12 @@ CREATE TABLE IF NOT EXISTS `tbl_review_self` (
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `goal_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
   `create_time` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_review_self_goal_id` (`goal_id`),
-  KEY `fk_review_self_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_review_self_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
+  KEY `fk_review_self_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_review_self_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_review_self_goal_id` FOREIGN KEY (`goal_id`) REFERENCES `tbl_review_goal` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 

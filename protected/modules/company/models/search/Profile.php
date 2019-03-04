@@ -21,8 +21,8 @@ class Profile extends ProfileModel
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'company_id', 'create_user_id'], 'integer'],
-            [['domain', 'website', 'landline_no', 'mobile_no', 'hr_email', 'description', 'create_time'], 'safe'],
+            [['id', 'type_id', 'state_id', 'company_id', 'created_by_id'], 'integer'],
+            [['domain', 'website', 'landline_no', 'mobile_no', 'hr_email', 'description', 'created_on'], 'safe'],
         ];
     }
 
@@ -65,7 +65,7 @@ class Profile extends ProfileModel
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
             'company_id' => $this->company_id,
-            'create_user_id' => $this->create_user_id,
+            'created_by_id' => $this->created_by_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])
@@ -75,7 +75,7 @@ class Profile extends ProfileModel
             ->andFilterWhere(['like', 'mobile_no', $this->mobile_no])
             ->andFilterWhere(['like', 'hr_email', $this->hr_email])
             ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

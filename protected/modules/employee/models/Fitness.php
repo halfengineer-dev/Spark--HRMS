@@ -20,7 +20,7 @@
  * @property integer $state_id
  * @property string $created_on
  * @property integer $employee_id
- * @property integer $create_user_id === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property User $createUser
  * @property Profile $employee
  */
@@ -119,8 +119,8 @@ class Fitness extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->create_user_id)) {
-                $this->create_user_id = Yii::$app->user->id;
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
             }
         } else {}
         return parent::beforeValidate();
@@ -148,7 +148,7 @@ class Fitness extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'employee_id',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'integer'
             ],
@@ -156,7 +156,7 @@ class Fitness extends \app\components\TActiveRecord
                 [
                     'created_on',
                     'employee_id',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'required'
             ],
@@ -181,13 +181,13 @@ class Fitness extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'exist',
                 'skipOnError' => true,
                 'targetClass' => User::className(),
                 'targetAttribute' => [
-                    'create_user_id' => 'id'
+                    'created_by_id' => 'id'
                 ]
             ],
             [
@@ -250,7 +250,7 @@ class Fitness extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
             'employee_id' => Yii::t('app', 'Employee'),
-            'create_user_id' => Yii::t('app', 'Create User')
+            'created_by_id' => Yii::t('app', 'Create User')
         ];
     }
 
@@ -261,7 +261,7 @@ class Fitness extends \app\components\TActiveRecord
     public function getCreateUser()
     {
         return $this->hasOne(User::className(), [
-            'id' => 'create_user_id'
+            'id' => 'created_by_id'
         ]);
     }
 
@@ -291,7 +291,7 @@ class Fitness extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
-        $relations['create_user_id'] = [
+        $relations['created_by_id'] = [
             'createUser',
             'User',
             'id'
@@ -348,7 +348,7 @@ class Fitness extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;
         $json['employee_id'] = $this->employee_id;
-        $json['create_user_id'] = $this->create_user_id;
+        $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createUser
             $list = $this->createUser;
@@ -413,7 +413,7 @@ class Fitness extends \app\components\TActiveRecord
             $model->type_id = 0;
             $model->state_id = 0;
             $model->employee_id = 1;
-            $model->create_user_id = 1;
+            $model->created_by_id = 1;
             $model->save();
         }
     }

@@ -20,12 +20,13 @@
  * @property integer $company_id
  * @property integer $created_by_id
  * @property string $created_on === Related data ===
- * @property Company $company
+ * @property Agreement[] $agreements
  * @property User $createdBy
+ * @property Invoice[] $invoices
+ * @property Project[] $projects
  */
 namespace app\modules\pms\models;
 
-use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
@@ -37,21 +38,6 @@ class Client extends \app\components\TActiveRecord
     public function __toString()
     {
         return (string) $this->name;
-    }
-
-    public static function getSkypeOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getSkype()
-    {
-        $list = self::getSkypeOptions();
-        return isset($list[$this->skype_id]) ? $list[$this->skype_id] : 'Not Defined';
     }
 
     const STATE_INACTIVE = 0;
@@ -98,7 +84,14 @@ class Client extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+    }
+
+    public function getCompany()
+    {
+        return $this->hasOne(Company::className(), [
+            'id' => 'company_id'
+        ]);
     }
 
     public function beforeValidate()
@@ -189,17 +182,6 @@ class Client extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'company_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => Company::className(),
-                'targetAttribute' => [
-                    'company_id' => 'id'
-                ]
-            ],
-            [
-                [
                     'created_by_id'
                 ],
                 'exist',
@@ -277,10 +259,10 @@ class Client extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getCompany()
+    public function getAgreements()
     {
-        return $this->hasOne(Company::className(), [
-            'id' => 'company_id'
+        return $this->hasMany(Agreement::className(), [
+            'client_id' => 'id'
         ]);
     }
 
@@ -295,10 +277,50 @@ class Client extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getInvoices()
+    {
+        return $this->hasMany(Invoice::className(), [
+            'client_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProjects()
+    {
+        return $this->hasMany(Project::className(), [
+            'client_id' => 'id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
         
+        $relations['Agreements'] = [
+            'agreements',
+            'Agreement',
+            'id',
+            'client_id'
+        ];
+        $relations['Invoices'] = [
+            'invoices',
+            'Invoice',
+            'id',
+            'client_id'
+        ];
+        $relations['Projects'] = [
+            'projects',
+            'Project',
+            'id',
+            'client_id'
+        ];
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -310,11 +332,6 @@ class Client extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
-        $relations['company_id'] = [
-            'company',
-            'Company',
-            'id'
-        ];
         $relations['created_by_id'] = [
             'createdBy',
             'User',
@@ -323,21 +340,15 @@ class Client extends \app\components\TActiveRecord
         return $relations;
     }
 
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
-    }
-
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
             return false;
         }
         // TODO : start here
+        // Agreement::deleteRelatedAll(['client_id'=>$this->id]);
+        // Invoice::deleteRelatedAll(['client_id'=>$this->id]);
+        // Project::deleteRelatedAll(['client_id'=>$this->id]);
         return parent::beforeDelete();
     }
 
@@ -368,17 +379,17 @@ class Client extends \app\components\TActiveRecord
         $json['created_by_id'] = $this->created_by_id;
         $json['created_on'] = $this->created_on;
         if ($with_relations) {
-            // company
-            $list = $this->company;
+            // agreements
+            $list = $this->agreements;
             
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
                     $relationData[] = $item->asJson();
                 }
-                $json['company'] = $relationData;
+                $json['agreements'] = $relationData;
             } else {
-                $json['Company'] = $list;
+                $json['Agreements'] = $list;
             }
             // createdBy
             $list = $this->createdBy;
@@ -391,6 +402,30 @@ class Client extends \app\components\TActiveRecord
                 $json['createdBy'] = $relationData;
             } else {
                 $json['CreatedBy'] = $list;
+            }
+            // invoices
+            $list = $this->invoices;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['invoices'] = $relationData;
+            } else {
+                $json['Invoices'] = $list;
+            }
+            // projects
+            $list = $this->projects;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['projects'] = $relationData;
+            } else {
+                $json['Projects'] = $list;
             }
         }
         return $json;

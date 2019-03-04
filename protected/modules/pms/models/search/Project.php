@@ -104,7 +104,7 @@ class Project extends ProjectModel
             ]
         ]);
         
-        if (! ($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) /* && $this->validate() */)) {
             return $dataProvider;
         }
         
@@ -116,10 +116,12 @@ class Project extends ProjectModel
             'old_project_id' => $this->old_project_id,
             'state_id' => $this->state_id,
             'company_id' => $this->company_id,
-            'progress_id' => $this->progress_id,
+            //'progress_id' => $this->progress_id,
             'manager_id' => $this->manager_id,
             'created_by_id' => $this->created_by_id
         ]);
+        
+        $query->andFilterCompare('progress_id', $this->progress_id);
         
         $query->andFilterWhere([
             'like',

@@ -60,7 +60,7 @@ class Feed extends FeedModel {
 	 * @return ActiveDataProvider
 	 */
 	public function search($params) {
-		$query = FeedModel::find ()->alias ( 'f' )->joinWith ( 'createdBy as c' )->joinWith ( 'Project as r' );
+		$query = FeedModel::find ()->alias ( 'f' )->joinWith ( 'createdBy as c' )->joinWith ( 'project as r' );
 		
 		$dataProvider = new ActiveDataProvider ( [ 
 				'query' => $query,
@@ -100,7 +100,7 @@ class Feed extends FeedModel {
 				$this->created_by_id 
 		] )->andFilterWhere ( [ 
 				'like',
-				'r.full_name',
+				'r.title',
 				$this->project_id
 		] );
 		

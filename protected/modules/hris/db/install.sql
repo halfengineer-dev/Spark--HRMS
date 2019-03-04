@@ -24,10 +24,10 @@ CREATE TABLE IF NOT EXISTS `tbl_announcement` (
   `end_time` datetime DEFAULT NULL,
   `company_id` int(11) DEFAULT NULL,
   `create_time` datetime DEFAULT NULL,
-  `create_user_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_announcement_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_announcement_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`)
+  KEY `fk_announcement_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_announcement_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -41,10 +41,10 @@ CREATE TABLE IF NOT EXISTS `tbl_award_type` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `create_time` datetime NOT NULL,
-  `create_user_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_award_type_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk_award_type_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`)
+  KEY `fk_award_type_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_award_type_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 

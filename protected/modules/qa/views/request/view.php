@@ -1,0 +1,107 @@
+<?php
+
+use app\components\useraction\UserAction;
+use app\modules\comment\widgets\CommentsWidget;
+/* @var $this yii\web\View */
+/* @var $model app\modules\qa\models\Request */
+
+/*$this->title =  $model->label() .' : ' . $model->title; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Requests'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = (string)$model;
+?>
+
+<div class="wrapper">
+	<div class=" panel ">
+
+		<div
+			class="request-view panel-body">
+			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+
+
+
+		</div>
+	</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+    <?php echo \app\components\TDetailView::widget([
+    	'id'	=> 'request-detail-view',
+        'model' => $model,
+        'options'=>['class'=>'table table-bordered'],
+        'attributes' => [
+            'id',
+            'title',
+            /*'description:html',*/
+            'build_path',
+            'build_access:html',
+            'platform_id',
+            [
+			'attribute' => 'test_plan_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('test_plan_id'),
+			],
+            'project_id',
+            [
+			'attribute' => 'type_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('type_id'),
+			],
+            [
+			'attribute' => 'state_id',
+			'format'=>'raw',
+			'value' => $model->getStateBadge(),],
+            'priority_id',
+            'progress_id',
+            'check_date:datetime',
+            'start_date:datetime',
+            'end_date:datetime',
+            'result:html',
+            'created_on:datetime',
+            'update_time:datetime',
+            'assign_to_id',
+            [
+			'attribute' => 'created_by_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('created_by_id'),
+			],
+        ],
+    ]) ?>
+
+
+<?php  echo $model->description;?>
+
+
+		<?php				echo UserAction::widget ( [
+						'model' => $model,
+						'attribute' => 'state_id',
+						'states' => $model->getStateOptions ()
+				] );
+				?>
+
+		</div>
+</div>
+ 
+
+
+	<div class=" panel ">
+				<div class=" panel-body ">
+					<div
+						class="request-panel">
+
+<?php
+$this->context->startPanel();
+	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+
+$this->context->endPanel();
+?>
+				</div>
+				</div>
+			</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+
+<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+			</div>
+	</div>
+</div>

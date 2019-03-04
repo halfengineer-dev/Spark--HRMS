@@ -31,28 +31,36 @@ if (! empty($menu))
             'id',
             'title',
             /* 'description:html',*/
-            /* 'client_id',*/
+            [
+				'attribute' => 'client_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('client_id');  },
+				],
+            /* 'is_public',*/
+            /* 'is_archived:boolean',*/
+            /* 'planned_start_date:date',*/
+            /* 'planned_end_date:date',*/
+            /* 'actual_start_date:datetime',*/
+            /* 'actual_end_date:datetime',*/
+            /* 'conclusion:html',*/
             /* [
 				'attribute' => 'type_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
 				],*/
-            /* 'is_public',*/
-            'is_archived:boolean',
-            /* 'planned_start_date:date',*/
-            /* 'planned_end_date:date',*/
-            /* 'actual_start_date:datetime',*/
-            /* 'actual_end_date:datetime',*/
-            /* 'lead_id',*/
-            /* 'old_project_id',*/
-            /* 'conclusion:html',*/
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            'company_id',
+            [
+				'attribute' => 'company_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
+				],
             /* 'progress_id',*/
             /* 'avg_rate',*/
             /* 'total_time:datetime',*/
+            /* 'lead_id',*/
+            /* 'old_project_id',*/
             'manager_id',
             'created_on:datetime',
             [

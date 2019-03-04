@@ -42,11 +42,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
-            [
-			'attribute' => 'company_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('company_id'),
-			],
+            'company_id',
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',
@@ -79,6 +75,9 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
+	$this->context->addPanel('Agreements', 'agreements', 'Agreement',$model /*,null,true*/);
+	$this->context->addPanel('Invoices', 'invoices', 'Invoice',$model /*,null,true*/);
+	$this->context->addPanel('Projects', 'projects', 'Project',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();

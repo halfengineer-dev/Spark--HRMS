@@ -24,6 +24,7 @@ class Module extends TModule
         return TController::addMenu(\Yii::t('app', 'Polls'), '#', 'key ', Module::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//poll', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Posts'), '//poll/post', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Types'), '//poll/type', 'lock', Module::isAdmin()),
         ]);
     }
    

@@ -33,10 +33,10 @@ if (! empty($menu))
             /* 'offered_designation',*/
             /* 'job_description:html',*/
             'joining_date:date',
-            /* 'emp_id',*/
+            /* 'emp_code',*/
             /* 'profile_image',*/
             'contact_no',
-            /* 'private_email_id:email',*/
+            /* 'private_email:email',*/
             'date_of_birth:date',
             ['attribute' => 'gender_type_id','filter'=>isset($searchModel)?$searchModel->getGenderTypeOptions():null,
 			'value' => function ($data) { return $data->getGenderType();  },],
@@ -57,9 +57,9 @@ if (! empty($menu))
 				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
 				],*/
             /* [
-				'attribute' => 'create_user_id',
+				'attribute' => 'created_by_id',
 				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('create_user_id');  },
+				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],*/
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],

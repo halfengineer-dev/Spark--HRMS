@@ -25,7 +25,6 @@ CREATE TABLE IF NOT EXISTS `tbl_skill_type` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL,
-  `type_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),

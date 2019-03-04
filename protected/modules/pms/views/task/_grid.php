@@ -55,12 +55,12 @@ use yii\widgets\Pjax;
             /* 'end_date:datetime',*/
             'estimated_time:datetime',
             'actual_time:datetime',
-            /* 'created_on:datetime',*/
-            /* [
+            'created_on:datetime',
+             [
 				'attribute' => 'assign_to_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('assign_to_id');  },
-				],*/
+				],
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

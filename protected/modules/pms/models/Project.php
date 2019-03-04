@@ -11,34 +11,37 @@
  * @property string $title
  * @property string $description
  * @property integer $client_id
- * @property integer $type_id
  * @property integer $is_public
  * @property integer $is_archived
  * @property string $planned_start_date
  * @property string $planned_end_date
  * @property string $actual_start_date
  * @property string $actual_end_date
- * @property integer $lead_id
- * @property integer $old_project_id
  * @property string $conclusion
+ * @property integer $type_id
  * @property integer $state_id
  * @property integer $company_id
  * @property integer $progress_id
  * @property string $avg_rate
  * @property string $total_time
+ * @property integer $lead_id
+ * @property integer $old_project_id
  * @property integer $manager_id
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property Agreement[] $agreements
  * @property ClientFeedback[] $clientFeedbacks
  * @property ClientStatus[] $clientStatuses
- * @property DevPlatform[] $devPlatforms
  * @property Invoice[] $invoices
  * @property Milestone[] $milestones
+ * @property Client $client
+ * @property Company $company
  * @property User $createdBy
  * @property ProjectType $type
+ * @property ProjectPlatform[] $projectPlatforms
  * @property ProjectStatus[] $projectStatuses
  * @property ReleaseSheetItem[] $releaseSheetItems
+ * @property SkillProject[] $skillProjects
  * @property Task[] $tasks
  * @property Team[] $teams
  */
@@ -52,6 +55,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
+use yii\db\ActiveQuery;
 
 class Project extends \app\components\TActiveRecord
 {
@@ -94,15 +98,28 @@ class Project extends \app\components\TActiveRecord
         return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
     }
 
-    public function getClient()
-    {
-        $list = self::getClientOptions();
-        return isset($list[$this->client_id]) ? $list[$this->client_id] : 'Not Defined';
-    }
-
     public static function getTypeOptions()
     {
         return ArrayHelper::Map(ProjectType::findActive()->all(), 'id', 'title');
+    }
+
+    public function getTeamList()
+    {
+        return Team::find()->where([
+            'project_id' => $this->id
+        ])->all();
+    }
+
+    public function getPlatformsSelected()
+    {
+        return ProjectPlatform::find()->where([
+            'project_id' => $this->id
+        ])->all();
+    }
+
+    public static function getManagerOptions()
+    {
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public static function getStateOptions()
@@ -161,19 +178,6 @@ class Project extends \app\components\TActiveRecord
         return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
     }
 
-    public function getCompany()
-    {
-        $list = self::getCompanyOptions();
-        return isset($list[$this->company_id]) ? $list[$this->company_id] : 'Not Defined';
-    }
-
-    public static function getManagerOptions()
-    {
-        return ArrayHelper::Map(User::findActive()->where([
-            'role_id' => User::ROLE_MANAGER
-        ])->all(), 'id', 'full_name');
-    }
-
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -183,14 +187,12 @@ class Project extends \app\components\TActiveRecord
             if (empty($this->planned_end_date)) {
                 $this->planned_end_date = date('Y-m-d');
             }
-            /*
-             * if (empty($this->actual_start_date)) {
-             * $this->actual_start_date = date('Y-m-d');
-             * }
-             * if (empty($this->actual_end_date)) {
-             * $this->actual_end_date = date('Y-m-d');
-             * }
-             */
+            if (empty($this->actual_start_date)) {
+                $this->actual_start_date = date('Y-m-d');
+            }
+            if (empty($this->actual_end_date)) {
+                $this->actual_end_date = date('Y-m-d');
+            }
             if (empty($this->manager_id)) {
                 $this->manager_id = Yii::$app->user->id;
             }
@@ -223,14 +225,12 @@ class Project extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                    'is_archived',
+                    'client_id',
+                    'manager_id',
+                    'created_on',
                     'created_by_id'
                 ],
                 'required'
-            ],
-            [
-                'title',
-                'unique'
             ],
             [
                 [
@@ -242,14 +242,14 @@ class Project extends \app\components\TActiveRecord
             [
                 [
                     'client_id',
-                    'type_id',
                     'is_public',
                     'is_archived',
-                    'lead_id',
-                    'old_project_id',
+                    'type_id',
                     'state_id',
                     'company_id',
                     'progress_id',
+                    'lead_id',
+                    'old_project_id',
                     'manager_id',
                     'created_by_id'
                 ],
@@ -274,27 +274,34 @@ class Project extends \app\components\TActiveRecord
                 'max' => 128
             ],
             [
-                'planned_start_date',
-                'compare',
-                'compareValue' => date("Y-m-d"),
-                'operator' => '>='
-                // 'on' => 'add'
-            ],
-            
-            [
-                'planned_end_date',
-                'compare',
-                'compareValue' => 'planned_start_date',
-                'operator' => '<='
-                // 'on' => 'add'
-            ],
-            [
                 [
                     'avg_rate',
                     'total_time'
                 ],
                 'string',
                 'max' => 255
+            ],
+            [
+                [
+                    'client_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Client::className(),
+                'targetAttribute' => [
+                    'client_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'company_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Company::className(),
+                'targetAttribute' => [
+                    'company_id' => 'id'
+                ]
             ],
             [
                 [
@@ -305,17 +312,6 @@ class Project extends \app\components\TActiveRecord
                 'targetClass' => User::className(),
                 'targetAttribute' => [
                     'created_by_id' => 'id'
-                ]
-            ],
-            [
-                [
-                    'manager_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => User::className(),
-                'targetAttribute' => [
-                    'manager_id' => 'id'
                 ]
             ],
             [
@@ -366,34 +362,30 @@ class Project extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'description' => Yii::t('app', 'Description'),
             'client_id' => Yii::t('app', 'Client'),
-            'type_id' => Yii::t('app', 'Type'),
             'is_public' => Yii::t('app', 'Is Public'),
             'is_archived' => Yii::t('app', 'Is Archived'),
             'planned_start_date' => Yii::t('app', 'Planned Start Date'),
             'planned_end_date' => Yii::t('app', 'Planned End Date'),
             'actual_start_date' => Yii::t('app', 'Actual Start Date'),
             'actual_end_date' => Yii::t('app', 'Actual End Date'),
-            'lead_id' => Yii::t('app', 'Lead'),
-            'old_project_id' => Yii::t('app', 'Old Project'),
             'conclusion' => Yii::t('app', 'Conclusion'),
+            'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'company_id' => Yii::t('app', 'Company'),
             'progress_id' => Yii::t('app', 'Progress'),
             'avg_rate' => Yii::t('app', 'Avg Rate'),
             'total_time' => Yii::t('app', 'Total Time'),
+            'lead_id' => Yii::t('app', 'Lead'),
+            'old_project_id' => Yii::t('app', 'Old Project'),
             'manager_id' => Yii::t('app', 'Manager'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
 
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getAgreements()
+    public function getFeeds()
     {
-        return $this->hasMany(Agreement::className(), [
+        return $this->hasMany(Feed::className(), [
             'project_id' => 'id'
         ]);
     }
@@ -413,14 +405,21 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
     public function getManager()
     {
         return $this->hasOne(User::className(), [
             'id' => 'manager_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAgreements()
+    {
+        return $this->hasMany(Agreement::className(), [
+            'project_id' => 'id'
         ]);
     }
 
@@ -442,17 +441,6 @@ class Project extends \app\components\TActiveRecord
     public function getClientStatuses()
     {
         return $this->hasMany(ClientStatus::className(), [
-            'project_id' => 'id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getDevPlatforms()
-    {
-        return $this->hasMany(DevPlatform::className(), [
             'project_id' => 'id'
         ]);
     }
@@ -483,6 +471,28 @@ class Project extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getClient()
+    {
+        return $this->hasOne(Client::className(), [
+            'id' => 'client_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompany()
+    {
+        return $this->hasOne(Company::className(), [
+            'id' => 'company_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), [
@@ -505,6 +515,17 @@ class Project extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getProjectPlatforms()
+    {
+        return $this->hasMany(ProjectPlatform::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getProjectStatuses()
     {
         return $this->hasMany(ProjectStatus::className(), [
@@ -519,6 +540,17 @@ class Project extends \app\components\TActiveRecord
     public function getReleaseSheetItems()
     {
         return $this->hasMany(ReleaseSheetItem::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSkillProjects()
+    {
+        return $this->hasMany(SkillProject::className(), [
             'project_id' => 'id'
         ]);
     }
@@ -563,16 +595,6 @@ class Project extends \app\components\TActiveRecord
 
     /**
      *
-     * @return \yii\db\ActiveQuery public function getProjectSkills()
-     *         {
-     *         return $this->hasMany(ProjectSkill::className(), [
-     *         'project_id' => 'id'
-     *         ]);
-     *         }
-     */
-    
-    /**
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getFiles()
@@ -611,12 +633,6 @@ class Project extends \app\components\TActiveRecord
             'id',
             'project_id'
         ];
-        $relations['DevPlatforms'] = [
-            'devPlatforms',
-            'DevPlatform',
-            'id',
-            'project_id'
-        ];
         $relations['Invoices'] = [
             'invoices',
             'Invoice',
@@ -629,6 +645,12 @@ class Project extends \app\components\TActiveRecord
             'id',
             'project_id'
         ];
+        $relations['ProjectPlatforms'] = [
+            'projectPlatforms',
+            'ProjectPlatform',
+            'id',
+            'project_id'
+        ];
         $relations['ProjectStatuses'] = [
             'projectStatuses',
             'ProjectStatus',
@@ -638,6 +660,12 @@ class Project extends \app\components\TActiveRecord
         $relations['ReleaseSheetItems'] = [
             'releaseSheetItems',
             'ReleaseSheetItem',
+            'id',
+            'project_id'
+        ];
+        $relations['SkillProjects'] = [
+            'skillProjects',
+            'SkillProject',
             'id',
             'project_id'
         ];
@@ -658,23 +686,28 @@ class Project extends \app\components\TActiveRecord
             'Feed',
             'model_id'
         ];
-        $relations['ProjectSkills'] = [
-            'projectSkills',
-            'ProjectSkill',
-            'id',
-            'project_id'
-        ];
         return $relations;
     }
 
     public static function getHasOneRelations()
     {
         $relations = [];
+        $relations['client_id'] = [
+            'client',
+            'Client',
+            'id'
+        ];
+        $relations['company_id'] = [
+            'company',
+            'Company',
+            'id'
+        ];
         $relations['created_by_id'] = [
             'createdBy',
             'User',
             'id'
         ];
+        
         $relations['manager_id'] = [
             'manager',
             'User',
@@ -688,20 +721,12 @@ class Project extends \app\components\TActiveRecord
         return $relations;
     }
 
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
-    }
-
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
             return false;
         }
+        // TODO : start here
         Agreement::deleteRelatedAll([
             'project_id' => $this->id
         ]);
@@ -711,19 +736,22 @@ class Project extends \app\components\TActiveRecord
         ClientStatus::deleteRelatedAll([
             'project_id' => $this->id
         ]);
-        DevPlatform::deleteRelatedAll([
-            'project_id' => $this->id
-        ]);
         Invoice::deleteRelatedAll([
             'project_id' => $this->id
         ]);
         Milestone::deleteRelatedAll([
             'project_id' => $this->id
         ]);
+        ProjectPlatform::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
         ProjectStatus::deleteRelatedAll([
             'project_id' => $this->id
         ]);
         ReleaseSheetItem::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        SkillProject::deleteRelatedAll([
             'project_id' => $this->id
         ]);
         Task::deleteRelatedAll([
@@ -742,19 +770,19 @@ class Project extends \app\components\TActiveRecord
         $json['title'] = $this->title;
         $json['description'] = $this->description;
         $json['client_id'] = $this->client_id;
-        $json['type_id'] = $this->type_id;
         $json['is_public'] = $this->is_public;
         $json['is_archived'] = $this->is_archived;
         $json['planned_start_date'] = $this->planned_start_date;
         $json['planned_end_date'] = $this->planned_end_date;
-        $json['lead_id'] = $this->lead_id;
-        $json['old_project_id'] = $this->old_project_id;
         $json['conclusion'] = $this->conclusion;
+        $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['company_id'] = $this->company_id;
         $json['progress_id'] = $this->progress_id;
         $json['avg_rate'] = $this->avg_rate;
         $json['total_time'] = $this->total_time;
+        $json['lead_id'] = $this->lead_id;
+        $json['old_project_id'] = $this->old_project_id;
         $json['manager_id'] = $this->manager_id;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
@@ -795,18 +823,6 @@ class Project extends \app\components\TActiveRecord
             } else {
                 $json['ClientStatuses'] = $list;
             }
-            // devPlatforms
-            $list = $this->devPlatforms;
-            
-            if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
-                $json['devPlatforms'] = $relationData;
-            } else {
-                $json['DevPlatforms'] = $list;
-            }
             // invoices
             $list = $this->invoices;
             
@@ -830,6 +846,30 @@ class Project extends \app\components\TActiveRecord
                 $json['milestones'] = $relationData;
             } else {
                 $json['Milestones'] = $list;
+            }
+            // client
+            $list = $this->client;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['client'] = $relationData;
+            } else {
+                $json['Client'] = $list;
+            }
+            // company
+            $list = $this->company;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['company'] = $relationData;
+            } else {
+                $json['Company'] = $list;
             }
             // createdBy
             $list = $this->createdBy;
@@ -855,6 +895,18 @@ class Project extends \app\components\TActiveRecord
             } else {
                 $json['Type'] = $list;
             }
+            // projectPlatforms
+            $list = $this->projectPlatforms;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['projectPlatforms'] = $relationData;
+            } else {
+                $json['ProjectPlatforms'] = $list;
+            }
             // projectStatuses
             $list = $this->projectStatuses;
             
@@ -878,6 +930,18 @@ class Project extends \app\components\TActiveRecord
                 $json['releaseSheetItems'] = $relationData;
             } else {
                 $json['ReleaseSheetItems'] = $list;
+            }
+            // skillProjects
+            $list = $this->skillProjects;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['skillProjects'] = $relationData;
+            } else {
+                $json['SkillProjects'] = $list;
             }
             // tasks
             $list = $this->tasks;
@@ -905,6 +969,11 @@ class Project extends \app\components\TActiveRecord
             }
         }
         return $json;
+    }
+
+    public function getControllerID()
+    {
+        return '/pms/' . parent::getControllerID();
     }
 
     public function beforeSave($insert)
@@ -1070,8 +1139,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getPendingMilestones()
     {
-        return  Milestone::find()
-            ->where([
+        return Milestone::find()->where([
             'project_id' => $this->id
         ])
             ->andWhere([
@@ -1079,7 +1147,7 @@ class Project extends \app\components\TActiveRecord
             'state_id',
             Milestone::STATE_COMPLETED
         ])
-        ->sum('amount');
+            ->sum('amount');
     }
 
     public function getPaidInvoices()
@@ -1107,7 +1175,7 @@ class Project extends \app\components\TActiveRecord
                 'state_id' => Invoice::STATE_PAID
             ]
         ])
-        ->sum('amount');
+            ->sum('amount');
     }
 
     public function getPendingTasks()
@@ -1115,8 +1183,14 @@ class Project extends \app\components\TActiveRecord
         return Task::find()->where([
             'project_id' => $this->id
         ])
-        ->andWehere(['in','project_id',[Task::STATE_ASSIGNED]])
-        ->count();
+            ->andWhere([
+            'in',
+            'project_id',
+            [
+                Task::STATE_ASSIGNED
+            ]
+        ])
+            ->count();
     }
 
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
@@ -1129,42 +1203,6 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-    public function getUrl($action = 'view', $id = null)
-    {
-        $params = [
-            '/pms/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
-    }
-
-    public function isOwner()
-    {
-        return ($this->created_by_id == \Yii::$app->user->id);
-    }
-
-    /*
-     * public function videoCallSetup()
-     * {
-     * $videoCallUrl = "https://call.jirtc.com/" . md5($this->id) . time();
-     * $message = new Message();
-     * $message->project_id = $this->id;
-     *
-     * $message->message = 'Video call started . Open link :' . Html::a($videoCallUrl, $videoCallUrl);
-     * if ($message->save()) {
-     * return $videoCallUrl;
-     * }
-     * return null;
-     * }
-     */
     protected function processFeed($insert, $changedAttributes)
     {
         if ($insert)
@@ -1189,6 +1227,23 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
+    public static function findActive($state_id = 1)
+    {
+        return Yii::createObject(ActiveQuery::class, [
+            get_called_class()
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                self::STATE_NSY,
+                self::STATE_PLAN,
+                self::STATE_DEV,
+                self::STATE_MAINTANCE,
+                self::STATE_HOLD
+            ]
+        ]);
+    }
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -1196,22 +1251,50 @@ class Project extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-            $model->title = \Helper::faker()->text(10);
-            $model->description = \Helper::faker()->text;
+            $model->title = $faker->text(10);
+            $model->description = $faker->text;
             $model->client_id = 1;
+            $model->is_public = $faker->text(10);
+            $model->is_archived = $faker->boolean;
+            $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->conclusion = $faker->text;
             $model->type_id = 0;
-            $model->is_public = \Helper::faker()->text(10);
-            $model->is_archived = \Helper::faker()->boolean;
-            $model->planned_start_date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-            $model->planned_end_date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-            $model->lead_id = 1;
-            $model->old_project_id = 1;
-            $model->conclusion = \Helper::faker()->text;
-            $model->state_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
             $model->company_id = 1;
             $model->progress_id = 1;
-            $model->avg_rate = \Helper::faker()->text(10);
-            $model->total_time = \Helper::faker()->text(10);
+            $model->avg_rate = $faker->text(10);
+            $model->total_time = $faker->text(10);
+            $model->lead_id = 1;
+            $model->old_project_id = 1;
+            $model->manager_id = 1;
+            $model->save();
+        }
+    }
+
+    public static function addData($count = 1)
+    {
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->title = $faker->text(10);
+            $model->description = $faker->text;
+            $model->client_id = 1;
+            $model->is_public = $faker->text(10);
+            $model->is_archived = $faker->boolean;
+            $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->conclusion = $faker->text;
+            $model->type_id = 0;
+            $model->state_id = self::STATE_ACTIVE;
+            $model->company_id = 1;
+            $model->progress_id = 1;
+            $model->avg_rate = $faker->text(10);
+            $model->total_time = $faker->text(10);
+            $model->lead_id = 1;
+            $model->old_project_id = 1;
             $model->manager_id = 1;
             $model->save();
         }

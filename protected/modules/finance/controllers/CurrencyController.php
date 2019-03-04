@@ -251,11 +251,11 @@ class CurrencyController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     $this->menu['sync'] = [
-                        'label' => '<span class="glyphicon glyphicon-gear"></span>',
+                        'label' => '<span class="glyphicon glyphicon-cog"></span>',
                         'title' => Yii::t('app', 'Sync'),
                         'url' => [
                             'sync'
-                        ]
+                        ],
                          'visible' => User::isAdmin ()
                     ];
                     $this->menu['clear'] = [

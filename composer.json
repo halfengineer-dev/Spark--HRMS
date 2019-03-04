@@ -24,6 +24,8 @@
 		"yiisoft/yii2-jui" : "*",
 		"yiisoft/yii2-imagine" : "*",
 		"yiisoft/yii2-authclient" : "*",
+		"mpdf/mpdf": "*",
+		"phpoffice/phpspreadsheet": "*",
 		"2amigos/yii2-date-picker-widget" : "*",
 		"2amigos/yii2-date-time-picker-widget" : "*",
 		"miloschuman/yii2-highcharts-widget" : "*",
@@ -31,18 +33,15 @@
 		"kartik-v/yii2-widget-rating" : "*",
 		"kartik-v/yii2-widget-fileinput" : "*",
 		"kartik-v/yii2-widget-select2" : "@dev",
-
+"m4tthumphrey/php-gitlab-api": "*",
 		"himiklab/yii2-sortable-grid-view-widget" : "*",
 		"kartik-v/yii2-mpdf" : "*",
 		"philippfrenzel/yii2fullcalendar" : "*",
 		"ruskid/yii2-csv-importer" : "dev-master",
 		"perminder-klair/yii2-dropzone" : "dev-master",
-		"phpoffice/phpspreadsheet" : "*",
-		"skeeks/yii2-assets-auto-compress" : "*",
  "alexantr/yii2-elfinder": "^1.5",
         "alexantr/yii2-ckeditor": "^2.2",
-        "yiisoft/yii2-bootstrap4": "^2.0",
-		"2amigos/yii2-arrayquery-component": "*"
+        "yiisoft/yii2-bootstrap4": "^2.0"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",

@@ -42,16 +42,16 @@ use yii\widgets\Pjax;
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            'create_time:datetime',
+            'created_on:datetime',
             /* [
 				'attribute' => 'company_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
 				],*/
             /* [
-				'attribute' => 'create_user_id',
+				'attribute' => 'created_by_id',
 				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('create_user_id');  },
+				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],*/
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],

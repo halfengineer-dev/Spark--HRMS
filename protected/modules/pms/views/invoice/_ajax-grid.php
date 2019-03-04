@@ -29,15 +29,11 @@ if (! empty($menu))
            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            [
-				'attribute' => 'project_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
-				],
-            'ammount',
-            'currency_type',
-            /* 'service_tax',*/
-            'invoiced_on:datetime',
+            'amount',
+            ['attribute' => 'currency_type_id','filter'=>isset($searchModel)?$searchModel->getCurrencyOptions():null,
+			'value' => function ($data) { return $data->getCurrencyType();  },],
+            /* 'gst',*/
+            'invoiced_on:date',
             /* 'paid_on:datetime',*/
             ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],
@@ -45,12 +41,24 @@ if (! empty($menu))
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
             /* 'description:html',*/
-            /* 'created_on:datetime',*/
             [
+				'attribute' => 'project_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
+				],
+            /* 'milestone_id',*/
+            [
+				'attribute' => 'client_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('client_id');  },
+				],
+            /* 'company_id',*/
+            /* 'created_on:datetime',*/
+            /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
+				],*/
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],

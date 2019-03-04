@@ -1,10 +1,9 @@
 <?php
-
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\pms\models\search\Task $searchModel
@@ -20,53 +19,78 @@ if (! empty($menu))
 
 
 <?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'task-ajax-grid-view',
+    <?php
+    
+echo TGridView::widget([
+        'id' => 'task-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            
             'id',
             'title',
             /* 'description:html',*/
             [
-				'attribute' => 'project_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
-				],
+                'attribute' => 'project_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('project_id');
+                }
+            ],
             [
-				'attribute' => 'type_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
-				],
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('type_id');
+                }
+            ],
             [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
             /* 'platform_id',*/
             /* 'test_request_id',*/
             /* 'duplicate_id',*/
             /* 'conclusion',*/
-            'priority_id',
+ [
+                'attribute' => 'priority_id',
+                'format' => 'html',
+                'value' => function ($data) {
+                    return $data->getPriority();
+                }
+            ],
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
             'estimated_time:datetime',
             'actual_time:datetime',
-            /* 'created_on:datetime',*/
-            /* [
-				'attribute' => 'assign_to_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('assign_to_id');  },
-				],*/
+            'created_on:datetime',
+            [
+                'attribute' => 'assign_to_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('assign_to_id');
+                }
+            ],
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 

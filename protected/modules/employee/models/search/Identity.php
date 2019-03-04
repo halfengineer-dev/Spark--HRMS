@@ -21,7 +21,7 @@ class Identity extends IdentityModel
     public function rules()
     {
         return [
-            [['id', 'employee_id', 'create_user_id'], 'integer'],
+            [['id', 'employee_id', 'created_by_id'], 'integer'],
             [['adhaar_number', 'contact_no', 'passport_no', 'pan_number', 'epf_number', 'esi_number', 'created_on'], 'safe'],
         ];
     }
@@ -63,7 +63,7 @@ class Identity extends IdentityModel
 
         $query->andFilterWhere([
             'employee_id' => $this->employee_id,
-            'create_user_id' => $this->create_user_id,
+            'created_by_id' => $this->created_by_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])

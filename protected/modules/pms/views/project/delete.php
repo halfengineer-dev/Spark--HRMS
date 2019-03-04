@@ -34,11 +34,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             'id',
             'title',
             /*'description:html',*/
-            'client_id',
             [
-			'attribute' => 'type_id',
+			'attribute' => 'client_id',
 			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('type_id'),
+			'value' => $model->getRelatedDataLink('client_id'),
 			],
             'is_public',
             'is_archived:boolean',
@@ -46,17 +45,26 @@ $this->params['breadcrumbs'][] = (string)$model;
             'planned_end_date:date',
             'actual_start_date:datetime',
             'actual_end_date:datetime',
-            'lead_id',
-            'old_project_id',
             'conclusion:html',
+            [
+			'attribute' => 'type_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('type_id'),
+			],
             [
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
-            'company_id',
+            [
+			'attribute' => 'company_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('company_id'),
+			],
             'progress_id',
             'avg_rate',
             'total_time:datetime',
+            'lead_id',
+            'old_project_id',
             'manager_id',
             'created_on:datetime',
             [
@@ -107,11 +115,12 @@ $this->context->startPanel();
 	$this->context->addPanel('Agreements', 'agreements', 'Agreement',$model /*,null,true*/);
 	$this->context->addPanel('ClientFeedbacks', 'clientFeedbacks', 'ClientFeedback',$model /*,null,true*/);
 	$this->context->addPanel('ClientStatuses', 'clientStatuses', 'ClientStatus',$model /*,null,true*/);
-	$this->context->addPanel('DevPlatforms', 'devPlatforms', 'DevPlatform',$model /*,null,true*/);
 	$this->context->addPanel('Invoices', 'invoices', 'Invoice',$model /*,null,true*/);
 	$this->context->addPanel('Milestones', 'milestones', 'Milestone',$model /*,null,true*/);
+	$this->context->addPanel('ProjectPlatforms', 'projectPlatforms', 'ProjectPlatform',$model /*,null,true*/);
 	$this->context->addPanel('ProjectStatuses', 'projectStatuses', 'ProjectStatus',$model /*,null,true*/);
 	$this->context->addPanel('ReleaseSheetItems', 'releaseSheetItems', 'ReleaseSheetItem',$model /*,null,true*/);
+	$this->context->addPanel('SkillProjects', 'skillProjects', 'SkillProject',$model /*,null,true*/);
 	$this->context->addPanel('Tasks', 'tasks', 'Task',$model /*,null,true*/);
 	$this->context->addPanel('Teams', 'teams', 'Team',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);

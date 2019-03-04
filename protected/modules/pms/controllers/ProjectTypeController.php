@@ -76,12 +76,28 @@ class ProjectTypeController extends TController
      */
     public function actionIndex()
     {
+        $model = new ProjectType();
         $searchModel = new ProjectTypeSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $model->loadDefaultValues();
+        $model->state_id = ProjectType::STATE_ACTIVE;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect([
+                'index',
+                'id' => $model->id
+            ]);
+        }
+        
  		$this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'model' => $model
         ]);
     }
 

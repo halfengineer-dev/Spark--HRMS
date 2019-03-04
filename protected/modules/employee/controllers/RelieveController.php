@@ -118,7 +118,7 @@ class RelieveController extends TController
         }*/
         
         $model->checkRelatedData([
-       	'create_user_id' => User::class,
+       	'created_by_id' => User::class,
 	'employee_id' => Profile::class,
         ]);
 		$post = \yii::$app->request->post ();

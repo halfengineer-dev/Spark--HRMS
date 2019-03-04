@@ -45,8 +45,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
-            'currency_type',
-            'amount',
+[
+                'attribute' => 'amount',
+                'format' => 'raw',
+                'value' => $model->getExchangedAmount()
+            ],
             'created_on:datetime',
             [
 			'attribute' => 'created_by_id',

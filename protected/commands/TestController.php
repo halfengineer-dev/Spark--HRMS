@@ -16,8 +16,8 @@ class TestController extends Controller
         'app\modules\blog\models\Category',
         'app\modules\blog\models\Post',
         'app\modules\feature\models\Feature',
-       
-    
+        'app\modules\feature\models\Feature',
+        'app\modules\feature\models\Feature',
     ];
 
     public static function log($string)

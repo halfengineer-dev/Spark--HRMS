@@ -46,16 +46,16 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
-            'create_time:datetime',
+            'created_on:datetime',
             [
 			'attribute' => 'company_id',
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('company_id'),
 			],
             [
-			'attribute' => 'create_user_id',
+			'attribute' => 'created_by_id',
 			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('create_user_id'),
+			'value' => $model->getRelatedDataLink('created_by_id'),
 			],
         ],
     ]) ?>

@@ -5,88 +5,97 @@
  */
 namespace app\modules\pms\controllers;
 
-use Yii;
-use app\modules\pms\models\Task;
-use app\modules\pms\models\search\Task as TaskSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\models\User;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
+use app\modules\pms\models\TaskType;
+use app\modules\pms\models\search\Task as TaskSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
+
 /**
  * TaskController implements the CRUD actions for Task model.
  */
 class TaskController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												//'delete',
-												'ajax',
-												'mass'
-										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
-
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            // 'delete',
+                            'ajax',
+                            'mass',
+                            'more',
+                            'conclusion',
+                            'pending'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all Task models.
+     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single Task model.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -94,97 +103,117 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new Task model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id = null)
     {
         $model = new Task();
         $model->loadDefaultValues();
-        $model->state_id = Task::STATE_ACTIVE;
+        $model->state_id = Task::STATE_ASSIGNED;
+        $model->start_date = date('Y-m-d H:i:s');
+        $model->end_date = date('Y-m-d', strtotime("+1 day"));
+        $model->estimated_time = 30;
         
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
-            if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
-        }*/
+        if (is_numeric($id)) {
+            $user = Project::findOne($id);
+            if ($user == null) {
+                throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            
+            $model->project_id = $id;
+        }
         
         $model->checkRelatedData([
-       	'assign_to_id' => User::class,
-	'created_by_id' => User::class,
-	'project_id' => Project::class,
-	'type_id' => TaskType::class,
+            'assign_to_id' => User::class,
+            'created_by_id' => User::class,
+            'project_id' => Project::class,
+            'type_id' => TaskType::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
+            $sub = 'New Task:' .$model;
+            $content = 'A New Task has been assigned to you';
+            $model->project->sendMailToTeam($sub, $content, $model, 'taskstatus');
+            /* if (! empty($model->assign_to_id)) {
+                Notification::create([
+                    'to_user_id' => $model->assign_to_id,
+                    'created_by_id' => $model->project->created_by_id,
+                    'model' => $model,
+                    'title' => 'A Task [ ' . $model->title . ' ] is Assigned to you'
+                ]);
+            } */
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Updates an existing Task model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Deletes an existing Task model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
+
     /**
      * Truncate an existing Task model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -206,6 +235,7 @@ class TaskController extends TController
     /**
      * Finds the Task model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return Task the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -213,16 +243,17 @@ class TaskController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Task::findOne($id)) !== null) {
-
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
-
+            
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
             
@@ -278,7 +309,7 @@ class TaskController extends TController
                     ];
                 }
                 break;
- 
+            
             default:
             case 'view':
                 {
@@ -300,7 +331,7 @@ class TaskController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
@@ -315,5 +346,32 @@ class TaskController extends TController
                     }
                 }
         }
+    }
+
+    public function actionConclusion($id)
+    {
+        $model = $this->findModel($id);
+        $model->loadDefaultValues();
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            if ($model->save()) {
+                return $this->redirect([
+                    'view',
+                    'id' => $id
+                ]);
+            } else {
+                echo "<prE>";
+                print_r($model->getErrors());
+                die();
+            }
+        }
+        
+        return $this->render('conclusion', [
+            'model' => $model
+        ]);
     }
 }

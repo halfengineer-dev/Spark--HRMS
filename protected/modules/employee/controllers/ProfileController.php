@@ -110,23 +110,30 @@ class ProfileController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null)
     {
         $model = new Profile();
         $model->loadDefaultValues();
         
+        if (is_null($id)) {
+            $id = Yii::$app->user->id;
+        }
         if (is_numeric($id)) {
             $user = User::findOne($id);
             if ($user == null) {
-                throw new NotFoundHttpException('The requested resume does not exist.');
+                throw new NotFoundHttpException('The requested user does not exist.');
             }
             
             $model->id = $id;
+            $old = Profile::findOne($id);
+            if ($old != null) {
+                return $this->redirect($old->getUrl());
+            }
         }
         
         $model->checkRelatedData([
             'company_id' => Company::class,
-            'create_user_id' => User::class
+            'created_by_id' => User::class
         ]);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

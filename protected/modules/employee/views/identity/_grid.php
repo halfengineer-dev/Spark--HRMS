@@ -44,9 +44,9 @@ use yii\widgets\Pjax;
 				'value' => function ($data) { return $data->getRelatedDataLink('employee_id');  },
 				],
             [
-				'attribute' => 'create_user_id',
+				'attribute' => 'created_by_id',
 				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('create_user_id');  },
+				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],

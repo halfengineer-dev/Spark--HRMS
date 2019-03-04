@@ -139,13 +139,7 @@ class TaskType extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            [
-                [
-                    'type_id'
-                ],
-                'in',
-                'range' => array_keys(self::getTypeOptions())
-            ],
+            
             [
                 [
                     'state_id'
@@ -221,15 +215,6 @@ class TaskType extends \app\components\TActiveRecord
             'id'
         ];
         return $relations;
-    }
-
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
     }
 
     public function beforeDelete()
@@ -324,15 +309,16 @@ class TaskType extends \app\components\TActiveRecord
         }
     }
 
-    public static function addTaskType($datas)
+    public static function addData($data)
     {
         if (self::find()->count() != 0)
             return;
         
-        foreach ($datas as $key => $data) {
+        foreach ($data as $key => $item) {
             $model = new self();
-            // $model->id = $data['id'];
-            $model->title = $data['title'];
+            $model->title = $item['title'];
+            $model->type_id = 0;
+            $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }
     }

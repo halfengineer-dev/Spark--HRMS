@@ -1,0 +1,325 @@
+<?php
+/**
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+*/
+ 
+
+/**
+* This is the model class for table "tbl_qa_test_case".
+*
+    * @property integer $id
+    * @property string $title
+    * @property string $description
+    * @property string $expected_result
+    * @property integer $priority_id
+    * @property integer $type_id
+    * @property integer $platform_id
+    * @property integer $state_id
+    * @property integer $created_by_id
+    * @property string $created_on
+
+* === Related data ===
+    * @property Result[] $results
+    * @property User $createdBy
+    * @property TestCaseType $type
+    */
+
+namespace app\modules\qa\models;
+
+use app\models\User;
+use Yii;
+
+class TestCase extends \app\components\TActiveRecord
+{
+	public  function __toString()
+	{
+		return (string)$this->title;
+	}
+public static function getPriorityOptions()
+	{
+		return ["TYPE1","TYPE2","TYPE3"];
+				}
+
+	 	public function getPriority()
+	{
+		$list = self::getPriorityOptions();
+		return isset($list [$this->priority_id])?$list [$this->priority_id]:'Not Defined';
+
+	}
+			public static function getTypeOptions()
+	{
+		return ["TYPE1","TYPE2","TYPE3"];
+					//return ArrayHelper::Map ( TestCaseType::findActive ()->all (), 'id', 'title' );
+	}
+
+			public static function getPlatformOptions()
+	{
+		return ["TYPE1","TYPE2","TYPE3"];
+				}
+
+	 	public function getPlatform()
+	{
+		$list = self::getPlatformOptions();
+		return isset($list [$this->platform_id])?$list [$this->platform_id]:'Not Defined';
+
+	}
+				const STATE_INACTIVE 	= 0;
+	const STATE_ACTIVE	 	= 1;
+	const STATE_DELETED 	= 2;
+
+	public static function getStateOptions()
+	{
+		return [
+				self::STATE_INACTIVE		=> "New",
+				self::STATE_ACTIVE 			=> "Active" ,
+				self::STATE_DELETED 		=> "Deleted",
+		];
+	}
+	public function getState()
+	{
+		$list = self::getStateOptions();
+		return isset($list [$this->state_id])?$list [$this->state_id]:'Not Defined';
+
+	}
+	public function getStateBadge()
+	{
+		$list = [
+				self::STATE_INACTIVE 		=> "default",
+				self::STATE_ACTIVE 			=> "success" ,
+				self::STATE_DELETED 		=> "danger",
+		];
+		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
+	}
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
+
+			public function beforeValidate()
+	{
+		if($this->isNewRecord)
+		{
+				if ( empty( $this->created_by_id )){ $this->created_by_id = Yii::$app->user->id;}
+				if ( empty( $this->created_on )){ $this->created_on = date( 'Y-m-d H:i:s');}
+			}else{
+					}
+		return parent::beforeValidate();
+	}
+
+
+	/**
+	* @inheritdoc
+	*/
+	public static function tableName()
+	{
+		return '{{%qa_test_case}}';
+	}
+
+	/**
+	* @inheritdoc
+	*/
+	public function rules()
+	{
+		return [
+            [['title', 'expected_result', 'priority_id', 'type_id', 'platform_id'], 'required'],
+            [['description', 'expected_result'], 'string'],
+            [['priority_id', 'type_id', 'platform_id', 'state_id', 'created_by_id'], 'integer'],
+            [['created_on'], 'safe'],
+            [['title'], 'string', 'max' => 255],
+            [['created_by_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by_id' => 'id']],
+            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => TestCaseType::className(), 'targetAttribute' => ['type_id' => 'id']],
+            [['title'], 'trim'],
+            [['type_id'], 'in', 'range' => array_keys (self::getTypeOptions())],
+            [['state_id'], 'in', 'range' => array_keys(self::getStateOptions())]
+        ];
+	}
+
+	/**
+	* @inheritdoc
+	*/
+
+
+	public function attributeLabels()
+	{
+		return [
+				    'id' => Yii::t('app', 'ID'),
+				    'title' => Yii::t('app', 'Title'),
+				    'description' => Yii::t('app', 'Description'),
+				    'expected_result' => Yii::t('app', 'Expected Result'),
+				    'priority_id' => Yii::t('app', 'Priority'),
+				    'type_id' => Yii::t('app', 'Type'),
+				    'platform_id' => Yii::t('app', 'Platform'),
+				    'state_id' => Yii::t('app', 'State'),
+				    'created_by_id' => Yii::t('app', 'Created By'),
+				    'created_on' => Yii::t('app', 'Created On'),
+				];
+	}
+
+    /**
+    * @return \yii\db\ActiveQuery
+    */
+    public function getResults()
+    {
+    	return $this->hasMany(Result::className(), ['test_case_id' => 'id']);
+    }
+
+    /**
+    * @return \yii\db\ActiveQuery
+    */
+    public function getCreatedBy()
+    {
+    	return $this->hasOne(User::className(), ['id' => 'created_by_id']);
+    }
+
+    /**
+    * @return \yii\db\ActiveQuery
+    */
+    public function getType()
+    {
+    	return $this->hasOne(TestCaseType::className(), ['id' => 'type_id']);
+    }
+    public static function getHasManyRelations()
+    {
+    	$relations = [];
+
+		$relations['Results'] = ['results','Result','id','test_case_id'];
+    	$relations['id'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+		return $relations;
+	}
+    public static function getHasOneRelations()
+    {
+    	$relations = [];
+		$relations['created_by_id'] = ['createdBy','User','id'];
+		$relations['type_id'] = ['type','TestCaseType','id'];
+		return $relations;
+	}
+
+	public function beforeDelete() {
+	    if (! parent::beforeDelete()) {
+            return false;
+        }
+        //TODO : start here
+		//Result::deleteRelatedAll(['test_case_id'=>$this->id]);
+		return parent::beforeDelete ();
+	}
+	
+  	public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        //TODO : start here
+        
+        return true;
+    }
+    public function asJson($with_relations=false)
+	{
+		$json = [];
+			$json['id'] 	= $this->id;
+			$json['title'] 	= $this->title;
+			$json['description'] 	= $this->description;
+			$json['expected_result'] 	= $this->expected_result;
+			$json['priority_id'] 	= $this->priority_id;
+			$json['type_id'] 	= $this->type_id;
+			$json['platform_id'] 	= $this->platform_id;
+			$json['state_id'] 	= $this->state_id;
+			$json['created_by_id'] 	= $this->created_by_id;
+			$json['created_on'] 	= $this->created_on;
+			if ($with_relations)
+		    {
+				// results
+				$list = $this->results;
+
+				if ( is_array($list))
+				{
+					$relationData = [];
+					foreach( $list as $item)
+					{
+						$relationData [] 	= $item->asJson();
+					}
+					$json['results'] 	= $relationData;
+				}
+				else
+				{
+					$json['Results'] 	= $list;
+				}
+				// createdBy
+				$list = $this->createdBy;
+
+				if ( is_array($list))
+				{
+					$relationData = [];
+					foreach( $list as $item)
+					{
+						$relationData [] 	= $item->asJson();
+					}
+					$json['createdBy'] 	= $relationData;
+				}
+				else
+				{
+					$json['CreatedBy'] 	= $list;
+				}
+				// type
+				$list = $this->type;
+
+				if ( is_array($list))
+				{
+					$relationData = [];
+					foreach( $list as $item)
+					{
+						$relationData [] 	= $item->asJson();
+					}
+					$json['type'] 	= $relationData;
+				}
+				else
+				{
+					$json['Type'] 	= $list;
+				}
+			}
+		return $json;
+	}
+	
+		public function getUrl($action = 'view', $id = null)
+    {
+        $params = [
+            '/qa/' . $this->getControllerID() . '/' . $action
+        ];
+        if ($id != null)
+            $params['id'] = $id;
+        else
+            $params['id'] = $this->id;
+        // add the title parameter to the URL
+        if ($this->hasAttribute('title'))
+            $params['title'] = $this->title;
+        else
+            $params['title'] = (string) $this;
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+    }
+		
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+            
+						$model->title = $faker->text(10);
+			$model->description = $faker->text;
+			$model->expected_result = $faker->text;
+			$model->priority_id = 1;
+			$model->type_id = 0;
+			$model->platform_id = 1;
+			$model->state_id = 0;
+        	$model->save();
+        }
+	}
+}

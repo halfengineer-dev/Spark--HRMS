@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `title` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
   `description` text COLLATE utf8_unicode_ci,
   `client_id` int(11) NOT NULL,
-  `is_public` int(11) DEFAULT '1',
+  `is_public` int(11) DEFAULT '0',
   `is_archived` tinyint(1) DEFAULT '0',
   `planned_start_date` date DEFAULT NULL,
   `planned_end_date` date DEFAULT NULL,
@@ -54,8 +54,10 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   INDEX(`title`),
   KEY `fk_project_type` (`type_id`),
   KEY `fk_project_create_user` (`created_by_id`),
-  CONSTRAINT `fk_project_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_project_type` FOREIGN KEY (`type_id`) REFERENCES `tbl_pms_project_type` (`id`),
+  CONSTRAINT `fk_pms_project_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_pms_project_type` FOREIGN KEY (`type_id`) REFERENCES `tbl_pms_project_type` (`id`),
+      KEY `fk_pms_project_client_id` (`client_id`),
+  CONSTRAINT `fk_pms_project_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`),
     KEY `fk_pms_project_company_id` (`company_id`),
   CONSTRAINT `fk_pms_project_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -156,11 +158,12 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_agreement` (
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
-  KEY `fk_pms_agreement_client_id` (`client_id`),
   KEY `fk_pms_agreement_project_id` (`project_id`),
   KEY `fk_pms_agreement_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_pms_agreement_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_pms_agreement_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
+  
+  KEY `fk_pms_agreement_client_id` (`client_id`),
   CONSTRAINT `fk_pms_agreement_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
@@ -193,7 +196,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   KEY `fk_pms_invoice_client_id` (`client_id`),
   CONSTRAINT `fk_pms_invoice_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`),
   KEY `fk_pms_invoice_company_id` (`company_id`),
-  CONSTRAINT `fk_pms_invoice_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_pms_company` (`id`),  
+  CONSTRAINT `fk_pms_invoice_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_pms_company` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -223,15 +226,32 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_milestone` (
   CONSTRAINT `fk_milestone_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+
 -- -------------------------------------------
--- TABLE `tbl_pms_dev_platform`
+-- TABLE `tbl_pms_platform`
 -- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_pms_dev_platform`;
-CREATE TABLE IF NOT EXISTS `tbl_pms_dev_platform` (
+DROP TABLE IF EXISTS `tbl_pms_platform`;
+CREATE TABLE IF NOT EXISTS `tbl_pms_platform` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '1',
   `type_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_pms_platform_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_pms_platform_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- -------------------------------------------
+-- TABLE `tbl_pms_project_platform`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_pms_project_platform`;
+CREATE TABLE IF NOT EXISTS `tbl_pms_project_platform` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `type_id` int(11) NOT NULL,
   `project_id` int(11) NOT NULL,
-  `web_type_id` int(11) DEFAULT '0',
   `repo_url` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) DEFAULT NULL,
@@ -239,8 +259,10 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_dev_platform` (
   PRIMARY KEY (`id`),
   KEY `fk_project_plateform_created_by_id` (`created_by_id`),
   KEY `fk_project_plateform_project_id` (`project_id`),
+  KEY `fk_project_plateform_type_id` (`type_id`),  
   CONSTRAINT `fk_project_plateform_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_project_plateform_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
+  CONSTRAINT `fk_project_plateform_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
+  CONSTRAINT `fk_project_plateform_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_pms_platform` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -417,13 +439,16 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_timer` (
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_pms_skill_project`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_skill_project` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `project_id` int(11) NOT NULL,
   `skill_id` int(11) NOT NULL,
-  PRIMARY KEY (`project_id`,`skill_id`),
-  KEY `fk_project_skill_skill` (`skill_id`),
-  KEY `fk_project_skill_project` (`project_id`),
-  CONSTRAINT `fk_project_skill_skill` FOREIGN KEY (`skill_id`) REFERENCES `tbl_skill` (`id`),
-  CONSTRAINT `fk_project_skill_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
+  `skill_lavel` int(11) NOT NULL DEFAULT '5',
+  `created_on` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_pms_project_skill_skill` (`skill_id`),
+  KEY `fk_pms_project_skill_project` (`project_id`),
+  CONSTRAINT `fk_pms_project_skill_skill` FOREIGN KEY (`skill_id`) REFERENCES `tbl_skill` (`id`),
+  CONSTRAINT `fk_pms_project_skill_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 

@@ -22,6 +22,7 @@
  */
 namespace app\models;
 
+use app\modules\pms\models\Project;
 use Yii;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
@@ -29,12 +30,13 @@ use yii\web\UploadedFile;
 
 class File extends \app\components\TActiveRecord
 {
+
     const STATE_INACTIVE = 0;
-    
+
     const STATE_ACTIVE = 1;
-    
+
     const STATE_DELETED = 2;
-    
+
     const TYPE_FILE = 0;
 
     const TYPE_LINK = 1;
@@ -264,8 +266,8 @@ class File extends \app\components\TActiveRecord
         $attachment->name = $file->name;
         
         $filename = UPLOAD_PATH . StringHelper::basename($attachment->model_type) . '/' . $attachment->model_id . '_' . $attachment->name;
-        //$filename = str_replace(' ', '-', $filename);
-$filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
+        // $filename = str_replace(' ', '-', $filename);
+        $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
         if (is_file($filename)) {
             unlink($filename);
         }
@@ -346,11 +348,13 @@ $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
         }
         return $attachment;
     }
+
     public function getModel()
     {
         $modelType = $this->model_type;
         return $modelType::findOne($this->model_id);
     }
+
     public function getFullPath()
     {
         return UPLOAD_PATH . $this->key;
@@ -377,8 +381,7 @@ $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
                         'key'
                     ]);
                 }
-                if ( !isset($this->project_id)  && $dir == 'Project')
-                {
+                if (! isset($this->project_id) && $dir == 'Project') {
                     $this->project_id = $this->model_id;
                     $this->updateAttributes([
                         'project_id'

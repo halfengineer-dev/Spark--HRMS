@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS `tbl_user_status` (
   `state_id` int(11) NOT NULL DEFAULT '1',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `create_time` datetime DEFAULT NULL,
-  `create_user_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 

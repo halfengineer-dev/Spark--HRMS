@@ -1,0 +1,275 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+
+/**
+ * This is the model class for table "tbl_pms_skill_project".
+ *
+ * @property integer $id
+ * @property integer $project_id
+ * @property integer $skill_id
+ * @property integer $skill_lavel
+ * @property string $created_on === Related data ===
+ * @property Project $project
+ * @property Skill $skill
+ */
+namespace app\modules\pms\models;
+
+use Yii;
+use app\modules\skill\models\Skill;
+
+class SkillProject extends \app\components\TActiveRecord
+{
+
+    public function __toString()
+    {
+        return (string) $this->project_id;
+    }
+
+    public static function getProjectOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+        // return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
+    }
+
+    public static function getSkillOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+        // return ArrayHelper::Map ( Skill::findActive ()->all (), 'id', 'title' );
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%pms_skill_project}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'project_id',
+                    'skill_id',
+                    'created_on'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'project_id',
+                    'skill_id',
+                    'skill_lavel'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'project_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Project::className(),
+                'targetAttribute' => [
+                    'project_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'skill_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Skill::className(),
+                'targetAttribute' => [
+                    'skill_id' => 'id'
+                ]
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'project_id' => Yii::t('app', 'Project'),
+            'skill_id' => Yii::t('app', 'Skill'),
+            'skill_lavel' => Yii::t('app', 'Skill Lavel'),
+            'created_on' => Yii::t('app', 'Created On')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProject()
+    {
+        return $this->hasOne(Project::className(), [
+            'id' => 'project_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSkill()
+    {
+        return $this->hasOne(Skill::className(), [
+            'id' => 'skill_id'
+        ]);
+    }
+
+    public static function getHasManyRelations()
+    {
+        $relations = [];
+        
+        $relations['id'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+        return $relations;
+    }
+
+    public static function getHasOneRelations()
+    {
+        $relations = [];
+        $relations['project_id'] = [
+            'project',
+            'Project',
+            'id'
+        ];
+        $relations['skill_id'] = [
+            'skill',
+            'Skill',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        return parent::beforeDelete();
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+        
+        return true;
+    }
+
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['project_id'] = $this->project_id;
+        $json['skill_id'] = $this->skill_id;
+        $json['skill_lavel'] = $this->skill_lavel;
+        $json['created_on'] = $this->created_on;
+        if ($with_relations) {
+            // project
+            $list = $this->project;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['project'] = $relationData;
+            } else {
+                $json['Project'] = $list;
+            }
+            // skill
+            $list = $this->skill;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['skill'] = $relationData;
+            } else {
+                $json['Skill'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public function getUrl($action = 'view', $id = null)
+    {
+        $params = [
+            '/pms/' . $this->getControllerID() . '/' . $action
+        ];
+        if ($id != null)
+            $params['id'] = $id;
+        else
+            $params['id'] = $this->id;
+        // add the title parameter to the URL
+        if ($this->hasAttribute('title'))
+            $params['title'] = $this->title;
+        else
+            $params['title'] = (string) $this;
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+            
+            $model->project_id = 1;
+            $model->skill_id = 1;
+            $model->skill_lavel = $faker->text(10);
+            $model->save();
+        }
+    }
+}

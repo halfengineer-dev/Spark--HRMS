@@ -31,15 +31,15 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             'title',
-            /*'description:html',*/
-            [
+            'description:html',
+            /*[
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
             [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),],*/
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',

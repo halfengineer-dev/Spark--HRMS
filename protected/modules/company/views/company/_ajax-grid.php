@@ -30,7 +30,7 @@ if (! empty($menu))
 
             'id',
             'title',
-            'name',
+            'legal_name',
             /* ['attribute' => 'logo_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->logo_file);  },],*/
             /* 'address',*/
@@ -41,10 +41,11 @@ if (! empty($menu))
             ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],
             /* [
-			'attribute' => 'create_user_id',
-			'format'=>'raw',
-			'value' => function ($data) { return $data->getRelatedDataLink('create_user_id');  },],*/
-            'create_time:datetime',
+				'attribute' => 'created_by_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
+				],*/
+            'created_on:datetime',
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],

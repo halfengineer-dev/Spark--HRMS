@@ -18,28 +18,6 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
-$models = Project::find()->where([
-    'in',
-    'state_id',
-    [
-        Project::STATE_ACTIVE,
-    ]
-])->all();
-$events = [];
-if (! empty($models)) {
-    foreach ($models as $model) {
-        $event = new Event();
-        $event->id = $model->id;
-        $event->title = $model->title . '[' . $model->getState() . ']';
-        $event->url = $model->url;
-        $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_start_date));
-        $event->backgroundColor = "#fa5604";
-        $events[] = $event;
-    }
-}
-
-
-
 ?>
 
 
@@ -75,9 +53,11 @@ echo yii2fullcalendar::widget([
     'options' => [
         'lang' => 'eng',
         'ajaxEvents' => Url::to([
-            '/pms/default/jsoncalendar'
+            '/calendar/json'
         ]),
-        'eventClick' => new JsExpression($JSEventClick)
+        'eventClick' => new JsExpression("function(calEvent, jsEvent, view) {
+ window.location.href = calEvent.url;
+}")
     ]
 ]);
 ?>

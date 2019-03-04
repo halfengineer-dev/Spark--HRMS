@@ -21,8 +21,8 @@ class Company extends CompanyModel
     public function rules()
     {
         return [
-            [['id', 'state_id', 'type_id', 'create_user_id'], 'integer'],
-            [['title', 'name', 'logo_file', 'address', 'country', 'create_time'], 'safe'],
+            [['id', 'state_id', 'type_id', 'created_by_id'], 'integer'],
+            [['title', 'legal_name', 'logo_file', 'address', 'country', 'created_on'], 'safe'],
         ];
     }
 
@@ -64,16 +64,16 @@ class Company extends CompanyModel
         $query->andFilterWhere([
             'state_id' => $this->state_id,
             'type_id' => $this->type_id,
-            'create_user_id' => $this->create_user_id,
+            'created_by_id' => $this->created_by_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])
             ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'name', $this->name])
+            ->andFilterWhere(['like', 'legal_name', $this->legal_name])
             ->andFilterWhere(['like', 'logo_file', $this->logo_file])
             ->andFilterWhere(['like', 'address', $this->address])
             ->andFilterWhere(['like', 'country', $this->country])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

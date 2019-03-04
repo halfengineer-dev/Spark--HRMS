@@ -314,7 +314,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getCompanies()
     {
         return $this->hasMany(Company::class, [
-            'create_user_id' => 'id'
+            'created_by_id' => 'id'
         ]);
     }
 

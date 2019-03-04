@@ -17,18 +17,17 @@
     * @property string $description
     * @property integer $type_id
     * @property integer $state_id
-    * @property string $create_time
+    * @property string $created_on
     * @property integer $company_id
-    * @property integer $create_user_id
+    * @property integer $created_by_id
 
 * === Related data ===
     * @property Company $company
-    * @property User $createUser
+    * @property User $createdBy
     */
 
 namespace app\modules\company\models;
 
-use app\models\Feed;
 use app\models\User;
 use Yii;
 
@@ -88,19 +87,15 @@ public static function getTypeOptions()
 		public static function getCompanyOptions()
 	{
 		return ["TYPE1","TYPE2","TYPE3"];
-				}
+					//return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+	}
 
-			public static function getCreateUserOptions()
-	{
-		return ["TYPE1","TYPE2","TYPE3"];
-				}
-
-			public function beforeValidate()
+				public function beforeValidate()
 	{
 		if($this->isNewRecord)
 		{
-				if ( empty( $this->create_time )){ $this->create_time = date( 'Y-m-d H:i:s');}
-				if ( empty( $this->create_user_id )){ $this->create_user_id = Yii::$app->user->id;}
+				if ( empty( $this->created_on )){ $this->created_on = date( 'Y-m-d H:i:s');}
+				if ( empty( $this->created_by_id )){ $this->created_by_id = Yii::$app->user->id;}
 			}else{
 					}
 		return parent::beforeValidate();
@@ -121,13 +116,13 @@ public static function getTypeOptions()
 	public function rules()
 	{
 		return [
-            [['domain', 'website', 'landline_no', 'hr_email', 'create_time', 'company_id', 'create_user_id'], 'required'],
+            [['domain', 'website', 'landline_no', 'hr_email', 'created_on', 'company_id', 'created_by_id'], 'required'],
             [['description'], 'string'],
-            [['type_id', 'state_id', 'company_id', 'create_user_id'], 'integer'],
-            [['create_time'], 'safe'],
+            [['type_id', 'state_id', 'company_id', 'created_by_id'], 'integer'],
+            [['created_on'], 'safe'],
             [['domain', 'website', 'landline_no', 'mobile_no', 'hr_email'], 'string', 'max' => 255],
             [['company_id'], 'exist', 'skipOnError' => true, 'targetClass' => Company::className(), 'targetAttribute' => ['company_id' => 'id']],
-            [['create_user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['create_user_id' => 'id']],
+            [['created_by_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by_id' => 'id']],
             [['domain', 'website', 'landline_no', 'mobile_no', 'hr_email'], 'trim'],
             [['type_id'], 'in', 'range' => array_keys (self::getTypeOptions())],
             [['state_id'], 'in', 'range' => array_keys(self::getStateOptions())]
@@ -151,9 +146,9 @@ public static function getTypeOptions()
 				    'description' => Yii::t('app', 'Description'),
 				    'type_id' => Yii::t('app', 'Type'),
 				    'state_id' => Yii::t('app', 'State'),
-				    'create_time' => Yii::t('app', 'Create Time'),
+				    'created_on' => Yii::t('app', 'Created On'),
 				    'company_id' => Yii::t('app', 'Company'),
-				    'create_user_id' => Yii::t('app', 'Create User'),
+				    'created_by_id' => Yii::t('app', 'Created By'),
 				];
 	}
 
@@ -168,9 +163,9 @@ public static function getTypeOptions()
     /**
     * @return \yii\db\ActiveQuery
     */
-    public function getCreateUser()
+    public function getCreatedBy()
     {
-    	return $this->hasOne(User::className(), ['id' => 'create_user_id']);
+    	return $this->hasOne(User::className(), ['id' => 'created_by_id']);
     }
     public static function getHasManyRelations()
     {
@@ -187,18 +182,9 @@ public static function getTypeOptions()
     {
     	$relations = [];
 		$relations['company_id'] = ['company','Company','id'];
-		$relations['create_user_id'] = ['createUser','User','id'];
+		$relations['created_by_id'] = ['createdBy','User','id'];
 		return $relations;
 	}
-	
-	public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
-    }
 
 	public function beforeDelete() {
 	    if (! parent::beforeDelete()) {
@@ -229,9 +215,9 @@ public static function getTypeOptions()
 			$json['description'] 	= $this->description;
 			$json['type_id'] 	= $this->type_id;
 			$json['state_id'] 	= $this->state_id;
-			$json['create_time'] 	= $this->create_time;
+			$json['created_on'] 	= $this->created_on;
 			$json['company_id'] 	= $this->company_id;
-			$json['create_user_id'] 	= $this->create_user_id;
+			$json['created_by_id'] 	= $this->created_by_id;
 			if ($with_relations)
 		    {
 				// company
@@ -250,8 +236,8 @@ public static function getTypeOptions()
 				{
 					$json['Company'] 	= $list;
 				}
-				// createUser
-				$list = $this->createUser;
+				// createdBy
+				$list = $this->createdBy;
 
 				if ( is_array($list))
 				{
@@ -260,11 +246,11 @@ public static function getTypeOptions()
 					{
 						$relationData [] 	= $item->asJson();
 					}
-					$json['createUser'] 	= $relationData;
+					$json['createdBy'] 	= $relationData;
 				}
 				else
 				{
-					$json['CreateUser'] 	= $list;
+					$json['CreatedBy'] 	= $list;
 				}
 			}
 		return $json;
@@ -303,7 +289,6 @@ public static function getTypeOptions()
 			$model->type_id = 0;
 			$model->state_id = 0;
 			$model->company_id = 1;
-			$model->create_user_id = 1;
         	$model->save();
         }
 	}

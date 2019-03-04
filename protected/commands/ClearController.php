@@ -6,13 +6,13 @@
  */
 namespace app\commands;
 
-use Yii;
-use yii\console\Controller;
-use yii\helpers\FileHelper;
 use app\models\EmailQueue;
 use app\models\File;
+use Yii;
 use yii\base\Exception;
-use yii\helpers\StringHelper;
+use yii\console\Controller;
+use yii\helpers\FileHelper;
+use app\base\TDefaultData;
 
 class ClearController extends Controller
 {
@@ -27,7 +27,10 @@ class ClearController extends Controller
         $this->actionRuntime();
         $this->actionAsset();
     }
-
+    public function actionDefault()
+    {
+        TDefaultData::data();
+    }
     public static function actionRuntime($delete = false)
     {
         $dir = Yii::getAlias('@runtime');
@@ -67,16 +70,7 @@ class ClearController extends Controller
             return;
         $tables = [
             'tbl_comment',
-            'tbl_emailreader_email',
             'tbl_file',
-            'tbl_project',
-            'tbl_task',
-            'tbl_project_milestone',
-            'tbl_project_platform',
-            'tbl_project_team',
-            'tbl_project_invitation',
-            'tbl_project_invoice',
-            'tbl_project_status',
             
             'tbl_shadow',
             'tbl_email_queue',

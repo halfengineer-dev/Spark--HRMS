@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 
 <?=  \app\components\PageHeader::widget(); ?>
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+
   </div>
 			
 		</div>

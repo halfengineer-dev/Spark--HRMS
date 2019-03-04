@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             'title',
-            'name',
+            'legal_name',
             'logo_file',
             'address',
             'country',
@@ -43,8 +43,12 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
-            'create_user_id',
-            'create_time:datetime',
+            [
+			'attribute' => 'created_by_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('created_by_id'),
+			],
+            'created_on:datetime',
         ],
     ]) ?>
 
@@ -71,9 +75,15 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
+	$this->context->addPanel('AssetDevices', 'assetDevices', 'AssetDevice',$model /*,null,true*/);
 	$this->context->addPanel('Banks', 'banks', 'Bank',$model /*,null,true*/);
 	$this->context->addPanel('Profiles', 'profiles', 'Profile',$model /*,null,true*/);
-	$this->context->addPanel('Clients', 'clients', 'Client',$model /*,null,true*/);
+	$this->context->addPanel('EmployeeProfiles', 'employeeProfiles', 'EmployeeProfile',$model /*,null,true*/);
+	$this->context->addPanel('FinanceExpenses', 'financeExpenses', 'FinanceExpense',$model /*,null,true*/);
+	$this->context->addPanel('FinanceIncomes', 'financeIncomes', 'FinanceIncome',$model /*,null,true*/);
+	$this->context->addPanel('FinanceProjections', 'financeProjections', 'FinanceProjection',$model /*,null,true*/);
+	$this->context->addPanel('PmsClients', 'pmsClients', 'PmsClient',$model /*,null,true*/);
+	$this->context->addPanel('PmsProjects', 'pmsProjects', 'PmsProject',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();

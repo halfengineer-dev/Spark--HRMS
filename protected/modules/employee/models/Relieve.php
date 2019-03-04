@@ -22,7 +22,7 @@
  * @property integer $state_id
  * @property string $conclusion
  * @property string $created_on
- * @property integer $create_user_id === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property User $createUser
  * @property Profile $employee
  */
@@ -130,8 +130,8 @@ class Relieve extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->create_user_id)) {
-                $this->create_user_id = Yii::$app->user->id;
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
             }
         } else {}
         return parent::beforeValidate();
@@ -168,7 +168,7 @@ class Relieve extends \app\components\TActiveRecord
                     'state_id',
                     'conclusion',
                     'created_on',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'required'
             ],
@@ -177,7 +177,7 @@ class Relieve extends \app\components\TActiveRecord
                     'employee_id',
                     'type_id',
                     'state_id',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'integer'
             ],
@@ -216,13 +216,13 @@ class Relieve extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'exist',
                 'skipOnError' => true,
                 'targetClass' => User::className(),
                 'targetAttribute' => [
-                    'create_user_id' => 'id'
+                    'created_by_id' => 'id'
                 ]
             ],
             [
@@ -285,7 +285,7 @@ class Relieve extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'conclusion' => Yii::t('app', 'Conclusion'),
             'created_on' => Yii::t('app', 'Created On'),
-            'create_user_id' => Yii::t('app', 'Create User')
+            'created_by_id' => Yii::t('app', 'Create User')
         ];
     }
 
@@ -296,7 +296,7 @@ class Relieve extends \app\components\TActiveRecord
     public function getCreateUser()
     {
         return $this->hasOne(User::className(), [
-            'id' => 'create_user_id'
+            'id' => 'created_by_id'
         ]);
     }
 
@@ -326,7 +326,7 @@ class Relieve extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
-        $relations['create_user_id'] = [
+        $relations['created_by_id'] = [
             'createUser',
             'User',
             'id'
@@ -385,7 +385,7 @@ class Relieve extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['conclusion'] = $this->conclusion;
         $json['created_on'] = $this->created_on;
-        $json['create_user_id'] = $this->create_user_id;
+        $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createUser
             $list = $this->createUser;
@@ -452,7 +452,7 @@ class Relieve extends \app\components\TActiveRecord
             $model->type_id = 0;
             $model->state_id = 0;
             $model->conclusion = $faker->text;
-            $model->create_user_id = 1;
+            $model->created_by_id = 1;
             $model->save();
         }
     }

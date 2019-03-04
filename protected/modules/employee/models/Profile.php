@@ -12,10 +12,10 @@
  * @property string $offered_designation
  * @property string $job_description
  * @property string $joining_date
- * @property integer $emp_id
+ * @property integer $emp_code
  * @property string $profile_image
  * @property string $contact_no
- * @property string $private_email_id
+ * @property string $private_email
  * @property string $date_of_birth
  * @property integer $gender_type_id
  * @property integer $matrial_state_id
@@ -28,7 +28,7 @@
  * @property integer $resume_id
  * @property string $created_on
  * @property integer $company_id
- * @property integer $create_user_id === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property Address[] $addresses
  * @property Attributes[] $attributes0
  * @property Award[] $awards
@@ -65,7 +65,7 @@ class Profile extends \app\components\TActiveRecord
     public function getEmp()
     {
         $list = self::getEmpOptions();
-        return isset($list[$this->emp_id]) ? $list[$this->emp_id] : 'Not Defined';
+        return isset($list[$this->emp_code]) ? $list[$this->emp_code] : 'Not Defined';
     }
 
 
@@ -107,8 +107,8 @@ class Profile extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->create_user_id)) {
-                $this->create_user_id = Yii::$app->user->id;
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
             }
         } else {}
         return parent::beforeValidate();
@@ -143,14 +143,14 @@ class Profile extends \app\components\TActiveRecord
                     'working_hours',
                     'created_on',
                     'company_id',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'required'
             ],
             [
                 [
                     'id',
-                    'emp_id',
+                    'emp_code',
                     'gender_type_id',
                     'matrial_state_id',
                     'notice_period_days',
@@ -158,7 +158,7 @@ class Profile extends \app\components\TActiveRecord
                     'in_night_shift',
                     'resume_id',
                     'company_id',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'integer'
             ],
@@ -189,7 +189,7 @@ class Profile extends \app\components\TActiveRecord
             [
                 [
                     'profile_image',
-                    'private_email_id'
+                    'private_email'
                 ],
                 'string',
                 'max' => 255
@@ -221,13 +221,13 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'exist',
                 'skipOnError' => true,
                 'targetClass' => User::className(),
                 'targetAttribute' => [
-                    'create_user_id' => 'id'
+                    'created_by_id' => 'id'
                 ]
             ],
             [
@@ -236,7 +236,7 @@ class Profile extends \app\components\TActiveRecord
                     'offered_designation',
                     'working_hours',
                     'profile_image',
-                    'private_email_id',
+                    'private_email',
                     'contact_no',
                     'alternate_contact',
                     'in_night_shift'
@@ -271,10 +271,10 @@ class Profile extends \app\components\TActiveRecord
             'offered_designation' => Yii::t('app', 'Offered Designation'),
             'job_description' => Yii::t('app', 'Job Description'),
             'joining_date' => Yii::t('app', 'Joining Date'),
-            'emp_id' => Yii::t('app', 'Emp'),
+            'emp_code' => Yii::t('app', 'Emp'),
             'profile_image' => Yii::t('app', 'Profile Image'),
             'contact_no' => Yii::t('app', 'Contact No'),
-            'private_email_id' => Yii::t('app', 'Private Email'),
+            'private_email' => Yii::t('app', 'Private Email'),
             'date_of_birth' => Yii::t('app', 'Date Of Birth'),
             'gender_type_id' => Yii::t('app', 'Gender Type'),
             'matrial_state_id' => Yii::t('app', 'Matrial State'),
@@ -287,7 +287,7 @@ class Profile extends \app\components\TActiveRecord
             'resume_id' => Yii::t('app', 'Resume'),
             'created_on' => Yii::t('app', 'Created On'),
             'company_id' => Yii::t('app', 'Company'),
-            'create_user_id' => Yii::t('app', 'Create User')
+            'created_by_id' => Yii::t('app', 'Create User')
         ];
     }
 
@@ -419,7 +419,7 @@ class Profile extends \app\components\TActiveRecord
     public function getCreateUser()
     {
         return $this->hasOne(User::className(), [
-            'id' => 'create_user_id'
+            'id' => 'created_by_id'
         ]);
     }
 
@@ -571,7 +571,7 @@ class Profile extends \app\components\TActiveRecord
             'Company',
             'id'
         ];
-        $relations['create_user_id'] = [
+        $relations['created_by_id'] = [
             'createUser',
             'User',
             'id'
@@ -629,13 +629,13 @@ class Profile extends \app\components\TActiveRecord
         $json['offered_designation'] = $this->offered_designation;
         $json['job_description'] = $this->job_description;
         $json['joining_date'] = $this->joining_date;
-        $json['emp_id'] = $this->emp_id;
+        $json['emp_code'] = $this->emp_code;
         if (isset($this->profile_image))
             $json['profile_image'] = \Yii::$app->createAbsoluteUrl('profile/download', array(
                 'file' => $this->profile_image
             ));
         $json['contact_no'] = $this->contact_no;
-        $json['private_email_id'] = $this->private_email_id;
+        $json['private_email'] = $this->private_email;
         $json['date_of_birth'] = $this->date_of_birth;
         $json['gender_type_id'] = $this->gender_type_id;
         $json['matrial_state_id'] = $this->matrial_state_id;
@@ -648,7 +648,7 @@ class Profile extends \app\components\TActiveRecord
         $json['resume_id'] = $this->resume_id;
         $json['created_on'] = $this->created_on;
         $json['company_id'] = $this->company_id;
-        $json['create_user_id'] = $this->create_user_id;
+        $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // addresses
             $list = $this->addresses;
@@ -874,10 +874,10 @@ class Profile extends \app\components\TActiveRecord
             $model->offered_designation = $faker->text(10);
             $model->job_description = $faker->text;
             $model->joining_date = $faker->date($format = 'Y-m-d', $max = 'now');
-            $model->emp_id = 1;
+            $model->emp_code = 1;
             $model->profile_image = $faker->text(10);
             $model->contact_no = $faker->text(10);
-            $model->private_email_id = 1;
+            $model->private_email = 1;
             $model->date_of_birth = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->gender_type_id = 0;
             $model->matrial_state_id = 0;
@@ -889,7 +889,7 @@ class Profile extends \app\components\TActiveRecord
             $model->working_hours = $faker->text(10);
             $model->resume_id = 1;
             $model->company_id = 1;
-            $model->create_user_id = 1;
+            $model->created_by_id = 1;
             $model->save();
         }
     }
