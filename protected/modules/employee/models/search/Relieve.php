@@ -21,7 +21,7 @@ class Relieve extends RelieveModel
     public function rules()
     {
         return [
-            [['id', 'employee_id', 'type_id', 'state_id', 'create_user_id'], 'integer'],
+            [['id', 'employee_id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
             [['title', 'submit_date', 'reason', 'last_working_date', 'settlement_date', 'settlement_amount', 'settlement_mode', 'reference_no', 'clearance_list', 'conclusion', 'created_on'], 'safe'],
         ];
     }
@@ -65,7 +65,7 @@ class Relieve extends RelieveModel
             'employee_id' => $this->employee_id,
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
-            'create_user_id' => $this->create_user_id,
+            'created_by_id' => $this->created_by_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])

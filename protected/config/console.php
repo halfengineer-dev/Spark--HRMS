@@ -85,6 +85,9 @@ $config['modules']['security'] = [
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
 ];
+$config['modules']['training'] = [
+    'class' => 'app\modules\training\Module'
+];
 $config['modules']['qa'] = [
     'class' => 'app\modules\qa\Module'
 ];

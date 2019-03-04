@@ -21,8 +21,8 @@ class Bank extends BankModel
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'company_id', 'create_user_id'], 'integer'],
-            [['title', 'debit_account_no', 'swift_code', 'ifsc_code', 'branch', 'address', 'create_time'], 'safe'],
+            [['id', 'type_id', 'state_id', 'company_id', 'created_by_id'], 'integer'],
+            [['title', 'debit_account_no', 'swift_code', 'ifsc_code', 'branch', 'address', 'created_on'], 'safe'],
         ];
     }
 
@@ -65,7 +65,7 @@ class Bank extends BankModel
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
             'company_id' => $this->company_id,
-            'create_user_id' => $this->create_user_id,
+            'created_by_id' => $this->created_by_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])
@@ -75,7 +75,7 @@ class Bank extends BankModel
             ->andFilterWhere(['like', 'ifsc_code', $this->ifsc_code])
             ->andFilterWhere(['like', 'branch', $this->branch])
             ->andFilterWhere(['like', 'address', $this->address])
-            ->andFilterWhere(['like', 'create_time', $this->create_time]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

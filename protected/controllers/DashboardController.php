@@ -6,9 +6,10 @@
  */
 namespace app\controllers;
 
+use app\base\TDefaultData;
 use app\components\TController;
-use yii\filters\AccessControl;
 use app\models\User;
+use yii\filters\AccessControl;
 
 class DashboardController extends TController
 {
@@ -50,165 +51,9 @@ class DashboardController extends TController
         return $this->render('index');
     }
 
-    public function actionReport()
-    {
-        $this->updateMenuItems();
-        
-        return $this->render('report');
-    }
-
     public function actionDefaultData()
     {
-        Platform::addPlatForm([
-            [
-                'id' => Platform::PLATFORM_DESIGNING,
-                'title' => 'Designing',
-                'description' => 'Designing'
-            ],
-            [
-                'id' => Platform::PLATFORM_PHP,
-                'title' => 'PHP',
-                'description' => 'PHP'
-            ],
-            [
-                'id' => Platform::PLATFORM_ANDROID,
-                'title' => 'Android',
-                'description' => 'Android'
-            ],
-            [
-                'id' => Platform::PLATFORM_IOS,
-                'title' => 'IPhone',
-                'description' => 'IOS'
-            ],
-            [
-                'id' => Platform::PLATFORM_ANGULAR_NODE,
-                'title' => 'Angular/Node',
-                'description' => 'Angular/Node'
-            ],
-            [
-                'id' => Platform::PLATFORM_HYBRID,
-                'title' => 'Hyprid',
-                'description' => 'Hyprid'
-            ],
-            [
-                'id' => Platform::PLATFORM_DOTNET,
-                'title' => '.net',
-                'description' => '.net'
-            ],
-            [
-                'id' => Platform::PLATFORM_JAVA,
-                'title' => 'Java',
-                'description' => 'Java'
-            ],
-            [
-                'id' => Platform::PLATFORM_SCRIPTS,
-                'title' => 'Scripts/Shell/Python',
-                'description' => 'Scripts/Shell/Python'
-            ]
-        
-        ]);
-        ProjectRole::addProjectRole([
-            [
-                'id' => ProjectRole::OWNER,
-                'title' => 'Owner',
-                'description' => 'Owner'
-            ],
-            [
-                'id' => ProjectRole::PARTNER,
-                'title' => 'Partner',
-                'description' => 'Partner'
-            ],
-            [
-                'id' => ProjectRole::MANAGER,
-                'title' => 'Manager',
-                'description' => 'Manager'
-            ],
-            [
-                'id' => ProjectRole::DEVELOPER,
-                'title' => 'Developer',
-                'description' => 'Developer'
-            ],
-            [
-                'id' => ProjectRole::QA,
-                'title' => 'QA',
-                'description' => 'QA'
-            ]
-        
-        ]);
-        ProjectType::addProjectType([
-            [
-                'id' => ProjectType::OTHERS,
-                'title' => 'Others',
-                'description' => 'Others'
-            ],
-            [
-                'id' => ProjectType::TESTING,
-                'title' => 'Testing',
-                'description' => 'Testing'
-            ],
-            [
-                'id' => ProjectType::MOBILE_APP,
-                'title' => 'Mobile Apps',
-                'description' => 'Mobile Apps'
-            ],
-            [
-                'id' => ProjectType::WEB,
-                'title' => 'WebSite',
-                'description' => 'WebSite'
-            ]
-        
-        ]);
-        SkillType::addSkillType([
-            [
-                'title' => 'Mobile App Developement'
-            ],
-            [
-                'title' => 'Web Developement'
-            ],
-            [
-                'title' => 'Marketing'
-            ],
-            [
-                'title' => 'Graphic Design'
-            ],
-            [
-                'title' => 'IT Administration'
-            ]
-        
-        ]);
-        TaskType::addTaskType([
-            [
-                'title' => 'Testing'
-            ],
-            [
-                'title' => 'Issues'
-            ],
-            [
-                'title' => 'Features'
-            ],
-            [
-                'title' => 'Activity'
-            ]
-        
-        ]);
-        SupportType::addSupportType([
-            [
-                'title' => 'General'
-            ],
-            [
-                'title' => 'Login/signup Problem'
-            ],
-            [
-                'title' => 'Task Management'
-            ],
-            [
-                'title' => 'Invoices '
-            ],
-            [
-                'title' => 'Any other Problems'
-            ]
-        
-        ]);
+        TDefaultData::data();
         $msg = 'Done !! Add Data for platform , project role,project type and Skill type';
         \Yii::$app->session->setFlash('success', 'Done !!!');
         return $this->redirect(\Yii::$app->request->referrer);

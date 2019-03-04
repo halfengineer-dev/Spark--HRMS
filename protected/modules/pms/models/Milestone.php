@@ -25,13 +25,21 @@
  */
 namespace app\modules\pms\models;
 
-use app\models\Feed;
 use app\models\User;
+use app\modules\finance\models\Currency;
 use Yii;
 use yii\helpers\ArrayHelper;
 
 class Milestone extends \app\components\TActiveRecord
 {
+
+    const STATE_NSY = 0;
+
+    const STATE_ONGOING = 1;
+
+    const STATE_COMPLETED = 2;
+
+    const STATE_INCOMPLETE = 3;
 
     public function __toString()
     {
@@ -43,18 +51,13 @@ class Milestone extends \app\components\TActiveRecord
         return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
-
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_NSY => "NotStartedYet",
+            self::STATE_ONGOING => "OnGoing",
+            self::STATE_COMPLETED => "Completed",
+            self::STATE_INCOMPLETE => "Failed"
         ];
     }
 
@@ -67,9 +70,10 @@ class Milestone extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_NSY => "primary",
+            self::STATE_COMPLETED => "success",
+            self::STATE_INCOMPLETE => "danger",
+            self::STATE_ONGOING => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -79,9 +83,10 @@ class Milestone extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_NSY => "NotStartedYet",
+            self::STATE_ONGOING => "Start",
+            self::STATE_COMPLETED => "Complete",
+            self::STATE_INCOMPLETE => "Fail"
         ];
     }
 
@@ -180,6 +185,17 @@ class Milestone extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'currency_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Currency::className(),
+                'targetAttribute' => [
+                    'currency_id' => 'id'
+                ]
+            ],
+            [
+                [
                     'project_id'
                 ],
                 'exist',
@@ -239,6 +255,22 @@ class Milestone extends \app\components\TActiveRecord
         ]);
     }
 
+    public static function getCurrencyOptions()
+    {
+        return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCurrency()
+    {
+        return $this->hasOne(Currency::className(), [
+            'id' => 'currency_id'
+        ]);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -270,40 +302,17 @@ class Milestone extends \app\components\TActiveRecord
             'User',
             'id'
         ];
+        $relations['currency_id'] = [
+            'currency',
+            'Currency',
+            'id'
+        ];
         $relations['project_id'] = [
             'project',
             'Project',
             'id'
         ];
         return $relations;
-    }
-
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
-    }
-
-    public function beforeDelete()
-    {
-        if (! parent::beforeDelete()) {
-            return false;
-        }
-        // TODO : start here
-        return parent::beforeDelete();
-    }
-
-    public function beforeSave($insert)
-    {
-        if (! parent::beforeSave($insert)) {
-            return false;
-        }
-        // TODO : start here
-        
-        return true;
     }
 
     public function asJson($with_relations = false)
@@ -333,6 +342,18 @@ class Milestone extends \app\components\TActiveRecord
             } else {
                 $json['CreatedBy'] = $list;
             }
+            // currency
+            $list = $this->currency;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['currency'] = $relationData;
+            } else {
+                $json['Currency'] = $list;
+            }
             // project
             $list = $this->project;
             
@@ -349,21 +370,86 @@ class Milestone extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function beforeDelete()
     {
-        $params = [
-            '/pms/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        return parent::beforeDelete();
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_NSY:
+                    if (! $this->isAllowed())
+                        return false;
+                    break;
+                case self::STATE_COMPLETED:
+                    $this->actual_end_date = date('Y-m-d H:i:s');
+                    if (! $this->isAllowed())
+                        return false;
+                    break;
+                case self::STATE_ONGOING:
+                    $this->actual_start_date = date('Y-m-d H:i:s');
+                    break;
+            }
+        }
+        if ($this->isNewRecord) {
+            $this->state_id = self::STATE_NSY;
+        }
+        
+        return true;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            $sub = $this->getSubject();
+            $content = $this->getContent($old_state);
+            switch ($this->state_id) {
+                case self::STATE_NSY:
+                    $sub = 'New Milestone : ' . $this->id . $this->title;
+                    $content = 'A New Milestone[' . $this->id . ']' . $this->title . ' has been created ';
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_COMPLETED:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_INCOMPLETE:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_ONGOING:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+            }
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function getSubject()
+    {
+        $subject = 'Milestone: [' . $this->id . ']' . $this->title . $this->getState();
+        return $subject;
+    }
+
+    public function getContent($old_state)
+    {
+        $msg = 'Milestone: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateName($old_state) . ' to ' . $this->getStateName($this->state_id);
+        return $msg;
+    }
+
+    public function getControllerID()
+    {
+        return '/pms/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -381,6 +467,25 @@ class Milestone extends \app\components\TActiveRecord
             $model->state_id = 0;
             $model->currency_type = \Helper::faker()->text(10);
             $model->amount = \Helper::faker()->text(10);
+            $model->save();
+        }
+    }
+
+    public static function addData($count = 1)
+    {
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->title = $faker->text(10);
+            $model->project_id = 1;
+            $model->description = $faker->text;
+            $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->state_id = self::STATE_ACTIVE;
+            $model->currency_type = $faker->text(10);
+            $model->amount = $faker->text(10);
             $model->save();
         }
     }

@@ -15,41 +15,18 @@ use app\modules\pms\models\Invoice as InvoiceModel;
  */
 class Invoice extends InvoiceModel
 {
-
     /**
-     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [
-                [
-                    'id',
-                    'project_id',
-                    'ammount',
-                    'currency_type',
-                    'service_tax',
-                    'type_id',
-                    'state_id',
-                    'created_by_id'
-                ],
-                'integer'
-            ],
-            [
-                [
-                    'invoiced_on',
-                    'paid_on',
-                    'description',
-                    'created_on'
-                ],
-                'safe'
-            ]
+            [['id', 'amount', 'currency_type_id', 'gst', 'type_id', 'state_id', 'project_id', 'milestone_id', 'client_id', 'company_id', 'created_by_id'], 'integer'],
+            [['invoiced_on', 'paid_on', 'description', 'created_on'], 'safe'],
         ];
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function scenarios()
@@ -57,12 +34,9 @@ class Invoice extends InvoiceModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-
-    public function beforeValidate()
-    {
-        return true;
+    public function beforeValidate(){
+            return true;
     }
-
     /**
      * Creates data provider instance with search query applied
      *
@@ -73,56 +47,39 @@ class Invoice extends InvoiceModel
     public function search($params)
     {
         $query = InvoiceModel::find();
-        
-        $dataProvider = new ActiveDataProvider([
+
+		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
+						'defaultOrder' => [
+								'id' => SORT_DESC
+						]
+				]
         ]);
-        
-        if (! ($this->load($params) && $this->validate())) {
+
+        if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-        
+
         $query->andFilterWhere([
-            'project_id' => $this->project_id,
-            'ammount' => $this->ammount,
-            'currency_type' => $this->currency_type,
-            'service_tax' => $this->service_tax,
+            'amount' => $this->amount,
+            'currency_type_id' => $this->currency_type_id,
+            'gst' => $this->gst,
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            'project_id' => $this->project_id,
+            'milestone_id' => $this->milestone_id,
+            'client_id' => $this->client_id,
+            'company_id' => $this->company_id,
+            'created_by_id' => $this->created_by_id,
         ]);
-        
-        $query->andFilterWhere([
-            'like',
-            'id',
-            $this->id
-        ])
-            ->andFilterWhere([
-            'like',
-            'invoiced_on',
-            $this->invoiced_on
-        ])
-            ->andFilterWhere([
-            'like',
-            'paid_on',
-            $this->paid_on
-        ])
-            ->andFilterWhere([
-            'like',
-            'description',
-            $this->description
-        ])
-            ->andFilterWhere([
-            'like',
-            'created_on',
-            $this->created_on
-        ]);
-        
+
+        $query->andFilterWhere(['like', 'id', $this->id])
+            ->andFilterWhere(['like', 'invoiced_on', $this->invoiced_on])
+            ->andFilterWhere(['like', 'paid_on', $this->paid_on])
+            ->andFilterWhere(['like', 'description', $this->description])
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+
         return $dataProvider;
     }
 }

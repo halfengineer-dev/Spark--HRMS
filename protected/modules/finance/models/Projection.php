@@ -38,7 +38,7 @@ class Projection extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-        return ArrayHelper::Map ( Currency::findActive ()->all (), 'id', 'name' );
+        return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
     }
 
     const STATE_INACTIVE = 0;
@@ -85,12 +85,7 @@ class Projection extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
     }
 
     public function beforeValidate()

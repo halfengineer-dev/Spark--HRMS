@@ -53,7 +53,6 @@ abstract class TBaseController extends Controller
 
     public function beforeAction($action)
     {
-       
         if ('YII_ENV' == 'dev') {
             if (! $this->checkIPAccess() && ! in_array(\Yii::$app->controller->id, [
                 'log',
@@ -65,7 +64,7 @@ abstract class TBaseController extends Controller
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.' . Yii::$app->request->userIP));
             }
         }
-
+        
         if (! \Yii::$app->user->isGuest) {
             $this->layout = 'main';
         }
@@ -102,69 +101,116 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'tachometer', (! User::isGuest())),
             
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
-                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', (User::isManager())),
+                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isManager()),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'tasks', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'tasks', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Notices'), '//notice/index/', 'tasks', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isManager()),
-                self::addMenu(Yii::t('app', 'Company'), '//company/', 'briefcase', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Settings'), '//setting/index/', 'tasks', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'blog', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'poll', User::isManager()),
+                self::addMenu(Yii::t('app', 'Features'), '//feature/index/', 'tasks', User::isManager()),
+                self::addMenu(Yii::t('app', 'Settings'), '//setting/index/', 'cog', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Logs'), '//log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'retweet', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Currencies'), '//currency/index', 'money', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Skill'), '//skill/skill-type/index', 'graduation-cap', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Project'), '//pms/project-type/index', 'database', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Task'), '//pms/task-type/index', 'tumblr-square', (User::isAdmin()))
+                self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'retweet', (! User::isGuest()))
             
             ]),
-            'Reports' => self::addMenu(Yii::t('app', 'Reports'), '#', 'database', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Projects'), '//report/project/index', 'file', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Task'), '//report/task/index', 'history', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Skills'), '//report/skill/index', 'retweet', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Platform'), '//report/platform/index', 'shield', (User::isAdmin()))
+            'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'tasks', User::isManager(), [
+                self::addMenu(Yii::t('app', 'Users'), '//user-role', 'user', User::isManager()),
+                self::addMenu(Yii::t('app', 'Department'), '//department', 'user', User::isManager()),
+                self::addMenu(Yii::t('app', 'Companies'), '//company', 'briefcase', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Currencies'), '//currency/index', 'money', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Skill'), '//skill/type/index', 'graduation-cap', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Project'), '//pms/project-type/index', 'database', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Task'), '//pms/task-type/index', 'tumblr-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Poll'), '//poll/type/index', 'tumblr-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Pages'), '//page/index', 'tasks', User::isManager())
             
             ])
         
         ];
-        if (yii::$app->hasModule('pms'))
-            $this->nav_left[] = \app\modules\pms\Module::subNav();
-        if (yii::$app->hasModule('qa'))
-            $this->nav_left[] = \app\modules\qa\Module::subNav();
-        if (yii::$app->hasModule('employee'))
-            $this->nav_left[] = \app\modules\employee\Module::subNav();
-        if (yii::$app->hasModule('attendance'))
-            $this->nav_left[] = \app\modules\attendance\Module::subNav();
-        if (yii::$app->hasModule('rbac'))
-            $this->nav_left[] = \app\modules\rbac\Module::subNav();
-        if (yii::$app->hasModule('poll'))
-            $this->nav_left[] = \app\modules\poll\Module::subNav();
-        if (yii::$app->hasModule('company'))
-            $this->nav_left[] = \app\modules\company\Module::subNav();
-        if (yii::$app->hasModule('blog'))
-            $this->nav_left[] = \app\modules\blog\Module::subNav();
-        if (yii::$app->hasModule('massemailer'))
-            $this->nav_left[] = \app\modules\massemailer\Module::subNav();
-        if (yii::$app->hasModule('emailreader'))
-            $this->nav_left[] = \app\modules\emailreader\Module::subNav();
+        if (yii::$app->hasModule('pms')) {
+            $this->nav_left['pms'] = self::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', User::isAdmin(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//pms', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'th-list', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Clients'), '//pms/client', 'user', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::isManager())
+            ]);
+        }
+        if (yii::$app->hasModule('qa')) {
+            $this->nav_left['qa'] = self::addMenu(\Yii::t('app', 'QA'), '#', 'key ', User::isAdmin(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', User::isAdmin())
+            ]);
+        }
+        if (yii::$app->hasModule('IT')) {
+            $this->nav_left['IT'] = self::addMenu(\Yii::t('app', 'IT'), '#', 'key ', User::isAdmin(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Tickets'), '//support/ticket/it', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Devices'), '//asset/device', 'th-list', User::isManager()),
+                self::addMenu(\Yii::t('app', 'Asset Types'), '//asset/type', 'lock', User::isManager()),
+                self::addMenu(\Yii::t('app', 'Connections'), '//asset/connection', 'plug', User::isManager()),
+                self::addMenu(\Yii::t('app', 'Providers'), '//asset/provider', 'link', User::isManager()),
+                self::addMenu(\Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::isManager())
+            ]);
+        }
+        if (yii::$app->hasModule('report')) {
+            $this->nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
+                self::addMenu(\Yii::t('app', 'Projects'), '//report/project', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Tasks'), '//report/task', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Tickets'), '//report/ticket', 'lock', User::isAdmin())
+            ]);
+        }
+        if (yii::$app->hasModule('HRIS')) {
+            $this->nav_left['HRIS'] = self::addMenu(\Yii::t('app', 'HRIS'), '#', 'key ', User::isAdmin(), [
+                self::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Address'), '//employee/address', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Attendance'), '//attendance/', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', User::isAdmin())
+            ]);
+        }
+        if (yii::$app->hasModule('finance')) {
+            $this->nav_left['finance'] = self::addMenu(\Yii::t('app', 'Finances'), '#', 'key ', User::isAdmin(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//finance', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Projections'), '//finance/projection', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Income'), '//finance/income', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Expense'), '//finance/expense', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Currencies'), '//finance/currency', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Home'), '//inventory', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Types'), '//inventory/type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Items'), '//inventory/item', 'lock', User::isAdmin())
+            ]);
+        }
+        if (yii::$app->hasModule('training'))
+            $this->nav_left[] = \app\modules\training\Module::subNav();
         if (yii::$app->hasModule('wiki'))
             $this->nav_left[] = \app\modules\wiki\Module::subNav();
-        if (yii::$app->hasModule('feature'))
-            $this->nav_left[] = \app\modules\feature\Module::subNav();
         if (yii::$app->hasModule('fileshare'))
             $this->nav_left[] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
             $this->nav_left[] = \app\modules\help\Module::subNav();
-        if (yii::$app->hasModule('asset'))
-            $this->nav_left[] = \app\modules\asset\Module::subNav();
-        if (yii::$app->hasModule('inventory'))
-            $this->nav_left[] = \app\modules\inventory\Module::subNav();
-        if (yii::$app->hasModule('finance'))
-            $this->nav_left[] = \app\modules\finance\Module::subNav();
-        if (yii::$app->hasModule('gitlab'))
-            $this->nav_left[] = \app\modules\gitlab\Module::subNav();
+        /*
+         * if (yii::$app->hasModule('rbac'))
+         * $this->nav_left[] = \app\modules\rbac\Module::subNav();
+         */
+        if (User::isAdmin()) {
+            if (yii::$app->hasModule('massemailer'))
+                $this->nav_left[] = \app\modules\massemailer\Module::subNav();
+            if (yii::$app->hasModule('emailreader'))
+                $this->nav_left[] = \app\modules\emailreader\Module::subNav();
+            
+            if (yii::$app->hasModule('gitlab'))
+                $this->nav_left[] = \app\modules\gitlab\Module::subNav();
+        }
+        
         return $this->nav_left;
     }
 }

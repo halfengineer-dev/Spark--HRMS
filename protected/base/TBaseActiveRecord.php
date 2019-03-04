@@ -12,7 +12,10 @@ use app\modules\comment\models\Comment;
  */
 class TBaseActiveRecord extends ActiveRecord
 {
-
+    public function isOwner()
+    {
+        return ($this->created_by_id == \Yii::$app->user->id);
+    }
     public function isAllowed()
     {
         if (! User::isGuest())

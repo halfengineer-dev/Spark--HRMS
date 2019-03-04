@@ -21,7 +21,7 @@ class HealthCard extends HealthCardModel
     public function rules()
     {
         return [
-            [['id', 'employee_id', 'create_user_id'], 'integer'],
+            [['id', 'employee_id', 'created_by_id'], 'integer'],
             [['card', 'company', 'expiring_on', 'created_on'], 'safe'],
         ];
     }
@@ -63,7 +63,7 @@ class HealthCard extends HealthCardModel
 
         $query->andFilterWhere([
             'employee_id' => $this->employee_id,
-            'create_user_id' => $this->create_user_id,
+            'created_by_id' => $this->created_by_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])

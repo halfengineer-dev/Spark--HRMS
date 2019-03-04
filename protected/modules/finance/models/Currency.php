@@ -19,7 +19,10 @@
 namespace app\modules\finance\models;
 
 use app\models\Feed;
+use app\modules\pms\models\Milestone;
 use Yii;
+use app\modules\pms\models\Invoice;
+use yii\helpers\VarDumper;
 
 class Currency extends \app\components\TActiveRecord
 {
@@ -193,7 +196,7 @@ class Currency extends \app\components\TActiveRecord
         ];
     }
 
-/**
+    /**
      *
      * @return \yii\db\ActiveQuery
      */
@@ -214,7 +217,6 @@ class Currency extends \app\components\TActiveRecord
             'currency_id' => 'id'
         ]);
     }
-
 
     /**
      *
@@ -409,7 +411,6 @@ class Currency extends \app\components\TActiveRecord
                 $new_model->symbol = self::getCurrencySymbol($name);
                 $new_model->ex_rate = $data['USD_' . $name];
                 $new_model->state_id = self::STATE_ACTIVE;
-                $new_model->created_by_id = 1;
                 
                 if (! $new_model->save()) {
                     print_R($new_model->getErrorsString());

@@ -36,11 +36,15 @@
  */
 namespace app\modules\pms\models;
 
+use Codeception\Lib\Notification;
 use app\models\Feed;
+use app\models\File;
 use app\models\User;
-use app\modules\pms\models\Project;
+use app\modules\qa\models\Request;
 use Yii;
+use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
+use yii\helpers\Inflector;
 
 class Task extends \app\components\TActiveRecord
 {
@@ -95,7 +99,7 @@ class Task extends \app\components\TActiveRecord
             self::STATE_UNDERREVIEW => "In-Review",
             self::STATE_FIXED => "Fixed",
             self::STATE_HOLD => "Hold",
-            self::STATE_CLOSED => "Closed"   
+            self::STATE_CLOSED => "Closed"
         ];
     }
 
@@ -154,7 +158,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getPlatformOptions()
     {
-        return ArrayHelper::Map(Platform::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
     }
 
     public function getPlatform()
@@ -162,11 +166,6 @@ class Task extends \app\components\TActiveRecord
         return $this->hasOne(Platform::className(), [
             'id' => 'platform_id'
         ]);
-    }
-
-    public static function getTestRequestOptions()
-    {
-        return ArrayHelper::Map ( $this->project->getTestRequests(), 'id', 'title' );
     }
 
     public function getTestRequest()
@@ -178,7 +177,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getMilestoneOptions()
     {
-        return ArrayHelper::Map ( $this->project->getMilestoneOptions(), 'id', 'title' );
+        return ArrayHelper::Map($this->project->getMilestoneOptions(), 'id', 'title');
     }
 
     public function getMilestone()
@@ -216,9 +215,9 @@ class Task extends \app\components\TActiveRecord
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
-    public static function getAssignToOptions()
+    public function getAssignToOptions()
     {
-        return ArrayHelper::Map($this->project->getTeam(), 'id', 'full_name');
+        return ArrayHelper::Map($this->getTeamUsers(), 'id', 'full_name');
     }
 
     public function beforeValidate()
@@ -409,6 +408,15 @@ class Task extends \app\components\TActiveRecord
             'assign_to_id' => Yii::t('app', 'Assign To'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
+    }
+
+    public function getFiles()
+    {
+        return $this->hasMany(File::className(), [
+            'model_id' => 'id'
+        ])->andWhere([
+            'model_type' => self::className()
+        ]);
     }
 
     /**
@@ -826,7 +834,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function pendingTasks()
     {
-        $projectid = ProjectTeam::find()->select([
+        $projectid = Team::find()->select([
             'project_id'
         ])->where([
             'user_id' => \Yii::$app->user->id
@@ -861,6 +869,38 @@ class Task extends \app\components\TActiveRecord
             $projectid
         ]);
         return $task;
+    }
+
+    public function getTeamUsers()
+    {
+        $data = [];
+        $models = Team::find()->where([
+            'project_id' => $this->project_id
+        ]);
+        if (! empty($models)) {
+            foreach ($models->batch() as $models) {
+                foreach ($models as $model) {
+                    $data[$model->user_id] = $model->user;
+                }
+            }
+        }
+        return $data;
+    }
+
+    public static function findActive($state_id = 1)
+    {
+        return Yii::createObject(ActiveQuery::class, [
+            get_called_class()
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                self::STATE_ASSIGNED,
+                self::STATE_INPROGRESS,
+                self::STATE_UNDERREVIEW,
+                self::STATE_HOLD
+            ]
+        ]);
     }
 
     protected function processFeed($insert, $changedAttributes)

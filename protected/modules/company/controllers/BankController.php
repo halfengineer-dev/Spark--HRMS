@@ -119,7 +119,7 @@ class BankController extends TController
         
         $model->checkRelatedData([
        	'company_id' => Company::class,
-	'create_user_id' => User::class,
+	'created_by_id' => User::class,
         ]);
 		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {

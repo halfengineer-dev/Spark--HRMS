@@ -5,19 +5,25 @@
  */
 namespace app\modules\pms\controllers;
 
+use app\base\RandomColor;
 use app\components\TActiveForm;
 use app\components\TController;
+use app\models\File;
 use app\models\User;
+use app\modules\company\models\Company;
+use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectType;
+use app\modules\pms\models\Task;
+use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use Yii;
+use yii2fullcalendar\models\Event;
+use yii\data\ActiveDataProvider;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Client;
-use app\modules\company\models\Company;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -37,7 +43,14 @@ class ProjectController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'assign',
+                            'deleteuser',
+                            'clone',
+                            'archived',
+                            'delete',
+                            'close-all',
+                            'archived'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -52,7 +65,8 @@ class ProjectController extends TController
                             'update',
                             // 'delete',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'calendar'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -73,6 +87,74 @@ class ProjectController extends TController
                 ]
             ]
         ];
+    }
+
+    public function actionCloseAll($id)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        
+        $tasksQuery = Task::find()->where([
+            'project_id' => $model->id,
+            'state_id' => Task::STATE_UNDERREVIEW
+        ]);
+        
+        $count = $tasksQuery->count();
+        if ($count > 0) {
+            
+            foreach ($tasksQuery->each() as $task) {
+                $task->state_id = Task::STATE_CLOSED;
+                $task->save();
+            }
+            Yii::app()->user->setFlash('success', $count . '  task(s) have been marked closed successfully!');
+        } else {
+            Yii::app()->user->setFlash('info', 'No under-review tasks found for this project!');
+        }
+        
+        $this->redirect($model->getUrl());
+    }
+
+    public function actionArchived($id, $restore = null)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        
+        if ($restore) {
+            $model->is_archived = false;
+        } else {
+            $model->is_archived = true;
+        }
+        $model->updateHistory('Projected is ' . $model->is_archived ? 'Archived' : 'Unarchived');
+        $model->updateAttributes('is_archived');
+        
+        $this->redirect($model->getUrl());
+    }
+
+    /**
+     * Lists all Project models.
+     *
+     * @return mixed
+     */
+    public function actionCalendar($m = 0)
+    {
+        $projects = Project::findActive();
+        
+        $events = [];
+        foreach ($projects->each() as $model) {
+            
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = $model . '[' . $model->getState() . ']';
+            $event->url = $model->url;
+            $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
+            $event->backgroundColor = RandomColor::fromText($model);
+            $events[] = $event;
+        }
+        
+        $this->updateMenuItems();
+        return $this->render('calendar', [
+            'events' => $events
+        ]);
     }
 
     /**
@@ -97,7 +179,7 @@ class ProjectController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionView($id)
+    public function actionView($id, $title = null)
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
@@ -112,12 +194,15 @@ class ProjectController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id = null)
+    public function actionAdd($id = null)
     {
         $model = new Project();
         $model->loadDefaultValues();
         $model->state_id = Project::STATE_NSY;
-        
+        $model->type_id = 1;
+        $model->manager_id = Yii::$app->user->id;
+        $model->planned_start_date = date('Y-m-d');
+        $model->planned_end_date = date('Y-m-d', strtotime("+15 day"));
         if (is_numeric($id)) {
             $user = Client::findOne($id);
             if ($user == null) {
@@ -129,7 +214,7 @@ class ProjectController extends TController
         
         $model->checkRelatedData([
             
-            //'manager_id' => User::class,
+            'manager_id' => User::class,
             'client_id' => Client::class,
             'company_id' => Company::class,
             'type_id' => ProjectType::class
@@ -140,12 +225,62 @@ class ProjectController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
+            $model->addOwner();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
         ]);
+    }
+
+    public function actionAssign($id)
+    {
+        $model = $this->findModel($id);
+        $model->loadDefaultValues();
+        $projectTeam = $model->getProjectTeamList(); // Find Project Team
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $this->updateMenuItems();
+        return $this->render('assign', [
+            'model' => $model,
+            'dataProvider' => $dataProvider,
+            'projectTeam' => $projectTeam,
+            'searchModel' => $searchModel
+        ]);
+    }
+
+    public function actionTeam()
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids');
+        $projectId = Yii::$app->request->post('pId');
+        
+        $selected = Team::find()->where([
+            'project_id' => $projectId
+        ])->all();
+        
+        $already_there = array();
+        foreach ($selected as $user) {
+            if (in_array($user->user_id, $Ids))
+                $already_there[] = $user->user_id;
+        }
+        $items = array_diff($Ids, $already_there);
+        foreach ($items as $Id) {
+            $model = User::find()->where([
+                'id' => $Id
+            ])->one();
+            $projectTeam = new Team();
+            $projectTeam->user_id = $model->id;
+            $projectTeam->role_id = $model->role_id;
+            $projectTeam->project_id = $projectId;
+            if (! $projectTeam->save()) {
+                return $response['status'] = $projectTeam->getErrors();
+            }
+        }
+        $response['status'] = 'OK';
+        return $response;
     }
 
     /**
@@ -165,6 +300,8 @@ class ProjectController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
+            if ($_FILES)
+                File::UploadFiles($model, 'files');
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
@@ -264,6 +401,12 @@ class ProjectController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['calendar'] = [
+                        'label' => '<span class="glyphicon glyphicon-calendar"></span>',
+                        'title' => Yii::t('app', 'Calendar'),
+                        'url' => ['calendar']
+                        // 'visible' => User::isAdmin ()
+                    ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -307,6 +450,7 @@ class ProjectController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
@@ -322,6 +466,19 @@ class ProjectController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
+                        $this->menu['close-all'] = [
+                            'label' => '<span class="glyphicon glyphicon-ok"></span>',
+                            'title' => Yii::t('app', 'CloseAll'),
+                            'url' => $model->getUrl('close-all')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['archived'] = [
+                            'label' => '<span class="glyphicon glyphicon-cloud"></span>',
+                            'title' => Yii::t('app', 'Archived'),
+                            'url' => $model->getUrl('archived')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
@@ -331,5 +488,43 @@ class ProjectController extends TController
                     }
                 }
         }
+    }
+
+    public function actionSearch($q)
+    {
+        $searchModel = new Project();
+        
+        if (is_numeric($q)) {
+            if (($model = Project::findOne($q)) !== null) {
+                return $this->redirect([
+                    'view',
+                    'id' => $q
+                ]);
+            }
+        }
+        $query = Project::find();
+        $query->orFilterWhere([
+            'like',
+            'id',
+            $q
+        ])->orFilterWhere([
+            'like',
+            'title',
+            $q
+        ]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
     }
 }

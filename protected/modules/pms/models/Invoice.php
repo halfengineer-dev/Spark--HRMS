@@ -20,17 +20,27 @@
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
+ * @property Currency $currency
  * @property Project $project
  */
 namespace app\modules\pms\models;
 
-use app\models\Feed;
 use app\models\User;
+use app\modules\finance\models\Currency;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 
 class Invoice extends \app\components\TActiveRecord
 {
+
+    const STATE_DRAFT = 0;
+
+    const STATE_SUBMITTED = 1;
+
+    const STATE_PAID = 2;
+
+    const STATE_CANCELLED = 3;
 
     public function __toString()
     {
@@ -42,33 +52,17 @@ class Invoice extends \app\components\TActiveRecord
         return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
-    public static function getTypeOptions()
+    public static function getCurrencyOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Currency::findActive()->distinct()->all(), 'id', 'symbol');
     }
-
-    public function getType()
-    {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
-    }
-
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DRAFT => "Draft",
+            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_PAID => "Paid"
         ];
     }
 
@@ -81,9 +75,9 @@ class Invoice extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DRAFT => "primary",
+            self::STATE_SUBMITTED => "success",
+            self::STATE_PAID => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -97,6 +91,22 @@ class Invoice extends \app\components\TActiveRecord
             self::STATE_ACTIVE => "Activate",
             self::STATE_DELETED => "Delete"
         ];
+    }
+
+    public static function getTypeOptions()
+    {
+        return [
+            "Cash",
+            "Online",
+            "PayPal",
+            "Wire Transfer"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
     public function beforeValidate()
@@ -239,6 +249,28 @@ class Invoice extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getCurrency()
+    {
+        return $this->hasOne(Currency::className(), [
+            'id' => 'currency_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getClient()
+    {
+        return $this->hasOne(Client::className(), [
+            'id' => 'client_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getProject()
     {
         return $this->hasOne(Project::className(), [
@@ -266,21 +298,22 @@ class Invoice extends \app\components\TActiveRecord
             'User',
             'id'
         ];
+        $relations['currency_id'] = [
+            'currency',
+            'Currency',
+            'id'
+        ];
         $relations['project_id'] = [
             'project',
             'Project',
             'id'
         ];
+        $relations['client_id'] = [
+            'client',
+            'Client',
+            'id'
+        ];
         return $relations;
-    }
-
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
     }
 
     public function beforeDelete()
@@ -318,6 +351,18 @@ class Invoice extends \app\components\TActiveRecord
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
+            // client
+            $list = $this->client;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['client'] = $relationData;
+            } else {
+                $json['client'] = $list;
+            }
             // createdBy
             $list = $this->createdBy;
             
@@ -346,21 +391,50 @@ class Invoice extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/pms/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/pms/' . parent::getControllerID();
+    }
+
+    public static function getPendingInvoices()
+    {
+        $query = self::find()->where([
+            '!=',
+            'state_id',
+            self::STATE_PAID
+        ])->count();
+        
+        return $query;
+    }
+
+    public static function getPaid($id = null)
+    {
+        if ($id != null) {
+            $data = self::find()->select('amount')
+                ->where([
+                'project_id' => $id,
+                'state_id' => self::STATE_PAID
+            ])
+                ->sum();
+            
+            $total = $data->getExchangedAmount('sum');
+            return $total;
+        }
+        $query = self::find()->select('amount')
+            ->where([
+            'project_id' => $id,
+            'state_id' => self::STATE_PAID
+        ])
+            ->all();
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
     }
 
     public static function addTestData($count = 1)

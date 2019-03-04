@@ -102,12 +102,7 @@ class Income extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
     }
 
     public function beforeValidate()

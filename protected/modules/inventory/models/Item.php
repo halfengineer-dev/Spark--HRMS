@@ -1,31 +1,27 @@
 <?php
 /**
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author    : Shiv Charan Panjeta < shiv@toxsl.com >
-*/
- 
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
 
 /**
-* This is the model class for table "tbl_inventory_item".
-*
-    * @property integer $id
-    * @property string $title
-    * @property integer $min_threshold
-    * @property integer $max_threshold
-    * @property integer $type_id
-    * @property integer $state_id
-    * @property integer $current_stock
-    * @property integer $company_id
-    * @property string $created_on
-    * @property integer $created_by_id
-
-* === Related data ===
-    * @property Consume[] $consumes
-    * @property User $createdBy
-    * @property Type $type
-    * @property Order[] $orders
-    */
-
+ * This is the model class for table "tbl_inventory_item".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property integer $min_threshold
+ * @property integer $max_threshold
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property integer $current_stock
+ * @property integer $company_id
+ * @property string $created_on
+ * @property integer $created_by_id === Related data ===
+ * @property Consume[] $consumes
+ * @property User $createdBy
+ * @property Type $type
+ * @property Order[] $orders
+ */
 namespace app\modules\inventory\models;
 
 use app\models\Feed;
@@ -34,43 +30,55 @@ use Yii;
 
 class Item extends \app\components\TActiveRecord
 {
-	public  function __toString()
-	{
-		return (string)$this->title;
-	}
-public static function getTypeOptions()
-	{
-		return ["TYPE1","TYPE2","TYPE3"];
-					//return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
-	}
 
-				const STATE_INACTIVE 	= 0;
-	const STATE_ACTIVE	 	= 1;
-	const STATE_DELETED 	= 2;
+    public function __toString()
+    {
+        return (string) $this->title;
+    }
 
-	public static function getStateOptions()
-	{
-		return [
-				self::STATE_INACTIVE		=> "New",
-				self::STATE_ACTIVE 			=> "Active" ,
-				self::STATE_DELETED 		=> "Deleted",
-		];
-	}
-	public function getState()
-	{
-		$list = self::getStateOptions();
-		return isset($list [$this->state_id])?$list [$this->state_id]:'Not Defined';
+    public static function getTypeOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+        // return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
+    }
 
-	}
-	public function getStateBadge()
-	{
-		$list = [
-				self::STATE_INACTIVE 		=> "default",
-				self::STATE_ACTIVE 			=> "success" ,
-				self::STATE_DELETED 		=> "danger",
-		];
-		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
-	}
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
     public static function getActionOptions()
     {
         return [
@@ -80,129 +88,234 @@ public static function getTypeOptions()
         ];
     }
 
-		public static function getCompanyOptions()
-	{
-		return ["TYPE1","TYPE2","TYPE3"];
-				}
+    public static function getCompanyOptions()
+    {
+        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+    }
 
-	 	public function getCompany()
-	{
-		$list = self::getCompanyOptions();
-		return isset($list [$this->company_id])?$list [$this->company_id]:'Not Defined';
+    public function getCompany()
+    {
+        return $this->hasOne(Company::className(), [
+            'id' => 'company_id'
+        ]);
+    }
 
-	}
-				public function beforeValidate()
-	{
-		if($this->isNewRecord)
-		{
-				if ( empty( $this->created_on )){ $this->created_on = date( 'Y-m-d H:i:s');}
-				if ( empty( $this->created_by_id )){ $this->created_by_id = Yii::$app->user->id;}
-			}else{
-					}
-		return parent::beforeValidate();
-	}
-
-
-	/**
-	* @inheritdoc
-	*/
-	public static function tableName()
-	{
-		return '{{%inventory_item}}';
-	}
-
-	/**
-	* @inheritdoc
-	*/
-	public function rules()
-	{
-		return [
-            [['title', 'min_threshold', 'max_threshold', 'type_id', 'state_id', 'created_on', 'created_by_id'], 'required'],
-            [['min_threshold', 'max_threshold', 'type_id', 'state_id', 'current_stock', 'company_id', 'created_by_id'], 'integer'],
-            [['created_on'], 'safe'],
-            [['title'], 'string', 'max' => 255],
-            [['created_by_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by_id' => 'id']],
-            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => Type::className(), 'targetAttribute' => ['type_id' => 'id']],
-            [['title'], 'trim'],
-            [['type_id'], 'in', 'range' => array_keys (self::getTypeOptions())],
-            [['state_id'], 'in', 'range' => array_keys(self::getStateOptions())]
-        ];
-	}
-
-	/**
-	* @inheritdoc
-	*/
-
-
-	public function attributeLabels()
-	{
-		return [
-				    'id' => Yii::t('app', 'ID'),
-				    'title' => Yii::t('app', 'Title'),
-				    'min_threshold' => Yii::t('app', 'Min Threshold'),
-				    'max_threshold' => Yii::t('app', 'Max Threshold'),
-				    'type_id' => Yii::t('app', 'Type'),
-				    'state_id' => Yii::t('app', 'State'),
-				    'current_stock' => Yii::t('app', 'Current Stock'),
-				    'company_id' => Yii::t('app', 'Company'),
-				    'created_on' => Yii::t('app', 'Created On'),
-				    'created_by_id' => Yii::t('app', 'Created By'),
-				];
-	}
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%inventory_item}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'title',
+                    'min_threshold',
+                    'max_threshold',
+                    'type_id',
+                    'state_id',
+                    'created_on',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'min_threshold',
+                    'max_threshold',
+                    'type_id',
+                    'state_id',
+                    'current_stock',
+                    'company_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'title'
+                ],
+                'string',
+                'max' => 255
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Type::className(),
+                'targetAttribute' => [
+                    'type_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'title'
+                ],
+                'trim'
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'title' => Yii::t('app', 'Title'),
+            'min_threshold' => Yii::t('app', 'Min Threshold'),
+            'max_threshold' => Yii::t('app', 'Max Threshold'),
+            'type_id' => Yii::t('app', 'Type'),
+            'state_id' => Yii::t('app', 'State'),
+            'current_stock' => Yii::t('app', 'Current Stock'),
+            'company_id' => Yii::t('app', 'Company'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getConsumes()
     {
-    	return $this->hasMany(Consume::className(), ['inventory_item_id' => 'id']);
+        return $this->hasMany(Consume::className(), [
+            'inventory_item_id' => 'id'
+        ]);
     }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCreatedBy()
     {
-    	return $this->hasOne(User::className(), ['id' => 'created_by_id']);
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
     }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getType()
     {
-    	return $this->hasOne(Type::className(), ['id' => 'type_id']);
+        return $this->hasOne(Type::className(), [
+            'id' => 'type_id'
+        ]);
     }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getOrders()
     {
-    	return $this->hasMany(Order::className(), ['inventory_item_id' => 'id']);
+        return $this->hasMany(Order::className(), [
+            'inventory_item_id' => 'id'
+        ]);
     }
+
     public static function getHasManyRelations()
     {
-    	$relations = [];
-
-		$relations['Consumes'] = ['consumes','Consume','id','inventory_item_id'];
-		$relations['Orders'] = ['orders','Order','id','inventory_item_id'];
-    	$relations['id'] = [
+        $relations = [];
+        
+        $relations['Consumes'] = [
+            'consumes',
+            'Consume',
+            'id',
+            'inventory_item_id'
+        ];
+        $relations['Orders'] = [
+            'orders',
+            'Order',
+            'id',
+            'inventory_item_id'
+        ];
+        $relations['id'] = [
             'feeds',
             'Feed',
             'model_id'
         ];
-		return $relations;
-	}
+        return $relations;
+    }
+
     public static function getHasOneRelations()
     {
-    	$relations = [];
-		$relations['created_by_id'] = ['createdBy','User','id'];
-		$relations['type_id'] = ['type','Type','id'];
-		return $relations;
-	}
-	
-	public function getFeeds()
+        $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['type_id'] = [
+            'type',
+            'Type',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function getFeeds()
     {
         return $this->hasMany(Feed::class, [
             'model_id' => 'id'
@@ -211,109 +324,94 @@ public static function getTypeOptions()
         ]);
     }
 
-	public function beforeDelete() {
-	    if (! parent::beforeDelete()) {
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
             return false;
         }
-        //TODO : start here
-		//Consume::deleteRelatedAll(['inventory_item_id'=>$this->id]);
-		//Order::deleteRelatedAll(['inventory_item_id'=>$this->id]);
-		return parent::beforeDelete ();
-	}
-	
-  	public function beforeSave($insert)
+        // TODO : start here
+        // Consume::deleteRelatedAll(['inventory_item_id'=>$this->id]);
+        // Order::deleteRelatedAll(['inventory_item_id'=>$this->id]);
+        return parent::beforeDelete();
+    }
+
+    public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        //TODO : start here
+        // TODO : start here
         
         return true;
     }
-    public function asJson($with_relations=false)
-	{
-		$json = [];
-			$json['id'] 	= $this->id;
-			$json['title'] 	= $this->title;
-			$json['min_threshold'] 	= $this->min_threshold;
-			$json['max_threshold'] 	= $this->max_threshold;
-			$json['type_id'] 	= $this->type_id;
-			$json['state_id'] 	= $this->state_id;
-			$json['current_stock'] 	= $this->current_stock;
-			$json['company_id'] 	= $this->company_id;
-			$json['created_on'] 	= $this->created_on;
-			$json['created_by_id'] 	= $this->created_by_id;
-			if ($with_relations)
-		    {
-				// consumes
-				$list = $this->consumes;
 
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['consumes'] 	= $relationData;
-				}
-				else
-				{
-					$json['Consumes'] 	= $list;
-				}
-				// createdBy
-				$list = $this->createdBy;
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['title'] = $this->title;
+        $json['min_threshold'] = $this->min_threshold;
+        $json['max_threshold'] = $this->max_threshold;
+        $json['type_id'] = $this->type_id;
+        $json['state_id'] = $this->state_id;
+        $json['current_stock'] = $this->current_stock;
+        $json['company_id'] = $this->company_id;
+        $json['created_on'] = $this->created_on;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // consumes
+            $list = $this->consumes;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['consumes'] = $relationData;
+            } else {
+                $json['Consumes'] = $list;
+            }
+            // createdBy
+            $list = $this->createdBy;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['CreatedBy'] = $list;
+            }
+            // type
+            $list = $this->type;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['type'] = $relationData;
+            } else {
+                $json['Type'] = $list;
+            }
+            // orders
+            $list = $this->orders;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['orders'] = $relationData;
+            } else {
+                $json['Orders'] = $list;
+            }
+        }
+        return $json;
+    }
 
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['createdBy'] 	= $relationData;
-				}
-				else
-				{
-					$json['CreatedBy'] 	= $list;
-				}
-				// type
-				$list = $this->type;
-
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['type'] 	= $relationData;
-				}
-				else
-				{
-					$json['Type'] 	= $list;
-				}
-				// orders
-				$list = $this->orders;
-
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['orders'] 	= $relationData;
-				}
-				else
-				{
-					$json['Orders'] 	= $list;
-				}
-			}
-		return $json;
-	}
-	
-		public function getUrl($action = 'view', $id = null)
+    public function getUrl($action = 'view', $id = null)
     {
         $params = [
             '/inventory/' . $this->getControllerID() . '/' . $action
@@ -329,7 +427,7 @@ public static function getTypeOptions()
             $params['title'] = (string) $this;
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
-		
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -337,14 +435,14 @@ public static function getTypeOptions()
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-						$model->title = $faker->text(10);
-			$model->min_threshold = $faker->text(10);
-			$model->max_threshold = $faker->text(10);
-			$model->type_id = 0;
-			$model->state_id = 0;
-			$model->current_stock = $faker->text(10);
-			$model->company_id = 1;
-        	$model->save();
+            $model->title = $faker->text(10);
+            $model->min_threshold = $faker->text(10);
+            $model->max_threshold = $faker->text(10);
+            $model->type_id = 0;
+            $model->state_id = 0;
+            $model->current_stock = $faker->text(10);
+            $model->company_id = 1;
+            $model->save();
         }
-	}
+    }
 }

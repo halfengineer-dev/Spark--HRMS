@@ -1,8 +1,8 @@
 <?php
+
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
-use app\components\World;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\company\models\Company */
@@ -13,26 +13,39 @@ use app\components\World;
                         </header>
 <div class="panel-body">
 
-    <?php
-    $form = TActiveForm::begin([
-        'layout' => 'horizontal',
-        'id' => 'company-form'
-    ]);
-    
-    echo $form->errorSummary($model);
-    ?>
+    <?php 
+$form = TActiveForm::begin([
+					 'layout' => 'horizontal',
+						'id'	=> 'company-form',
+						]);
+						
+						
+echo $form->errorSummary($model);	
+?>
+
+
+
+
 
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-
-		 <?php echo $form->field($model, 'name')->textInput(['maxlength' => 256]) ?>
-
-		 <?php echo $form->field($model, 'logo_file')->fileInput()?>
 	 		
 
-		 <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255]) ?>
+
+		 <?php echo $form->field($model, 'legal_name')->textInput(['maxlength' => 256]) ?>
 	 		
-	 <?php echo $form->field($model, 'country')->dropDownList(World::countries(), ['prompt' => '']) ?>
+
+
+		 <?php /*echo $form->field($model, 'logo_file')->fileInput() */ ?>
 	 		
+
+
+		 <?php /*echo $form->field($model, 'address')->textInput(['maxlength' => 255]) */ ?>
+	 		
+
+
+		 <?php /*echo $form->field($model, 'country')->textInput(['maxlength' => 255]) */ ?>
+	 		
+
 
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		

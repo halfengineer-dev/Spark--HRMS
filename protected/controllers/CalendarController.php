@@ -16,6 +16,9 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Project;
+use yii2fullcalendar\models\Event;
+use app\modules\pms\models\Task;
 
 /**
  * CalendarController implements the CRUD actions for Calendar model.
@@ -39,7 +42,11 @@ class CalendarController extends TController
                             'view',
                             'update',
                             'delete',
-                            'ajax'
+                            'ajax',
+                            'projects',
+                            'tasks',
+                            'events',
+                            'review'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -84,10 +91,111 @@ class CalendarController extends TController
     {
         $searchModel = new CalendarSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Calendar models.
+     *
+     * @return mixed
+     */
+    public function actionProjects()
+    {
+        $models = Project::find()->where([
+            'in',
+            'state_id',
+            [
+                Project::STATE_ACTIVE
+            ]
+        ])->all();
+        $events = [];
+        if (! empty($models)) {
+            foreach ($models as $model) {
+                $event = new Event();
+                $event->id = $model->id;
+                $event->title = $model->title . '[' . $model->getState() . ']';
+                $event->url = $model->url;
+                $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_start_date));
+                $event->backgroundColor = "#fa5604";
+                $events[] = $event;
+            }
+        }
+        
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'events' => $events
+        ]);
+    }
+
+    /**
+     * Lists all Calendar models.
+     *
+     * @return mixed
+     */
+    public function actionTasks()
+    {
+        $models = Task::find()->where([
+            'in',
+            'state_id',
+            [
+                Task::STATE_INPROGRESS,
+                Task::STATE_ASSIGNED,
+            ]
+        ])->all();
+        $events = [];
+        if (! empty($models)) {
+            foreach ($models as $model) {
+                $event = new Event();
+                $event->id = $model->id;
+                $event->title = $model->title . '[' . $model->getState() . ']';
+                $event->url = $model->url;
+                $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_start_date));
+                $event->backgroundColor = "#fa5604";
+                $events[] = $event;
+            }
+        }
+        
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'events' => $events
+        ]);
+    }
+
+    /**
+     * Lists all Calendar models.
+     *
+     * @return mixed
+     */
+    public function actionEvents()
+    {
+        $models = User::find()->where([
+            'in',
+            'state_id',
+            [
+                Project::STATE_ACTIVE
+            ]
+        ])->all();
+        $events = [];
+        if (! empty($models)) {
+            foreach ($models as $model) {
+                $event = new Event();
+                $event->id = $model->id;
+                $event->title = $model->title . '[' . $model->getState() . ']';
+                $event->url = $model->url;
+                $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->date_of_birth));
+                $event->backgroundColor = "#fa5604";
+                $events[] = $event;
+            }
+        }
+        
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'events' => $events
         ]);
     }
 

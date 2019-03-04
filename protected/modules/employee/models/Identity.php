@@ -17,7 +17,7 @@
     * @property string $esi_number
     * @property string $created_on
     * @property integer $employee_id
-    * @property integer $create_user_id
+    * @property integer $created_by_id
 
 * === Related data ===
     * @property User $createUser
@@ -51,7 +51,7 @@ public static function getEmployeeOptions()
 		if($this->isNewRecord)
 		{
 				if ( empty( $this->created_on )){ $this->created_on = date( 'Y-m-d H:i:s');}
-				if ( empty( $this->create_user_id )){ $this->create_user_id = Yii::$app->user->id;}
+				if ( empty( $this->created_by_id )){ $this->created_by_id = Yii::$app->user->id;}
 			}else{
 					}
 		return parent::beforeValidate();
@@ -72,13 +72,13 @@ public static function getEmployeeOptions()
 	public function rules()
 	{
 		return [
-            [['adhaar_number', 'contact_no', 'employee_id', 'create_user_id'], 'required'],
+            [['adhaar_number', 'contact_no', 'employee_id', 'created_by_id'], 'required'],
             [['created_on'], 'safe'],
-            [['employee_id', 'create_user_id'], 'integer'],
+            [['employee_id', 'created_by_id'], 'integer'],
             [['adhaar_number', 'passport_no'], 'string', 'max' => 255],
             [['contact_no'], 'string', 'max' => 20],
             [['pan_number', 'epf_number', 'esi_number'], 'string', 'max' => 256],
-            [['create_user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['create_user_id' => 'id']],
+            [['created_by_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by_id' => 'id']],
             [['employee_id'], 'exist', 'skipOnError' => true, 'targetClass' => Profile::className(), 'targetAttribute' => ['employee_id' => 'id']],
             [['adhaar_number', 'passport_no', 'contact_no', 'pan_number', 'epf_number', 'esi_number'], 'trim']
         ];
@@ -101,7 +101,7 @@ public static function getEmployeeOptions()
 				    'esi_number' => Yii::t('app', 'Esi Number'),
 				    'created_on' => Yii::t('app', 'Created On'),
 				    'employee_id' => Yii::t('app', 'Employee'),
-				    'create_user_id' => Yii::t('app', 'Create User'),
+				    'created_by_id' => Yii::t('app', 'Create User'),
 				];
 	}
 
@@ -110,7 +110,7 @@ public static function getEmployeeOptions()
     */
     public function getCreateUser()
     {
-    	return $this->hasOne(User::className(), ['id' => 'create_user_id']);
+    	return $this->hasOne(User::className(), ['id' => 'created_by_id']);
     }
 
     /**
@@ -134,7 +134,7 @@ public static function getEmployeeOptions()
     public static function getHasOneRelations()
     {
     	$relations = [];
-		$relations['create_user_id'] = ['createUser','User','id'];
+		$relations['created_by_id'] = ['createUser','User','id'];
 		$relations['employee_id'] = ['employee','Profile','id'];
 		return $relations;
 	}
@@ -177,7 +177,7 @@ public static function getEmployeeOptions()
 			$json['esi_number'] 	= $this->esi_number;
 			$json['created_on'] 	= $this->created_on;
 			$json['employee_id'] 	= $this->employee_id;
-			$json['create_user_id'] 	= $this->create_user_id;
+			$json['created_by_id'] 	= $this->created_by_id;
 			if ($with_relations)
 		    {
 				// createUser
@@ -247,7 +247,7 @@ public static function getEmployeeOptions()
 			$model->epf_number = $faker->text(10);
 			$model->esi_number = $faker->text(10);
 			$model->employee_id = 1;
-			$model->create_user_id = 1;
+			$model->created_by_id = 1;
         	$model->save();
         }
 	}

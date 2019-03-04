@@ -21,7 +21,24 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		</div>
 	</div>
-
+		<?php if ($model->project->state_id == Project::STATE_HOLD) {?>
+			<div class="alert alert-danger"
+				style="text-align: center; color: red;">
+				<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			</div>
+		<?php } ?>
 	<div class=" panel ">
 		<div class=" panel-body ">
     <?php echo \app\components\TDetailView::widget([
@@ -46,15 +63,19 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
-            'platform_id',
+              [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'value' => $model->getPlatform()
+            ],
             'test_request_id',
             'duplicate_id',
             'conclusion',
             'priority_id',
             'start_date:datetime',
             'end_date:datetime',
-            'estimated_time:datetime',
-            'actual_time:datetime',
+            'estimated_time:time',
+            'actual_time:time',
             'created_on:datetime',
             [
 			'attribute' => 'assign_to_id',

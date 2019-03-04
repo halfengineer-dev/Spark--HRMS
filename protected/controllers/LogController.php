@@ -190,6 +190,9 @@ class LogController extends TController
                     $this->menu['clear'] = array(
                         'label' => '<span class=" glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
+                        'htmlOptions' => [
+                            'data-confirm' => 'Are you sure?'
+                        ],
                         'url' => [
                             'clear'
                         ],

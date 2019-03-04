@@ -7,13 +7,11 @@
 namespace app\commands;
 
 use app\components\Settings;
-use app\models\Interview;
-use app\models\OfferLetter;
 use app\modules\backup\helpers\MysqlBackup;
 use app\modules\massemailer\models\EmailQueue;
 use Yii;
 use yii\console\Controller;
-use yii\helpers\FileHelper;
+use app\modules\pms\models\Task;
 
 class TimerController extends Controller
 {
@@ -33,78 +31,6 @@ class TimerController extends Controller
             $mail->sendNow();
         }
         return true;
-    }
-    public function actionExpire()
-    {
-        $interview = Interview::find()->where([
-            'in',
-            'state_id',
-            [
-                Interview::STATE_SCHEDULED,
-                Interview::STATE_CONFIRMED
-            ]
-        ])->andFilterWhere([
-            '<=',
-            'when',
-            date('Y-m-d')
-        ]);
-        
-        foreach ($interview->each() as $interview) {
-            $interview->state_id = Interview::STATE_EXPIRED;
-            $interview->save();
-        }
-        
-        return true;
-    }
-
-    public function actionTodayinterview()
-    {
-        $query = Interview::find()->where([
-            'in',
-            'state_id',
-            [
-                Interview::STATE_SCHEDULED,
-                Interview::STATE_CONFIRMED
-            ]
-        ])
-            ->andFilterWhere([
-            '=',
-            'DATE(`when`)',
-            date('Y-m-d')
-        ])
-            ->all();
-        $offers = OfferLetter::find()->where([
-            'in',
-            'state_id',
-            [
-                OfferLetter::STATE_ACCEPTED
-            ]
-        ])
-            ->andFilterWhere([
-            '=',
-            'DATE(`joining_date`)',
-            date('Y-m-d')
-        ])
-            ->all();
-        
-        /*
-         * $html = $this->renderPartial('//interview/_email', [
-         *
-         * 'model' => $query,
-         * 'offers' => $offers
-         * ]);
-         */
-        $html = Yii::$app->view->renderFile('@app/mail/jihrm-schedule.php', [
-            'model' => $query,
-            'offers' => $offers
-        ]);
-        
-        EmailQueue::add([
-            'from'=> 'hr@toxsl.com',
-            'to' => 'hr@toxsltech.com',
-            'subject' => 'TMS Schedule',
-            'html' => $html
-        ]);
     }
 
     public function actionBackup()

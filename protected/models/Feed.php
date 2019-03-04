@@ -22,7 +22,11 @@
  */
 namespace app\models;
 
+use app\modules\pms\models\Project;
 use Yii;
+use yii\data\ActiveDataProvider;
+use app\modules\pms\models\Team;
+use yii\helpers\VarDumper;
 
 class Feed extends \app\components\TActiveRecord
 {
@@ -132,6 +136,7 @@ class Feed extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public static function tableName()
@@ -140,6 +145,7 @@ class Feed extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -227,6 +233,7 @@ class Feed extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -327,7 +334,7 @@ class Feed extends \app\components\TActiveRecord
                 }
                 $json['createdBy'] = $relationData;
             } else {
-                $json['CreatedBy'] = $list;
+                $json['createdBy'] = $list;
             }
             // project
             $list = $this->project;
@@ -339,10 +346,31 @@ class Feed extends \app\components\TActiveRecord
                 }
                 $json['project'] = $relationData;
             } else {
-                $json['Project'] = $list;
+                $json['project'] = $list;
             }
         }
         return $json;
+    }
+
+    public static function add($obj, $content)
+    {
+        $model = new self();
+        $class = get_class($obj);
+        $model->model_type = $class;
+        $model->model_id = $obj->id;
+        $model->content = $content;
+        if ($obj->hasAttribute('project_id')) {
+            $model->project_id = $data->project_id;
+        }
+        if ($obj instanceof Project) {
+            $model->project_id = $obj->id;
+        }
+        $model->state_id = Feed::STATE_ACTIVE;
+        if (! $model->save()) {
+            VarDumper::dump($model->errors);
+            return false;
+        }
+        return true;
     }
 
     public static function getRecentFeeds($project_id = null, $page = null)
@@ -350,8 +378,7 @@ class Feed extends \app\components\TActiveRecord
         if (\Yii::$app->user->identity->role_id == User::ROLE_ADMIN) {
             if ($project_id != null)
                 $query = Feed::find()->where([
-                    'project_id' => $project_id,
-                    'model_type' => get_class(new Project())
+                    'project_id' => $project_id
                 ]);
             else
                 $query = Feed::find();
@@ -361,7 +388,7 @@ class Feed extends \app\components\TActiveRecord
                     'project_id' => $project_id
                 ]);
             } else {
-                $project = ProjectTeam::find()->select([
+                $project = Team::find()->select([
                     'project_id'
                 ])->where([
                     'user_id' => \Yii::$app->user->id
@@ -375,7 +402,7 @@ class Feed extends \app\components\TActiveRecord
                 ]);
             }
         }
-        $dataProvider = new ActiveDataProvider([
+        return new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
                 'pageSize' => ($page) ? 5 : 20
@@ -386,6 +413,5 @@ class Feed extends \app\components\TActiveRecord
                 ]
             ]
         ]);
-        return $dataProvider;
     }
 }

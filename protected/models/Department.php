@@ -1,0 +1,335 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+
+/**
+ * This is the model class for table "tbl_department".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property string $email
+ * @property integer $state_id
+ * @property integer $manager_id
+ * @property string $created_on === Related data ===
+ * @property User $manager
+ * @property TrainingSession[] $trainingSessions
+ */
+namespace app\models;
+
+use app\modules\training\models\Session as TrainingSession;
+use Yii;
+use yii\helpers\ArrayHelper;
+
+class Department extends \app\components\TActiveRecord
+{
+
+    public function __toString()
+    {
+        return (string) $this->title;
+    }
+
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
+
+    public static function getManagerOptions()
+    {
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->manager_id)) {
+                $this->manager_id = Yii::$app->user->id;
+            }
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%department}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'title',
+                    'email',
+                    'manager_id',
+                    'created_on'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'state_id',
+                    'manager_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'title'
+                ],
+                'string',
+                'max' => 32
+            ],
+            [
+                [
+                    'email'
+                ],
+                'string',
+                'max' => 255
+            ],
+            [
+                [
+                    'manager_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'manager_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'title',
+                    'email'
+                ],
+                'trim'
+            ],
+            [
+                [
+                    'email'
+                ],
+                'email'
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'title' => Yii::t('app', 'Title'),
+            'email' => Yii::t('app', 'Email'),
+            'state_id' => Yii::t('app', 'State'),
+            'manager_id' => Yii::t('app', 'Manager'),
+            'created_on' => Yii::t('app', 'Created On')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getManager()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'manager_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTrainingSessions()
+    {
+        return $this->hasMany(TrainingSession::className(), [
+            'department_id' => 'id'
+        ]);
+    }
+
+    public static function getHasManyRelations()
+    {
+        $relations = [];
+        
+        $relations['TrainingSessions'] = [
+            'trainingSessions',
+            'TrainingSession',
+            'id',
+            'department_id'
+        ];
+        $relations['id'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+        return $relations;
+    }
+
+    public static function getHasOneRelations()
+    {
+        $relations = [];
+        $relations['manager_id'] = [
+            'manager',
+            'User',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        TrainingSession::deleteRelatedAll([
+            'department_id' => $this->id
+        ]);
+        return parent::beforeDelete();
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+        
+        return true;
+    }
+
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['title'] = $this->title;
+        $json['email'] = $this->email;
+        $json['state_id'] = $this->state_id;
+        $json['manager_id'] = $this->manager_id;
+        $json['created_on'] = $this->created_on;
+        if ($with_relations) {
+            // manager
+            $list = $this->manager;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['manager'] = $relationData;
+            } else {
+                $json['manager'] = $list;
+            }
+            // trainingSessions
+            $list = $this->trainingSessions;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['trainingSessions'] = $relationData;
+            } else {
+                $json['trainingSessions'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+            
+            $model->title = $faker->text(10);
+            $model->email = $faker->email;
+            $model->state_id = $states[rand(0, count($states))];
+            $model->manager_id = 1;
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->title = $data['title'];
+            $model->email = $data['email'];
+            $model->state_id = self::STATE_ACTIVE;
+            $model->manager_id = 1;
+            $model->save();
+        }
+    }
+}

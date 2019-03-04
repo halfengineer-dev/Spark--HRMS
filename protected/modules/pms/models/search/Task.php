@@ -5,10 +5,10 @@
  */
 namespace app\modules\pms\models\search;
 
-use Yii;
+use app\modules\pms\models\Task as TaskModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\Task as TaskModel;
+use app\models\User;
 
 /**
  * Task represents the model behind the search form about `app\modules\pms\models\Task`.
@@ -81,15 +81,15 @@ class Task extends TaskModel
         $query = TaskModel::find()->alias('t')
             ->joinWith('project as p')
             ->joinWith('createdBy as u')
-            ->joinWith('assign as a');
-
- if (! (User::isAdmin() ) {
+            ->joinWith('assignTo as a');
+        
+        if (! User::isAdmin()) {
             $query->andWhere([
                 'in',
                 't.project_id',
                 $this->isUserInTeam()
             ]);
-        }       
+        }
         if (empty($this->state_id)) {
             $query->andFilterWhere([
                 'in',

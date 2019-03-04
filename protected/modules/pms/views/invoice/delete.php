@@ -32,15 +32,13 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
+            'amount',
             [
-			'attribute' => 'project_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('project_id'),
+			'attribute' => 'currency_type_id',
+			'value' => $model->getCurrencyType(),
 			],
-            'ammount',
-            'currency_type',
-            'service_tax',
-            'invoiced_on:datetime',
+            'gst',
+            'invoiced_on:date',
             'paid_on:datetime',
             [
 			'attribute' => 'type_id',
@@ -51,6 +49,18 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
             /*'description:html',*/
+            [
+			'attribute' => 'project_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('project_id'),
+			],
+            'milestone_id',
+            [
+			'attribute' => 'client_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('client_id'),
+			],
+            'company_id',
             'created_on:datetime',
             [
 			'attribute' => 'created_by_id',

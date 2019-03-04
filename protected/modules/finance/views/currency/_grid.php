@@ -37,9 +37,9 @@ use yii\widgets\Pjax;
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
-            /* 'created_on:datetime',*/
+           /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+			'value' => function ($data) { return $data->getType();  },],*/
+             'created_on:datetime',
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],

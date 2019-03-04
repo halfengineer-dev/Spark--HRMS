@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS `tbl_feed` (
   KEY `fk_feed_created_by_id` (`created_by_id`),
   KEY `fk_feed_project_id` (`project_id`),
   CONSTRAINT `fk_feed_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_feed_rproject_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_project` (`id`)
+  CONSTRAINT `fk_feed_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_project` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS `tbl_file` (
   `model_id` int(11) NOT NULL,
   `project_id` int(11) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
-  `create_time` datetime DEFAULT NULL,
+  `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -212,6 +212,52 @@ CREATE TABLE IF NOT EXISTS `tbl_user` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+
+-- -------------------------------------------
+-- TABLE `tbl_department`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_department`;
+CREATE TABLE IF NOT EXISTS `tbl_department` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(32) COLLATE utf8_unicode_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',  
+  `manager_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_department_manager_id` (`manager_id`),
+  CONSTRAINT `fk_department_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- -------------------------------------------
+-- TABLE `tbl_user_role`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_user_role`;
+CREATE TABLE IF NOT EXISTS `tbl_user_role` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `rank_id` int(11) DEFAULT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- -------------------------------------------
+-- TABLE `tbl_favorite`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_favorite`;
+CREATE TABLE IF NOT EXISTS `tbl_favorite` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `project_id` int(11) DEFAULT NULL,
+  `model_type` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `model_id` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_favorite_create_user` (`created_by_id`),
+  CONSTRAINT `fk_favorite_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

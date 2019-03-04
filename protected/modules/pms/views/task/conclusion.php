@@ -1,8 +1,7 @@
 <?php
 
-use yii\helpers\Html;
 use app\components\TActiveForm;
-use kartik\time\TimePicker;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Task */
@@ -44,7 +43,7 @@ $form = TActiveForm::begin([
 <div class="col-md-4">
 	<div class="row">
 		<?php
-            /* echo $form->field($time, 'estimated_time')->widget(TimePicker::className(), [
+             echo $form->field($time, 'estimated_time')->widget(TimePicker::className(), [
                 'name' => 'estimated_time',
                 'pluginOptions' => [
                     'showMeridian' => false,
@@ -56,7 +55,7 @@ $form = TActiveForm::begin([
                         'class' => 'btn btn-success'
                     ]
                 ]
-            ]) */?>
+            ]) ?>
 	</div>
 </div>
 <div class="form-group clearfix">

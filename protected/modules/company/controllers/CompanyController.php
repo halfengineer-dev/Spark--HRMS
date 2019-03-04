@@ -118,7 +118,8 @@ class CompanyController extends TController
         }*/
         
         $model->checkRelatedData([
-               ]);
+       	'created_by_id' => User::class,
+        ]);
 		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {
 			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

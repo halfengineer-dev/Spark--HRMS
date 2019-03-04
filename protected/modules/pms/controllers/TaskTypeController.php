@@ -76,12 +76,24 @@ class TaskTypeController extends TController
      */
     public function actionIndex()
     {
+        $model = new TaskType();
         $searchModel = new TaskTypeSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
  		$this->updateMenuItems();
+        $model->loadDefaultValues();
+        $model->state_id = TaskType::STATE_ACTIVE;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect(\Yii::$app->request->referrer);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'model' => $model
         ]);
     }
 

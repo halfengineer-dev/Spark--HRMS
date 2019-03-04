@@ -55,7 +55,9 @@ class EmailQueue extends EmailQueueModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-
+    public function beforeValidate() {
+        return true;
+    }
 
     /**
      * Creates data provider instance with search query applied

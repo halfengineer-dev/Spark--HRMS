@@ -34,10 +34,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             'offered_designation',
             'job_description:html',
             'joining_date:date',
-            'emp_id',
+            'emp_code',
             'profile_image',
             'contact_no',
-            'private_email_id:email',
+            'private_email:email',
             'date_of_birth:date',
             [
 			'attribute' => 'gender_type_id',
@@ -61,9 +61,9 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'value' => $model->getRelatedDataLink('company_id'),
 			],
             [
-			'attribute' => 'create_user_id',
+			'attribute' => 'created_by_id',
 			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('create_user_id'),
+			'value' => $model->getRelatedDataLink('created_by_id'),
 			],
         ],
     ]) ?>

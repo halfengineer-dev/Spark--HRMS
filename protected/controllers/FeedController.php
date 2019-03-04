@@ -34,7 +34,8 @@ class FeedController extends TController
                     [
                         'actions' => [
                             'view',
-                            'ajax'
+                            'ajax',
+                            'more'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -296,5 +297,13 @@ class FeedController extends TController
                     }
                 }
         }
+    }
+
+    public function actionMore()
+    {
+        $dataProvider = Feed::getRecentFeeds(null, true);
+        return $this->render('more', [
+            'dataProvider' => $dataProvider
+        ]);
     }
 }

@@ -233,8 +233,24 @@ class LoginHistoryController extends TController
                     $this->menu['clear'] = array(
                         'label' => '<span class=" glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
+                        'htmlOptions' => [
+                            'data-confirm' => 'Are you sure?'
+                        ],
                         'url' => [
                             'clear'
+                        ],
+                        'visible' => User::isAdmin()
+                    );
+                }
+                break;
+            default:
+                {
+                    $this->menu['rule'] = array(
+                        'label' => '<span class=" glyphicon glyphicon-gear"></span>',
+                        'title' => Yii::t('app', 'Add Rule'),
+                        'url' => [
+                            '/security/rule/add-history',
+                            'id' => $model->id
                         ],
                         'visible' => User::isAdmin()
                     );

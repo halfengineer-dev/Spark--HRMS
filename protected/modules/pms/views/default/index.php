@@ -1,12 +1,135 @@
-<div class="pms-default-index">
-    <h1><?= $this->context->action->uniqueId ?></h1>
-    <p>
-        This is the view content for action "<?= $this->context->action->id ?>".
-        The action belongs to the controller "<?= get_class($this->context) ?>"
-        in the "<?= $this->context->module->id ?>" module.
-    </p>
-    <p>
-        You may customize this page by editing the following file:<br>
-        <code><?= __FILE__ ?></code>
-    </p>
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+use app\components\TDashBox;
+use app\modules\pms\models\Client;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
+use miloschuman\highcharts\Highcharts;
+use yii\helpers\Url;
+
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Dashboard')
+];
+?>
+
+
+<div class="wrapper">
+	<!--state overview start-->
+	<div class="panel">
+		<div class="panel-body">
+<?php
+echo TDashBox::widget([
+    'items' => [
+        [
+            'url' => Url::toRoute([
+                '/pms/client/index'
+            ]),
+            
+            'data' => Client::find()->count(),
+            'header' => Client::label(2)
+        ],
+        [
+            'url' => Url::toRoute([
+                '/pms/project/index'
+            ]),
+            
+            'data' => Project::find()->count(),
+            'header' => Project::label(2)
+        ],
+        [
+            'url' => Url::toRoute([
+                '/pms/task/index'
+            ]),
+            
+            'data' => Task::find()->count(),
+            'header' => Task::label(2)
+        ]
+    ]
+]);
+?>
+	</div>
+	</div>
+
+	<div class="panel">
+		<div class="panel-body">
+			Welcome <strong>
+                    <?php echo Yii::$app->user->identity->full_name; ?>
+							</strong>
+
+
+		</div>
+	</div>
+
+	<div class="panel">
+
+		<div class="panel-body">
+			<div class="panel-heading">
+				<span class="tools pull-right"> </span>
+			</div>
+<?php
+$data = Project::monthly();
+echo Highcharts::widget([
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
+        
+        'title' => [
+            'text' => 'Monthly '
+        ],
+        'chart' => [
+            'type' => 'spline'
+        ],
+        'xAxis' => [
+            'categories' => array_keys($data)
+        ],
+        'yAxis' => [
+            'title' => [
+                'text' => 'Count'
+            ]
+        ],
+        'series' => [
+            [
+                'name' => 'Projects',
+                'data' => array_values($data)
+            ]
+        
+        ]
+    ]
+]);
+?>
+	
+		</div>
+
+	</div>
+	<div class="clearfix"></div>
+
+	<div class="panel">
+		<div class="panel-body">
+<?php
+$searchModel = new \app\modules\pms\models\search\Task();
+$q = Yii::$app->request->queryParams;
+$q['Task[assign_to_id]'] = Yii::$app->user->id;
+$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+// $dataProvider->pagination->pageSize = 5;
+?>
+<?php
+
+echo $this->render('/task/_grid', [
+    'dataProvider' => $dataProvider,
+    'searchModel' => $searchModel
+]);
+
+?>
+
+
+
+	</div>
+
+	</div>
+
 </div>
+

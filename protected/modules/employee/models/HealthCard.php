@@ -13,7 +13,7 @@
  * @property string $expiring_on
  * @property string $created_on
  * @property integer $employee_id
- * @property integer $create_user_id === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property User $createUser
  * @property Profile $employee
  */
@@ -55,8 +55,8 @@ class HealthCard extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->create_user_id)) {
-                $this->create_user_id = Yii::$app->user->id;
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
             }
         } else {}
         return parent::beforeValidate();
@@ -88,14 +88,14 @@ class HealthCard extends \app\components\TActiveRecord
             [
                 [
                     'employee_id',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'required'
             ],
             [
                 [
                     'employee_id',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'integer'
             ],
@@ -109,13 +109,13 @@ class HealthCard extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'exist',
                 'skipOnError' => true,
                 'targetClass' => User::className(),
                 'targetAttribute' => [
-                    'create_user_id' => 'id'
+                    'created_by_id' => 'id'
                 ]
             ],
             [
@@ -152,7 +152,7 @@ class HealthCard extends \app\components\TActiveRecord
             'expiring_on' => Yii::t('app', 'Expiring On'),
             'created_on' => Yii::t('app', 'Created On'),
             'employee_id' => Yii::t('app', 'Employee'),
-            'create_user_id' => Yii::t('app', 'Create User')
+            'created_by_id' => Yii::t('app', 'Create User')
         ];
     }
 
@@ -163,7 +163,7 @@ class HealthCard extends \app\components\TActiveRecord
     public function getCreateUser()
     {
         return $this->hasOne(User::className(), [
-            'id' => 'create_user_id'
+            'id' => 'created_by_id'
         ]);
     }
 
@@ -193,7 +193,7 @@ class HealthCard extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
-        $relations['create_user_id'] = [
+        $relations['created_by_id'] = [
             'createUser',
             'User',
             'id'
@@ -243,7 +243,7 @@ class HealthCard extends \app\components\TActiveRecord
         $json['expiring_on'] = $this->expiring_on;
         $json['created_on'] = $this->created_on;
         $json['employee_id'] = $this->employee_id;
-        $json['create_user_id'] = $this->create_user_id;
+        $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createUser
             $list = $this->createUser;
@@ -301,7 +301,7 @@ class HealthCard extends \app\components\TActiveRecord
             $model->company = $faker->text(10);
             $model->expiring_on = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->employee_id = 1;
-            $model->create_user_id = 1;
+            $model->created_by_id = 1;
             $model->save();
         }
     }

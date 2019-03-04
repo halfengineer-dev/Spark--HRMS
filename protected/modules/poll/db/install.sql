@@ -5,6 +5,24 @@ SET SQL_QUOTE_SHOW_CREATE = 1;
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 
+
+-- -------------------------------------------
+-- TABLE `tbl_poll_type`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_poll_type`;
+CREATE TABLE IF NOT EXISTS `tbl_poll_type` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `state_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  KEY `fk_poll_type_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_poll_type_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+
 -- -------------------------------------------
 -- TABLE `tbl_poll_post`
 -- -------------------------------------------
@@ -19,11 +37,13 @@ CREATE TABLE IF NOT EXISTS `tbl_poll_post` (
   `option_5` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
-  `create_time` datetime NOT NULL,
-  `create_user_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk1_poll_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk1_poll_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`)
+  KEY `fk_poll_type_id` (`type_id`),
+  CONSTRAINT `fk_poll_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_poll_type` (`id`),  
+  KEY `fk_poll_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_poll_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -35,14 +55,14 @@ CREATE TABLE IF NOT EXISTS `tbl_poll_response` (
   `answer` int(11) NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
-  `create_time` datetime NOT NULL,
+  `created_on` datetime NOT NULL,
   `question_id` int(11) NOT NULL,
-  `create_user_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk1_poll_response_question_id` (`question_id`),
-  KEY `fk1_poll_response_create_user_id` (`create_user_id`),
-  CONSTRAINT `fk1_poll_response_create_user_id` FOREIGN KEY (`create_user_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk1_poll_response_question_id` FOREIGN KEY (`question_id`) REFERENCES `tbl_poll_post` (`id`)
+  KEY `fk_poll_response_question_id` (`question_id`),
+  KEY `fk_poll_response_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_poll_response_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_poll_response_question_id` FOREIGN KEY (`question_id`) REFERENCES `tbl_poll_post` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 

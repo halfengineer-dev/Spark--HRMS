@@ -22,6 +22,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
   </div>
 			
 		</div>
+		
+		<div class="content-section clearfix panel">
+
+		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
+		
 		<div class="panel panel-margin">
 			<div class="panel-body">
 				<div class="content-section clearfix">
