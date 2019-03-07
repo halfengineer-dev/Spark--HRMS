@@ -120,4 +120,7 @@ $config['modules']['inventory'] = [
 $config['modules']['finance'] = [
     'class' => 'app\modules\finance\Module'
 ];
+$config['modules']['review'] = [
+    'class' => 'app\modules\review\Module'
+];
 return $config;

@@ -216,12 +216,12 @@ class Client extends \app\components\TActiveRecord
                 ],
                 'email'
             ],
-            [
+            /* [
                 [
                     'company_name'
                 ],
                 'app\components\TNameValidator'
-            ],
+            ], */
             [
                 [
                     'state_id'

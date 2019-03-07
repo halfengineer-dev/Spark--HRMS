@@ -360,7 +360,7 @@ class Feed extends \app\components\TActiveRecord
         $model->model_id = $obj->id;
         $model->content = $content;
         if ($obj->hasAttribute('project_id')) {
-            $model->project_id = $data->project_id;
+            $model->project_id = $obj->project_id;
         }
         if ($obj instanceof Project) {
             $model->project_id = $obj->id;

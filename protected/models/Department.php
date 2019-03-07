@@ -325,8 +325,8 @@ class Department extends \app\components\TActiveRecord
         foreach ($data as $item) {
             $model = new self();
             
-            $model->title = $data['title'];
-            $model->email = $data['email'];
+            $model->title = $item['title'];
+            $model->email = $item['email'];
             $model->state_id = self::STATE_ACTIVE;
             $model->manager_id = 1;
             $model->save();

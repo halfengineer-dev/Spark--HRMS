@@ -195,8 +195,11 @@ $config['modules']['shadow'] = [
 $config['modules']['comment'] = [
     'class' => 'app\modules\comment\Module'
 ];
-$config['modules']['quote'] = [
-    'class' => 'app\modules\quote\Module'
+$config['modules']['hris'] = [
+    'class' => 'app\modules\hris\Module'
+];
+$config['modules']['review'] = [
+    'class' => 'app\modules\review\Module'
 ];
 $config['modules']['notification'] = [
     'class' => 'app\modules\notification\Module',

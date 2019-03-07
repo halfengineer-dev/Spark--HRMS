@@ -7,13 +7,12 @@
 
 namespace app\base;
 
+use app\models\UserRole;
 use app\modules\pms\models\Platform;
 use app\modules\pms\models\ProjectType;
 use app\modules\pms\models\TaskType;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
-use app\modules\rbac\rules\UserRule;
-use app\models\UserRole;
 
 
 

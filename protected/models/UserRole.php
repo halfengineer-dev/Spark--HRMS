@@ -158,8 +158,8 @@ class UserRole extends \app\components\TActiveRecord
         foreach ($data as $item) {
             $model = new self();
             
-            $model->title = $data['title'];
-            $model->rank_id = $data['rank_id'];
+            $model->title = $item['title'];
+            $model->rank_id = $item['rank_id'];
             $model->save();
         }
     }

@@ -295,15 +295,16 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_status` (
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_pms_team`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_team` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `project_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `role_id` int(11) DEFAULT NULL,
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
-  PRIMARY KEY (`project_id`,`user_id`),
+  PRIMARY KEY (`id`),
   KEY `fk_pms_team_project` (`project_id`),
-  KEY `fk_pms_team_user` (`created_by_id`),
-  CONSTRAINT `fk_pms_team_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  KEY `fk_pms_team_user` (`user_id`),
+  CONSTRAINT `fk_pms_team_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_pms_team_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`) 
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
@@ -451,6 +452,26 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_skill_project` (
   CONSTRAINT `fk_pms_project_skill_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+
+-- -------------------------------------------
+-- TABLE `tbl_pms_project_report`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_pms_project_report`;
+CREATE TABLE IF NOT EXISTS `tbl_pms_project_report` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `summary` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `content` text COLLATE utf8_unicode_ci,
+  `learnings` text COLLATE utf8_unicode_ci,
+  `project_id` int(11) NOT NULL,  
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  KEY `fk_pms_project_report_project` (`project_id`),
+  KEY `fk_pms_project_report_create_user` (`created_by_id`),
+  CONSTRAINT `fk_pms_project_report_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_pms_project_report_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;

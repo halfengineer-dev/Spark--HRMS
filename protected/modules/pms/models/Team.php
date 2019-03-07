@@ -7,58 +7,45 @@
 /**
  * This is the model class for table "tbl_pms_team".
  *
+ * @property integer $id
  * @property integer $project_id
  * @property integer $user_id
  * @property integer $role_id
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property Project $project
- * @property User $createdBy
+ * @property User $user
  */
 namespace app\modules\pms\models;
 
-use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Team extends \app\components\TActiveRecord
 {
 
     public function __toString()
     {
-        return (string) $this->user_id;
+        return (string) $this->project_id;
     }
 
     public static function getProjectOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     public static function getUserOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getUser()
-    {
-        $list = self::getUserOptions();
-        return isset($list[$this->user_id]) ? $list[$this->user_id] : 'Not Defined';
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public static function getRoleOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Manager",
+            "Developer",
+            "QA"
         ];
     }
 
@@ -125,17 +112,6 @@ class Team extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'project_id',
-                    'user_id'
-                ],
-                'unique',
-                'targetAttribute' => [
-                    'project_id',
-                    'user_id'
-                ]
-            ],
-            [
-                [
                     'project_id'
                 ],
                 'exist',
@@ -147,13 +123,13 @@ class Team extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_by_id'
+                    'user_id'
                 ],
                 'exist',
                 'skipOnError' => true,
                 'targetClass' => User::className(),
                 'targetAttribute' => [
-                    'created_by_id' => 'id'
+                    'user_id' => 'id'
                 ]
             ]
         ];
@@ -166,6 +142,7 @@ class Team extends \app\components\TActiveRecord
     public function attributeLabels()
     {
         return [
+            'id' => Yii::t('app', 'ID'),
             'project_id' => Yii::t('app', 'Project'),
             'user_id' => Yii::t('app', 'User'),
             'role_id' => Yii::t('app', 'Role'),
@@ -189,10 +166,10 @@ class Team extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getCreatedBy()
+    public function getUser()
     {
         return $this->hasOne(User::className(), [
-            'id' => 'created_by_id'
+            'id' => 'user_id'
         ]);
     }
 
@@ -216,21 +193,12 @@ class Team extends \app\components\TActiveRecord
             'Project',
             'id'
         ];
-        $relations['created_by_id'] = [
-            'createdBy',
+        $relations['user_id'] = [
+            'user',
             'User',
             'id'
         ];
         return $relations;
-    }
-
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
     }
 
     public function beforeDelete()
@@ -255,6 +223,7 @@ class Team extends \app\components\TActiveRecord
     public function asJson($with_relations = false)
     {
         $json = [];
+        $json['id'] = $this->id;
         $json['project_id'] = $this->project_id;
         $json['user_id'] = $this->user_id;
         $json['role_id'] = $this->role_id;
@@ -271,43 +240,27 @@ class Team extends \app\components\TActiveRecord
                 }
                 $json['project'] = $relationData;
             } else {
-                $json['Project'] = $list;
+                $json['project'] = $list;
             }
-            // createdBy
-            $list = $this->createdBy;
+            // user
+            $list = $this->user;
             
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
                     $relationData[] = $item->asJson();
                 }
-                $json['createdBy'] = $relationData;
+                $json['user'] = $relationData;
             } else {
-                $json['CreatedBy'] = $list;
+                $json['user'] = $list;
             }
         }
         return $json;
     }
-    public static function myProjects()
-    {
-        $pid = [];
-        $ids = Team::find()->joinWith('project as p')
-        
-        ->select ('p.id')
-        ->where([
-            'user_id' => \Yii::$app->user->id
-        ])->all();
-        
-        if (! empty($ids)) {
-            foreach ($ids as $id) {
-                $pid[] = $id->project_id;
-            }
-        }
-        return $pid;
-    }
+
     public function getControllerID()
     {
-        return '/pms/' . parent::getControllerID() ;
+        return '/pms/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -320,6 +273,22 @@ class Team extends \app\components\TActiveRecord
             $model->project_id = 1;
             $model->user_id = 1;
             $model->role_id = 1;
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
             $model->save();
         }
     }

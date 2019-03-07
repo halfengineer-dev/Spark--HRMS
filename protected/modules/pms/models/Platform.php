@@ -74,9 +74,9 @@ class Platform extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Developement",
+            "IT",
+            "Non-IT"
         ];
     }
 
@@ -93,7 +93,7 @@ class Platform extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();

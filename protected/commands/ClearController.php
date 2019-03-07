@@ -27,6 +27,9 @@ class ClearController extends Controller
         $this->actionRuntime();
         $this->actionAsset();
     }
+    /**
+     * Add default data
+     */
     public function actionDefault()
     {
         TDefaultData::data();

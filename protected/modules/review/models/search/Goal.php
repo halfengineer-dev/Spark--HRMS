@@ -1,0 +1,84 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+namespace app\modules\review\models\search;
+
+use app\modules\review\models\Goal as GoalModel;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+
+/**
+ * Goal represents the model behind the search form about `app\modules\review\models\Goal`.
+ */
+class Goal extends GoalModel
+{
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['id', 'final_rating', 'state_id', 'type_id', 'manager_id', 'user_id', 'created_by_id'], 'integer'],
+            [['title', 'start_date', 'end_date', 'primary_targets', 'secondary_targets', 'other_targets', 'comments', 'created_on'], 'safe'],
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+    public function beforeValidate(){
+            return true;
+    }
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = GoalModel::find();
+
+		        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+						'defaultOrder' => [
+								'id' => SORT_DESC
+						]
+				]
+        ]);
+
+        if (!($this->load($params) && $this->validate())) {
+            return $dataProvider;
+        }
+
+        $query->andFilterWhere([
+            'final_rating' => $this->final_rating,
+            'state_id' => $this->state_id,
+            'type_id' => $this->type_id,
+            'manager_id' => $this->manager_id,
+            'user_id' => $this->user_id,
+            'created_by_id' => $this->created_by_id,
+        ]);
+
+        $query->andFilterWhere(['like', 'id', $this->id])
+            ->andFilterWhere(['like', 'title', $this->title])
+            ->andFilterWhere(['like', 'start_date', $this->start_date])
+            ->andFilterWhere(['like', 'end_date', $this->end_date])
+            ->andFilterWhere(['like', 'primary_targets', $this->primary_targets])
+            ->andFilterWhere(['like', 'secondary_targets', $this->secondary_targets])
+            ->andFilterWhere(['like', 'other_targets', $this->other_targets])
+            ->andFilterWhere(['like', 'comments', $this->comments])
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+
+        return $dataProvider;
+    }
+}

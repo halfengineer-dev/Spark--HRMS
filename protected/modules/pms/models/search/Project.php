@@ -88,13 +88,13 @@ class Project extends ProjectModel
             ->joinWith('type as ty');
         
         if (! User::isAdmin()) {
-            $query->andFilterWhere([
+            $query->andWhere([
                 'in',
                 't.id',
-                Team::my()
+                Team::myProjects()
             ]);
         }
-        
+        //echo $query->createCommand()->rawSql;
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -116,7 +116,7 @@ class Project extends ProjectModel
             'old_project_id' => $this->old_project_id,
             'state_id' => $this->state_id,
             'company_id' => $this->company_id,
-            //'progress_id' => $this->progress_id,
+            // 'progress_id' => $this->progress_id,
             'manager_id' => $this->manager_id,
             'created_by_id' => $this->created_by_id
         ]);
@@ -183,6 +183,8 @@ class Project extends ProjectModel
             'created_on',
             $this->created_on
         ]);
+        
+        
         
         return $dataProvider;
     }

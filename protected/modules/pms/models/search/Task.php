@@ -86,8 +86,8 @@ class Task extends TaskModel
         if (! User::isAdmin()) {
             $query->andWhere([
                 'in',
-                't.project_id',
-                $this->isUserInTeam()
+                'assign_to_id',
+                \Yii::$app->user->id
             ]);
         }
         if (empty($this->state_id)) {

@@ -17,6 +17,7 @@ use app\modules\pms\models\ProjectType;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Project as ProjectSearch;
+use app\modules\pms\models\search\Task as TaskSearch;
 use Yii;
 use yii2fullcalendar\models\Event;
 use yii\data\ActiveDataProvider;
@@ -66,7 +67,8 @@ class ProjectController extends TController
                             // 'delete',
                             'ajax',
                             'mass',
-                            'calendar'
+                            'calendar',
+                            'tasks'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -186,6 +188,35 @@ class ProjectController extends TController
         return $this->render('view', [
             'model' => $model
         ]);
+    }
+
+    /**
+     * Displays a single Project tasks.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionTasks($id, $title = null)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        
+        $searchModel = new TaskSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andFilterWhere([
+            'project_id' => $model->id
+        ]);
+        $this->updateMenuItems();
+        return $this->render('/task/index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+        
+        /*
+         * return $this->render('tasks', [
+         * 'model' => $model
+         * ]);
+         */
     }
 
     /**
@@ -404,7 +435,9 @@ class ProjectController extends TController
                     $this->menu['calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',
                         'title' => Yii::t('app', 'Calendar'),
-                        'url' => ['calendar']
+                        'url' => [
+                            'calendar'
+                        ]
                         // 'visible' => User::isAdmin ()
                     ];
                     $this->menu['clear'] = [
@@ -450,7 +483,7 @@ class ProjectController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-
+                        
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),

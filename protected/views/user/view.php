@@ -109,18 +109,14 @@ echo \app\components\PageHeader::widget([
 			<div class=" panel-body ">
 <?php
 $this->context->startPanel();
+
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 if (User::isAdmin()) {
-    $this->context->addPanel('EmailAccounts', 'emailAccounts', 'EmailAccount', $model);
-    $this->context->addPanel('EmailAccountRules', 'emailAccountRules', 'EmailAccountRule', $model);
     $this->context->addPanel('Pages', 'pages', 'Page', $model);
-    $this->context->addPanel('Rules', 'rules', 'Rule', $model);
-    $this->context->addPanel('Companies', 'companies', 'Company', $model);
 }
 $this->context->addPanel('Projects', 'Projects', 'Project', $model);
-$this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model);
-
+$this->context->addPanel('Tasks', 'tasks', 'Task', $model);
 $this->context->addPanel('LoginHistories', 'loginHistories', 'LoginHistory', $model);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->addPanel('Comments', 'comments', 'Comment', $model);
 $this->context->endPanel();
 ?>

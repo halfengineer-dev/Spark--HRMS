@@ -46,16 +46,11 @@
  */
 namespace app\models;
 
-use Codeception\Util\Template;
 use app\modules\company\models\Company;
 use app\modules\emailreader\helpers\RuleActionHelper;
-use app\modules\emailreader\models\EmailAccount;
-use app\modules\emailreader\models\EmailAccountRule;
-use app\modules\emailreader\models\Rule;
-use app\modules\help\models\Feedback;
 use app\modules\massemailer\helpers\EmailImportHelper;
-use app\modules\massemailer\models\Campaign;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
 use Yii;
 use yii\web\NotFoundHttpException;
 
@@ -117,7 +112,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function __toString()
     {
-        return (string) $this->full_name;
+        return (string) $this->full_name ;//. '[' . $this->department . ']';
     }
 
     public static function getStateOptions()
@@ -233,28 +228,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getEmailAccounts()
-    {
-        return $this->hasMany(EmailAccount::class, [
-            'created_by_id' => 'id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getEmailAccountRules()
-    {
-        return $this->hasMany(EmailAccountRule::class, [
-            'created_by_id' => 'id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
     public function getLoginHistories()
     {
         return $this->hasMany(LoginHistory::class, [
@@ -273,25 +246,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getRules()
+    public function getDepartments()
     {
-        return $this->hasMany(Rule::class, [
-            'created_by_id' => 'id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getTemplates()
-    {
-        return $this->hasMany(Template::class, [
-            'created_by_id' => 'id'
+        return $this->hasMany(Department::className(), [
+            'manager_id' => 'id'
         ]);
     }
 
@@ -302,19 +260,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-
-    public function getFeedbacks()
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTasks()
     {
-        return $this->hasMany(Feedback::class, [
-            'created_by_id' => 'id'
-        ]);
-    }
-
-
-    public function getCompanies()
-    {
-        return $this->hasMany(Company::class, [
-            'created_by_id' => 'id'
+        return $this->hasMany(Task::className(), [
+            'assign_to_id' => 'id'
         ]);
     }
 
@@ -332,25 +285,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'id'
         ];
         $relations['created_by_id'] = [
-            'Projects',
+            'projects',
             'Project',
             'id'
         ];
-        $relations['created_by_id'] = [
-            'Interviews',
-            'Interview',
+        $relations['assigned_to_id'] = [
+            'tasks',
+            'Task',
             'id'
         ];
-        $relations['created_by_id'] = [
-            'Feedbacks',
-            'Feedback',
-            'id'
-        ];
-        $relations['created_by_id'] = [
-            'OfferLetters',
-            'OfferLetter',
-            'id'
-        ];
+        
         return $relations;
     }
 
@@ -377,22 +321,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function beforeDelete()
     {
-        Template::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
         LoginHistory::deleteRelatedAll([
             'user_id' => $this->id
         ]);
-        EmailAccount::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Campaign::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Rule::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
-        Project::deleteRelatedAll([
+        Department::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
         \app\modules\massemailer\Module::beforeDelete($this->id);
@@ -634,7 +566,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $json['zipcode'] = $this->zipcode;
         $json['language'] = $this->language;
         if (isset($this->profile_file))
-            $json['profile_file'] = \Yii::$app->createAbsoluteUrl('user/download', array(
+            $json['profile_file'] = \Yii::$app->createAbsoluteUrl('file/files', array(
                 'file' => $this->profile_file
             ));
         $json['tos'] = $this->tos;

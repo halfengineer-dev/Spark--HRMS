@@ -1,16 +1,12 @@
 <?php
-namespace app\modules\pms\commands;
+namespace app\modules\finance\commands;
 
-
+use app\modules\finance\models\Currency;
 use yii\base\Exception;
 use yii\console\Controller;
-use app\models\EmailQueue;
-use app\modules\pms\models\Currency;
 
 class CurrencyController extends Controller
 {
-
-    const MAX_ATTEMPTS = 5;
 
     public function actionSync($reset = false)
     {

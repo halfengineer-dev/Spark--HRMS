@@ -17,6 +17,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\VarDumper;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -121,15 +122,17 @@ class TaskController extends TController
         $model->state_id = Task::STATE_ASSIGNED;
         $model->start_date = date('Y-m-d H:i:s');
         $model->end_date = date('Y-m-d', strtotime("+1 day"));
-        $model->estimated_time = 30;
+        $model->platform_id = 1;
+        $model->type_id  = 1;
+        $model->project_id = 5;
         
         if (is_numeric($id)) {
-            $user = Project::findOne($id);
-            if ($user == null) {
+            $project = Project::findOne($id);
+            if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             
-            $model->project_id = $id;
+            $model->project_id = $project->id;
         }
         
         $model->checkRelatedData([

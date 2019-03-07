@@ -93,7 +93,7 @@ class Type extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -344,7 +344,7 @@ class Type extends \app\components\TActiveRecord
             
             $model->title = $item['title'];
             $model->state_id = self::STATE_ACTIVE;
-            $model->type_id = 0;
+           // $model->type_id = 0;
             $model->save();
         }
     }

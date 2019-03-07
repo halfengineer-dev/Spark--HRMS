@@ -47,9 +47,7 @@ CREATE TABLE IF NOT EXISTS `tbl_feed` (
   `created_by_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_feed_created_by_id` (`created_by_id`),
-  KEY `fk_feed_project_id` (`project_id`),
-  CONSTRAINT `fk_feed_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_feed_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_project` (`id`)
+  CONSTRAINT `fk_feed_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
