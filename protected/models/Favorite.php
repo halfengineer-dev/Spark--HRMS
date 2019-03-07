@@ -97,7 +97,8 @@ public static function getProjectOptions()
 		if($this->isNewRecord)
 		{
 				if ( empty( $this->created_on )){ $this->created_on = date( 'Y-m-d H:i:s');}
-				if ( empty( $this->created_by_id )){ $this->created_by_id = Yii::$app->user->id;}
+				if ( empty( $this->created_by_id )){ $this->created_by_id = self::getCurrentUser();
+            }
 			}else{
 					}
 		return parent::beforeValidate();
@@ -235,17 +236,20 @@ public static function getProjectOptions()
         	$model->save();
         }
 	}
-    public static function addData($count = 1)
+    public static function addData($data)
     {
     	if (self::find()->count() != 0)
             return;
         foreach( $data as $item) {
             $model = new self();
             
-						$model->project_id = 1;
-			$model->model_type = $faker->text(10);
-			$model->model_id = 1;
-			$model->state_id = self::STATE_ACTIVE;
+                    
+                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:1;
+                                       
+                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->text(10);
+                                       
+                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:1;
+                   			$model->state_id = self::STATE_ACTIVE;
         	$model->save();
         }
 	}	

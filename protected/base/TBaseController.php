@@ -127,7 +127,10 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Poll'), '//poll/type/index', 'tumblr-square', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Pages'), '//page/index', 'tasks', User::isManager())
+                self::addMenu(Yii::t('app', 'Award'), '//employee/award-type/index', 'king', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Expense'), '//finance/expense/type', 'briefcase', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Income'), '//finance/income/type', 'briefcase', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'tasks', User::isManager())
             
             ])
         
@@ -183,9 +186,9 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Income'), '//finance/income', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Expense'), '//finance/expense', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Currencies'), '//finance/currency', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Home'), '//inventory', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Types'), '//inventory/type', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Items'), '//inventory/item', 'lock', User::isAdmin())
+                self::addMenu(\Yii::t('app', 'Inventory'), '//inventory', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
             ]);
         }
         if (yii::$app->hasModule('training'))
@@ -196,18 +199,14 @@ abstract class TBaseController extends Controller
             $this->nav_left[] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
             $this->nav_left[] = \app\modules\help\Module::subNav();
-        /*
-         * if (yii::$app->hasModule('rbac'))
-         * $this->nav_left[] = \app\modules\rbac\Module::subNav();
-         */
+        
         if (User::isAdmin()) {
             if (yii::$app->hasModule('massemailer'))
                 $this->nav_left[] = \app\modules\massemailer\Module::subNav();
             if (yii::$app->hasModule('emailreader'))
                 $this->nav_left[] = \app\modules\emailreader\Module::subNav();
-            
-            if (yii::$app->hasModule('gitlab'))
-                $this->nav_left[] = \app\modules\gitlab\Module::subNav();
+            if (yii::$app->hasModule('rbac'))
+                $this->nav_left[] = \app\modules\rbac\Module::subNav();
         }
         
         return $this->nav_left;

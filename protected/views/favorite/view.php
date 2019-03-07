@@ -5,7 +5,7 @@ use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\models\Favorite */
 
-/*$this->title =  $model->label() .' : ' . $model->id; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', ''), 'url' => ['/']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Favorites'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
