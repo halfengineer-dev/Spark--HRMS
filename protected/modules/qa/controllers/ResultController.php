@@ -5,16 +5,17 @@
  */
 namespace app\modules\qa\controllers;
 
-use Yii;
-use app\modules\qa\models\Result;
-use app\modules\qa\models\search\Result as ResultSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\models\User;
+use app\modules\qa\models\Result;
+use app\modules\qa\models\TestCase;
+use app\modules\qa\models\search\Result as ResultSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
 /**
  * ResultController implements the CRUD actions for Result model.
  */

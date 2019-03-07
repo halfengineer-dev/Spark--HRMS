@@ -91,7 +91,7 @@ class TestCaseType extends \app\components\TActiveRecord
     {
         if ($this->isNewRecord) {
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
@@ -295,7 +295,7 @@ class TestCaseType extends \app\components\TActiveRecord
                 }
                 $json['testCases'] = $relationData;
             } else {
-                $json['TestCases'] = $list;
+                $json['testCases'] = $list;
             }
             // createdBy
             $list = $this->createdBy;
@@ -307,27 +307,15 @@ class TestCaseType extends \app\components\TActiveRecord
                 }
                 $json['createdBy'] = $relationData;
             } else {
-                $json['CreatedBy'] = $list;
+                $json['createdBy'] = $list;
             }
         }
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/qa/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/qa/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -339,8 +327,25 @@ class TestCaseType extends \app\components\TActiveRecord
             
             $model->title = $faker->text(10);
             $model->description = $faker->text;
-            $model->state_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
             $model->type_id = 0;
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->state_id = self::STATE_ACTIVE;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
             $model->save();
         }
     }

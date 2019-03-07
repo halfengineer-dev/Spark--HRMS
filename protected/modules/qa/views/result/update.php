@@ -4,9 +4,7 @@
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Result */
 
-/* $this->title = Yii::t('app', 'Update {modelClass}: ', [
-    'modelClass' => 'Result',
-]) . ' ' . $model->id; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qas'), 'url' => ['/qa']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Results'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');

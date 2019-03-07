@@ -12,8 +12,10 @@ use app\components\TController;
  */
 class DefaultController extends TController
 {
+
     /**
      * Renders the index view for the module
+     *
      * @return string
      */
     public function actionIndex()

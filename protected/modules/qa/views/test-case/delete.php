@@ -7,7 +7,7 @@ use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\TestCase */
 
-/*$this->title =  $model->label() .' : ' . $model->title; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qas'), 'url' => ['/qa']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Test Cases'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>

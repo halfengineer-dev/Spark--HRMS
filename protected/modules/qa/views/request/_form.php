@@ -83,7 +83,8 @@ echo $form->errorSummary($model);
 	 				'options' => [ 'class' => 'form-control' ],
 	 				'clientOptions' =>
 	 				[
-			//'minDate' => 0,
+			'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
 	 		
 
@@ -94,7 +95,8 @@ echo $form->errorSummary($model);
 	 				'options' => [ 'class' => 'form-control' ],
 	 				'clientOptions' =>
 	 				[
-			//'minDate' => 0,
+			'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
 	 		
 
@@ -105,7 +107,8 @@ echo $form->errorSummary($model);
 	 				'options' => [ 'class' => 'form-control' ],
 	 				'clientOptions' =>
 	 				[
-			//'minDate' => 0,
+			'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
 	 		
 

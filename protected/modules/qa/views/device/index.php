@@ -7,7 +7,7 @@ use yii\grid\GridView;
 /* @var $searchModel app\modules\qa\models\search\Device */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-/* $this->title = Yii::t('app', 'Index');*/
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qas'), 'url' => ['/qa']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Devices'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 
 <?=  \app\components\PageHeader::widget(); ?>
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+
   </div>
 			
 		</div>
