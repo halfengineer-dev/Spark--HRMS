@@ -41,7 +41,8 @@
 		"perminder-klair/yii2-dropzone" : "dev-master",
  "alexantr/yii2-elfinder": "^1.5",
         "alexantr/yii2-ckeditor": "^2.2",
-        "yiisoft/yii2-bootstrap4": "^2.0"
+        "yiisoft/yii2-bootstrap4": "^2.0",
+		"2amigos/yii2-arrayquery-component": "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",

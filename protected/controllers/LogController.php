@@ -113,9 +113,8 @@ class LogController extends TController
 
     public function actionCustomError()
     {
-        if (\Yii::$app->user->isGuest) {
-            $this->layout = "guest-out";
-        }
+        $this->layout = "guest-out";
+    
         $exception = Yii::$app->errorHandler->exception;
         
         if ($exception !== null && $exception->statusCode != 404) {

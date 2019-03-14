@@ -130,7 +130,7 @@ if (method_exists($this->context, 'renderNav')) {
             'layout' => 'inline',
             'id' => 'search-form',
             
-            'action' => Url::toRoute('resume/search'),
+            'action' => Url::toRoute('/site/search'),
             'method' => 'get'
         ]);
         ?>
@@ -160,15 +160,7 @@ if (method_exists($this->context, 'renderNav')) {
 							</a></li>
 							<li><a href="javascript:;"
 								class="btn btn-default dropdown-toggle" data-toggle="dropdown">
-					<?php
-    
-    echo Html::img([
-        '/user/download',
-        'profile_file' => Yii::$app->user->identity->profile_file
-    ], [
-        'height' => '50',
-        'width' => '50'
-    ])?>
+					
 
 
                                 <?php
