@@ -7,7 +7,7 @@ This project is replacement for ProMIS .
 
 1. Go to ***htdocs*** or ***html*** folder.
 2. Open your terminal by ***ctrl+alt+t*** , navigate to *htdocs* or *html* folder.
-3. Type ***bash scripts/setup.sh  in terminal. Wait till installation complete.
+3. Type ***bash scripts/setup.sh***  in terminal. Wait till installation complete.
 4. Change you folder permission. Then checkout dev branch by ***git checkout dev***
 5. Again type ***bash ./scripts/clone-submodules.sh*** 
 
