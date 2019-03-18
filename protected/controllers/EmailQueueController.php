@@ -14,10 +14,10 @@ use app\models\search\EmailQueue as EmailQueueSearch;
 use app\modules\massemailer\models\CampaignEmail;
 use app\modules\massemailer\models\Unsubscribe;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * EmailQueueController implements the CRUD actions for EmailQueue model.
@@ -326,9 +326,9 @@ class EmailQueueController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-           
+            
             case 'index':
-                 {
+                {
                     $this->menu['clear'] = array(
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

@@ -9,7 +9,7 @@ namespace app\controllers;
 use app\base\TDefaultData;
 use app\components\TController;
 use app\models\User;
-use yii\filters\AccessControl;
+use app\components\filters\AccessControl;
 
 class DashboardController extends TController
 {

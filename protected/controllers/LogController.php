@@ -6,17 +6,16 @@
  */
 namespace app\controllers;
 
+use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\Log;
 use app\models\User;
 use app\models\search\Log as LogSearch;
+use app\modules\seo\models\Redirect;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\TController;
-use app\modules\seo\models\Redirect;
-use yii\helpers\StringHelper;
 
 /**
  * LogController implements the CRUD actions for Log model.
@@ -53,9 +52,9 @@ class LogController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
-                        ],
+                    ],
                     [
                         'actions' => [
                             'custom-error',
@@ -114,7 +113,7 @@ class LogController extends TController
     public function actionCustomError()
     {
         $this->layout = "guest-out";
-    
+        
         $exception = Yii::$app->errorHandler->exception;
         
         if ($exception !== null && $exception->statusCode != 404) {

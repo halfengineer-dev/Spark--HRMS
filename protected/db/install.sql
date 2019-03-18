@@ -219,7 +219,7 @@ CREATE TABLE IF NOT EXISTS `tbl_department` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(32) COLLATE utf8_unicode_ci NOT NULL,
   `email` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',  
+  `state_id` int(11) NOT NULL DEFAULT '1',  
   `manager_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
@@ -235,7 +235,7 @@ CREATE TABLE IF NOT EXISTS `tbl_user_role` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `rank_id` int(11) DEFAULT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '1',
   `created_on` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;

@@ -12,10 +12,10 @@ use app\models\LoginHistory;
 use app\models\User;
 use app\models\search\LoginHistory as LoginHistorySearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * LoginHistoryController implements the CRUD actions for LoginHistory model.

@@ -11,10 +11,10 @@ use app\models\Feed;
 use app\models\User;
 use app\models\search\Feed as FeedSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * FeedController implements the CRUD actions for Feed model.

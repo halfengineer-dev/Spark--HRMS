@@ -60,6 +60,12 @@ $config = [
             'datetimeFormat' => 'php:Y-m-d h:i:s A',
             'dateFormat' => 'php:Y-m-d'
         ],
+        'authManager' => [
+            'class' => 'app\modules\rbac\components\AuthManager',
+            'roleModel' => 'app\models\UserRole',
+            'userModel' => 'app\models\User'
+        
+        ],
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
             
@@ -89,10 +95,10 @@ $config = [
             'theme' => [
                 'class' => 'app\components\AppTheme',
                 'name' => 'new'
-                // 'style'=>'green'
             ]
         ]
     ],
+    
     'params' => $params,
     
     'modules' => [
@@ -101,9 +107,9 @@ $config = [
         ],
         'sitemap' => [
             'class' => 'app\modules\sitemap\Module',
-            'models' => [ // your models
-                              // 'app\models\Post',
-                              // 'app\modules\blog\models\Post'
+            'models' => [
+                'app\modules\pms\models\Project',
+                'app\modules\pms\models\Task'
             ],
             
             'urls' => [

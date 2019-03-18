@@ -6,7 +6,6 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserRole */
 
-/* $this->title = Yii::t('app', 'Add');*/
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Roles'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>

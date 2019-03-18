@@ -19,7 +19,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'user-role-pjax-grid']); ?>
     <?php
     
-    echo TGridView::widget([
+echo TGridView::widget([
         'id' => 'user-role-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -38,12 +38,14 @@ use yii\widgets\Pjax;
             'title',
             'rank_id',
             [
-                'attribute' => 'count',
-                
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
-                    return $data->getUsers()->count();
+                    return $data->getStateBadge();
                 }
             ],
+            'created_on:datetime',
             
             [
                 'class' => 'app\components\TActionColumn',

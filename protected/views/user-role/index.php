@@ -7,7 +7,6 @@ use yii\grid\GridView;
 /* @var $searchModel app\models\search\UserRole */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-/* $this->title = Yii::t('app', 'Index');*/
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Roles'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>

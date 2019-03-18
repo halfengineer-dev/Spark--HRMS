@@ -15,82 +15,78 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
-
 /**
  * UserRoleController implements the CRUD actions for UserRole model.
  */
 class UserRoleController extends TController
 {
+  public function behaviors() {
+		return [
+				'access' => [
+						'class' => AccessControl::className (),
+						'ruleConfig' => [
+								'class' => AccessRule::className ()
+						],
+						'rules' => [
+								[
+										'actions' => [
+												'clear',
+												'delete',
+										],
+										'allow' => true,
+										'matchCallback' => function () {
+                                            return User::isAdmin();
+                                        }
+								],
+								[
+										'actions' => [
+												'index',
+												'add',
+												'view',
+												'update',
+												//'delete',
+												'ajax',
+												'mass'
+										],
+										'allow' => true,
+										'roles' => [
+												'@'
+										]
+								],
+								[
+										'actions' => [
 
-    public function behaviors()
-    {
-        return [
-            'access' => [
-                'class' => AccessControl::className(),
-                'ruleConfig' => [
-                    'class' => AccessRule::className()
-                ],
-                'rules' => [
-                    [
-                        'actions' => [
-                            'clear',
-                            'delete'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
-                            'index',
-                            'add',
-                            'view',
-                            'update',
-                            // 'delete',
-                            'ajax',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
-                    ]
-                ]
-            ]
-        ];
-    }
+												'view',
+										],
+										'allow' => true,
+										'roles' => [
+												'?',
+												'*'
+										]
+								]
+						]
+				]
+		];
+	}
+
 
     /**
      * Lists all UserRole models.
-     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new UserRoleSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+ 		$this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
         ]);
     }
 
     /**
      * Displays a single UserRole model.
-     *
      * @param integer $id
      * @return mixed
      */
@@ -98,88 +94,95 @@ class UserRoleController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', [
-            'model' => $model
-        ]);
+        return $this->render('view', ['model' => $model]);
+
     }
 
     /**
      * Creates a new UserRole model.
      * If creation is successful, the browser will be redirected to the 'view' page.
-     *
      * @return mixed
      */
-    public function actionAdd()
+    public function actionAdd(/* $id*/)
     {
         $model = new UserRole();
         $model->loadDefaultValues();
+        $model->state_id = UserRole::STATE_ACTIVE;
         
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
+       /* if (is_numeric($id)) {
+            $post = Post::findOne($id);
+            if ($post == null)
+            {
+              throw new NotFoundHttpException('The requested post does not exist.');
+            }
+            $model->id = $id;
+                
+        }*/
+        
+        $model->checkRelatedData([
+               ]);
+		$post = \yii::$app->request->post ();
+		if (\yii::$app->request->isAjax && $model->load ( $post )) {
+			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+			return TActiveForm::validate ( $model );
+		}
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-            'model' => $model
-        ]);
+                'model' => $model,
+            ]);
+
     }
 
     /**
      * Updates an existing UserRole model.
      * If update is successful, the browser will be redirected to the 'view' page.
-     *
      * @param integer $id
      * @return mixed
      */
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
+
+ 		$post = \yii::$app->request->post ();
+		if (\yii::$app->request->isAjax && $model->load ( $post )) {
+			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+			return TActiveForm::validate ( $model );
+		}
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model
-        ]);
+                'model' => $model,
+            ]);
+
     }
 
     /**
      * Deletes an existing UserRole model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
-     *
      * @param integer $id
      * @return mixed
      */
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
-        if (\yii::$app->request->post()) {
-            $model->delete();
-            return $this->redirect([
-                'index'
-            ]);
-        }
-        return $this->render('delete', [
-            'model' => $model
-        ]);
-    }
 
+		if(\yii::$app->request->post())
+		{
+			$model->delete();
+        	return $this->redirect(['index']);
+		}
+		return $this->render('delete', [
+                'model' => $model,
+            ]);
+    }
     /**
      * Truncate an existing UserRole model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
-     *
      * @param integer $id
      * @return mixed
      */
@@ -201,7 +204,6 @@ class UserRoleController extends TController
     /**
      * Finds the UserRole model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
-     *
      * @param integer $id
      * @return UserRole the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -209,17 +211,16 @@ class UserRoleController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = UserRole::findOne($id)) !== null) {
-            
-            if ($accessCheck && ! ($model->isAllowed()))
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
+			if ($accessCheck && ! ($model->isAllowed ()))
+				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-
-    protected function updateMenuItems($model = null)
+   protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
             
@@ -251,6 +252,9 @@ class UserRoleController extends TController
                         'url' => [
                             'clear'
                         ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete these items?"
+                        ],
                         'visible' => User::isAdmin()
                     ];
                 }
@@ -275,7 +279,7 @@ class UserRoleController extends TController
                     ];
                 }
                 break;
-            
+ 
             default:
             case 'view':
                 {
@@ -297,7 +301,7 @@ class UserRoleController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                        $this->menu['update'] = [
+                      $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')

@@ -1,7 +1,6 @@
 <?php
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -36,12 +35,15 @@ echo TGridView::widget([
             'title',
             'rank_id',
             [
-                'attribute' => 'count',
-                
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
-                return $data->getUsers()->count();
+                    return $data->getStateBadge();
                 }
-                ],
+            ],
+            'created_on:datetime',
+            
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

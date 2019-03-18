@@ -7,7 +7,6 @@ use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserRole */
 
-/*$this->title =  $model->label() .' : ' . $model->title; */
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Roles'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
@@ -34,6 +33,11 @@ $this->params['breadcrumbs'][] = (string)$model;
             'id',
             'title',
             'rank_id',
+            [
+			'attribute' => 'state_id',
+			'format'=>'raw',
+			'value' => $model->getStateBadge(),],
+            'created_on:datetime',
         ],
     ]) ?>
 
@@ -75,6 +79,7 @@ echo $form->errorSummary($model);
 <?php
 $this->context->startPanel();
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+	$this->context->addPanel('Users', 'users', 'User',$model /*,null,true*/);
 
 $this->context->endPanel();
 ?>

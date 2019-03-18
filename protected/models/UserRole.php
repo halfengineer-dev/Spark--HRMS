@@ -10,6 +10,8 @@
  * @property integer $id
  * @property string $title
  * @property integer $rank_id
+ * @property integer $state_id
+ * @property string $created_on
  */
 namespace app\models;
 
@@ -21,6 +23,73 @@ class UserRole extends \app\components\TActiveRecord
     public function __toString()
     {
         return (string) $this->title;
+    }
+
+    public static function getRankOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+    }
+
+    public function getRank()
+    {
+        $list = self::getRankOptions();
+        return isset($list[$this->rank_id]) ? $list[$this->rank_id] : 'Not Defined';
+    }
+
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+        } else {}
+        return parent::beforeValidate();
     }
 
     /**
@@ -47,9 +116,16 @@ class UserRole extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'rank_id'
+                    'rank_id',
+                    'state_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'created_on'
+                ],
+                'safe'
             ],
             [
                 [
@@ -63,6 +139,13 @@ class UserRole extends \app\components\TActiveRecord
                     'title'
                 ],
                 'trim'
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
             ]
         ];
     }
@@ -76,29 +159,25 @@ class UserRole extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
-            'rank_id' => Yii::t('app', 'Rank')
+            'rank_id' => Yii::t('app', 'Rank'),
+            'state_id' => Yii::t('app', 'State'),
+            'created_on' => Yii::t('app', 'Created On')
         ];
-    }
-
-    public function getUsers()
-    {
-        return $this->hasMany(User::class, [
-            'role_id' => 'id'
-        ]);
     }
 
     public static function getHasManyRelations()
     {
         $relations = [];
-        $relations['id'] = [
-            'users',
-            'User',
-            'role_id'
-        ];
-        $relations['id'] = [
+        
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
+        ];
+        $relations['users'] = [
+            'users',
+            'User',
+            'user_id'
         ];
         return $relations;
     }
@@ -134,6 +213,8 @@ class UserRole extends \app\components\TActiveRecord
         $json['id'] = $this->id;
         $json['title'] = $this->title;
         $json['rank_id'] = $this->rank_id;
+        $json['state_id'] = $this->state_id;
+        $json['created_on'] = $this->created_on;
         if ($with_relations) {}
         return $json;
     }
@@ -147,6 +228,7 @@ class UserRole extends \app\components\TActiveRecord
             
             $model->title = $faker->text(10);
             $model->rank_id = 1;
+            $model->state_id = $states[rand(0, count($states))];
             $model->save();
         }
     }
@@ -158,8 +240,10 @@ class UserRole extends \app\components\TActiveRecord
         foreach ($data as $item) {
             $model = new self();
             
-            $model->title = $item['title'];
-            $model->rank_id = $item['rank_id'];
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }
     }

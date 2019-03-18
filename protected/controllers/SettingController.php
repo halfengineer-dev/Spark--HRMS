@@ -11,11 +11,11 @@ use app\components\TController;
 use app\models\Setting;
 use app\models\User;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\helpers\Json;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * SettingController implements the CRUD actions for Setting model.

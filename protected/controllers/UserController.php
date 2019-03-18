@@ -13,12 +13,12 @@ use app\models\User;
 use app\models\search\User as UserSearch;
 use Exception;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UploadedFile;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * UserController implements the CRUD actions for User model.

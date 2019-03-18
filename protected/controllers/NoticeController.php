@@ -11,10 +11,10 @@ use app\models\Notice;
 use app\models\User;
 use app\models\search\Notice as NoticeSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * NoticeController implements the CRUD actions for Notice model.

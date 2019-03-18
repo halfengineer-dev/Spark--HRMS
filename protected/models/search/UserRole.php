@@ -21,8 +21,8 @@ class UserRole extends UserRoleModel
     public function rules()
     {
         return [
-            [['id', 'rank_id'], 'integer'],
-            [['title'], 'safe'],
+            [['id', 'rank_id', 'state_id'], 'integer'],
+            [['title', 'created_on'], 'safe'],
         ];
     }
 
@@ -63,10 +63,12 @@ class UserRole extends UserRoleModel
 
         $query->andFilterWhere([
             'rank_id' => $this->rank_id,
+            'state_id' => $this->state_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title]);
+            ->andFilterWhere(['like', 'title', $this->title])
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }

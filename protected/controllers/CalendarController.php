@@ -12,13 +12,13 @@ use app\models\Calendar;
 use app\models\User;
 use app\models\search\Calendar as CalendarSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\pms\models\Project;
 use yii2fullcalendar\models\Event;
 use app\modules\pms\models\Task;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * CalendarController implements the CRUD actions for Calendar model.
@@ -144,7 +144,7 @@ class CalendarController extends TController
             'state_id',
             [
                 Task::STATE_INPROGRESS,
-                Task::STATE_ASSIGNED,
+                Task::STATE_ASSIGNED
             ]
         ])->all();
         $events = [];

@@ -12,10 +12,10 @@ use app\models\Page;
 use app\models\User;
 use app\models\search\Page as PageSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * PageController implements the CRUD actions for Page model.

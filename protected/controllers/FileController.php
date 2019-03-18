@@ -15,11 +15,11 @@ use app\models\File;
 use app\models\User;
 use app\models\search\File as FileSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * FileController implements the CRUD actions for File model.
@@ -37,7 +37,9 @@ class FileController extends TController
                         [
                             'driver' => 'LocalFileSystem',
                             'path' => UPLOAD_PATH,
-                            'URL' => Url::to(['/file/files']),
+                            'URL' => Url::to([
+                                '/file/files'
+                            ]),
                             'mimeDetect' => 'internal',
                             'imgLib' => 'gd',
                             'debug' => true,
@@ -146,13 +148,11 @@ class FileController extends TController
 
     public function actionFiles($file)
     {
-        if ( strstr($file,'..'))
-        {
+        if (strstr($file, '..')) {
             throw new NotFoundHttpException(\Yii::t('app', "File not found"));
         }
-        $image_path = UPLOAD_PATH  . $file;
-        if (! file_exists($image_path))
-        {
+        $image_path = UPLOAD_PATH . $file;
+        if (! file_exists($image_path)) {
             throw new NotFoundHttpException(\Yii::t('app', "File not found" . $image_path));
         }
         return \yii::$app->response->sendFile($image_path, $file);
@@ -167,7 +167,7 @@ class FileController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id, false);
-        $file = $model->getFullPath() ;
+        $file = $model->getFullPath();
         
         if (file_exists($file))
             return Yii::$app->response->sendFile($file);
@@ -193,10 +193,10 @@ class FileController extends TController
         if ($model->load($post)) {
             if ($model->save()) {
                 \Yii::$app->getSession()->setFlash('success', \Yii::t('app', 'File Added Successfully.'));
-            return $this->redirect([
-                'view',
-                'id' => $model->id
-            ]);
+                return $this->redirect([
+                    'view',
+                    'id' => $model->id
+                ]);
             } else {
                 \Yii::$app->getSession()->setFlash('error', "Error !!" . $model->getErrorsString());
             }
@@ -226,10 +226,10 @@ class FileController extends TController
         if ($model->load($post)) {
             if ($model->save()) {
                 \Yii::$app->getSession()->setFlash('success', \Yii::t('app', 'File Updated Successfully.'));
-            return $this->redirect([
-                'view',
-                'id' => $model->id
-            ]);
+                return $this->redirect([
+                    'view',
+                    'id' => $model->id
+                ]);
             } else {
                 \Yii::$app->getSession()->setFlash('error', "Error !!" . $model->getErrorsString());
             }

@@ -25,12 +25,29 @@ class TDefaultData
                 'title' => 'Directors',
                 'rank_id' => 100000,
             ],
+            
             [
-                'title' => 'Business',
-                'rank_id' => 1,
+                'title' => 'GeneralManager',
+                'rank_id' => 10000,
             ],
             [
-                'title' => 'Users',
+                'title' => 'Manager',
+                'rank_id' => 1000,
+            ],
+            [
+                'title' => 'TeamLead',
+                'rank_id' => 100,
+            ],
+            [
+                'title' => 'Employee',
+                'rank_id' => 100,
+            ],
+            [
+                'title' => 'Trainee',
+                'rank_id' => 10,
+            ],
+            [
+                'title' => 'External',
                 'rank_id' => 1,
             ],
             
@@ -152,7 +169,7 @@ class TDefaultData
                 'title' => 'Task Management'
             ],
             [
-                'title' => 'Invoices '
+                'title' => 'Invoices'
             ],
             [
                 'title' => 'Any other Problems'

@@ -6,14 +6,10 @@
  */
 namespace app\controllers;
 
-use app\components\TActiveForm;
 use app\components\TController;
-use app\models\ContactForm;
+use app\components\filters\AccessControl;
 use app\models\User;
 use Yii;
-use yii\filters\AccessControl;
-use yii\web\Response;
-use app\modules\massemailer\models\EmailQueue;
 
 class SiteController extends TController
 {
