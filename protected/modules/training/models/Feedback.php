@@ -18,12 +18,12 @@
  * @property integer $created_by_id
  * @property string $created_on === Related data ===
  * @property User $createdBy
+ * @property Session $training
  */
 namespace app\modules\training\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 class Feedback extends \app\components\TActiveRecord
 {
@@ -77,14 +77,19 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getTrainingOptions()
     {
-        return ArrayHelper::Map ( Session::findActive ()->all (), 'id', 'title' );
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+        // return ArrayHelper::Map ( Session::findActive ()->all (), 'id', 'title' );
     }
 
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
@@ -154,6 +159,17 @@ class Feedback extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'training_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Session::className(),
+                'targetAttribute' => [
+                    'training_id' => 'id'
+                ]
+            ],
+            [
+                [
                     'state_id'
                 ],
                 'in',
@@ -192,6 +208,7 @@ class Feedback extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -202,11 +219,12 @@ class Feedback extends \app\components\TActiveRecord
             'id' => 'training_id'
         ]);
     }
+
     public static function getHasManyRelations()
     {
         $relations = [];
         
-        $relations['id'] = [
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -275,6 +293,18 @@ class Feedback extends \app\components\TActiveRecord
             } else {
                 $json['createdBy'] = $list;
             }
+            // training
+            $list = $this->training;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['training'] = $relationData;
+            } else {
+                $json['training'] = $list;
+            }
         }
         return $json;
     }
@@ -302,20 +332,25 @@ class Feedback extends \app\components\TActiveRecord
         }
     }
 
-    public static function addData($count = 1)
+    public static function addData($data)
     {
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->knowledge = $faker->text(10);
-            $model->content = $faker->text(10);
-            $model->communication = $faker->text(10);
-            $model->confidence = $faker->text(10);
-            $model->comment = $faker->text;
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
             $model->state_id = self::STATE_ACTIVE;
-            $model->training_id = 1;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
             $model->save();
         }
     }

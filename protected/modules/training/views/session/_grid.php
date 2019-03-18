@@ -33,30 +33,32 @@ use yii\widgets\Pjax;
             'id',
             'title',
             /* 'agenda:html',*/
+            [
+                'attribute' => 'department_id',
+                'format'=>'raw',
+                'value' => function ($data) { return $data->getRelatedDataLink('department_id');  },
+                ],
+                [
+                    'attribute' => 'trainer_id',
+                    'format'=>'raw',
+                    'value' => function ($data) { return $data->getRelatedDataLink('trainer_id');  },
+                    ],
             'date:datetime',
             'room_id',
-            [
-				'attribute' => 'trainer_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('trainer_id');  },
-				],
+           
             /* 'notes:html',*/
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
-            /* 'created_on:datetime',*/
+           /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+			'value' => function ($data) { return $data->getType();  },], */
+            'created_on:datetime',
+           
             [
-				'attribute' => 'department_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('department_id');  },
-				],
-            /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+				],
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],

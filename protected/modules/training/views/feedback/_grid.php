@@ -31,15 +31,19 @@ use yii\widgets\Pjax;
 						],
 
             'id',
-            /* 'knowledge',*/
+            'knowledge',
             /* 'content',*/
-            /* 'communication',*/
-            /* 'confidence',*/
+            'communication',
+             'confidence',
             /* 'comment:html',*/
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            'training_id',
+            [
+				'attribute' => 'training_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('training_id');  },
+				],
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

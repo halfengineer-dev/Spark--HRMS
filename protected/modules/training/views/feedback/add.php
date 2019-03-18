@@ -6,7 +6,7 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\training\models\Feedback */
 
-/* $this->title = Yii::t('app', 'Add');*/
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Trainings'), 'url' => ['/training']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Feedbacks'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>

@@ -44,7 +44,8 @@ echo $form->errorSummary($model);
 	 				'options' => [ 'class' => 'form-control' ],
 	 				'clientOptions' =>
 	 				[
-			//'minDate' => 0,
+			'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) ?>
 	 		
 
@@ -60,7 +61,7 @@ echo $form->errorSummary($model);
 	<div class="col-md-6">
 
 		
-		 <?php /*echo  $form->field($model, 'notes')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'notes')->textarea(['rows' => 6]); */ ?>
+		 <?php //echo  $form->field($model, 'notes')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'notes')->textarea(['rows' => 6]); */ ?>
 	 		
 
 

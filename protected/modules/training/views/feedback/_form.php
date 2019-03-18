@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\range\RangeInput;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\training\models\Feedback */
@@ -16,7 +17,7 @@ use app\models\User;
     <?php 
 $form = TActiveForm::begin([
 					 'layout' => 'horizontal',
-						'id'	=> 'feedback-form',
+					 'id'	=> 'feedback-form',
 						]);
 						
 						
@@ -26,24 +27,50 @@ echo $form->errorSummary($model);
 
 
 
-
-		 <?php /*echo $form->field($model, 'knowledge')->textInput() */ ?>
+<?php
+ echo $form->field($model, 'knowledge')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+    // 'addon' => ['append' => ['content' => '<i class="fas fa-star"></i>']]
+ ]);
+	 ?>
+		
 	 		
+<?php
+ echo $form->field($model, 'content')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+    // 'addon' => ['append' => ['content' => '<i class="fas fa-star"></i>']]
+ ]);
+	 ?>
+		
 
-
-		 <?php /*echo $form->field($model, 'content')->textInput() */ ?>
+		<?php
+ echo $form->field($model, 'communication')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+    // 'addon' => ['append' => ['content' => '<i class="fas fa-star"></i>']]
+ ]);
+	 ?>
+		
 	 		
+<?php
+ echo $form->field($model, 'confidence')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+    // 'addon' => ['append' => ['content' => '<i class="fas fa-star"></i>']]
+ ]);
+	 ?>
 
 
-		 <?php /*echo $form->field($model, 'communication')->textInput() */ ?>
-	 		
 
 
-		 <?php /*echo $form->field($model, 'confidence')->textInput() */ ?>
-	 		
 
-
-		 <?php /*echo  $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'comment')->textarea(['rows' => 6]); */ ?>
+		 <?php echo  $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'comment')->textarea(['rows' => 6]); */ ?>
 	 		
 
 
@@ -51,7 +78,7 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'training_id')->dropDownList($model->getTrainingOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'training_id')->dropDownList($model->getTrainingOptions(), ['prompt' => '']) ?>
 	 		
 
 

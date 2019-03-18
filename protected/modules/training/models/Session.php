@@ -19,9 +19,12 @@
  * @property string $created_on
  * @property integer $department_id
  * @property integer $created_by_id === Related data ===
+ * @property Attendee[] $attendees
+ * @property Feedback[] $feedbacks
  * @property User $createdBy
  * @property Department $department
  * @property User $trainer
+ * @property Skill[] $skills
  */
 namespace app\modules\training\models;
 
@@ -56,7 +59,7 @@ class Session extends \app\components\TActiveRecord
 
     public static function getTrainerOptions()
     {
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     const STATE_INACTIVE = 0;
@@ -118,7 +121,7 @@ class Session extends \app\components\TActiveRecord
 
     public static function getDepartmentOptions()
     {
-        return ArrayHelper::Map ( Department::find ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Department::find()->all(), 'id', 'title');
     }
 
     public function beforeValidate()
@@ -128,7 +131,7 @@ class Session extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -276,6 +279,28 @@ class Session extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getAttendees()
+    {
+        return $this->hasMany(Attendee::className(), [
+            'session_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFeedbacks()
+    {
+        return $this->hasMany(Feedback::className(), [
+            'training_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), [
@@ -305,11 +330,42 @@ class Session extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSkills()
+    {
+        return $this->hasMany(Skill::className(), [
+            'session_id' => 'id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
         
-        $relations['id'] = [
+        $relations['Attendees'] = [
+            'attendees',
+            'Attendee',
+            'id',
+            'session_id'
+        ];
+        $relations['Feedbacks'] = [
+            'feedbacks',
+            'Feedback',
+            'id',
+            'training_id'
+        ];
+        
+        $relations['Skills'] = [
+            'skills',
+            'Skill',
+            'id',
+            'session_id'
+        ];
+        
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -344,6 +400,15 @@ class Session extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+        Attendee::deleteRelatedAll([
+            'session_id' => $this->id
+        ]);
+        Feedback::deleteRelatedAll([
+            'training_id' => $this->id
+        ]);
+        Skill::deleteRelatedAll([
+            'session_id' => $this->id
+        ]);
         return parent::beforeDelete();
     }
 
@@ -373,6 +438,30 @@ class Session extends \app\components\TActiveRecord
         $json['department_id'] = $this->department_id;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
+            // attendees
+            $list = $this->attendees;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['attendees'] = $relationData;
+            } else {
+                $json['attendees'] = $list;
+            }
+            // feedbacks
+            $list = $this->feedbacks;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['feedbacks'] = $relationData;
+            } else {
+                $json['feedbacks'] = $list;
+            }
             // createdBy
             $list = $this->createdBy;
             
@@ -409,6 +498,18 @@ class Session extends \app\components\TActiveRecord
             } else {
                 $json['trainer'] = $list;
             }
+            // skills
+            $list = $this->skills;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['skills'] = $relationData;
+            } else {
+                $json['skills'] = $list;
+            }
         }
         return $json;
     }
@@ -438,22 +539,29 @@ class Session extends \app\components\TActiveRecord
         }
     }
 
-    public static function addData($count = 1)
+    public static function addData($data)
     {
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->title = $faker->text(10);
-            $model->agenda = $faker->text;
-            $model->date = $faker->dateTime($max = 'now', $timezone = null);
-            $model->room_id = 1;
-            $model->trainer_id = 1;
-            $model->notes = $faker->text;
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->dateTime($max = 'now', $timezone = null);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
             $model->state_id = self::STATE_ACTIVE;
-            $model->type_id = 0;
-            $model->department_id = 1;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
             $model->save();
         }
     }

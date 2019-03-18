@@ -4,9 +4,7 @@
 /* @var $this yii\web\View */
 /* @var $model app\modules\training\models\Feedback */
 
-/* $this->title = Yii::t('app', 'Update {modelClass}: ', [
-    'modelClass' => 'Feedback',
-]) . ' ' . $model->id; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Trainings'), 'url' => ['/training']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Feedbacks'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');

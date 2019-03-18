@@ -7,7 +7,7 @@ use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\training\models\Session */
 
-/*$this->title =  $model->label() .' : ' . $model->title; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Trainings'), 'url' => ['/training']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Sessions'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+            /*'title',*/
             'agenda:html',
             'date:datetime',
             'room_id',
@@ -42,10 +42,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'value' => $model->getRelatedDataLink('trainer_id'),
 			],
             'notes:html',
-            [
+            /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),],*/
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
@@ -101,6 +101,9 @@ echo $form->errorSummary($model);
 
 <?php
 $this->context->startPanel();
+	$this->context->addPanel('Attendees', 'attendees', 'Attendee',$model /*,null,true*/);
+	$this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback',$model /*,null,true*/);
+	$this->context->addPanel('Skills', 'skills', 'Skill',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();

@@ -1890,7 +1890,6 @@ body,
     border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 
-
 .sidebar-widget {
     border-top: 1px solid rgba(255,255,255,0.05);
 }
@@ -1904,3 +1903,9 @@ body,
 
 #fee-record-pjax-ajax-grid a { margin-top:15px !important; margin-bottom:15px !important; }
 
+.kv-type-range span.input-group-addon {
+	width: 90%;
+}
+.kv-type-range input {
+	text-align: center;
+}

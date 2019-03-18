@@ -5,7 +5,7 @@ use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\training\models\Feedback */
 
-/*$this->title =  $model->label() .' : ' . $model->id; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Trainings'), 'url' => ['/training']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Feedbacks'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
@@ -31,15 +31,19 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             'knowledge',
-            /*'content',*/
+            'content',
             'communication',
             'confidence',
-            'comment:html',
-            [
+          /*   'comment:html', */
+            /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
-            'training_id',
+			'value' => $model->getStateBadge(),],*/
+            [
+			'attribute' => 'training_id',
+			'format'=>'raw',
+			'value' => $model->getRelatedDataLink('training_id'),
+			],
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',
@@ -50,7 +54,7 @@ $this->params['breadcrumbs'][] = (string)$model;
     ]) ?>
 
 
-<?php  echo $model->content;?>
+<?php  echo $model->comment;?>
 
 
 		<?php				echo UserAction::widget ( [

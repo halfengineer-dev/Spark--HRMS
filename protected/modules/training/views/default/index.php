@@ -1,98 +1,118 @@
 <?php
 use app\components\TDashBox;
-use app\modules\training\models\Session;
 use yii\helpers\Url;
 use miloschuman\highcharts\Highcharts;
+use app\modules\training\models\search\Session;
 use app\modules\training\models\Feedback;
-?>
+use app\modules\training\models\Attendee;
+use app\modules\training\models\Skill;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Trainings'),
+    'url' => [
+        '/training'
+    ]
+];
 
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
+?>
 
 <div class="wrapper">
+	<div class="panel">
+
+		<div class="panel-body">
 <?php
-TDashBox::widget([
+echo TDashBox::widget([
     'items' => [
+        
         [
             'url' => Url::toRoute([
-                '/index'
+                '/training/session/index'
             ]),
             
-            'data' => 0,
-            'header' => 'Tasks'
+            'data' => Session::find()->count(),
+            'header' => Session::label(2)
         ],
         [
             'url' => Url::toRoute([
-                '/invoice/index'
+                '/training/feedback/index'
             ]),
             
-            'data' => 0,
-            'header' => 'Invoice'
+            'data' => Feedback::find()->count(),
+            'header' => Feedback::label(2)
+        ],
+        
+        [
+            'url' => Url::toRoute([
+                '/training/attendee/index'
+            ]),
+            
+            'data' => Attendee::find()->count(),
+            'header' => Attendee::label(2)
         ],
         [
             'url' => Url::toRoute([
-                '/invoice/index'
+                '/training/skill/index'
             ]),
             
-            'data' => 0,
-            'header' => 'Invoice'
-        ]
+            'data' => Skill::find()->count(),
+            'header' => Skill::label(2)
+        ],
     ]
 ]);
 ?>
 
-
+</div>
 	</div>
 
 
+	<div class="panel">
 
-<div class="panel">
+		<div class="panel-body">
+			<div class="panel-heading">
+				<span class="tools pull-right"> </span>
+			</div>
 
-	<div class="panel-body">
-		<div class="panel-heading">
-			<span class="tools pull-right"> </span>
-		</div>
-
-		<div class="col-md-6">
-<?php
-
-$data = Session::monthly();
-echo Highcharts::widget([
-    'options' => [
-        'credits' => array(
-            'enabled' => false
-        ),
-        
-        'title' => [
-            'text' => 'Monthly  '
-        ],
-        'chart' => [
-            'type' => 'spline'
-        ],
-        'xAxis' => [
-            'categories' => array_keys($data)
-        ],
-        'yAxis' => [
+			<div class="col-md-6">
+<?php    $data = \app\modules\training\models\Session::monthly();
+    echo Highcharts::widget([
+        'options' => [
+            'credits' => array(
+                'enabled' => false
+            ),
+            
             'title' => [
-                'text' => 'Count'
+                'text' => 'Monthly  '
+            ],
+            'chart' => [
+                'type' => 'spline'
+            ],
+            'xAxis' => [
+                'categories' => array_keys($data)
+            ],
+            'yAxis' => [
+                'title' => [
+                    'text' => 'Count'
+                ]
+            ],
+            'series' => [
+                [
+                    'name' => 'Sessions',
+                    'data' => array_values($data)
+                ]
+            
             ]
-        ],
-        'series' => [
-            [
-                'name' => 'Trainings',
-                'data' => array_values($data)
-            ]
-        
         ]
-    ]
-]);
-?>
+    ]);
+    ?>
 	</div>
 
 
 
-		<div class="col-md-6">
+			<div class="col-md-6">
 <?php
+$data = \app\modules\training\models\Session::monthly();
 
-$data = Feedback::monthly();
 
 echo Highcharts::widget([
     'scripts' => [
@@ -123,7 +143,7 @@ echo Highcharts::widget([
                 'dataLabels' => [
                     'enabled' => true
                 ],
-                // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
+                // 'format' => '<b>{point.name}</b>:
                 'showInLegend' => true
             ]
         ],
@@ -139,43 +159,42 @@ echo Highcharts::widget([
                 'data' => [
                     
                     [
-                        'name' => 'Session',
+                        'name' => 'Sessions',
                         'color' => '#0096ff',
-                        'y' => $data,
+                        'y' => (int) $data,
                         'selected' => true
                     ]
                 ]
             ]
         ]
     ]
-]);
-?>
-					
-							</div>
+]);?>
+
+			</div>
+		</div>
+
 	</div>
+	<div class="clearfix"></div>
 
-</div>
-<div class="clearfix"></div>
-
-<div class="panel">
-	<div class="panel-body">
+	<div class="panel">
+		<div class="panel-body">
 <?php
+    $searchModel = new Session();
+    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+    // $dataProvider->pagination->pageSize = 5;
 
-$searchModel = new app\modules\training\models\search\Session();
-$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-// $dataProvider->pagination->pageSize = 5;
-
-echo $this->render('/session/_grid', [
-    'dataProvider' => $dataProvider,
-    'searchModel' => $searchModel
-]);
-
-?>
+    
+    echo $this->render('/session/_grid', [
+        'dataProvider' => $dataProvider,
+        'searchModel' => $searchModel
+    ]);
+    
+    ?>
 
 
 
 	</div>
 
-</div>
+	</div>
 
 </div>
