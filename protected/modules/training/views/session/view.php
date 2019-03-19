@@ -8,6 +8,7 @@ use app\modules\comment\widgets\CommentsWidget;
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Trainings'), 'url' => ['/training']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Sessions'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
+
 ?>
 
 <div class="wrapper">
@@ -33,7 +34,11 @@ $this->params['breadcrumbs'][] = (string)$model;
             /*'title',*/
             'agenda:html',
             'date:datetime',
-            'room_id',
+          
+            [
+                'attribute' => 'room_id',
+                'value' => $model->getRoom(),
+            ],
             [
 			'attribute' => 'trainer_id',
 			'format'=>'raw',

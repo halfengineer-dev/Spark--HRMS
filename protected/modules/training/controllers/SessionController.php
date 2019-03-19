@@ -35,7 +35,8 @@ class SessionController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'assign'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -50,7 +51,8 @@ class SessionController extends TController
                             'update',
                             // 'delete',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'assign'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -146,7 +148,71 @@ class SessionController extends TController
             'model' => $model
         ]);
     }
-
+    
+    public function actionAssign()
+    {
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $this->updateMenuItems();
+        return $this->render('assign', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+   /*  public function actionAssign($id, $action = null, $user = null)
+    {
+        $model = $this->loadModel($id, 'Project');
+        if (! ($this->isAllowed($model, true)))
+            throw new CHttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            
+            $this->updateMenuItems($model);
+            
+            if (isset($action) && $action == 'remove') {
+                $model->removeTeam($user);
+                $this->redirect([
+                    'view',
+                    'id' => $model->id
+                ]);
+            }
+            
+            if (isset($_POST['users'])) {
+                
+                $items = explode(',', $_POST['users']);
+                
+                $selected = ProjectTeam::getUsers($id);
+                
+                $already_there = array();
+                foreach ($selected as $user) {
+                    if (in_array($user->user_id, $items))
+                        $already_there[] = $user->user_id;
+                        else {
+                            // $user->delete ();
+                        }
+                }
+                $items = array_diff($items, $already_there);
+                
+                foreach ($items as $item) {
+                    $model->addTeam($item);
+                }
+            }
+            
+            Yii::app()->user->setFlash('success1', 'Team successfully updated');
+            
+            // todo
+            $user = new User();
+            $user->unsetAttributes();
+            $user->state_id = User::STATUS_ACTIVE;
+            if (isset($_GET['User'])) {
+                
+                $user->setAttributes($_GET['User']);
+            }
+            
+            $this->render('assign', array(
+                'model' => $model,
+                'user' => $user
+            ));
+    } */
     /**
      * Updates an existing Session model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -215,6 +281,10 @@ class SessionController extends TController
             'index'
         ]);
     }
+    
+    
+    
+    
 
     /**
      * Finds the Session model based on its primary key value.
@@ -318,6 +388,14 @@ class SessionController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
+                        
+                        $this->menu['assign'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Assign User'),
+                            'url' => [ 'assign','id' => $model->id,
+                           ]
+                            // 'visible' => User::isAdmin ()
+                        ];
                         
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',

@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use dosamigos\datepicker\DateRangePicker;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\training\models\Session */
@@ -37,18 +38,24 @@ echo $form->errorSummary($model);
 		 <?php echo  $form->field($model, 'agenda')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'agenda')->textarea(['rows' => 6]); ?>
 	 		
 
+	<?php
+        echo $form->field($model, 'date')->widget(\kartik\datetime\DateTimePicker::classname(), [
+            'options' => [
+                'placeholder' => 'Enter Session time ...',
+                'readOnly' => true
+            ],
+            'convertFormat' => false,
+            'pluginOptions' => [
+                'autoclose' => true,
+                'todayBtn' => true,
+                'format' => 'dd-M-yyyy HH:ii P',
+             //  'startDate' => date('Y-m-d H:i:s P'),
+                'todayHighlight' => true            
+            ]        
+        ]);
+        ?>
 
-		 <?php echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
 	 		
-
 
 		 <?php echo $form->field($model, 'room_id')->dropDownList($model->getRoomOptions(), ['prompt' => '']) ?>
 	 		

@@ -50,7 +50,8 @@ class AttendeeController extends TController
                             'update',
                             // 'delete',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'bulk-assign'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -116,6 +117,7 @@ class AttendeeController extends TController
         $model->loadDefaultValues();
         $model->state_id = Attendee::STATE_ACTIVE;
         
+        
         if (is_numeric($id)) {
             $training = Session::findOne($id);
             if ($training == null) {
@@ -161,7 +163,26 @@ class AttendeeController extends TController
             'model' => $model
         ]);
     }
-
+    public function actionBulkAssign($action = 'add')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids');
+        
+        foreach ($Ids as $Id) {
+            $model = $this->findModel($Id);
+            if ($action == 'add') {
+                if (! $this->actionAdd($model->id)) {
+                    return $response['status'] = 'NOK';
+                }
+            }
+        }
+        
+        $response['status'] = 'OK';
+        
+        return $response;
+    }
+    
     /**
      * Updates an existing Attendee model.
      * If update is successful, the browser will be redirected to the 'view' page.

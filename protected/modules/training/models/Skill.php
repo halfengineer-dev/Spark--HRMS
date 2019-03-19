@@ -21,9 +21,7 @@
 namespace app\modules\training\models;
 
 use app\models\User;
-
 use app\modules\skill\models\Skill as SkillModel;
-
 use Yii;
 use yii\helpers\ArrayHelper;
 
@@ -37,8 +35,7 @@ class Skill extends \app\components\TActiveRecord
 
     public static function getSkillOptions()
     {
-       
-        return ArrayHelper::Map ( SkillModel::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(SkillModel::findActive()->all(), 'id', 'title');
     }
 
     public static function getSessionOptions()
@@ -147,7 +144,7 @@ class Skill extends \app\components\TActiveRecord
             ],
             [
                 [
-                   
+                    
                     'session_id',
                     'state_id',
                     'type_id',
@@ -157,8 +154,19 @@ class Skill extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_on',
                     'skill_id',
+                    //'session_id'
+                ],
+                'unique',
+                'targetAttribute' => [
+//                     'skill_id',
+                    'session_id'
+                ]
+            ],
+            [
+                [
+                    'created_on',
+                    'skill_id'
                 ],
                 'safe'
             ],
@@ -173,7 +181,7 @@ class Skill extends \app\components\TActiveRecord
                     'created_by_id' => 'id'
                 ]
             ],
-            [
+           /*  [
                 [
                     'session_id'
                 ],
@@ -183,7 +191,7 @@ class Skill extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'session_id' => 'id'
                 ]
-            ],
+            ], */
             /* [
                 [
                     'skill_id'

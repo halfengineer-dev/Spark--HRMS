@@ -146,15 +146,18 @@ class SkillController extends TController
                     $new = new Skill();
                     
                     $new->loadDefaultValues();
-                    $new->state_id = $post['Skill']['state_id'];
+                    $new->state_id = Skill::STATE_ACTIVE;
                     $new->session_id = $id;
                     $new->skill_id = $user;
                     if (! $new->save()) {
                         print_r($new->getErrors());
-                        exit('a');
+                       
                     }
                 }
-                return $this->redirect($model->getUrl('index'));
+                return $this->redirect([
+                    '/training/session/view',
+                    'id' => $id
+                ]);
             }
         }
         $this->updateMenuItems();

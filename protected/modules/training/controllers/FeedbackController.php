@@ -134,7 +134,11 @@ class FeedbackController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+           
+            return $this->redirect([
+                '/training/session/view',
+                'id' => $id
+            ]);
         }
         $this->updateMenuItems();
         return $this->render('add', [
