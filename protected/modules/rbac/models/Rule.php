@@ -214,12 +214,12 @@ class Rule extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            [
+/*             [
                 [
                     'name'
                 ],
                 'app\components\TNameValidator'
-            ],
+            ], */
             [
                 [
                     'state_id'
