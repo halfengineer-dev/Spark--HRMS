@@ -20,7 +20,9 @@
  * @property AssetDevice[] $assetDevices
  * @property User $createdBy
  * @property Bank[] $banks
- * @property Profile[] $profiles
+ * @property Branch[] $branches
+ * @property Contact[] $contacts
+ * @property Identity[] $entities
  * @property EmployeeProfile[] $employeeProfiles
  * @property FinanceExpense[] $financeExpenses
  * @property FinanceIncome[] $financeIncomes
@@ -109,7 +111,7 @@ class Company extends \app\components\TActiveRecord
     {
         if ($this->isNewRecord) {
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
@@ -234,7 +236,7 @@ class Company extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
-            'legal_name' => Yii::t('app', 'Full Name'),
+            'legal_name' => Yii::t('app', 'Legal Name'),
             'logo_file' => Yii::t('app', 'Logo File'),
             'address' => Yii::t('app', 'Address'),
             'country' => Yii::t('app', 'Country'),
@@ -282,9 +284,31 @@ class Company extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getProfiles()
+    public function getBranches()
     {
-        return $this->hasMany(Profile::className(), [
+        return $this->hasMany(Branch::className(), [
+            'company_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getContacts()
+    {
+        return $this->hasMany(Contact::className(), [
+            'company_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEntities()
+    {
+        return $this->hasMany(Identity::className(), [
             'company_id' => 'id'
         ]);
     }
@@ -371,9 +395,21 @@ class Company extends \app\components\TActiveRecord
             'id',
             'company_id'
         ];
-        $relations['Profiles'] = [
-            'profiles',
-            'Profile',
+        $relations['Branches'] = [
+            'branches',
+            'Branch',
+            'id',
+            'company_id'
+        ];
+        $relations['Contacts'] = [
+            'contacts',
+            'Contact',
+            'id',
+            'company_id'
+        ];
+        $relations['Entities'] = [
+            'entities',
+            'Identity',
             'id',
             'company_id'
         ];
@@ -413,7 +449,7 @@ class Company extends \app\components\TActiveRecord
             'id',
             'company_id'
         ];
-        $relations['id'] = [
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -438,15 +474,39 @@ class Company extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // AssetDevice::deleteRelatedAll(['company_id'=>$this->id]);
-        // Bank::deleteRelatedAll(['company_id'=>$this->id]);
-        // Profile::deleteRelatedAll(['company_id'=>$this->id]);
-        // EmployeeProfile::deleteRelatedAll(['company_id'=>$this->id]);
-        // FinanceExpense::deleteRelatedAll(['company_id'=>$this->id]);
-        // FinanceIncome::deleteRelatedAll(['company_id'=>$this->id]);
-        // FinanceProjection::deleteRelatedAll(['company_id'=>$this->id]);
-        // PmsClient::deleteRelatedAll(['company_id'=>$this->id]);
-        // PmsProject::deleteRelatedAll(['company_id'=>$this->id]);
+        AssetDevice::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        Bank::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        Branch::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        Contact::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        Identity::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        EmployeeProfile::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        FinanceExpense::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        FinanceIncome::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        FinanceProjection::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        PmsClient::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
+        PmsProject::deleteRelatedAll([
+            'company_id' => $this->id
+        ]);
         return parent::beforeDelete();
     }
 
@@ -487,7 +547,7 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['assetDevices'] = $relationData;
             } else {
-                $json['AssetDevices'] = $list;
+                $json['assetDevices'] = $list;
             }
             // createdBy
             $list = $this->createdBy;
@@ -499,7 +559,7 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['createdBy'] = $relationData;
             } else {
-                $json['CreatedBy'] = $list;
+                $json['createdBy'] = $list;
             }
             // banks
             $list = $this->banks;
@@ -511,19 +571,43 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['banks'] = $relationData;
             } else {
-                $json['Banks'] = $list;
+                $json['banks'] = $list;
             }
-            // profiles
-            $list = $this->profiles;
+            // branches
+            $list = $this->branches;
             
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
                     $relationData[] = $item->asJson();
                 }
-                $json['profiles'] = $relationData;
+                $json['branches'] = $relationData;
             } else {
-                $json['Profiles'] = $list;
+                $json['branches'] = $list;
+            }
+            // contacts
+            $list = $this->contacts;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['contacts'] = $relationData;
+            } else {
+                $json['contacts'] = $list;
+            }
+            // entities
+            $list = $this->entities;
+            
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['entities'] = $relationData;
+            } else {
+                $json['entities'] = $list;
             }
             // employeeProfiles
             $list = $this->employeeProfiles;
@@ -535,7 +619,7 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['employeeProfiles'] = $relationData;
             } else {
-                $json['EmployeeProfiles'] = $list;
+                $json['employeeProfiles'] = $list;
             }
             // financeExpenses
             $list = $this->financeExpenses;
@@ -547,7 +631,7 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['financeExpenses'] = $relationData;
             } else {
-                $json['FinanceExpenses'] = $list;
+                $json['financeExpenses'] = $list;
             }
             // financeIncomes
             $list = $this->financeIncomes;
@@ -559,7 +643,7 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['financeIncomes'] = $relationData;
             } else {
-                $json['FinanceIncomes'] = $list;
+                $json['financeIncomes'] = $list;
             }
             // financeProjections
             $list = $this->financeProjections;
@@ -571,7 +655,7 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['financeProjections'] = $relationData;
             } else {
-                $json['FinanceProjections'] = $list;
+                $json['financeProjections'] = $list;
             }
             // pmsClients
             $list = $this->pmsClients;
@@ -583,7 +667,7 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['pmsClients'] = $relationData;
             } else {
-                $json['PmsClients'] = $list;
+                $json['pmsClients'] = $list;
             }
             // pmsProjects
             $list = $this->pmsProjects;
@@ -595,27 +679,15 @@ class Company extends \app\components\TActiveRecord
                 }
                 $json['pmsProjects'] = $relationData;
             } else {
-                $json['PmsProjects'] = $list;
+                $json['pmsProjects'] = $list;
             }
         }
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/company/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/company/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -630,8 +702,31 @@ class Company extends \app\components\TActiveRecord
             $model->logo_file = $faker->text(10);
             $model->address = $faker->text(10);
             $model->country = $faker->text(10);
-            $model->state_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
             $model->type_id = 0;
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->name;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->state_id = self::STATE_ACTIVE;
+            
+            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
             $model->save();
         }
     }

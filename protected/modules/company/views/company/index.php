@@ -7,7 +7,7 @@ use yii\grid\GridView;
 /* @var $searchModel app\modules\company\models\search\Company */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-/* $this->title = Yii::t('app', 'Index');*/
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Companies'), 'url' => ['/company']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Companies'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>

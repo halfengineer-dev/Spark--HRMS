@@ -52,27 +52,77 @@ CREATE TABLE IF NOT EXISTS `tbl_company_bank` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
--- TABLE `tbl_company_profile`
+-- TABLE `tbl_company_contact`
 -- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_company_profile`;
-CREATE TABLE IF NOT EXISTS `tbl_company_profile` (
+DROP TABLE IF EXISTS `tbl_company_contact`;
+CREATE TABLE IF NOT EXISTS `tbl_company_contact` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `domain` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `website` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `landline_no` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `mobile_no` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `hr_email` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `email` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
   `company_id` int(11) NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_company_profile_company_id` (`company_id`),
-  KEY `fk_company_profile_created_by_id` (`created_by_id`),
-  CONSTRAINT `fk_company_profile_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
-  CONSTRAINT `fk_company_profile_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+  KEY `fk_company_contact_company_id` (`company_id`),
+  KEY `fk_company_contact_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_company_contact_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
+  CONSTRAINT `fk_company_contact_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- -------------------------------------------
+-- TABLE `tbl_company_branch`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_company_branch`;
+CREATE TABLE IF NOT EXISTS `tbl_company_branch` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `open_date` date NOT NULL,
+  `address` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `country` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime NOT NULL,
+  `company_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  KEY `fk_company_branch_company_id` (`company_id`),
+  KEY `fk_company_branch_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_company_branch_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
+  CONSTRAINT `fk_company_branch_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- -------------------------------------------
+-- TABLE `tbl_company_identity`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_company_identity`;
+CREATE TABLE IF NOT EXISTS `tbl_company_identity` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `registration_no` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `registration_date` date NOT NULL,
+  `pan` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `gst` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `pf_no` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `esi` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `domain` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `website` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime NOT NULL,
+  `company_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`registration_no`),
+  KEY `fk_company_identity_company_id` (`company_id`),
+  KEY `fk_company_identity_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_company_identity_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
+  CONSTRAINT `fk_company_identity_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 

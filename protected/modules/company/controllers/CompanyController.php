@@ -109,12 +109,14 @@ class CompanyController extends TController
         $model->loadDefaultValues();
         $model->state_id = Company::STATE_ACTIVE;
         
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
-            if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
+       /* if (is_numeric($id)) {
+            $post = Post::findOne($id);
+            if ($post == null)
+            {
+              throw new NotFoundHttpException('The requested post does not exist.');
+            }
+            $model->id = $id;
+                
         }*/
         
         $model->checkRelatedData([
@@ -250,6 +252,9 @@ class CompanyController extends TController
                         'title' => Yii::t('app', 'Clear'),
                         'url' => [
                             'clear'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete these items?"
                         ],
                         'visible' => User::isAdmin()
                     ];

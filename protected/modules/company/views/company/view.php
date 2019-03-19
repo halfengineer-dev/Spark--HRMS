@@ -5,7 +5,7 @@ use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\company\models\Company */
 
-/*$this->title =  $model->label() .' : ' . $model->title; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Companies'), 'url' => ['/company']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Companies'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
@@ -30,15 +30,15 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+            /*'title',*/
             'legal_name',
             'logo_file',
             'address',
             'country',
-            [
+            /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),],*/
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
@@ -77,7 +77,9 @@ $this->params['breadcrumbs'][] = (string)$model;
 $this->context->startPanel();
 	$this->context->addPanel('AssetDevices', 'assetDevices', 'AssetDevice',$model /*,null,true*/);
 	$this->context->addPanel('Banks', 'banks', 'Bank',$model /*,null,true*/);
-	$this->context->addPanel('Profiles', 'profiles', 'Profile',$model /*,null,true*/);
+	$this->context->addPanel('Branches', 'branches', 'Branch',$model /*,null,true*/);
+	$this->context->addPanel('Contacts', 'contacts', 'Contact',$model /*,null,true*/);
+	$this->context->addPanel('Entities', 'entities', 'Identity',$model /*,null,true*/);
 	$this->context->addPanel('EmployeeProfiles', 'employeeProfiles', 'EmployeeProfile',$model /*,null,true*/);
 	$this->context->addPanel('FinanceExpenses', 'financeExpenses', 'FinanceExpense',$model /*,null,true*/);
 	$this->context->addPanel('FinanceIncomes', 'financeIncomes', 'FinanceIncome',$model /*,null,true*/);
