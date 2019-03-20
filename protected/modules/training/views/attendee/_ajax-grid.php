@@ -13,8 +13,8 @@ use yii\widgets\Pjax;
 ?>
 
 <?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+/* if (! empty($menu))
+    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']); */
 ?>
 
 

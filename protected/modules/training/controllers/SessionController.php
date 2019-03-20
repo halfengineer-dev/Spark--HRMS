@@ -16,6 +16,7 @@ use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\models\Department;
+use app\modules\training\models\Attendee;
 
 /**
  * SessionController implements the CRUD actions for Session model.
@@ -148,71 +149,67 @@ class SessionController extends TController
             'model' => $model
         ]);
     }
-    
-    public function actionAssign()
+
+    public function actionAssign($id)
     {
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $model = new Attendee();
+        $model->loadDefaultValues();
+        $model->state_id = Attendee::STATE_ACTIVE;
+        
+        if (is_numeric($id)) {
+            $training = Session::findOne($id);
+            if ($training == null) {
+                throw new NotFoundHttpException('The requested session does not exist.');
+            }
+            $model->session_id = $id;
+        }
+        
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'session_id' => Session::class,
+            'user_id' => User::class
+        ]);
+        
+        $post = \yii::$app->request->post();
+        
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        $model = new User();
+        if (isset($post['Session']) && isset($post['Session']['ids'])) {
+            
+            
+            $sessionIds = ($post['Session']['ids']);
+            
+            if (! empty($sessionIds)) {
+                foreach ($sessionIds as $sessionId) {
+                    
+                        $new = new Attendee();
+                        $new->loadDefaultValues();
+                        $new->state_id = Attendee::STATE_ACTIVE;
+                        $new->session_id = $id;
+                        $new->user_id = $sessionId;
+                        if (! $new->save()) {
+                            print_r($new->getErrors());
+                        }
+                }
+                return $this->redirect([
+                    '/training/session/view',
+                    'id' => $id
+                ]);
+            }
+        }
         $this->updateMenuItems();
         return $this->render('assign', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
-   /*  public function actionAssign($id, $action = null, $user = null)
-    {
-        $model = $this->loadModel($id, 'Project');
-        if (! ($this->isAllowed($model, true)))
-            throw new CHttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
-            $this->updateMenuItems($model);
-            
-            if (isset($action) && $action == 'remove') {
-                $model->removeTeam($user);
-                $this->redirect([
-                    'view',
-                    'id' => $model->id
-                ]);
-            }
-            
-            if (isset($_POST['users'])) {
-                
-                $items = explode(',', $_POST['users']);
-                
-                $selected = ProjectTeam::getUsers($id);
-                
-                $already_there = array();
-                foreach ($selected as $user) {
-                    if (in_array($user->user_id, $items))
-                        $already_there[] = $user->user_id;
-                        else {
-                            // $user->delete ();
-                        }
-                }
-                $items = array_diff($items, $already_there);
-                
-                foreach ($items as $item) {
-                    $model->addTeam($item);
-                }
-            }
-            
-            Yii::app()->user->setFlash('success1', 'Team successfully updated');
-            
-            // todo
-            $user = new User();
-            $user->unsetAttributes();
-            $user->state_id = User::STATUS_ACTIVE;
-            if (isset($_GET['User'])) {
-                
-                $user->setAttributes($_GET['User']);
-            }
-            
-            $this->render('assign', array(
-                'model' => $model,
-                'user' => $user
-            ));
-    } */
+
     /**
      * Updates an existing Session model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -281,10 +278,6 @@ class SessionController extends TController
             'index'
         ]);
     }
-    
-    
-    
-    
 
     /**
      * Finds the Session model based on its primary key value.
@@ -392,8 +385,10 @@ class SessionController extends TController
                         $this->menu['assign'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Assign User'),
-                            'url' => [ 'assign','id' => $model->id,
-                           ]
+                            'url' => [
+                                'assign',
+                                'id' => $model->id
+                            ]
                             // 'visible' => User::isAdmin ()
                         ];
                         

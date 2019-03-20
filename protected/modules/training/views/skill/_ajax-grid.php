@@ -2,6 +2,7 @@
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -64,9 +65,19 @@ echo TGridView::widget([
                 }
             ],
             
+           /*  [
+                'class' => 'app\components\TActionColumn',
+                'header'=>'<a>Actions</a>'], */
+            
             [
                 'class' => 'app\components\TActionColumn',
-                'header'=>'<a>Actions</a>'],
+                'header' => '<a>Actions</a>',
+                'template' => '{update}&nbsp;{delete}',
+                
+                
+                
+                'visible' => User::isAdmin()
+            ],
         ],
     ]); ?>
 <?php Pjax::end(); ?>

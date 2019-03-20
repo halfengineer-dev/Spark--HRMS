@@ -33,12 +33,8 @@ echo $form->errorSummary($model);
 	
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		
-
-
-		 <?php echo  $form->field($model, 'agenda')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'agenda')->textarea(['rows' => 6]); ?>
-	 		
-
-	<?php
+ <?php echo $form->field($model, 'department_id')->dropDownList($model->getDepartmentOptions(), ['prompt' => '']) ?>
+<?php
         echo $form->field($model, 'date')->widget(\kartik\datetime\DateTimePicker::classname(), [
             'options' => [
                 'placeholder' => 'Enter Session time ...',
@@ -54,6 +50,9 @@ echo $form->errorSummary($model);
             ]        
         ]);
         ?>
+        	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		
+	
 
 	 		
 
@@ -66,6 +65,8 @@ echo $form->errorSummary($model);
 
 	</div>
 	<div class="col-md-6">
+ <?php echo  $form->field($model, 'agenda')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'agenda')->textarea(['rows' => 6]); ?>
+	 		
 
 		
 		 <?php //echo  $form->field($model, 'notes')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'notes')->textarea(['rows' => 6]); */ ?>
@@ -76,11 +77,11 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+	
 	 		
 
 
-		 <?php echo $form->field($model, 'department_id')->dropDownList($model->getDepartmentOptions(), ['prompt' => '']) ?>
+		
 	 			</div>
 
 	

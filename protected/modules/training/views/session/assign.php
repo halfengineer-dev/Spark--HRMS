@@ -106,10 +106,10 @@ $('#bulk_delete_session-grid').click(function(e) {
 
 		//if( ok ) {
 			$.ajax({
-				url  : '<?php echo Url::toRoute(['/training/attendee/add','id'=>$session,' action'=>'add','model'=>get_class($searchModel)])?>', 
+				url  : '<?php echo Url::toRoute(['/training/session/assign','id'=>$session])?>', 
 				type : "POST",
 				data : {
-					ids : keys,
+					'Session[ids]' : keys,
 				},
 				success : function( response ) {
 					if ( response.status == "OK" ) {

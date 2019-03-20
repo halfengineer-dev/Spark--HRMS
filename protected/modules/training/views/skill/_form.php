@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
 use kartik\select2\Select2;
+use app\modules\skill\models\Skill;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\training\models\Skill */
@@ -28,9 +29,11 @@ echo $form->errorSummary($model);
 
 
 <?php
+
+
     
-echo $form->field($model, 'skill_id')->widget(Select2::classname(), [
-    'data' => $model->getSkillOptions(),
+echo $form->field($model, 'skill_id[]')->widget(Select2::classname(), [
+    'data' => \app\modules\training\models\Skill::getSkillOptions($_GET['id']),
         'options' => [
             'placeholder' => 'Select skill ...'
         ],

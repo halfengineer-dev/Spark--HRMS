@@ -124,6 +124,17 @@ class SkillController extends TController
             $model->session_id = $id;
         }
         
+        $selected_skill = Skill::find()->select('skill_id')
+            ->where([
+            'session_id' => $id
+        ])
+            ->column();
+        $skill = \app\modules\skill\models\Skill::findActive()->Where([
+            'not in',
+            'id',
+            $selected_skill
+        ])->all();
+        
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'session_id' => Session::class,
@@ -135,7 +146,7 @@ class SkillController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            // print_r($post['User']['user_id']);exit;
+            
             $users = $post['Skill']['skill_id'];
             
             if (! empty($users)) {
@@ -151,7 +162,6 @@ class SkillController extends TController
                     $new->skill_id = $user;
                     if (! $new->save()) {
                         print_r($new->getErrors());
-                       
                     }
                 }
                 return $this->redirect([
@@ -162,7 +172,8 @@ class SkillController extends TController
         }
         $this->updateMenuItems();
         return $this->render('add', [
-            'model' => $model
+            'model' => $model,
+            'skill' => $skill
         ]);
     }
 

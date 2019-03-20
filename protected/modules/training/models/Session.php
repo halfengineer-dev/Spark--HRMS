@@ -35,6 +35,7 @@ use yii\helpers\ArrayHelper;
 
 class Session extends \app\components\TActiveRecord
 {
+    public $ids; 
 
     public function __toString()
     {
@@ -113,6 +114,15 @@ class Session extends \app\components\TActiveRecord
         ];
     }
 
+  /*   public static function getUsers($id) {
+        
+        
+        $user = Session::find()->select('session_id')->where([
+            'user_id' => $id
+        ])->all();
+    } */
+    
+    
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -421,7 +431,7 @@ class Session extends \app\components\TActiveRecord
         
         return true;
     }
-
+    
     public function asJson($with_relations = false)
     {
         $json = [];

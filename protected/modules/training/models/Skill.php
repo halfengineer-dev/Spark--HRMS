@@ -33,9 +33,17 @@ class Skill extends \app\components\TActiveRecord
         return (string) $this->id;
     }
 
-    public static function getSkillOptions()
+    public static function getSkillOptions($id)
     {
-        return ArrayHelper::Map(SkillModel::findActive()->all(), 'id', 'title');
+        
+        $selected_skill = Skill::find()->select('skill_id')->where([
+            'session_id' => $id
+        ])->column();
+        
+       
+        return ArrayHelper::Map(SkillModel::findActive()->where(['not in',
+            'id',
+            $selected_skill])->all(), 'id', 'title');
     }
 
     public static function getSessionOptions()
@@ -152,7 +160,7 @@ class Skill extends \app\components\TActiveRecord
                 ],
                 'integer'
             ],
-            [
+            /* [
                 [
                     'skill_id',
                     //'session_id'
@@ -162,7 +170,7 @@ class Skill extends \app\components\TActiveRecord
 //                     'skill_id',
                     'session_id'
                 ]
-            ],
+            ], */
             [
                 [
                     'created_on',

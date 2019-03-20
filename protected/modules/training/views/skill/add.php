@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 	<div class="content-section clearfix panel">
 
-		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
+		<?= $this->render ( '_form', [ 'model' => $model, 'skill' => $skill ] )?></div>
 </div>
 
 

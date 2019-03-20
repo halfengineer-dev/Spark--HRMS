@@ -113,6 +113,7 @@ class AttendeeController extends TController
      */
     public function actionAdd($id)
     {
+      
         $model = new Attendee();
         $model->loadDefaultValues();
         $model->state_id = Attendee::STATE_ACTIVE;
@@ -121,23 +122,28 @@ class AttendeeController extends TController
         if (is_numeric($id)) {
             $training = Session::findOne($id);
             if ($training == null) {
-                throw new NotFoundHttpException('The requested resume does not exist.');
+                throw new NotFoundHttpException('The requested session does not exist.');
             }
             $model->session_id = $id;
         }
-        
+      
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'session_id' => Session::class,
             'user_id' => User::class
         ]);
+  
         $post = \yii::$app->request->post();
+       
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+     
         if ($model->load($post)) {
+           
             // print_r($post['User']['user_id']);exit;
+          
             $users = $post['Attendee']['user_id'];
             
             if (! empty($users)) {
@@ -145,6 +151,7 @@ class AttendeeController extends TController
                     $users = (array) $users;
                 }
                 foreach ($users as $user) {
+                 
                     $new = new Attendee();
                     $new->loadDefaultValues();
                     $new->state_id = $post['Attendee']['state_id'];
@@ -152,7 +159,7 @@ class AttendeeController extends TController
                     $new->user_id = $user;
                     if (! $new->save()) {
                         print_r($new->getErrors());
-                        exit('a');
+                      
                     }
                 }
                 return $this->redirect($model->getUrl('index'));
