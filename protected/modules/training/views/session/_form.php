@@ -44,7 +44,7 @@ echo $form->errorSummary($model);
             'pluginOptions' => [
                 'autoclose' => true,
                 'todayBtn' => true,
-                'format' => 'dd-M-yyyy HH:ii P',
+               // 'format' => 'dd-M-yyyy HH:ii P',
              //  'startDate' => date('Y-m-d H:i:s P'),
                 'todayHighlight' => true            
             ]        

@@ -44,7 +44,11 @@ use yii\widgets\Pjax;
                     'value' => function ($data) { return $data->getRelatedDataLink('trainer_id');  },
                     ],
             'date:datetime',
-            'room_id',
+            [
+                'attribute' => 'room_id',
+                'value' => function ($data) { return $data->getRoom();  },
+                
+            ],
            
             /* 'notes:html',*/
             [
