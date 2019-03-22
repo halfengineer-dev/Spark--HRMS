@@ -22,12 +22,12 @@ class Module extends TModule
 
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Trainings'), '#', 'retweet', Module::isAdmin(), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//training', 'home', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Sessions'), '//training/session', 'plug', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Attendees'), '//training/attendee', 'graduation-cap', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Feedback'), '//training/feedback', 'database', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Skills'), '//training/skill', 'lock', Module::isAdmin()),
+        return TController::addMenu(\Yii::t('app', 'Trainings'), '#', 'retweet', User::isUser(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//training', 'home', User::isUser()),
+            TController::addMenu(\Yii::t('app', 'Sessions'), '//training/session', 'plug', User::isUser()),
+            TController::addMenu(\Yii::t('app', 'Attendees'), '//training/attendee', 'graduation-cap', User::isUser()),
+            TController::addMenu(\Yii::t('app', 'Feedback'), '//training/feedback', 'database', User::isUser()),
+            TController::addMenu(\Yii::t('app', 'Skills'), '//training/skill', 'lock', User::isUser()),
         ]);
     }
    

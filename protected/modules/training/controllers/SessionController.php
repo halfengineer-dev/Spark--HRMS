@@ -182,20 +182,19 @@ class SessionController extends TController
         $model = new User();
         if (isset($post['Session']) && isset($post['Session']['ids'])) {
             
-            
             $sessionIds = ($post['Session']['ids']);
             
             if (! empty($sessionIds)) {
                 foreach ($sessionIds as $sessionId) {
                     
-                        $new = new Attendee();
-                        $new->loadDefaultValues();
-                        $new->state_id = Attendee::STATE_ACTIVE;
-                        $new->session_id = $id;
-                        $new->user_id = $sessionId;
-                        if (! $new->save()) {
-                            print_r($new->getErrors());
-                        }
+                    $new = new Attendee();
+                    $new->loadDefaultValues();
+                    $new->state_id = Attendee::STATE_ACTIVE;
+                    $new->session_id = $id;
+                    $new->user_id = $sessionId;
+                    if (! $new->save()) {
+                        print_r($new->getErrors());
+                    }
                 }
                 return $this->redirect([
                     '/training/session/view',

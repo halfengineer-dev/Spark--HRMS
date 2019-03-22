@@ -51,7 +51,7 @@ class AttendeeController extends TController
                             // 'delete',
                             'ajax',
                             'mass',
-                            'bulk-assign'
+                           
                         ],
                         'allow' => true,
                         'roles' => [
@@ -170,25 +170,7 @@ class AttendeeController extends TController
             'model' => $model
         ]);
     }
-    public function actionBulkAssign($action = 'add')
-    {
-        \Yii::$app->response->format = 'json';
-        $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids');
-        
-        foreach ($Ids as $Id) {
-            $model = $this->findModel($Id);
-            if ($action == 'add') {
-                if (! $this->actionAdd($model->id)) {
-                    return $response['status'] = 'NOK';
-                }
-            }
-        }
-        
-        $response['status'] = 'OK';
-        
-        return $response;
-    }
+ 
     
     /**
      * Updates an existing Attendee model.

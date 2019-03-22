@@ -53,6 +53,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\web\NotFoundHttpException;
+use yii\helpers\ArrayHelper;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -112,7 +113,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function __toString()
     {
-        return (string) $this->full_name ;//. '[' . $this->department . ']';
+        return (string) $this->full_name; // . '[' . $this->department . ']';
     }
 
     public static function getStateOptions()
@@ -157,6 +158,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getType()
     {
         $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    public static function getDepartmentOptions()
+    {
+        return ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
+    }
+
+    public function getDepartment()
+    {
+        $list = self::getDepartmentOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
@@ -359,7 +371,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'email',
             'password',
             'role_id',
-            'state_id'
+            'state_id',
+            'type_id'
         ];
         
         $scenarios['signup'] = [

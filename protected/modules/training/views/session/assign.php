@@ -10,14 +10,12 @@ use yii\widgets\Pjax;
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\training\models\search\Session $searchModel
  */
-$session= $_GET['id']
-?>
+$session = $_GET['id']?>
 <div class="wrapper">
-<div class="user-index">
+	<div class="user-index">
 		<div class=" panel ">
-		
-			<div
-					class="session-index">
+
+			<div class="session-index">
 
 <?=  \app\components\PageHeader::widget(['title'=>'Attendees']); ?>
 
@@ -32,7 +30,7 @@ $session= $_GET['id']
 
     <?php
     
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'session-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -49,23 +47,16 @@ echo TGridView::widget([
             
             'id',
             'full_name',
-            /* 'agenda:html',*/
-             /* [
-                'attribute' => 'department_id',
-                'format' => 'raw',
+            
+            [
+                'attribute' => 'type_id',
+                'label' =>'Department',
+                'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('department_id');
+                    return $data->getDepartment();
                 }
-            ],  */
-                /* [
-                    'attribute' => 'trainer_id',
-                    'format'=>'raw',
-                    'value' => function ($data) { return $data->getRelatedDataLink('trainer_id');  },
-                    ],
-            'date:datetime',
-            'room_id', 
-            */
-            /* 'notes:html',*/
+            ],
+            
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -74,8 +65,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-           /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },], */
+            
             'created_on:datetime',
             
           /*   [
@@ -95,7 +85,8 @@ echo TGridView::widget([
     ?>
 <?php Pjax::end(); ?>
 </div>
-</div></div>
+	</div>
+</div>
 <script> 
 $('#bulk_delete_session-grid').click(function(e) {
 	e.preventDefault();
