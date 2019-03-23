@@ -14,7 +14,7 @@ $config = [
     'id' => PROJECT_ID,
     'name' => PROJECT_NAME,
     'basePath' => dirname(__DIR__),
-	'runtimePath' => RUNTIME_PATH,
+    'runtimePath' => RUNTIME_PATH,
     'bootstrap' => [
         'log'
     ],
@@ -49,7 +49,7 @@ $config = [
     'params' => $params,
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
-        '@npm'   => '@vendor/npm-asset',
+        '@npm' => '@vendor/npm-asset'
     ]
 ];
 
@@ -68,7 +68,7 @@ $config['modules']['installer'] = [
     'sqlfile' => [
         DB_BACKUP_FILE_PATH . '/install.sql'
     
-    ],
+    ]
 ];
 $config['modules']['massemailer'] = [
     'class' => 'app\modules\massemailer\Module',
@@ -77,7 +77,7 @@ $config['modules']['massemailer'] = [
 $config['modules']['emailreader'] = [
     'class' => 'app\modules\emailreader\Module',
     'ruleActionHelper' => 'app\models\User'
-    
+
 ];
 $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'
@@ -122,5 +122,10 @@ $config['modules']['finance'] = [
 ];
 $config['modules']['review'] = [
     'class' => 'app\modules\review\Module'
+];
+
+$config['modules']['payroll'] = [
+    'class' => 'app\modules\payroll\Module',
+    'employeeModel' => 'app\modules\employee\models\profile'
 ];
 return $config;

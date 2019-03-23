@@ -264,4 +264,8 @@ $config['modules']['inventory'] = [
 $config['modules']['finance'] = [
     'class' => 'app\modules\finance\Module'
 ];
+$config['modules']['payroll'] = [
+    'class' => 'app\modules\payroll\Module',
+    'employeeModel' => 'app\modules\employee\models\profile',
+];
 return $config;

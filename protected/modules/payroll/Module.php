@@ -4,26 +4,32 @@
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 namespace app\modules\payroll;
+
 use app\components\TController;
 use app\components\TModule;
 use app\models\User;
+
 /**
  * payroll module definition class
  */
 class Module extends TModule
 {
+
     const NAME = 'payroll';
 
     public $controllerNamespace = 'app\modules\payroll\controllers';
-	
-	//public $defaultRoute = 'payroll';
-	
 
+    public $employeeModel = 'app\models\User';
 
+    // public $defaultRoute = 'payroll';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Payrolls'), '#', 'key ', Module::isAdmin(), [
-           // TController::addMenu(\Yii::t('app', 'Home'), '//payroll', 'lock', Module::isAdmin()),
+        return TController::addMenu(\Yii::t('app', 'Payrolls'), '#', 'key ', User::isAdmin(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//payroll', 'lock', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'List'), '//payroll/month', 'lock', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Heads'), '//payroll/heads', 'lock', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'SalarySlips'), '//payroll/salary-slip', 'lock', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Transfers'), '//payroll/transfer', 'lock', User::isAdmin())
         ]);
     }
 
@@ -31,18 +37,15 @@ class Module extends TModule
     {
         return __DIR__ . '/db/install.sql';
     }
-  
-    
-   /* public static function getRules()
+
+    public static function getRules()
     {
         return [
             
-            'payroll/<id:\d+>/<title>' => 'payroll/post/view',
-           // 'payroll/post/<id:\d+>/<file>' => 'payroll/post/image',
-           //'payroll/category/<id:\d+>/<title>' => 'payroll/category/type'
+            'payroll/<id:\d+>/<title>' => 'payroll/post/view'
+            // 'payroll/post/<id:\d+>/<file>' => 'payroll/post/image',
+            // 'payroll/category/<id:\d+>/<title>' => 'payroll/category/type'
         
         ];
     }
-    */
-    
 }
