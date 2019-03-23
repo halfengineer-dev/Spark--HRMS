@@ -39,15 +39,15 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'option_3')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'option_3')->textInput(['maxlength' => 255])  ?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'option_4')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'option_4')->textInput(['maxlength' => 255])  ?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'option_5')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'option_5')->textInput(['maxlength' => 255])  ?>
 	 		
 
 

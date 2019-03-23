@@ -15,6 +15,7 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\modules\poll\models\Post;
 /**
  * ResponseController implements the CRUD actions for Response model.
  */
@@ -103,19 +104,20 @@ class ResponseController extends TController
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd( $id)
     {
         $model = new Response();
         $model->loadDefaultValues();
         $model->state_id = Response::STATE_ACTIVE;
         
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
+        if (is_numeric($id)) {
+            $resume = Post::findOne($id);
             if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
-        }*/
+                $model->question_id = $id;
+                else
+                    throw new NotFoundHttpException('The requested resume does not exist.');
+        }
+        
         
         $model->checkRelatedData([
        	'created_by_id' => User::class,
@@ -135,7 +137,8 @@ class ResponseController extends TController
             ]);
 
     }
-
+  
+    
     /**
      * Updates an existing Response model.
      * If update is successful, the browser will be redirected to the 'view' page.

@@ -78,6 +78,11 @@ AppAsset::register($this);
 						<li
 							class="<?php echo ( \Yii::$app->controller->id == 'site' && \Yii::$app->controller->action->id == 'pricing' ) ? 'active' : null; ?> nav-item"><a
 							href="<?=Url::to(['/pricing']);?>">Pricing</a></li>
+							
+							<li
+							class="<?php echo ( \Yii::$app->controller->id == 'content' && \Yii::$app->controller->action->id == 'index' ) ? 'active' : null; ?> nav-item"><a
+							href="<?=Url::to(['/help']);?>">Help</a></li>
+							
 						<li
 							class="<?php echo ( \Yii::$app->controller->id == 'blog' && \Yii::$app->controller->action->id == 'index' ) ? 'active' : null; ?> nav-item"><a
 							href="<?=Url::to(['/blog']);?>">Blog</a></li>
