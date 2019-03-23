@@ -146,6 +146,12 @@ class Platform extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'title'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'created_by_id'
                 ],
                 'exist',

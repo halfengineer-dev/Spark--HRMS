@@ -25,19 +25,9 @@ class UserRole extends \app\components\TActiveRecord
         return (string) $this->title;
     }
 
-    public static function getRankOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
     public function getRank()
     {
-        $list = self::getRankOptions();
-        return isset($list[$this->rank_id]) ? $list[$this->rank_id] : 'Not Defined';
+        return $this->rank_id;
     }
 
     const STATE_INACTIVE = 0;
@@ -140,6 +130,15 @@ class UserRole extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
+            
+            [
+                [
+                    'title',
+                    'rank_id'
+                ],
+                'unique'
+            ],
+            
             [
                 [
                     'state_id'

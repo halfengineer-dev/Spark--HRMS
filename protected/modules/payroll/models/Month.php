@@ -362,16 +362,17 @@ class Month extends \app\components\TActiveRecord
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->title = isset($item['title'])?$item['title']:$faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->month = isset($item['month'])?$item['month']:$faker->date($format = 'Y-m-d', $max = 'now');
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->amount = isset($item['amount'])?$item['amount']:$faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id'])?$item['type_id']:0;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->company_id = isset($item['company_id'])?$item['company_id']:1;
+            
             $model->save();
         }
     }

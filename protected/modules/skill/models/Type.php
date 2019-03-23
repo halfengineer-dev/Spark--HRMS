@@ -74,9 +74,9 @@ class Type extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Engineering",
+            "Management",
+            "Others"
         ];
     }
 
@@ -162,6 +162,12 @@ class Type extends \app\components\TActiveRecord
                     'title'
                 ],
                 'trim'
+            ],
+            [
+                [
+                    'title'
+                ],
+                'unique'
             ],
             [
                 [
@@ -335,16 +341,17 @@ class Type extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         if (self::find()->count() != 0)
             return;
-        foreach( $data as $item) {
+        foreach ($data as $item) {
             $model = new self();
             
             $model->title = $item['title'];
             $model->state_id = self::STATE_ACTIVE;
-           // $model->type_id = 0;
+            // $model->type_id = 0;
             $model->save();
         }
     }

@@ -29,12 +29,15 @@ class Head extends \app\components\TActiveRecord
         return (string) $this->title;
     }
 
+    const TYPE_INCOME = 0;
+
+    const TYPE_DEDUCTION = 1;
+
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Income",
+            "Deduction"
         ];
     }
 
@@ -161,6 +164,13 @@ class Head extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
+            
+            [
+                [
+                    'title'
+                ],
+                'unique'
+            ],
             [
                 [
                     'type_id'
@@ -250,8 +260,9 @@ class Head extends \app\components\TActiveRecord
         if (! parent::beforeDelete()) {
             return false;
         }
-        // TODO : start here
-        // Item::deleteRelatedAll(['head_id'=>$this->id]);
+        Item::deleteRelatedAll([
+            'head_id' => $this->id
+        ]);
         return parent::beforeDelete();
     }
 
@@ -328,10 +339,9 @@ class Head extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
-            
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }

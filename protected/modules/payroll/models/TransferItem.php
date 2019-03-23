@@ -426,26 +426,27 @@ class TransferItem extends \app\components\TActiveRecord
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->amount = isset($item['amount']) ? $item['amount'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->month = isset($item['month']) ? $item['month'] : $faker->date($format = 'Y-m-d', $max = 'now');
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->name;
+            $model->account_name = isset($item['account_name']) ? $item['account_name'] : $faker->name;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->account_number = isset($item['account_number']) ? $item['account_number'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->ifsc_code = isset($item['ifsc_code']) ? $item['ifsc_code'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->name;
+            $model->bank_name = isset($item['bank_name']) ? $item['bank_name'] : $faker->name;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->transfer_id = isset($item['transfer_id']) ? $item['transfer_id'] : 1;
+            $model->save();
             $model->save();
         }
     }
