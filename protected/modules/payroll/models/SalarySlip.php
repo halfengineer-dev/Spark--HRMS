@@ -32,7 +32,9 @@ namespace app\modules\payroll\models;
 
 use app\models\User;
 use app\modules\company\models\Company;
+use app\modules\employee\models\Profile as EmployeeProfile;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class SalarySlip extends \app\components\TActiveRecord
 {
@@ -101,27 +103,19 @@ class SalarySlip extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
     }
 
     public static function getEmployeeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(EmployeeProfile::findActive()->all(), 'id', 'title');
     }
 
     public function getEmployee()
     {
-        $list = self::getEmployeeOptions();
-        return isset($list[$this->employee_id]) ? $list[$this->employee_id] : 'Not Defined';
+        return $this->hasOne(EmployeeProfile::className(), [
+            'id' => 'employee_id'
+        ]);
     }
 
     public function beforeValidate()
