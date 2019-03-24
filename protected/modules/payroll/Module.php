@@ -24,7 +24,7 @@ class Module extends TModule
     // public $defaultRoute = 'payroll';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Payrolls'), '#', 'key ', User::isAdmin(), [
+        return TController::addMenu(\Yii::t('app', 'Payroll'), '#', 'key ', User::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//payroll', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'List'), '//payroll/month', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Heads'), '//payroll/heads', 'lock', User::isAdmin()),
