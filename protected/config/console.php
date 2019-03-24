@@ -25,9 +25,7 @@ $config = [
     'components' => [
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
-            'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.28/',
-            'enablePrettyUrl' => true,
-            'showScriptName' => false
+            'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.28/'
         ],
         'cache' => [
             'class' => 'yii\caching\FileCache'
