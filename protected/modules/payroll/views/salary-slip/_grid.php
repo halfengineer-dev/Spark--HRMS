@@ -33,6 +33,8 @@ use yii\widgets\Pjax;
             'id',
             'title',
             /* 'month:date',*/
+            'total_days',
+            'working_days',
             'take_home',
             'gross',
             /* 'pf',*/
@@ -42,14 +44,14 @@ use yii\widgets\Pjax;
             'deductions',
             ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],
-            [
+            /* [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
-            [
+			'value' => function ($data) { return $data->getStateBadge();  },],*/
+            /* [
 				'attribute' => 'company_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
-				],
+				],*/
             /* 'employee_id',*/
             /* [
 				'attribute' => 'created_by_id',

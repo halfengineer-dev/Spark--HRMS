@@ -10,6 +10,8 @@
  * @property integer $id
  * @property string $title
  * @property string $month
+ * @property string $total_days
+ * @property string $working_days
  * @property integer $take_home
  * @property integer $gross
  * @property integer $pf
@@ -30,9 +32,7 @@ namespace app\modules\payroll\models;
 
 use app\models\User;
 use app\modules\company\models\Company;
-use app\modules\employee\models\Profile as EmployeeProfile;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 class SalarySlip extends \app\components\TActiveRecord
 {
@@ -57,7 +57,7 @@ class SalarySlip extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_PENDING = 0;
+    const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;
 
@@ -66,7 +66,7 @@ class SalarySlip extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_PENDING => "Pending",
+            self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
             self::STATE_DELETED => "Deleted"
         ];
@@ -81,7 +81,7 @@ class SalarySlip extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_PENDING => "default",
+            self::STATE_INACTIVE => "default",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
@@ -93,7 +93,7 @@ class SalarySlip extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_PENDING => "Deactivate",
+            self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
             self::STATE_DELETED => "Delete"
         ];
@@ -101,19 +101,27 @@ class SalarySlip extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+        // return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
     }
 
     public static function getEmployeeOptions()
     {
-        return ArrayHelper::Map(EmployeeProfile::findActive()->all(), 'id', 'title');
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
     }
 
     public function getEmployee()
     {
-        return $this->hasOne(EmployeeProfile::className(), [
-            'id' => 'employee_id'
-        ]);
+        $list = self::getEmployeeOptions();
+        return isset($list[$this->employee_id]) ? $list[$this->employee_id] : 'Not Defined';
     }
 
     public function beforeValidate()
@@ -148,6 +156,8 @@ class SalarySlip extends \app\components\TActiveRecord
             [
                 [
                     'title',
+                    'total_days',
+                    'working_days',
                     'take_home',
                     'gross',
                     'deductions',
@@ -164,6 +174,13 @@ class SalarySlip extends \app\components\TActiveRecord
                     'created_on'
                 ],
                 'safe'
+            ],
+            [
+                [
+                    'total_days',
+                    'working_days'
+                ],
+                'number'
             ],
             [
                 [
@@ -244,6 +261,8 @@ class SalarySlip extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
             'month' => Yii::t('app', 'Month'),
+            'total_days' => Yii::t('app', 'Total Days'),
+            'working_days' => Yii::t('app', 'Working Days'),
             'take_home' => Yii::t('app', 'Take Home'),
             'gross' => Yii::t('app', 'Gross'),
             'pf' => Yii::t('app', 'Pf'),
@@ -335,6 +354,8 @@ class SalarySlip extends \app\components\TActiveRecord
         $json['id'] = $this->id;
         $json['title'] = $this->title;
         $json['month'] = $this->month;
+        $json['total_days'] = $this->total_days;
+        $json['working_days'] = $this->working_days;
         $json['take_home'] = $this->take_home;
         $json['gross'] = $this->gross;
         $json['pf'] = $this->pf;
@@ -391,6 +412,8 @@ class SalarySlip extends \app\components\TActiveRecord
             
             $model->title = $faker->text(10);
             $model->month = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->total_days = $faker->text(10);
+            $model->working_days = $faker->text(10);
             $model->take_home = $faker->text(10);
             $model->gross = $faker->text(10);
             $model->pf = $faker->text(10);
@@ -413,30 +436,34 @@ class SalarySlip extends \app\components\TActiveRecord
         foreach ($data as $item) {
             $model = new self();
             
-            $model->title = isset($item['title'])?$item['title']:$faker->text(10);
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             
-            $model->month = isset($item['month'])?$item['month']:$faker->date($format = 'Y-m-d', $max = 'now');
+            $model->month = isset($item['month']) ? $item['month'] : $faker->date($format = 'Y-m-d', $max = 'now');
             
-            $model->take_home = isset($item['take_home'])?$item['take_home']:$faker->text(10);
+            $model->total_days = isset($item['total_days']) ? $item['total_days'] : $faker->text(10);
             
-            $model->gross = isset($item['gross'])?$item['gross']:$faker->text(10);
+            $model->working_days = isset($item['working_days']) ? $item['working_days'] : $faker->text(10);
             
-            $model->pf = isset($item['pf'])?$item['pf']:$faker->text(10);
+            $model->take_home = isset($item['take_home']) ? $item['take_home'] : $faker->text(10);
             
-            $model->esi = isset($item['esi'])?$item['esi']:$faker->text(10);
+            $model->gross = isset($item['gross']) ? $item['gross'] : $faker->text(10);
             
-            $model->tds = isset($item['tds'])?$item['tds']:$faker->text(10);
+            $model->pf = isset($item['pf']) ? $item['pf'] : $faker->text(10);
             
-            $model->extra = isset($item['extra'])?$item['extra']:$faker->text(10);
+            $model->esi = isset($item['esi']) ? $item['esi'] : $faker->text(10);
             
-            $model->deductions = isset($item['deductions'])?$item['deductions']:$faker->text(10);
+            $model->tds = isset($item['tds']) ? $item['tds'] : $faker->text(10);
             
-            $model->type_id = isset($item['type_id'])?$item['type_id']:0;
+            $model->extra = isset($item['extra']) ? $item['extra'] : $faker->text(10);
+            
+            $model->deductions = isset($item['deductions']) ? $item['deductions'] : $faker->text(10);
+            
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->company_id = isset($item['company_id'])?$item['company_id']:1;
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
             
-            $model->employee_id = isset($item['employee_id'])?$item['employee_id']:1;
+            $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
             $model->save();
         }
     }

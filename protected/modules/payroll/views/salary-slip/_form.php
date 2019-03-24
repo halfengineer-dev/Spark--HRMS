@@ -46,6 +46,14 @@ echo $form->errorSummary($model);
 	 		
 
 
+		 <?php echo $form->field($model, 'total_days')->textInput(['maxlength' => 2]) ?>
+	 		
+
+
+		 <?php echo $form->field($model, 'working_days')->textInput(['maxlength' => 2]) ?>
+	 		
+
+
 		 <?php echo $form->field($model, 'take_home')->textInput() ?>
 	 		
 
@@ -61,14 +69,14 @@ echo $form->errorSummary($model);
 		 <?php /*echo $form->field($model, 'esi')->textInput() */ ?>
 	 		
 
-
-		 <?php /*echo $form->field($model, 'tds')->textInput() */ ?>
-	 		
-
 	</div>
 	<div class="col-md-6">
 
 		
+		 <?php /*echo $form->field($model, 'tds')->textInput() */ ?>
+	 		
+
+
 		 <?php /*echo $form->field($model, 'extra')->textInput() */ ?>
 	 		
 

@@ -76,6 +76,8 @@ CREATE TABLE IF NOT EXISTS `tbl_payroll_salary_slip` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `month` date DEFAULT NULL,
+  `total_days` decimal(2,1) NOT NULL,
+  `working_days` decimal(2,1) NOT NULL,
   `take_home` int(11) NOT NULL,
   `gross` int(11) NOT NULL,
   `pf` int(11) DEFAULT NULL,

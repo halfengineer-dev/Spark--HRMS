@@ -23,6 +23,7 @@ class SalarySlip extends SalarySlipModel
         return [
             [['id', 'take_home', 'gross', 'pf', 'esi', 'tds', 'extra', 'deductions', 'type_id', 'state_id', 'company_id', 'employee_id', 'created_by_id'], 'integer'],
             [['title', 'month', 'created_on'], 'safe'],
+            [['total_days', 'working_days'], 'number'],
         ];
     }
 
@@ -62,6 +63,8 @@ class SalarySlip extends SalarySlipModel
         }
 
         $query->andFilterWhere([
+            'total_days' => $this->total_days,
+            'working_days' => $this->working_days,
             'take_home' => $this->take_home,
             'gross' => $this->gross,
             'pf' => $this->pf,

@@ -34,6 +34,8 @@ $this->params['breadcrumbs'][] = (string)$model;
             'id',
             /*'title',*/
             'month:date',
+            'total_days',
+            'working_days',
             'take_home',
             'gross',
             'pf',
