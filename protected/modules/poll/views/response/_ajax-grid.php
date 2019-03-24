@@ -31,16 +31,17 @@ if (! empty($menu))
             'id',
             'answer',
             [
+                'attribute' => 'question_id',
+                'format'=>'raw',
+                'value' => function ($data) { return $data->getRelatedDataLink('question_id');  },
+                ],
+            [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
+            /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+			'value' => function ($data) { return $data->getType();  },], */
             'created_on:datetime',
-            [
-				'attribute' => 'question_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('question_id');  },
-				],
+          
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

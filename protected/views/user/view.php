@@ -63,17 +63,20 @@ echo \app\components\PageHeader::widget([
                 'format' => 'html',
                 'value' => $model->getRoleOptions($model->role_id)
             ],
+            
+           
             /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
             
             ], */
-								/* [
-										'attribute' => 'type_id',
-										'value' => $model->getType ()
-								], */
-								'last_visit_time:datetime',
+								 [
+                'attribute' => 'type_id',
+                'label' => 'Department',
+                'value' => $model->getDepartment()
+            ],
+            'last_visit_time:datetime',
             'last_action_time:datetime',
             'last_password_change:datetime',
             // 'login_error_count',

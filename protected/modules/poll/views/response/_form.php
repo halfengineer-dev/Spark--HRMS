@@ -27,19 +27,18 @@ echo $form->errorSummary($model);
 
 
 
-		 <?php echo $form->field($model, 'answer')->textInput() ?>
 	 		
-
+ <?php echo $form->field($model, 'answer')->radioList($model->getQuestionOptions(), ['prompt' => '']) ->label(false) ?>
 
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'question_id')->dropDownList($model->getQuestionOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'question_id')->dropDownList($model->getQuestionOptions(), ['prompt' => '']) ?>
 	 		
 
 

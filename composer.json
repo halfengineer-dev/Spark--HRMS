@@ -42,7 +42,8 @@
  "alexantr/yii2-elfinder": "^1.5",
         "alexantr/yii2-ckeditor": "^2.2",
         "yiisoft/yii2-bootstrap4": "^2.0",
-		"2amigos/yii2-arrayquery-component": "*"
+		"2amigos/yii2-arrayquery-component": "*",
+		"kartik-v/yii2-widget-rangeinput": "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",

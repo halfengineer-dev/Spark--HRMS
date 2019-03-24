@@ -2,6 +2,8 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
+use app\models\Department;
+use yii\helpers\ArrayHelper;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
@@ -33,7 +35,7 @@ use yii\helpers\Html;
 		
 		 <?php echo $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
 
-	 		
+	 	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getDepartmentOptions(), ['prompt' => ''])->label('Department') ?>	
  	
 		
 		 <?php //echo $form->field($model, 'password')->passwordInput(['maxlength' => 128]) ?>

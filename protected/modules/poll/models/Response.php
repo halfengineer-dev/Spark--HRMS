@@ -21,6 +21,7 @@ namespace app\modules\poll\models;
 
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Response extends \app\components\TActiveRecord
 {
@@ -89,12 +90,12 @@ class Response extends \app\components\TActiveRecord
 
     public static function getQuestionOptions()
     {
-        return [
+      /*   return [
             "TYPE1",
             "TYPE2",
             "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Post::findActive ()->all (), 'id', 'title' );
+        ]; */
+        return ArrayHelper::Map ( Post::findActive ()->all (), 'id', 'question' );
     }
 
     public function beforeValidate()
