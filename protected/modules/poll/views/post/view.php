@@ -3,6 +3,7 @@ use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use miloschuman\highcharts\Highcharts;
 use app\models\User;
+use app\modules\poll\models\Response;
 /* @var $this yii\web\View */
 /* @var $model app\modules\poll\models\Post */
 
@@ -68,6 +69,18 @@ echo \app\components\TDetailView::widget([
 </div>
 			<div class="col-md-6">
 <?php
+
+
+
+$response = Response::getQuestionOptions($model->id);
+
+$result = [];
+foreach ($response as $key => $data) {
+    $result[] = ['name' => $data,'y' => Response::calculatePercentage($model->id,$key), 'colorByPoint' => true,];
+  
+}
+
+
 echo Highcharts::widget([
     'scripts' => [
         'highcharts-3d',
@@ -110,34 +123,7 @@ echo Highcharts::widget([
                 'name' => 'Total Count',
                 'colorByPoint' => true,
                 
-                'data' => [
-                    
-                    [
-                        'name' => 'Sent',
-                        'color' => '#21cb75',
-                        'y' => (int) 1
-                        // 'selected' => true
-                    ],
-                    
-                    [
-                        'name' => 'Seen',
-                        'color' => '#0096ff',
-                        'y' => (int) 1
-                        // 'selected' => true
-                    ],
-                    [
-                        'name' => 'Replied',
-                        'color' => '#dd9600',
-                        'y' => (int) 1
-                        // 'selected' => true
-                    ],
-                    [
-                        'name' => 'Pending',
-                        'color' => '#dd3300',
-                        'y' => (int) 1,
-                        'selected' => true
-                    ]
-                ]
+                'data' => $result
             ]
         ]
     ]
