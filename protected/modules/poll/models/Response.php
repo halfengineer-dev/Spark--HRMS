@@ -21,10 +21,14 @@ namespace app\modules\poll\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 class Response extends \app\components\TActiveRecord
 {
+
+    public function __toString()
+    {
+        return (string) $this->question->question;
+    }
 
     const STATE_INACTIVE = 0;
 
@@ -97,12 +101,13 @@ class Response extends \app\components\TActiveRecord
         }
         return $responseArray;
     }
-    public function getQuestionResponse($question_id,$answer_id)
+
+    public function getQuestionResponse($question_id, $answer_id)
     {
-       
         $list = self::getQuestionOptions($question_id);
         return isset($list[$answer_id]) ? $list[$answer_id] : 'Not Defined';
     }
+
     public static function calculatePercentage($question_id, $answer_id)
     {
         $answersCount = Response::find()->where([
@@ -110,17 +115,15 @@ class Response extends \app\components\TActiveRecord
             'answer' => $answer_id
         ])->count();
         
-        
         $totalAnswers = Response::find()->where([
             'question_id' => $question_id
         ])->count();
-        if(!empty($totalAnswers)){
-      
-        $average = $answersCount * 100 / $totalAnswers ;
-        
-        return round($average);
-        }
-        
+        if (! empty($totalAnswers)) {
+            
+            $average = $answersCount * 100 / $totalAnswers;
+            
+            return round($average);
+        } 
         else
             return 0;
     }
