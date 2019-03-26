@@ -30,6 +30,7 @@ use app\modules\finance\models\Currency;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
 
 class Invoice extends \app\components\TActiveRecord
 {
@@ -47,6 +48,18 @@ class Invoice extends \app\components\TActiveRecord
         return (string) $this->project_id;
     }
 
+    public static function getMilestoneOptions()
+    {
+        return ArrayHelper::Map(Milestone::findActive()->all(), 'id', 'title');
+    }
+    public static function getClientOptions()
+    {
+        return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
+    }
+    public static function getCompanyOptions()
+    {
+        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+    }
     public static function getProjectOptions()
     {
         return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');

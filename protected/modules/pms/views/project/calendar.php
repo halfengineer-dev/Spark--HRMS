@@ -6,6 +6,7 @@ use yii\helpers\Url;
 use yii2fullcalendar\models\Event;
 use app\modules\pms\models\Project;
 
+
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -19,6 +20,8 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
+$y = Yii::$app->request->getQueryParam('y', date('Y'));
+
 $models = Project::find()->where([
     'in',
     'state_id',
@@ -26,22 +29,23 @@ $models = Project::find()->where([
         Project::STATE_NSY,
         Project::STATE_PLAN,
         Project::STATE_DEV,
+        Project::STATE_MAINTANCE
     ]
-])->all();
+])->andWhere([
+    'like',
+    'planned_end_date',
+    $y
+]);
 $events = [];
-if (! empty($models)) {
-    foreach ($models as $model) {
+    foreach ($models->each() as $model) {
         $event = new Event();
         $event->id = $model->id;
         $event->title = $model->title . '[' . $model->getState() . ']';
-        $event->url = $model->url;
+        $event->url = $model->url; 
         $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
         $event->backgroundColor = "#fa5604";
         $events[] = $event;
     }
-}
-
-
 
 
 ?>

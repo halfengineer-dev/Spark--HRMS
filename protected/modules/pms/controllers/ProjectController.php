@@ -68,6 +68,7 @@ class ProjectController extends TController
                             'ajax',
                             'mass',
                             'calendar',
+                            'calender',
                             'tasks'
                         ],
                         'allow' => true,
@@ -158,6 +159,30 @@ class ProjectController extends TController
             'events' => $events
         ]);
     }
+    
+    
+    public function actionCalender($m = 0)
+    {
+        $projects = Project::findActive();
+        
+        $events = [];
+        foreach ($projects->each() as $model) {
+            
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = $model . '[' . $model->getState() . ']';
+            $event->url = $model->url;
+            $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
+            $event->backgroundColor = RandomColor::fromText($model);
+            $events[] = $event;
+        }
+        
+        $this->updateMenuItems();
+        return $this->render('/task/calendar', [
+            'events' => $events
+        ]);
+    }
+    
 
     /**
      * Lists all Project models.
@@ -497,6 +522,14 @@ class ProjectController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['calender'] = [
+                            'label' => '<span class="glyphicon glyphicon-calendar"></span>',
+                            'title' => Yii::t('app', 'Calender'),
+                            'url' => [
+                                'calender'
+                            ]
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['close-all'] = [

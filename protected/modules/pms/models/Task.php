@@ -217,7 +217,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getAssignToOptions()
     {
-        return ArrayHelper::Map(User::findActive(), 'id', 'full_name');
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public function beforeValidate()
@@ -232,7 +232,7 @@ class Task extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->assigned_to_id)) {
+            if (empty($this->assign_to_id)) {
                 $this->assigned_to_id = Yii::$app->user->id;
             }
             if (empty($this->created_by_id)) {
