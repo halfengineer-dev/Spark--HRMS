@@ -37,6 +37,7 @@ namespace app\modules\review\models;
 
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Feedback extends \app\components\TActiveRecord
 {
@@ -115,13 +116,13 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        
+        return ArrayHelper::Map ( User::findActive ()->where([
+            
+            'role_id' => User::ROLE_MANAGER
+        ])->all(), 'id', 'full_name' );
     }
-
+    
     public function getManager()
     {
         $list = self::getManagerOptions();

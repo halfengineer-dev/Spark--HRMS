@@ -27,6 +27,7 @@ namespace app\modules\review\models;
 use app\models\Department;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class MonthlyFeedback extends \app\components\TActiveRecord
 {
@@ -38,12 +39,8 @@ class MonthlyFeedback extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'title' );
+       
+        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
     }
 
     const STATE_INACTIVE = 0;
@@ -105,12 +102,8 @@ class MonthlyFeedback extends \app\components\TActiveRecord
 
     public static function getDepartmentOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Department::findActive ()->all (), 'id', 'title' );
+      
+         return ArrayHelper::Map ( Department::findActive ()->all (), 'id', 'title' );
     }
 
     public function beforeValidate()
@@ -262,7 +255,13 @@ class MonthlyFeedback extends \app\components\TActiveRecord
             'id' => 'user_id'
         ]);
     }
-
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
+    
     public static function getHasManyRelations()
     {
         $relations = [];

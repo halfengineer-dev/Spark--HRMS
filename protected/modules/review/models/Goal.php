@@ -32,6 +32,7 @@ namespace app\modules\review\models;
 
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Goal extends \app\components\TActiveRecord
 {
@@ -46,6 +47,18 @@ class Goal extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+    
+    const TYPE_MONTHLY = 0;
+    
+    const TYPE_QUARTELY = 1;
+    
+    const TYPE_HALF_YEARLY = 2;
+    
+    const TYPE_YEARLY = 3;
+    
+    
+    
+    
 
     public static function getStateOptions()
     {
@@ -85,11 +98,14 @@ class Goal extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+       
+            return [
+                self::TYPE_MONTHLY => "Monthly",
+                self::TYPE_QUARTELY => "Quartely",
+                self::TYPE_HALF_YEARLY => "Half Yearly",
+                self::TYPE_YEARLY => "Yearly",
+            ];
+        
     }
 
     public function getType()
@@ -100,22 +116,20 @@ class Goal extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'title' );
+       
+        return ArrayHelper::Map ( User::findActive ()->where([
+            
+            'role_id' => User::ROLE_MANAGER
+        ])->all(), 'id', 'full_name' );
     }
-
+    
+    
+    
+    
     public static function getUserOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'title' );
+      
+        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
     }
 
     public function beforeValidate()

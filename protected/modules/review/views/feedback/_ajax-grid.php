@@ -43,8 +43,8 @@ if (! empty($menu))
             /* 'others:html',*/
             /* 'training_required:html',*/
             /* 'data:html',*/
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
+             ['attribute' => 'manager_id',
+			'value' => function ($data) { return $data->getManager();  },], 
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
