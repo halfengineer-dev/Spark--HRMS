@@ -1,8 +1,9 @@
 <?php
 
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
+use kartik\date\DatePicker;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\LeaveRequest */
@@ -13,32 +14,35 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					 'layout' => 'horizontal',
-						'id'	=> 'leave-request-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        'layout' => 'horizontal',
+        'id' => 'leave-request-form'
+    ]);
+    
+    echo $form->errorSummary($model);
+    ?>
 
 
 
 
 
-		 <?php echo  $form->field($model, 'start_date')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'start_date')->textarea(['rows' => 6]); ?>
+		 <?php //echo  $form->field($model, 'start_date')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'start_date')->textarea(['rows' => 6]); ?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			//'minDate' => 0,
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+		 <?php
+/*
+ * echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
+ * [
+ * //'dateFormat' => 'php:Y-m-d',
+ * 'options' => [ 'class' => 'form-control' ],
+ * 'clientOptions' =>
+ * [
+ * //'minDate' => 0,
+ * 'changeMonth' => true,'changeYear' => true ] ])
+ */
+?>
 	 		
 
 
@@ -46,19 +50,32 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'is_shortleave')->textInput() ?>
+		 <?php echo $form->field($model, 'is_shortleave')->checkbox() ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
-
+ <?php
+	 		 
+    echo $form->field($model, 'start_date')->widget(DatePicker::class, [
+        
+        'options' => [
+            'class' => 'form-control',
+        ],
+        'pluginOptions' => [
+            'format' => 'yyyy-mm-d',
+            'todayHighlight' => true,
+            'multidate' => true
+        ]
+    ])?>
+    
 
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); ?>
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	 <?php //echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 

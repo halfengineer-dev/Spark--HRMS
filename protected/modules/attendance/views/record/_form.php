@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\time\TimePicker;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\Record */
@@ -27,22 +28,22 @@ echo $form->errorSummary($model);
 
 
 
-		 <?php /*echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class,
+		 <?php echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
 	 				'clientOptions' =>
 	 				[
 			//'minDate' => 0,
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+			'changeMonth' => true,'changeYear' => true ] ]) ?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) */ ?>
+		 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
 
 
@@ -58,11 +59,11 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'total_working_hours')->widget(kartik\widgets\TimePicker::class,[]) ?>
+		 <?php echo $form->field($model, 'total_working_hours')->textInput(['maxlength' => 255]) ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'is_verified')->textInput() ?>
+		 <?php echo $form->field($model, 'is_verified')->checkbox() ?>
 	 		
 
 

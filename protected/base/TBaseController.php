@@ -201,6 +201,8 @@ abstract class TBaseController extends Controller
             $this->nav_left[] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
             $this->nav_left[] = \app\modules\help\Module::subNav();
+        if (yii::$app->hasModule('attendance'))
+            $this->nav_left[] = \app\modules\attendance\Module::subNav();
         
         if (User::isAdmin()) {
             if (yii::$app->hasModule('massemailer'))

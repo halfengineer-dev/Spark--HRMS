@@ -26,9 +26,16 @@ namespace app\modules\attendance\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Record extends \app\components\TActiveRecord
 {
+    
+    const TYPE_AUTO = 1;
+    
+    const TYPE_MANUAL = 2;
+    
+   // const STATE_
 
     public function __toString()
     {
@@ -37,20 +44,14 @@ class Record extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
     }
 
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_AUTO => "Auto",
+            self::TYPE_MANUAL => "Manual"
         ];
     }
 

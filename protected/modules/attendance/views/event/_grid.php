@@ -17,30 +17,41 @@ use yii\widgets\Pjax;
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_event-grid"])?>
 <?php Pjax::begin(['id'=>'event-pjax-grid']); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'event-grid-view',
+    <?php
+    
+echo TGridView::widget([
+        'id' => 'event-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-           [ 
-								'name' => 'check',
-								'class' => 'yii\grid\CheckboxColumn',
-								'visible' => User::isAdmin () 
-						],
-
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
+            
             'id',
-            ['attribute' => 'event_type_id','filter'=>isset($searchModel)?$searchModel->getEventTypeOptions():null,
-			'value' => function ($data) { return $data->getEventType();  },],
+            [
+                'attribute' => 'event_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getEventTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getEventType();
+                }
+            ],
             'date:date',
             'time:time',
             'machine_event_id',
             [
-				'attribute' => 'user_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('user_id');  },
-				],
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('user_id');
+                }
+            ],
             'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
@@ -48,9 +59,13 @@ use yii\widgets\Pjax;
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 <script> 
 $('#bulk_delete_event-grid').click(function(e) {

@@ -28,6 +28,22 @@ use Yii;
 class LeaveRequest extends \app\components\TActiveRecord
 {
 
+    const TYPE_AUTO = 0;
+
+    const TYPE_CASUAL = 1;
+
+    const TYPE_PAID = 2;
+
+    const TYPE_OTHERS = 3;
+
+    const STATE_PENDING = 0;
+
+    const STATE_APPROVED = 1;
+
+    const STATE_CANCELLED = 2;
+
+    const STATE_REJECTED = 3;
+
     public function __toString()
     {
         return (string) $this->start_date;
@@ -36,9 +52,10 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_AUTO => "Auto",
+            self::TYPE_CASUAL => "Casual",
+            self::TYPE_PAID => "Paid",
+            self::TYPE_OTHERS => "Others"
         ];
     }
 
@@ -57,9 +74,10 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_PENDING => "Pending",
+            self::STATE_APPROVED => "Approved",
+            self::STATE_CANCELLED => "Cancelled",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
@@ -72,9 +90,10 @@ class LeaveRequest extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_PENDING => "default",
+            self::STATE_APPROVED => "success",
+            self::STATE_CANCELLED => "danger",
+            self::STATE_REJECTED => "info"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -84,9 +103,10 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_PENDING => "Pending",
+            self::STATE_APPROVED => "Approve",
+            self::STATE_CANCELLED => "Cancel",
+            self::STATE_REJECTED => "Reject"
         ];
     }
 
@@ -335,6 +355,19 @@ class LeaveRequest extends \app\components\TActiveRecord
             $model->description = $faker->text;
             $model->state_id = 0;
             $model->save();
+        }
+    }
+    
+    public function getDays()
+    {
+        $dates = explode(',', $this->start_date);
+        $count = count($dates);
+        if ($this->is_halfday == 1) {
+            return 0.5;
+        } elseif ($this->is_shortleave == 1) {
+            return 0.25;
+        } else {
+            return $count;
         }
     }
 }

@@ -23,6 +23,7 @@ namespace app\modules\attendance\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Event extends \app\components\TActiveRecord
 {
@@ -64,12 +65,7 @@ class Event extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
     }
 
     public function beforeValidate()
