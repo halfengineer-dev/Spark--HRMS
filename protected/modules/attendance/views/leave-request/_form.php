@@ -1,5 +1,4 @@
 <?php
-
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
@@ -43,7 +42,20 @@ use kartik\date\DatePicker;
  * 'changeMonth' => true,'changeYear' => true ] ])
  */
 ?>
-	 		
+	 		<?php
+    
+    echo $form->field($model, 'start_date')->widget(DatePicker::class, [
+        
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'pluginOptions' => [
+            'format' => 'yyyy-mm-d',
+            'todayHighlight' => true,
+            'multidate' => true,
+            'startDate'=> date('d-m-Y H:i',time())
+        ]
+    ])?>
 
 
 		 <?php echo $form->field($model, 'is_halfday')->checkbox()//$form->field($model, 'is_halfday')->widget(kartik\widgets\SwitchInput::class,[]) ?>
@@ -55,20 +67,6 @@ use kartik\date\DatePicker;
 
 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-	 		
- <?php
-	 		 
-    echo $form->field($model, 'start_date')->widget(DatePicker::class, [
-        
-        'options' => [
-            'class' => 'form-control',
-        ],
-        'pluginOptions' => [
-            'format' => 'yyyy-mm-d',
-            'todayHighlight' => true,
-            'multidate' => true
-        ]
-    ])?>
     
 
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); ?>

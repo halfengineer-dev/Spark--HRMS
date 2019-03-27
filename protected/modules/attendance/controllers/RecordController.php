@@ -77,10 +77,10 @@ class RecordController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($state = null, $day = null)
     {
         $searchModel = new RecordSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $state, $day);
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -113,7 +113,7 @@ class RecordController extends TController
     {
         $model = new Record();
         $model->loadDefaultValues();
-        $model->state_id = Record::STATE_ACTIVE;
+        $model->state_id = Record::STATE_PRESENT;
         
         /*
          * if (is_numeric($id)) {
