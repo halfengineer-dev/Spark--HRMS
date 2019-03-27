@@ -452,20 +452,25 @@ class Client extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $companies = array_keys(self::getCompanyOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
             $model->name = $faker->text(10);
             $model->email = $faker->email;
-            $model->phone = $faker->text(10);
-            $model->alternate_email = $faker->text(10);
-            $model->company_name = $faker->name;
-            $model->skype_id = 1;
-            $model->address = $faker->text(10);
-            $model->country = $faker->text(10);
-            $model->state_id = 0;
-            $model->company_id = 1;
+            $model->phone = $faker->phoneNumber;
+            $model->alternate_email = $faker->email;
+            $model->company_name = $faker->company;
+            $model->skype_id = $faker->companyEmail;
+            $model->address = $faker->address;
+            $model->country = $faker->country;
+            $model->state_id = $states[rand(0, count($states)- 1)];
+            $model->company_id = $companies[rand(0, count($companies)- 1)];
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
             $model->save();
         }
     }
+   
 }

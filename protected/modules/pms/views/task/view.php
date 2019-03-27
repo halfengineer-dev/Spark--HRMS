@@ -2,6 +2,8 @@
 
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\pms\models\Project;
+use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
 

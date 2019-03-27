@@ -56,6 +56,8 @@ use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
 use yii\db\ActiveQuery;
+use phpDocumentor\Reflection\DocBlock\Tags\Var_;
+use yii\helpers\VarDumper;
 
 class Project extends \app\components\TActiveRecord
 {
@@ -1248,26 +1250,39 @@ class Project extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $types = array_keys(self::getTypeOptions());
+        $clients = array_keys(self::getClientOptions());
+        $companies = array_keys(self::getCompanyOptions());
+        $managers = array_keys(self::getManagerOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
             $model->title = $faker->text(10);
             $model->description = $faker->text;
-            $model->client_id = 1;
-            $model->is_public = $faker->text(10);
-            $model->is_archived = $faker->boolean;
+            
+            $model->client_id = $clients[rand(0, count($clients)-1)];
+            
+            $model->type_id = $types[rand(0, count($types)-1)];
+           
+            $model->is_public = 1;
+            $model->is_archived = 1;
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->conclusion = $faker->text;
-            $model->type_id = 0;
-            $model->state_id = $states[rand(0, count($states))];
-            $model->company_id = 1;
+          
+            $model->state_id = $states[rand(0, count($states)-1)];
+            $model->company_id = $companies[rand(0, count($companies)-1)];
+            
             $model->progress_id = 1;
             $model->avg_rate = $faker->text(10);
-            $model->total_time = $faker->text(10);
+            $model->total_time = $faker->timezone;
             $model->lead_id = 1;
             $model->old_project_id = 1;
-            $model->manager_id = 1;
+            $model->manager_id = $managers[rand(0, count($managers)-1)];
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
+          
             $model->save();
         }
     }

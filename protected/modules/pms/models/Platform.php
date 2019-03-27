@@ -303,13 +303,14 @@ class Platform extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $types = array_keys(self::getTypeOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
             $model->title = $faker->text(10);
-            $model->description = $faker->text(10);
-            $model->state_id = $states[rand(0,count($states))];
-            $model->type_id = 0;
+            $model->description = $faker->text;
+            $model->state_id = $states[rand(0,count($states)-1)];
+            $model->type_id = $states[rand(0,count($types)-1)];
             $model->save();
         }
     }

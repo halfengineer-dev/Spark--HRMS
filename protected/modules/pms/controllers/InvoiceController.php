@@ -133,7 +133,7 @@ class InvoiceController extends TController
         
         $model->checkRelatedData([
             'created_by_id' => User::class,
-            'currency_id' => Currency::class,
+            'currency_type_id' => Currency::class,
             'project_id' => Project::class,
             'client_id' => Client::class
         ]);

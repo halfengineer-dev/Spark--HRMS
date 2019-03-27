@@ -185,13 +185,13 @@ class Milestone extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'currency_id'
+                    'currency_type'
                 ],
                 'exist',
                 'skipOnError' => true,
                 'targetClass' => Currency::className(),
                 'targetAttribute' => [
-                    'currency_id' => 'id'
+                    'currency_type' => 'id'
                 ]
             ],
             [
@@ -302,7 +302,7 @@ class Milestone extends \app\components\TActiveRecord
             'User',
             'id'
         ];
-        $relations['currency_id'] = [
+        $relations['currency_type'] = [
             'currency',
             'Currency',
             'id'
@@ -456,17 +456,21 @@ class Milestone extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $projects = array_keys(self::getProjectOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-            $model->title = \Helper::faker()->text(10);
-            $model->project_id = 1;
-            $model->description = \Helper::faker()->text;
-            $model->planned_start_date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-            $model->planned_end_date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-            $model->state_id = 0;
-            $model->currency_type = \Helper::faker()->text(10);
-            $model->amount = \Helper::faker()->text(10);
+            $model->title =  $faker->text(10);
+            $model->project_id = $projects[rand(0, count($projects) - 1)];
+            $model->description = $faker->text;
+            $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->currency_type = 1;
+            $model->amount = $faker->randomDigit;
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
             $model->save();
         }
     }

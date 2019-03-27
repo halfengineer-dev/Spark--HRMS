@@ -694,16 +694,17 @@ class Company extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $types = array_keys(self::getTypeOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
             $model->title = $faker->text(10);
             $model->legal_name = $faker->name;
             $model->logo_file = $faker->text(10);
-            $model->address = $faker->text(10);
-            $model->country = $faker->text(10);
-            $model->state_id = $states[rand(0, count($states))];
-            $model->type_id = 0;
+            $model->address = $faker->address;
+            $model->country = $faker->country;
+            $model->state_id = $states[rand(0, count($states)-1)];
+            $model->type_id = $types[rand(0, count($types)-1)];
             $model->save();
         }
     }

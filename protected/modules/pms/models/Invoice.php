@@ -31,6 +31,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use app\modules\company\models\Company;
+use yii\helpers\VarDumper;
 
 class Invoice extends \app\components\TActiveRecord
 {
@@ -52,14 +53,17 @@ class Invoice extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Milestone::findActive()->all(), 'id', 'title');
     }
+
     public static function getClientOptions()
     {
         return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
     }
+
     public static function getCompanyOptions()
     {
         return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
     }
+
     public static function getProjectOptions()
     {
         return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
@@ -165,10 +169,12 @@ class Invoice extends \app\components\TActiveRecord
                     'project_id',
                     'amount',
                     'currency_type_id',
-                    //'service_tax',
+                    // 'service_tax',
                     'type_id',
                     'state_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'client_id',
+                    'company_id'
                 ],
                 'integer'
             ],
@@ -177,6 +183,7 @@ class Invoice extends \app\components\TActiveRecord
                     'invoiced_on',
                     'paid_on',
                     'created_on'
+                
                 ],
                 'safe'
             ],
@@ -236,7 +243,7 @@ class Invoice extends \app\components\TActiveRecord
             'project_id' => Yii::t('app', 'Project'),
             'amount' => Yii::t('app', 'Amount'),
             'currency_type_id' => Yii::t('app', 'Currency Type'),
-          //  'service_tax' => Yii::t('app', 'Service Tax'),
+            // 'service_tax' => Yii::t('app', 'Service Tax'),
             'invoiced_on' => Yii::t('app', 'Invoiced On'),
             'paid_on' => Yii::t('app', 'Paid On'),
             'type_id' => Yii::t('app', 'Type'),
@@ -279,7 +286,7 @@ class Invoice extends \app\components\TActiveRecord
             'id' => 'client_id'
         ]);
     }
- 
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -355,7 +362,7 @@ class Invoice extends \app\components\TActiveRecord
         $json['project_id'] = $this->project_id;
         $json['amount'] = $this->amount;
         $json['currency_type_id'] = $this->currency_type_id;
-      //  $json['service_tax'] = $this->service_tax;
+        // $json['service_tax'] = $this->service_tax;
         $json['invoiced_on'] = $this->invoiced_on;
         $json['paid_on'] = $this->paid_on;
         $json['type_id'] = $this->type_id;
@@ -454,18 +461,37 @@ class Invoice extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $types = array_keys(self::getTypeOptions());
+        $currency = array_keys(self::getCurrencyOptions());
+        $project = array_keys(self::getProjectOptions());
+        $milestone = array_keys(self::getMilestoneOptions());
+        $client = array_keys(self::getClientOptions());
+        $company = array_keys(self::getCompanyOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
             $model->project_id = 1;
-            $model->amount = \Helper::faker()->text(10);
-            $model->currency_type_id = \Helper::faker()->text(10);
-         //   $model->service_tax = \Helper::faker()->text(10);
-            $model->invoiced_on = \Helper::faker()->dateTime($max = 'now', $timezone = null);
-            $model->paid_on = \Helper::faker()->dateTime($max = 'now', $timezone = null);
-            $model->type_id = 0;
-            $model->state_id = 0;
-            $model->description = \Helper::faker()->text;
+            $model->amount = $faker->randomDigit;
+            $model->currency_type_id = $currency[rand(0, count($currency) - 1)];
+            // $model->service_tax = \Helper::faker()->text(10);
+            $model->invoiced_on = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->paid_on = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->project_id = $project[rand(0, count($project) - 1)];
+            $model->milestone_id = $milestone[rand(0, count($milestone) - 1)];
+            
+            $model->company_id = $types[rand(0, count($company) - 1)];
+            
+            $model->client_id = $types[rand(0, count($client) - 1)];
+            $model->type_id = $types[rand(0, count($types) - 1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            
+            $model->description = $faker->text;
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
+            
+          
+            
             $model->save();
         }
     }

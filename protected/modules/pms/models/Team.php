@@ -266,13 +266,17 @@ class Team extends \app\components\TActiveRecord
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
-        $states = array_keys(self::getStateOptions());
+        $project = array_keys(self::getProjectOptions());
+        $user = array_keys(self::getUserOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
-            $model->project_id = 1;
-            $model->user_id = 1;
+            $model->project_id = $project[rand(0, count($project) - 1)];
+            $model->user_id = $user[rand(0, count($user) - 1)];
             $model->role_id = 1;
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
+            
             $model->save();
         }
     }
