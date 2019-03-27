@@ -44,7 +44,10 @@ echo \app\components\TDetailView::widget([
             ],
             'date:date',
             'time:time',
-            'machine_event_id',
+            [
+                'attribute' => 'machine_event_id',
+                'value' => $model->getMachineEvent()
+            ],
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',

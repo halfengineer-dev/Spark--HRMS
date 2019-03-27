@@ -67,7 +67,14 @@ use yii\widgets\Pjax;
             
             'in_time:time',
             'out_time:time',
-            'total_working_hours',
+            //'total_working_hours',
+            [
+                'attribute' => 'total_working_hours',
+                'format' => 'raw',
+                'value' => function ($data){
+                    return $data->getTotalTime();
+                }
+            ],
             'is_verified:boolean',
             /* 'created_on:datetime', */
             /* [

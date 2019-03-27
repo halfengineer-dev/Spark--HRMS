@@ -30,12 +30,36 @@ use yii\helpers\ArrayHelper;
 
 class Record extends \app\components\TActiveRecord
 {
-    
+
     const TYPE_AUTO = 1;
-    
+
     const TYPE_MANUAL = 2;
-    
-   // const STATE_
+
+    const STATE_ABSENT = 0;
+
+    const STATE_PRESENT = 1;
+
+    const STATE_OFFICIAL_OFF = 2;
+
+    const STATE_LEAVE = 3;
+
+    const STATE_HALFDAY = 4;
+
+    const STATE_SHORTLEAVE = 5;
+
+    const STATE_REVIEW = 6;
+
+    const STATE_WEEKLY_OFF = 7;
+
+    const STATE_EXTRA_PAYABLE = 8;
+
+    const STATE_EPH = 9;
+
+    const STATE_UNAPPROVED_HD = 10;
+
+    const STATE_EPSL = 11;
+
+    const STATE_NOT_EXTRA_PAYABLE = 12;
 
     public function __toString()
     {
@@ -44,7 +68,7 @@ class Record extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public static function getTypeOptions()
@@ -61,18 +85,22 @@ class Record extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
-
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_ABSENT => "Absent",
+            self::STATE_PRESENT => "Present",
+            self::STATE_OFFICIAL_OFF => "Official Off",
+            self::STATE_LEAVE => "Leave",
+            self::STATE_HALFDAY => "Approved Half Day",
+            self::STATE_SHORTLEAVE => "Short Leave",
+            self::STATE_REVIEW => "Review",
+            self::STATE_WEEKLY_OFF => "Weekly Off",
+            self::STATE_EXTRA_PAYABLE => "Extra Payable",
+            self::STATE_EPH => "Extra Payable Halfday",
+            self::STATE_UNAPPROVED_HD => "Unapproved Half Day",
+            self::STATE_EPSL => "Extra Payable Short Leave",
+            self::STATE_NOT_EXTRA_PAYABLE => "Not Extra Payable"
         ];
     }
 
@@ -85,9 +113,19 @@ class Record extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_ABSENT => "default",
+            self::STATE_PRESENT => "success",
+            self::STATE_OFFICIAL_OFF => "primary",
+            self::STATE_LEAVE => "info",
+            self::STATE_HALFDAY => "info",
+            self::STATE_SHORTLEAVE => "success",
+            self::STATE_REVIEW => "danger",
+            self::STATE_WEEKLY_OFF => "default",
+            self::STATE_EXTRA_PAYABLE => "primary",
+            self::STATE_EPH => "danger",
+            self::STATE_UNAPPROVED_HD => "primary",
+            self::STATE_EPSL => "success",
+            self::STATE_NOT_EXTRA_PAYABLE => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -97,9 +135,19 @@ class Record extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_ABSENT => "Absent",
+            self::STATE_PRESENT => "Present",
+            self::STATE_OFFICIAL_OFF => "Official Off",
+            self::STATE_LEAVE => "Leave",
+            self::STATE_HALFDAY => "Approved Half Day",
+            self::STATE_SHORTLEAVE => "Short Leave",
+            self::STATE_REVIEW => "Review",
+            self::STATE_WEEKLY_OFF => "Weekly Off",
+            self::STATE_EXTRA_PAYABLE => "Extra Payable",
+            self::STATE_EPH => "Extra Payable Halfday",
+            self::STATE_UNAPPROVED_HD => "Unapproved Half Day",
+            self::STATE_EPSL => "Extra Payable Short Leave",
+            self::STATE_NOT_EXTRA_PAYABLE => "Not Extra Payable"
         ];
     }
 
@@ -120,7 +168,6 @@ class Record extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public static function tableName()
@@ -129,7 +176,6 @@ class Record extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function rules()
@@ -217,7 +263,6 @@ class Record extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -392,5 +437,37 @@ class Record extends \app\components\TActiveRecord
             $model->is_verified = $faker->text(10);
             $model->save();
         }
+    }
+
+    public function getInTimeOptions()
+    {
+        $event = Event::find()->where([
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'machine_event_id' => Event::MACHINE_TYPE_IN,
+            'date' => $this->day
+        ])
+            ->andWhere([
+            '>=',
+            'time',
+            "08:00:00"
+        ])
+            ->orderBy('time ASC')
+            ->one();
+        
+        if ($event != null) {
+            return date('h:i a', strtotime($event->time));
+        } else {
+            return $this->in_time;
+        }
+    }
+
+    public function getTotalTime()
+    {
+        $in_time = $this->getInTimeOptions();
+        $out_time = $this->out_time;
+        $work_time = strtotime($out_time) - strtotime($in_time);
+        return date("H:i", $work_time);
     }
 }

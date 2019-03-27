@@ -1,5 +1,4 @@
 <?php
-
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -9,6 +8,7 @@ use app\models\User;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\attendance\models\search\Event $searchModel
@@ -19,7 +19,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'event-pjax-grid']); ?>
     <?php
     
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'event-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -35,16 +35,7 @@ echo TGridView::widget([
             ],
             
             'id',
-            [
-                'attribute' => 'event_type_id',
-                'filter' => isset($searchModel) ? $searchModel->getEventTypeOptions() : null,
-                'value' => function ($data) {
-                    return $data->getEventType();
-                }
-            ],
-            'date:date',
-            'time:time',
-            'machine_event_id',
+            
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
@@ -52,13 +43,37 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('user_id');
                 }
             ],
-            'created_on:datetime',
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
-
+            [
+                'attribute' => 'machine_event_id',
+                'filter' => isset($searchModel) ? $searchModel->getMachineEventOptions() : null,
+                'value' => function ($data) {
+                    return $data->getMachineEvent();
+                }
+            ],
+            [
+                'attribute' => 'event_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getEventTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getEventType();
+                }
+            ],
+            [
+                'attribute' => 'date',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return date("Y-m-d l", strtotime($data->date));
+                }
+            ],
+            'time:time',
+            // 'created_on:datetime',
+            /*
+             * [
+             * 'attribute' => 'created_by_id',
+             * 'format'=>'raw',
+             * 'value' => function ($data) { return $data->getRelatedDataLink('created_by_id'); },
+             * ],
+             */
+            
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

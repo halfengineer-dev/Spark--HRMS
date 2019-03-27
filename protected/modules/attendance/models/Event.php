@@ -28,6 +28,14 @@ use yii\helpers\ArrayHelper;
 class Event extends \app\components\TActiveRecord
 {
 
+    const MACHINE_TYPE_IN = 0;
+
+    const MACHINE_TYPE_OUT = 1;
+
+    const TYPE_ALLOWED = 0;
+
+    const TYPE_NOT_ALLOWED = 1;
+
     public function __toString()
     {
         return (string) $this->event_type_id;
@@ -36,9 +44,8 @@ class Event extends \app\components\TActiveRecord
     public static function getEventTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_ALLOWED => "Allowed",
+            self::TYPE_NOT_ALLOWED => "Not Allowed"
         ];
     }
 
@@ -51,9 +58,8 @@ class Event extends \app\components\TActiveRecord
     public static function getMachineEventOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::MACHINE_TYPE_IN => "In",
+            self::MACHINE_TYPE_OUT => "Out"
         ];
     }
 
@@ -65,7 +71,7 @@ class Event extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public function beforeValidate()
@@ -85,7 +91,6 @@ class Event extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public static function tableName()
@@ -94,7 +99,6 @@ class Event extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function rules()
@@ -161,7 +165,6 @@ class Event extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function attributeLabels()
