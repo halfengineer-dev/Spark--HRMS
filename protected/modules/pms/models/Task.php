@@ -838,7 +838,7 @@ class Task extends \app\components\TActiveRecord
             $model->conclusion = $faker->text(10);
             $model->priority_id = $priority[rand(0, count($priority) - 1)];
             
-            $model->start_date = 2015 - 12 - 31;
+            $model->start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->estimated_time = 1;
             

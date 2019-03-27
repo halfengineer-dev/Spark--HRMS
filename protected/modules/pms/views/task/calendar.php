@@ -6,6 +6,7 @@ use yii2fullcalendar\models\Event;
 
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Milestone;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -62,10 +63,31 @@ foreach ($query->each() as $model) {
     $event->id = $model->id;
     $event->title = $model->title . '[' . $model->getState() . ']';
     $event->url = $model->url;
-    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($letter->invoiced_on));
+    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->invoiced_on));
     $event->backgroundColor = "#2874a6";
     $events[] = $event;
 }
+
+$query = Milestone::find()->where([
+    'in',
+    'state_id',
+    [
+        Milestone::STATE_NSY,
+        Milestone::STATE_ONGOING
+    ]
+])->andWhere([
+    'project_id' => $y
+]);
+foreach ($query->each() as $model) {
+    $event = new Event();
+    $event->id = $model->id;
+    $event->title = $model->title . '[' . $model->getState() . ']';
+    $event->url = $model->url;
+    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
+    $event->backgroundColor = "#2874a6";
+    $events[] = $event;
+}
+
 
 ?>
 
