@@ -55,7 +55,7 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
 
 

@@ -121,7 +121,7 @@ class ResponseController extends TController
         
         $model->checkRelatedData([
        	'created_by_id' => User::class,
-	'question_id' => Post::class,
+	    'question_id' => Post::class,
         ]);
 		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {

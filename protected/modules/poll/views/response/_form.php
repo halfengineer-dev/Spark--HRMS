@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use app\modules\poll\models\Response;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\poll\models\Response */
@@ -19,17 +20,18 @@ $form = TActiveForm::begin([
 						'id'	=> 'response-form',
 						]);
 						
-						
 echo $form->errorSummary($model);	
 ?>
 
-
-
-
-
+     <?php echo $model->question->question?>
 	 		
- <?php echo $form->field($model, 'answer')->radioList($model->getQuestionOptions(), ['prompt' => '']) ->label(false) ?>
-
+	 		     <?php //echo $form->field($postModel, 'option_1')->radioList($postModel->getQuestionOptions($model->question->id), ['prompt' => '']) ->label(false) ?>
+	 		
+     <?php  //echo $form->field($model, 'answer')->radioList($model->getQuestionOptions(), ['prompt' => '']) ->label(false) ?>
+     
+     <?php  echo $form->field($model, 'answer')->radioList(Response::getQuestionOptions($model->question_id), ['prompt' => '']) ->label(false) ?>
+     
+      
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 

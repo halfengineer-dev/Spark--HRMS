@@ -2,6 +2,7 @@
 
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\poll\models\Response;
 /* @var $this yii\web\View */
 /* @var $model app\modules\poll\models\Response */
 
@@ -30,7 +31,12 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'answer',
+           
+            [
+                'attribute' => 'answer',
+                'format'=>'raw',
+                'value' =>$model->getQuestionResponse($model->question_id,$model->answer),
+            ],
            /*  [
 			'attribute' => 'state_id',
 			'format'=>'raw',
@@ -40,11 +46,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'value' => $model->getType(),
 			], */
             'created_on:datetime',
-            [
+           /*  [
 			'attribute' => 'question_id',
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('question_id'),
-			],
+			], */
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',

@@ -29,7 +29,8 @@ if (! empty($menu))
            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'answer',
+             ['attribute' => 'answer',
+                 'value' => function ($data) { return $data->getQuestionResponse($data->question_id,$data->answer);  },],
             [
                 'attribute' => 'question_id',
                 'format'=>'raw',
