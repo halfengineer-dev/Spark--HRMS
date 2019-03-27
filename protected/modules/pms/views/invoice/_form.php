@@ -89,7 +89,7 @@ echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
 
 		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => ''])  ?>
 
-		 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '']) ?>
 
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
 	 			</div>

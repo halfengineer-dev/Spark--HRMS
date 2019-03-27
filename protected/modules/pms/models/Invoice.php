@@ -9,8 +9,8 @@
  *
  * @property integer $id
  * @property integer $project_id
- * @property integer $ammount
- * @property integer $currency_type
+ * @property integer $amount
+ * @property integer $currency_type_id
  * @property integer $service_tax
  * @property string $invoiced_on
  * @property string $paid_on
@@ -154,7 +154,7 @@ class Invoice extends \app\components\TActiveRecord
             [
                 [
                     'project_id',
-                    'ammount',
+                    'amount',
                     'invoiced_on',
                     'created_by_id'
                 ],
@@ -163,9 +163,9 @@ class Invoice extends \app\components\TActiveRecord
             [
                 [
                     'project_id',
-                    'ammount',
-                    'currency_type',
-                    'service_tax',
+                    'amount',
+                    'currency_type_id',
+                    //'service_tax',
                     'type_id',
                     'state_id',
                     'created_by_id'
@@ -234,9 +234,9 @@ class Invoice extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'project_id' => Yii::t('app', 'Project'),
-            'ammount' => Yii::t('app', 'Ammount'),
-            'currency_type' => Yii::t('app', 'Currency Type'),
-            'service_tax' => Yii::t('app', 'Service Tax'),
+            'amount' => Yii::t('app', 'Amount'),
+            'currency_type_id' => Yii::t('app', 'Currency Type'),
+          //  'service_tax' => Yii::t('app', 'Service Tax'),
             'invoiced_on' => Yii::t('app', 'Invoiced On'),
             'paid_on' => Yii::t('app', 'Paid On'),
             'type_id' => Yii::t('app', 'Type'),
@@ -265,7 +265,7 @@ class Invoice extends \app\components\TActiveRecord
     public function getCurrency()
     {
         return $this->hasOne(Currency::className(), [
-            'id' => 'currency_id'
+            'id' => 'currency_type_id'
         ]);
     }
 
@@ -279,7 +279,7 @@ class Invoice extends \app\components\TActiveRecord
             'id' => 'client_id'
         ]);
     }
-
+ 
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -311,7 +311,7 @@ class Invoice extends \app\components\TActiveRecord
             'User',
             'id'
         ];
-        $relations['currency_id'] = [
+        $relations['currency_type_id'] = [
             'currency',
             'Currency',
             'id'
@@ -353,9 +353,9 @@ class Invoice extends \app\components\TActiveRecord
         $json = [];
         $json['id'] = $this->id;
         $json['project_id'] = $this->project_id;
-        $json['ammount'] = $this->ammount;
-        $json['currency_type'] = $this->currency_type;
-        $json['service_tax'] = $this->service_tax;
+        $json['amount'] = $this->amount;
+        $json['currency_type_id'] = $this->currency_type_id;
+      //  $json['service_tax'] = $this->service_tax;
         $json['invoiced_on'] = $this->invoiced_on;
         $json['paid_on'] = $this->paid_on;
         $json['type_id'] = $this->type_id;
@@ -458,9 +458,9 @@ class Invoice extends \app\components\TActiveRecord
             $model = new self();
             
             $model->project_id = 1;
-            $model->ammount = \Helper::faker()->text(10);
-            $model->currency_type = \Helper::faker()->text(10);
-            $model->service_tax = \Helper::faker()->text(10);
+            $model->amount = \Helper::faker()->text(10);
+            $model->currency_type_id = \Helper::faker()->text(10);
+         //   $model->service_tax = \Helper::faker()->text(10);
             $model->invoiced_on = \Helper::faker()->dateTime($max = 'now', $timezone = null);
             $model->paid_on = \Helper::faker()->dateTime($max = 'now', $timezone = null);
             $model->type_id = 0;

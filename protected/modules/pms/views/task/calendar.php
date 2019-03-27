@@ -1,11 +1,11 @@
 <?php
-
 use yii\web\JsExpression;
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
 use yii2fullcalendar\models\Event;
 
 use app\modules\pms\models\Task;
+use app\modules\pms\models\Invoice;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -20,6 +20,10 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
+
+
+$y = Yii::$app->request->getQueryParam('id');
+
 $models = Task::find()->where([
     'in',
     'state_id',
@@ -27,23 +31,41 @@ $models = Task::find()->where([
         Task::STATE_NEW,
         Task::STATE_ASSIGNED,
         Task::STATE_INPROGRESS,
+       
     ]
-])->all();
+])->andWhere([
+    'project_id' => $y
+]);
 $events = [];
-if (! empty($models)) {
-    foreach ($models as $model) {
-        $event = new Event();
-        $event->id = $model->id;
-        $event->title = $model->title . '[' . $model->getState() . ']';
-        $event->url = $model->url;
-        $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->end_date));
-        $event->backgroundColor = "#fa5604";
-        $events[] = $event;
-    }
+foreach ($models->each() as $model) {
+    $event = new Event();
+    $event->id = $model->id;
+    $event->title = $model->title . '[' . $model->getState() . ']';
+    $event->url = $model->url;
+    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->end_date));
+    $event->backgroundColor = "#fa5604";
+    $events[] = $event;
 }
 
-
-
+$query = Invoice::find()->where([
+    'in',
+    'state_id',
+    [
+        Invoice::STATE_DRAFT,
+        Invoice::STATE_SUBMITTED
+    ]
+])->andWhere([
+    'project_id' => $y
+]);
+foreach ($query->each() as $model) {
+    $event = new Event();
+    $event->id = $model->id;
+    $event->title = $model->title . '[' . $model->getState() . ']';
+    $event->url = $model->url;
+    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($letter->invoiced_on));
+    $event->backgroundColor = "#2874a6";
+    $events[] = $event;
+}
 
 ?>
 

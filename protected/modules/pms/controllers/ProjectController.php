@@ -67,7 +67,7 @@ class ProjectController extends TController
                             // 'delete',
                             'ajax',
                             'mass',
-                            'calendar',
+                            'project-calendar',
                             'calender',
                             'tasks'
                         ],
@@ -138,7 +138,7 @@ class ProjectController extends TController
      *
      * @return mixed
      */
-    public function actionCalendar($m = 0)
+    public function actionProjectCalendar()
     {
         $projects = Project::findActive();
         
@@ -161,18 +161,32 @@ class ProjectController extends TController
     }
     
     
-    public function actionCalender($m = 0)
+    public function actionCalender($id)
     {
-        $projects = Project::findActive();
-        
+        $projects = Project::findOne(['id' => $id]);
+        if (!isset($projects)){
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        $models = Task::find()->where([
+            'in',
+            'state_id',
+            [
+                Task::STATE_NEW,
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                
+            ]
+        ])->andWhere([
+            'project_id' => $id
+        ]);
         $events = [];
-        foreach ($projects->each() as $model) {
+        foreach ($models->each() as $model) {
             
             $event = new Event();
             $event->id = $model->id;
             $event->title = $model . '[' . $model->getState() . ']';
             $event->url = $model->url;
-            $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
+            $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->end_date));
             $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
@@ -457,11 +471,11 @@ class ProjectController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['calendar'] = [
+                    $this->menu['project-calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',
-                        'title' => Yii::t('app', 'Calendar'),
+                        'title' => Yii::t('app', 'ProjectCalendar'),
                         'url' => [
-                            'calendar'
+                            'project-calendar'
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
@@ -527,9 +541,7 @@ class ProjectController extends TController
                         $this->menu['calender'] = [
                             'label' => '<span class="glyphicon glyphicon-calendar"></span>',
                             'title' => Yii::t('app', 'Calender'),
-                            'url' => [
-                                'calender'
-                            ]
+                            'url' => $model->getUrl('calender')
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['close-all'] = [
