@@ -21,7 +21,7 @@ echo TDashBox::widget([
         
         [
             'url' => Url::toRoute([
-                '/training/session/index',
+                '/attendance/record/index',
                 'state' => Record::STATE_PRESENT,
                 'day' => $today
             ]),
@@ -41,7 +41,7 @@ echo TDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/training/attendee/index',
+                '/attendance/record/index',
                 'state' => Record::STATE_LEAVE,
                 'day' => $today
             ]),
@@ -70,6 +70,7 @@ echo TDashBox::widget([
 <?php
     $present = Record::monthly(Record::STATE_PRESENT);
     $absent = Record::monthly(Record::STATE_ABSENT);
+    $leave = Record::monthly(Record::STATE_LEAVE);
     echo Highcharts::widget([
         'options' => [
             'credits' => array(
@@ -100,8 +101,12 @@ echo TDashBox::widget([
                     'name' => 'Absent User',
                     'data' => array_values($absent),
                     'color' => '#a94442'
+                ],
+                [
+                    'name' => 'On Leave',
+                    'data' => array_values($leave),
+                    'color' => 'blue'
                 ]
-            
             ]
         ]
     ]);
