@@ -50,7 +50,8 @@ class FeedController extends TController
                             'update',
                             'delete',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'clear'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -194,7 +195,24 @@ class FeedController extends TController
             'index'
         ]);
     }
-
+    public function actionClear($truncate = true)
+    {
+        
+        $query = Feed::find();
+        
+        foreach ($query->batch() as $models) {
+            foreach ($models as $model) {
+                $model->delete();
+            }
+        }
+        if ($truncate) {
+            Feed::truncate();
+        }
+        return $this->redirect([
+            'index'
+        ]);
+    }
+    
     /**
      * Finds the Feed model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -242,6 +260,19 @@ class FeedController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     );
+                    $this->menu['clear'] = array(
+                        'label' => '<span class=" glyphicon glyphicon-remove"></span>',
+                        'title' => Yii::t('app', 'Clear'),
+                        'url' => [
+                            'clear'
+                            /* 'id' => $model->id */
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete all items?"
+                        ],
+                        'visible' => User::isAdmin()
+                    );
+                    
                 }
                 break;
             case 'update':
