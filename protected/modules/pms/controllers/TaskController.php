@@ -56,7 +56,6 @@ class TaskController extends TController
                             'mass',
                             'more',
                             'conclusion',
-                            'calendar',
                             'pending'
                         ],
                         'allow' => true,

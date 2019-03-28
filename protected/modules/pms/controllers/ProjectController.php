@@ -67,8 +67,7 @@ class ProjectController extends TController
                             // 'delete',
                             'ajax',
                             'mass',
-                            'project-calendar',
-                            'calender',
+                            'calendar',
                             'tasks'
                         ],
                         'allow' => true,
@@ -138,7 +137,7 @@ class ProjectController extends TController
      *
      * @return mixed
      */
-    public function actionProjectCalendar()
+    public function actionCalendar()
     {
         $projects = Project::findActive();
         
@@ -147,7 +146,7 @@ class ProjectController extends TController
             
             $event = new Event();
             $event->id = $model->id;
-            $event->title = $model . '[' . $model->getState() . ']';
+            $event->title = "Project" . $model . '[' . $model->getState() . ']';
             $event->url = $model->url;
             $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
             $event->backgroundColor = RandomColor::fromText($model);
@@ -156,44 +155,7 @@ class ProjectController extends TController
         
         $this->updateMenuItems();
         return $this->render('calendar', [
-            'events' => $events
-        ]);
-    }
-    
-    
-    public function actionCalender($id)
-    {
-        $projects = Project::findOne(['id' => $id]);
-        if (!isset($projects)){
-            throw new NotFoundHttpException('The requested project does not exist.');
-        }
-        $models = Task::find()->where([
-            'in',
-            'state_id',
-            [
-                Task::STATE_NEW,
-                Task::STATE_ASSIGNED,
-                Task::STATE_INPROGRESS,
-                
-            ]
-        ])->andWhere([
-            'project_id' => $id
-        ]);
-        $events = [];
-        foreach ($models->each() as $model) {
-            
-            $event = new Event();
-            $event->id = $model->id;
-            $event->title = $model . '[' . $model->getState() . ']';
-            $event->url = $model->url;
-            $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->end_date));
-            $event->backgroundColor = RandomColor::fromText($model);
-            $events[] = $event;
-        }
-        
-        $this->updateMenuItems();
-        return $this->render('/task/calendar', [
-            'events' => $events
+            'projects' => $events
         ]);
     }
     
@@ -471,11 +433,11 @@ class ProjectController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['project-calendar'] = [
+                    $this->menu['calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',
-                        'title' => Yii::t('app', 'ProjectCalendar'),
+                        'title' => Yii::t('app', 'Calendar'),
                         'url' => [
-                            'project-calendar'
+                            'calendar'
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
@@ -536,12 +498,6 @@ class ProjectController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
-                        ];
-                        $this->menu['calender'] = [
-                            'label' => '<span class="glyphicon glyphicon-calendar"></span>',
-                            'title' => Yii::t('app', 'Calender'),
-                            'url' => $model->getUrl('calender')
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['close-all'] = [

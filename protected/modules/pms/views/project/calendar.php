@@ -1,11 +1,11 @@
 <?php
-
 use yii\web\JsExpression;
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
 use yii2fullcalendar\models\Event;
+use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
-
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -19,34 +19,76 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
-
 $y = Yii::$app->request->getQueryParam('y', date('Y'));
 
-$models = Project::find()->where([
+$query = Invoice::find()->where([
     'in',
     'state_id',
     [
-        Project::STATE_NSY,
-        Project::STATE_PLAN,
-        Project::STATE_DEV,
-        Project::STATE_MAINTANCE
+        Invoice::STATE_DRAFT,
+        Invoice::STATE_SUBMITTED
+    ]
+])->andWhere([
+    'like',
+    'invoiced_on',
+    $y
+]);
+
+$events = [];
+foreach ($query->each() as $model) {
+    $event = new Event();
+    $event->id = $model->id;
+    $event->title = ' Invoice: ' . '[' . $model->amount . ']' . '[' . $model->getState() . ']';
+    $event->url = $model->url;
+    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->invoiced_on));
+    $event->backgroundColor = "#3498db";
+    $events[] = $event;
+}
+
+$query = Milestone::find()->where([
+    'in',
+    'state_id',
+    [
+        Milestone::STATE_NSY,
+        Milestone::STATE_ONGOING
     ]
 ])->andWhere([
     'like',
     'planned_end_date',
     $y
 ]);
-$events = [];
-    foreach ($models->each() as $model) {
-        $event = new Event();
-        $event->id = $model->id;
-        $event->title = $model->title . '[' . $model->getState() . ']';
-        $event->url = $model->url; 
-        $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
-        $event->backgroundColor = "#fa5604";
-        $events[] = $event;
-    }
+foreach ($query->each() as $model) {
+    $event = new Event();
+    $event->id = $model->id;
+    $event->title = ' Milestone: ' . '[' . $model->title . ']' . '[' . $model->getState() . ']';
+    $event->url = $model->url;
+    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
+    $event->backgroundColor = "#7d3c98";
+    $events[] = $event;
+}
 
+$projects = Project::findActive();
+
+foreach ($projects->each() as $model) {
+    
+    $event = new Event();
+    $event->id = $model->id;
+    $event->title = "End: " . $model . '[' . $model->getState() . ']';
+    $event->url = $model->url;
+    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
+    $event->backgroundColor = "#fa5604";
+    $events[] = $event;
+}
+foreach ($projects->each() as $model) {
+    
+    $event = new Event();
+    $event->id = $model->id;
+    $event->title = "Start: " . $model . '[' . $model->getState() . ']';
+    $event->url = $model->url;
+    $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_start_date));
+    $event->backgroundColor = "#228B22";
+    $events[] = $event;
+}
 
 ?>
 

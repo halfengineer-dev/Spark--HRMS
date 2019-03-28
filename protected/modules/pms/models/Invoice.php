@@ -73,6 +73,12 @@ class Invoice extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Currency::findActive()->distinct()->all(), 'id', 'symbol');
     }
+    
+    public function getCurrencyType()
+    {
+        $list = self::getCurrencyOptions();
+        return isset($list[$this->currency_type_id]) ? $list[$this->currency_type_id] : 'Not Defined';
+    }
 
     public static function getStateOptions()
     {
@@ -100,15 +106,15 @@ class Invoice extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
-    public static function getActionOptions()
+/* 
+     public static function getActionOptions()
     {
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
             self::STATE_DELETED => "Delete"
         ];
-    }
+    }  */
 
     public static function getTypeOptions()
     {

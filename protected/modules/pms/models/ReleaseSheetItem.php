@@ -24,6 +24,7 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class ReleaseSheetItem extends \app\components\TActiveRecord
 {
@@ -35,11 +36,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return [
+        /* return [
             "TYPE1",
             "TYPE2",
             "TYPE3"
-        ];
+        ]; */
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     public static function getPlatformOptions()
@@ -50,7 +52,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             "TYPE3"
         ];
     }
-
     public function getPlatform()
     {
         $list = self::getPlatformOptions();
@@ -122,7 +123,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             "TYPE3"
         ];
     }
-
     public function beforeValidate()
     {
         if ($this->isNewRecord) {

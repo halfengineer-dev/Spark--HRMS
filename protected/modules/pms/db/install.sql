@@ -196,7 +196,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   KEY `fk_pms_invoice_client_id` (`client_id`),
   CONSTRAINT `fk_pms_invoice_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`),
   KEY `fk_pms_invoice_company_id` (`company_id`),
-  CONSTRAINT `fk_pms_invoice_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_pms_company` (`id`)
+  CONSTRAINT `fk_pms_invoice_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
