@@ -272,7 +272,10 @@ class Type extends \app\components\TActiveRecord
             $model = new self();
             
             $model->title = $faker->text(10);
-            $model->state_id = 0;
+            $model->state_id = $states[rand(0, count($states)-1)];
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
             $model->save();
         }
     }

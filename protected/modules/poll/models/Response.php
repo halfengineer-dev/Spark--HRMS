@@ -27,7 +27,7 @@ class Response extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->question->question;
+        return (string) $this->answer;
     }
 
     const STATE_INACTIVE = 0;
@@ -370,10 +370,13 @@ class Response extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-            $model->answer = $faker->text(10);
-            $model->state_id = 0;
+            $model->answer = $faker->randomDigit(2);
+            $model->state_id = $states[rand(0, count($states)-1)];
             $model->type_id = 0;
             $model->question_id = 1;
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
             $model->save();
         }
     }

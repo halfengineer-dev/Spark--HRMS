@@ -31,7 +31,10 @@ use yii\widgets\Pjax;
 						],
 
             'id',
-            'answer',
+         
+            ['attribute' => 'answer',
+                'value' => function ($data) { return $data->getQuestionResponse($data->question_id,$data->answer);  },],
+            
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
