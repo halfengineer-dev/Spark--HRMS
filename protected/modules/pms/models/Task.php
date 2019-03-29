@@ -166,9 +166,8 @@ class Task extends \app\components\TActiveRecord
 
     public function getPlatform()
     {
-        return $this->hasOne(Platform::className(), [
-            'id' => 'platform_id'
-        ]);
+        $list = self::getPlatformOptions();
+        return isset($list[$this->platform_id]) ? $list[$this->platform_id] : 'Not Defined';;
     }
 
     public function getTestRequest()

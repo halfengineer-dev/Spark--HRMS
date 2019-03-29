@@ -46,11 +46,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getPlatformOptions()
     {
-        return [
+        /* return [
             "TYPE1",
             "TYPE2",
             "TYPE3"
-        ];
+        ]; */
+        return ArrayHelper::Map(Platform::findActive()->all(), 'id', 'title');
     }
     public function getPlatform()
     {

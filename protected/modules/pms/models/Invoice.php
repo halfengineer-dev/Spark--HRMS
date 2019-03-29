@@ -79,6 +79,16 @@ class Invoice extends \app\components\TActiveRecord
         $list = self::getCurrencyOptions();
         return isset($list[$this->currency_type_id]) ? $list[$this->currency_type_id] : 'Not Defined';
     }
+    public function getMilestoneType()
+    {
+        $list = self::getMilestoneOptions();
+        return isset($list[$this->milestone_id]) ? $list[$this->milestone_id] : 'Not Defined';
+    }
+    public function getCompanyType()
+    {
+        $list = self::getCompanyOptions();
+        return isset($list[$this->company_id]) ? $list[$this->company_id] : 'Not Defined';
+    }
 
     public static function getStateOptions()
     {
@@ -188,8 +198,9 @@ class Invoice extends \app\components\TActiveRecord
                 [
                     'invoiced_on',
                     'paid_on',
-                    'created_on'
-                
+                    'created_on',
+                    'gst',
+                    'milestone_id',
                 ],
                 'safe'
             ],

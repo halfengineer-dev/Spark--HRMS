@@ -52,13 +52,19 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('project_id'),
 			],
-            'milestone_id',
+            [
+                'attribute' => 'milestone_id',
+                'value' => $model->getMilestoneType(),
+            ],
             [
 			'attribute' => 'client_id',
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('client_id'),
 			],
-            'company_id',
+            [
+                'attribute' => 'company_id',
+                'value' => $model->getCompanyType(),
+            ],
             'created_on:datetime',
             [
 			'attribute' => 'created_by_id',
