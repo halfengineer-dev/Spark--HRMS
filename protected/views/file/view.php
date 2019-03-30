@@ -38,17 +38,20 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-            'name',
+            //'name',
             'size',
             'key',
             'model_type',
             'model_id',
-            'project_id',
+            [
+                'attribute' => 'project_id',
+                'value' => $model->getProject(),
+            ],
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
-            'create_time:datetime',
+          //  'create_time:datetime',
             'created_by_id'
         ]
     ])?>

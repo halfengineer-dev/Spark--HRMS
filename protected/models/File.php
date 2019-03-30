@@ -24,6 +24,7 @@ namespace app\models;
 
 use app\modules\pms\models\Project;
 use Yii;
+use yii\helpers\ArrayHelper;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use yii\web\UploadedFile;
@@ -47,7 +48,10 @@ class File extends \app\components\TActiveRecord
     {
         return (string) $this->name;
     }
-
+    public static function getProjectOptions()
+    {
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+    }
     public static function getTypeOptions()
     {
         return [
@@ -63,11 +67,16 @@ class File extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
+    public function getProject()
+    {
+        $list = self::getProjectOptions();
+        return isset($list[$this->project_id]) ? $list[$this->project_id] : 'Not Defined';
+    }
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (! isset($this->create_time))
-                $this->create_time = date('Y-m-d H:i:s');
+           /*  if (! isset($this->create_time))
+                $this->create_time = date('Y-m-d H:i:s'); */
             if (\Yii::$app instanceof yii\console\Application)
                 $this->created_by_id = 1;
             if (! isset($this->created_by_id))
@@ -116,7 +125,7 @@ class File extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'create_time'
+              //      'create_time'
                 ],
                 'safe'
             ],
@@ -175,7 +184,7 @@ class File extends \app\components\TActiveRecord
             'model_id' => Yii::t('app', 'Model'),
             'project_id' => Yii::t('app', 'Project'),
             'type_id' => Yii::t('app', 'Type'),
-            'create_time' => Yii::t('app', 'Create Time'),
+          //  'create_time' => Yii::t('app', 'Create Time'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -219,7 +228,7 @@ class File extends \app\components\TActiveRecord
         $json['model_id'] = $this->model_id;
         $json['project_id'] = $this->project_id;
         $json['type_id'] = $this->type_id;
-        $json['create_time'] = $this->create_time;
+     //   $json['create_time'] = $this->create_time;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy

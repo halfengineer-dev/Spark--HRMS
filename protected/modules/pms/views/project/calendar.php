@@ -42,7 +42,7 @@ foreach ($query->each() as $model) {
     $event->title = ' Invoice: '  . $model->project->title ;
     $event->url = $model->url;
     $event->start = date('Y-m-d', strtotime($model->invoiced_on));
-    $event->backgroundColor = "#3498db";
+    $event->backgroundColor = "#DC8C8C";
     $events[] = $event;
 }
 
@@ -84,7 +84,7 @@ foreach ($query->each() as $model) {
     $event->title = 'End: ' . 'Milestone- ' . $model ;
     $event->url = $model->url;
     $event->start = date('Y-m-d', strtotime($model->planned_end_date));
-    $event->backgroundColor = "#FFA500";
+    $event->backgroundColor = "#FF952B";
     $events[] = $event;
 }
 
