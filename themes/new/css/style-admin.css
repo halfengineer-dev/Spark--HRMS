@@ -1909,3 +1909,45 @@ body,
 .kv-type-range input {
 	text-align: center;
 }
+.fc-day-grid-event .fc-content {
+    white-space: normal;
+}
+.fc-event-title, .fc-event-title:hover {
+    color: #fff;
+}
+.color_represent span {
+	display: inline-block;
+	height: 12px;
+	width: 12px;
+}
+.green_sq {
+	background-color: #228B22;
+	border: 1px solid #228B22;
+}
+.blue_sq {
+	background-color: #6B8E23;
+	border: 1px solid #6B8E23;
+}
+.Red_sq {
+	background-color: #fa5604;
+	border: 1px solid #fa5604;
+}
+.DRed_sq {
+	background-color: #FF952B;
+	border: 1px solid #FF952B;
+}
+.pink_sq{
+	background-color: #DC8C8C;
+	border: 1px solid #DC8C8C;
+}
+.Dpink_sq{
+	background-color: #FF9966;
+	border: 1px solid #FF9966;
+}
+.fc-event {
+    padding: 5px;
+    margin-bottom: 2px;
+}
+.fc-event:hover {
+	box-shadow: 0px 0px 5px rgba(0,0,0,0.4) !important;
+}
