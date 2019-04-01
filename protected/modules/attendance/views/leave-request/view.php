@@ -21,14 +21,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<?php $title = "Leave Request By : ".$model->createdBy->full_name ;?>
 		<div class="leave-request-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['title'=>$title]); ?>
-
-
-
 		</div>
 	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		
+		<div class="col-md-6">
+			<?php  echo $model->description;?>
+		</div>
+		
+	<div class="col-md-6">	
     <?php
     
 echo \app\components\TDetailView::widget([
@@ -40,7 +43,7 @@ echo \app\components\TDetailView::widget([
         'attributes' => [
             'id',
             'start_date:html',
-            'end_date:datetime',
+            /* 'end_date:datetime', */
             'is_halfday:boolean',
             'is_shortleave:boolean',
             [
@@ -61,9 +64,9 @@ echo \app\components\TDetailView::widget([
             ]
         ]
     ])?>
+</div>
 
 
-<?php  echo $model->description;?>
 
 
 		<?php

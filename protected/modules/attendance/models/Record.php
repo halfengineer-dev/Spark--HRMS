@@ -470,35 +470,5 @@ class Record extends \app\components\TActiveRecord
         $work_time = strtotime($out_time) - strtotime($in_time);
         return date("H:i", $work_time);
     }
-
-    public static function monthly($state = null, $created_by_id = null)
-    {
-        $date = new \DateTime();
-        $date->modify('-10 days');
-        $last = $date;
-        $dates = array();
-        $count = array();
-        $query = self::find();
-        for ($i = 1; $i <= 12; $i ++) {
-            $date->modify('+1 days');
-            $month = $date->format('m-d');
-            
-            $query->where([
-                'like',
-                'day',
-                $month
-            ]);
-            
-            $state = is_array($state) ? $state : [
-                $state
-            ];
-            $query->andWhere([
-                'in',
-                'state_id',
-                $state
-            ]);
-            $count[$month] = (int) $query->count();
-        }
-        return $count;
-    }
+   
 }

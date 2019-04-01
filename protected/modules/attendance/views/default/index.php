@@ -4,8 +4,14 @@ use app\modules\attendance\models\Record;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Events'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Events'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ;
 ?>
 
@@ -26,7 +32,9 @@ echo TDashBox::widget([
                 'day' => $today
             ]),
             
-            'data' => Record::findActive(Record::STATE_PRESENT)->andWhere(['day' => $today])->count(),
+            'data' => Record::findActive(Record::STATE_PRESENT)->andWhere([
+                'day' => $today
+            ])->count(),
             'header' => "Today Present User"
         ],
         [
@@ -36,7 +44,9 @@ echo TDashBox::widget([
                 'day' => $today
             ]),
             
-            'data' => Record::findActive(Record::STATE_ABSENT)->andWhere(['day' => $today])->count(),
+            'data' => Record::findActive(Record::STATE_ABSENT)->andWhere([
+                'day' => $today
+            ])->count(),
             'header' => "Today Absent User"
         ],
         [
@@ -46,7 +56,9 @@ echo TDashBox::widget([
                 'day' => $today
             ]),
             
-            'data' => Record::findActive(Record::STATE_LEAVE)->andWhere(['day' => $today])->count(),
+            'data' => Record::findActive(Record::STATE_LEAVE)->andWhere([
+                'day' => $today
+            ])->count(),
             'header' => "Today On Leave"
         ]
     ]
@@ -64,72 +76,95 @@ echo TDashBox::widget([
 				<span class="tools pull-right"> </span>
 			</div>
 
-			
-<div class="col-md-6">
+
+			<div class="col-md-6">
 
 <?php
-    $present = Record::monthly(Record::STATE_PRESENT);
-    $absent = Record::monthly(Record::STATE_ABSENT);
-    $leave = Record::monthly(Record::STATE_LEAVE);
-    echo Highcharts::widget([
-        'options' => [
-            'credits' => array(
-                'enabled' => false
-            ),
-            
+$present = Record::monthly(Record::STATE_PRESENT, null, 'day');
+$absent = Record::monthly(Record::STATE_ABSENT, null, 'day');
+$leave = Record::monthly(Record::STATE_LEAVE, null, 'day');
+echo Highcharts::widget([
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
+        
+        'title' => [
+            'text' => 'Monthly  '
+        ],
+        'chart' => [
+            'type' => 'spline'
+        ],
+        'xAxis' => [
+            'categories' => array_keys($present)
+        ],
+        'yAxis' => [
             'title' => [
-                'text' => 'Monthly  '
+                'text' => 'Count'
+            ]
+        ],
+        'series' => [
+            [
+                'name' => 'Present User',
+                'data' => array_values($present),
+                'color' => '#3c763d'
             ],
-            'chart' => [
-                'type' => 'spline'
+            [
+                'name' => 'Absent User',
+                'data' => array_values($absent),
+                'color' => '#a94442'
             ],
-            'xAxis' => [
-                'categories' => array_keys($present)
-            ],
-            'yAxis' => [
-                'title' => [
-                    'text' => 'Count'
-                ]
-            ],
-            'series' => [
-                [
-                    'name' => 'Present User',
-                    'data' => array_values($present),
-                    'color' => '#3c763d'
-                ],
-                [
-                    'name' => 'Absent User',
-                    'data' => array_values($absent),
-                    'color' => '#a94442'
-                ],
-                [
-                    'name' => 'On Leave',
-                    'data' => array_values($leave),
-                    'color' => 'blue'
-                ]
+            [
+                'name' => 'On Leave',
+                'data' => array_values($leave),
+                'color' => 'blue'
             ]
         ]
-    ]);
-    ?>
+    ]
+]);
+?>
 
 </div>
 
 
 			<div class="col-md-6">
 
-<?php 
+<?php
 
-$result=[];
+$result = [];
 
-$res[] = Record::findActive(Record::STATE_PRESENT)->andWhere(['day' => $today])->count();
-$res[] = Record::findActive(Record::STATE_ABSENT)->andWhere(['day' => $today])->count();
-$res[] = Record::findActive(Record::STATE_LEAVE)->andWhere(['day' => $today])->count();
+$record[] = Record::findActive(Record::STATE_PRESENT)->andWhere([
+    'day' => $today
+])->count();
+$record[] = Record::findActive(Record::STATE_ABSENT)->andWhere([
+    'day' => $today
+])->count();
+$record[] = Record::findActive(Record::STATE_LEAVE)->andWhere([
+    'day' => $today
+])->count();
 
-
-foreach ($res as $key => $data){
-    $result[] = ['name' => $data, 'y' => $key, 'colorByPoint' => true];
+foreach ($record as $key => $data) {
+    $result[] = [
+        'name' => $data,
+        'y' => $key,
+        'colorByPoint' => true
+    ];
 }
-
+$result = [
+    [
+        'name' => 'Present',
+        'y' => 2
+    ],
+    [
+        'name' => 'Absent',
+        'y' => 1
+    ],
+    [
+        'name' => 'Leave',
+        'y' => 1
+    ]
+];
+// print_r($result);exit;
 echo Highcharts::widget([
     'scripts' => [
         'highcharts-3d',
@@ -171,13 +206,11 @@ echo Highcharts::widget([
             [
                 'name' => 'Total Count',
                 'colorByPoint' => true,
-                
                 'data' => $result
             ]
         ]
     ]
 ]);
-
 
 ?>
 
@@ -192,17 +225,19 @@ echo Highcharts::widget([
 	<div class="panel">
 		<div class="panel-body">
 <?php
-   /*  $searchModel = new Session();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-    // $dataProvider->pagination->pageSize = 5;
+/*
+ * $searchModel = new Session();
+ * $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+ * // $dataProvider->pagination->pageSize = 5;
+ *
+ *
+ * echo $this->render('/session/_grid', [
+ * 'dataProvider' => $dataProvider,
+ * 'searchModel' => $searchModel
+ * ]);
+ */
 
-    
-    echo $this->render('/session/_grid', [
-        'dataProvider' => $dataProvider,
-        'searchModel' => $searchModel
-    ]); */
-    
-    ?>
+?>
 
 
 

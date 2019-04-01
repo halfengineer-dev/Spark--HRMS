@@ -227,7 +227,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             'description' => Yii::t('app', 'Description'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
-            'created_by_id' => Yii::t('app', 'Created By')
+            'created_by_id' => Yii::t('app', 'Applied By')
         ];
     }
 
