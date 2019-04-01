@@ -1,5 +1,4 @@
 <?php
-
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
@@ -26,15 +25,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-		
-		<div class="col-md-6">
+
+			<div class="col-md-6">
 			<?php  echo $model->description;?>
 		</div>
-		
-	<div class="col-md-6">	
+
+			<div class="col-md-6">	
     <?php
     
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'leave-request-detail-view',
         'model' => $model,
         'options' => [
@@ -90,7 +89,10 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
-
+$this->context->addPanel('Leaves - Last 30 days', 'oneMonthLeaves', 'LeaveRequest', $model /*,null,true*/);
+$this->context->addPanel('Leaves - Last 12 months', 'sixMonthsLeaves', 'LeaveRequest', $model /*,null,true*/);
+$this->context->addPanel('Attendance - Last 30 days', 'userAttendance', 'Record', $model /*,null,true*/);
+$this->context->addPanel('Attendance - Last 12 months', 'sixMonthsAttendance', 'Record', $model /*,null,true*/);
 $this->context->endPanel();
 ?>
 				</div>

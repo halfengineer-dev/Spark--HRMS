@@ -130,7 +130,6 @@ class LeaveRequest extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public static function tableName()
@@ -139,7 +138,6 @@ class LeaveRequest extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function rules()
@@ -212,7 +210,6 @@ class LeaveRequest extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -271,6 +268,137 @@ class LeaveRequest extends \app\components\TActiveRecord
             'model_id' => 'id'
         ])->andWhere([
             'model_type' => self::class
+        ]);
+    }
+
+    public function getOneMonthLeaves()
+    {
+        $ids = [];
+        $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
+        $leaves = User::getUserLeaves($this->created_by_id, [
+            LeaveRequest::STATE_PENDING,
+            LeaveRequest::STATE_APPROVED
+        ]);
+        
+        if ($leaves != null) {
+            
+            foreach ($leaves as $leave) {
+                $dates = explode(", ", $leave->start_date);
+                
+                foreach ($dates as $leave_date) {
+                    if ($leave_date > $date) {
+                        $ids[] = $leave->id;
+                    }
+                }
+            }
+        }
+        
+        if (! empty($ids)) {
+            array_unique($ids);
+            
+            return self::find()->where([
+                'IN',
+                'id',
+                $ids
+            ]);
+        }
+        return null;
+    }
+
+    public function getSixMonthsLeaves($month = null)
+    {
+        $ids = [];
+        $months[] = date('m');
+        $limitmonth = 5;
+        if ($month !== null) {
+            $limitmonth = $month;
+        }
+        for ($i = 1; $i < $limitmonth; $i ++) {
+            $months[] = date("m", strtotime(" -$i month"));
+        }
+        
+        $leaves = User::getUserLeaves($this->created_by_id, [
+            LeaveRequest::STATE_PENDING,
+            LeaveRequest::STATE_APPROVED
+        ]);
+        
+        if ($leaves != null) {
+            foreach ($leaves as $leave) {
+                $dates = explode(",", $leave->start_date);
+                foreach ($dates as $leave_date) {
+                    $leave_month = date('m', strtotime($leave_date));
+                    if (in_array($leave_month, $months)) {
+                        $ids[] = $leave->id;
+                    }
+                }
+            }
+        }
+        
+        if (! empty($ids)) {
+            array_unique($ids);
+            
+            return self::find()->andWhere([
+                'in',
+                'id',
+                $ids
+            ]);
+        }
+        
+        return null;
+    }
+
+    public function getUserAttendance()
+    {
+        $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
+        $state = [
+            Record::STATE_ABSENT,
+            Record::STATE_LEAVE,
+            Record::STATE_HALFDAY,
+            Record::STATE_UNAPPROVED_HD,
+            Record::STATE_SHORTLEAVE
+        ];
+        
+        return Record::find()->Where([
+            '>=',
+            'day',
+            $date
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            $state
+        ])
+            ->andWhere([
+            'user_id' => $this->created_by_id
+        ]);
+    }
+
+    public function getSixMonthsAttendance()
+    {
+        $present = date('Y-m');
+        $limitMonth = 12;
+        $date = date("Y-m-01", strtotime("-{$limitMonth} month", strtotime($present)));
+        
+        $state = [
+            Record::STATE_ABSENT,
+            Record::STATE_LEAVE,
+            Record::STATE_HALFDAY,
+            Record::STATE_UNAPPROVED_HD,
+            Record::STATE_SHORTLEAVE
+        ];
+        
+        return Record::find()->Where([
+            '>=',
+            'day',
+            $date
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            $state
+        ])
+            ->andWhere([
+            'user_id' => $this->created_by_id
         ]);
     }
 
@@ -357,7 +485,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function getDays()
     {
         $dates = explode(',', $this->start_date);

@@ -132,21 +132,27 @@ echo Highcharts::widget([
 <?php
 
 $result = [];
+$record['name'] = "Present";
+$record['y'] = Record::findActive(Record::STATE_PRESENT)->andWhere([
+    'day' => $today
+])->count();
 
-$record[] = Record::findActive(Record::STATE_PRESENT)->andWhere([
+$record['name'] = "Absent";
+$record['y'] = Record::findActive(Record::STATE_ABSENT)->andWhere([
     'day' => $today
 ])->count();
-$record[] = Record::findActive(Record::STATE_ABSENT)->andWhere([
+
+$record['name'] = "Leave";
+$record['y'] = Record::findActive(Record::STATE_LEAVE)->andWhere([
     'day' => $today
 ])->count();
-$record[] = Record::findActive(Record::STATE_LEAVE)->andWhere([
-    'day' => $today
-])->count();
+
+print_r($record);exit;
 
 foreach ($record as $key => $data) {
     $result[] = [
-        'name' => $data,
-        'y' => $key,
+        'name' => $key,
+        'y' => $data,
         'colorByPoint' => true
     ];
 }
