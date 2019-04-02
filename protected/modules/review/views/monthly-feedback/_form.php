@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\range\RangeInput;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\MonthlyFeedback */
@@ -15,7 +16,7 @@ use app\models\User;
 
     <?php 
 $form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
+					 'layout' => 'horizontal',
 						'id'	=> 'monthly-feedback-form',
 						]);
 						
@@ -29,25 +30,43 @@ echo $form->errorSummary($model);
 
 <div class="col-md-6">
 
-	
-		 <?php /*echo $form->field($model, 'skill')->textInput() */ ?>
-	 		
+	<?php
+ echo $form->field($model, 'skill')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+   
+ ]);
+	 ?>
+		 	<?php
+ echo $form->field($model, 'hardwork')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+   
+ ]);
+	 ?>
+
+	<?php
+ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+   
+ ]);
+	 ?>
+
+	<?php
+ echo $form->field($model, 'overall_rating')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+   
+ ]);
+	 ?>
 
 
-		 <?php /*echo $form->field($model, 'hardwork')->textInput() */ ?>
-	 		
-
-
-		 <?php /*echo $form->field($model, 'performance')->textInput() */ ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'overall_rating')->textInput() ?>
-	 		
-
-
-		 <?php /*echo  $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'comment')->textarea(['rows' => 6]); */ ?>
-	 		
+		
 
 	</div>
 	<div class="col-md-6">
@@ -61,7 +80,7 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 
 
@@ -69,7 +88,11 @@ echo $form->errorSummary($model);
 	 			</div>
 
 	
+<div class ="col-md-12">
+<?php echo  /*$form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] );*/ $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
+	 		
 
+</div>
 
 	   <div class="form-group">
 		<div

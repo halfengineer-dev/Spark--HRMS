@@ -45,20 +45,24 @@ $this->params['breadcrumbs'][] = (string)$model;
             'others:html',
             'training_required:html',
             'data:html',
-            [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			],
-            [
+           
+         /*    [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             [
 			'attribute' => 'goal_id',
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('goal_id'),
 			],
-            'manager_id',
+            [
+                'attribute' => 'manager_id',
+                'value' => $model->getManager(),
+            ],
+            [
+                'attribute' => 'department_id',
+                'value' => $model->goal->user->getDepartment(),
+            ],
             'department_id',
             'rating',
             [

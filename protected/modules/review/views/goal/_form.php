@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\range\RangeInput;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Goal */
@@ -27,14 +28,32 @@ echo $form->errorSummary($model);
 
 
 
-<div class="col-md-6">
+<div class="col-md-8">
 
 	
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
+	
+	 		
+
+
+		 <?php echo  /* $form->field($model, 'primary_targets')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); */ $form->field($model, 'primary_targets')->textarea(['rows' => 6]); ?>
+	 		
+
+
+		 <?php echo  /* $form->field($model, 'secondary_targets')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); */ $form->field($model, 'secondary_targets')->textarea(['rows' => 6]); ?>
+	 		
+
+
+		 <?php echo  /*$form->field($model, 'other_targets')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); */$form->field($model, 'other_targets')->textarea(['rows' => 6]); ?>
+	 		
+
+	</div>
+	<div class="col-md-4">
+
+			 <?php echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
@@ -55,27 +74,16 @@ echo $form->errorSummary($model);
 			'minDate' => date('Y-m-d'),
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) ?>
-	 		
-
-
-		 <?php echo  $form->field($model, 'primary_targets')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'primary_targets')->textarea(['rows' => 6]); ?>
-	 		
-
-
-		 <?php echo  $form->field($model, 'secondary_targets')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'secondary_targets')->textarea(['rows' => 6]); ?>
-	 		
-
-
-		 <?php /*echo  $form->field($model, 'other_targets')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'other_targets')->textarea(['rows' => 6]); */ ?>
-	 		
-
-	</div>
-	<div class="col-md-6">
-
 		
-		 <?php echo $form->field($model, 'final_rating')->textInput() ?>
 	 		
-
+ <?php
+ echo $form->field($model, 'final_rating')->widget(RangeInput::classname(), [
+     'options' => ['placeholder' => '(0 - 10)'],
+     'html5Container' => ['style' => '90%'],
+     'html5Options' => ['min' => 0, 'max' => 10],
+   
+ ]);
+	 ?>
 
 		 <?php /*echo  $form->field($model, 'comments')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'comments')->textarea(['rows' => 6]); */ ?>
 	 		
