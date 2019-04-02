@@ -16,6 +16,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\poll\models\Response;
 
 /**
  * PostController implements the CRUD actions for Post model.
@@ -35,7 +36,8 @@ class PostController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'assign'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -143,7 +145,103 @@ class PostController extends TController
             'model' => $model
         ]);
     }
-
+    /* public function actionAssign( $id)
+    {
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $model = new Response();
+        $model->loadDefaultValues();
+        $model->state_id = Response::STATE_ACTIVE;
+        
+        if (is_numeric($id)) {
+            $resume = Post::findOne($id);
+            if ($resume)
+                $model->question_id = $id;
+                else
+                    throw new NotFoundHttpException('The requested resume does not exist.');
+        }
+        
+        
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'question_id' => Post::class,
+        ]);
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems();
+        return $this->render('assign', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+        
+    } */
+    public function actionAssign($id)
+    {
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+       
+        $model = new Response();
+        $model->loadDefaultValues();
+        $model->state_id = Response::STATE_ACTIVE; 
+        
+        if (is_numeric($id)) {
+            $poll = Post::findOne($id);
+            if ($poll == null) {
+                throw new NotFoundHttpException('The requested session does not exist.');
+            }
+            $model->question_id = $id;
+        }
+        
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'question_id' => Post::class,
+           
+        ]);
+        
+        $post = \yii::$app->request->post();
+        
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        $model = new Response();
+        if (isset($post['Post']) && isset($post['Post']['ids'])) {
+            
+            $sessionIds = ($post['Post']['ids']);
+            
+            if (! empty($responseIds)) {
+                foreach ($responseIds as $responseId) {
+                    
+                    $new = new Response();
+                    $new->loadDefaultValues();
+                    $new->state_id = Response::STATE_ACTIVE;
+                    $new->question_id = $id;
+                   // $new->user_id = $sessionId;
+                   // $model->sendInvitationMailtoAttende($new);
+                    if (! $new->save()) {
+                        print_r($new->getErrors());
+                    }
+                }
+                return $this->redirect([
+                    '/poll/post/view',
+                    'id' => $id
+                ]);
+            }
+        }
+        $this->updateMenuItems();
+        return $this->render('assign', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
     /**
      * Updates an existing Post model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -312,6 +410,15 @@ class PostController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
+                        $this->menu['assign'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Assign User'),
+                            'url' => [
+                                'assign',
+                                'id' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

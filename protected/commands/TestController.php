@@ -50,7 +50,9 @@ class TestController extends Controller
         'app\modules\employee\models\Warning',
         'app\modules\employee\models\WorkHistory',
         'app\modules\employee\models\Skill',
-        
+        'app\modules\poll\models\Type',
+        'app\modules\poll\models\Post',
+        'app\modules\poll\models\Response'        
     ];
 
     public static function log($string)

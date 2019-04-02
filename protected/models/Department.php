@@ -307,13 +307,14 @@ class Department extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $manager = array_keys(self::getManagerOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
             $model->title = $faker->text(10);
             $model->email = $faker->email;
-            $model->state_id = $states[rand(0, count($states))];
-            $model->manager_id = 1;
+            $model->state_id = $states[rand(0, count($states)-1)];
+            $model->manager_id = $manager[rand(0, count($manager)-1)];
             $model->save();
         }
     }

@@ -35,7 +35,6 @@
 		"kartik-v/yii2-widget-select2" : "@dev",
 "m4tthumphrey/php-gitlab-api": "*",
 		"himiklab/yii2-sortable-grid-view-widget" : "*",
-		"kartik-v/yii2-mpdf" : "*",
 		"philippfrenzel/yii2fullcalendar" : "*",
 		"ruskid/yii2-csv-importer" : "dev-master",
 		"perminder-klair/yii2-dropzone" : "dev-master",

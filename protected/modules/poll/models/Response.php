@@ -21,7 +21,6 @@ namespace app\modules\poll\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 class Response extends \app\components\TActiveRecord
 {
@@ -88,14 +87,45 @@ class Response extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    public static function getQuestionOptions()
+    public static function getQuestionOptions($question_id)
     {
-      /*   return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ]; */
-        return ArrayHelper::Map ( Post::findActive ()->all (), 'id', 'question' );
+        $question = Post::findOne($question_id);
+        
+        $responseArray = [];
+        if (! empty($question)) {
+            ! empty($question->option_1) ? $responseArray[1] = $question->option_1 : "";
+            ! empty($question->option_2) ? $responseArray[2] = $question->option_2 : "";
+            ! empty($question->option_3) ? $responseArray[3] = $question->option_3 : "";
+            ! empty($question->option_4) ? $responseArray[4] = $question->option_4 : "";
+            ! empty($question->option_5) ? $responseArray[5] = $question->option_5 : "";
+        }
+        return $responseArray;
+    }
+
+    public function getQuestionResponse($question_id, $answer_id)
+    {
+        $list = self::getQuestionOptions($question_id);
+        return isset($list[$answer_id]) ? $list[$answer_id] : 'Not Defined';
+    }
+
+    public static function calculatePercentage($question_id, $answer_id)
+    {
+        $answersCount = Response::find()->where([
+            'question_id' => $question_id,
+            'answer' => $answer_id
+        ])->count();
+        
+        $totalAnswers = Response::find()->where([
+            'question_id' => $question_id
+        ])->count();
+        if (! empty($totalAnswers)) {
+            
+            $average = $answersCount * 100 / $totalAnswers;
+            
+            return round($average);
+        } 
+        else
+            return 0;
     }
 
     public function beforeValidate()
@@ -340,10 +370,13 @@ class Response extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-            $model->answer = $faker->text(10);
-            $model->state_id = 0;
+            $model->answer = $faker->randomDigit(2);
+            $model->state_id = $states[rand(0, count($states)-1)];
             $model->type_id = 0;
             $model->question_id = 1;
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
             $model->save();
         }
     }

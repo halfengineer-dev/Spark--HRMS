@@ -1,4 +1,4 @@
-namespace: skill 
+namespace: proposal 
 actor: Tester
 paths:
     tests: tests

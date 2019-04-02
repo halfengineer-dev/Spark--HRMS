@@ -3,12 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-namespace app\modules\skill\controllers;
+namespace app\modules\proposal\controllers;
 
 use app\components\TController;
 
 /**
- * Default controller for the `skill` module
+ * Default controller for the `proposal` module
  */
 class DefaultController extends TController
 {
