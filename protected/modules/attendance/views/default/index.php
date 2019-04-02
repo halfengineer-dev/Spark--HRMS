@@ -147,7 +147,7 @@ $record['y'] = Record::findActive(Record::STATE_LEAVE)->andWhere([
     'day' => $today
 ])->count();
 
-print_r($record);exit;
+//print_r($record);exit;
 
 foreach ($record as $key => $data) {
     $result[] = [

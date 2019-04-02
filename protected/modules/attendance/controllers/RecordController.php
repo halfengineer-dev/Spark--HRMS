@@ -15,6 +15,9 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TPdfWriter;
+use app\modules\company\models\Company;
+use app\modules\attendance\models\LeaveRequest;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -49,7 +52,8 @@ class RecordController extends TController
                             'update',
                             // 'delete',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'sheet'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -259,6 +263,14 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['attendance'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Attendance Sheet</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'sheet'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -329,5 +341,51 @@ class RecordController extends TController
                     }
                 }
         }
+    }
+
+    public function actionSheet()
+    {
+        $model = new Record();
+        $users = User::findAll([
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        $date = date('Y-m-d');
+        $company = Company::findOne([
+            'state_id' => Company::STATE_ACTIVE
+        ]);
+        
+        $data = [
+            'date' => $date,
+            'users' => $users,
+            'company_name' => $company->title
+        ];
+        
+        foreach ($users as $user){
+            $leave_request = LeaveRequest::isOnLeave($user->id, $date);     
+            print_r($leave_request);exit;
+            
+        }
+        
+        
+        
+        $mpdf = new TPdfWriter([
+            'mode' => 'c',
+            'format' => 'A4'
+        ]);
+        
+//         return $mpdf->WriteHTML($this->renderPartial('template', [
+//             'date' => $date,
+//             'users' => $users,
+//             'company_name' => $company->title
+//         ]));
+        
+        $fileName = 'Attendance Sheet';
+        $mpdf->Output($fileName, 'I');
+        
+        return $this->render('template', [
+            'date' => $date,
+            'users' => $users,
+            'company_name' => $company->title
+        ]);
     }
 }

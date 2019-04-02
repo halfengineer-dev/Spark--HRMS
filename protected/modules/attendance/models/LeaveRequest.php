@@ -498,4 +498,24 @@ class LeaveRequest extends \app\components\TActiveRecord
             return $count;
         }
     }
+
+    public static function isOnLeave($user_id, $date)
+    { 
+        $leave = LeaveRequest::find()->where([
+            'state_id' => LeaveRequest::STATE_APPROVED,
+            'start_date1' => $date,
+            'created_by_id' => $user_id
+        ])->all();
+        
+        print_r($leave);
+        exit;
+        echo $leave->createCommand()->sql;exit;
+        
+        print_r($leave);exit;
+        
+        if ($leave != null) {
+            return $leave;
+        }
+        return null;
+    }
 }
