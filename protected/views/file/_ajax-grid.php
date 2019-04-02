@@ -10,10 +10,7 @@ use yii\helpers\Html;
  */
 
 ?>
-<?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
-?>
+
 <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'page-pjax-grid']); ?>
     <?php
     

@@ -12,9 +12,9 @@ class TestController extends Controller
 {
 
     private $models = [
-        
-        // 'app\modules\blog\models\Category',
-        // 'app\modules\blog\models\Post',
+       
+        'app\modules\blog\models\Category',
+        'app\modules\blog\models\Post',
         'app\modules\company\models\Company',
         'app\modules\pms\models\ProjectType',
         'app\modules\pms\models\Client',
@@ -25,7 +25,32 @@ class TestController extends Controller
         'app\modules\pms\models\Team',
         'app\modules\pms\models\ClientFeedback',
         'app\modules\pms\models\Milestone',
-        'app\modules\pms\models\Invoice'
+        'app\modules\pms\models\Invoice',
+        'app\models\Department',
+        'app\modules\skill\models\Type',
+        'app\modules\skill\models\Skill',
+        'app\modules\training\models\Session',
+        'app\modules\training\models\Feedback',
+        'app\modules\training\models\Skill', 
+        'app\modules\employee\models\Designation',
+        'app\modules\employee\models\Profile',
+        'app\modules\employee\models\Address',
+        'app\modules\employee\models\Attributes',
+        'app\modules\employee\models\AwardType',
+        'app\modules\employee\models\Award',
+        'app\modules\employee\models\Bank',
+        'app\modules\employee\models\Document',
+        'app\modules\employee\models\Education',
+        'app\modules\employee\models\Family',
+        'app\modules\employee\models\Fitness',
+        'app\modules\employee\models\HealthCard',
+        'app\modules\employee\models\Identity',
+        'app\modules\employee\models\Reference',
+        'app\modules\employee\models\Relieve',
+        'app\modules\employee\models\Warning',
+        'app\modules\employee\models\WorkHistory',
+        'app\modules\employee\models\Skill',
+        
     ];
 
     public static function log($string)
@@ -51,7 +76,6 @@ class TestController extends Controller
             }
         }
     }
-
     /**
      * Add data
      */

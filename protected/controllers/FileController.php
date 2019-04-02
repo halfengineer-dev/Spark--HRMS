@@ -180,12 +180,11 @@ class FileController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd()
     {
         $model = new File();
         $model->loadDefaultValues();
         // $model->state_id = File::STATE_ACTIVE;
-        $model->project_id = $id;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
