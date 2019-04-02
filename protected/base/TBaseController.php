@@ -59,16 +59,15 @@ abstract class TBaseController extends Controller
                 'candidate',
                 'email-queue',
                 'campaign-email'
-            
             ])) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.' . Yii::$app->request->userIP));
             }
         }
-        
+
         if (! \Yii::$app->user->isGuest) {
             $this->layout = 'main';
         }
-        
+
         return parent::beforeAction($action);
     }
 
@@ -87,19 +86,19 @@ abstract class TBaseController extends Controller
             $item['options'] = [
                 'class' => 'menu-list nav-item'
             ];
-            
+
             $item['items'] = $list;
         }
-        
+
         return $item;
     }
 
     public function renderNav()
     {
         $this->nav_left = [
-            
+
             self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'tachometer', (! User::isGuest())),
-            
+
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isManager()),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'tasks', User::isAdmin()),
@@ -115,7 +114,6 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'retweet', (! User::isGuest()))
-            
             ]),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'tasks', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user-role', 'user', User::isManager()),
@@ -131,9 +129,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Expense'), '//finance/expense/type', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income/type', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'tasks', User::isManager())
-            
             ])
-        
         ];
         if (yii::$app->hasModule('pms')) {
             $this->nav_left['pms'] = self::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', User::isUser(), [
@@ -201,7 +197,7 @@ abstract class TBaseController extends Controller
             $this->nav_left[] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
             $this->nav_left[] = \app\modules\help\Module::subNav();
-        
+
         if (User::isAdmin()) {
             if (yii::$app->hasModule('massemailer'))
                 $this->nav_left[] = \app\modules\massemailer\Module::subNav();
@@ -209,8 +205,10 @@ abstract class TBaseController extends Controller
                 $this->nav_left[] = \app\modules\emailreader\Module::subNav();
             if (yii::$app->hasModule('rbac'))
                 $this->nav_left[] = \app\modules\rbac\Module::subNav();
+            if (yii::$app->hasModule('workflow'))
+                $this->nav_left[] = \app\modules\workflow\Module::subNav();
         }
-        
+
         return $this->nav_left;
     }
 }
