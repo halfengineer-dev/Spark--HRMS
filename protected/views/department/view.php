@@ -30,12 +30,12 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+           // 'title',
             'email:email',
-            [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+//             [
+// 			'attribute' => 'state_id',
+// 			'format'=>'raw',
+// 			'value' => $model->getStateBadge(),],
             [
 			'attribute' => 'manager_id',
 			'format'=>'raw',

@@ -195,6 +195,8 @@ abstract class TBaseController extends Controller
             $this->nav_left[] = \app\modules\payroll\Module::subNav();
         if (yii::$app->hasModule('training'))
             $this->nav_left[] = \app\modules\training\Module::subNav();
+        if (yii::$app->hasModule('employee'))
+                $this->nav_left[] = \app\modules\employee\Module::subNav();
         if (yii::$app->hasModule('wiki'))
             $this->nav_left[] = \app\modules\wiki\Module::subNav();
         if (yii::$app->hasModule('fileshare'))
