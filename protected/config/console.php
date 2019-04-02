@@ -121,7 +121,9 @@ $config['modules']['finance'] = [
 $config['modules']['review'] = [
     'class' => 'app\modules\review\Module'
 ];
-
+$config['modules']['workflow'] = [
+    'class' => 'app\modules\workflow\Module'
+];
 $config['modules']['payroll'] = [
     'class' => 'app\modules\payroll\Module',
     'employeeModel' => 'app\modules\employee\models\profile'
