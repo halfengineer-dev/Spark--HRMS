@@ -1909,3 +1909,6 @@ body,
 .kv-type-range input {
 	text-align: center;
 }
+.fc-day-grid-event .fc-content {
+    white-space: normal;
+}
