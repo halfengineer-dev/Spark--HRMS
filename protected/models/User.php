@@ -71,11 +71,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     const FEMALE = 1;
 
-    const ROLE_ADMIN = 0;
 
-    const ROLE_MANAGER = 1;
-
-    const ROLE_USER = 2;
 
     const TYPE_ON = 0;
 
@@ -824,7 +820,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == User::ROLE_USER || self::isManager() || self::isAdmin());
+        return ($user->isActive() && $user->role_id == 3 || self::isManager() || self::isAdmin());
     }
 
     public static function isManager()
@@ -833,7 +829,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == User::ROLE_MANAGER || self::isAdmin());
+        return ($user->isActive() && $user->role_id == 2 || self::isAdmin());
     }
 
     public function isSelf()
@@ -850,7 +846,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == User::ROLE_ADMIN);
+        return ($user->isActive() && $user->role_id == 1);
     }
 
     public static function isGuest()
