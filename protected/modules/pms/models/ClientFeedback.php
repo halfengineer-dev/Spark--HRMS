@@ -22,6 +22,7 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class ClientFeedback extends \app\components\TActiveRecord
 {
@@ -349,13 +350,16 @@ class ClientFeedback extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $projects = array_keys(self::getProjectOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
-            $model->project_id = 1;
-            $model->content = \Helper::faker()->text;
-            $model->state_id = 0;
+            $model->project_id = $projects[rand(0, count($projects) - 1)];
+            $model->content = $faker->text;
+            $model->state_id = $states[rand(0, count($states) - 1)];
             $model->type_id = 0;
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
             $model->save();
         }
     }

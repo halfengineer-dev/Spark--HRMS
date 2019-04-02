@@ -137,7 +137,7 @@ class ProjectController extends TController
      *
      * @return mixed
      */
-    public function actionCalendar($m = 0)
+    public function actionCalendar()
     {
         $projects = Project::findActive();
         
@@ -146,7 +146,7 @@ class ProjectController extends TController
             
             $event = new Event();
             $event->id = $model->id;
-            $event->title = $model . '[' . $model->getState() . ']';
+            $event->title = "Project" . $model . '[' . $model->getState() . ']';
             $event->url = $model->url;
             $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
             $event->backgroundColor = RandomColor::fromText($model);
@@ -155,9 +155,10 @@ class ProjectController extends TController
         
         $this->updateMenuItems();
         return $this->render('calendar', [
-            'events' => $events
+            'projects' => $events
         ]);
     }
+    
 
     /**
      * Lists all Project models.

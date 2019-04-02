@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+          //  'title',
             [
 			'attribute' => 'project_id',
 			'format'=>'raw',
@@ -41,15 +41,16 @@ $this->params['breadcrumbs'][] = (string)$model;
             'planned_end_date:date',
             'actual_start_date:datetime',
             'actual_end_date:datetime',
-            [
+            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
-[
+			'value' => $model->getStateBadge(),], */
+/* [
                 'attribute' => 'amount',
                 'format' => 'raw',
                 'value' => $model->getExchangedAmount()
-            ],
+            ], */
+            'amount',
             'created_on:datetime',
             [
 			'attribute' => 'created_by_id',

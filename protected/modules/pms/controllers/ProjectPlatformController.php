@@ -15,6 +15,8 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Platform;
 /**
  * ProjectPlatformController implements the CRUD actions for ProjectPlatform model.
  */

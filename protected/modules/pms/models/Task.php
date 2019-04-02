@@ -45,6 +45,9 @@ use Yii;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
+use yii\helpers\VarDumper;
+use phpDocumentor\Reflection\DocBlock\Tags\Var_;
+use yii\base\Model;
 
 class Task extends \app\components\TActiveRecord
 {
@@ -163,9 +166,8 @@ class Task extends \app\components\TActiveRecord
 
     public function getPlatform()
     {
-        return $this->hasOne(Platform::className(), [
-            'id' => 'platform_id'
-        ]);
+        $list = self::getPlatformOptions();
+        return isset($list[$this->platform_id]) ? $list[$this->platform_id] : 'Not Defined';;
     }
 
     public function getTestRequest()
@@ -215,13 +217,14 @@ class Task extends \app\components\TActiveRecord
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
-    public function getAssignToOptions()
+    public static function getAssignToOptions()
     {
-        return ArrayHelper::Map(User::findActive(), 'id', 'full_name');
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public function beforeValidate()
     {
+       
         if ($this->isNewRecord) {
             if (empty($this->start_date)) {
                 $this->start_date = date('Y-m-d');
@@ -232,8 +235,7 @@ class Task extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->assigned_to_id)) {
-                $this->assigned_to_id = Yii::$app->user->id;
+            if (empty($this->assign_to_id)) {
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
@@ -812,25 +814,46 @@ class Task extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $types = array_keys(self::getTypeOptions());
+        $projects = array_keys(self::getProjectOptions());
+        $platforms = array_keys(self::getPlatformOptions());
+        $priority = array_keys(self::getPriorityOptions());
+        $user = array_keys(self::getAssignToOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
             $model->title = $faker->text(10);
+            
             $model->description = $faker->text;
-            $model->project_id = 1;
-            $model->type_id = 0;
-            $model->state_id = 0;
-            $model->platform_id = 1;
+            $model->project_id = $projects[rand(0, count($projects) - 1)];
+            $model->type_id = $types[rand(0, count($types) - 1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->platform_id = $platforms[rand(0, count($platforms) - 1)];
+            
             $model->test_request_id = 1;
+            
             $model->milestone_id = 1;
             $model->duplicate_id = 1;
             $model->conclusion = $faker->text(10);
-            $model->priority_id = 1;
-            $model->start_date = $faker->dateTime($max = 'now', $timezone = null);
-            $model->end_date = $faker->dateTime($max = 'now', $timezone = null);
-            $model->estimated_time = $faker->text(10);
-            $model->actual_time = $faker->text(10);
-            $model->assign_to_id = 1;
+            $model->priority_id = $priority[rand(0, count($priority) - 1)];
+            
+            $model->start_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->estimated_time = 1;
+            
+            $model->actual_time = 1;
+            $model->assign_to_id = $user[rand(0, count($user) - 1)];
+            
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
+            
+            /*
+             * if(!$model->save()){
+             * print_R($model->getErrors());die('f');
+             * }
+             */
+            
             $model->save();
         }
     }

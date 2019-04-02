@@ -618,11 +618,13 @@ class UserController extends TController
 					'visible' => User::isManager()
                     );
                 
-                $this->menu['add'] = array(
-                    'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                    'title' => Yii::t('app', 'Add'),
+                $this->menu['add-profile'] = array(
+                    'label' => '<span class="glyphicon glyphicon-plus">Profile</span>',
+                    'title' => Yii::t('app', 'Add Profile'),
                     'url' => [
-                        'add'
+                        '/employee/profile/add',
+                        'id' => $model->id
+                        
                     ],
                     'visible' => User::isManager()
                 );

@@ -317,7 +317,8 @@ class ProjectType extends \app\components\TActiveRecord
             $params['title'] = (string) $this;
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
-
+   
+    
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -326,9 +327,9 @@ class ProjectType extends \app\components\TActiveRecord
             $model = new self();
             
             $model->title = $faker->text(10);
-            $model->description = $faker->text(10);
+            $model->description = $faker->text;
             $model->type_id = 0;
-            $model->state_id = $states[rand(0, count($states))];
+            $model->state_id = $states[rand(0, count($states)- 1)];
             $model->save();
         }
     }

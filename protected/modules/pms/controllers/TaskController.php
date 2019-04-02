@@ -5,6 +5,7 @@
  */
 namespace app\modules\pms\controllers;
 
+use app\base\RandomColor;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
@@ -17,7 +18,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\VarDumper;
+use yii2fullcalendar\models\Event;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -123,7 +124,7 @@ class TaskController extends TController
         $model->start_date = date('Y-m-d H:i:s');
         $model->end_date = date('Y-m-d', strtotime("+1 day"));
         $model->platform_id = 1;
-        $model->type_id  = 1;
+        $model->type_id = 1;
         $model->project_id = 5;
         
         if (is_numeric($id)) {
@@ -131,10 +132,9 @@ class TaskController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            
             $model->project_id = $project->id;
         }
-        
+       
         $model->checkRelatedData([
             'assign_to_id' => User::class,
             'created_by_id' => User::class,
@@ -147,17 +147,19 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            $sub = 'New Task:' .$model;
+            $sub = 'New Task:' . $model;
             $content = 'A New Task has been assigned to you';
             $model->project->sendMailToTeam($sub, $content, $model, 'taskstatus');
-            /* if (! empty($model->assign_to_id)) {
-                Notification::create([
-                    'to_user_id' => $model->assign_to_id,
-                    'created_by_id' => $model->project->created_by_id,
-                    'model' => $model,
-                    'title' => 'A Task [ ' . $model->title . ' ] is Assigned to you'
-                ]);
-            } */
+            /*
+             * if (! empty($model->assign_to_id)) {
+             * Notification::create([
+             * 'to_user_id' => $model->assign_to_id,
+             * 'created_by_id' => $model->project->created_by_id,
+             * 'model' => $model,
+             * 'title' => 'A Task [ ' . $model->title . ' ] is Assigned to you'
+             * ]);
+             * }
+             */
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();

@@ -114,7 +114,7 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 	 		
 
 
-		 <?php //echo $form->field($model, 'actual_time')->textInput() ?>
+		 <?php echo $form->field($model, 'actual_time')->textInput() ?>
 	 		
 
 

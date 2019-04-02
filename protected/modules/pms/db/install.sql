@@ -196,7 +196,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   KEY `fk_pms_invoice_client_id` (`client_id`),
   CONSTRAINT `fk_pms_invoice_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`),
   KEY `fk_pms_invoice_company_id` (`company_id`),
-  CONSTRAINT `fk_pms_invoice_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_pms_company` (`id`)
+  CONSTRAINT `fk_pms_invoice_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -422,6 +422,7 @@ DROP TABLE IF EXISTS `tbl_pms_timer`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_timer` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `work_time` int(11) NOT NULL,
+  `task_id` int(11) NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
@@ -443,14 +444,14 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_skill_project` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `project_id` int(11) NOT NULL,
   `skill_id` int(11) NOT NULL,
-  `skill_lavel` int(11) NOT NULL DEFAULT '5',
+  `skill_level` int(11) NOT NULL DEFAULT '5',
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_pms_project_skill_skill` (`skill_id`),
-  KEY `fk_pms_project_skill_project` (`project_id`),
-  CONSTRAINT `fk_pms_project_skill_skill` FOREIGN KEY (`skill_id`) REFERENCES `tbl_skill` (`id`),
-  CONSTRAINT `fk_pms_project_skill_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
+  KEY `fk_pms_skill_project_skill` (`skill_id`),
+  KEY `fk_pms_skill_project_project` (`project_id`),
+  CONSTRAINT `fk_pms_skill_project_skill` FOREIGN KEY (`skill_id`) REFERENCES `tbl_skill` (`id`),
+  CONSTRAINT `fk_pms_skill_project_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 

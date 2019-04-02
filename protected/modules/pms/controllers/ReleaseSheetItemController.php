@@ -111,21 +111,19 @@ class ReleaseSheetItemController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd( $id)
     {
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
         $model->state_id = ReleaseSheetItem::STATE_ACTIVE;
         
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if ($project == null) {
+                throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            $model->project_id = $project->id;
+        }
         
         $model->checkRelatedData([
             'created_by_id' => User::class,

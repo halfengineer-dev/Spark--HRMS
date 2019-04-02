@@ -1,6 +1,7 @@
 <?php
 use app\components\TGridView;
 use yii\widgets\Pjax;
+use yii\helpers\Html;
 /**
  *
  * @var yii\web\View $this
@@ -9,6 +10,7 @@ use yii\widgets\Pjax;
  */
 
 ?>
+
 <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'page-pjax-grid']); ?>
     <?php
     
@@ -31,15 +33,16 @@ use yii\widgets\Pjax;
                 }
             ],
             'size:shortSize',
-            // 'key',
+          'key',
             // 'model_type',
             // 'model_id',
-            /* 'project_id', */
+             ['attribute' => 'project_id','filter'=>isset($searchModel)?$searchModel->getProjectOptions():null,
+                 'value' => function ($data) { return $data->getProject(); },],
             /*
              * ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
              * 'value' => function ($data) { return $data->getType(); },],
              */
-            'create_time:datetime',
+          //  'create_time:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

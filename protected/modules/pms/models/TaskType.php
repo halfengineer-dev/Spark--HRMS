@@ -300,10 +300,10 @@ class TaskType extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
-            $model->title = \Helper::faker()->text(10);
-            $model->description = \Helper::faker()->text(10);
+            $model->title = $faker->text(10);
+            $model->description = $faker->text;
             $model->type_id = 0;
-            $model->state_id = 0;
+            $model->state_id = $states[rand(0, count($states)- 1)];
             $model->save();
         }
     }

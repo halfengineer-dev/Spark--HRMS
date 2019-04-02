@@ -92,11 +92,11 @@ echo TDashBox::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('type_id')
             ],
-            [
+            /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
-            ],
+            ], */
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',

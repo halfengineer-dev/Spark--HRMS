@@ -9,8 +9,8 @@
  *
  * @property integer $id
  * @property integer $project_id
- * @property integer $ammount
- * @property integer $currency_type
+ * @property integer $amount
+ * @property integer $currency_type_id
  * @property integer $service_tax
  * @property string $invoiced_on
  * @property string $paid_on
@@ -30,6 +30,8 @@ use app\modules\finance\models\Currency;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
+use yii\helpers\VarDumper;
 
 class Invoice extends \app\components\TActiveRecord
 {
@@ -47,6 +49,21 @@ class Invoice extends \app\components\TActiveRecord
         return (string) $this->project_id;
     }
 
+    public static function getMilestoneOptions()
+    {
+        return ArrayHelper::Map(Milestone::findActive()->all(), 'id', 'title');
+    }
+
+    public static function getClientOptions()
+    {
+        return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
+    }
+
+    public static function getCompanyOptions()
+    {
+        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+    }
+
     public static function getProjectOptions()
     {
         return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
@@ -55,6 +72,22 @@ class Invoice extends \app\components\TActiveRecord
     public static function getCurrencyOptions()
     {
         return ArrayHelper::Map(Currency::findActive()->distinct()->all(), 'id', 'symbol');
+    }
+    
+    public function getCurrencyType()
+    {
+        $list = self::getCurrencyOptions();
+        return isset($list[$this->currency_type_id]) ? $list[$this->currency_type_id] : 'Not Defined';
+    }
+    public function getMilestoneType()
+    {
+        $list = self::getMilestoneOptions();
+        return isset($list[$this->milestone_id]) ? $list[$this->milestone_id] : 'Not Defined';
+    }
+    public function getCompanyType()
+    {
+        $list = self::getCompanyOptions();
+        return isset($list[$this->company_id]) ? $list[$this->company_id] : 'Not Defined';
     }
 
     public static function getStateOptions()
@@ -83,15 +116,15 @@ class Invoice extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
-    public static function getActionOptions()
+/* 
+     public static function getActionOptions()
     {
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
             self::STATE_DELETED => "Delete"
         ];
-    }
+    }  */
 
     public static function getTypeOptions()
     {
@@ -141,7 +174,7 @@ class Invoice extends \app\components\TActiveRecord
             [
                 [
                     'project_id',
-                    'ammount',
+                    'amount',
                     'invoiced_on',
                     'created_by_id'
                 ],
@@ -150,12 +183,14 @@ class Invoice extends \app\components\TActiveRecord
             [
                 [
                     'project_id',
-                    'ammount',
-                    'currency_type',
-                    'service_tax',
+                    'amount',
+                    'currency_type_id',
+                    // 'service_tax',
                     'type_id',
                     'state_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'client_id',
+                    'company_id'
                 ],
                 'integer'
             ],
@@ -163,7 +198,9 @@ class Invoice extends \app\components\TActiveRecord
                 [
                     'invoiced_on',
                     'paid_on',
-                    'created_on'
+                    'created_on',
+                    'gst',
+                    'milestone_id',
                 ],
                 'safe'
             ],
@@ -221,9 +258,9 @@ class Invoice extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'project_id' => Yii::t('app', 'Project'),
-            'ammount' => Yii::t('app', 'Ammount'),
-            'currency_type' => Yii::t('app', 'Currency Type'),
-            'service_tax' => Yii::t('app', 'Service Tax'),
+            'amount' => Yii::t('app', 'Amount'),
+            'currency_type_id' => Yii::t('app', 'Currency Type'),
+            // 'service_tax' => Yii::t('app', 'Service Tax'),
             'invoiced_on' => Yii::t('app', 'Invoiced On'),
             'paid_on' => Yii::t('app', 'Paid On'),
             'type_id' => Yii::t('app', 'Type'),
@@ -252,7 +289,7 @@ class Invoice extends \app\components\TActiveRecord
     public function getCurrency()
     {
         return $this->hasOne(Currency::className(), [
-            'id' => 'currency_id'
+            'id' => 'currency_type_id'
         ]);
     }
 
@@ -298,7 +335,7 @@ class Invoice extends \app\components\TActiveRecord
             'User',
             'id'
         ];
-        $relations['currency_id'] = [
+        $relations['currency_type_id'] = [
             'currency',
             'Currency',
             'id'
@@ -340,9 +377,9 @@ class Invoice extends \app\components\TActiveRecord
         $json = [];
         $json['id'] = $this->id;
         $json['project_id'] = $this->project_id;
-        $json['ammount'] = $this->ammount;
-        $json['currency_type'] = $this->currency_type;
-        $json['service_tax'] = $this->service_tax;
+        $json['amount'] = $this->amount;
+        $json['currency_type_id'] = $this->currency_type_id;
+        // $json['service_tax'] = $this->service_tax;
         $json['invoiced_on'] = $this->invoiced_on;
         $json['paid_on'] = $this->paid_on;
         $json['type_id'] = $this->type_id;
@@ -441,18 +478,37 @@ class Invoice extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
+        $types = array_keys(self::getTypeOptions());
+        $currency = array_keys(self::getCurrencyOptions());
+        $project = array_keys(self::getProjectOptions());
+        $milestone = array_keys(self::getMilestoneOptions());
+        $client = array_keys(self::getClientOptions());
+        $company = array_keys(self::getCompanyOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             
             $model->project_id = 1;
-            $model->ammount = \Helper::faker()->text(10);
-            $model->currency_type = \Helper::faker()->text(10);
-            $model->service_tax = \Helper::faker()->text(10);
-            $model->invoiced_on = \Helper::faker()->dateTime($max = 'now', $timezone = null);
-            $model->paid_on = \Helper::faker()->dateTime($max = 'now', $timezone = null);
-            $model->type_id = 0;
-            $model->state_id = 0;
-            $model->description = \Helper::faker()->text;
+            $model->amount = $faker->randomDigit;
+            $model->currency_type_id = $currency[rand(0, count($currency) - 1)];
+            // $model->service_tax = \Helper::faker()->text(10);
+            $model->invoiced_on = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->paid_on = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->project_id = $project[rand(0, count($project) - 1)];
+            $model->milestone_id = $milestone[rand(0, count($milestone) - 1)];
+            
+            $model->company_id = $types[rand(0, count($company) - 1)];
+            
+            $model->client_id = $types[rand(0, count($client) - 1)];
+            $model->type_id = $types[rand(0, count($types) - 1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            
+            $model->description = $faker->text;
+            $model->created_by_id = User::find()->where([
+                'role_id' => User::ROLE_ADMIN
+            ])->one()->id;
+            
+          
+            
             $model->save();
         }
     }

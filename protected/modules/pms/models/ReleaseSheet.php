@@ -32,9 +32,8 @@ class ReleaseSheet extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Commercial",
+            "InHouse"
         ];
     }
 

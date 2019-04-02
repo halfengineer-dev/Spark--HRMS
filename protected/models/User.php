@@ -343,7 +343,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'email',
             'password',
             'role_id',
-            'state_id'
+            'state_id',
+            'type_id'
         ];
 
         $scenarios['add'] = [
@@ -928,5 +929,35 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function findByEmail($email)
     {
         return self::findByUsername($email);
+    }
+
+    public static function getChartData()
+    {
+        $departmentArray = [];
+        $departmentModel = ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
+        
+        // get unique array
+        
+        $departmentModel = array_unique($departmentModel);
+        
+        if (! empty($departmentModel)) {
+            foreach ($departmentModel as $key => $department) {
+                $userCount = User::find()->where([
+                    'type_id' => $key
+                ])->count();
+                
+                $departmentArray[$department] = [
+                    'name' => $department,
+                    // 'color' => '#0096ff',
+                    'y' => (int) $userCount
+                    // 'selected' => true
+                ];
+            }
+        }
+        
+        // for change keys
+        sort($departmentArray);
+        
+        return $departmentArray;
     }
 }

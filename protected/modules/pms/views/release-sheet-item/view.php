@@ -35,15 +35,18 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('project_id'),
 			],
-            'platform_id',
+            [
+                'attribute' => 'platform_id',
+                'value' => $model->getPlatform(),
+            ],
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
-            [
+            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             'comment:html',
             [
 			'attribute' => 'release_sheet_id',

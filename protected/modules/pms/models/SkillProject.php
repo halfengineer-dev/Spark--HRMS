@@ -10,7 +10,7 @@
  * @property integer $id
  * @property integer $project_id
  * @property integer $skill_id
- * @property integer $skill_lavel
+ * @property integer $skill_level
  * @property string $created_on === Related data ===
  * @property Project $project
  * @property Skill $skill
@@ -18,6 +18,7 @@
 namespace app\modules\pms\models;
 
 use Yii;
+use yii\helpers\ArrayHelper;
 use app\modules\skill\models\Skill;
 
 class SkillProject extends \app\components\TActiveRecord
@@ -30,22 +31,22 @@ class SkillProject extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return [
+        /* return [
             "TYPE1",
             "TYPE2",
             "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
+        ]; */
+         return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
     }
 
     public static function getSkillOptions()
     {
-        return [
+        /* return [
             "TYPE1",
             "TYPE2",
             "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Skill::findActive ()->all (), 'id', 'title' );
+        ]; */
+         return ArrayHelper::Map ( Skill::findActive ()->all (), 'id', 'title' );
     }
 
     public function beforeValidate()
@@ -86,7 +87,7 @@ class SkillProject extends \app\components\TActiveRecord
                 [
                     'project_id',
                     'skill_id',
-                    'skill_lavel'
+                    'skill_level'
                 ],
                 'integer'
             ],
@@ -131,7 +132,7 @@ class SkillProject extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'project_id' => Yii::t('app', 'Project'),
             'skill_id' => Yii::t('app', 'Skill'),
-            'skill_lavel' => Yii::t('app', 'Skill Lavel'),
+            'skill_level' => Yii::t('app', 'Skill Level'),
             'created_on' => Yii::t('app', 'Created On')
         ];
     }
@@ -211,7 +212,7 @@ class SkillProject extends \app\components\TActiveRecord
         $json['id'] = $this->id;
         $json['project_id'] = $this->project_id;
         $json['skill_id'] = $this->skill_id;
-        $json['skill_lavel'] = $this->skill_lavel;
+        $json['skill_level'] = $this->skill_level;
         $json['created_on'] = $this->created_on;
         if ($with_relations) {
             // project
@@ -268,7 +269,7 @@ class SkillProject extends \app\components\TActiveRecord
             
             $model->project_id = 1;
             $model->skill_id = 1;
-            $model->skill_lavel = $faker->text(10);
+            $model->skill_level = $faker->text(10);
             $model->save();
         }
     }
