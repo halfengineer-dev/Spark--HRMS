@@ -21,8 +21,24 @@ class Event extends EventModel
     public function rules()
     {
         return [
-            [['id', 'event_type_id', 'machine_event_id', 'user_id', 'created_by_id'], 'integer'],
-            [['date', 'time', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'event_type_id',
+                    'machine_event_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'date',
+                    'time',
+                    'user_id',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
@@ -34,8 +50,10 @@ class Event extends EventModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
     /**
      * Creates data provider instance with search query applied
@@ -46,33 +64,49 @@ class Event extends EventModel
      */
     public function search($params)
     {
-        $query = EventModel::find();
-
-		        $dataProvider = new ActiveDataProvider([
+        $query = EventModel::find()->alias('e')->joinWith('user as u');
+        
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
-
-        if (!($this->load($params) && $this->validate())) {
+        
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        
         $query->andFilterWhere([
-            'event_type_id' => $this->event_type_id,
-            'time' => $this->time,
-            'machine_event_id' => $this->machine_event_id,
-            'user_id' => $this->user_id,
-            'created_by_id' => $this->created_by_id,
+            'e.event_type_id' => $this->event_type_id,
+            'e.time' => $this->time,
+            'e.machine_event_id' => $this->machine_event_id,
+            'e.created_by_id' => $this->created_by_id
         ]);
-
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'date', $this->date])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
-
+        
+        $query->andFilterWhere([
+            'like',
+            'e.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'e.date',
+            $this->date
+        ])
+            ->andFilterWhere([
+            'like',
+            'e.created_on',
+            $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->user_id
+        ]);
+        
         return $dataProvider;
     }
 }

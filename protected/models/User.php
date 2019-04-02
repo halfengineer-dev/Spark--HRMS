@@ -46,14 +46,13 @@
  */
 namespace app\models;
 
-use app\modules\company\models\Company;
 use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
-use yii\web\NotFoundHttpException;
 use yii\helpers\ArrayHelper;
+use yii\web\NotFoundHttpException;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -99,18 +98,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return isset($list[$id]) ? $list[$id] : 'Not Defined';
     }
 
-    public static function getRoleOptions($id = null)
-    {
-        $list = array(
-            self::ROLE_ADMIN => "Admin",
-            self::ROLE_MANAGER => "Manager",
-            self::ROLE_USER => "User"
-        );
-        if ($id === null)
-            return $list;
-        return isset($list[$id]) ? $list[$id] : 'Not Defined';
-    }
-
     public function __toString()
     {
         return (string) $this->full_name; // . '[' . $this->department . ']';
@@ -146,19 +133,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]) : 'Not Defined';
     }
 
-    public static function getTypeOptions()
+    public static function getRoleOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(UserRole::findActive()->all(), 'id', 'title');
     }
 
-    public function getType()
+    public function getRole()
     {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+        return $this->hasMany(UserRole::className(), [
+            'role_id' => 'id'
+        ]);
     }
 
     public static function getDepartmentOptions()
@@ -168,8 +152,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getDepartment()
     {
-        $list = self::getDepartmentOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+        return $this->hasMany(Department::className(), [
+            'type_id' => 'id'
+        ]);
     }
 
     public function beforeValidate()
@@ -184,7 +169,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         } else {
             $this->updated_on = date('Y-m-d H:i:s');
         }
-        
+
         return parent::beforeValidate();
     }
 
@@ -306,7 +291,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'Task',
             'id'
         ];
-        
+
         return $relations;
     }
 
@@ -326,7 +311,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'view' => 'newUser',
             'viewArgs' => [
                 'user' => $this
-            
             ]
         ], true);
     }
@@ -350,14 +334,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function scenarios()
     {
         $scenarios = parent::scenarios();
-        
+
         $scenarios['register'] = [
             'full_name',
             'email',
             'confirm_password',
             'password'
         ];
-        
+
         $scenarios['update'] = [
             'full_name',
             'email',
@@ -365,7 +349,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'role_id',
             'state_id'
         ];
-        
+
         $scenarios['add'] = [
             'full_name',
             'email',
@@ -374,7 +358,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'state_id',
             'type_id'
         ];
-        
+
         $scenarios['signup'] = [
             'full_name',
             'email',
@@ -391,7 +375,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $scenarios['resetpassword'] = [
             'password'
         ];
-        
+
         return $scenarios;
     }
 
@@ -465,7 +449,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'password',
                 'app\components\TPasswordValidator'
             ],
-            
+
             [
                 [
                     'full_name'
@@ -473,13 +457,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'match',
                 'pattern' => '/^[a-zA-Z ]*$/'
             ],
-            
+
             [
-                
+
                 'email',
                 'email'
             ],
-            
+
             [
                 [
                     'search',
@@ -539,7 +523,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                     'longitude'
                 ],
                 'trim'
-            
             ],
             [
                 [
@@ -596,7 +579,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($with_relations) {
             // EmailAccounts
             $list = $this->getEmailAccounts()->all();
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -608,7 +591,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
             // EmailAccountRules
             $list = $this->getEmailAccountRules()->all();
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -620,7 +603,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
             // LoginHistories
             $list = $this->getLoginHistories()->all();
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -632,7 +615,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
             // Pages
             $list = $this->getPages()->all();
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -644,7 +627,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
             // Rules
             $list = $this->getRules()->all();
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -656,7 +639,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
             // Templates
             $list = $this->getTemplates()->all();
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -810,7 +793,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     /**
      * convert normal password to hash password before saving it to database
      */
-    
+
     /**
      * Generates "remember me" authentication key
      */
@@ -840,7 +823,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         if ($user == null)
             return false;
-        
+
         return ($user->isActive() && $user->role_id == User::ROLE_USER || self::isManager() || self::isAdmin());
     }
 
@@ -849,7 +832,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         if ($user == null)
             return false;
-        
+
         return ($user->isActive() && $user->role_id == User::ROLE_MANAGER || self::isAdmin());
     }
 
@@ -857,7 +840,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         if ($this->id == Yii::$app->user->identity->id)
             return true;
-        
+
         return false;
     }
 
@@ -866,7 +849,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         if ($user == null)
             return false;
-        
+
         return ($user->isActive() && $user->role_id == User::ROLE_ADMIN);
     }
 
@@ -882,10 +865,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $user = Yii::$app->user->identity;
         $image_path = UPLOAD_PATH . $user->profile_file;
-        
+
         if (! isset($user->profile_file) || ! file_exists($image_path))
             throw new NotFoundHttpException(Yii::t('app', "File not found"));
-        
+
         return \yii::$app->response->sendFile($image_path, $user->profile_file);
     }
 
@@ -914,16 +897,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $view = 'sendPassword';
         $sub = "Welcome! You new account is ready " . \Yii::$app->name;
-        
+
         EmailQueue::add([
             'to' => $this->email,
             'subject' => $sub,
             'view' => $view,
             'viewArgs' => [
                 'user' => $this,
-                
+
                 'pass' => $this->password
-            
             ]
         ], true);
     }
@@ -941,9 +923,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function checkExt($file)
     {}
 
+    public static function getTypeOptions()
+    {}
+
     public static function handleAction($rule, $data)
     {}
 
     public static function findByEmail($email)
-    {}
+    {
+        return self::findByUsername($email);
+    }
 }

@@ -1,12 +1,254 @@
-<div class="attendance-default-index">
-    <h1><?= $this->context->action->uniqueId ?></h1>
-    <p>
-        This is the view content for action "<?= $this->context->action->id ?>".
-        The action belongs to the controller "<?= get_class($this->context) ?>"
-        in the "<?= $this->context->module->id ?>" module.
-    </p>
-    <p>
-        You may customize this page by editing the following file:<br>
-        <code><?= __FILE__ ?></code>
-    </p>
+<?php
+use app\components\TDashBox;
+use app\modules\attendance\models\Record;
+use miloschuman\highcharts\Highcharts;
+use yii\helpers\Url;
+
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Events'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
+;
+?>
+
+<div class="wrapper">
+	<div class="panel">
+
+		<div class="panel-body">
+<?php
+$today = date('Y-m-d');
+
+echo TDashBox::widget([
+    'items' => [
+        
+        [
+            'url' => Url::toRoute([
+                '/attendance/record/index',
+                'state' => Record::STATE_PRESENT,
+                'day' => $today
+            ]),
+            
+            'data' => Record::findActive(Record::STATE_PRESENT)->andWhere([
+                'day' => $today
+            ])->count(),
+            'header' => "Today Present User"
+        ],
+        [
+            'url' => Url::toRoute([
+                '/attendance/record/index',
+                'state' => Record::STATE_ABSENT,
+                'day' => $today
+            ]),
+            
+            'data' => Record::findActive(Record::STATE_ABSENT)->andWhere([
+                'day' => $today
+            ])->count(),
+            'header' => "Today Absent User"
+        ],
+        [
+            'url' => Url::toRoute([
+                '/attendance/record/index',
+                'state' => Record::STATE_LEAVE,
+                'day' => $today
+            ]),
+            
+            'data' => Record::findActive(Record::STATE_LEAVE)->andWhere([
+                'day' => $today
+            ])->count(),
+            'header' => "Today On Leave"
+        ]
+    ]
+]);
+?>
+
+</div>
+	</div>
+
+
+	<div class="panel">
+
+		<div class="panel-body">
+			<div class="panel-heading">
+				<span class="tools pull-right"> </span>
+			</div>
+
+
+			<div class="col-md-6">
+
+<?php
+$present = Record::monthly(Record::STATE_PRESENT, null, 'day');
+$absent = Record::monthly(Record::STATE_ABSENT, null, 'day');
+$leave = Record::monthly(Record::STATE_LEAVE, null, 'day');
+echo Highcharts::widget([
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
+        
+        'title' => [
+            'text' => 'Monthly  '
+        ],
+        'chart' => [
+            'type' => 'spline'
+        ],
+        'xAxis' => [
+            'categories' => array_keys($present)
+        ],
+        'yAxis' => [
+            'title' => [
+                'text' => 'Count'
+            ]
+        ],
+        'series' => [
+            [
+                'name' => 'Present User',
+                'data' => array_values($present),
+                'color' => '#3c763d'
+            ],
+            [
+                'name' => 'Absent User',
+                'data' => array_values($absent),
+                'color' => '#a94442'
+            ],
+            [
+                'name' => 'On Leave',
+                'data' => array_values($leave),
+                'color' => 'blue'
+            ]
+        ]
+    ]
+]);
+?>
+
+</div>
+
+
+			<div class="col-md-6">
+
+<?php
+
+$result = [];
+$record['name'] = "Present";
+$record['y'] = Record::findActive(Record::STATE_PRESENT)->andWhere([
+    'day' => $today
+])->count();
+
+$record['name'] = "Absent";
+$record['y'] = Record::findActive(Record::STATE_ABSENT)->andWhere([
+    'day' => $today
+])->count();
+
+$record['name'] = "Leave";
+$record['y'] = Record::findActive(Record::STATE_LEAVE)->andWhere([
+    'day' => $today
+])->count();
+
+//print_r($record);exit;
+
+foreach ($record as $key => $data) {
+    $result[] = [
+        'name' => $key,
+        'y' => $data,
+        'colorByPoint' => true
+    ];
+}
+$result = [
+    [
+        'name' => 'Present',
+        'y' => 2
+    ],
+    [
+        'name' => 'Absent',
+        'y' => 1
+    ],
+    [
+        'name' => 'Leave',
+        'y' => 1
+    ]
+];
+// print_r($result);exit;
+echo Highcharts::widget([
+    'scripts' => [
+        'highcharts-3d',
+        'modules/exporting'
+    ],
+    
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
+        'chart' => [
+            'plotBackgroundColor' => null,
+            'plotBorderWidth' => null,
+            'plotShadow' => false,
+            'type' => 'pie'
+        ],
+        'title' => [
+            'text' => 'Statistics'
+        ],
+        'tooltip' => [
+            'valueSuffix' => ''
+        ],
+        'plotOptions' => [
+            'pie' => [
+                'allowPointSelect' => true,
+                'cursor' => 'pointer',
+                'dataLabels' => [
+                    'enabled' => true
+                ],
+                // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
+                'showInLegend' => true
+            ]
+        ],
+        
+        'htmlOptions' => [
+            'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
+        ],
+        'series' => [
+            [
+                'name' => 'Total Count',
+                'colorByPoint' => true,
+                'data' => $result
+            ]
+        ]
+    ]
+]);
+
+?>
+
+
+
+			</div>
+		</div>
+
+	</div>
+	<div class="clearfix"></div>
+
+	<div class="panel">
+		<div class="panel-body">
+<?php
+/*
+ * $searchModel = new Session();
+ * $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+ * // $dataProvider->pagination->pageSize = 5;
+ *
+ *
+ * echo $this->render('/session/_grid', [
+ * 'dataProvider' => $dataProvider,
+ * 'searchModel' => $searchModel
+ * ]);
+ */
+
+?>
+
+
+
+	</div>
+
+	</div>
+
 </div>

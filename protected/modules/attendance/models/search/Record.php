@@ -15,14 +15,34 @@ use app\modules\attendance\models\Record as RecordModel;
  */
 class Record extends RecordModel
 {
+
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'user_id', 'type_id', 'state_id', 'is_verified', 'created_by_id'], 'integer'],
-            [['day', 'in_time', 'out_time', 'total_working_hours', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'user_id',
+                    'type_id',
+                    'state_id',
+                    'is_verified',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'day',
+                    'in_time',
+                    'out_time',
+                    'total_working_hours',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
@@ -34,9 +54,12 @@ class Record extends RecordModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -44,38 +67,65 @@ class Record extends RecordModel
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params, $state = null, $day = null)
     {
         $query = RecordModel::find();
-
-		        $dataProvider = new ActiveDataProvider([
+        
+        if($state != null){
+            $query = $query->andWhere(['state_id' => $state]);
+        }
+        if($day != null){
+            $query = $query->andWhere(['day' => $day]);
+        }
+        
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
-
-        if (!($this->load($params) && $this->validate())) {
+        
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        
         $query->andFilterWhere([
             'user_id' => $this->user_id,
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
             'total_working_hours' => $this->total_working_hours,
             'is_verified' => $this->is_verified,
-            'created_by_id' => $this->created_by_id,
+            'created_by_id' => $this->created_by_id
         ]);
-
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'day', $this->day])
-            ->andFilterWhere(['like', 'in_time', $this->in_time])
-            ->andFilterWhere(['like', 'out_time', $this->out_time])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
-
+        
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'day',
+            $this->day
+        ])
+            ->andFilterWhere([
+            'like',
+            'in_time',
+            $this->in_time
+        ])
+            ->andFilterWhere([
+            'like',
+            'out_time',
+            $this->out_time
+        ])
+            ->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ]);
+        
         return $dataProvider;
     }
 }

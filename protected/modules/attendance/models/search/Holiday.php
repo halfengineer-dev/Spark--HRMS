@@ -21,8 +21,21 @@ class Holiday extends HolidayModel
     public function rules()
     {
         return [
-            [['id', 'created_by_id'], 'integer'],
-            [['day', 'title', 'is_working'], 'safe'],
+            [
+                [
+                    'id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'day',
+                    'title',
+                    'is_working',
+                    'created_by_id'
+                ],
+                'safe'
+            ]
         ];
     }
 
@@ -34,8 +47,10 @@ class Holiday extends HolidayModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
     /**
      * Creates data provider instance with search query applied
@@ -46,23 +61,45 @@ class Holiday extends HolidayModel
      */
     public function search($params)
     {
-        $query = HolidayModel::find();
-
-		        $dataProvider = new ActiveDataProvider([
+        $query = HolidayModel::find()->alias('h')->joinWith('createdBy as u');
+        
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
-
-        if (!($this->load($params) && $this->validate())) {
+        
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        
         $query->andFilterWhere([
-            'created_by_id' => $this->created_by_id,
+            'like',
+            'h.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.day',
+            $this->day
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.is_working',
+            $this->is_working
+        ])
+            ->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->created_by_id
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])

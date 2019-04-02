@@ -15,78 +15,86 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TPdfWriter;
+use app\modules\company\models\Company;
+use app\modules\attendance\models\LeaveRequest;
+
 /**
  * RecordController implements the CRUD actions for Record model.
  */
 class RecordController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												//'delete',
-												'ajax',
-												'mass'
-										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
-
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            // 'delete',
+                            'ajax',
+                            'mass',
+                            'sheet'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all Record models.
+     *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($state = null, $day = null)
     {
         $searchModel = new RecordSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $state, $day);
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single Record model.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -94,95 +102,102 @@ class RecordController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new Record model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
     public function actionAdd(/* $id*/)
     {
         $model = new Record();
         $model->loadDefaultValues();
-        $model->state_id = Record::STATE_ACTIVE;
+        $model->state_id = Record::STATE_PRESENT;
         
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
-            if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
-        }*/
+        /*
+         * if (is_numeric($id)) {
+         * $resume = Resume::findOne($id);
+         * if ($resume)
+         * $model->id = $id;
+         * else
+         * throw new NotFoundHttpException('The requested resume does not exist.');
+         * }
+         */
         
         $model->checkRelatedData([
-       	'created_by_id' => User::class,
-	'user_id' => User::class,
+            'created_by_id' => User::class,
+            'user_id' => User::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Updates an existing Record model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Deletes an existing Record model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
+
     /**
      * Truncate an existing Record model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -204,6 +219,7 @@ class RecordController extends TController
     /**
      * Finds the Record model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return Record the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -211,16 +227,17 @@ class RecordController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Record::findOne($id)) !== null) {
-
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
-
+            
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
             
@@ -246,11 +263,22 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['attendance'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Attendance Sheet</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'sheet'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
                         'url' => [
                             'clear'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete all items?"
                         ],
                         'visible' => User::isAdmin()
                     ];
@@ -276,7 +304,7 @@ class RecordController extends TController
                     ];
                 }
                 break;
- 
+            
             default:
             case 'view':
                 {
@@ -298,7 +326,7 @@ class RecordController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
@@ -313,5 +341,51 @@ class RecordController extends TController
                     }
                 }
         }
+    }
+
+    public function actionSheet()
+    {
+        $model = new Record();
+        $users = User::findAll([
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        $date = date('Y-m-d');
+        $company = Company::findOne([
+            'state_id' => Company::STATE_ACTIVE
+        ]);
+        
+        $data = [
+            'date' => $date,
+            'users' => $users,
+            'company_name' => $company->title
+        ];
+        
+        foreach ($users as $user){
+            $leave_request = LeaveRequest::isOnLeave($user->id, $date);     
+            print_r($leave_request);exit;
+            
+        }
+        
+        
+        
+        $mpdf = new TPdfWriter([
+            'mode' => 'c',
+            'format' => 'A4'
+        ]);
+        
+//         return $mpdf->WriteHTML($this->renderPartial('template', [
+//             'date' => $date,
+//             'users' => $users,
+//             'company_name' => $company->title
+//         ]));
+        
+        $fileName = 'Attendance Sheet';
+        $mpdf->Output($fileName, 'I');
+        
+        return $this->render('template', [
+            'date' => $date,
+            'users' => $users,
+            'company_name' => $company->title
+        ]);
     }
 }

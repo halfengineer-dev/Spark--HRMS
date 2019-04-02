@@ -140,7 +140,7 @@ $this->params['breadcrumbs'][] = [
     ?>
 				<?php
     
-    echo $this->render('//user/_grid', [
+    echo $this->render('//user/_ajax-grid', [
         'dataProvider' => $dataProvider,
         'searchModel' => $searchModel
     ]);

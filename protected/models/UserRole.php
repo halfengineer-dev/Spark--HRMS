@@ -130,7 +130,7 @@ class UserRole extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            
+
             [
                 [
                     'title',
@@ -138,7 +138,7 @@ class UserRole extends \app\components\TActiveRecord
                 ],
                 'unique'
             ],
-            
+
             [
                 [
                     'state_id'
@@ -164,10 +164,17 @@ class UserRole extends \app\components\TActiveRecord
         ];
     }
 
+    public function getUsers()
+    {
+        return $this->hasMany(User::className(), [
+            'role_id' => 'id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -176,7 +183,7 @@ class UserRole extends \app\components\TActiveRecord
         $relations['users'] = [
             'users',
             'User',
-            'user_id'
+            'role_id'
         ];
         return $relations;
     }
@@ -202,7 +209,7 @@ class UserRole extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -224,7 +231,7 @@ class UserRole extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->rank_id = 1;
             $model->state_id = $states[rand(0, count($states))];
@@ -238,9 +245,9 @@ class UserRole extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
-            
+
             $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();

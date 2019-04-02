@@ -170,10 +170,7 @@ abstract class TBaseController extends Controller
             $this->nav_left['hris'] = self::addMenu(\Yii::t('app', 'HRIS'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Address'), '//employee/address', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Attendance'), '//attendance/', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Leaves'), '//attendance/leave-request', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', User::isAdmin())
+   
             ]);
         }
         if (yii::$app->hasModule('finance')) {
@@ -188,6 +185,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
             ]);
         }
+        if (yii::$app->hasModule('attendance'))
+            $this->nav_left[] = \app\modules\attendance\Module::subNav();		
         if (yii::$app->hasModule('review'))
             $this->nav_left[] = \app\modules\review\Module::subNav();
         if (yii::$app->hasModule('payroll'))

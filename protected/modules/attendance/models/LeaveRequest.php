@@ -28,6 +28,22 @@ use Yii;
 class LeaveRequest extends \app\components\TActiveRecord
 {
 
+    const TYPE_AUTO = 0;
+
+    const TYPE_CASUAL = 1;
+
+    const TYPE_PAID = 2;
+
+    const TYPE_OTHERS = 3;
+
+    const STATE_PENDING = 0;
+
+    const STATE_APPROVED = 1;
+
+    const STATE_CANCELLED = 2;
+
+    const STATE_REJECTED = 3;
+
     public function __toString()
     {
         return (string) $this->start_date;
@@ -36,9 +52,10 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_AUTO => "Auto",
+            self::TYPE_CASUAL => "Casual",
+            self::TYPE_PAID => "Paid",
+            self::TYPE_OTHERS => "Others"
         ];
     }
 
@@ -57,9 +74,10 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_PENDING => "Pending",
+            self::STATE_APPROVED => "Approved",
+            self::STATE_CANCELLED => "Cancelled",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
@@ -72,9 +90,10 @@ class LeaveRequest extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_PENDING => "default",
+            self::STATE_APPROVED => "success",
+            self::STATE_CANCELLED => "danger",
+            self::STATE_REJECTED => "info"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -84,9 +103,10 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_PENDING => "Pending",
+            self::STATE_APPROVED => "Approve",
+            self::STATE_CANCELLED => "Cancel",
+            self::STATE_REJECTED => "Reject"
         ];
     }
 
@@ -207,7 +227,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             'description' => Yii::t('app', 'Description'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
-            'created_by_id' => Yii::t('app', 'Created By')
+            'created_by_id' => Yii::t('app', 'Applied By')
         ];
     }
 
@@ -225,7 +245,7 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -254,6 +274,149 @@ class LeaveRequest extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getOneMonthLeaves()
+    {
+        $ids = [];
+        $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
+        $leaves = self::find()->where([
+            'created_by_id' => $this->created_by_id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                LeaveRequest::STATE_PENDING,
+                LeaveRequest::STATE_APPROVED
+            ]
+        ])->all();
+
+        if ($leaves != null) {
+
+            foreach ($leaves as $leave) {
+                $dates = explode(", ", $leave->start_date);
+
+                foreach ($dates as $leave_date) {
+                    if ($leave_date > $date) {
+                        $ids[] = $leave->id;
+                    }
+                }
+            }
+        }
+
+        if (! empty($ids)) {
+            array_unique($ids);
+
+            return self::find()->where([
+                'IN',
+                'id',
+                $ids
+            ]);
+        }
+        return null;
+    }
+
+    public function getSixMonthsLeaves($month = null)
+    {
+        $ids = [];
+        $months[] = date('m');
+        $limitmonth = 5;
+        if ($month !== null) {
+            $limitmonth = $month;
+        }
+        for ($i = 1; $i < $limitmonth; $i ++) {
+            $months[] = date("m", strtotime(" -$i month"));
+        }
+
+        $leaves = self::find()->where([
+            'created_by_id' => $this->created_by_id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                LeaveRequest::STATE_PENDING,
+                LeaveRequest::STATE_APPROVED
+            ]
+        ])->all();
+
+        if ($leaves != null) {
+            foreach ($leaves as $leave) {
+                $dates = explode(",", $leave->start_date);
+                foreach ($dates as $leave_date) {
+                    $leave_month = date('m', strtotime($leave_date));
+                    if (in_array($leave_month, $months)) {
+                        $ids[] = $leave->id;
+                    }
+                }
+            }
+        }
+
+        if (! empty($ids)) {
+            array_unique($ids);
+
+            return self::find()->andWhere([
+                'in',
+                'id',
+                $ids
+            ]);
+        }
+
+        return null;
+    }
+
+    public function getUserAttendance()
+    {
+        $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
+        $state = [
+            Record::STATE_ABSENT,
+            Record::STATE_LEAVE,
+            Record::STATE_HALFDAY,
+            Record::STATE_UNAPPROVED_HD,
+            Record::STATE_SHORTLEAVE
+        ];
+
+        return Record::find()->Where([
+            '>=',
+            'day',
+            $date
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            $state
+        ])
+            ->andWhere([
+            'user_id' => $this->created_by_id
+        ]);
+    }
+
+    public function getSixMonthsAttendance()
+    {
+        $present = date('Y-m');
+        $limitMonth = 12;
+        $date = date("Y-m-01", strtotime("-{$limitMonth} month", strtotime($present)));
+
+        $state = [
+            Record::STATE_ABSENT,
+            Record::STATE_LEAVE,
+            Record::STATE_HALFDAY,
+            Record::STATE_UNAPPROVED_HD,
+            Record::STATE_SHORTLEAVE
+        ];
+
+        return Record::find()->Where([
+            '>=',
+            'day',
+            $date
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            $state
+        ])
+            ->andWhere([
+            'user_id' => $this->created_by_id
+        ]);
+    }
+
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -269,7 +432,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -289,7 +452,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -326,7 +489,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->start_date = $faker->text;
             $model->end_date = $faker->dateTime($max = 'now', $timezone = null);
             $model->is_halfday = $faker->boolean;
@@ -336,5 +499,40 @@ class LeaveRequest extends \app\components\TActiveRecord
             $model->state_id = 0;
             $model->save();
         }
+    }
+
+    public function getDays()
+    {
+        $dates = explode(',', $this->start_date);
+        $count = count($dates);
+        if ($this->is_halfday == 1) {
+            return 0.5;
+        } elseif ($this->is_shortleave == 1) {
+            return 0.25;
+        } else {
+            return $count;
+        }
+    }
+
+    public static function isOnLeave($user_id, $date)
+    {
+        $leave = LeaveRequest::find()->where([
+            'state_id' => LeaveRequest::STATE_APPROVED,
+            'start_date1' => $date,
+            'created_by_id' => $user_id
+        ])->all();
+
+        print_r($leave);
+        exit();
+        echo $leave->createCommand()->sql;
+        exit();
+
+        print_r($leave);
+        exit();
+
+        if ($leave != null) {
+            return $leave;
+        }
+        return null;
     }
 }
