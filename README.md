@@ -43,14 +43,14 @@ If you are using Yii 2 base as part of your project there are some important poi
 
 ### CheckList
 
-> NOTE: Refer the [CheckList](http://192.168.10.21/yii2/employee-past-web-770/docs/checklist.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
+> NOTE: Refer the [CheckList](http://192.168.10.21/yii2/promis-one-1066/master/docs/checklist.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
 
 ### Coding Guidelines
 
-> NOTE: Refer the [Coding Guidelines](http://192.168.10.21/yii2/employee-past-web-770/docs/coding-guidelines.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
+> NOTE: Refer the [Coding Guidelines](http://192.168.10.21/yii2/promis-one-1066/master/docs/coding-guidelines.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
 
 ### ROADMAP
 
-> NOTE: Refer the [ROADMAP](http://192.168.10.21/yii2/employee-past-web-770/dev/ROADMAP.md) for details on all upcoming featured that are going to be added in the BASE PROJECT.
+> NOTE: Refer the [ROADMAP](http://192.168.10.21/yii2/promis-one-1066/master/docs/ROADMAP.md) for details on all upcoming featured that are going to be added in the BASE PROJECT.
 
 
