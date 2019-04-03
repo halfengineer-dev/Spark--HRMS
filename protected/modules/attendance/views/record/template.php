@@ -143,11 +143,10 @@ td {
 				<td class="subheading centertxt" width="15%">Signature</td>
 			</tr>
 			<?php foreach($users as $user) {
-				   if($user->role_id != User::ROLE_ADMIN){
+			    if($user->role_id != 1){
 				  	$leave_request = LeaveRequest::isOnLeave($user->id, $date);
 				  	
 				  	if($leave_request != null){
-				  	    print_r($leave_request);exit;
 				  		if($leave_request->is_halfday == 0 && $leave_request->is_shortleave == 0){
 				  			$leave = '<small class="lesshour">On Leave</span>';
 				  		}
@@ -160,7 +159,6 @@ td {
 				  	}else{
 				  		$leave = null;
 				  	}
-				  //print_r($user);exit;
 			?>
 			<tr align="center">
 				<td class="centertxt"><?php echo $user->id; ?></td>
@@ -170,7 +168,10 @@ td {
 				<td class="centertxt"><?php echo $leave; ?></td>
 				<td class="centertxt"><?php echo $leave; ?></td>
 			</tr>
-			<?php } }?>
+			<?php } } 
+			
+		 
+			?>
 		</table>
 	
 	</div>
