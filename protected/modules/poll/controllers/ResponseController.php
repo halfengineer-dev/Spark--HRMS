@@ -110,6 +110,13 @@ class ResponseController extends TController
         $model->loadDefaultValues();
         $model->state_id = Response::STATE_ACTIVE;
         
+        $checkResponseSubmition = Response::findOne(['question_id' => $id, 'created_by_id' => Yii::$app->user->id]);
+        if(!empty($checkResponseSubmition)){
+            Yii::$app->getSession()->setFlash('danger','You already submitted answer for this Question.');
+            return $this->redirect(Yii::$app->request->referrer);
+        }
+        
+        
         if (is_numeric($id)) {
             $resume = Post::findOne($id);
             if ($resume)
@@ -121,13 +128,15 @@ class ResponseController extends TController
         
         $model->checkRelatedData([
        	'created_by_id' => User::class,
-	    'question_id' => Post::class,
+	'question_id' => Post::class,
         ]);
 		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {
 			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 			return TActiveForm::validate ( $model );
 		}
+		
+		
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }

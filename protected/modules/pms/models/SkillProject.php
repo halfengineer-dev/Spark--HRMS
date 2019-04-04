@@ -17,9 +17,9 @@
  */
 namespace app\modules\pms\models;
 
+use app\modules\employee\models\Skill;
 use Yii;
 use yii\helpers\ArrayHelper;
-use app\modules\skill\models\Skill;
 
 class SkillProject extends \app\components\TActiveRecord
 {
@@ -54,6 +54,9 @@ class SkillProject extends \app\components\TActiveRecord
         if ($this->isNewRecord) {
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
             }
         } else {}
         return parent::beforeValidate();

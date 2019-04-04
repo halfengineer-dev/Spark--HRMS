@@ -54,7 +54,8 @@ class InvoiceController extends TController
                             'update',
                             // 'delete',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'print'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -222,7 +223,7 @@ class InvoiceController extends TController
         
         $mpdf = new Mpdf();
         
-        $a = $mpdf->WriteHTML($this->renderPartial('view', [
+        $a = $mpdf->WriteHTML($this->renderPartial('newinvoice', [
             'model' => $model
         ]));
         $fileName = 'Export-' . time() . '.pdf';
