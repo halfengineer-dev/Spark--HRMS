@@ -14,7 +14,7 @@ Installation
 
 - The minimum required PHP version of Yii is PHP 5.4.
 - It works best with PHP 7.
-- [Follow the Installation Guide](http://192.168.10.21/yii2/employee-past-web-770/docs/installation.md)
+- [Follow the Installation Guide](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/installation.md)
 in order to get step by step instructions.
 
 Documentation
@@ -43,14 +43,10 @@ If you are using Yii 2 base as part of your project there are some important poi
 
 ### CheckList
 
-> NOTE: Refer the [CheckList](http://192.168.10.21/yii2/employee-past-web-770/docs/checklist.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
+> NOTE: Refer the [CheckList](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/checklist.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
 
 ### Coding Guidelines
 
-> NOTE: Refer the [Coding Guidelines](http://192.168.10.21/yii2/employee-past-web-770/docs/coding-guidelines.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
-
-### ROADMAP
-
-> NOTE: Refer the [ROADMAP](http://192.168.10.21/yii2/employee-past-web-770/dev/ROADMAP.md) for details on all upcoming featured that are going to be added in the BASE PROJECT.
+> NOTE: Refer the [Coding Guidelines](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/coding-guidelines.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
 
 
