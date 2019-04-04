@@ -13,18 +13,24 @@ use app\modules\pms\models\TaskType;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
 use app\modules\payroll\models\Head;
+use app\models\Department;
 
 class TDefaultData
 {
 
     public static function data()
     {
+        Department::addDate([
+            [
+                'title' => 'Directors',
+            ],
+        ]);
         UserRole::addData([
             [
                 'title' => 'Directors',
                 'rank_id' => 100000
             ],
-            
+
             [
                 'title' => 'GeneralManager',
                 'rank_id' => 10000
@@ -49,7 +55,6 @@ class TDefaultData
                 'title' => 'External',
                 'rank_id' => 1
             ]
-        
         ]);
         Platform::addData([
             [
@@ -88,11 +93,10 @@ class TDefaultData
                 'title' => 'Scripts/Shell/Python',
                 'description' => 'Scripts/Shell/Python'
             ]
-        
         ]);
-        
+
         ProjectType::addData([
-            
+
             [
                 'title' => 'Software Development',
                 'description' => 'Software Development inlcuding Web, Mobile Apps'
@@ -109,7 +113,7 @@ class TDefaultData
                 'title' => 'IT/Hardware/Servers',
                 'description' => 'IT/Hardware'
             ],
-            
+
             [
                 'title' => 'HR/Admin',
                 'description' => 'Mobile Apps'
@@ -122,7 +126,6 @@ class TDefaultData
                 'title' => 'Others',
                 'description' => 'Others'
             ]
-        
         ]);
         SkillType::addData([
             [
@@ -143,7 +146,6 @@ class TDefaultData
             [
                 'title' => 'HR'
             ]
-        
         ]);
         TaskType::addData([
             [
@@ -155,7 +157,6 @@ class TDefaultData
             [
                 'title' => 'Activity'
             ]
-        
         ]);
         SupportType::addData([
             [
@@ -173,7 +174,6 @@ class TDefaultData
             [
                 'title' => 'Any other Problems'
             ]
-        
         ]);
         Head::addData([
             [
@@ -185,7 +185,7 @@ class TDefaultData
             [
                 'title' => 'Convenience'
             ],
-            
+
             [
                 'title' => 'Medical'
             ],
@@ -195,14 +195,14 @@ class TDefaultData
             [
                 'title' => 'LTA'
             ],
-            
+
             [
                 'title' => 'Bonus'
             ],
             [
                 'title' => 'Gift'
             ],
-            
+
             [
                 'title' => 'Award'
             ],
