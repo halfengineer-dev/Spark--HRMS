@@ -345,11 +345,18 @@ class RecordController extends TController
 
     public function actionSheet()
     {
-        $model = new Record();
-        $users = User::findAll([
-            'state_id' => User::STATE_ACTIVE
-        ]);
         $date = date('Y-m-d');
+        if (isset($_GET['Attendance']['day'])) {
+            $date = $_GET['Attendance']['day'];
+        }
+        
+        $users = User::findActive(
+            User::STATE_ACTIVE
+        )->orderBy([
+            'full_name' => SORT_ASC
+        ])->all();
+        
+        
         $company = Company::findOne([
             'state_id' => Company::STATE_ACTIVE
         ]);
@@ -360,27 +367,15 @@ class RecordController extends TController
             'company_name' => $company->title
         ];
         
-        foreach ($users as $user){
-            $leave_request = LeaveRequest::isOnLeave($user->id, $date);     
-            print_r($leave_request);exit;
-            
-        }
-        
-        
-        
-        $mpdf = new TPdfWriter([
-            'mode' => 'c',
-            'format' => 'A4'
-        ]);
-        
-//         return $mpdf->WriteHTML($this->renderPartial('template', [
-//             'date' => $date,
-//             'users' => $users,
-//             'company_name' => $company->title
-//         ]));
+        $mpdf = new TPdfWriter();
+        $mpdf->WriteHTML($this->renderPartial('template', [
+            'date' => $date,
+            'users' => $users,
+            'company_name' => $company->title
+        ]));
         
         $fileName = 'Attendance Sheet';
-        $mpdf->Output($fileName, 'I');
+        return $mpdf->Output();
         
         return $this->render('template', [
             'date' => $date,

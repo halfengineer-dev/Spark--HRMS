@@ -50,7 +50,7 @@ use kartik\date\DatePicker;
             'class' => 'form-control'
         ],
         'pluginOptions' => [
-            'format' => 'yyyy-mm-d',
+            'format' => 'yyyy-mm-dd',
             'todayHighlight' => true,
             'multidate' => true,
             'startDate'=> date('d-m-Y H:i',time())

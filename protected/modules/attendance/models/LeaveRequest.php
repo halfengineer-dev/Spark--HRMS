@@ -130,7 +130,6 @@ class LeaveRequest extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public static function tableName()
@@ -139,7 +138,6 @@ class LeaveRequest extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function rules()
@@ -212,7 +210,6 @@ class LeaveRequest extends \app\components\TActiveRecord
     }
 
     /**
-     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -245,7 +242,7 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -280,20 +277,22 @@ class LeaveRequest extends \app\components\TActiveRecord
         $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
         $leaves = self::find()->where([
             'created_by_id' => $this->created_by_id
-        ])->andWhere([
+        ])
+            ->andWhere([
             'in',
             'state_id',
             [
                 LeaveRequest::STATE_PENDING,
                 LeaveRequest::STATE_APPROVED
             ]
-        ])->all();
-
+        ])
+            ->all();
+        
         if ($leaves != null) {
-
+            
             foreach ($leaves as $leave) {
                 $dates = explode(", ", $leave->start_date);
-
+                
                 foreach ($dates as $leave_date) {
                     if ($leave_date > $date) {
                         $ids[] = $leave->id;
@@ -301,10 +300,10 @@ class LeaveRequest extends \app\components\TActiveRecord
                 }
             }
         }
-
+        
         if (! empty($ids)) {
             array_unique($ids);
-
+            
             return self::find()->where([
                 'IN',
                 'id',
@@ -325,18 +324,20 @@ class LeaveRequest extends \app\components\TActiveRecord
         for ($i = 1; $i < $limitmonth; $i ++) {
             $months[] = date("m", strtotime(" -$i month"));
         }
-
+        
         $leaves = self::find()->where([
             'created_by_id' => $this->created_by_id
-        ])->andWhere([
+        ])
+            ->andWhere([
             'in',
             'state_id',
             [
                 LeaveRequest::STATE_PENDING,
                 LeaveRequest::STATE_APPROVED
             ]
-        ])->all();
-
+        ])
+            ->all();
+        
         if ($leaves != null) {
             foreach ($leaves as $leave) {
                 $dates = explode(",", $leave->start_date);
@@ -348,17 +349,17 @@ class LeaveRequest extends \app\components\TActiveRecord
                 }
             }
         }
-
+        
         if (! empty($ids)) {
             array_unique($ids);
-
+            
             return self::find()->andWhere([
                 'in',
                 'id',
                 $ids
             ]);
         }
-
+        
         return null;
     }
 
@@ -372,7 +373,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             Record::STATE_UNAPPROVED_HD,
             Record::STATE_SHORTLEAVE
         ];
-
+        
         return Record::find()->Where([
             '>=',
             'day',
@@ -393,7 +394,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         $present = date('Y-m');
         $limitMonth = 12;
         $date = date("Y-m-01", strtotime("-{$limitMonth} month", strtotime($present)));
-
+        
         $state = [
             Record::STATE_ABSENT,
             Record::STATE_LEAVE,
@@ -401,7 +402,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             Record::STATE_UNAPPROVED_HD,
             Record::STATE_SHORTLEAVE
         ];
-
+        
         return Record::find()->Where([
             '>=',
             'day',
@@ -432,7 +433,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-
+        
         return true;
     }
 
@@ -452,7 +453,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -489,7 +490,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            
             $model->start_date = $faker->text;
             $model->end_date = $faker->dateTime($max = 'now', $timezone = null);
             $model->is_halfday = $faker->boolean;
@@ -517,19 +518,12 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function isOnLeave($user_id, $date)
     {
         $leave = LeaveRequest::find()->where([
-            'state_id' => LeaveRequest::STATE_APPROVED,
-            'start_date1' => $date,
+            'state_id' => LeaveRequest::STATE_APPROVED
+        ])->andWhere([
+            'start_date' => $date,
             'created_by_id' => $user_id
-        ])->all();
-
-        print_r($leave);
-        exit();
-        echo $leave->createCommand()->sql;
-        exit();
-
-        print_r($leave);
-        exit();
-
+        ])->one();
+        
         if ($leave != null) {
             return $leave;
         }
