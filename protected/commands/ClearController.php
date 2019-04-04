@@ -6,13 +6,13 @@
  */
 namespace app\commands;
 
+use app\base\TDefaultData;
 use app\models\EmailQueue;
 use app\models\File;
 use Yii;
 use yii\base\Exception;
 use yii\console\Controller;
 use yii\helpers\FileHelper;
-use app\base\TDefaultData;
 
 class ClearController extends Controller
 {

@@ -19,6 +19,7 @@ use yii\web\Response;
 use yii\web\UploadedFile;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\UserRole;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -229,7 +230,7 @@ class UserController extends TController
     {
         $this->layout = 'main';
         $model = new User();
-        $model->role_id = User::ROLE_USER;
+        $model->role_id = UserRole::findByTitle('Employee');
         $model->state_id = User::STATE_ACTIVE;
         $model->scenario = 'add';
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
@@ -435,12 +436,12 @@ class UserController extends TController
         }
         if ($model->load(Yii::$app->request->post())) {
             $model->state_id = User::STATE_ACTIVE;
-            $model->role_id = User::ROLE_USER;
+            $model->role_id = UserRole::findByTitle('Employee');
             if ($model->validate()) {
                 $model->setPassword($model->password);
                 $model->generatePasswordResetToken();
                 $model->state_id = User::STATE_ACTIVE;
-                $model->role_id = User::ROLE_USER;
+                $model->role_id = UserRole::findByTitle('Employee');
                 if ($model->save(false)) {
                     $model->sendRegistrationMailtoAdmin();
                     \Yii::$app->user->login($model);

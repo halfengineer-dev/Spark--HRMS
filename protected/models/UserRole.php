@@ -24,7 +24,12 @@ class UserRole extends \app\components\TActiveRecord
     {
         return (string) $this->title;
     }
-
+    public static function findByTitle($title)
+    {
+        return static::findOne([
+            'title' => $title
+        ]);
+    }
     public function getRank()
     {
         return $this->rank_id;
@@ -241,14 +246,15 @@ class UserRole extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
 
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
 
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->rank_id = isset($item['rank_id']) ? $item['rank_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }
