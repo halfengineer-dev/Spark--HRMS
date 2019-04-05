@@ -276,4 +276,21 @@ class SkillProject extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+                
+                $model->skill_id = isset($item['skill_id']) ? $item['skill_id'] : 1;
+                
+                $model->skill_level = isset($item['skill_level']) ? $item['skill_level'] : $faker->text(10);
+                $model->save();
+            }
+    }
 }

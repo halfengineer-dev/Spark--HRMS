@@ -283,16 +283,17 @@ class Team extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->role_id = isset($item['role_id']) ? $item['role_id'] : 1;
             $model->save();
         }
     }
