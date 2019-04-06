@@ -59,7 +59,7 @@ class SalarySlip extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_PENDING = 0;
 
     const STATE_ACTIVE = 1;
 
@@ -68,7 +68,7 @@ class SalarySlip extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
+            self::STATE_PENDING => "Pending",
             self::STATE_ACTIVE => "Active",
             self::STATE_DELETED => "Deleted"
         ];
@@ -83,7 +83,7 @@ class SalarySlip extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
+            self::STATE_PENDING => "default",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
@@ -95,7 +95,7 @@ class SalarySlip extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_PENDING => "Pending",
             self::STATE_ACTIVE => "Activate",
             self::STATE_DELETED => "Delete"
         ];
