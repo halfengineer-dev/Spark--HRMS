@@ -273,9 +273,7 @@ class Team extends \app\components\TActiveRecord
             $model->project_id = $project[rand(0, count($project) - 1)];
             $model->user_id = $user[rand(0, count($user) - 1)];
             $model->role_id = 1;
-            $model->created_by_id = User::find()->where([
-                'role_id' => User::ROLE_ADMIN
-            ])->one()->id;
+            $model->created_by_id = User::getCurrentUser();
             
             $model->save();
         }

@@ -232,7 +232,7 @@ class Currency extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Projections'] = [
             'projections',
             'Projection',
@@ -290,7 +290,7 @@ class Currency extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -307,7 +307,7 @@ class Currency extends \app\components\TActiveRecord
         if ($with_relations) {
             // projections
             $list = $this->projections;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -344,7 +344,7 @@ class Currency extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->name = $faker->text(10);
             $model->symbol = $faker->text(10);
             $model->ex_rate = $faker->text(10);
@@ -363,9 +363,9 @@ class Currency extends \app\components\TActiveRecord
             ]);
             $type = $modelold->name;
         }
-        
+
         $model = Yii::$app->cache->get($type);
-        
+
         if ($model == null) {
             $model = self::find()->where([
                 'name' => $type,
@@ -379,7 +379,7 @@ class Currency extends \app\components\TActiveRecord
     public static function getByName($name = 'USD')
     {
         $model = false; // Yii::$app->cache->get($name);
-        
+
         if ($model == false) {
             $model = self::find()->where([
                 'name' => $name,
@@ -393,35 +393,33 @@ class Currency extends \app\components\TActiveRecord
     public static function sync()
     {
         $all = Currency::getActiveCurrencies();
-        
+
         foreach ($all as $name) {
-            $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
-            
-            $response = @file_get_contents($url);
-            // var_dump ( $response );
+            $url = 'http://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
+
+            $response = file_get_contents($url);
             $data = json_decode($response, true);
-            
+
             if (isset($data['USD_' . $name])) {
-                
+
                 $model = Currency::getByName($name);
-                
+
                 $new_model = new Currency();
                 $new_model->name = trim($name);
-                
+
                 $new_model->symbol = self::getCurrencySymbol($name);
                 $new_model->ex_rate = $data['USD_' . $name];
                 $new_model->state_id = self::STATE_ACTIVE;
-                
-                if (! $new_model->save()) {
-                    print_R($new_model->getErrorsString());
-                    exit();
-                }
-                if ($model != null) {
-                    VarDumper::dump($model);
-                    $model->state_id = self::STATE_DELETED;
-                    $model->updateAttributes([
-                        'state_id'
-                    ]);
+
+                if ($new_model->save()) {
+
+                    if ($model != null) {
+                        VarDumper::dump($model);
+                        $model->state_id = self::STATE_DELETED;
+                        $model->updateAttributes([
+                            'state_id'
+                        ]);
+                    }
                 }
                 self::log(VarDumper::dumpAsString($new_model->attributes));
             }
@@ -452,9 +450,8 @@ class Currency extends \app\components\TActiveRecord
     {
         $all = self::find()->where([
             'state_id' => self::STATE_ACTIVE
-        
         ])->all();
-        
+
         if ($all == null)
             $all = [
                 'USD',

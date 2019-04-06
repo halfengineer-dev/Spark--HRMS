@@ -71,6 +71,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     const FEMALE = 1;
 
+    const ROLE_ADMIN = 1;
 
     const TYPE_ON = 0;
 

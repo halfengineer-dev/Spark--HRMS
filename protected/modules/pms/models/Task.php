@@ -844,15 +844,7 @@ class Task extends \app\components\TActiveRecord
             $model->actual_time = 1;
             $model->assign_to_id = $user[rand(0, count($user) - 1)];
             
-            $model->created_by_id = User::find()->where([
-                'role_id' => User::ROLE_ADMIN
-            ])->one()->id;
-            
-            /*
-             * if(!$model->save()){
-             * print_R($model->getErrors());die('f');
-             * }
-             */
+            $model->created_by_id = User::getCurrentUser();
             
             $model->save();
         }

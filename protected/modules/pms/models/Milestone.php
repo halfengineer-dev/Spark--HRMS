@@ -468,9 +468,7 @@ class Milestone extends \app\components\TActiveRecord
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->currency_type = 1;
             $model->amount = $faker->randomDigit;
-            $model->created_by_id = User::find()->where([
-                'role_id' => User::ROLE_ADMIN
-            ])->one()->id;
+            $model->created_by_id = User::getCurrentUser();
             $model->save();
         }
     }

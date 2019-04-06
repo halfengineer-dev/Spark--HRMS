@@ -357,9 +357,7 @@ class ClientFeedback extends \app\components\TActiveRecord
             $model->content = $faker->text;
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->type_id = 0;
-            $model->created_by_id = User::find()->where([
-                'role_id' => User::ROLE_ADMIN
-            ])->one()->id;
+            $model->created_by_id = User::getCurrentUser();
             $model->save();
         }
     }

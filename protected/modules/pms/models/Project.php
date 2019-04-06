@@ -1279,9 +1279,7 @@ class Project extends \app\components\TActiveRecord
             $model->lead_id = 1;
             $model->old_project_id = 1;
             $model->manager_id = $managers[rand(0, count($managers)-1)];
-            $model->created_by_id = User::find()->where([
-                'role_id' => User::ROLE_ADMIN
-            ])->one()->id;
+            $model->created_by_id = User::getCurrentUser();
           
             $model->save();
         }
