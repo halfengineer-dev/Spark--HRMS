@@ -322,4 +322,21 @@ class ReleaseSheet extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
+                
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                $model->state_id = self::STATE_ACTIVE;
+                
+                $model->save();
+            }
+    }
 }

@@ -396,31 +396,32 @@ class Identity extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->registration_no = isset($item['registration_no']) ? $item['registration_no'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->registration_date = isset($item['registration_date']) ? $item['registration_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->pan = isset($item['pan']) ? $item['pan'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->gst = isset($item['gst']) ? $item['gst'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->pf_no = isset($item['pf_no']) ? $item['pf_no'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->esi = isset($item['esi']) ? $item['esi'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->domain = isset($item['domain']) ? $item['domain'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->website = isset($item['website']) ? $item['website'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
             $model->save();
         }
     }

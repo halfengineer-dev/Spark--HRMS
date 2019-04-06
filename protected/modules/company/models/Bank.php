@@ -291,4 +291,32 @@ public static function getTypeOptions()
         	$model->save();
         }
 	}
+	
+	public static function addData($data)
+	{
+	    $faker = \Faker\Factory::create();
+	    if (self::find()->count() != 0)
+	        return;
+	        foreach ($data as $item) {
+	            $model = new self();
+	            
+	            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+	            
+	            $model->debit_account_no = isset($item['debit_account_no']) ? $item['debit_account_no'] : $faker->text(10);
+	            
+	            $model->swift_code = isset($item['swift_code']) ? $item['swift_code'] : $faker->text(10);
+	            
+	            $model->ifsc_code = isset($item['ifsc_code']) ? $item['ifsc_code'] : $faker->text(10);
+	            
+	            $model->branch = isset($item['branch']) ? $item['branch'] : $faker->text(10);
+	            
+	            $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
+	            
+	            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+	            $model->state_id = self::STATE_ACTIVE;
+	            
+	            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+	            $model->save();
+	        }
+	}
 }

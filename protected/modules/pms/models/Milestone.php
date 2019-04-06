@@ -477,6 +477,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public static function addData($count = 1)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {

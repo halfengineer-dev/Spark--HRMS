@@ -400,4 +400,32 @@ class ProjectStatus extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
+                
+                $model->release_info = isset($item['release_info']) ? $item['release_info'] : \Helper::faker()->text;
+                
+                $model->work_done = isset($item['work_done']) ? $item['work_done'] : \Helper::faker()->text;
+                
+                $model->work_pending = isset($item['work_pending']) ? $item['work_pending'] : \Helper::faker()->text;
+                
+                $model->work_time = isset($item['work_time']) ? $item['work_time'] : \Helper::faker()->text(10);
+                
+                $model->rate = isset($item['rate']) ? $item['rate'] : \Helper::faker()->text(10);
+                $model->state_id = self::STATE_ACTIVE;
+                
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                
+                $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+                $model->save();
+            }
+    }
 }

@@ -422,4 +422,26 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+                
+                $model->platform_id = isset($item['platform_id']) ? $item['platform_id'] : 1;
+                
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                $model->state_id = self::STATE_ACTIVE;
+                
+                $model->comment = isset($item['comment']) ? $item['comment'] : \Helper::faker()->text;
+                
+                $model->release_sheet_id = isset($item['release_sheet_id']) ? $item['release_sheet_id'] : 1;
+                $model->save();
+            }
+    }
 }
