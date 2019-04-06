@@ -371,23 +371,24 @@ class Branch extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->open_date = isset($item['open_date']) ? $item['open_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->country = isset($item['country']) ? $item['country'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
             $model->save();
         }
     }

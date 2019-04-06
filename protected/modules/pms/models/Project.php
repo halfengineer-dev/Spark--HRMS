@@ -1289,28 +1289,44 @@ class Project extends \app\components\TActiveRecord
 
     public static function addData($count = 1)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->title = $faker->text(10);
-            $model->description = $faker->text;
-            $model->client_id = 1;
-            $model->is_public = $faker->text(10);
-            $model->is_archived = $faker->boolean;
-            $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
-            $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
-            $model->conclusion = $faker->text;
-            $model->type_id = 0;
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+            
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+            
+            $model->client_id = isset($item['client_id']) ? $item['client_id'] : 1;
+            
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
+            
+            $model->is_public = isset($item['is_public']) ? $item['is_public'] : 1;
+            
+            $model->is_archived = isset($item['is_archived']) ? $item['is_archived'] : 1;
+            
+            $model->planned_start_date = isset($item['planned_start_date']) ? $item['planned_start_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            
+            $model->planned_end_date = isset($item['planned_end_date']) ? $item['planned_end_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            
+            $model->conclusion = isset($item['conclusion']) ? $item['conclusion'] : $faker->text;
             $model->state_id = self::STATE_ACTIVE;
-            $model->company_id = 1;
-            $model->progress_id = 1;
-            $model->avg_rate = $faker->text(10);
-            $model->total_time = $faker->text(10);
-            $model->lead_id = 1;
-            $model->old_project_id = 1;
-            $model->manager_id = 1;
+            
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+            
+            $model->progress_id = isset($item['progress_id']) ? $item['progress_id'] : 1;
+            
+            $model->avg_rate = isset($item['avg_rate']) ? $item['avg_rate'] : $faker->text(10);
+            
+            $model->total_time = isset($item['total_time']) ? $item['total_time'] : $faker->timezone;
+            
+            $model->lead_id = isset($item['lead_id']) ? $item['lead_id'] : 1;
+            
+            $model->old_project_id = isset($item['old_project_id']) ? $item['old_project_id'] : 1;
+            
+            $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
             $model->save();
         }
     }

@@ -292,4 +292,22 @@ class TaskLink extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->task_id = isset($item['task_id']) ? $item['task_id'] : 1;
+                
+                $model->link_type_id = isset($item['link_type_id']) ? $item['link_type_id'] : 0;
+                
+                $model->link_task_id = isset($item['link_task_id']) ? $item['link_task_id'] : 1;
+               
+                $model->description = isset($item['description']) ? $item['description'] : \Helper::faker()->text;
+                $model->save();
+            }
+    }
 }

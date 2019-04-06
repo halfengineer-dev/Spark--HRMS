@@ -342,9 +342,11 @@ class ProjectType extends \app\components\TActiveRecord
         foreach ($data as $item) {
             $model = new self();
             
-            $model->title = $item['title'];
-            $model->description = $item['description'];
-            $model->type_id = 0;
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+            
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+            
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }

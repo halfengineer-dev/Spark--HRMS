@@ -335,4 +335,22 @@ class Timer extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->work_time = isset($item['work_time']) ? $item['work_time'] : \Helper::faker()->text(10);
+                
+                $model->task_id = isset($item['task_id']) ? $item['task_id'] : 1;
+                $model->state_id = self::STATE_ACTIVE;
+                
+                $model->stopped_on = isset($item['stopped_on']) ? $item['stopped_on'] : \Helper::faker()->dateTime($max = 'now', $timezone = null);
+                $model->save();
+            }
+    }
 }

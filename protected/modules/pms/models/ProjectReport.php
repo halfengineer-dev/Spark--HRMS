@@ -377,25 +377,26 @@ class ProjectReport extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->content = isset($item['content']) ? $item['content'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->learnings = isset($item['learnings']) ? $item['learnings'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->boolean;
+            $model->show_in_portfolio = isset($item['show_in_portfolio']) ? $item['show_in_portfolio'] : $faker->boolean;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->demo_links = isset($item['demo_links']) ? $item['demo_links'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
             $model->save();
         }
     }
