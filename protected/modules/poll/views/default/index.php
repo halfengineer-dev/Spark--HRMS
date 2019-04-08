@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = [
 						<i class="fa fa-list"></i>
 					</div>
 					<div class="value gray">
-						<h3 data-speed="3000" data-to="2345" data-from="0" class="timer"><?php Post::find ()->count ();?></h3>
+						<h3 data-speed="3000" data-to="2345" data-from="0" class="timer"><?php echo Post::find ()->count ();?></h3>
 						<p><?php echo Post::label(2);?></p>
 					</div>
 				</section>
@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = [
 						<i class="fa fa-list"></i>
 					</div>
 					<div class="value gray">
-						<h3 data-speed="3000" data-to="2345" data-from="0" class="timer"><?php Response::find ()->count ();?></h3>
+						<h3 data-speed="3000" data-to="2345" data-from="0" class="timer"><?php echo Response::find ()->count ();?></h3>
 						<p><?php echo Response::label(2);?></p>
 					</div>
 				</section>
