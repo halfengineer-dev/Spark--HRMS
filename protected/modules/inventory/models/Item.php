@@ -445,4 +445,21 @@ class Item extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+                $model->min_threshold = isset($item['min_threshold']) ? $item['min_threshold'] : $faker->text(10);
+                $model->max_threshold = isset($item['max_threshold']) ? $item['max_threshold'] :  $faker->text(10);
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                $model->state_id = self::STATE_ACTIVE;
+                $model->current_stock = isset($item['current_stock']) ? $item['current_stock'] :  $faker->text(10);
+                $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+                $model->save();
+            }
+    }
 }

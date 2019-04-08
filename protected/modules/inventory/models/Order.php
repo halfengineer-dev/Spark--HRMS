@@ -405,4 +405,22 @@ class Order extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                $model->detail = isset($item['detail']) ? $item['detail'] : $faker->text(10);
+                $model->inventory_item_id = isset($item['inventory_item_id']) ? $item['inventory_item_id'] : 1;
+                $model->vendor_id = isset($item['vendor_id']) ? $item['vendor_id'] :  1;
+                $model->quantity = isset($item['quantity']) ? $item['quantity'] : $faker->text(10);
+                $model->expected_date = isset($item['expected_date']) ? $item['expected_date'] :  $faker->date($format = 'Y-m-d', $max = 'now');
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                $model->state_id = self::STATE_ACTIVE;
+               
+                $model->save();
+            }
+    }
 }

@@ -386,4 +386,22 @@ class Projection extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+                $model->income = isset($item['income']) ? $item['income'] :  $faker->text(10);
+                $model->expense = isset($item['expense']) ? $item['expense'] :$faker->text(10);
+                $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
+                $model->state_id = self::STATE_ACTIVE;
+                $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+                
+                $model->save();
+            }
+    }
 }

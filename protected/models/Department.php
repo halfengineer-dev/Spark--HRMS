@@ -321,16 +321,18 @@ class Department extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-        foreach ($data as $item) {
-            $model = new self();
-            
-            $model->title = $item['title'];
-            $model->email = $item['email'];
-            $model->state_id = self::STATE_ACTIVE;
-            $model->manager_id = 1;
-            $model->save();
-        }
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->title = isset($item['title']) ? $item['title'] :  $faker->text(10);
+                $model->email = isset($item['email']) ? $item['email'] : $faker->email;
+                $model->state_id = self::STATE_ACTIVE;
+                $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
+                
+                $model->save();
+            }
     }
 }

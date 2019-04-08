@@ -317,4 +317,18 @@ class ExpenseType extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->title = isset($item['title']) ? $item['title'] :  $faker->text(10);
+                $model->state_id = self::STATE_ACTIVE;
+                
+                $model->save();
+            }
+    }
 }
