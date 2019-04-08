@@ -400,4 +400,24 @@ class Post extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->question = isset($item['question']) ? $item['question'] :  $faker->text(10);
+                $model->option_1 = isset($item['option_1']) ? $item['option_1'] :  $faker->text(10);
+                $model->option_2 = isset($item['option_2']) ? $item['option_2'] :  $faker->text(10);
+                $model->option_3 = isset($item['option_3']) ? $item['option_3'] :  $faker->text(10);
+                $model->option_4 = isset($item['option_4']) ? $item['option_4'] :  $faker->text(10);
+                $model->option_5 = isset($item['option_5']) ? $item['option_5'] :  $faker->text(10);
+                $model->state_id = self::STATE_ACTIVE;
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
+              
+                $model->save();
+            }
+    }
 }
