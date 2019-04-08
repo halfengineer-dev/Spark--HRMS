@@ -501,6 +501,24 @@ class LeaveRequest extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->start_date = isset($item['start_date']) ? $item['start_date'] :  $faker->text;
+                $model->end_date = isset($item['end_date']) ? $item['end_date'] :$faker->dateTime($max = 'now', $timezone = null);
+                $model->is_halfday = isset($item['is_halfday']) ? $item['is_halfday'] :$faker->boolean;
+                $model->is_shortleave = isset($item['is_shortleave']) ? $item['is_shortleave'] : $faker->text(10);
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+                $model->state_id = self::STATE_ACTIVE;
+                $model->save();
+            }
+    }
 
     public function getDays()
     {

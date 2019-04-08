@@ -331,4 +331,22 @@ class Event extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->event_type_id = isset($item['event_type_id']) ? $item['event_type_id'] : 0;
+                $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+                $model->time = isset($item['time']) ? $item['time'] : $faker->date($format = 'Y-m-d', $max = 'now');
+                $model->machine_event_id = isset($item['machine_event_id']) ? $item['machine_event_id'] : 1;
+                $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
+                
+                $model->save();
+            }
+    }
 }
