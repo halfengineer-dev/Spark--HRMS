@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete"])?>
     <?php
-    
+
     echo TGridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -53,8 +53,9 @@ use yii\widgets\Pjax;
         		[
                 'attribute' => 'role_id',
                 'filter' => $searchModel->getRoleOptions(),
+                'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRoleOptions($data->role_id);
+                    return $data->getRelatedDataLink('role_id');
                 }
             ],
             [
@@ -65,8 +66,14 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-            /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],*/
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('type_id');
+                }
+            ],
             /* 'last_visit_time:datetime',*/
             /* 'last_action_time:datetime',*/
             /* 'last_password_change:datetime',*/

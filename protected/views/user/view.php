@@ -32,10 +32,10 @@ echo \app\components\PageHeader::widget([
 			<div class="user-view panel-body">
 
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'model' => $model,
-        
+
         'options' => [
             'class' => 'table table-bordered'
         ],
@@ -60,8 +60,8 @@ echo \app\components\PageHeader::widget([
 
 								[
                 'attribute' => 'role_id',
-                'format' => 'html',
-                'value' => $model->getRoleOptions($model->role_id)
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('role_id')
             ],
             
            
@@ -74,7 +74,8 @@ echo \app\components\PageHeader::widget([
 								 [
                 'attribute' => 'type_id',
                 'label' => 'Department',
-                'value' => $model->getDepartment()
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('type_id')
             ],
             'last_visit_time:datetime',
             'last_action_time:datetime',
@@ -94,7 +95,7 @@ echo \app\components\PageHeader::widget([
         ]
     ])?>
 					<?php
-    
+
     echo UserAction::widget([
         'model' => $model,
         'attribute' => 'state_id',
