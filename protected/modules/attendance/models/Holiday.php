@@ -235,19 +235,5 @@ class Holiday extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    public static function addData($data)
-    {
-        $faker = \Faker\Factory::create();
-        if (self::find()->count() != 0)
-            return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->day = isset($item['day']) ? $item['day'] :  $faker->date($format = 'Y-m-d', $max = 'now');
-                $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-                $model->is_working = isset($item['is_working']) ? $item['is_working'] :$faker->boolean;
-                
-                $model->save();
-            }
-    }
+
 }

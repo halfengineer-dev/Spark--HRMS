@@ -438,25 +438,7 @@ class Record extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    public static function addData($data)
-    {
-        $faker = \Faker\Factory::create();
-        if (self::find()->count() != 0)
-            return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->day = isset($item['day']) ? $item['day'] : $faker->date($format = 'Y-m-d', $max = 'now');
-                $model->user_id = isset($item['user_id']) ? $item['user_id'] :1;
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] :0;
-                $model->state_id = self::STATE_ACTIVE;
-                $model->in_time = isset($item['in_time']) ? $item['in_time'] : $faker->text(10);
-                $model->out_time = isset($item['out_time']) ? $item['out_time'] : $faker->text(10);
-                $model->total_working_hours = isset($item['total_working_hours']) ? $item['total_working_hours'] : $faker->time($format = 'H:i:s', $max = 'now');
-                $model->is_verified = isset($item['is_verified']) ? $item['is_verified'] :  $faker->text(10);
-                $model->save();
-            }
-    }
+    
     public function getInTimeOptions()
     {
         $event = Event::find()->where([
