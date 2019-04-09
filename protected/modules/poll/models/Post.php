@@ -292,7 +292,7 @@ class Post extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Response::deleteRelatedAll(['question_id'=>$this->id]);
+         Response::deleteRelatedAll(['question_id'=>$this->id]);
         return parent::beforeDelete();
     }
 
