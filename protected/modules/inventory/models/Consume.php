@@ -284,4 +284,19 @@ public static function getInventoryItemOptions()
         	$model->save();
         }
 	}
+	public static function addData($data)
+	{
+	    $faker = \Faker\Factory::create();
+	    if (self::find()->count() != 0)
+	        return;
+	        foreach ($data as $item) {
+	            $model = new self();
+	            $model->inventory_item_id = isset($item['inventory_item_id']) ? $item['inventory_item_id'] : 1;
+	            $model->quantity = isset($item['quantity']) ? $item['quantity'] : $faker->text(10);
+	            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+	            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+	            $model->state_id = self::STATE_ACTIVE;
+	            $model->save();
+	        }
+	}
 }

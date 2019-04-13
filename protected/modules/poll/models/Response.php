@@ -378,4 +378,19 @@ class Response extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->answer = isset($item['answer']) ? $item['answer'] :  $faker->randomDigit(2);
+                $model->state_id = self::STATE_ACTIVE;
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                $model->question_id = isset($item['question_id']) ? $item['question_id'] :  $faker->text(10);
+                $model->save();
+            }
+    }
 }

@@ -235,4 +235,5 @@ class Holiday extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
 }

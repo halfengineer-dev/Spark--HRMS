@@ -421,6 +421,7 @@ class TransferItem extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
@@ -446,7 +447,7 @@ class TransferItem extends \app\components\TActiveRecord
             $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
             
             $model->transfer_id = isset($item['transfer_id']) ? $item['transfer_id'] : 1;
-            $model->save();
+         //   $model->save();
             $model->save();
         }
     }

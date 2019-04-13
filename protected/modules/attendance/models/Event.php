@@ -331,4 +331,5 @@ class Event extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
 }

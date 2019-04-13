@@ -354,6 +354,24 @@ class Currency extends \app\components\TActiveRecord
         }
     }
 
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->name = isset($item['name']) ? $item['name'] :  $faker->text(10);
+                $model->symbol = isset($item['symbol']) ? $item['symbol'] : $faker->text(10);
+                $model->ex_rate = isset($item['ex_rate']) ? $item['ex_rate'] :$faker->text(10);
+                $model->state_id = self::STATE_ACTIVE;
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                
+                $model->save();
+            }
+    }
+    
     public static function getByType($type)
     {
         if (is_numeric($type)) {

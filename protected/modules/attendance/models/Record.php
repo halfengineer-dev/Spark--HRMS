@@ -438,7 +438,7 @@ class Record extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
+    
     public function getInTimeOptions()
     {
         $event = Event::find()->where([

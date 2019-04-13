@@ -475,4 +475,24 @@ class Income extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->title = isset($item['title']) ? $item['title'] :  $faker->text(10);
+                $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
+                $model->amount = isset($item['amount']) ? $item['amount'] :$faker->text(10);
+                $model->day = isset($item['day']) ? $item['day'] :  $faker->date($format = 'Y-m-d', $max = 'now');
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                $model->state_id = self::STATE_ACTIVE;
+                $model->description = isset($item['description']) ? $item['description'] :  $faker->text;
+                $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+                
+                $model->save();
+            }
+    }
 }
