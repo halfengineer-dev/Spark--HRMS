@@ -443,7 +443,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function getContent($old_state)
     {
-        $msg = 'Milestone: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateName($old_state) . ' to ' . $this->getStateName($this->state_id);
+        $msg = 'Milestone: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         return $msg;
     }
 

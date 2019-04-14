@@ -12,7 +12,6 @@ use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
 
 /* @var $this yii\web\View */
-// $this->title = Yii::t ( 'app', 'Dashboard' );
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
 ];
@@ -30,7 +29,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/finance/expense/index'
             ]),
-            
+
             'data' => Expense::find()->count(),
             'header' => Expense::label(2)
         ],
@@ -38,7 +37,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/finance/income/index'
             ]),
-            
+
             'data' => Income::find()->count(),
             'header' => Income::label(2)
         ],
@@ -46,7 +45,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/finance/projection/index'
             ]),
-            
+
             'data' => Projection::find()->count(),
             'header' => Projection::label(2)
         ]
@@ -65,23 +64,27 @@ echo TDashBox::widget([
 				<span class="tools pull-right"> </span>
 			</div>
 
-			<div class="col-md-6">
+			<div class="row">
 						<?php
-    $data = Expense::monthly();
+
+    $expense = Expense::monthly();
+    $income = Income::monthly();
+    $projection_expense = Projection::monthly(Projection::STATE_ACTIVE, 'expense');
+    $projection_income = Projection::monthly(Projection::STATE_ACTIVE, 'income');
     echo Highcharts::widget([
         'options' => [
             'credits' => array(
                 'enabled' => false
             ),
-            
+
             'title' => [
-                'text' => 'Monthly Expenses'
+                'text' => 'Monthly Summary'
             ],
             'chart' => [
                 'type' => 'spline'
             ],
             'xAxis' => [
-                'categories' => array_keys($data)
+                'categories' => array_keys($expense)
             ],
             'yAxis' => [
                 'title' => [
@@ -91,78 +94,28 @@ echo TDashBox::widget([
             'series' => [
                 [
                     'name' => 'Expense',
-                    'data' => array_values($data)
+                    'data' => array_values($expense)
+                ],
+                [
+                    'name' => 'Income',
+                    'data' => array_values($income)
+                ],
+                [
+                    'name' => 'Projection Expense',
+                    'data' => array_values($projection_expense),
+                    'dashStyle' => 'ShortDot'
+                ],
+                [
+                    'name' => 'Projection Income',
+                    'data' => array_values($projection_income),
+                    'dashStyle' => 'ShortDot'
                 ]
-            
             ]
         ]
     ]);
     ?>
 	</div>
-			<div class="col-md-6">
-			<?php
-$data = Expense::monthly();
 
-?>
-<?php
-echo Highcharts::widget([
-    'scripts' => [
-        'highcharts-3d',
-        'modules/exporting'
-    ],
-    
-    'options' => [
-        'credits' => array(
-            'enabled' => false
-        ),
-        'chart' => [
-            'plotBackgroundColor' => null,
-            'plotBorderWidth' => null,
-            'plotShadow' => false,
-            'type' => 'pie'
-        ],
-        'title' => [
-            'text' => 'Statistics'
-        ],
-        'tooltip' => [
-            'valueSuffix' => ''
-        ],
-        'plotOptions' => [
-            'pie' => [
-                'allowPointSelect' => true,
-                'cursor' => 'pointer',
-                'dataLabels' => [
-                    'enabled' => true
-                ],
-                // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
-                'showInLegend' => true
-            ]
-        ],
-        
-        'htmlOptions' => [
-            'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
-        ],
-        'series' => [
-            [
-                'name' => 'Total Count',
-                'colorByPoint' => true,
-                
-                'data' => [
-                    
-                    [
-                        'name' => 'Expenses',
-                        'color' => '#0096ff',
-                        'y' => (int) $data,
-                        'selected' => true
-                    ]
-                ]
-            ]
-        ]
-    ]
-]);
-?>
-					
-							</div>
 		</div>
 
 	</div>
@@ -176,12 +129,12 @@ echo Highcharts::widget([
     // $dataProvider->pagination->pageSize = 5;
     ?>
 				<?php
-    
+
     echo $this->render('/income/_grid', [
         'dataProvider' => $dataProvider,
         'searchModel' => $searchModel
     ]);
-    
+
     ?>
 
 

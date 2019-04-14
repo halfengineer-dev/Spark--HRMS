@@ -25,7 +25,7 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Home'), '//pms', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Tasks'), '//pms/task', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Clients'), '//pms/client', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Clients'), '//pms/client', 'lock', Module::isAdmin())
         ]);
     }
 
@@ -33,17 +33,12 @@ class Module extends TModule
     {
         return __DIR__ . '/db/install.sql';
     }
-    
-    /*
-     * public static function getRules()
-     * {
-     * return [
-     *
-     * 'pms/<id:\d+>/<title>' => 'pms/post/view',
-     * // 'pms/post/<id:\d+>/<file>' => 'pms/post/image',
-     * //'pms/category/<id:\d+>/<title>' => 'pms/category/type'
-     *
-     * ];
-     * }
-     */
+
+    public static function getRules()
+    {
+        return [
+
+            'pms/<id:\d+>/<title>' => 'pms/type/view',
+        ];
+    }
 }

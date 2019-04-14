@@ -34,11 +34,7 @@ class ClientFeedback extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     const STATE_INACTIVE = 0;
@@ -86,9 +82,9 @@ class ClientFeedback extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Project",
+            "Change",
+            "Email"
         ];
     }
 

@@ -116,7 +116,7 @@ class ExpenseController extends TController
     {
         $model = new Expense();
         $model->loadDefaultValues();
-        $model->state_id = Expense::STATE_ACTIVE;
+        $model->state_id = Expense::STATE_UNPAID;
         
         /*
          * if (is_numeric($id)) {

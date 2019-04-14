@@ -18,6 +18,7 @@
  */
 namespace app\modules\pms\models;
 
+use app\models\EmailQueue;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
@@ -294,5 +295,25 @@ class Team extends \app\components\TActiveRecord
             $model->role_id = isset($item['role_id']) ? $item['role_id'] : 1;
             $model->save();
         }
+    }
+    public function sendMail($sub, $content, $model = null, $view = null)
+    {
+        if (!is_null($view)) {
+            $html = \Yii::$app->mailer->render($view, [
+                'model' => ($model === null) ? $this->project : $model,
+                'content' => $content
+            ]);
+        } else {
+            $html = \Yii::$app->mailer->render('message', [
+                'model' => ($model === null) ? $this->project : $model,
+                'content' => $content
+            ]);
+        }
+        EmailQueue::add([
+            'model' => $this->project,
+            'to' => $this->user->email,
+            'subject' => $sub,
+            'html' => $html
+        ], true);
     }
 }

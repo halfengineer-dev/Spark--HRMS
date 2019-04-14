@@ -1,11 +1,11 @@
 <?php
-use app\components\useraction\UserAction;
 use app\models\Feed;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
 use app\components\TDashBox;
+use app\modules\workflow\widgets\UserAction;
 ?>
 <div class=" panel ">
 	<div class=" panel-body ">		   
@@ -15,7 +15,7 @@ echo TDashBox::widget([
     'items' => [
         [
             'url' => $model->getUrl('tasks'),
-            
+
             'data' => $model->getPendingTasks(),
             'header' => 'Tasks'
         ],
@@ -23,7 +23,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/invoice/index'
             ]),
-            
+
             'data' => $model->getPendingInvoices(),
             'header' => 'Invoice'
         ],
@@ -31,7 +31,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/invoice/index'
             ]),
-            
+
             'data' => $model->getPendingInvoices(),
             'header' => 'Invoice'
         ]
@@ -62,9 +62,10 @@ echo TDashBox::widget([
 			<br /> <span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
 
 		</div>
+
 		<div class="col-md-6">
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'id' => 'project-detail-view',
         'model' => $model,
@@ -72,9 +73,9 @@ echo TDashBox::widget([
             'class' => 'table table-bordered'
         ],
         'attributes' => [
-            //'id',
-            //'title',
-            /*'description:html',*/
+            // 'id',
+            // 'title',
+            /* 'description:html', */
             [
                 'attribute' => 'client_id',
                 'format' => 'raw',
@@ -118,16 +119,17 @@ echo TDashBox::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id')
             ]
-        
         ]
     ])?>
 
 
     <?php
-    
+
     echo $model->description;
     ?>
-	<div class=" row ">
+
+		</div>
+		<div class=" row ">
 
 <?php
 echo UserAction::widget([
@@ -138,8 +140,6 @@ echo UserAction::widget([
 ]);
 ?> 	
 	</div>
-		</div>
-
 
 	</div>
 

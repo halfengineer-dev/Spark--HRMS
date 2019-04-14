@@ -1,9 +1,6 @@
 <?php
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
-use app\components\TDashBox;
-use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 

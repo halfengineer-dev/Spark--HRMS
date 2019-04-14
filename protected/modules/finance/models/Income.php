@@ -29,9 +29,11 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Income extends \app\components\TActiveRecord
 {
+
 
     public function __toString()
     {
@@ -40,36 +42,26 @@ class Income extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Currency::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
     }
 
     public static function getTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( IncomeType::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(IncomeType::findActive()->all(), 'id', 'title');
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_UNPAID = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_PAID = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_CANCELLED = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_UNPAID => "UnPaid",
+            self::STATE_PAID => "Paid",
+            self::STATE_CANCELLED => "Cancelled"
         ];
     }
 
@@ -82,9 +74,9 @@ class Income extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_UNPAID => "default",
+            self::STATE_PAID => "success",
+            self::STATE_CANCELLED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -94,9 +86,9 @@ class Income extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_UNPAID => "UnPaid",
+            self::STATE_PAID => "Paid",
+            self::STATE_CANCELLED => "Cancel"
         ];
     }
 
@@ -310,7 +302,7 @@ class Income extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -369,7 +361,7 @@ class Income extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -390,7 +382,7 @@ class Income extends \app\components\TActiveRecord
         if ($with_relations) {
             // company
             $list = $this->company;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -402,7 +394,7 @@ class Income extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -414,7 +406,7 @@ class Income extends \app\components\TActiveRecord
             }
             // currency
             $list = $this->currency;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -426,7 +418,7 @@ class Income extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -463,7 +455,7 @@ class Income extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->currency_id = 1;
             $model->amount = $faker->text(10);
@@ -475,24 +467,91 @@ class Income extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->title = isset($item['title']) ? $item['title'] :  $faker->text(10);
-                $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
-                $model->amount = isset($item['amount']) ? $item['amount'] :$faker->text(10);
-                $model->day = isset($item['day']) ? $item['day'] :  $faker->date($format = 'Y-m-d', $max = 'now');
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->state_id = self::STATE_ACTIVE;
-                $model->description = isset($item['description']) ? $item['description'] :  $faker->text;
-                $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
-                
-                $model->save();
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+            $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
+            $model->amount = isset($item['amount']) ? $item['amount'] : $faker->text(10);
+            $model->day = isset($item['day']) ? $item['day'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+
+            $model->save();
+        }
+    }
+
+    /**
+     * Get Ammount reaned in each month
+     *
+     * @param integer $state
+     * @param integer $created_by_id
+     * @param string $dateAttribute
+     * @return number[]
+     */
+    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on')
+    {
+        $date = new \DateTime(date('Y-m'));
+
+        $date->modify('-1 year');
+
+        $count = [];
+        $query = self::find();
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $month = $date->format('Y-m');
+
+            $query->where([
+                'like',
+                'created_on',
+                $month
+            ]);
+
+            if ($created_by_id !== null) {
+                $query->andWhere([
+                    'created_by_id' => $created_by_id
+                ]);
             }
+
+            if ($state !== null) {
+                $state = is_array($state) ? $state : [
+                    $state
+                ];
+                $query->andWhere([
+                    'in',
+                    'state_id',
+                    $state
+                ]);
+            }
+            $count[$month] = self::getTotal($query);
+        }
+        return $count;
+    }
+    
+    public $subtotal;
+    
+    /**
+     * total ammount
+     * @param
+     *            query
+ 
+     */
+    protected static function getTotal($query )
+    {
+        $query->select('SUM(amount) as subtotal');
+        $query->groupBy('currency_id');
+        $total = 0;
+        foreach ($query->each() as $group) {
+            $total += $group->subtotal;
+        }
+        return $total;
     }
 }

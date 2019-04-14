@@ -85,7 +85,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return self::listData(Project::findActive()->all());
     }
 
     public static function getTypeOptions()
@@ -219,7 +219,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getAssignToOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return self::listData(User::findActive()->all());
     }
 
     public function beforeValidate()
@@ -636,7 +636,7 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_ASSIGNED:
                     $sub = 'New Task Assigned : ' . $this->id . $this->title;
-                    $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assign;
+                    $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
                     $this->assign->assignTaskMail($sub);
                     $this->project->sendMailToTeam($sub, $content);
                     break;
@@ -678,8 +678,8 @@ class Task extends \app\components\TActiveRecord
 
     public function getContent($old_state)
     {
-        $msg = 'TASK: [' . $this->id . '] ' . $this->title . ' <br><br> State Changed : from ' . $this->getStateName($old_state) . ' to ' . $this->getStateName($this->state_id);
-        return $msg;
+        $msg = 'TASK: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+         return $msg;
     }
 
     public function asJson($with_relations = false)

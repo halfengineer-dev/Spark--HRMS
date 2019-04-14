@@ -116,7 +116,7 @@ class IncomeController extends TController
     {
         $model = new Income();
         $model->loadDefaultValues();
-        $model->state_id = Income::STATE_ACTIVE;
+        $model->state_id = Income::STATE_PAID;
         
         /*
          * if (is_numeric($id)) {

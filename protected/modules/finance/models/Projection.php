@@ -404,4 +404,54 @@ class Projection extends \app\components\TActiveRecord
                 $model->save();
             }
     }
+    /**
+     * Get Ammount reaned in each month
+     *
+     * @param integer $state
+     * @param integer $created_by_id
+     * @param string $dateAttribute
+     * @return number[]
+     */
+    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on')
+    {
+        $date = new \DateTime(date('Y-m'));
+        
+        $date->modify('-1 year');
+        
+        $count = [];
+        $query = self::find();
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $month = $date->format('Y-m');
+            
+            $query->where([
+                'like',
+                'created_on',
+                $month
+            ]);
+          
+            if ($state !== null) {
+                $state = is_array($state) ? $state : [
+                    $state
+                ];
+                $query->andWhere([
+                    'in',
+                    'state_id',
+                    $state
+                ]);
+            }
+            $query->select('SUM(' . $created_by_id . ') as subtotal');
+            $query->groupBy('currency_id');
+            $total = 0;
+            foreach ($query->each() as $group) {
+                $total += $group->subtotal;
+            }
+            $count[$month] = $total;
+        }
+        return $count;
+    }
+    
+    public $subtotal;
+    
+   
 }
