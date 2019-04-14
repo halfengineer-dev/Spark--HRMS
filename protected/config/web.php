@@ -18,14 +18,13 @@ $config = [
     'vendorPath' => VENDOR_PATH,
     'timeZone' => date_default_timezone_get(),
     'components' => [
-        
+
         'request' => [
             'class' => 'app\components\TRequest'
         ],
-        
+
         'settings' => [
             'class' => 'app\components\Settings'
-        
         ],
         'session' => [
             'class' => 'app\components\TSession'
@@ -35,9 +34,8 @@ $config = [
         ],
         'user' => [
             'class' => 'app\components\WebUser'
-        
         ],
-        
+
         'mailer' => require (MAILER_CONFIG_FILE_PATH),
         'log' => [
             'traceLevel' => defined('YII_DEBUG') ? 3 : 0,
@@ -51,7 +49,7 @@ $config = [
                 ]
             ]
         ],
-        
+
         'formatter' => [
             'class' => 'yii\i18n\Formatter',
             'thousandSeparator' => ',',
@@ -64,13 +62,12 @@ $config = [
             'class' => 'app\modules\rbac\components\AuthManager',
             'roleModel' => 'app\models\UserRole',
             'userModel' => 'app\models\User'
-        
         ],
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
-            
+
             'rules' => [
-                
+
                 [
                     'pattern' => 'sitemap',
                     'route' => 'sitemap/default/index',
@@ -81,8 +78,9 @@ $config = [
                     'route' => 'site/about'
                 ],
                 '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
-                // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
-                // '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view',
+                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
+                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view',
+                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<module>/<controller>/<action>',
                 '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
@@ -90,7 +88,7 @@ $config = [
                 '<action:about|careers|privacy|settings|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
             ]
         ],
-        
+
         'view' => [
             'theme' => [
                 'class' => 'app\components\AppTheme',
@@ -98,9 +96,9 @@ $config = [
             ]
         ]
     ],
-    
+
     'params' => $params,
-    
+
     'modules' => [
         'api' => [
             'class' => 'app\modules\api\Api'
@@ -111,13 +109,13 @@ $config = [
                 'app\modules\pms\models\Project',
                 'app\modules\pms\models\Task'
             ],
-            
+
             'urls' => [
-                
+
                 [
                     'loc' => '/site/about'
                 ],
-                
+
                 [
                     'loc' => '/site/contact'
                 ]
@@ -132,14 +130,13 @@ $config = [
 ];
 
 if (file_exists(DB_CONFIG_FILE_PATH)) {
-    
+
     $config['components']['db'] = require (DB_CONFIG_FILE_PATH);
 } else {
     $config['modules']['installer'] = [
         'class' => 'app\modules\installer\Module',
         'sqlfile' => [
             DB_BACKUP_FILE_PATH . '/install.sql'
-        
         ]
     ];
 }
@@ -154,7 +151,7 @@ if (YII_ENV == 'dev') {
             '192.168.10.0/20'
         ]
     ];
-    
+
     $config['modules']['tugii'] = [
         'class' => 'app\modules\tugii\Module'
     ];
@@ -269,6 +266,6 @@ $config['modules']['workflow'] = [
 ];
 $config['modules']['payroll'] = [
     'class' => 'app\modules\payroll\Module',
-    'employeeModel' => 'app\modules\employee\models\profile',
+    'employeeModel' => 'app\modules\employee\models\profile'
 ];
 return $config;

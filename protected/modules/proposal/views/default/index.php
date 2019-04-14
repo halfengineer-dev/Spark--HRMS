@@ -12,8 +12,10 @@ use miloschuman\highcharts\Highcharts;
 echo TDashBox::widget([
     'items' => [
         [
-            'url' => Url::toRoute(['/index']),
-            
+            'url' => Url::toRoute([
+                '/index'
+            ]),
+
             'data' => 0,
             'header' => 'Tasks'
         ],
@@ -21,7 +23,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/invoice/index'
             ]),
-            
+
             'data' => 0,
             'header' => 'Invoice'
         ],
@@ -29,7 +31,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/invoice/index'
             ]),
-            
+
             'data' => 0,
             'header' => 'Invoice'
         ]
@@ -49,37 +51,38 @@ echo TDashBox::widget([
 			</div>
 
 			<div class="col-md-6">
-<?php    $data = Post::monthly();
-    echo Highcharts::widget([
-        'options' => [
-            'credits' => array(
-                'enabled' => false
-            ),
-            
+<?php
+
+$data = Proposal::monthly();
+echo Highcharts::widget([
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
+
+        'title' => [
+            'text' => 'Monthly  '
+        ],
+        'chart' => [
+            'type' => 'spline'
+        ],
+        'xAxis' => [
+            'categories' => array_keys($data)
+        ],
+        'yAxis' => [
             'title' => [
-                'text' => 'Monthly  '
-            ],
-            'chart' => [
-                'type' => 'spline'
-            ],
-            'xAxis' => [
-                'categories' => array_keys($data)
-            ],
-            'yAxis' => [
-                'title' => [
-                    'text' => 'Count'
-                ]
-            ],
-            'series' => [
-                [
-                    'name' => 'Polls',
-                    'data' => array_values($data)
-                ]
-            
+                'text' => 'Count'
+            ]
+        ],
+        'series' => [
+            [
+                'name' => 'Polls',
+                'data' => array_values($data)
             ]
         ]
-    ]);
-    ?>
+    ]
+]);
+?>
 	</div>
 
 
@@ -88,13 +91,12 @@ echo TDashBox::widget([
 <?php
 $data = Type::monthly();
 
-
 echo Highcharts::widget([
     'scripts' => [
         'highcharts-3d',
         'modules/exporting'
     ],
-    
+
     'options' => [
         'credits' => array(
             'enabled' => false
@@ -118,13 +120,31 @@ echo Highcharts::widget([
                 'dataLabels' => [
                     'enabled' => true
                 ],
-                // 'format' => '<b>{point.name}</b>:
-				{point.percentage:.1f} %' 'showInLegend' => true ] ], 'htmlOptions'
-				=> [ 'style' => 'min-width: 100%; height: 400px; margin: 0 auto' ],
-				'series' => [ [ 'name' => 'Total Count', 'colorByPoint' => true,
+                // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
+                'showInLegend' => true
+            ]
+        ],
+        'htmlOptions' => [
+            'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
+        ],
+        'series' => [
+            [
+                'name' => 'Total Count',
+                'colorByPoint' => true,
 
-				'data' => [ [ 'name' => 'Employees', 'color' => '#0096ff', 'y' =>
-				$data, 'selected' => true ] ] ] ] ] ]); ?>
+                'data' => [
+                    [
+                        'name' => 'Employees',
+                        'color' => '#0096ff',
+                        'y' => $data,
+                        'selected' => true
+                    ]
+                ]
+            ]
+        ]
+    ]
+]);
+?>
 
 			</div>
 		</div>
@@ -135,17 +155,16 @@ echo Highcharts::widget([
 	<div class="panel">
 		<div class="panel-body">
 <?php
-    $searchModel = new Post();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-    // $dataProvider->pagination->pageSize = 5;
+$searchModel = new Proposal();
+$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+// $dataProvider->pagination->pageSize = 5;
 
-    
-    echo $this->render('/post/_grid', [
-        'dataProvider' => $dataProvider,
-        'searchModel' => $searchModel
-    ]);
-    
-    ?>
+echo $this->render('/proposal/_grid', [
+    'dataProvider' => $dataProvider,
+    'searchModel' => $searchModel
+]);
+
+?>
 
 
 

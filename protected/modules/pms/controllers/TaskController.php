@@ -147,19 +147,7 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            $sub = 'New Task:' . $model;
-            $content = 'A New Task has been assigned to you';
-            $model->project->sendMailToTeam($sub, $content, $model, 'taskstatus');
-            /*
-             * if (! empty($model->assign_to_id)) {
-             * Notification::create([
-             * 'to_user_id' => $model->assign_to_id,
-             * 'created_by_id' => $model->project->created_by_id,
-             * 'model' => $model,
-             * 'title' => 'A Task [ ' . $model->title . ' ] is Assigned to you'
-             * ]);
-             * }
-             */
+       
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();

@@ -9,6 +9,8 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use miloschuman\highcharts\Highmaps;
+use yii\web\JsExpression;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -27,7 +29,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/client/index'
             ]),
-            
+
             'data' => Client::find()->count(),
             'header' => Client::label(2)
         ],
@@ -35,7 +37,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/project/index'
             ]),
-            
+
             'data' => Project::find()->count(),
             'header' => Project::label(2)
         ],
@@ -43,7 +45,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/task/index'
             ]),
-            
+
             'data' => Task::find()->count(),
             'header' => Task::label(2)
         ]
@@ -69,6 +71,7 @@ echo TDashBox::widget([
 			<div class="panel-heading">
 				<span class="tools pull-right"> </span>
 			</div>
+			<div class="col-md-6">
 <?php
 $data = Project::monthly();
 echo Highcharts::widget([
@@ -76,7 +79,7 @@ echo Highcharts::widget([
         'credits' => array(
             'enabled' => false
         ),
-        
+
         'title' => [
             'text' => 'Monthly '
         ],
@@ -96,12 +99,62 @@ echo Highcharts::widget([
                 'name' => 'Projects',
                 'data' => array_values($data)
             ]
-        
         ]
     ]
 ]);
 ?>
-	
+	</div>
+			<div class="col-md-6">
+<?php
+
+// To use Highcharts Map Collection, we must register those files separately.
+// The 'depends' option ensures that the main Highmaps script gets loaded first.
+$this->registerJsFile('http://code.highcharts.com/mapdata/custom/world.js', [
+    'depends' => 'miloschuman\highcharts\HighchartsAsset'
+]);
+
+echo Highmaps::widget([
+    'options' => [
+        'title' => [
+            'text' => 'Highmaps basic demo'
+        ],
+        'chart' => [
+            'map' => 'custom/world'
+        ],
+        'mapNavigation' => [
+            'enabled' => true,
+            'buttonOptions' => [
+                'verticalAlign' => 'bottom'
+            ]
+        ],
+        'colorAxis' => [
+            'min' => 0
+        ],
+        'series' => [
+            [
+                'data' => [
+                    [
+                        'India',
+                        10
+                    ],
+                ],
+                'joinBy'=> ['name', 'code3'],
+                'name' => 'Random data',
+                'states' => [
+                    'hover' => [
+                        'color' => '#BADA55'
+                    ]
+                ],
+                'dataLabels' => [
+                    'enabled' => true,
+                    'format' => '{point.name}'
+                ]
+            ]
+        ]
+    ]
+]);
+?>
+	</div>
 		</div>
 
 	</div>

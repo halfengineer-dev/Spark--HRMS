@@ -4,7 +4,6 @@
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 use app\components\TDashBox;
-use app\modules\employee\models\Profile;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\Income;
 use app\modules\finance\models\Projection;
@@ -103,12 +102,12 @@ echo TDashBox::widget([
                 [
                     'name' => 'Projection Expense',
                     'data' => array_values($projection_expense),
-                    'dashStyle' => 'ShortDot'
+                    'dashStyle' => 'Dot'
                 ],
                 [
                     'name' => 'Projection Income',
                     'data' => array_values($projection_income),
-                    'dashStyle' => 'ShortDot'
+                    'dashStyle' => 'Dot'
                 ]
             ]
         ]

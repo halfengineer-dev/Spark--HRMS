@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
@@ -13,15 +12,14 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'request-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+         'layout' => 'horizontal',
+        'id' => 'request-form'
+    ]);
+
+    echo $form->errorSummary($model);
+    ?>
 
 
 
@@ -34,7 +32,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
+		 <?php echo  $form->field($model, 'description')->textarea(['rows' => 6]);  ?>
 	 		
 
 
@@ -42,7 +40,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo  $form->field($model, 'build_access')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'build_access')->textarea(['rows' => 6]); ?>
+		 <?php echo  $form->field($model, 'build_access')->textarea(['rows' => 6]); ?>
 	 		
 
 
@@ -76,54 +74,51 @@ echo $form->errorSummary($model);
 		 <?php echo $form->field($model, 'progress_id')->dropDownList($model->getProgressOptions(), ['prompt' => '']) ?>
 	 		
 
+		 <?php
 
-		 <?php /*echo $form->field($model, 'check_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+		 <?php
+
+echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
-	 		
-
-
-		 <?php echo  $form->field($model, 'result')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'result')->textarea(['rows' => 6]); ?>
+		 <?php echo  $form->field($model, 'result')->textarea(['rows' => 6]); ?>
 	 		
 
 
 		 <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
 	 			</div>
 
-	
 
 
-	   <div class="form-group">
+
+	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'request-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

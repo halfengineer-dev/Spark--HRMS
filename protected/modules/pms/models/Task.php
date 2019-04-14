@@ -80,7 +80,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Task-' . $this->id . ':' . $this->title;
+        return 'TS-' . $this->id . ':' . $this->title;
     }
 
     public static function getProjectOptions()
@@ -166,8 +166,9 @@ class Task extends \app\components\TActiveRecord
 
     public function getPlatform()
     {
-        $list = self::getPlatformOptions();
-        return isset($list[$this->platform_id]) ? $list[$this->platform_id] : 'Not Defined';;
+        return $this->hasOne(Platform::className(), [
+            'id' => 'platform_id'
+        ]);
     }
 
     public function getTestRequest()
@@ -637,7 +638,7 @@ class Task extends \app\components\TActiveRecord
                 case self::STATE_ASSIGNED:
                     $sub = 'New Task Assigned : ' . $this->id . $this->title;
                     $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
-                    $this->assign->assignTaskMail($sub);
+                    $this->assignTo->assignTaskMail($sub);
                     $this->project->sendMailToTeam($sub, $content);
                     break;
                 case self::STATE_INPROGRESS:
@@ -792,23 +793,11 @@ class Task extends \app\components\TActiveRecord
         }
         return $json;
     }
-
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/pms/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/pms/' . parent::getControllerID();
     }
+ 
 
     public static function addTestData($count = 1)
     {
@@ -861,7 +850,7 @@ class Task extends \app\components\TActiveRecord
             'not in',
             'state_id',
             [
-                Task::STATE_CLOSED,
+                self::STATE_CLOSED,
                 self::STATE_FIXED
             ]
         ])->andWhere([

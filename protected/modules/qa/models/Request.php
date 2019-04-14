@@ -33,79 +33,77 @@
  */
 namespace app\modules\qa\models;
 
+use app\models\File;
 use app\models\User;
+use app\modules\pms\models\Platform;
+use app\modules\pms\models\Project;
 use Yii;
+use yii\helpers\ArrayHelper;
+use Codeception\Lib\Notification;
 
 class Request extends \app\components\TActiveRecord
 {
 
     public function __toString()
     {
-        return (string) $this->title;
+        return 'TR-' . $this->id . ':' . $this->title;
     }
 
     public static function getPlatformOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
     }
 
     public function getPlatform()
     {
-        $list = self::getPlatformOptions();
-        return isset($list[$this->platform_id]) ? $list[$this->platform_id] : 'Not Defined';
+        return $this->hasOne(Platform::className(), [
+            'id' => 'platform_id'
+        ]);
     }
 
     public static function getTestPlanOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( TestPlan::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(TestPlan::findActive()->all(), 'id', 'title');
     }
 
     public static function getProjectOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return self::listData(Project::findActive()->all());
     }
 
     public function getProject()
     {
-        $list = self::getProjectOptions();
-        return isset($list[$this->project_id]) ? $list[$this->project_id] : 'Not Defined';
+        return $this->hasOne(Project::className(), [
+            'id' => 'project_id'
+        ]);
     }
 
     public static function getTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_REJECTED = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_ASSIGNED = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_INPROGRESS = 2;
+
+    const STATE_INREVIEW = 3;
+
+    const STATE_CLOSED = 4;
+
+    const STATE_HOLD = 5;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_REJECTED => "New",
+            self::STATE_ASSIGNED => "Assigned",
+            self::STATE_INPROGRESS => "InProgress",
+            self::STATE_INREVIEW => "InReview",
+            self::STATE_CLOSED => "Closed",
+            self::STATE_HOLD => "Hold"
         ];
     }
 
@@ -118,9 +116,12 @@ class Request extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_REJECTED => "default",
+            self::STATE_ASSIGNED => "info",
+            self::STATE_INPROGRESS => "primary",
+            self::STATE_INREVIEW => "success",
+            self::STATE_CLOSED => "danger",
+            self::STATE_HOLD => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -129,19 +130,40 @@ class Request extends \app\components\TActiveRecord
 
     public static function getActionOptions()
     {
+        if (User::isAdmin()) {
+            return [
+                self::STATE_REJECTED => "Reject",
+                self::STATE_ASSIGNED => "Assign",
+                self::STATE_INPROGRESS => "InProgress",
+                self::STATE_INREVIEW => "InReview",
+                self::STATE_CLOSED => "Close",
+                self::STATE_HOLD => "Hold"
+            ];
+        }
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_REJECTED => "Reject",
+            self::STATE_ASSIGNED => "Assign",
+            self::STATE_INPROGRESS => "InProgress",
+            self::STATE_INREVIEW => "InReview",
+            self::STATE_HOLD => "Hold"
         ];
     }
+
+    const PRIORITY_MEDIUM = 0;
+
+    const PRIORITY_LOW = 1;
+
+    const PRIORITY_HIGH = 2;
+
+    const PRIORITY_CRITICAL = 3;
 
     public static function getPriorityOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::PRIORITY_MEDIUM => "Medium",
+            self::PRIORITY_LOW => "Low",
+            self::PRIORITY_HIGH => "High",
+            self::PRIORITY_CRITICAL => "Critical"
         ];
     }
 
@@ -168,17 +190,14 @@ class Request extends \app\components\TActiveRecord
 
     public static function getAssignToOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return self::listData(User::findActive()->all());
     }
 
     public function getAssignTo()
     {
-        $list = self::getAssignToOptions();
-        return isset($list[$this->assign_to_id]) ? $list[$this->assign_to_id] : 'Not Defined';
+        return $this->hasOne(User::className(), [
+            'id' => 'assign_to_id'
+        ]);
     }
 
     public function beforeValidate()
@@ -269,6 +288,14 @@ class Request extends \app\components\TActiveRecord
                     'update_time'
                 ],
                 'safe'
+            ],
+            [
+                'end_date',
+                'compare',
+                'compareAttribute' => 'start_date',
+                'operator' => '>=',
+                'message' => "End date can not be less than Start date.",
+                'type' => 'date'
             ],
             [
                 [
@@ -371,6 +398,15 @@ class Request extends \app\components\TActiveRecord
         ];
     }
 
+    public function getFiles()
+    {
+        return $this->hasMany(File::className(), [
+            'model_id' => 'id'
+        ])->andWhere([
+            'model_type' => self::className()
+        ]);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -407,7 +443,7 @@ class Request extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -419,6 +455,11 @@ class Request extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
+        $relations['assign_to_id'] = [
+            'assignTo',
+            'User',
+            'id'
+        ];
         $relations['created_by_id'] = [
             'createdBy',
             'User',
@@ -432,6 +473,11 @@ class Request extends \app\components\TActiveRecord
         $relations['type_id'] = [
             'type',
             'Type',
+            'id'
+        ];
+        $relations['project_id'] = [
+            'project',
+            'Project',
             'id'
         ];
         return $relations;
@@ -451,9 +497,93 @@ class Request extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
-        
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_REJECTED:
+                    if ($old_state == self::STATE_CLOSED) {
+                        return false;
+                    }
+                    break;
+                case self::STATE_ASSIGNED:
+                    $this->conclusion = null;
+                    if ($old_state == self::STATE_CLOSED)
+                        return false;
+                    break;
+                case self::STATE_INPROGRESS:
+                    $this->start_date = date("Y-m-d H:i:s");
+                    break;
+                case self::STATE_INREVIEW:
+                    if (! $this->isAllowed())
+                        return false;
+
+                    $this->end_date = date('Y-m-d H:i:s');
+                    break;
+
+                case self::STATE_HOLD:
+                    $this->start_date = date("Y-m-d H:i:s");
+                    break;
+                case self::STATE_CLOSED:
+                    // $this->end_date = date("Y-m-d H:i:s");
+                    break;
+            }
+        }
+
         return true;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            $sub = $this->getSubject();
+            $content = $this->getContent($old_state);
+            switch ($this->state_id) {
+                case self::STATE_REJECTED:
+                    break;
+                case self::STATE_ASSIGNED:
+                    $sub = 'New Task Assigned : ' . $this->id . $this->title;
+                    $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
+                    $this->assignTo->assignTaskMail($sub);
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_INPROGRESS:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_INREVIEW:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_HOLD:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+                case self::STATE_CLOSED:
+                    $this->project->sendMailToTeam($sub, $content);
+                    break;
+            }
+            $to = $this->project->created_by_id;
+            if (\Yii::$app->user->id == $this->project->created_by_id) {
+                $to = $this->assign_to_id;
+            }
+            Notification::create([
+                'to_user_id' => $to,
+                'created_by_id' => \Yii::$app->user->id,
+                'model' => $this,
+                'title' => 'Task [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
+            ]);
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function getSubject()
+    {
+        $subject = '[' . $this . ']' . $this->title . ' State Changed to ' . $this->getState();
+        return $subject;
+    }
+
+    public function getContent($old_state)
+    {
+        $msg = 'Test: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        return $msg;
     }
 
     public function asJson($with_relations = false)
@@ -481,7 +611,7 @@ class Request extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -493,7 +623,7 @@ class Request extends \app\components\TActiveRecord
             }
             // testPlan
             $list = $this->testPlan;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -505,7 +635,7 @@ class Request extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -519,21 +649,9 @@ class Request extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/qa/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/qa/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -542,7 +660,7 @@ class Request extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->description = $faker->text;
             $model->build_path = $faker->text(10);
