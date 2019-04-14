@@ -50,7 +50,7 @@ use yii\widgets\Pjax;
             /* 'tos',*/
            // 'role_id',
         		
-        		[
+        	[
                 'attribute' => 'role_id',
                 'filter' => $searchModel->getRoleOptions(),
                 'format' => 'raw',

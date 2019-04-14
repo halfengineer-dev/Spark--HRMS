@@ -11,7 +11,7 @@ use yii\widgets\Pjax;
 ?>
 <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'user-pjax-grid']); ?>
     <?php
-    
+
     echo TGridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -20,7 +20,7 @@ use yii\widgets\Pjax;
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
             'id',
             'full_name',
             'email:email',
@@ -39,7 +39,14 @@ use yii\widgets\Pjax;
             /* ['attribute' => 'profile_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->profile_file);  },],*/
             /* 'tos',*/
-            'role_id',
+            [
+                'attribute' => 'role_id',
+                'filter' => $searchModel->getRoleOptions(),
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('role_id');
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

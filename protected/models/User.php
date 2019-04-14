@@ -65,7 +65,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     const STATE_BANNED = 2;
 
-    const STATE_DELETED = 4;
+    const STATE_DELETED = 3;
 
     const MALE = 0;
 
@@ -136,8 +136,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getRole()
     {
-        return $this->hasMany(UserRole::className(), [
-            'role_id' => 'id'
+        return $this->hasOne(UserRole::className(), [
+            'id' => 'role_id'
         ]);
     }
 
@@ -148,8 +148,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getDepartment()
     {
-        return $this->hasMany(Department::className(), [
-            'type_id' => 'id'
+        return $this->hasOne(Department::className(), [
+            'id' => 'type_id'
         ]);
     }
 
@@ -161,7 +161,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             if (! isset($this->updated_on))
                 $this->updated_on = date('Y-m-d H:i:s');
             if (! isset($this->created_by_id))
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = User::getCurrentUser();
         } else {
             $this->updated_on = date('Y-m-d H:i:s');
         }
@@ -239,12 +239,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getDepartments()
-    {
-        return $this->hasMany(Department::className(), [
-            'manager_id' => 'id'
-        ]);
-    }
 
     public function getProjects()
     {
@@ -945,17 +939,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $departmentArray = [];
         $departmentModel = ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
-        
+
         // get unique array
-        
+
         $departmentModel = array_unique($departmentModel);
-        
+
         if (! empty($departmentModel)) {
             foreach ($departmentModel as $key => $department) {
                 $userCount = User::find()->where([
                     'type_id' => $key
                 ])->count();
-                
+
                 $departmentArray[$department] = [
                     'name' => $department,
                     // 'color' => '#0096ff',
@@ -964,10 +958,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 ];
             }
         }
-        
+
         // for change keys
         sort($departmentArray);
-        
+
         return $departmentArray;
     }
 }

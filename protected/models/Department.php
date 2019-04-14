@@ -162,6 +162,13 @@ class Department extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'title',
+                    'email'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'email'
                 ],
                 'email'

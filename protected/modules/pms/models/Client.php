@@ -37,7 +37,12 @@ class Client extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->name;
+        $name = $this->name;
+        if (! empty($this->name)) 
+        {
+            $name .= '[' . $this->company_name . ']';
+        }
+        return $name;
     }
 
     const STATE_INACTIVE = 0;
@@ -302,7 +307,7 @@ class Client extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Agreements'] = [
             'agreements',
             'Agreement',
@@ -358,7 +363,7 @@ class Client extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -381,7 +386,7 @@ class Client extends \app\components\TActiveRecord
         if ($with_relations) {
             // agreements
             $list = $this->agreements;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -393,7 +398,7 @@ class Client extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -405,7 +410,7 @@ class Client extends \app\components\TActiveRecord
             }
             // invoices
             $list = $this->invoices;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -417,7 +422,7 @@ class Client extends \app\components\TActiveRecord
             }
             // projects
             $list = $this->projects;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -455,7 +460,7 @@ class Client extends \app\components\TActiveRecord
         $companies = array_keys(self::getCompanyOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->name = $faker->text(10);
             $model->email = $faker->email;
             $model->phone = $faker->phoneNumber;
@@ -464,11 +469,10 @@ class Client extends \app\components\TActiveRecord
             $model->skype_id = $faker->companyEmail;
             $model->address = $faker->address;
             $model->country = $faker->country;
-            $model->state_id = $states[rand(0, count($states)- 1)];
-            $model->company_id = $companies[rand(0, count($companies)- 1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->company_id = $companies[rand(0, count($companies) - 1)];
             $model->created_by_id = User::getCurrentUser();
             $model->save();
         }
     }
-   
 }
