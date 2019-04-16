@@ -18,6 +18,12 @@ use yii\console\Controller;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use app\modules\pms\models\Client;
+use app\modules\pms\models\Milestone;
+use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Team;
+use app\modules\qa\models\Request;
+use app\modules\pms\models\ProjectPlatform;
+use app\modules\employee\models\WorkHistory;
 define('SERVER_URL', 'http://localhost/promis.one');
 
 class MigrateDataController extends Controller
@@ -55,9 +61,11 @@ class MigrateDataController extends Controller
                 continue;
             }
             echo "Loaded :" . $detail['title'] . PHP_EOL;
-            if ($detail['state_id'] > Project::STATE_CLOSED) {
-                continue;
-            }
+            /*
+             * if ($detail['state_id'] > Project::STATE_CLOSED) {
+             * continue;
+             * }
+             */
             // VarDumper::dump ( $detail );
 
             $project = new Project();
@@ -92,6 +100,7 @@ class MigrateDataController extends Controller
 
                 $client = $detail['client'];
                 echo "Loading Client: " . $client['name'] . PHP_EOL;
+                VarDumper::dump($client);
                 $c = Client::findOne($client['id']);
                 if ($c == null) {
                     $model = new Client();
@@ -99,13 +108,13 @@ class MigrateDataController extends Controller
                     $model->setAttributes($client);
                     $model->email = $client['contact_email'];
                     $model->phone = $client['contact_phone'];
-                    //$model->country = $client['country'];
+                    // $model->country = $client['country'];
                     $model->created_on = $client['create_time'];
-                    $model->created_by_id = $client['create_user_id'];
+                    $model->created_by_id = User::getCurrentUser();
                     // $model->manager_id = $client['manager_id'];
                     echo "Saving Client: " . $model . PHP_EOL;
                     if (! $model->save()) {
-                        VarDumper::dump($model->errors);
+                        VarDumper::dump($model);
                     }
                 }
             }
@@ -166,6 +175,7 @@ class MigrateDataController extends Controller
                         }
                     }
                 }
+
                 if (! empty($detail['tasks'])) {
                     foreach ($detail['tasks'] as $task) {
 
@@ -182,7 +192,115 @@ class MigrateDataController extends Controller
 
                         echo "Saving Task :" . $model . PHP_EOL;
                         if (! $model->save()) {
-                            VarDumper::dump($model->errors);
+                            VarDumper::dump($model);
+                            // return false;
+                        }
+                    }
+                }
+                if (! empty($detail['projectMilestones'])) {
+                    foreach ($detail['projectMilestones'] as $milestone) {
+
+                        echo "Reading Task :" . $milestone['title'] . PHP_EOL;
+                        $model = new Milestone();
+                        $model->loadDefaultValues();
+                        $model->setAttributes($milestone);
+
+                        $model->created_on = $milestone['create_time'];
+                        $model->created_by_id = $milestone['create_user_id'];
+
+                        echo "Saving Task :" . $milestone['title'] . PHP_EOL;
+                        if (! $model->save()) {
+                            VarDumper::dump($model);
+                            // return false;
+                        }
+                    }
+                }
+                if (! empty($detail['projectInvoices'])) {
+                    foreach ($detail['projectInvoices'] as $invoice) {
+                        
+                        echo "Reading Task :" . $invoice['title'] . PHP_EOL;
+                        $model = new Invoice();
+                        $model->loadDefaultValues();
+                        $model->setAttributes($milestone);
+                        
+                        $model->created_on = $invoice['create_time'];
+                        $model->created_by_id = $invoice['create_user_id'];
+                        
+                        echo "Saving Task :" . $invoice['title'] . PHP_EOL;
+                        if (! $model->save()) {
+                            VarDumper::dump($model);
+                            // return false;
+                        }
+                    }
+                }
+                if (! empty($detail['team'])) {
+                    foreach ($detail['team'] as $team) {
+                        
+                        echo "Reading Task :" . $team['user_id'] . PHP_EOL;
+                        $model = new Team();
+                        $model->loadDefaultValues();
+                        $model->setAttributes($team);
+                        
+                        $model->created_on = $team['create_time'];
+                        $model->created_by_id = $team['create_user_id'];
+                        
+                        echo "Saving Task :" . $team['user_id'] . PHP_EOL;
+                        if (! $model->save()) {
+                            VarDumper::dump($model);
+                            // return false;
+                        }
+                    }
+                }
+                if (! empty($detail['testRequests'])) {
+                    foreach ($detail['testRequests'] as $request) {
+                        
+                        echo "Reading Task :" . $request['title'] . PHP_EOL;
+                        $model = new Request();
+                        $model->loadDefaultValues();
+                        $model->setAttributes($request);
+                        
+                        $model->created_on = $request['create_time'];
+                        $model->created_by_id = $request['create_user_id'];
+                        
+                        echo "Saving Task :" . $request['title'] . PHP_EOL;
+                        if (! $model->save()) {
+                            VarDumper::dump($model);
+                            // return false;
+                        }
+                    }
+                }
+                if (! empty($detail['platforms'])) {
+                    foreach ($detail['platforms'] as $platform) {
+                        
+                        echo "Reading Task :" . $platform['title'] . PHP_EOL;
+                        $model = new ProjectPlatform();
+                        $model->loadDefaultValues();
+                        $model->setAttributes($platform);
+                        
+                        $model->created_on = $platform['create_time'];
+                        $model->created_by_id = $platform['create_user_id'];
+                        
+                        echo "Saving Task :" . $platform['title'] . PHP_EOL;
+                        if (! $model->save()) {
+                            VarDumper::dump($model);
+                            // return false;
+                        }
+                    }
+                }
+                if (! empty($detail['platforms'])) {
+                    foreach ($detail['platforms'] as $platform) {
+                        
+                        echo "Reading Task :" . $platform['title'] . PHP_EOL;
+                        $model = new ProjectPlatform();
+                        $model->loadDefaultValues();
+                        $model->setAttributes($platform);
+                        
+                        $model->created_on = $platform['create_time'];
+                        $model->created_by_id = $platform['create_user_id'];
+                        
+                        echo "Saving Task :" . $platform['title'] . PHP_EOL;
+                        if (! $model->save()) {
+                            VarDumper::dump($model);
                             // return false;
                         }
                     }
@@ -225,7 +343,7 @@ class MigrateDataController extends Controller
                 'id' => $data['id']
             ])->one();
 
-            if ($user != null || $data['state_id'] != User::STATE_ACTIVE) {
+            if ($user != null /* || $data['state_id'] != User::STATE_ACTIVE */) {
                 continue;
             }
             echo "Loading User: " . $data['id'] . PHP_EOL;
@@ -344,28 +462,44 @@ class MigrateDataController extends Controller
                         }
                     }
                 }
-                if (! empty($data['tasks'])) {
-                    foreach ($data['tasks'] as $task) {
+                if (! empty($data['profileWorkHistories'])) {
+                    foreach ($data['profileWorkHistories'] as $work) {
 
-                        if ($task['state_id'] == Task::STATE_CLOSED) {
-                            continue;
-                        }
-                        echo "Reading Task :" . $model . PHP_EOL;
-                        $model = new Task();
+                       
+                        echo "Reading Task :" . $work['company_name'] . PHP_EOL;
+                        $model = new WorkHistory();
                         $model->loadDefaultValues();
-                        $model->setAttributes($task);
+                        $model->setAttributes($work);
 
-                        $model->created_on = $task['create_time'];
-                        $model->created_by_id = $task['create_user_id'];
+                        $model->created_on = $work['create_time'];
+                        $model->created_by_id = $work['create_user_id'];
 
-                        echo "Saving Task :" . $model . PHP_EOL;
+                        echo "Saving Task :" . $work['company_name'] . PHP_EOL;
                         if (! $model->save()) {
                             VarDumper::dump($model->errors);
                             // return false;
                         }
                     }
                 }
-
+                if (! empty($data['salaries'])) {
+                    foreach ($data['salaries'] as $salary) {
+                        
+                        
+                        echo "Reading Task :" . $salary['salary_package'] . PHP_EOL;
+                        $model = new Sa();
+                        $model->loadDefaultValues();
+                        $model->setAttributes($salary);
+                        
+                        $model->created_on = $salary['create_time'];
+                        $model->created_by_id = $salary['create_user_id'];
+                        
+                        echo "Saving Task :" . $salary['salary_package'] . PHP_EOL;
+                        if (! $model->save()) {
+                            VarDumper::dump($model->errors);
+                            // return false;
+                        }
+                    }
+                }
                 $transaction->commit();
             } catch (\Exception $e) {
                 $transaction->rollBack();
