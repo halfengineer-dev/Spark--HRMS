@@ -52,34 +52,7 @@ class Feed extends \app\components\TActiveRecord
 
     const TYPE_ADMIN = 6;
 
-    /*
-     * public static function getStatusOptions($id = null) {
-     * $list = array (
-     * "Draft",
-     * "Published",
-     * "Archive"
-     * );
-     * if ($id == null)
-     * return $list;
-     * if (is_numeric ( $id ))
-     * return $list [$id];
-     * return $id;
-     * }
-     */
-    /*
-     * public static function getTypeOptions($id = null) {
-     * $list = array (
-     * "TYPE1",
-     * "TYPE2",
-     * "TYPE3"
-     * );
-     * if ($id == null)
-     * return $list;
-     * if (is_numeric ( $id ))
-     * return $list [$id];
-     * return $id;
-     * }
-     */
+
     public static function getTypeOptions()
     {
         return [
@@ -198,7 +171,7 @@ class Feed extends \app\components\TActiveRecord
                     'created_by_id' => 'id'
                 ]
             ],
-            [
+           /*  [
                 [
                     'project_id'
                 ],
@@ -208,7 +181,7 @@ class Feed extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'project_id' => 'id'
                 ]
-            ],
+            ], */
             [
                 [
                     'model_type'
@@ -222,13 +195,13 @@ class Feed extends \app\components\TActiveRecord
                 'in',
                 'range' => array_keys(self::getStateOptions())
             ],
-            [
+            /* [
                 [
                     'type_id'
                 ],
                 'in',
                 'range' => array_keys(self::getTypeOptions())
-            ]
+            ] */
         ];
     }
 

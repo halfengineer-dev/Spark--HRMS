@@ -20,10 +20,14 @@ use yii\helpers\VarDumper;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Platform;
 use app\modules\pms\models\Team;
 use app\modules\qa\models\Request;
 use app\modules\pms\models\ProjectPlatform;
 use app\modules\employee\models\WorkHistory;
+use app\models\Feed;
+use app\modules\employee\models\Designation;
+use app\modules\employee\models\Package;
 define('SERVER_URL', 'http://localhost/promis.one');
 
 class MigrateDataController extends Controller
@@ -31,22 +35,183 @@ class MigrateDataController extends Controller
 
     const MAX = 1200;
 
+    public function actionIndex()
+    {
+        $this->actionUsers();
+        $this->actionDepartment();
+        $this->actionCompany();
+        $this->actionDesignation();
+        $this->actionProjects();
+    }
+
+    public function actionDepartment()
+    {
+        echo __FUNCTION__ . ":Loading :" . __FUNCTION__ . PHP_EOL;
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/departments");
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        foreach ($data['list'] as $detail) {
+            $department = Department::find()->where([
+                'id' => $detail['id']
+            ])->one();
+
+            if ($department != null) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+ 
+            $department = new Department();
+            $department->loadDefaultValues();
+            $department->setAttributes($detail);
+            $department->id = $detail['id'];
+            $department->manager_id = $detail['manager_id'];
+            $department->created_on = $detail['create_time'];
+            // $department->created_by_id = $detail['create_user_id'];
+            $transaction = \Yii::$app->db->beginTransaction();
+
+            try {
+                echo __FUNCTION__ . ":Saving : " . $department . PHP_EOL;
+                if (! $department->save()) {
+                    VarDumper::dump($department->errors);
+                    continue;
+                }
+                echo __FUNCTION__ . ":Saved Project: " . $department . PHP_EOL;
+                if (! empty($detail['files'])) {
+                    $this->saveFiles($detail['files'], $department);
+                }
+                if (! empty($detail['comments'])) {
+                    $this->saveComments($detail['comments'], $department);
+                }
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $department);
+                }
+
+                $transaction->commit();
+            } catch (\Exception $e) {
+                $transaction->rollBack();
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+                // return false;
+            }
+        }
+    }
+
+    public function actionCompany()
+    {
+        echo __FUNCTION__ . ":Loading :" . __FUNCTION__ . PHP_EOL;
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/company");
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        foreach ($data['list'] as $detail) {
+            $company = Company::find()->where([
+                'id' => $detail['id']
+            ])->one();
+
+            if ($company != null) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+
+            $company = new Company();
+            $company->loadDefaultValues();
+            $company->setAttributes($detail);
+            $company->id = $detail['id'];
+            $company->created_on = $detail['create_time'];
+            $company->created_by_id = $detail['create_user_id'];
+            $transaction = \Yii::$app->db->beginTransaction();
+
+            try {
+                echo __FUNCTION__ . ":Saving : " . $company . PHP_EOL;
+                if (! $company->save()) {
+                    VarDumper::dump($company->errors);
+                    continue;
+                }
+                echo __FUNCTION__ . ":Saved : " . $company . PHP_EOL;
+                if (! empty($detail['files'])) {
+                    $this->saveFiles($detail['files'], $company);
+                }
+                if (! empty($detail['comments'])) {
+                    $this->saveComments($detail['comments'], $company);
+                }
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $company);
+                }
+
+                $transaction->commit();
+            } catch (\Exception $e) {
+                $transaction->rollBack();
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+                // return false;
+            }
+        }
+    }
+
+    public function actionDesignation()
+    {
+        echo __FUNCTION__ . ":Loading :" . __FUNCTION__ . PHP_EOL;
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/designations");
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        foreach ($data['list'] as $detail) {
+            $designation = Designation::find()->where([
+                'id' => $detail['id']
+            ])->one();
+
+            if ($designation != null) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+
+            $designation = new Designation();
+            $designation->loadDefaultValues();
+            $designation->setAttributes($detail);
+            $designation->id = $detail['id'];
+            $designation->created_on = $detail['create_time'];
+            $designation->created_by_id = $detail['create_user_id'];
+            $transaction = \Yii::$app->db->beginTransaction();
+
+            try {
+                echo __FUNCTION__ . ":Saving : " . $designation . PHP_EOL;
+                if (! $designation->save()) {
+                    VarDumper::dump($designation->errors);
+                    continue;
+                }
+                echo __FUNCTION__ . ":Saved Project: " . $designation . PHP_EOL;
+ 
+                if (! empty($detail['files'])) {
+                    $this->saveFiles($detail['files'], $designation);
+                }
+                if (! empty($detail['comments'])) {
+                    $this->saveComments($detail['comments'], $designation);
+                }
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $designation);
+                }
+
+                $transaction->commit();
+            } catch (\Exception $e) {
+                $transaction->rollBack();
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+                // return false;
+            }
+        }
+    }
+
     public function actionProjects()
     {
-        $last = Project::find()->select([
-            'id'
-        ])
-            ->orderBy([
-            'id' => SORT_DESC
-        ])
-            ->scalar();
         $i = 0;
-        if ($last != null)
-            $i = (int) $last;
 
         while ($i < self::MAX) {
             $i ++;
-            echo "Loading :" . $i . PHP_EOL;
+            echo __FUNCTION__ . ":Loading :" . $i . PHP_EOL;
             $data_json = @file_get_contents(SERVER_URL . "/api/project/view/id/" . $i);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['detail'])) {
@@ -57,18 +222,16 @@ class MigrateDataController extends Controller
                 'id' => $detail['id']
             ])->one();
 
-            if ($project != null) {
-                continue;
+            if ($project == null) {
+                $project = new Project();
             }
-            echo "Loaded :" . $detail['title'] . PHP_EOL;
+            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
             /*
              * if ($detail['state_id'] > Project::STATE_CLOSED) {
              * continue;
              * }
              */
-            // VarDumper::dump ( $detail );
 
-            $project = new Project();
             $project->loadDefaultValues();
             $project->setAttributes($detail);
             $project->id = $detail['id'];
@@ -79,231 +242,46 @@ class MigrateDataController extends Controller
             $transaction = \Yii::$app->db->beginTransaction();
 
             if (! empty($detail['company'])) {
-                $company = $detail['company'];
-                echo "Loading company: " . $company['title'] . PHP_EOL;
-                $c = Company::findOne($company['id']);
-                if ($c == null) {
-                    $model = new Company();
-                    $model->loadDefaultValues();
-                    $model->setAttributes($company);
-                    $model->title = $company['name'];
-                    $model->legal_name = $company['name'];
-                    $model->created_on = $company['create_time'];
-                    $model->created_by_id = $company['create_user_id'];
-                    echo "Saving Company: " . $model . PHP_EOL;
-                    if (! $model->save()) {
-                        VarDumper::dump($model->errors);
-                    }
-                }
+                $this->saveCompany($detail['company']);
             }
             if (! empty($detail['client'])) {
-
-                $client = $detail['client'];
-                echo "Loading Client: " . $client['name'] . PHP_EOL;
-                VarDumper::dump($client);
-                $c = Client::findOne($client['id']);
-                if ($c == null) {
-                    $model = new Client();
-                    $model->loadDefaultValues();
-                    $model->setAttributes($client);
-                    $model->email = $client['contact_email'];
-                    $model->phone = $client['contact_phone'];
-                    // $model->country = $client['country'];
-                    $model->created_on = $client['create_time'];
-                    $model->created_by_id = User::getCurrentUser();
-                    // $model->manager_id = $client['manager_id'];
-                    echo "Saving Client: " . $model . PHP_EOL;
-                    if (! $model->save()) {
-                        VarDumper::dump($model);
-                    }
-                }
+                $this->saveClient($detail['client']);
             }
 
             try {
-                echo "Saving Project: " . $project . PHP_EOL;
+                echo __FUNCTION__ . ":Saving Project: " . $project . PHP_EOL;
                 if (! $project->save()) {
                     VarDumper::dump($project->errors);
                     continue;
                 }
-                echo "Saved Project: " . $project . PHP_EOL;
+                echo __FUNCTION__ . ":Saved Project: " . $project . PHP_EOL;
                 if (! empty($detail['files'])) {
-                    foreach ($detail['files'] as $file) {
-                        echo "Loading File: " . $file['name'] . PHP_EOL;
-                        $attachment = new File();
-                        $attachment->loadDefaultValues();
-                        $attachment->model_id = $project->id;
-                        $attachment->model_type = get_class($project);
-                        $attachment->type_id = 0;
-                        $attachment->created_on = $file['create_time'];
-
-                        $attachment->created_by_id = $file['create_user_id'];
-
-                        if ($project instanceof Project) {
-                            $attachment->project_id = $project->id;
-                            $attachment->type_id = 1;
-                        }
-
-                        $attachment->name = basename($file['name']);
-                        $filename = UPLOAD_PATH . StringHelper::basename($attachment->model_type) . '_' . $attachment->model_id . '_' . $attachment->name;
-                        if (file_exists($filename))
-                            unlink($filename);
-                        @file_put_contents($filename, file_get_contents($file['key']));
-                        $attachment->size = @filesize($filename);
-                        $attachment->key = basename($filename);
-                        echo "Saving File: " . $attachment->name . PHP_EOL;
-                        if (! $attachment->save()) {
-                            VarDumper::dump($attachment->errors);
-                            // return null;
-                        }
-                    }
+                    $this->saveFiles($detail['files'], $project);
                 }
                 if (! empty($detail['comments'])) {
-                    foreach ($detail['comments'] as $comment) {
-                        echo "Loading comment: " . $comment['comment'] . PHP_EOL;
-                        $model = new Comment();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($comment);
-                        $model->model_type = get_class($project);
-                        $model->model_id = $project->id;
-                        $model->comment = $comment['comment'];
-                        $model->created_on = $comment['create_time'];
-                        $model->created_by_id = $comment['create_user_id'];
-                        echo "Saving Comment :" . $model->comment . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model->errors);
-                            // return false;
-                        }
-                    }
+                    $this->saveComments($detail['comments'], $project);
                 }
-
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $project);
+                }
                 if (! empty($detail['tasks'])) {
-                    foreach ($detail['tasks'] as $task) {
-
-                        if ($task['state_id'] == Task::STATE_CLOSED) {
-                            continue;
-                        }
-                        echo "Reading Task :" . $model . PHP_EOL;
-                        $model = new Task();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($task);
-
-                        $model->created_on = $task['create_time'];
-                        $model->created_by_id = $task['create_user_id'];
-
-                        echo "Saving Task :" . $model . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model);
-                            // return false;
-                        }
-                    }
+                    $this->saveTasks($detail['tasks']);
                 }
                 if (! empty($detail['projectMilestones'])) {
-                    foreach ($detail['projectMilestones'] as $milestone) {
-
-                        echo "Reading Task :" . $milestone['title'] . PHP_EOL;
-                        $model = new Milestone();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($milestone);
-
-                        $model->created_on = $milestone['create_time'];
-                        $model->created_by_id = $milestone['create_user_id'];
-
-                        echo "Saving Task :" . $milestone['title'] . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model);
-                            // return false;
-                        }
-                    }
+                    $this->saveProjectMilestones($detail['projectMilestones']);
                 }
                 if (! empty($detail['projectInvoices'])) {
-                    foreach ($detail['projectInvoices'] as $invoice) {
-                        
-                        echo "Reading Task :" . $invoice['title'] . PHP_EOL;
-                        $model = new Invoice();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($milestone);
-                        
-                        $model->created_on = $invoice['create_time'];
-                        $model->created_by_id = $invoice['create_user_id'];
-                        
-                        echo "Saving Task :" . $invoice['title'] . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model);
-                            // return false;
-                        }
-                    }
+                    $this->saveProjectInvoices($detail['projectInvoices']);
                 }
                 if (! empty($detail['team'])) {
-                    foreach ($detail['team'] as $team) {
-                        
-                        echo "Reading Task :" . $team['user_id'] . PHP_EOL;
-                        $model = new Team();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($team);
-                        
-                        $model->created_on = $team['create_time'];
-                        $model->created_by_id = $team['create_user_id'];
-                        
-                        echo "Saving Task :" . $team['user_id'] . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model);
-                            // return false;
-                        }
-                    }
+                    $this->saveTeam($detail['team']);
                 }
                 if (! empty($detail['testRequests'])) {
-                    foreach ($detail['testRequests'] as $request) {
-                        
-                        echo "Reading Task :" . $request['title'] . PHP_EOL;
-                        $model = new Request();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($request);
-                        
-                        $model->created_on = $request['create_time'];
-                        $model->created_by_id = $request['create_user_id'];
-                        
-                        echo "Saving Task :" . $request['title'] . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model);
-                            // return false;
-                        }
-                    }
+                    $this->saveTestRequests($detail['testRequests']);
                 }
+
                 if (! empty($detail['platforms'])) {
-                    foreach ($detail['platforms'] as $platform) {
-                        
-                        echo "Reading Task :" . $platform['title'] . PHP_EOL;
-                        $model = new ProjectPlatform();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($platform);
-                        
-                        $model->created_on = $platform['create_time'];
-                        $model->created_by_id = $platform['create_user_id'];
-                        
-                        echo "Saving Task :" . $platform['title'] . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model);
-                            // return false;
-                        }
-                    }
-                }
-                if (! empty($detail['platforms'])) {
-                    foreach ($detail['platforms'] as $platform) {
-                        
-                        echo "Reading Task :" . $platform['title'] . PHP_EOL;
-                        $model = new ProjectPlatform();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($platform);
-                        
-                        $model->created_on = $platform['create_time'];
-                        $model->created_by_id = $platform['create_user_id'];
-                        
-                        echo "Saving Task :" . $platform['title'] . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model);
-                            // return false;
-                        }
-                    }
+                    $this->savePlatforms($detail['platforms']);
                 }
                 $transaction->commit();
             } catch (\Exception $e) {
@@ -315,23 +293,190 @@ class MigrateDataController extends Controller
         }
     }
 
+    /**
+     *
+     * @param
+     *            client
+     * @param
+     *            model
+     */
+    private function saveClient($client)
+    {
+        echo __FUNCTION__ . ":Loading Client: " . $client['name'] . PHP_EOL;
+        VarDumper::dump($client);
+        $c = Client::findOne($client['id']);
+        if ($c == null) {
+            $model = new Client();
+            $model->loadDefaultValues();
+            $model->setAttributes($client);
+            $model->email = $client['contact_email'];
+            $model->phone = $client['contact_phone'];
+            // $model->country = $client['country'];
+            $model->created_on = $client['create_time'];
+            $model->created_by_id = User::getCurrentUser();
+            // $model->manager_id = $client['manager_id'];
+            echo __FUNCTION__ . ":Saving Client: " . $model . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model);
+            }
+        }
+    }
+
+    private function saveTasks($tasks)
+    {
+        foreach ($tasks as $task) {
+
+            if ($task['state_id'] == Task::STATE_CLOSED) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Reading  :" . $task['id'] . PHP_EOL;
+            $model = Task::findOne($task['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Task();
+            $model->loadDefaultValues();
+            $model->setAttributes($task);
+
+            $model->created_on = $task['create_time'];
+            $model->created_by_id = $task['create_user_id'];
+
+            echo __FUNCTION__ . ":Saving Task :" . $model . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model);
+                // return false;
+            }
+        }
+    }
+
+    private function saveProjectMilestones($projectMilestones)
+    {
+        foreach ($projectMilestones as $milestone) {
+
+            echo __FUNCTION__ . ":Reading  :" . $milestone['title'] . PHP_EOL;
+            $model = Milestone::findOne($milestone['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Milestone();
+            $model->loadDefaultValues();
+            $model->setAttributes($milestone);
+
+            $model->created_on = $milestone['create_time'];
+            $model->created_by_id = $milestone['create_user_id'];
+
+            echo __FUNCTION__ . ":Saving  :" . $milestone['title'] . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model);
+                // return false;
+            }
+        }
+    }
+
+    private function saveProjectInvoices($projectInvoices)
+
+    {
+        foreach ($projectInvoices as $invoice) {
+
+            echo __FUNCTION__ . ":Reading  :" . $invoice['title'] . PHP_EOL;
+            $model = Invoice::findOne($invoice['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Invoice();
+            $model->loadDefaultValues();
+            $model->setAttributes($invoice);
+
+            $model->created_on = $invoice['create_time'];
+            $model->created_by_id = $invoice['create_user_id'];
+
+            echo __FUNCTION__ . ":Saving  :" . $invoice['title'] . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model);
+                // return false;
+            }
+        }
+    }
+
+    private function saveTeam($teams)
+    {
+        foreach ($teams as $team) {
+
+            echo __FUNCTION__ . ":Reading  :" . $team['user_id'] . PHP_EOL;
+            $model = Team::findOne($team['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Team();
+            $model->loadDefaultValues();
+            $model->setAttributes($team);
+
+            $model->created_on = $team['create_time'];
+            $model->created_by_id = $team['create_user_id'];
+
+            echo __FUNCTION__ . ":Saving  :" . $team['user_id'] . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model);
+                // return false;
+            }
+        }
+    }
+
+    private function saveTestRequests($testRequests)
+    {
+        foreach ($testRequests as $request) {
+
+            echo __FUNCTION__ . ":Reading  :" . $request['title'] . PHP_EOL;
+            $model = Request::findOne($request['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Request();
+            $model->loadDefaultValues();
+            $model->setAttributes($request);
+
+            $model->created_on = $request['create_time'];
+            $model->created_by_id = $request['create_user_id'];
+
+            echo __FUNCTION__ . ":Saving  :" . $request['title'] . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model);
+                // return false;
+            }
+        }
+    }
+
+    private function savePlatforms($platforms)
+    {
+        foreach ($platforms as $platform) {
+
+            echo __FUNCTION__ . ":Reading  :" . $platform['title'] . PHP_EOL;
+            $model = ProjectPlatform::findOne($platform['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new ProjectPlatform();
+            $model->loadDefaultValues();
+            $model->setAttributes($platform);
+
+            $model->created_on = $platform['create_time'];
+            $model->created_by_id = $platform['create_user_id'];
+
+            echo __FUNCTION__ . ":Saving Task :" . $platform['title'] . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model);
+                // return false;
+            }
+        }
+    }
+
     public function actionUsers()
     {
-        $last = User::find()->select([
-            'id'
-        ])
-            ->orderBy([
-            'id' => SORT_DESC
-        ])
-            ->scalar();
-
         $i = 0;
-        if ($last != null)
-            $i = (int) $last;
 
         while ($i < 700) {
             $i ++;
-            echo "Loading :" . $i . PHP_EOL;
+            echo __FUNCTION__ . ":Loading :" . $i . PHP_EOL;
             $data_json = @file_get_contents(SERVER_URL . "/api/user/view/id/" . $i);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['detail'])) {
@@ -343,17 +488,16 @@ class MigrateDataController extends Controller
                 'id' => $data['id']
             ])->one();
 
-            if ($user != null /* || $data['state_id'] != User::STATE_ACTIVE */) {
-                continue;
+            if ($user == null /* || $data['state_id'] != User::STATE_ACTIVE */) {
+                $user = new User();
             }
-            echo "Loading User: " . $data['id'] . PHP_EOL;
+            echo __FUNCTION__ . ":Loading User: " . $data['id'] . PHP_EOL;
             // VarDumper::dump($data);
 
-            $user = new User();
             $user->loadDefaultValues();
             $user->setAttributes($data);
             $user->id = $data['id'];
-            // $user->role_id = $data['role_id'];
+            $user->role_id = $data['role_id'];
             $user->type_id = $data['department_id'];
             $user->created_on = $data['create_time'];
             $user->created_by_id = $data['create_user_id'];
@@ -362,143 +506,36 @@ class MigrateDataController extends Controller
 
             if (! empty($data['role'])) {
 
-                $role = $data['role'];
-                $c = UserRole::findOne($role['id']);
-                if ($c == null) {
-                    $model = new UserRole();
-                    $model->loadDefaultValues();
-                    $model->setAttributes($role);
-                    // $model->created_on = $role['create_time'];
-                    // $model->created_by_id = $role['create_user_id'];
-                    echo "Saving Role: " . $model . PHP_EOL;
-                    if (! $model->save()) {
-                        VarDumper::dump($model->errors);
-                    }
-                }
+                $this->saveRole($data['role']);
             }
             if (! empty($data['company'])) {
-                $company = $data['company'];
-                $c = Company::findOne($company['id']);
-                if ($c == null) {
-                    $model = new Company();
-                    $model->loadDefaultValues();
-                    $model->setAttributes($company);
-                    $model->title = $company['name'];
-                    $model->legal_name = $company['name'];
-                    $model->created_on = $company['create_time'];
-                    $model->created_by_id = $company['create_user_id'];
-                    echo "Saving Company: " . $model . PHP_EOL;
-                    if (! $model->save()) {
-                        VarDumper::dump($model->errors);
-                    }
-                }
+                $this->saveCompany($data['company']);
             }
             if (! empty($data['department'])) {
-                $department = $data['department'];
-                $c = Department::findOne($department['id']);
-                if ($c == null) {
-                    $model = new Department();
-                    $model->loadDefaultValues();
-                    $model->setAttributes($department);
-                    $model->created_on = $department['create_time'];
-                    $model->manager_id = $department['manager_id'];
-                    echo "Saving Department: " . $model . PHP_EOL;
-                    if (! $model->save()) {
-                        VarDumper::dump($model->errors);
-                    }
-                }
+                $this->saveDepartment($data['department']);
             }
 
             try {
-                echo "Saving User: " . $user->email . PHP_EOL;
+                echo __FUNCTION__ . ":Saving User: " . $user->email . PHP_EOL;
                 if (! $user->save()) {
                     VarDumper::dump($user->errors);
                     continue;
                 }
-                echo "Saved User: " . $user->email . PHP_EOL;
-                if (! empty($data['files'])) {
-                    foreach ($data['files'] as $file) {
-                        echo "Loading File: " . $file['name'] . PHP_EOL;
-                        $attachment = new File();
-                        $attachment->loadDefaultValues();
-                        $attachment->setAttributes($file);
-                        // $attachment->model_type = $file['model_type'];
-                        $attachment->project_id = $file['project_id'];
-                        $attachment->model_id = $user->id;
-                        $attachment->model_type = get_class($user);
-                        $attachment->type_id = 0;
-                        $attachment->created_on = $file['create_time'];
-                        $attachment->created_by_id = $file['create_user_id'];
-
-                        $attachment->name = basename($file['name']);
-                        $filename = UPLOAD_PATH . StringHelper::basename($attachment->model_type) . '_' . $attachment->model_id . '_' . $attachment->name;
-                        if (file_exists($filename))
-                            unlink($filename);
-                        @file_put_contents($filename, file_get_contents($file['key']));
-                        $attachment->size = @filesize($filename);
-                        $attachment->key = basename($filename);
-                        echo "Saving File: " . $attachment->name . PHP_EOL;
-                        if (! $attachment->save()) {
-                            VarDumper::dump($attachment->errors);
-                            // return null;
-                        }
-                    }
+                echo __FUNCTION__ . ":Saved User: " . $user->email . PHP_EOL;
+/*                 if (! empty($data['files'])) {
+                    $this->saveFiles($data['files'], $user);
                 }
+                if (! empty($data['feeds'])) {
+                    $this->saveFeeds($data['feeds'], $user);
+                } */
                 if (! empty($data['comments'])) {
-                    foreach ($data['comments'] as $comment) {
-                        echo "Reading Comment :" . $comment . PHP_EOL;
-                        $model = new Comment();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($comment);
-                        $model->model_type = get_class($user);
-                        $model->model_id = $user->id;
-                        $model->comment = $comment['comment'];
-                        $model->created_on = $comment['create_time'];
-                        $model->created_by_id = $comment['create_user_id'];
-                        echo "Saving Comment :" . $model->comment . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model->errors);
-                            // return false;
-                        }
-                    }
+                    $this->saveComments($data['comments'], $user);
                 }
                 if (! empty($data['profileWorkHistories'])) {
-                    foreach ($data['profileWorkHistories'] as $work) {
-
-                       
-                        echo "Reading Task :" . $work['company_name'] . PHP_EOL;
-                        $model = new WorkHistory();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($work);
-
-                        $model->created_on = $work['create_time'];
-                        $model->created_by_id = $work['create_user_id'];
-
-                        echo "Saving Task :" . $work['company_name'] . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model->errors);
-                            // return false;
-                        }
-                    }
+                    $this->saveWorkHistory($data['profileWorkHistories']);
                 }
                 if (! empty($data['salaries'])) {
-                    foreach ($data['salaries'] as $salary) {
-                        
-                        
-                        echo "Reading Task :" . $salary['salary_package'] . PHP_EOL;
-                        $model = new Sa();
-                        $model->loadDefaultValues();
-                        $model->setAttributes($salary);
-                        
-                        $model->created_on = $salary['create_time'];
-                        $model->created_by_id = $salary['create_user_id'];
-                        
-                        echo "Saving Task :" . $salary['salary_package'] . PHP_EOL;
-                        if (! $model->save()) {
-                            VarDumper::dump($model->errors);
-                            // return false;
-                        }
-                    }
+                    $this->saveSalary($data['salaries']);
                 }
                 $transaction->commit();
             } catch (\Exception $e) {
@@ -506,6 +543,212 @@ class MigrateDataController extends Controller
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
                 // return false;
+            }
+        }
+    }
+
+    /**
+     *
+     * @param
+     *            role
+     * @param
+     *            model
+     */
+    private function saveRole($role)
+    {
+        $c = UserRole::findOne($role['id']);
+        if ($c == null) {
+            $model = new UserRole();
+            $model->loadDefaultValues();
+            $model->setAttributes($role);
+            // $model->created_on = $role['create_time'];
+            // $model->created_by_id = $role['create_user_id'];
+            echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+            }
+        }
+    }
+
+    /**
+     *
+     * @param
+     *            data
+     * @param
+     *            model
+     */
+    private function saveCompany($company)
+    {
+        $c = Company::findOne($company['id']);
+        if ($c == null) {
+            $model = new Company();
+            $model->loadDefaultValues();
+            $model->setAttributes($company);
+            $model->title = $company['name'];
+            $model->legal_name = $company['name'];
+            $model->created_on = $company['create_time'];
+            $model->created_by_id = $company['create_user_id'];
+            echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($company);
+                VarDumper::dump($model->errors);
+            }
+        }
+    }
+
+    /**
+     *
+     * @param
+     *            model
+     * @param
+     *            department
+     */
+    private function saveDepartment($department)
+    {
+        $c = Department::findOne($department['id']);
+        if ($c == null) {
+            $model = new Department();
+            $model->loadDefaultValues();
+            $model->setAttributes($department);
+            $model->created_on = $department['create_time'];
+            $model->manager_id = $department['manager_id'];
+            echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+            }
+        }
+    }
+
+    private function saveFeeds($feeds, $user)
+    {
+        foreach ($feeds as $feed) {
+            echo __FUNCTION__ . ":Loading : " . $feed['content'] . PHP_EOL;
+            $model = Feed::findOne($feed['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Feed();
+            $model->loadDefaultValues();
+            $model->setAttributes($feed);
+            $model->model_type = get_class($user);
+            $model->model_id = $user->id;
+            $model->content = $feed['content'];
+            $model->created_on = $feed['create_time'];
+            $model->created_by_id = $feed['create_user_id'];
+            echo __FUNCTION__ . ":Saving  :" . $model->content . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                // return false;
+            }
+        }
+    }
+
+    private function saveComments($comments, $user)
+    {
+        foreach ($comments as $comment) {
+            echo __FUNCTION__ . ":Reading  :" . $comment . PHP_EOL;
+            $model = Comment::findOne($comment['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Comment();
+            $model->loadDefaultValues();
+            $model->setAttributes($comment);
+            $model->model_type = get_class($user);
+            $model->model_id = $user->id;
+            $model->comment = $comment['comment'];
+            $model->created_on = $comment['create_time'];
+            $model->created_by_id = $comment['create_user_id'];
+            echo __FUNCTION__ . ":Saving  :" . $model->comment . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                // return false;
+            }
+        }
+    }
+
+    private function saveWorkHistory($profileWorkHistories)
+    {
+        foreach ($profileWorkHistories as $work) {
+
+            echo __FUNCTION__ . ":Reading  :" . $work['company_name'] . PHP_EOL;
+            $model = Package::findOne($work['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new WorkHistory();
+            $model->loadDefaultValues();
+            $model->setAttributes($work);
+
+            $model->created_on = $work['create_time'];
+            $model->created_by_id = $work['user_id'];
+            $model->employee_id = $work['user_id'];
+            
+            echo __FUNCTION__ . ":Saving  :" . $work['company_name'] . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                // return false;
+            }
+        }
+    }
+
+    private function saveSalary($salaries)
+    {
+        foreach ($salaries as $salary) {
+
+            echo __FUNCTION__ . ":Reading  :" . $salary['salary_package'] . PHP_EOL;
+
+            $model = Package::findOne($salary['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Package();
+            $model->loadDefaultValues();
+            $model->setAttributes($salary);
+            $model->ctc = $salary['ctc']*12;
+            $model->gross = $salary['salary_package']*12;
+            $model->basic = $salary['salary_package'];
+            $model->created_on = $salary['create_time'];
+            $model->employee_id = $salary['user_id'];
+            $model->created_by_id = $salary['create_user_id'];
+            echo __FUNCTION__ . ":Saving  :" . $salary['salary_package'] . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                // return false;
+            }
+        }
+    }
+
+    private function saveFiles($files, $user)
+    {
+        foreach ($files as $file) {
+            echo __FUNCTION__ . ":Loading : " . $file['name'] . PHP_EOL;
+            $attachment = File::findOne($file['id']);
+            if ($attachment != null) {
+                continue;
+            }
+            $attachment = new File();
+            $attachment->loadDefaultValues();
+            $attachment->setAttributes($file);
+            // $attachment->model_type = $file['model_type'];
+            $attachment->project_id = $file['project_id'];
+            $attachment->model_id = $user->id;
+            $attachment->model_type = get_class($user);
+            $attachment->type_id = 0;
+            $attachment->created_on = $file['create_time'];
+            $attachment->created_by_id = $file['create_user_id'];
+
+            $attachment->name = basename($file['name']);
+            $filename = UPLOAD_PATH . StringHelper::basename($attachment->model_type) . '_' . $attachment->model_id . '_' . $attachment->name;
+            if (file_exists($filename))
+                unlink($filename);
+            @file_put_contents($filename, file_get_contents($file['key']));
+            $attachment->size = @filesize($filename);
+            $attachment->key = basename($filename);
+            echo __FUNCTION__ . ":Saving : " . $attachment->name . PHP_EOL;
+            if (! $attachment->save()) {
+                VarDumper::dump($attachment->errors);
+                // return null;
             }
         }
     }
