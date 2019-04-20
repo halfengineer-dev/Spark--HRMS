@@ -20,7 +20,7 @@ class TDefaultData
     public static function data()
     {
         
-        UserRole::addData([
+    /*     UserRole::addData([
             [
                 'title' => 'Directors',
                 'rank_id' => 100000
@@ -50,7 +50,7 @@ class TDefaultData
                 'title' => 'External',
                 'rank_id' => 1
             ]
-        ]);
+        ]); */
         Platform::addData([
             [
                 'title' => 'Designing',

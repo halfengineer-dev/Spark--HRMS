@@ -13,6 +13,7 @@ use Yii;
 use yii\base\Exception;
 use yii\console\Controller;
 use yii\helpers\FileHelper;
+use yii\helpers\VarDumper;
 
 class ClearController extends Controller
 {
@@ -71,33 +72,30 @@ class ClearController extends Controller
     {
         if (YII_ENV == 'prod')
             return;
-        $tables = [
-            'tbl_comment',
-            'tbl_file',
             
-            'tbl_shadow',
-            'tbl_email_queue',
-            'tbl_log',
-            'tbl_login_history',
-            'tbl_notice',
-            'tbl_message',
-            'tbl_feed'
-        ];
-        \Yii::$app->db->createCommand()
+            VarDumper::dump(\Yii::$app->db->schema->tableNames);
+            $skip_tables = [
+                'tbl_user_role',
+                'tbl_user',
+            ];
+            \Yii::$app->db->createCommand()
             ->checkIntegrity(false)
             ->execute();
-        
-        foreach ($tables as $table) {
-            self::log("Cleaning " . $table);
-            \Yii::$app->db->createCommand()
+            
+            foreach (\Yii::$app->db->schema->tableNames as $table) {
+                if (in_array($table, $skip_tables)) {
+                    continue;
+                }
+                self::log("Cleaning " . $table);
+                \Yii::$app->db->createCommand()
                 ->truncateTable($table)
                 ->execute();
-        }
-        \Yii::$app->db->createCommand()
+            }
+            \Yii::$app->db->createCommand()
             ->checkIntegrity(true)
             ->execute();
-        
-        FileHelper::removeDirectory(UPLOAD_PATH);
+            
+            FileHelper::removeDirectory(UPLOAD_PATH);
     }
 
     public function actionEmailQueue()
