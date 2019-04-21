@@ -5,22 +5,21 @@
  */
 use app\components\notice\Notices;
 use app\models\EmailQueue;
-use app\models\File;
 use app\models\Log;
 use app\models\User;
-use app\modules\emailreader\models\Rule;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
-use yii\helpers\Url;
 use app\modules\qa\models\Request;
+use app\modules\workflow\widgets\Workflow;
+use yii\helpers\Url;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
 ];
 ?>
 <?=Notices::widget(); ?>
-
+<?=Workflow::widget(); ?>
 
 <div class="wrapper">
 	<!--state overview start-->
@@ -67,7 +66,7 @@ $this->params['breadcrumbs'][] = [
 					</div>
 					<div class="value white">
 						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php
-    
+
     echo Request::find()->count();
     ?></h3>
 						<p><?php 	echo Request::label(2);?></p>
@@ -96,7 +95,7 @@ $this->params['breadcrumbs'][] = [
 					</div>
 					<div class="value white">
 						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php
-    
+
     echo EmailQueue::find()->count();
     ?></h3>
 						<p><?php 	echo EmailQueue::label(2);?></p>
@@ -139,12 +138,12 @@ $this->params['breadcrumbs'][] = [
     $dataProvider->pagination = false;
     ?>
 				<?php
-    
+
     echo $this->render('//user/_ajax-grid', [
         'dataProvider' => $dataProvider,
         'searchModel' => $searchModel
     ]);
-    
+
     ?>
 
 

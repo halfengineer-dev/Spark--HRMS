@@ -60,7 +60,7 @@ class TBaseActiveRecord extends ActiveRecord
         return $this->hasMany(Comment::class, [
             'model_id' => 'id'
         ])->andWhere([
-            'model_type' => get_called_class()
+            'model_type' => get_class($this)
         ]);
     }
 
@@ -105,7 +105,7 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function afterDelete()
     {
-        WorkflowType::getWorkFlow($this);
+        WorkflowType::afterModelDelete($this);
         return parent::afterDelete();
     }
 }
