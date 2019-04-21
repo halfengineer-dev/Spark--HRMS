@@ -151,10 +151,15 @@ if (YII_ENV == 'dev') {
             '192.168.10.0/20'
         ]
     ];
-
+    $config['modules']['gii'] = [
+        'class' => 'yii\gii\Module'
+    ];
     $config['modules']['tugii'] = [
         'class' => 'app\modules\tugii\Module'
     ];
+    $config['bootstrap'][] =  'gii';
+    $config['bootstrap'][] =  'tugii';
+    
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
     ];

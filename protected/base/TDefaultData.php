@@ -13,44 +13,62 @@ use app\modules\pms\models\ProjectType;
 use app\modules\pms\models\TaskType;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
+use app\models\User;
+use app\modules\qa\models\TestPlan;
 
 class TDefaultData
 {
 
     public static function data()
     {
-        
-    /*     UserRole::addData([
-            [
-                'title' => 'Directors',
-                'rank_id' => 100000
-            ],
 
+        /*
+         * UserRole::addData([
+         * [
+         * 'title' => 'Directors',
+         * 'rank_id' => 100000
+         * ],
+         *
+         * [
+         * 'title' => 'GeneralManager',
+         * 'rank_id' => 10000
+         * ],
+         * [
+         * 'title' => 'Manager',
+         * 'rank_id' => 1000
+         * ],
+         * [
+         * 'title' => 'TeamLead',
+         * 'rank_id' => 100
+         * ],
+         * [
+         * 'title' => 'Employee',
+         * 'rank_id' => 100
+         * ],
+         * [
+         * 'title' => 'Trainee',
+         * 'rank_id' => 10
+         * ],
+         * [
+         * 'title' => 'External',
+         * 'rank_id' => 1
+         * ]
+         * ]);
+         */
+        User::addData([
             [
-                'title' => 'GeneralManager',
-                'rank_id' => 10000
-            ],
-            [
-                'title' => 'Manager',
-                'rank_id' => 1000
-            ],
-            [
-                'title' => 'TeamLead',
-                'rank_id' => 100
-            ],
-            [
-                'title' => 'Employee',
-                'rank_id' => 100
-            ],
-            [
-                'title' => 'Trainee',
-                'rank_id' => 10
-            ],
-            [
-                'title' => 'External',
-                'rank_id' => 1
+                'full_name' => 'admin',
+                'email' => 'admin@toxsltech.com',
+                'role_id' => User::ROLE_ADMIN,
+                'password' => 'admin@123'
             ]
-        ]); */
+        ]);
+        TestPlan::addData([
+            [
+                'title' => 'All',
+                'description' => 'All'
+            ]
+        ]);
         Platform::addData([
             [
                 'title' => 'Designing',
@@ -219,10 +237,6 @@ class TDefaultData
             ],
             [
                 'title' => 'Employer PF Contribution',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'Employer ESI Contribution',
                 'type_id' => 1
             ],
             [

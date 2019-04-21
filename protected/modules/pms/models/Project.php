@@ -763,7 +763,7 @@ class Project extends \app\components\TActiveRecord
         Team::deleteRelatedAll([
             'project_id' => $this->id
         ]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function asJson($with_relations = false)

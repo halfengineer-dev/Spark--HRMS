@@ -22,6 +22,7 @@ namespace app\modules\pms\models;
 
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class ProjectPlatform extends \app\components\TActiveRecord
 {
@@ -33,22 +34,12 @@ class ProjectPlatform extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Platform::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map ( Platform::findActive ()->all (), 'id', 'title' );
     }
 
     public static function getProjectOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
     }
 
     const STATE_INACTIVE = 0;
@@ -298,7 +289,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

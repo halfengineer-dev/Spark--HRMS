@@ -6,6 +6,7 @@ use Yii;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
 use app\modules\comment\models\Comment;
+use app\modules\workflow\models\Type as WorkflowType;
 
 /**
  * This is the generic model class
@@ -67,8 +68,44 @@ class TBaseActiveRecord extends ActiveRecord
     {
         $result = [];
         foreach ($data as $element) {
-            $result[$key] = is_null($func) ? $element : $element->$func();
+            if ($func instanceof \Closure) {
+                $result[$key] = $element->$func();
+            } elseif ($element->hasProperty($func)) {
+                $result[$key] = $element->func;
+            } else {
+                $result[$key] = $element;
+            }
         }
         return $result;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        return WorkflowType::beforeModelDelete($this);
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+
+        return WorkflowType::beforeModelSave($this, $insert);
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        $this->processFeed($insert, $changedAttributes);
+        WorkflowType::afterModelSave($this, $insert, $changedAttributes);
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function afterDelete()
+    {
+        WorkflowType::getWorkFlow($this);
+        return parent::afterDelete();
     }
 }

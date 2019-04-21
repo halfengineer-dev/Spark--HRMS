@@ -322,17 +322,17 @@ class Request extends \app\components\TActiveRecord
                     'created_by_id' => 'id'
                 ]
             ],
-            [
-                [
-                    'test_plan_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => TestPlan::className(),
-                'targetAttribute' => [
-                    'test_plan_id' => 'id'
-                ]
-            ],
+//             [
+//                 [
+//                     'test_plan_id'
+//                 ],
+//                 'exist',
+//                 'skipOnError' => true,
+//                 'targetClass' => TestPlan::className(),
+//                 'targetAttribute' => [
+//                     'test_plan_id' => 'id'
+//                 ]
+//             ],
             [
                 [
                     'type_id'
@@ -489,7 +489,7 @@ class Request extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

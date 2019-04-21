@@ -259,7 +259,7 @@ class Department extends \app\components\TActiveRecord
         TrainingSession::deleteRelatedAll([
             'department_id' => $this->id
         ]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

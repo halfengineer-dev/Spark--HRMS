@@ -348,7 +348,7 @@ class Agreement extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

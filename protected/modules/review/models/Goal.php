@@ -410,7 +410,7 @@ class Goal extends \app\components\TActiveRecord
         // TODO : start here
         // Feedback::deleteRelatedAll(['goal_id'=>$this->id]);
         // My::deleteRelatedAll(['goal_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

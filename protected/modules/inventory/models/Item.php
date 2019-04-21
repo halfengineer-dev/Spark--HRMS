@@ -332,7 +332,7 @@ class Item extends \app\components\TActiveRecord
         // TODO : start here
         // Consume::deleteRelatedAll(['inventory_item_id'=>$this->id]);
         // Order::deleteRelatedAll(['inventory_item_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

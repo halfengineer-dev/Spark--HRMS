@@ -310,7 +310,7 @@ class TestPlan extends \app\components\TActiveRecord
         }
         // TODO : start here
         // Request::deleteRelatedAll(['test_plan_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)
@@ -393,15 +393,15 @@ class TestPlan extends \app\components\TActiveRecord
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->platform_id = isset($item['platform_id']) ? $item['platform_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->test_case_type_id = isset($item['test_case_type_id']) ? $item['test_case_type_id'] : "test";
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }

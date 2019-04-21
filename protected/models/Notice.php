@@ -255,7 +255,7 @@ class Notice extends \app\components\TActiveRecord
 
     public function beforeDelete()
     {
-        return parent::beforeDelete();
+        return true;
     }
 
     public function asJson($with_relations = false)

@@ -263,7 +263,7 @@ class Head extends \app\components\TActiveRecord
         Item::deleteRelatedAll([
             'head_id' => $this->id
         ]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

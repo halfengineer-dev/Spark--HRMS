@@ -281,7 +281,7 @@ class Currency extends \app\components\TActiveRecord
         }
         // TODO : start here
         // Projection::deleteRelatedAll(['currency_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

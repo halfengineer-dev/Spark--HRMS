@@ -261,7 +261,7 @@ class TestCaseType extends \app\components\TActiveRecord
         }
         // TODO : start here
         // TestCase::deleteRelatedAll(['type_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

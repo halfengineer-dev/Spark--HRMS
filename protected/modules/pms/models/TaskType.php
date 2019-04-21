@@ -225,7 +225,7 @@ class TaskType extends \app\components\TActiveRecord
         Task::deleteRelatedAll([
             'type_id' => $this->id
         ]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

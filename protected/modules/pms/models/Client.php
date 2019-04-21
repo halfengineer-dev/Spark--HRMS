@@ -354,7 +354,7 @@ class Client extends \app\components\TActiveRecord
         // Agreement::deleteRelatedAll(['client_id'=>$this->id]);
         // Invoice::deleteRelatedAll(['client_id'=>$this->id]);
         // Project::deleteRelatedAll(['client_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

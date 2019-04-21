@@ -573,7 +573,7 @@ class Task extends \app\components\TActiveRecord
         Timer::deleteRelatedAll([
             'task_id' => $this->id
         ]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

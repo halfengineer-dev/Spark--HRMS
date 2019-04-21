@@ -250,7 +250,7 @@ class ProjectType extends \app\components\TActiveRecord
         }
         // TODO : start here
         // Project::deleteRelatedAll(['type_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

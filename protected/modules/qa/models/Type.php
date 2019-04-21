@@ -195,7 +195,7 @@ class Type extends \app\components\TActiveRecord
         }
         // TODO : start here
         // Request::deleteRelatedAll(['type_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

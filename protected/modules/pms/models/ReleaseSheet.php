@@ -242,7 +242,7 @@ class ReleaseSheet extends \app\components\TActiveRecord
         }
         // TODO : start here
         // ReleaseSheetItem::deleteRelatedAll(['release_sheet_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

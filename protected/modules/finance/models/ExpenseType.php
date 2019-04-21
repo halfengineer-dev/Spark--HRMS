@@ -238,7 +238,7 @@ class ExpenseType extends \app\components\TActiveRecord
         }
         // TODO : start here
         // Expense::deleteRelatedAll(['type_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

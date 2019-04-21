@@ -293,7 +293,7 @@ class Post extends \app\components\TActiveRecord
         }
         // TODO : start here
          Response::deleteRelatedAll(['question_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)

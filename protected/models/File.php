@@ -214,7 +214,7 @@ class File extends \app\components\TActiveRecord
             
             unlink($path);
         }
-        return parent::beforeDelete();
+        return true;
     }
 
     public function asJson($with_relations = false)

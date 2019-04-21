@@ -204,6 +204,13 @@ class Company extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'title',
+                    'legal_name'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'logo_file'
                 ],
                 'file',
@@ -382,7 +389,7 @@ class Company extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['AssetDevices'] = [
             'assetDevices',
             'AssetDevice',
@@ -507,7 +514,7 @@ class Company extends \app\components\TActiveRecord
         PmsProject::deleteRelatedAll([
             'company_id' => $this->id
         ]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)
@@ -516,7 +523,7 @@ class Company extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -539,7 +546,7 @@ class Company extends \app\components\TActiveRecord
         if ($with_relations) {
             // assetDevices
             $list = $this->assetDevices;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -551,7 +558,7 @@ class Company extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -563,7 +570,7 @@ class Company extends \app\components\TActiveRecord
             }
             // banks
             $list = $this->banks;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -575,7 +582,7 @@ class Company extends \app\components\TActiveRecord
             }
             // branches
             $list = $this->branches;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -587,7 +594,7 @@ class Company extends \app\components\TActiveRecord
             }
             // contacts
             $list = $this->contacts;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -599,7 +606,7 @@ class Company extends \app\components\TActiveRecord
             }
             // entities
             $list = $this->entities;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -611,7 +618,7 @@ class Company extends \app\components\TActiveRecord
             }
             // employeeProfiles
             $list = $this->employeeProfiles;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -623,7 +630,7 @@ class Company extends \app\components\TActiveRecord
             }
             // financeExpenses
             $list = $this->financeExpenses;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -635,7 +642,7 @@ class Company extends \app\components\TActiveRecord
             }
             // financeIncomes
             $list = $this->financeIncomes;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -647,7 +654,7 @@ class Company extends \app\components\TActiveRecord
             }
             // financeProjections
             $list = $this->financeProjections;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -659,7 +666,7 @@ class Company extends \app\components\TActiveRecord
             }
             // pmsClients
             $list = $this->pmsClients;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -671,7 +678,7 @@ class Company extends \app\components\TActiveRecord
             }
             // pmsProjects
             $list = $this->pmsProjects;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -697,14 +704,14 @@ class Company extends \app\components\TActiveRecord
         $types = array_keys(self::getTypeOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->legal_name = $faker->name;
             $model->logo_file = $faker->text(10);
             $model->address = $faker->address;
             $model->country = $faker->country;
-            $model->state_id = $states[rand(0, count($states)-1)];
-            $model->type_id = $types[rand(0, count($types)-1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->type_id = $types[rand(0, count($types) - 1)];
             $model->save();
         }
     }
@@ -716,18 +723,18 @@ class Company extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->legal_name = isset($item['legal_name']) ? $item['legal_name'] : $faker->name;
-            
+
             $model->logo_file = isset($item['logo_file']) ? $item['logo_file'] : $faker->text(10);
-            
+
             $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
-            
+
             $model->country = isset($item['country']) ? $item['country'] : $faker->text(10);
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->save();
         }

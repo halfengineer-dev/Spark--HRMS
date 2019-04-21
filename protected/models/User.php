@@ -239,7 +239,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-
     public function getProjects()
     {
         return $this->hasMany(Project::class, [
@@ -328,7 +327,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\employee\Module::beforeDelete($this->id);
         \app\modules\pms\Module::beforeDelete($this->id);
         \app\modules\company\Module::beforeDelete($this->id);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function scenarios()
@@ -963,5 +962,101 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         sort($departmentArray);
 
         return $departmentArray;
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+
+            $model->full_name = $faker->name;
+            $model->email = $faker->email;
+            $model->date_of_birth = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->gender = 0;
+            $model->about_me = $faker->text(10);
+            $model->contact_no = $faker->text(10);
+            $model->address = $faker->text(10);
+            $model->latitude = $faker->text(10);
+            $model->longitude = $faker->text(10);
+            $model->city = $faker->text(10);
+            $model->country = $faker->text(10);
+            $model->zipcode = $faker->text(10);
+            $model->language = $faker->text(10);
+            $model->profile_file = $faker->text(10);
+            $model->tos = 0;
+            $model->role_id = 1;
+            $model->state_id = $states[rand(0, count($states))];
+            $model->type_id = 0;
+            $model->last_visit_time = $faker->dateTime($max = 'now', $timezone = null);
+            $model->last_action_time = $faker->dateTime($max = 'now', $timezone = null);
+            $model->last_password_change = $faker->dateTime($max = 'now', $timezone = null);
+            $model->login_error_count = 0;
+           // $model->timezone = $faker->text(10);
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->full_name = isset($item['full_name']) ? $item['full_name'] : $faker->name;
+
+            $model->email = isset($item['email']) ? $item['email'] : $faker->email;
+
+            $model->date_of_birth = isset($item['date_of_birth']) ? $item['date_of_birth'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->gender = isset($item['gender']) ? $item['gender'] : 0;
+            $model->password = isset($item['password']) ? $item['password'] : 'admin';
+
+            $model->about_me = isset($item['about_me']) ? $item['about_me'] : $faker->text(10);
+
+            $model->contact_no = isset($item['contact_no']) ? $item['contact_no'] : $faker->text(10);
+
+            $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
+
+            $model->latitude = isset($item['latitude']) ? $item['latitude'] : $faker->text(10);
+
+            $model->longitude = isset($item['longitude']) ? $item['longitude'] : $faker->text(10);
+
+            $model->city = isset($item['city']) ? $item['city'] : $faker->text(10);
+
+            $model->country = isset($item['country']) ? $item['country'] : $faker->text(10);
+
+            $model->zipcode = isset($item['zipcode']) ? $item['zipcode'] : $faker->text(10);
+
+            $model->language = isset($item['language']) ? $item['language'] : $faker->text(10);
+
+            $model->profile_file = isset($item['profile_file']) ? $item['profile_file'] : $faker->text(10);
+
+            $model->tos = isset($item['tos']) ? $item['tos'] : 1;
+
+            $model->role_id = isset($item['role_id']) ? $item['role_id'] : 1;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+
+            $model->last_visit_time = isset($item['last_visit_time']) ? $item['last_visit_time'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->last_action_time = isset($item['last_action_time']) ? $item['last_action_time'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->last_password_change = isset($item['last_password_change']) ? $item['last_password_change'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->login_error_count = isset($item['login_error_count']) ? $item['login_error_count'] : $faker->numberBetween();
+
+            //$model->timezone = isset($item['timezone']) ? $item['timezone'] : $faker->text(10);
+            
+            $model->setPassword($model->password);
+            
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
+        }
     }
 }

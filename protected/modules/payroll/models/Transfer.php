@@ -302,7 +302,7 @@ class Transfer extends \app\components\TActiveRecord
         }
         // TODO : start here
         // TransferItem::deleteRelatedAll(['transfer_id'=>$this->id]);
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)
