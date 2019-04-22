@@ -42,13 +42,14 @@ class UserStatus extends \app\components\TActiveRecord
 	const STATE_INACTIVE 	= 0;
 	const STATE_ACTIVE	 	= 1;
 	const STATE_DELETED 	= 2;
-
+	const STATE_REJECTED    = 3;
 	public static function getStateOptions()
 	{
 		return [
-				self::STATE_INACTIVE		=> "New",
-				self::STATE_ACTIVE 			=> "Active" ,
-				self::STATE_DELETED 		=> "Deleted",
+				self::STATE_INACTIVE		=> "Draft",
+				self::STATE_ACTIVE 			=> "Submitted" ,
+				self::STATE_DELETED 		=> "Approved",
+		        self::STATE_REJECTED        => "Rejected",
 		];
 	}
 	public function getState()
@@ -62,6 +63,7 @@ class UserStatus extends \app\components\TActiveRecord
 		$list = [
 				self::STATE_INACTIVE 		=> "default",
 				self::STATE_ACTIVE 			=> "success" ,
+		        self::STATE_REJECTED        => "primary",
 				self::STATE_DELETED 		=> "danger",
 		];
 		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
@@ -71,7 +73,8 @@ class UserStatus extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DELETED => "Delete",
+            self::STATE_REJECTED => "Reject"
         ];
     }
 

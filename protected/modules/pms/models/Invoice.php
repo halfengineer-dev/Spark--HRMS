@@ -95,7 +95,8 @@ class Invoice extends \app\components\TActiveRecord
         return [
             self::STATE_DRAFT => "Draft",
             self::STATE_SUBMITTED => "Submitted",
-            self::STATE_PAID => "Paid"
+            self::STATE_PAID => "Paid",
+            self::STATE_CANCELLED => "Cancelled"
         ];
     }
 
@@ -110,7 +111,8 @@ class Invoice extends \app\components\TActiveRecord
         $list = [
             self::STATE_DRAFT => "primary",
             self::STATE_SUBMITTED => "success",
-            self::STATE_PAID => "danger"
+            self::STATE_PAID => "danger",
+            self::STATE_CANCELLED => "info"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]

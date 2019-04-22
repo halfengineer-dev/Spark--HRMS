@@ -53,8 +53,8 @@ class ReleaseSheet extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_ACTIVE => "Released",
+            self::STATE_DELETED => "Not Released"
         ];
     }
 

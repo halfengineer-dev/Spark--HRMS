@@ -83,9 +83,9 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_INACTIVE => "Pending",
+            self::STATE_ACTIVE => "Released",
+            self::STATE_DELETED => "Not Released"
         ];
     }
 

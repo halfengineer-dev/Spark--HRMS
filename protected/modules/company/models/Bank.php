@@ -57,7 +57,7 @@ public static function getTypeOptions()
 		return [
 				self::STATE_INACTIVE		=> "New",
 				self::STATE_ACTIVE 			=> "Active" ,
-				self::STATE_DELETED 		=> "Deleted",
+				self::STATE_DELETED 		=> "Primary",
 		];
 	}
 	public function getState()

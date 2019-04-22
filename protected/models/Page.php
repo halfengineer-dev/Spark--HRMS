@@ -60,8 +60,8 @@ class Page extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
+            self::STATE_INACTIVE => "Draft",
+            self::STATE_ACTIVE => "Published",
             self::STATE_DELETED => "Archived"
         ];
     }
