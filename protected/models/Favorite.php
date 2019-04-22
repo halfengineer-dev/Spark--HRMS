@@ -238,18 +238,19 @@ public static function getProjectOptions()
 	}
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
     	if (self::find()->count() != 0)
             return;
         foreach( $data as $item) {
             $model = new self();
             
                     
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:1;
+            $model->project_id = isset($item['project_id'])?$item['project_id']:1;
                                        
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->text(10);
+            $model->model_type = isset($item['model_type'])?$item['model_type']:$faker->text(10);
                                        
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:1;
-                   			$model->state_id = self::STATE_ACTIVE;
+            $model->model_id = isset($item['model_id'])?$item['model_id']:1;
+            $model->state_id = self::STATE_ACTIVE;
         	$model->save();
         }
 	}	

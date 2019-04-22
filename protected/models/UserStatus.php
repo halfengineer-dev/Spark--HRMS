@@ -247,28 +247,29 @@ class UserStatus extends \app\components\TActiveRecord
 	}
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
     	if (self::find()->count() != 0)
             return;
         foreach( $data as $item) {
             $model = new self();
             
                     
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->date($format = 'Y-m-d', $max = 'now');
+            $model->date = isset($item['date'])?$item['date']:$faker->date($format = 'Y-m-d', $max = 'now');
                                        
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->text;
+            $model->work_done = isset($item['work_done'])?$item['work_done']:$faker->text;
                                        
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->text;
+            $model->work_pending = isset($item['work_pending'])?$item['work_pending']:$faker->text;
                                        
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->text(10);
+            $model->work_time = isset($item['work_time'])?$item['work_time']:$faker->text(10);
                                        
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->text;
+            $model->extra_work = isset($item['extra_work'])?$item['extra_work']:$faker->text;
                                        
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->text(10);
+            $model->extra_time = isset($item['extra_time'])?$item['extra_time']:$faker->text(10);
                                        
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:$faker->text(10);
+            $model->final_time = isset($item['final_time'])?$item['final_time']:$faker->text(10);
                    			$model->state_id = self::STATE_ACTIVE;
                     
-                    $model->$attribute = isset($item['$attribute'])?$item['$attribute']:0;
+                   			$model->type_id = isset($item['type_id'])?$item['type_id']:0;
                            	$model->save();
         }
 	}	

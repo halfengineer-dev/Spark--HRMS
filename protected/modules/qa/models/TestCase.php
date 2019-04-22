@@ -412,22 +412,23 @@ class TestCase extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->expected_result = isset($item['expected_result']) ? $item['expected_result'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->priority_id = isset($item['priority_id']) ? $item['priority_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->platform_id = isset($item['platform_id']) ? $item['platform_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }
