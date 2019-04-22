@@ -536,33 +536,34 @@ class Goal extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->start_date = isset($item['start_date']) ? $item['start_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->end_date = isset($item['end_date']) ? $item['end_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->primary_targets = isset($item['primary_targets']) ? $item['primary_targets'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->secondary_targets = isset($item['secondary_targets']) ? $item['secondary_targets'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->other_targets = isset($item['other_targets']) ? $item['other_targets'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->final_rating = isset($item['final_rating']) ? $item['final_rating'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->comments = isset($item['comments']) ? $item['comments'] : $faker->text;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
             $model->save();
         }
     }
