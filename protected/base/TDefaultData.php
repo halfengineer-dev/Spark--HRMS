@@ -21,40 +21,40 @@ class TDefaultData
 
     public static function data()
     {
-
-        /*
-         * UserRole::addData([
-         * [
-         * 'title' => 'Directors',
-         * 'rank_id' => 100000
-         * ],
-         *
-         * [
-         * 'title' => 'GeneralManager',
-         * 'rank_id' => 10000
-         * ],
-         * [
-         * 'title' => 'Manager',
-         * 'rank_id' => 1000
-         * ],
-         * [
-         * 'title' => 'TeamLead',
-         * 'rank_id' => 100
-         * ],
-         * [
-         * 'title' => 'Employee',
-         * 'rank_id' => 100
-         * ],
-         * [
-         * 'title' => 'Trainee',
-         * 'rank_id' => 10
-         * ],
-         * [
-         * 'title' => 'External',
-         * 'rank_id' => 1
-         * ]
-         * ]);
-         */
+        User::log(__FUNCTION__);
+        
+        UserRole::addData([
+            [
+                'title' => 'Directors',
+                'rank_id' => 100000
+            ],
+            
+            [
+                'title' => 'GeneralManager',
+                'rank_id' => 10000
+            ],
+            [
+                'title' => 'Manager',
+                'rank_id' => 1000
+            ],
+            [
+                'title' => 'TeamLead',
+                'rank_id' => 100
+            ],
+            [
+                'title' => 'Employee',
+                'rank_id' => 100
+            ],
+            [
+                'title' => 'Trainee',
+                'rank_id' => 10
+            ],
+            [
+                'title' => 'External',
+                'rank_id' => 1
+            ]
+        ]);
+        
         User::addData([
             [
                 'full_name' => 'admin',
@@ -107,9 +107,9 @@ class TDefaultData
                 'description' => 'Scripts/Shell/Python'
             ]
         ]);
-
+        
         ProjectType::addData([
-
+            
             [
                 'title' => 'Software Development',
                 'description' => 'Software Development inlcuding Web, Mobile Apps'
@@ -126,7 +126,7 @@ class TDefaultData
                 'title' => 'IT/Hardware/Servers',
                 'description' => 'IT/Hardware'
             ],
-
+            
             [
                 'title' => 'HR/Admin',
                 'description' => 'Mobile Apps'
@@ -198,7 +198,7 @@ class TDefaultData
             [
                 'title' => 'Convenience'
             ],
-
+            
             [
                 'title' => 'Medical'
             ],
@@ -208,14 +208,14 @@ class TDefaultData
             [
                 'title' => 'LTA'
             ],
-
+            
             [
                 'title' => 'Bonus'
             ],
             [
                 'title' => 'Gift'
             ],
-
+            
             [
                 'title' => 'Award'
             ],
@@ -260,6 +260,7 @@ class TDefaultData
                 'type_id' => 1
             ]
         ]);
+        User::log(__FUNCTION__  . "End");
     }
 }
 
