@@ -44,7 +44,7 @@ git clone http://192.168.10.21/common/scripts.git
 To install employee-past
 
 ```
-bash script/setup.sh http://192.168.10.21/yii2/promis-one-1066
+bash script/setup.sh http://192.168.10.21/yii2/promis-one-1066.git
 ```
 
 If in case database not uploaded completely run this command
@@ -52,11 +52,16 @@ If in case database not uploaded completely run this command
 ```
 php console.php installer/install/database
 ```
-> Remember if you run above command, your previous data will format completely. I recommend you to never run this command on live server.
 
-> If you face database credentials permission error, then run command php console.php installer/install/database -du admin -dp admin@123 in my case admin is my database username and admin@123 is my database password.
+Remember if you run above command, your previous data will format completely. I recommend you to never run this command on live server.
 
->Install default data using : *** php console.php clear/default
+If you face database credentials permission error, then run command php console.php installer/install/database -du admin -dp admin@123 in my case admin is my database username and admin@123 is my database password.
+
+
+Install default data using : 
+
+``` php console.php clear/default
+```
 
 if you have composer.json
 
