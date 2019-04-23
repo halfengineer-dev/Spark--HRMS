@@ -457,49 +457,50 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
+        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
             $model = new self();
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->month_year = isset($item['month_year']) ? $item['month_year'] : $faker->date($format = 'Y-m-d', $max = 'now');
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->comment = isset($item['comment']) ? $item['comment'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->performance = isset($item['performance']) ? $item['performance'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->skill = isset($item['skill']) ? $item['skill'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->hardwork = isset($item['hardwork']) ? $item['hardwork'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->workload = isset($item['workload']) ? $item['workload'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->training_ability = isset($item['training_ability']) ? $item['training_ability'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->attitude = isset($item['attitude']) ? $item['attitude'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->communication = isset($item['communication']) ? $item['communication'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->punctuality = isset($item['punctuality']) ? $item['punctuality'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->manegerial_ability = isset($item['manegerial_ability']) ? $item['manegerial_ability'] : $faker->text(10);
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->others = isset($item['others']) ? $item['others'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->training_required = isset($item['training_required']) ? $item['training_required'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text;
+            $model->data = isset($item['data']) ? $item['data'] : $faker->text;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->goal_id = isset($item['goal_id']) ? $item['goal_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : 1;
+            $model->department_id = isset($item['department_id']) ? $item['department_id'] : 1;
             
-            $model->$attribute = isset($item['$attribute']) ? $item['$attribute'] : $faker->text(10);
+            $model->rating = isset($item['rating']) ? $item['rating'] : $faker->text(10);
             $model->save();
         }
     }
