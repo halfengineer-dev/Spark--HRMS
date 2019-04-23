@@ -6,15 +6,15 @@
  */
 namespace app\base;
 
+use app\models\User;
 use app\models\UserRole;
 use app\modules\payroll\models\Head;
 use app\modules\pms\models\Platform;
 use app\modules\pms\models\ProjectType;
 use app\modules\pms\models\TaskType;
+use app\modules\qa\models\TestPlan;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
-use app\models\User;
-use app\modules\qa\models\TestPlan;
 
 class TDefaultData
 {
@@ -260,7 +260,7 @@ class TDefaultData
                 'type_id' => 1
             ]
         ]);
-        User::log(__FUNCTION__  . "End");
+        User::log(__FUNCTION__ . "End");
     }
 }
 
