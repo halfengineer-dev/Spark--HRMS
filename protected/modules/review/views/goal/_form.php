@@ -1,9 +1,8 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
 use kartik\range\RangeInput;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Goal */
@@ -14,15 +13,14 @@ use kartik\range\RangeInput;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'goal-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'goal-form'
+    ]);
+    
+    echo $form->errorSummary($model);
+    ?>
 
 
 
@@ -53,37 +51,54 @@ echo $form->errorSummary($model);
 	</div>
 	<div class="col-md-4">
 
-			 <?php echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
+			 <?php
+    
+    echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d', strtotime('+30 days')),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
 	 		
 
 
-		 <?php echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
+		 <?php
+
+echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 		
 	 		
  <?php
- echo $form->field($model, 'final_rating')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?>
+echo $form->field($model, 'final_rating')->widget(RangeInput::classname(), [
+    'options' => [
+        'placeholder' => '(0 - 10)'
+    ],
+    'html5Container' => [
+        'style' => '90%'
+    ],
+    'html5Options' => [
+        'min' => 0,
+        'max' => 10
+    ]
+
+]);
+?>
 
 		 <?php /*echo  $form->field($model, 'comments')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'comments')->textarea(['rows' => 6]); */ ?>
 	 		
@@ -104,10 +119,10 @@ echo $form->errorSummary($model);
 		 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) ?>
 	 			</div>
 
-	
 
 
-	   <div class="form-group">
+
+	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'goal-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

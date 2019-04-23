@@ -219,6 +219,8 @@ class TypeController extends TController
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
+    
+    
    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {

@@ -61,7 +61,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             ],
             [
                 'attribute' => 'department_id',
-                'value' => $model->goal->user->getDepartment(),
+                'value' => $model->goal->user->department,
             ],
             'department_id',
             'rating',

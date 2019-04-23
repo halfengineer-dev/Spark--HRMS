@@ -147,7 +147,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     }
 
     public function getDepartment()
-    {
+    { 
         return $this->hasOne(Department::className(), [
             'id' => 'type_id'
         ]);
@@ -832,9 +832,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         if ($user == null)
             return false;
-
-        return ($user->isActive() && $user->role_id == 2 || self::isAdmin());
+            return ($user->isActive() && $user->role_id == UserRole::findByTitle('Manager')->id || self::isAdmin());
     }
+    
+    
 
     public function isSelf()
     {

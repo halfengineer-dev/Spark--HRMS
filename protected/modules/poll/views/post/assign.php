@@ -53,7 +53,7 @@ $session = $_GET['id']?>
                 'label' =>'Department',
                 'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
                 'value' => function ($data) {
-                    return $data->getDepartment();
+                    return $data->department;
                 }
             ],
             

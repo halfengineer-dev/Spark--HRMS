@@ -38,6 +38,7 @@ namespace app\modules\review\models;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\models\UserRole;
 
 class Feedback extends \app\components\TActiveRecord
 {
@@ -119,7 +120,7 @@ class Feedback extends \app\components\TActiveRecord
         
         return ArrayHelper::Map ( User::findActive ()->where([
             
-            'role_id' => User::ROLE_MANAGER
+            'role_id' => UserRole::findByTitle('Manager')
         ])->all(), 'id', 'full_name' );
     }
     
