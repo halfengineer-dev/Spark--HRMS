@@ -47,16 +47,25 @@ class ClientStatus extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
     
-    const STATE_SENT = 3;
+    const STATE_DRAFT = 3;
     
-    const STATE_REJECTED = 4;
+    const STATE_SUBMITTED = 4;
+    
+    const STATE_APPROVED = 5;
+    
+    const STATE_SENT = 6;
+    
+    const STATE_REJECTED = 7;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Submitted",
-            self::STATE_DELETED => "Approved",
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted",
+            self::STATE_DRAFT => "Draft",
+            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_APPROVED => "Approved",
             self::STATE_SENT => "Sent",
             self::STATE_REJECTED => "Rejected"
         ];
@@ -74,8 +83,11 @@ class ClientStatus extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "default",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger",
-            self::STATE_SENT => "info",
-            self::STATE_REJECTED => "primary"
+            self::STATE_DRAFT => "primary",
+            self::STATE_SUBMITTED => "success",
+            self::STATE_APPROVED => "info",
+            self::STATE_SENT => "primary",
+            self::STATE_REJECTED => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -88,6 +100,9 @@ class ClientStatus extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
             self::STATE_DELETED => "Delete",
+            self::STATE_DRAFT => "Draft",
+            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_APPROVED => "Approved",
             self::STATE_SENT => "Sent",
             self::STATE_REJECTED => "Reject"
         ];

@@ -56,13 +56,19 @@ class Page extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+   
+    const STATE_DRAFT = 3;
+    
+    const STATE_PUBLISHED =4;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Published",
-            self::STATE_DELETED => "Archived"
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Archived",
+            self::STATE_DRAFT => "Draft",
+            self::STATE_PUBLISHED => "Published"
         ];
     }
 
@@ -77,7 +83,9 @@ class Page extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "primary",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "danger",
+            self::STATE_DRAFT => "default",
+            self::STATE_PUBLISHED => "info"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]

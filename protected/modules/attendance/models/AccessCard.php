@@ -48,7 +48,7 @@ class AccessCard extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
+            self::STATE_INACTIVE => "InActive",
             self::STATE_ACTIVE => "Active",
             self::STATE_DELETED => "Deleted"
         ];

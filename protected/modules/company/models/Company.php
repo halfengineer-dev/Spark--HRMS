@@ -55,13 +55,19 @@ class Company extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+    
+    const STATE_NOTYET = 3;
+    
+    const STATE_ARCHIVE = 4;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "NotYet",
+            self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Archive"
+            self::STATE_DELETED => "Deleted",
+            self::STATE_NOTYET => "NotYet",
+            self::STATE_ARCHIVE => "Archive"
         ];
     }
 
@@ -76,7 +82,9 @@ class Company extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "default",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "danger",
+            self::STATE_NOTYET => "primary",
+            self::STATE_ARCHIVE => "info"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -88,7 +96,9 @@ class Company extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DELETED => "Delete",
+            self::STATE_NOTYET => "NotYet",
+            self::STATE_ARCHIVE => "Archived"
         ];
     }
 
