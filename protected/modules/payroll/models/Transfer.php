@@ -52,12 +52,15 @@ class Transfer extends \app\components\TActiveRecord
     const STATE_PENDING = 0;
 
     const STATE_PAID = 1;
+    
+    const STATE_DELETED     = 2;
 
     public static function getStateOptions()
     {
         return [
             self::STATE_PENDING => "Pending",
             self::STATE_PAID => "Paid",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -72,6 +75,7 @@ class Transfer extends \app\components\TActiveRecord
         $list = [
             self::STATE_PENDING => "default",
             self::STATE_PAID => "success",
+            self::STATE_DELETED => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -83,6 +87,7 @@ class Transfer extends \app\components\TActiveRecord
         return [
             self::STATE_PENDING => "Pending",
             self::STATE_PAID => "Paid",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 

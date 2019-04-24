@@ -51,12 +51,14 @@ public static function getTypeOptions()
 	
 	const STATE_ACTIVE	 	= 0;
 	const STATE_PRIMARY     = 1;
+	const STATE_DELETED     = 2;
 
 	public static function getStateOptions()
 	{
 		return [
 				self::STATE_ACTIVE 			=> "Active" ,
-		        self::STATE_PRIMARY         => "Primary"
+		        self::STATE_PRIMARY         => "Primary",
+		        self::STATE_DELETED         => "Deleted"
 		];
 	}
 	public function getState()
@@ -69,7 +71,8 @@ public static function getTypeOptions()
 	{
 		$list = [
 				self::STATE_ACTIVE 			=> "success" ,
-		        self::STATE_PRIMARY         => "primary"
+		        self::STATE_PRIMARY         => "primary",
+		        self::STATE_DELETED         => "info"
 		];
 		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
 	}
@@ -77,7 +80,8 @@ public static function getTypeOptions()
     {
         return [
             self::STATE_ACTIVE => "Activate",
-            self::STATE_PRIMARY => "Primary"
+            self::STATE_PRIMARY => "Primary",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
