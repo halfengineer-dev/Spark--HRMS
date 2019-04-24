@@ -58,7 +58,7 @@ Remember if you run above command, your previous data will format completely. I 
 If you face database credentials permission error, then run command php console.php installer/install/database -du admin -dp admin@123 in my case admin is my database username and admin@123 is my database password.
 
 
-Install default data using :
+Install default data using : 
 
 ``` php console.php clear/default
 ```
