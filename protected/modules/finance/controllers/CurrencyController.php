@@ -81,7 +81,7 @@ class CurrencyController extends TController
         $searchModel = new CurrencySearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $model->loadDefaultValues();
-        $model->state_id = Currency::STATE_ACTIVE;
+        $model->state_id = Currency::STATE_PUBLISHED;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

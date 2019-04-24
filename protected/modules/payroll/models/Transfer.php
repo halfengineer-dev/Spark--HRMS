@@ -49,17 +49,17 @@ class Transfer extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_PENDING = 0;
 
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
+    const STATE_PAID = 1;
+    
+    const STATE_DELETED     = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
+            self::STATE_PENDING => "Pending",
+            self::STATE_PAID => "Paid",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -73,9 +73,9 @@ class Transfer extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_PENDING => "default",
+            self::STATE_PAID => "success",
+            self::STATE_DELETED => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -85,9 +85,9 @@ class Transfer extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_PENDING => "Pending",
+            self::STATE_PAID => "Paid",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 

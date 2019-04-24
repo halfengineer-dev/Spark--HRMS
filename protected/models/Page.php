@@ -50,19 +50,19 @@ class Page extends \app\components\TActiveRecord
     {
         return (string) $this->title;
     }
-
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
+   
+    const STATE_DRAFT = 0;
+    
+    const STATE_PUBLISHED = 1;
+    
     const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Archived"
+            self::STATE_DRAFT => "Draft",
+            self::STATE_PUBLISHED => "Published",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -75,9 +75,9 @@ class Page extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "primary",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DRAFT => "default",
+            self::STATE_PUBLISHED => "info",
+            self::STATE_DELETED => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
