@@ -213,13 +213,10 @@ class PostController extends TController
             return TActiveForm::validate($model);
         }
         $model = new Response();
-        if (isset($post['Post']) && isset($post['Post']['ids'])) {
-            
-            $sessionIds = ($post['Post']['ids']);
-            
+        if (isset($post['Session']) && isset($post['Session']['ids'])) {
+            $responseIds = ($post['Session']['ids']);
             if (! empty($responseIds)) {
                 foreach ($responseIds as $responseId) {
-                    
                     $new = new Response();
                     $new->loadDefaultValues();
                     $new->state_id = Response::STATE_ACTIVE;

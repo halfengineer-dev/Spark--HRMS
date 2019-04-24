@@ -5,16 +5,16 @@
  */
 namespace app\modules\review\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\User;
 use app\modules\review\models\Goal;
 use app\modules\review\models\search\Goal as GoalSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
 /**
  * GoalController implements the CRUD actions for Goal model.
  */
@@ -119,8 +119,8 @@ class GoalController extends TController
         
         $model->checkRelatedData([
        	'created_by_id' => User::class,
-	'manager_id' => User::class,
-	'user_id' => User::class,
+	    'manager_id' => User::class,
+	    'user_id' => User::class,
         ]);
 		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {
@@ -221,6 +221,9 @@ class GoalController extends TController
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
+    
+  
+    
    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {

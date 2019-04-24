@@ -53,7 +53,7 @@ $session = $_GET['id']?>
                 'label' =>'Department',
                 'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
                 'value' => function ($data) {
-                    return $data->getDepartment();
+                    return $data->department;
                 }
             ],
             
@@ -103,6 +103,7 @@ $('#bulk_delete_session-grid').click(function(e) {
 					'Session[ids]' : keys,
 				},
 				success : function( response ) {
+					
 					if ( response.status == "OK" ) {
 						 $.pjax.reload({container: '#session-pjax-grid'});
 					}
