@@ -39,17 +39,17 @@ class UserStatus extends \app\components\TActiveRecord
 	{
 		return (string)$this->date;
 	}
-	const STATE_INACTIVE 	= 0;
-	const STATE_ACTIVE	 	= 1;
-	const STATE_DELETED 	= 2;
+	const STATE_DRAFT 	= 0;
+	const STATE_SUBMITTED	 	= 1;
+	const STATE_APPROVED 	= 2;
 	const STATE_REJECTED    = 3;
 	public static function getStateOptions()
 	{
 		return [
-				self::STATE_INACTIVE		=> "Draft",
-				self::STATE_ACTIVE 			=> "Submitted" ,
-				self::STATE_DELETED 		=> "Approved",
-		        self::STATE_REJECTED        => "Rejected",
+		    self::STATE_DRAFT		=> "Draft",
+		    self::STATE_SUBMITTED 	=> "Submitted" ,
+		    self::STATE_APPROVED 	=> "Approved",
+		    self::STATE_REJECTED    => "Rejected",
 		];
 	}
 	public function getState()
@@ -61,20 +61,20 @@ class UserStatus extends \app\components\TActiveRecord
 	public function getStateBadge()
 	{
 		$list = [
-				self::STATE_INACTIVE 		=> "default",
-				self::STATE_ACTIVE 			=> "success" ,
-		        self::STATE_REJECTED        => "primary",
-				self::STATE_DELETED 		=> "danger",
+		    self::STATE_DRAFT 		=> "default",
+		    self::STATE_SUBMITTED 	=> "success" ,
+		    self::STATE_APPROVED    => "primary",
+		    self::STATE_REJECTED 	=> "danger",
 		];
 		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
 	}
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete",
-            self::STATE_REJECTED => "Reject"
+            self::STATE_DRAFT => "Draft",
+            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_APPROVED => "Approved",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 

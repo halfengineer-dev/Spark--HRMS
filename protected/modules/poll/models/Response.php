@@ -30,18 +30,18 @@ class Response extends \app\components\TActiveRecord
         return (string) $this->answer;
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_DRAFT = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_PUBLISHED = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_ARCHIVE = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Published",
-            self::STATE_DELETED => "Archive"
+            self::STATE_DRAFT => "Draft",
+            self::STATE_PUBLISHED => "Published",
+            self::STATE_ARCHIVE => "Archive"
         ];
     }
 
@@ -54,9 +54,9 @@ class Response extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DRAFT => "default",
+            self::STATE_PUBLISHED => "success",
+            self::STATE_ARCHIVE => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -66,9 +66,9 @@ class Response extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DRAFT => "Draft",
+            self::STATE_PUBLISHED => "Published",
+            self::STATE_ARCHIVE => "Archived"
         ];
     }
 

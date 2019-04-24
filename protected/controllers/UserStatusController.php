@@ -113,7 +113,7 @@ class UserStatusController extends TController
     {
         $model = new UserStatus();
         $model->loadDefaultValues();
-        $model->state_id = UserStatus::STATE_ACTIVE;
+        $model->state_id = UserStatus::STATE_SUBMITTED;
         
         /*
          * if (is_numeric($id)) {

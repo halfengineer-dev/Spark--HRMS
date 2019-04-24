@@ -40,29 +40,20 @@ class ClientStatus extends \app\components\TActiveRecord
             "TYPE3"
         ];
     }
-
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
     
-    const STATE_DRAFT = 3;
+    const STATE_DRAFT = 0;
     
-    const STATE_SUBMITTED = 4;
+    const STATE_SUBMITTED = 1;
     
-    const STATE_APPROVED = 5;
+    const STATE_APPROVED = 2;
     
-    const STATE_SENT = 6;
+    const STATE_SENT = 3;
     
-    const STATE_REJECTED = 7;
+    const STATE_REJECTED = 4;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted",
             self::STATE_DRAFT => "Draft",
             self::STATE_SUBMITTED => "Submitted",
             self::STATE_APPROVED => "Approved",
@@ -80,9 +71,6 @@ class ClientStatus extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger",
             self::STATE_DRAFT => "primary",
             self::STATE_SUBMITTED => "success",
             self::STATE_APPROVED => "info",
@@ -97,9 +85,6 @@ class ClientStatus extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete",
             self::STATE_DRAFT => "Draft",
             self::STATE_SUBMITTED => "Submitted",
             self::STATE_APPROVED => "Approved",

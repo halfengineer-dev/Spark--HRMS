@@ -36,11 +36,11 @@ class Feed extends \app\components\TActiveRecord
         return (string) $this->content;
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_DRAFT = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_PUBLISHED = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_ARCHIVE = 2;
 
     const TYPE_HR = 1;
 
@@ -67,9 +67,9 @@ class Feed extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Published",
-            self::STATE_DELETED => "Archive"
+            self::STATE_DRAFT => "Draft",
+            self::STATE_PUBLISHED => "Published",
+            self::STATE_ARCHIVE => "Archive"
         ];
     }
 
@@ -82,9 +82,9 @@ class Feed extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "primary",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DRAFT => "primary",
+            self::STATE_PUBLISHED => "success",
+            self::STATE_ARCHIVE => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -338,7 +338,7 @@ class Feed extends \app\components\TActiveRecord
         if ($obj instanceof Project) {
             $model->project_id = $obj->id;
         }
-        $model->state_id = Feed::STATE_ACTIVE;
+        $model->state_id = Feed::STATE_PUBLISHED;
         if (! $model->save()) {
             VarDumper::dump($model->errors);
             return false;
