@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+          //  'title',
             [
 			'attribute' => 'currency_id',
 			'format'=>'raw',
@@ -43,10 +43,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('type_id'),
 			],
-            [
+            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             /*'description:html',*/
             [
 			'attribute' => 'company_id',

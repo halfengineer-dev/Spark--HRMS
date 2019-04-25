@@ -85,7 +85,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return self::listData(Project::findActive()->all());
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     public static function getTypeOptions()
@@ -220,7 +220,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getAssignToOptions()
     {
-        return self::listData(User::findActive()->all());
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public function beforeValidate()
