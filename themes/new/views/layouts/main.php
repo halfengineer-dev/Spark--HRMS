@@ -1,8 +1,8 @@
 <?php
 use app\assets\AppAsset;
+use app\modules\shadow\components\ShadowWidget;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\widgets\Menu;
 
 $user = Yii::$app->user->identity;
 
@@ -13,24 +13,23 @@ $user = Yii::$app->user->identity;
 AppAsset::register($this);
 ?>
 <?php
-
 $this->beginPage()?>
+<!DOCTYPE html>
 <html lang="<?=Yii::$app->language?>">
+
 <head>
+
 <meta charset="<?=Yii::$app->charset?>" />
-    <?=Html::csrfMetaTags ()?>
-   
+
 <script type="text/javascript">
 
     var base_url = "<?=Url::toRoute("/");?>";
 
     </script>
-    <?php
-    
-    $this->head()?>
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport"
 	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
 <title><?=Html::encode ( $this->title )?></title>
 
 <!-- Global stylesheets -->
@@ -51,7 +50,7 @@ echo $this->theme->getUrl('assets/css/bootstrap_limitless.min.css')?>"
 	rel="stylesheet" type="text/css">
 <link
 	href="<?php
-echo $this->theme->getUrl('global_assets/css/icons/icomoon/styles.css')?>assets/css/layout.min.css"
+echo $this->theme->getUrl('assets/css/layout.min.css')?>"
 	rel="stylesheet" type="text/css">
 <link
 	href="<?php
@@ -59,7 +58,7 @@ echo $this->theme->getUrl('assets/css/components.min.css')?>"
 	rel="stylesheet" type="text/css">
 <link
 	href="<?php
-echo $this->theme->getUrl('assets/css/colors.min.css')?>a"
+echo $this->theme->getUrl('assets/css/colors.min.css')?>"
 	rel="stylesheet" type="text/css">
 <!-- /global stylesheets -->
 
@@ -96,23 +95,22 @@ echo $this->theme->getUrl('global_assets/js/plugins/ui/moment/moment.min.js')?>"
 echo $this->theme->getUrl('global_assets/js/plugins/pickers/daterangepicker.js')?>"></script>
 
 <script src="<?php
-echo $this->theme->getUrl('assets/js/app.js')?>"></script>
+echo $this->theme->getUrl('>assets/js/app.js')?>"></script>
 <script
 	src="<?php
 echo $this->theme->getUrl('global_assets/js/demo_pages/dashboard.js')?>"></script>
 <!-- /theme JS files -->
 
 </head>
-
-
-<body class="navbar-top">
 <?php
 
 $this->beginBody()?>
+<body class="navbar-top">
+
 	<!-- Main navbar -->
 	<div class="navbar navbar-expand-md navbar-dark fixed-top">
 		<div class="navbar-brand">
-			<a href="index.html" class="d-inline-block">
+			<a href="<?= Url::home();?>" class="d-inline-block">
 				<h3>ProMIS.ONE</h3>
 			</a>
 		</div>
@@ -140,6 +138,7 @@ $this->beginBody()?>
 
 			<span class=" ml-md-3 mr-md-auto d-flex">
 				<div class="input-group  rounded-round mr-5">
+
 					<input type="text" class="form-control" placeholder="Search">
 					<div class="input-group-append">
 						<button type="button" class="btn btn-light dropdown-toggle"
@@ -403,7 +402,11 @@ $this->beginBody()?>
 					class="navbar-nav-link dropdown-toggle" data-toggle="dropdown"> <img
 						src="<?php
     echo $this->theme->getUrl('global_assets/images/placeholders/placeholder.jpg')?>"
-						class="rounded-circle" alt=""> <span>Victoria</span>
+						class="rounded-circle" alt=""> <span>
+                                <?php
+                                
+                                echo Yii::$app->user->identity->full_name;
+                                ?></span>
 				</a>
 
 					<div class="dropdown-menu dropdown-menu-right">
@@ -422,6 +425,9 @@ $this->beginBody()?>
 		</div>
 	</div>
 	<!-- /main navbar -->
+
+
+	<!-- Page content -->
 	<div class="page-content">
 
 		<!-- Main sidebar -->
@@ -454,7 +460,9 @@ $this->beginBody()?>
 							</div>
 
 							<div class="media-body">
-								<div class="media-title font-weight-semibold">Victoria Baker</div>
+								<div class="media-title font-weight-semibold"> <?php
+        echo Yii::$app->user->identity->full_name;
+        ?></div>
 								<div class="font-size-xs opacity-50">
 									<i class="icon-pin font-size-sm"></i> &nbsp;Santa Ana, CA
 								</div>
@@ -472,14 +480,40 @@ $this->beginBody()?>
 				<!-- Main navigation -->
 				<div class="card card-sidebar-mobile">
 					<ul class="nav nav-sidebar" data-nav-type="accordion">
-							<?php
-    
-    if (method_exists($this->context, 'renderNav')) {
-        ?>
-			<?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'nav  nav-stacked side-navigation' ],'submenuTemplate' => "\n<ul class='child-list'>\n{items}\n</ul>\n" ] );?>
-	<?php
-    }
-    ?>
+						<li class="nav-item nav-item-submenu"><a href="#" class="nav-link">
+								<i class="icon-home4"></i> <span> Dashboard </span>
+						</a>
+							<ul class="nav nav-group-sub" data-submenu-title="Layouts">
+								<li class="nav-item"><a href="#" class="nav-link active"> <i
+										class="icon-users"></i> <span> Developers </span>
+								</a></li>
+							</ul></li>
+						<li class="nav-item nav-item-submenu"><a href="#" class="nav-link"><i
+								class="icon-user"></i> <span>My</span></a>
+
+							<ul class="nav nav-group-sub" data-submenu-title="Layouts">
+								<li class="nav-item"><a href="#" class="nav-link active">Project
+										Status</a></li>
+								<li class="nav-item"><a href="#" class="nav-link">Daily Status</a></li>
+								<li class="nav-item"><a href="#" class="nav-link">TODO</a></li>
+								<li class="nav-item"><a href="#" class="nav-link">Leave Requests</a></li>
+								<li class="nav-item"><a href="#" class="nav-link">Reviews</a></li>
+								<li class="nav-item"><a href="#" class="nav-link">Tickets</a></li>
+							</ul></li>
+						<li class="nav-item"><a href="#" class="nav-link"><i
+								class="icon-color-sampler"></i> <span>Projects</span></a></li>
+						<li class="nav-item"><a href="#" class="nav-link"><i
+								class="icon-stack"></i> <span>Tasks</span></a></li>
+						<li class="nav-item"><a href="#" class="nav-link"><i
+								class="icon-pencil3"></i> <span>Trainings</span></a></li>
+						<li class="nav-item"><a href="#" class="nav-link"><i
+								class="icon-stack2"></i> <span>Documents</span></a></li>
+						<li class="nav-item nav-item-submenu"><a href="#" class="nav-link"><i
+								class="icon-people"></i> <span>Cs Teams</span></a>
+							<ul class="nav nav-group-sub" data-submenu-title="Starter kit">
+								<li class="nav-item"><a href="../seed/sidebar_none.html"
+									class="nav-link">Test Requests</a></li>
+							</ul></li>
 						<!-- /page kits -->
 					</ul>
 				</div>
@@ -496,38 +530,13 @@ $this->beginBody()?>
 		<div class="content-wrapper">
 
 			<!-- Page header -->
-			<div class="page-header page-header-light">
-				<div class="page-header-content header-elements-md-inline">
-					<div class="page-title d-flex">
-						<h4>
-							<i class="icon-home2 mr-2"></i> <span
-								class="font-weight-semibold">Home</span> - Dashboard
-						</h4>
-						<a href="#" class="header-elements-toggle text-default d-md-none"><i
-							class="icon-more"></i></a>
-					</div>
 
-					<div class="header-elements d-none">
-						<div class="d-flex justify-content-center">
-							<a href="#" class="btn btn-link btn-float text-default"><i
-								class="icon-calendar5 text-primary"></i> <span>Calender</span></a>
-						</div>
-					</div>
-				</div>
-
-				<div class="breadcrumb-line breadcrumb-line-light"></div>
-			</div>
 			<!-- /page header -->
 
 
 			<!-- Content area -->
-			<div class="content">
-				<!-- dashboard content -->
-
+			<?= ShadowWidget::widget ()?>
                 <?=$content;?>
-					
-						<!-- /dashboard content -->
-			</div>
 			<!-- /content area -->
 
 
@@ -541,8 +550,10 @@ $this->beginBody()?>
 				</div>
 
 				<div class="navbar-collapse collapse " id="navbar-footer">
-					<span class="navbar-text text-center full-width">© 2019 ProMIS.ONE
-						. All Rights Reserved</span>
+					<span class="navbar-text text-center full-width">&copy; 2016-<?php echo date('Y')?>  <a
+						target="_blank" href="<?= Url::home();?>"><?= Yii::$app->name ?></a>
+						| All Rights Reserved. Powered By <a target="_blank"
+						href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a></span>
 				</div>
 			</div>
 			<!-- /footer -->
@@ -551,13 +562,11 @@ $this->beginBody()?>
 		<!-- /main content -->
 
 	</div>
-	<?php
+	<!-- /page content -->
+<?php
 
 $this->endBody()?>
-	</body>
+</body>
 	<?php
-
 $this->endPage()?>
-	</html>
-
-
+</html>
