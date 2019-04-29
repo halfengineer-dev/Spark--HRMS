@@ -100,7 +100,7 @@ echo TDashBox::widget([
 			<div class="col-md-6">
 			<?php
 $dataTotal = Request::monthly();
-$dataState = Request::monthly(Request::STATE_ACTIVE);
+$dataState = Request::monthly(Request::STATE_ASSIGNED);
 ?>
 <?php
 echo Highcharts::widget([

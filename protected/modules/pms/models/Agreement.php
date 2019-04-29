@@ -34,6 +34,7 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Agreement extends \app\components\TActiveRecord
 {
@@ -107,6 +108,11 @@ class Agreement extends \app\components\TActiveRecord
             "TYPE2",
             "TYPE3"
         ];
+    }
+    
+    public static function getClientOptions()
+    {
+        return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
     }
 
     public function beforeValidate()

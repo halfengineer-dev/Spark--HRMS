@@ -114,7 +114,7 @@ class ProjectStatusController extends TController
     {
         $model = new ProjectStatus();
         $model->loadDefaultValues();
-        $model->state_id = ProjectStatus::STATE_ACTIVE;
+        $model->state_id = ProjectStatus::STATE_SUBMITTED;
         
         $model->date = date('Y-m-d');
         

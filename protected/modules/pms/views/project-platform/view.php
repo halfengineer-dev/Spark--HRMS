@@ -41,10 +41,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'value' => $model->getRelatedDataLink('project_id'),
 			],
             'repo_url:url',
-            [
+            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',

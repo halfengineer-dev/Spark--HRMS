@@ -80,7 +80,7 @@ echo \app\components\TDetailView::widget([
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
-                'value' => $model->getPlatform()
+                'value' => $model->platform
             ],
             'test_request_id',
             'duplicate_id',
