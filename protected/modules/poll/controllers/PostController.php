@@ -9,14 +9,15 @@ use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
 use app\modules\poll\models\Post;
+use app\modules\poll\models\Response;
 use app\modules\poll\models\Type;
 use app\modules\poll\models\search\Post as PostSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\poll\models\Response;
 
 /**
  * PostController implements the CRUD actions for Post model.
@@ -37,7 +38,9 @@ class PostController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'assign'
+                            'assign',
+                            'clone',
+                            'export'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -116,7 +119,7 @@ class PostController extends TController
     {
         $model = new Post();
         $model->loadDefaultValues();
-        $model->state_id = Post::STATE_ACTIVE;
+        $model->state_id = Post::STATE_PUBLISHED;
         
         /*
          * if (is_numeric($id)) {
@@ -145,52 +148,55 @@ class PostController extends TController
             'model' => $model
         ]);
     }
-    /* public function actionAssign( $id)
-    {
-        $searchModel = new \app\models\search\User();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
-        $model = new Response();
-        $model->loadDefaultValues();
-        $model->state_id = Response::STATE_ACTIVE;
-        
-        if (is_numeric($id)) {
-            $resume = Post::findOne($id);
-            if ($resume)
-                $model->question_id = $id;
-                else
-                    throw new NotFoundHttpException('The requested resume does not exist.');
-        }
-        
-        
-        $model->checkRelatedData([
-            'created_by_id' => User::class,
-            'question_id' => Post::class,
-        ]);
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
-        }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
-        $this->updateMenuItems();
-        return $this->render('assign', [
-            'model' => $model,
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
-        ]);
-        
-    } */
+
+    /*
+     * public function actionAssign( $id)
+     * {
+     * $searchModel = new \app\models\search\User();
+     * $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+     *
+     * $model = new Response();
+     * $model->loadDefaultValues();
+     * $model->state_id = Response::STATE_ACTIVE;
+     *
+     * if (is_numeric($id)) {
+     * $resume = Post::findOne($id);
+     * if ($resume)
+     * $model->question_id = $id;
+     * else
+     * throw new NotFoundHttpException('The requested resume does not exist.');
+     * }
+     *
+     *
+     * $model->checkRelatedData([
+     * 'created_by_id' => User::class,
+     * 'question_id' => Post::class,
+     * ]);
+     * $post = \yii::$app->request->post ();
+     * if (\yii::$app->request->isAjax && $model->load ( $post )) {
+     * \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+     * return TActiveForm::validate ( $model );
+     * }
+     * if ($model->load($post) && $model->save()) {
+     * return $this->redirect($model->getUrl());
+     * }
+     * $this->updateMenuItems();
+     * return $this->render('assign', [
+     * 'model' => $model,
+     * 'searchModel' => $searchModel,
+     * 'dataProvider' => $dataProvider
+     * ]);
+     *
+     * }
+     */
     public function actionAssign($id)
     {
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-       
+        
         $model = new Response();
         $model->loadDefaultValues();
-        $model->state_id = Response::STATE_ACTIVE; 
+        $model->state_id = Response::STATE_PUBLISHED;
         
         if (is_numeric($id)) {
             $poll = Post::findOne($id);
@@ -202,8 +208,8 @@ class PostController extends TController
         
         $model->checkRelatedData([
             'created_by_id' => User::class,
-            'question_id' => Post::class,
-           
+            'question_id' => Post::class
+        
         ]);
         
         $post = \yii::$app->request->post();
@@ -219,10 +225,10 @@ class PostController extends TController
                 foreach ($responseIds as $responseId) {
                     $new = new Response();
                     $new->loadDefaultValues();
-                    $new->state_id = Response::STATE_ACTIVE;
+                    $new->state_id = Response::STATE_PUBLISHED;
                     $new->question_id = $id;
-                   // $new->user_id = $sessionId;
-                   // $model->sendInvitationMailtoAttende($new);
+                    // $new->user_id = $sessionId;
+                    // $model->sendInvitationMailtoAttende($new);
                     if (! $new->save()) {
                         print_r($new->getErrors());
                     }
@@ -239,6 +245,7 @@ class PostController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+
     /**
      * Updates an existing Post model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -261,6 +268,51 @@ class PostController extends TController
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
+        ]);
+    }
+
+    public function actionClone($id)
+    {
+        $pollPost = $this->findModel($id);
+        
+        $model = new Post();
+        
+        $model->question = $pollPost->question;
+        $model->option_1 = $pollPost->option_1;
+        $model->option_2 = $pollPost->option_2;
+        $model->option_3 = $pollPost->option_3;
+        $model->option_4 = $pollPost->option_4;
+        $model->option_5 = $pollPost->option_5;
+        $model->state_id = Post::STATE_PUBLISHED;
+        $model->type_id = $pollPost->type_id;
+        $model->created_by_id = $pollPost->created_by_id;
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionExport($id)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        $searchModel = new \app\modules\poll\models\search\Response();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'question_id' => $model->id
+        ]);
+        return $this->render('grid-response', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -385,10 +437,22 @@ class PostController extends TController
                     ];
                 }
                 break;
-            
+            case 'export':
+                {
+                    $this->menu['index'] = [
+                        'label' => '<i class="fa fa-print"></i> ' . Yii::t('app', 'Export'),
+                        'title' => 'Export',
+                        'url' => Url::current([
+                            'export' => 1
+                        ]),
+                        'visible' => User::isAdmin()
+                    ];
+                }
+                break;
             default:
             case 'view':
                 {
+                    
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -398,8 +462,19 @@ class PostController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['export'] = array(
+                            'label' => '<span class="glyphicon glyphicon-file">Export</span>',
+                            'title' => Yii::t('app', 'Export'),
+                            'url' => array(
+                                'export',
+                                'id' => $model->id,
+                                'export' => 1
+                            )
+                            // 'visible' => User::isAdmin ()
+                        
+                        );
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="fa fa-cloud-download">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
