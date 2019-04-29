@@ -44,7 +44,8 @@ $config = [
                     'class' => 'yii\log\FileTarget',
                     'levels' => [
                         'error',
-                        'warning'
+                        'warning',
+                        'trace'
                     ]
                 ]
             ]
@@ -92,7 +93,7 @@ $config = [
         'view' => [
             'theme' => [
                 'class' => 'app\components\AppTheme',
-                'name' => 'new'
+                'name' => 'superflat'
             ]
         ]
     ],
@@ -164,8 +165,11 @@ if (YII_ENV == 'dev') {
         'errorAction' => 'site/error'
     ];
 } else {
+	$config['modules']['logger'] = [
+		'class' => 'app\modules\logger\Module'
+	];
     $config['components']['errorHandler'] = [
-        'errorAction' => 'log/custom-error'
+        'errorAction' => 'logger/log/custom-error'
     ];
 }
 if (defined('ENABLE_LDAP')) {

@@ -1,6 +1,9 @@
 [submodule "protected/components"]
 	path = protected/components
 	url = http://192.168.10.21/yii2/components.git
+[submodule "protected/modules/logger"]
+	path = protected/modules/logger
+	url = http://192.168.10.21/yii2/modules/logger.git	
 [submodule "protected/modules/backup"]
 	path = protected/modules/backup
 	url = http://192.168.10.21/yii2/modules/backup.git

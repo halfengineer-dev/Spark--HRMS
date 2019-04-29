@@ -10,6 +10,8 @@ use app\models\User;
 use Yii;
 use yii\web\Controller;
 use yii\web\HttpException;
+use yii\helpers\ArrayHelper;
+use yii\helpers\VarDumper;
 
 abstract class TBaseController extends Controller
 {
@@ -95,7 +97,7 @@ abstract class TBaseController extends Controller
 
     public function renderNav()
     {
-        $this->nav_left = [
+        $nav_left = [
 
             self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'tachometer', (! User::isGuest())),
 
@@ -109,7 +111,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'poll', User::isManager()),
                 self::addMenu(Yii::t('app', 'Features'), '//feature/index/', 'tasks', User::isManager()),
                 self::addMenu(Yii::t('app', 'Settings'), '//setting/index/', 'cog', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Logs'), '//log/', 'file', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Logs'), '//logger/log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (! User::isGuest())),
@@ -132,7 +134,7 @@ abstract class TBaseController extends Controller
             ])
         ];
         if (yii::$app->hasModule('pms')) {
-            $this->nav_left['pms'] = self::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', User::isUser(), [
+            $nav_left['pms'] = self::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', User::isUser(), [
                 self::addMenu(\Yii::t('app', 'Home'), '//pms', 'lock', User::isUser()),
                 self::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'th-list', User::isUser()),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::isUser()),
@@ -142,13 +144,13 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('qa')) {
-            $this->nav_left['qa'] = self::addMenu(\Yii::t('app', 'QA'), '#', 'key ', User::isUser(), [
+            $nav_left['qa'] = self::addMenu(\Yii::t('app', 'QA'), '#', 'key ', User::isUser(), [
                 self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isUser()),
                 self::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', User::isUser())
             ]);
         }
         if (yii::$app->hasModule('gitlab')) {
-            $this->nav_left['it'] = self::addMenu(\Yii::t('app', 'IT'), '#', 'key ', User::isAdmin(), [
+            $nav_left['it'] = self::addMenu(\Yii::t('app', 'IT'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tickets'), '//support/ticket/it', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Devices'), '//asset/device', 'th-list', User::isManager()),
@@ -159,7 +161,7 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('report')) {
-            $this->nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
+            $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Projects'), '//report/project', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//report/task', 'lock', User::isAdmin()),
@@ -167,14 +169,13 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('hris')) {
-            $this->nav_left['hris'] = self::addMenu(\Yii::t('app', 'HRIS'), '#', 'key ', User::isAdmin(), [
+            $nav_left['hris'] = self::addMenu(\Yii::t('app', 'HRIS'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Address'), '//employee/address', 'lock', User::isAdmin()),
-   
+                self::addMenu(\Yii::t('app', 'Address'), '//employee/address', 'lock', User::isAdmin())
             ]);
         }
         if (yii::$app->hasModule('finance')) {
-            $this->nav_left['finance'] = self::addMenu(\Yii::t('app', 'Finances'), '#', 'key ', User::isAdmin(), [
+            $nav_left['finance'] = self::addMenu(\Yii::t('app', 'Finances'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Home'), '//finance', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Projections'), '//finance/projection', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Income'), '//finance/income', 'lock', User::isAdmin()),
@@ -186,33 +187,43 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('attendance'))
-            $this->nav_left[] = \app\modules\attendance\Module::subNav();		
+            $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
         if (yii::$app->hasModule('review'))
-            $this->nav_left[] = \app\modules\review\Module::subNav();
+            $nav_left['review'] = \app\modules\review\Module::subNav();
         if (yii::$app->hasModule('payroll'))
-            $this->nav_left[] = \app\modules\payroll\Module::subNav();
+            $nav_left['payroll'] = \app\modules\payroll\Module::subNav();
         if (yii::$app->hasModule('training'))
-            $this->nav_left[] = \app\modules\training\Module::subNav();
+            $nav_left['training'] = \app\modules\training\Module::subNav();
         if (yii::$app->hasModule('employee'))
-                $this->nav_left[] = \app\modules\employee\Module::subNav();
+            $nav_left['employee'] = \app\modules\employee\Module::subNav();
         if (yii::$app->hasModule('wiki'))
-            $this->nav_left[] = \app\modules\wiki\Module::subNav();
+            $nav_left['wiki'] = \app\modules\wiki\Module::subNav();
         if (yii::$app->hasModule('fileshare'))
-            $this->nav_left[] = \app\modules\fileshare\Module::subNav();
+            $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
-            $this->nav_left[] = \app\modules\help\Module::subNav();
+            $nav_left['help'] = \app\modules\help\Module::subNav();
 
         if (User::isAdmin()) {
             if (yii::$app->hasModule('massemailer'))
-                $this->nav_left[] = \app\modules\massemailer\Module::subNav();
+                $nav_left['massemailer'] = \app\modules\massemailer\Module::subNav();
             if (yii::$app->hasModule('emailreader'))
-                $this->nav_left[] = \app\modules\emailreader\Module::subNav();
+                $nav_left['emailreader'] = \app\modules\emailreader\Module::subNav();
             if (yii::$app->hasModule('rbac'))
-                $this->nav_left[] = \app\modules\rbac\Module::subNav();
+                $nav_left['rbac'] = \app\modules\rbac\Module::subNav();
             if (yii::$app->hasModule('workflow'))
-                $this->nav_left[] = \app\modules\workflow\Module::subNav();
+                $nav_left['workflow'] = \app\modules\workflow\Module::subNav();
         }
 
+        if (isset($this->module) && $this->module->id != \Yii::$app->id && isset($nav_left[$this->module->id])) {
+            // VarDumper::dump($nav_left[$this->module->id]['items']);
+            $this->nav_left = $nav_left[$this->module->id]['items'];
+            if (! empty($this->nav_left)) {
+                $this->nav_left[] = self::addMenu(\Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
+                return $this->nav_left;
+            }
+        }
+
+        $this->nav_left = $nav_left;
         return $this->nav_left;
     }
 }
