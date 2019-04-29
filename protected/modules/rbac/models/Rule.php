@@ -8,7 +8,8 @@
  * This is the model class for table "tbl_rbac_rule".
  *
  * @property integer $id
- * @property string $name
+ * @property string $route
+ * @property string $module
  * @property integer $group_id
  * @property integer $role_id
  * @property integer $user_id
@@ -20,6 +21,7 @@
 namespace app\modules\rbac\models;
 
 use Yii;
+use app\models\Feed;
 use yii\helpers\ArrayHelper;
 
 class Rule extends \app\components\TActiveRecord
@@ -27,7 +29,7 @@ class Rule extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->name . ':' . $this->getGroup() . '-' . $this->getRole() . '-' . $this->getUser();
+        return (string) $this->route . ':' . $this->getGroup() . '-' . $this->getRole() . '-' . $this->getUser();
     }
 
     public static function getGroupOptions()
@@ -147,6 +149,9 @@ class Rule extends \app\components\TActiveRecord
 
     public function beforeValidate()
     {
+        if (! parent::beforeValidate()) {
+            return false;
+        }
         if ($this->isNewRecord) {
             if (empty($this->user_id)) {
                 $this->user_id = self::getCurrentUser();
@@ -158,7 +163,7 @@ class Rule extends \app\components\TActiveRecord
                 $this->created_by_id = self::getCurrentUser();
             }
         } else {}
-        return parent::beforeValidate();
+        return true;
     }
 
     /**
@@ -179,13 +184,6 @@ class Rule extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'name',
-                    'created_by_id'
-                ],
-                'required'
-            ],
-            [
-                [
                     'group_id',
                     'role_id',
                     'user_id',
@@ -203,23 +201,25 @@ class Rule extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'name'
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'route',
+                    'module'
                 ],
                 'string',
                 'max' => 64
             ],
             [
                 [
-                    'name'
+                    'route',
+                    'module'
                 ],
                 'trim'
             ],
-/*             [
-                [
-                    'name'
-                ],
-                'app\components\TNameValidator'
-            ], */
             [
                 [
                     'state_id'
@@ -245,7 +245,8 @@ class Rule extends \app\components\TActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'name' => Yii::t('app', 'Name'),
+            'route' => Yii::t('app', 'Route'),
+            'module' => Yii::t('app', 'Module'),
             'group_id' => Yii::t('app', 'Group'),
             'role_id' => Yii::t('app', 'Role'),
             'user_id' => Yii::t('app', 'User'),
@@ -259,8 +260,8 @@ class Rule extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
-        $relations['id'] = [
+
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -289,7 +290,7 @@ class Rule extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -297,7 +298,8 @@ class Rule extends \app\components\TActiveRecord
     {
         $json = [];
         $json['id'] = $this->id;
-        $json['name'] = $this->name;
+        $json['route'] = $this->route;
+        $json['module'] = $this->module;
         $json['group_id'] = $this->group_id;
         $json['role_id'] = $this->role_id;
         $json['user_id'] = $this->user_id;
@@ -313,18 +315,16 @@ class Rule extends \app\components\TActiveRecord
     {
         return '/rbac/' . parent::getControllerID();
     }
-    public function execute($user,  $params)
-    {
-        return true;
-    }
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
-            $model->name = $faker->text(10);
+
+            $model->route = $faker->text(10);
+            $model->module = $faker->text(10);
             $model->group_id = 1;
             $model->role_id = 1;
             $model->user_id = 1;
@@ -341,18 +341,22 @@ class Rule extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
-            $model->name = isset($item['name']) ? $item['name'] : $faker->text(10);
-            
+
+            $model->route = isset($item['route']) ? $item['route'] : $faker->text(10);
+
+            $model->module = isset($item['module']) ? $item['module'] : $faker->text(10);
+
             $model->group_id = isset($item['group_id']) ? $item['group_id'] : 1;
-            
+
             $model->role_id = isset($item['role_id']) ? $item['role_id'] : 1;
-            
+
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            $model->save();
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
         }
     }
 }

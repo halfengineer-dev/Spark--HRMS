@@ -22,7 +22,7 @@ class Rule extends RuleModel
     {
         return [
             [['id', 'group_id', 'role_id', 'user_id', 'state_id', 'type_id', 'created_by_id'], 'integer'],
-            [['name', 'created_on'], 'safe'],
+            [['route', 'module', 'created_on'], 'safe'],
         ];
     }
 
@@ -71,7 +71,8 @@ class Rule extends RuleModel
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'name', $this->name])
+            ->andFilterWhere(['like', 'route', $this->route])
+            ->andFilterWhere(['like', 'module', $this->module])
             ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;

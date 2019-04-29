@@ -1,11 +1,12 @@
 <?php
 use app\assets\AppAsset;
+use app\components\TActiveForm;
 use app\modules\shadow\components\ShadowWidget;
 use yii\bootstrap4\Breadcrumbs;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Menu;
-
+use app\components\FlashMessage;
 
 /* @var $this \yii\web\View */
 /* @var $content string */
@@ -50,7 +51,10 @@ echo $this->theme->getUrl('vendors/bower_components/malihu-custom-scrollbar-plug
 <link href="<?php
 echo $this->theme->getUrl('css/app.css')?>"
 	rel="stylesheet">
-
+<link rel="stylesheet"
+	href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
+	integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf"
+	crossorigin="anonymous">
 </head>
 
 
@@ -65,8 +69,7 @@ $this->beginBody()?>
 		<ul class="header-inner">
 
 			<!-- Logo -->
-			<li class="logo">
-				<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3></a>
+			<li class="logo"><a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3></a>
 			</li>
 
 			<!-- Messages -->
@@ -397,20 +400,24 @@ $this->beginBody()?>
 			<li class="top-search"><input class="ts-input"
 				placeholder="Search..." type="text"> <i
 				class="ts-reset zmdi zmdi-close"></i></li>
-				
+
 			<!-- Settings -->
 			<li class="pull-right dropdown hidden-xs"><a href="#"
-				data-toggle="dropdown"> <i class="zmdi zmdi-profile"></i>
-				<span
-						class="d-block">Mallinda Hollaway</span>
+				data-toggle="dropdown"> <i class="zmdi zmdi-profile"></i> <span
+					class="d-block"><?php echo Yii::$app->user->identity->full_name;?></span>
 			</a>
 				<ul class="dropdown-menu">
-					<li><a href="#">View Profile</a></li>
-					<li><a href="#">Privacy Settings</a></li>
-					<li><a href="#">Settings</a></li>
+					<li><a href="<?php echo Yii::$app->user->identity->getUrl()?>">View
+							Profile</a></li>
+					<li><a
+						href="<?php echo Yii::$app->user->identity->getUrl('changepassword')?>">Change
+							Password</a></li>
+					<li><a
+						href="<?php echo Yii::$app->user->identity->getUrl('settings')?>">Settings</a></li>
 					<li><a data-toggle="fullscreen" href="#">Toggle Fullscreen</a></li>
-					<li><a data-toggle="localStorage" href="#">Clear Local Storage</a></li>					
-					<li><a href="#">Logout</a></li>
+					<li><a data-toggle="localStorage" href="#">Clear Local Storage</a></li>
+					<li><a
+						href="<?php echo Yii::$app->user->identity->getUrl('logot')?>">Logout</a></li>
 				</ul></li>
 
 			<!-- Quick Apps -->
@@ -419,7 +426,7 @@ $this->beginBody()?>
 			</a>
 
 				<div class="dropdown-menu pull-right" id="launch-apps">
-					<div class="dropdown-header bg-teal"> APPS</div>
+					<div class="dropdown-header bg-teal">APPS</div>
 
 					<div class="la-body">
 						<div class="lab-item">
@@ -438,12 +445,14 @@ $this->beginBody()?>
 						</div>
 
 						<div class="lab-item">
-							<a href="http://192.168.10.22" class="bg-orange"> <i class="zmdi zmdi-trending-up"></i>
+							<a href="http://192.168.10.22" class="bg-orange"> <i
+								class="zmdi zmdi-trending-up"></i>
 							</a> <small>Git-22</small>
 						</div>
 
 						<div class="lab-item">
-							<a href="http://192.168.10.24" class="bg-cyan"> <i class="zmdi zmdi-view-headline"></i>
+							<a href="http://192.168.10.24" class="bg-cyan"> <i
+								class="zmdi zmdi-view-headline"></i>
 							</a> <small>IT Helpdesk</small>
 						</div>
 
@@ -544,6 +553,7 @@ $this->beginBody()?>
 
 	<!--body wrapper start-->
 	<section id="content" class="main_wrapper">
+			<?= FlashMessage::widget()?>
 			<?= ShadowWidget::widget ()?>
                 <?=$content;?>
 
@@ -567,10 +577,12 @@ $this->beginBody()?>
 
 	<!-- body content end-->
 
-	<!-- Javascript Libraries
-        <script src="<?php echo $this->theme->getUrl ('vendors/bower_components/jquery/dist/jquery.min.js' )?>"></script>
-        <script src="<?php echo $this->theme->getUrl ('vendors/bower_components/bootstrap/dist/js/bootstrap.min.js' )?>"></script>
-       -->
+	<!-- Javascript Libraries  -->
+	<script
+		src="<?php echo $this->theme->getUrl ('vendors/bower_components/jquery/dist/jquery.min.js' )?>"></script>
+	<script
+		src="<?php echo $this->theme->getUrl ('vendors/bower_components/bootstrap/dist/js/bootstrap.min.js' )?>"></script>
+
 	<script
 		src="<?php echo $this->theme->getUrl ('vendors/bower_components/flot/jquery.flot.js' )?>"></script>
 	<script

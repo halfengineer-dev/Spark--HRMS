@@ -9755,3 +9755,7 @@ a.thumbnail.active,a.thumbnail:focus,a.thumbnail:hover{
 .mCSB_inside>.mCSB_container{
     margin-right:0
 }
+.ui-widget {
+
+    font-size: 0.9em;
+}
