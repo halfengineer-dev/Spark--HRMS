@@ -5,17 +5,18 @@
  */
 namespace app\modules\poll\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\User;
+use app\modules\poll\models\Post;
 use app\modules\poll\models\Response;
 use app\modules\poll\models\search\Response as ResponseSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
+use yii\helpers\Url;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\poll\models\Post;
+use yii\web\NotFoundHttpException;
 /**
  * ResponseController implements the CRUD actions for Response model.
  */
@@ -108,7 +109,7 @@ class ResponseController extends TController
     {
         $model = new Response();
         $model->loadDefaultValues();
-        $model->state_id = Response::STATE_ACTIVE;
+        $model->state_id = Response::STATE_PUBLISHED;
         
         $checkResponseSubmition = Response::findOne(['question_id' => $id, 'created_by_id' => Yii::$app->user->id]);
         if(!empty($checkResponseSubmition)){
@@ -258,6 +259,16 @@ class ResponseController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    if ($model->exportData() == true)
+                        $this->menu['index'] = [
+                            'label' => '<i class="fa fa-print"></i> ' . Yii::t('app', 'Export'),
+                            'title' => 'Export',
+                            'url' => Url::current([
+                                'export' => 1
+                            ]),
+                            'visible' => User::isAdmin()
+                        ];
+                        
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

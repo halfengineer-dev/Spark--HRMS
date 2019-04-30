@@ -103,19 +103,17 @@ class RuleController extends TController
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd( $m = null)
     {
         $model = new Rule();
         $model->loadDefaultValues();
         $model->state_id = Rule::STATE_ACTIVE;
         
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
-            if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
-        }*/
+        if (!is_null($m)) {
+           
+            $model->module = $m;
+                
+        }
         
         $model->checkRelatedData([
                ]);

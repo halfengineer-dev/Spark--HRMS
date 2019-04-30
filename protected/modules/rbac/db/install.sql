@@ -16,7 +16,8 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 DROP TABLE IF EXISTS `tbl_rbac_rule`;
 CREATE TABLE IF NOT EXISTS `tbl_rbac_rule` (
  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(64) COLLATE utf8_unicode_ci NOT NULL,
+  `route` varchar(64) COLLATE utf8_unicode_ci NOT NULL DEFAULT '*/*',
+  `module` varchar(64) COLLATE utf8_unicode_ci NOT NULL DEFAULT '@',
   `group_id` int(11) NOT NULL DEFAULT '0',
   `role_id` int(11) NOT NULL DEFAULT '0',
   `user_id` int(11) NOT NULL DEFAULT '0',

@@ -163,10 +163,7 @@ if (method_exists($this->context, 'renderNav')) {
 					
 
 
-                                <?php
-                                
-                                echo Yii::$app->user->identity->full_name;
-                                ?>
+                                <?php echo Yii::$app->user->identity->full_name;?>
                                 <span class=" fa fa-angle-down"></span>
 							</a>
 								<ul class="dropdown-menu dropdown-usermenu purple pull-right">

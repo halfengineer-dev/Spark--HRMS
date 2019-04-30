@@ -125,13 +125,14 @@ class Post extends \app\components\TActiveRecord
             [
                 [
                     'state_id',
-                    'type_id',
+                   // 'type_id',
                     'created_by_id'
                 ],
                 'integer'
             ],
             [
                 [
+                    'type_id',
                     'created_on'
                 ],
                 'safe'
@@ -420,4 +421,14 @@ class Post extends \app\components\TActiveRecord
                 $model->save();
             }
     }
+    
+    public function getResponse() {
+        
+        return $this->hasMany(Response::className(), [
+            'question_id' => 'id'
+        ]);
+        
+    }
+    
+ 
 }

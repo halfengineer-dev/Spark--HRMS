@@ -21,8 +21,8 @@ class Post extends PostModel
     public function rules()
     {
         return [
-            [['id', 'state_id', 'type_id', 'created_by_id'], 'integer'],
-            [['question', 'option_1', 'option_2', 'option_3', 'option_4', 'option_5', 'created_on'], 'safe'],
+            [['id', 'state_id',  'created_by_id'], 'integer'],
+            [['question', 'option_1', 'option_2', 'option_3', 'option_4', 'option_5', 'created_on','type_id'], 'safe'],
         ];
     }
 
@@ -46,7 +46,7 @@ class Post extends PostModel
      */
     public function search($params)
     {
-        $query = PostModel::find();
+        $query = PostModel::find()->joinWith('type');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -63,7 +63,7 @@ class Post extends PostModel
 
         $query->andFilterWhere([
             'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
+            'title' => trim($this->type_id),
             'created_by_id' => $this->created_by_id,
         ]);
 
@@ -75,7 +75,7 @@ class Post extends PostModel
             ->andFilterWhere(['like', 'option_4', $this->option_4])
             ->andFilterWhere(['like', 'option_5', $this->option_5])
             ->andFilterWhere(['like', 'created_on', $this->created_on]);
-
+          //  echo $query->createCommand()->getRawSql();die();
         return $dataProvider;
     }
 }

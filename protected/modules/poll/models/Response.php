@@ -123,8 +123,7 @@ class Response extends \app\components\TActiveRecord
             $average = $answersCount * 100 / $totalAnswers;
             
             return round($average);
-        } 
-        else
+        } else
             return 0;
     }
 
@@ -371,26 +370,27 @@ class Response extends \app\components\TActiveRecord
             $model = new self();
             
             $model->answer = $faker->randomDigit(2);
-            $model->state_id = $states[rand(0, count($states)-1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
             $model->type_id = 0;
             $model->question_id = 1;
             $model->created_by_id = User::getCurrentUser();
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->answer = isset($item['answer']) ? $item['answer'] :  $faker->randomDigit(2);
-                $model->state_id = self::STATE_ACTIVE;
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->question_id = isset($item['question_id']) ? $item['question_id'] :  $faker->text(10);
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->answer = isset($item['answer']) ? $item['answer'] : $faker->randomDigit(2);
+            $model->state_id = self::STATE_ACTIVE;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->question_id = isset($item['question_id']) ? $item['question_id'] : $faker->text(10);
+            $model->save();
+        }
     }
 }

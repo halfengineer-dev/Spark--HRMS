@@ -27,7 +27,11 @@ echo $form->errorSummary($model);
 
 
 
-		 <?php echo $form->field($model, 'name')->textInput(['maxlength' => 64]) ?>
+		 <?php echo $form->field($model, 'route')->textInput(['maxlength' => 64]) ?>
+	 		
+
+
+		 <?php echo $form->field($model, 'module')->textInput(['maxlength' => 64]) ?>
 	 		
 
 
@@ -47,7 +51,7 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 
 

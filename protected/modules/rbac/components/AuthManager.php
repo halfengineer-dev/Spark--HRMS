@@ -93,7 +93,7 @@ class AuthManager extends Component implements CheckAccessInterface
      *            name-value pairs that would be passed to rules associated
      *            with the tasks and roles assigned to the user. A param with name 'user' is added to this array,
      *            which holds the value of `$userId`.
-     * @param Assignment[] $assignments
+
      *            the assignments to the specified user
      * @return bool whether the operations can be performed by the user.
      * @since 2.0.3
@@ -138,7 +138,6 @@ class AuthManager extends Component implements CheckAccessInterface
      *            name-value pairs that would be passed to rules associated
      *            with the tasks and roles assigned to the user. A param with name 'user' is added to this array,
      *            which holds the value of `$userId`.
-     * @param Assignment[] $assignments
      *            the assignments to the specified user
      * @return bool whether the operations can be performed by the user.
      */
@@ -168,7 +167,8 @@ class AuthManager extends Component implements CheckAccessInterface
             return $item->execute($user, $params);
         }
         
-        throw new InvalidConfigException("Rule not found: {$item->name}");
+        return true;
+        throw new InvalidConfigException("Rule not found:");
     }
 
     public function getAssignments($userID)
@@ -180,17 +180,17 @@ class AuthManager extends Component implements CheckAccessInterface
         return $assignments;
     }
 
-    public function getRule($name)
+    public function getRule($route)
     {
         if ($this->rules !== null) {
-            return isset($this->rules[$name]) ? $this->rules[$name] : null;
+            return isset($this->rules[$route]) ? $this->rules[$route] : null;
         }
         
         $data = Rule::findActive()->andWhere([
             'like',
-            'name',
-            $name
-        ])->one();
+            'route',
+            $route
+        ])->all();
         
         return $data;
     }
@@ -201,7 +201,7 @@ class AuthManager extends Component implements CheckAccessInterface
             
             $query = Rule::findActive();
             foreach ($query->each() as $rule) {
-                $this->rules[$rule->name] = $rule;
+                $this->rules[$rule->route] = $rule;
             }
         }
         
