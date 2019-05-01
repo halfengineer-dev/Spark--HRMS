@@ -53,7 +53,8 @@ class RecordController extends TController
                             // 'delete',
                             'ajax',
                             'mass',
-                            'sheet'
+                            'sheet',
+                            'today'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -271,6 +272,30 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['export-monthly'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Export Monthly Sheet</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'export'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['mark'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Mark Attendance</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'mark'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['today'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Today Attendance</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'today'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -382,5 +407,46 @@ class RecordController extends TController
             'users' => $users,
             'company_name' => $company->title
         ]);
+    }
+    
+    public function actionToday()
+    {
+        $date = date('Y-m-d');
+        if (isset($_GET['Attendance']['day'])) {
+            $date = $_GET['Attendance']['day'];
+        }
+        
+        $users = User::findActive(
+            User::STATE_ACTIVE
+            )->orderBy([
+                'full_name' => SORT_ASC
+            ])->all();
+            
+            
+            $company = Company::findOne([
+                'state_id' => Company::STATE_ACTIVE
+            ]);
+            
+            $data = [
+                'date' => $date,
+                'users' => $users,
+                'company_name' => $company->title
+            ];
+            
+            $mpdf = new TPdfWriter();
+            $mpdf->WriteHTML($this->renderPartial('today', [
+                'date' => $date,
+                'users' => $users,
+                'company_name' => $company->title
+            ]));
+            
+            $fileName = 'Today Attendance';
+            return $mpdf->Output();
+            
+            return $this->render('template', [
+                'date' => $date,
+                'users' => $users,
+                'company_name' => $company->title
+            ]);
     }
 }

@@ -135,7 +135,7 @@ td {
 				<td colspan="6" width="100%" style="text-align:center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
 			</tr>
 			<tr align="center">
-				<td class="subheading centertxt" width="10%">User ID</td>
+				<td class="subheading centertxt" width="15%">User ID</td>
 				<td class="subheading centertxt" width="30%">Name</td>
 				<td class="subheading centertxt" width="15%">Time In</td>
 				<td class="subheading centertxt" width="15%">Signature</td>
