@@ -1,4 +1,6 @@
 <?php
+use app\modules\attendance\models\LeaveRequest;
+
 ?>
 
 	<div><h4 class="text-center" style="text-align:center;"><strong><u>Attendance Report</u></strong></h4></div>
@@ -19,7 +21,7 @@
 				<td class="subheading centertxt" width="15%">Comments</td>		
 			</tr>
 			<?php foreach($users as $user) {
-			   /*  if($user->role_id != 1){
+			     if($user->role_id != 1){
 				  	$leave_request = LeaveRequest::isOnLeave($user->id, $date);
 				  	
 				  	if($leave_request != null){
@@ -34,18 +36,17 @@
 				  		}
 				  	}else{
 				  		$leave = null;
-				  	} */
+				  	} 
 			?>
 			<tr align="center">
 				<td class="centertxt"><?php echo $user->id; ?></td>
 				<td class="centertxt"><?php echo $user->full_name; ?></td>
 				<td class="centertxt"><?php echo $user->getState(); ?></td>
 				<td class="centertxt"><?php echo $user->department; ?></td>
-				<td class="centertxt"><?php //echo "gjh"; ?></td>
-				
+				<td class="centertxt"><?php echo $leave ?></td>
 			</tr>
 			<?php } 
-			//} 
+			} 
 			
 		 
 			?>

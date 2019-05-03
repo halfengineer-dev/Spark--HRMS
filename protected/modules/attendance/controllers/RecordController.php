@@ -18,6 +18,7 @@ use app\components\TActiveForm;
 use app\components\TPdfWriter;
 use app\modules\company\models\Company;
 use app\modules\attendance\models\LeaveRequest;
+use yii\helpers\Url;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -54,7 +55,8 @@ class RecordController extends TController
                             'ajax',
                             'mass',
                             'sheet',
-                            'today'
+                            'today',
+                            'export'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -84,6 +86,7 @@ class RecordController extends TController
      */
     public function actionIndex($state = null, $day = null)
     {
+     
         $searchModel = new RecordSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $state, $day);
         $this->updateMenuItems();
@@ -101,6 +104,7 @@ class RecordController extends TController
      */
     public function actionView($id)
     {
+
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         return $this->render('view', [
@@ -272,14 +276,18 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['export-monthly'] = [
-                        'label' => '<span class="glyphicon glyphicon-download"> Export Monthly Sheet</span>',
-                        'title' => Yii::t('app', 'Attendance'),
-                        'url' => [
-                            'export'
-                        ]
+                    
+                    $this->menu['export'] = array(
+                        'label' => '<span class="glyphicon glyphicon-file">Export Monthly Sheet</span>',
+                        'title' => Yii::t('app', 'Export'),
+                        'url' => array(
+                            'export',
+                            'export' => 1
+                            
+                        )
                         // 'visible' => User::isAdmin ()
-                    ];
+                        
+                    );
                     $this->menu['mark'] = [
                         'label' => '<span class="glyphicon glyphicon-download"> Mark Attendance</span>',
                         'title' => Yii::t('app', 'Attendance'),
@@ -288,6 +296,7 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    
                     $this->menu['today'] = [
                         'label' => '<span class="glyphicon glyphicon-download"> Today Attendance</span>',
                         'title' => Yii::t('app', 'Attendance'),
@@ -329,8 +338,21 @@ class RecordController extends TController
                     ];
                 }
                 break;
-            
+            case 'export':
+                {
+                    $this->menu['index'] = [
+                        'label' => '<i class="fa fa-print"></i> ' . Yii::t('app', 'Export'),
+                        'title' => 'Export',
+                        'url' => [
+                          'export' 
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+                }
+                break;
+          
             default:
+                
             case 'view':
                 {
                     $this->menu['manage'] = [
@@ -341,6 +363,15 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['report'] = [
+                        'label' => '<span class="glyphicon glyphicon-file">Attendance Report</span>',
+                        'title' => Yii::t('app', 'Attendance Report'),
+                        'url' => [
+                            'report'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    
                     if ($model != null) {
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
@@ -411,7 +442,7 @@ class RecordController extends TController
     
     public function actionToday()
     {
-        $date = date('Y-m-d');
+        $date = date('Y-m-d h:i:s ');
         if (isset($_GET['Attendance']['day'])) {
             $date = $_GET['Attendance']['day'];
         }
@@ -449,4 +480,15 @@ class RecordController extends TController
                 'company_name' => $company->title
             ]);
     }
+    
+    public function actionExport()
+    {
+        $this->updateMenuItems('export');
+        $searchModel = new \app\modules\employee\models\search\Profile();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+              return $this->render('export', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }  
 }
