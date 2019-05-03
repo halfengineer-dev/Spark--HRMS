@@ -6,7 +6,6 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Menu;
 
-
 /* @var $this \yii\web\View */
 /* @var $content string */
 // $this->title = yii::$app->name;
@@ -50,7 +49,9 @@ echo $this->theme->getUrl('vendors/bower_components/malihu-custom-scrollbar-plug
 <link href="<?php
 echo $this->theme->getUrl('css/app.css')?>"
 	rel="stylesheet">
-
+<link href="<?php
+echo $this->theme->getUrl('css/font-awesome.css')?>"
+	rel="stylesheet">
 </head>
 
 
@@ -65,8 +66,7 @@ $this->beginBody()?>
 		<ul class="header-inner">
 
 			<!-- Logo -->
-			<li class="logo">
-				<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3></a>
+			<li class="logo"><a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3></a>
 			</li>
 
 			<!-- Messages -->
@@ -397,19 +397,20 @@ $this->beginBody()?>
 			<li class="top-search"><input class="ts-input"
 				placeholder="Search..." type="text"> <i
 				class="ts-reset zmdi zmdi-close"></i></li>
-				
+
 			<!-- Settings -->
 			<li class="pull-right dropdown hidden-xs"><a href="#"
-				data-toggle="dropdown"> <i class="zmdi zmdi-profile"></i>
-				<span
-						class="d-block">Mallinda Hollaway</span>
+				data-toggle="dropdown"> <span class="d-flex"><div
+						class="mega-image"> <img
+							src="/themes/promis/img/avatar/avatarnew.png">
+					</div> &nbsp;<i class="fa fa-caret-down text-white"></i></span>
 			</a>
 				<ul class="dropdown-menu">
-					<li><a href="#">View Profile</a></li>
+					<li><a href="#"><span class="d-block">Mallinda Hollaway</span></a></li>
 					<li><a href="#">Privacy Settings</a></li>
 					<li><a href="#">Settings</a></li>
 					<li><a data-toggle="fullscreen" href="#">Toggle Fullscreen</a></li>
-					<li><a data-toggle="localStorage" href="#">Clear Local Storage</a></li>					
+					<li><a data-toggle="localStorage" href="#">Clear Local Storage</a></li>
 					<li><a href="#">Logout</a></li>
 				</ul></li>
 
@@ -419,7 +420,7 @@ $this->beginBody()?>
 			</a>
 
 				<div class="dropdown-menu pull-right" id="launch-apps">
-					<div class="dropdown-header bg-teal"> APPS</div>
+					<div class="dropdown-header bg-teal">APPS</div>
 
 					<div class="la-body">
 						<div class="lab-item">
@@ -438,12 +439,14 @@ $this->beginBody()?>
 						</div>
 
 						<div class="lab-item">
-							<a href="http://192.168.10.22" class="bg-orange"> <i class="zmdi zmdi-trending-up"></i>
+							<a href="http://192.168.10.22" class="bg-orange"> <i
+								class="zmdi zmdi-trending-up"></i>
 							</a> <small>Git-22</small>
 						</div>
 
 						<div class="lab-item">
-							<a href="http://192.168.10.24" class="bg-cyan"> <i class="zmdi zmdi-view-headline"></i>
+							<a href="http://192.168.10.24" class="bg-cyan"> <i
+								class="zmdi zmdi-view-headline"></i>
 							</a> <small>IT Helpdesk</small>
 						</div>
 
@@ -463,82 +466,11 @@ $this->beginBody()?>
 		</ul>
 	</header>
 
-	<aside id="sidebar">
+	<aside id="sidebar" class="bg-green">
      <?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'side-menu' ] ] );?>
 
          
-            <!--| MAIN MENU |-->
-		<ul class="side-menu">
-			<li class="active"><a href="index-2.html"> <i class="zmdi zmdi-home"></i>
-					<span>Home</span>
-			</a></li>
-			<li><a href="typography.html"> <i class="zmdi zmdi-format-underlined"></i>
-					<span>Typography<span class="label label-danger">New</span></span>
-			</a></li>
-			<li><a href="widgets.html"> <i class="zmdi zmdi-widgets"></i> <span>Widgets</span>
-			</a></li>
-			<li class="sm-sub"><a href="#"> <i class="zmdi zmdi zmdi-view-list"></i>
-					<span>Tables</span>
-			</a>
-				<ul>
-					<li><a href="normal-tables.html">Normal Tables</a></li>
-					<li><a href="data-tables.html">Data Tables</a></li>
-				</ul></li>
-			<li class="sm-sub"><a href="#"> <i class="zmdi zmdi-collection-text"></i>
-					<span>Forms <span class="label label-warning">New</span></span>
-			</a>
-				<ul>
-					<li><a href="form-elements.html">Basic Form Elements</a></li>
-					<li><a href="form-components.html">Form Components</a></li>
-					<li><a href="form-examples.html">Form Examples</a></li>
-					<li><a href="form-validation.html">Form Validation</a></li>
-				</ul></li>
-			<li class="sm-sub"><a href="#"> <i class="zmdi zmdi-swap-alt"></i> <span>User
-						Interface</span>
-			</a>
-				<ul>
-					<li><a href="colors.html">Colors</a></li>
-					<li><a href="animations.html">Animations</a></li>
-					<li><a href="buttons.html">Buttons</a></li>
-					<li><a href="icons.html">Icons</a></li>
-					<li><a href="alerts.html">Alerts</a></li>
-					<li><a href="notification-dialog.html">Notifications & Dialogs</a></li>
-					<li><a href="media.html">Media</a></li>
-					<li><a href="components.html">Components</a></li>
-					<li><a href="other-components.html">Others</a></li>
-				</ul></li>
-			<li><a href="charts.html"> <i class="zmdi zmdi-trending-up"></i> <span>Charts</span>
-			</a></li>
-			<li><a href="calendar.html"> <i class="zmdi zmdi-calendar"></i> <span>Calendar
-						<span class="label label-primary">12</span>
-				</span>
-			</a></li>
-			<li class="sm-sub"><a href="#"> <i class="zmdi zmdi-image"></i> <span>Photo
-						Gallery</span>
-			</a>
-				<ul>
-					<li><a href="photos.html">Default</a></li>
-					<li><a href="photo-timeline.html">Timeline</a></li>
-				</ul></li>
-			<li><a href="generic-classes.html"> <i class="zmdi zmdi-layers"></i>
-					<span>Generic Classes</span>
-			</a></li>
-			<li class="sm-sub sms-bottom"><a href="#"> <i
-					class="zmdi zmdi-collection-item"></i> <span>Sample Pages</span>
-			</a>
-				<ul>
-					<li><a href="profile-about.html">Profile</a></li>
-					<li><a href="list-view.html">List View</a></li>
-					<li><a href="messages.html">Messages</a></li>
-					<li><a href="pricing-table.html">Pricing Table</a></li>
-					<li><a href="contacts.html">Contacts</a></li>
-					<li><a href="invoice.html">Invoice</a></li>
-					<li><a href="login.html">Login and Sign Up</a></li>
-					<li><a href="lockscreen.html">Lockscreen</a></li>
-					<li><a href="404.html">Error 404</a></li>
-				</ul></li>
-
-		</ul>
+      
 	</aside>
 			 <?=Breadcrumbs::widget ( [ 'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] ] )?>
 
@@ -551,7 +483,7 @@ $this->beginBody()?>
 
 	<footer id="footer">
 
-		<div class="row text-center">
+		<div class="row mr0 text-center">
 			<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
 					href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights
 				Reserved. Powered By <a target="_blank"
