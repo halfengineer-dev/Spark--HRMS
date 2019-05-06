@@ -8,8 +8,8 @@ namespace app\modules\poll\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\modules\poll\models\PollUser;
 use app\modules\poll\models\Post;
-use app\modules\poll\models\Response;
 use app\modules\poll\models\Type;
 use app\modules\poll\models\search\Post as PostSearch;
 use Yii;
@@ -194,21 +194,32 @@ class PostController extends TController
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
-        $model = new Response();
+        $subQuery = PollUser::find()->select('user_id')->where([
+            'poll_id' => $id
+        ]);
+        $dataProvider->query->andWhere([
+            'not',
+            [
+                'id' => $subQuery
+            ]
+        ]);
+        
+        $model = new PollUser();
         $model->loadDefaultValues();
-        $model->state_id = Response::STATE_PUBLISHED;
+        $model->state_id = PollUser::STATE_ACTIVE;
         
         if (is_numeric($id)) {
             $poll = Post::findOne($id);
             if ($poll == null) {
                 throw new NotFoundHttpException('The requested session does not exist.');
             }
-            $model->question_id = $id;
+            $model->poll_id = $id;
         }
         
         $model->checkRelatedData([
             'created_by_id' => User::class,
-            'question_id' => Post::class
+            'question_id' => Post::class,
+            'user_id' => User::class
         
         ]);
         
@@ -218,17 +229,17 @@ class PostController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        $model = new Response();
+        $model = new Post();
         if (isset($post['Session']) && isset($post['Session']['ids'])) {
-            $responseIds = ($post['Session']['ids']);
-            if (! empty($responseIds)) {
-                foreach ($responseIds as $responseId) {
-                    $new = new Response();
+            $sessionIds = ($post['Session']['ids']);
+            if (! empty($sessionIds)) {
+                foreach ($sessionIds as $sessionId) {
+                    $new = new PollUser();
                     $new->loadDefaultValues();
-                    $new->state_id = Response::STATE_PUBLISHED;
-                    $new->question_id = $id;
-                    // $new->user_id = $sessionId;
-                    // $model->sendInvitationMailtoAttende($new);
+                    $new->state_id = PollUser::STATE_ACTIVE;
+                    $new->poll_id = $id;
+                    $new->user_id = $sessionId;
+                    
                     if (! $new->save()) {
                         print_r($new->getErrors());
                     }
@@ -271,36 +282,6 @@ class PostController extends TController
         ]);
     }
 
-    public function actionClone($id)
-    {
-        $pollPost = $this->findModel($id);
-        
-        $model = new Post();
-        
-        $model->question = $pollPost->question;
-        $model->option_1 = $pollPost->option_1;
-        $model->option_2 = $pollPost->option_2;
-        $model->option_3 = $pollPost->option_3;
-        $model->option_4 = $pollPost->option_4;
-        $model->option_5 = $pollPost->option_5;
-        $model->state_id = Post::STATE_PUBLISHED;
-        $model->type_id = $pollPost->type_id;
-        $model->created_by_id = $pollPost->created_by_id;
-        
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
-        
-        return $this->render('update', [
-            'model' => $model
-        ]);
-    }
-
     public function actionExport($id)
     {
         $model = $this->findModel($id);
@@ -313,6 +294,43 @@ class PostController extends TController
         return $this->render('grid-response', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Clone an existing Post model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Post();
+        $model->loadDefaultValues();
+        $model->state_id = Post::STATE_ACTIVE;
+        
+        // $model->id = $old->id;
+        $model->question = $old->question;
+        $model->option_1 = $old->option_1;
+        $model->option_2 = $old->option_2;
+        $model->option_3 = $old->option_3;
+        $model->option_4 = $old->option_4;
+        $model->option_5 = $old->option_5;
+        $model->type_id = $old->type_id;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
         ]);
     }
 

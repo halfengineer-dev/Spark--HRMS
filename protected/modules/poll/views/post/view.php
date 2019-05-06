@@ -1,9 +1,9 @@
 <?php
 use app\components\useraction\UserAction;
-use app\modules\comment\widgets\CommentsWidget;
-use miloschuman\highcharts\Highcharts;
 use app\models\User;
+use app\modules\comment\widgets\CommentsWidget;
 use app\modules\poll\models\Response;
+use miloschuman\highcharts\Highcharts;
 /* @var $this yii\web\View */
 /* @var $model app\modules\poll\models\Post */
 
@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="col-md-6">
     <?php
     
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'post-detail-view',
         'model' => $model,
         'options' => [
@@ -62,7 +62,7 @@ echo \app\components\TDetailView::widget([
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id'),
-                'visible' => User::isAdmin(),
+                'visible' => User::isAdmin()
             ]
         ]
     ])?>
@@ -70,16 +70,16 @@ echo \app\components\TDetailView::widget([
 			<div class="col-md-6">
 <?php
 
-
-
 $response = Response::getQuestionOptions($model->id);
 
 $result = [];
 foreach ($response as $key => $data) {
-    $result[] = ['name' => $data,'y' => Response::calculatePercentage($model->id,$key), 'colorByPoint' => true,];
-  
+    $result[] = [
+        'name' => $data,
+        'y' => Response::calculatePercentage($model->id, $key),
+        'colorByPoint' => true
+    ];
 }
-
 
 echo Highcharts::widget([
     'scripts' => [
@@ -152,6 +152,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanel('Users', 'users', 'PollUser', $model /*,null,true*/);
 $this->context->addPanel('Responses', 'responses', 'Response', $model /*,null,true*/);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
 
