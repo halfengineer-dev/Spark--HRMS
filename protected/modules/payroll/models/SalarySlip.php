@@ -108,7 +108,7 @@ class SalarySlip extends \app\components\TActiveRecord
 
     public static function getEmployeeOptions()
     {
-        return ArrayHelper::Map(EmployeeProfile::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map(EmployeeProfile::findActive()->all(), 'id', 'full_name');
     }
 
     public function getEmployee()
