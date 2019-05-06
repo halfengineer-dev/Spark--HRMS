@@ -1,6 +1,6 @@
 <?php
-use app\components\useraction\UserAction;
 use app\models\User;
+use app\modules\workflow\widgets\UserAction;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */

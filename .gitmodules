@@ -75,4 +75,7 @@
 	url = http://192.168.10.21/yii2/modules/training.git
 [submodule "protected/modules/workflow"]
 	path = protected/modules/workflow
-	url = http://192.168.10.21/yii2/modules/workflow.git	
+	url = http://192.168.10.21/yii2/modules/workflow.git
+[submodule "protected/modules/rbac"]
+	path = protected/modules/rbac
+	url = http://192.168.10.21/yii2/modules/rbac.git		
