@@ -119,7 +119,7 @@ class PostController extends TController
     {
         $model = new Post();
         $model->loadDefaultValues();
-        $model->state_id = Post::STATE_PUBLISHED;
+        $model->state_id = Post::STATE_ACTIVE;
         
         /*
          * if (is_numeric($id)) {
