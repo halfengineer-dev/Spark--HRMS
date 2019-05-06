@@ -303,6 +303,10 @@ class Post extends \app\components\TActiveRecord
         Response::deleteRelatedAll([
             'question_id' => $this->id
         ]);
+        
+        PollUser::deleteRelatedAll([
+            'poll_id' => $this->id
+        ]);
         return true;
     }
 
