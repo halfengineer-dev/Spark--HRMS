@@ -56,7 +56,8 @@ class RecordController extends TController
                             'mass',
                             'sheet',
                             'today',
-                            'export'
+                            'export',
+                            'mark'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -484,11 +485,30 @@ class RecordController extends TController
     public function actionExport()
     {
         $this->updateMenuItems('export');
-        $searchModel = new \app\modules\employee\models\search\Profile();
+        $searchModel = new \app\modules\employee\models\search\Profile();  
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-              return $this->render('export', [
+             return $this->render('export', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+        ]);          
+    }
+   
+    public function actionMark($state = null, $day = null)
+    {
+        $model = new Record();
+        $date = date('Y-m-d');
+        $searchModel = new RecordSearch();
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, $state, $day);
+        
+        $this->updateMenuItems();
+        return $this->render('mark', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'model' =>$model,
+            'date' => $date
         ]);
-    }  
+    }
 }
+
+
+
