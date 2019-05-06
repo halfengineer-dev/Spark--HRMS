@@ -1,16 +1,23 @@
-<?php use app\components\FlashMessage;
+<?php
+use app\components\FlashMessage;
 use app\modules\shadow\components\ShadowWidget;
 use yii\bootstrap4\Breadcrumbs;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Menu;
+use app\assets\AppAsset;
+AppAsset::register($this);
 ?> <?php $this->beginPage()?>
 <!DOCTYPE html>
 <html lang="<?=Yii::$app->language?>">
 <head>
-<meta charset="<?=Yii::$app->charset?>" />     <?=Html::csrfMetaTags ()?>     <title><?=Html::encode ( $this->title )?></title>             <?php     $this->head()?>     <meta
-	name="viewport"
+<meta charset="<?=Yii::$app->charset?>" />     <?=Html::csrfMetaTags ()?>     <title><?=Html::encode ( $this->title )?></title>
+<meta name="viewport"
 	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+	
+	<?php     $this->head()?>    
+	
+	
 <link rel="shortcut icon"
 	href="<?=$this->theme->getUrl ( 'img/favicon.ico' )?>" type="image/png">
 <!--common style-->
@@ -26,16 +33,22 @@ use yii\widgets\Menu;
 <link href="<?php echo $this->theme->getUrl('css/app.css')?>"
 	rel="stylesheet">
 <link rel="stylesheet"
-	href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
-	integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf"
-	crossorigin="anonymous">
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
 </head>
-<body> <?php $this->beginBody()?>        <header id="header"
-		class="clearfix" data-spy="affix" data-offset-top="65">
+<body> 
+<?php $this->beginBody()?>       
+ <header id="header" class="clearfix" data-spy="affix"
+		data-offset-top="65">
 		<ul class="header-inner">
 			<!-- Logo -->
 			<li class="logo"><a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3></a>
 			</li>
+			<li class="nav-item"><a
+				class="nav-link sidebartoggler hidden-sm-down text-muted waves-effect waves-dark"
+				href="javascript:void(0)"><i class="icon-arrow-left-circle"></i></a>
+			</li>
+
 			<!-- Messages -->
 			<li class="dropdown"><a href="#" data-toggle="dropdown"
 				class="hi-messages"> <i class="zmdi zmdi-email"></i> <i
@@ -349,8 +362,10 @@ use yii\widgets\Menu;
 				class="ts-reset zmdi zmdi-close"></i></li>
 			<!-- Settings -->
 			<li class="pull-right dropdown hidden-xs"><a href="#"
-				data-toggle="dropdown"> <i class="zmdi zmdi-profile"></i> <span
-					class="d-block"><?php echo Yii::$app->user->identity->full_name;?></span>
+				data-toggle="dropdown" class="d-flex"> <i
+					class="fa fa-user text-white"></i>&nbsp; <span
+					class="d-block text-white"><?php echo Yii::$app->user->identity->full_name;?></span>&nbsp;
+					<i class="fa fa-caret-down text-white"></i>
 			</a>
 				<ul class="dropdown-menu">
 					<li><a href="<?php echo Yii::$app->user->identity->getUrl()?>">View
@@ -409,79 +424,18 @@ use yii\widgets\Menu;
 			</li>
 		</ul>
 	</header>
-	<aside id="sidebar">      <?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'side-menu' ] ] );?>                      <!--| MAIN MENU |-->
-		<ul class="side-menu">
-			<li class="active"><a href="index-2.html"> <i class="zmdi zmdi-home"></i>
-					<span>Home</span>
-			</a></li>
-			<li><a href="typography.html"> <i class="zmdi zmdi-format-underlined"></i>
-					<span>Typography<span class="label label-danger">New</span></span>
-			</a></li>
-			<li><a href="widgets.html"> <i class="zmdi zmdi-widgets"></i> <span>Widgets</span>
-			</a></li>
-			<li class="sm-sub"><a href="#"> <i class="zmdi zmdi zmdi-view-list"></i>
-					<span>Tables</span>
-			</a>
-				<ul>
-					<li><a href="normal-tables.html">Normal Tables</a></li>
-					<li><a href="data-tables.html">Data Tables</a></li>
-				</ul></li>
-			<li class="sm-sub"><a href="#"> <i class="zmdi zmdi-collection-text"></i>
-					<span>Forms <span class="label label-warning">New</span></span>
-			</a>
-				<ul>
-					<li><a href="form-elements.html">Basic Form Elements</a></li>
-					<li><a href="form-components.html">Form Components</a></li>
-					<li><a href="form-examples.html">Form Examples</a></li>
-					<li><a href="form-validation.html">Form Validation</a></li>
-				</ul></li>
-			<li class="sm-sub"><a href="#"> <i class="zmdi zmdi-swap-alt"></i> <span>User
-						Interface</span>
-			</a>
-				<ul>
-					<li><a href="colors.html">Colors</a></li>
-					<li><a href="animations.html">Animations</a></li>
-					<li><a href="buttons.html">Buttons</a></li>
-					<li><a href="icons.html">Icons</a></li>
-					<li><a href="alerts.html">Alerts</a></li>
-					<li><a href="notification-dialog.html">Notifications & Dialogs</a></li>
-					<li><a href="media.html">Media</a></li>
-					<li><a href="components.html">Components</a></li>
-					<li><a href="other-components.html">Others</a></li>
-				</ul></li>
-			<li><a href="charts.html"> <i class="zmdi zmdi-trending-up"></i> <span>Charts</span>
-			</a></li>
-			<li><a href="calendar.html"> <i class="zmdi zmdi-calendar"></i> <span>Calendar
-						<span class="label label-primary">12</span>
-				</span>
-			</a></li>
-			<li class="sm-sub"><a href="#"> <i class="zmdi zmdi-image"></i> <span>Photo
-						Gallery</span>
-			</a>
-				<ul>
-					<li><a href="photos.html">Default</a></li>
-					<li><a href="photo-timeline.html">Timeline</a></li>
-				</ul></li>
-			<li><a href="generic-classes.html"> <i class="zmdi zmdi-layers"></i>
-					<span>Generic Classes</span>
-			</a></li>
-			<li class="sm-sub sms-bottom"><a href="#"> <i
-					class="zmdi zmdi-collection-item"></i> <span>Sample Pages</span>
-			</a>
-				<ul>
-					<li><a href="profile-about.html">Profile</a></li>
-					<li><a href="list-view.html">List View</a></li>
-					<li><a href="messages.html">Messages</a></li>
-					<li><a href="pricing-table.html">Pricing Table</a></li>
-					<li><a href="contacts.html">Contacts</a></li>
-					<li><a href="invoice.html">Invoice</a></li>
-					<li><a href="login.html">Login and Sign Up</a></li>
-					<li><a href="lockscreen.html">Lockscreen</a></li>
-					<li><a href="404.html">Error 404</a></li>
-				</ul></li>
-		</ul>
-	</aside> 			 <?=Breadcrumbs::widget ( [ 'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] ] )?> 	<!--body wrapper start-->
-	<section id="content" class="main_wrapper"> 			<?= FlashMessage::widget()?> 			<?= ShadowWidget::widget ()?>                 <?=$content;?> 			</section>
+	<aside id="sidebar" class="bg-green">  
+ 
+		 <?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'side-menu sidebar-nav' ] ] );?>                      <!--| MAIN MENU |-->
+		
+	</aside> 			 
+	<?=Breadcrumbs::widget ( [ 'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] ] )?> 	<!--body wrapper start-->
+
+	<section id="content" class="main_wrapper page-wrapper"> 			
+		<?= FlashMessage::widget()?> 			
+		<?= ShadowWidget::widget ()?>                 
+		<?=$content;?> 			
+	</section>
 	<footer id="footer">
 		<div class="row text-center">
 			<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
@@ -493,10 +447,7 @@ use yii\widgets\Menu;
 	</footer>
 	<!-- body content end-->
 	<!-- Javascript Libraries  -->
-	<script
-		src="<?php echo $this->theme->getUrl ('vendors/bower_components/jquery/dist/jquery.min.js' )?>"></script>
-	<script
-		src="<?php echo $this->theme->getUrl ('vendors/bower_components/bootstrap/dist/js/bootstrap.min.js' )?>"></script>
+
 	<script
 		src="<?php echo $this->theme->getUrl ('vendors/bower_components/flot/jquery.flot.js' )?>"></script>
 	<script
@@ -529,5 +480,9 @@ use yii\widgets\Menu;
 	<script src="<?php echo $this->theme->getUrl ('js/charts.js' )?>"></script>
 	<!-- Placeholder for IE9 -->
 	<!--[if IE 9 ]>             <script src="<?php echo $this->theme->getUrl ('vendors/bower_components/jquery-placeholder/jquery.placeholder.min.js' )?>"></script>         <![endif]-->
-	<script src="<?php echo $this->theme->getUrl ('js/functions.js' )?>"></script> <?php $this->endBody()?> </body> <?php $this->endPage()?> </html>
+	<script src="<?php echo $this->theme->getUrl ('js/functions.js' )?>"></script> 
+	<?php $this->endBody()?> 
+	</body> 
+	<?php $this->endPage()?> 
+	</html>
 

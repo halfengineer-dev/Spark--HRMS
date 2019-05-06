@@ -3,7 +3,7 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-use app\components\TDashBox;
+use app\base\TBaseDashBox;
 use app\components\notice\Notices;
 use app\models\EmailQueue;
 use app\models\User;
@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 <?php
-echo TDashBox::widget([
+echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([

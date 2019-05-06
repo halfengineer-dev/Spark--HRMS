@@ -4,11 +4,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-namespace app\components;
+namespace app\base;
 
 use yii\web\NotFoundHttpException;
+use app\components\TBaseWidget;
 
-class TDashBox extends TBaseWidget
+class TBaseDashBox extends TBaseWidget
 {
     
     public $items = [];

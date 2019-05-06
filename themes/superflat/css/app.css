@@ -4270,8 +4270,9 @@ a.list-group-item-danger.active,a.list-group-item-danger.active:focus,a.list-gro
 .panel-title,.panel>.list-group,.panel>.panel-collapse>.list-group,.panel>.panel-collapse>.table,.panel>.table,.panel>.table-responsive>.table{
     margin-bottom:0
 }
-.panel-body{
-    padding:15px
+.panel-body {
+	padding: 15px;
+	position: relative;
 }
 .panel-heading{
     border-bottom:1px solid transparent;
@@ -4503,6 +4504,7 @@ a.list-group-item-danger.active,a.list-group-item-danger.active:focus,a.list-gro
 .embed-responsive-4by3{
     padding-bottom:75%
 }
+
 .well{
     min-height:20px;
     padding:19px;
@@ -7394,8 +7396,12 @@ h1 .label,h2 .label,h3 .label,h4 .label,h5 .label,h6 .label{
 	height: 20px;
 	line-height: 20px;
 }
-.table tbody>tr:last-child>td{
-    padding-bottom:20px
+.table tbody > tr:last-child > td {
+	padding-bottom: 20px;
+	white-space: nowrap;
+}
+.table tbody > tr:last-child > td a {
+	margin: 2px 2px;
 }
 .table-bordered>tbody>tr>td,.table-bordered>tbody>tr>th{
     border-left:0
@@ -7430,6 +7436,14 @@ h1 .label,h2 .label,h3 .label,h4 .label,h5 .label,h6 .label{
     font-size:14px;
     z-index:1;
     position:relative
+}
+.content-section.panel .panel-heading {
+	padding: 10PX 15px;
+	background: #191c22;
+	color: #fff;
+	font-size: 15PX;
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
 }
 .pagination>li>a>.zmdi,.pagination>li>span>.zmdi{
     font-size:22px;
@@ -8629,7 +8643,7 @@ a.thumbnail.active,a.thumbnail:focus,a.thumbnail:hover{
 #footer {
 	position: absolute;
 	bottom: 0;
-	width: 100%;
+	width: 99%;
 	height: 50px;
 	padding-top: 15px;
 	padding-bottom: 15px;
@@ -9839,7 +9853,6 @@ a.thumbnail.active,a.thumbnail:focus,a.thumbnail:hover{
 	width:100%;
 }
 .pull-right.dropdown.hidden-xs .d-flex {
-	padding-top: 15px;
 	margin-right: 15px;
 	align-content: center;
 	align-items: center;
@@ -19618,3 +19631,11 @@ a.thumbnail.active,a.thumbnail:focus,a.thumbnail:hover{
 
     font-size: 0.9em;
 }
+
+
+
+
+
+
+
+

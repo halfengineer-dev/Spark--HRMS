@@ -86,7 +86,7 @@ abstract class TBaseController extends Controller
         ];
         if ($list != null) {
             $item['options'] = [
-                'class' => 'menu-list nav-item'
+                'class' => 'sm-sub'
             ];
 
             $item['items'] = $list;
