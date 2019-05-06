@@ -507,7 +507,7 @@ class RecordController extends TController
             'model' =>$model,
             'date' => $date
         ]);
-    }
+    } 
 }
 
 
