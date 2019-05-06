@@ -35,14 +35,14 @@ use yii\helpers\Html;
         'name' => 'submit',
         'type' => 'submit'
     ] );
-    echo '&nbsp;';
+   
     echo Html::button ( 'Sync',[
         'class' => 'btn-success btn btn-sm',
         'id' => 'mark-btn',
         'name' => 'sync',
         'type' => 'submit'
     ] );
-    echo '&nbsp;';
+   
     echo Html::button ( 'Mark Holiday', [
         'class' => 'btn-success btn btn-sm',
         'id' => 'mark-btn',

@@ -743,6 +743,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
     
+    
     public static function isPasswordResetTokenValid($token)
     {
         if (empty($token)) {
