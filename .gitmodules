@@ -69,7 +69,7 @@
 	url = http://192.168.10.21/yii2/modules/employee.git
 [submodule "protected/modules/skill"]
 	path = protected/modules/skill
-	url = http://192.168.10.21/yii2/modules/skill.git	
+	url = http://192.168.10.21/yii2/modules/skill.git
 [submodule "protected/modules/training"]
 	path = protected/modules/training
 	url = http://192.168.10.21/yii2/modules/training.git
@@ -79,3 +79,6 @@
 [submodule "protected/modules/rbac"]
 	path = protected/modules/rbac
 	url = http://192.168.10.21/yii2/modules/rbac.git		
+[submodule "protected/modules/policy"]
+	path = protected/modules/policy
+	url = http://192.168.10.21/yii2/modules/policy.git

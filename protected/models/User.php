@@ -316,12 +316,26 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function beforeDelete()
     {
+        if ( !parent::beforeDelete())
+{
+ return false;
+}
+        if ($this->id == \Yii::$app->user->id)
+            return false;
+
+        if (self::find()->count() <= 1)
+            return false;
+
         LoginHistory::deleteRelatedAll([
             'user_id' => $this->id
         ]);
         Department::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
+
+        \app\modules\wiki\Module::beforeDelete($this->id);
+        \app\modules\comment\Module::beforeDelete($this->id);
+        \app\modules\help\Module::beforeDelete($this->id);
         \app\modules\massemailer\Module::beforeDelete($this->id);
         \app\modules\emailreader\Module::beforeDelete($this->id);
         \app\modules\employee\Module::beforeDelete($this->id);
@@ -661,9 +675,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return static::findOne([
             'id' => $id,
-            'state_id' => [
-                self::STATE_ACTIVE
-            ]
+            'state_id' => self::STATE_ACTIVE
+        
         ]);
     }
 
@@ -674,7 +687,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function findIdentityByAccessToken($token, $type = null)
     {
         return static::findOne([
-            'activation_key' => $token
+            'activation_key' => $token,
+            'state_id' => self::STATE_ACTIVE
         ]);
     }
 
@@ -824,7 +838,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == 3 || self::isManager() || self::isAdmin());
+        return ($user->isActive() && $user->role_id == User::ROLE_USER || self::isManager() );
     }
 
     public static function isManager()
@@ -851,7 +865,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == 1);
+        return ($user->isActive() && $user->role_id == User::ROLE_ADMIN);
     }
 
     public static function isGuest()

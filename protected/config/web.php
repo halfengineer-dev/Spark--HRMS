@@ -260,7 +260,9 @@ $config['modules']['company'] = [
 $config['modules']['gitlab'] = [
     'class' => 'app\modules\gitlab\Module'
 ];
-
+$config['modules']['policy'] = [
+    'class' => 'app\modules\policy\Module'
+];
 $config['modules']['asset'] = [
     'class' => 'app\modules\asset\Module'
 ];
