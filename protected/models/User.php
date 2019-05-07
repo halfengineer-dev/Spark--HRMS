@@ -1074,4 +1074,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
         }
     }
+    public function getImageUrl($thumbnail = false)
+    {
+        $params = [ $this->getControllerID() . '/image'
+        ];
+        $params['id'] = $this->id;
+        
+        $params['file'] = $this->profile_file;
+        if ($thumbnail)
+            $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
+            
+            return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+    }
 }
