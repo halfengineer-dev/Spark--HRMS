@@ -20,9 +20,10 @@ use app\modules\attendance\models\LeaveRequest;
 				<td class="subheading centertxt" width="25%">Department</td>
 				<td class="subheading centertxt" width="15%">Comments</td>		
 			</tr>
-			<?php foreach($users as $user) {
-			     if($user->role_id != 1){
-				  	$leave_request = LeaveRequest::isOnLeave($user->id, $date);
+			<?php  foreach($users->each() as $user) {
+			    
+			    if($user->user->role_id != 0){
+			        $leave_request = LeaveRequest::isOnLeave($user->user->id, $date);
 				  	
 				  	if($leave_request != null){
 				  		if($leave_request->is_halfday == 0 && $leave_request->is_shortleave == 0){
@@ -36,17 +37,17 @@ use app\modules\attendance\models\LeaveRequest;
 				  		}
 				  	}else{
 				  		$leave = null;
-				  	} 
+				  	}  
 			?>
 			<tr align="center">
-				<td class="centertxt"><?php echo $user->id; ?></td>
-				<td class="centertxt"><?php echo $user->full_name; ?></td>
-				<td class="centertxt"><?php echo $user->getState(); ?></td>
-				<td class="centertxt"><?php echo $user->department; ?></td>
+				<td class="centertxt"><?php echo $user->user->id; ?></td>
+				<td class="centertxt"><?php echo $user->user->full_name; ?></td>
+				<td class="centertxt"><?php echo $user->user->getState(); ?></td>
+				<td class="centertxt"><?php echo $user->user->department; ?></td>
 				<td class="centertxt"><?php echo $leave ?></td>
 			</tr>
-			<?php } 
-			} 
+			<?php 
+			    }}
 			
 		 
 			?>

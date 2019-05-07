@@ -402,6 +402,7 @@ class RecordController extends TController
 
     public function actionSheet()
     {
+        $model = new Record();
         $date = date('Y-m-d');
         if (isset($_GET['Attendance']['day'])) {
             $date = $_GET['Attendance']['day'];
@@ -423,42 +424,43 @@ class RecordController extends TController
             'users' => $users,
             'company_name' => $company->title
         ];
-        
+    
         $mpdf = new TPdfWriter();
         $mpdf->WriteHTML($this->renderPartial('template', [
             'date' => $date,
             'users' => $users,
-            'company_name' => $company->title
+            'company_name' => $company->title,
+            'model' =>$model
         ]));
-        
+       
         $fileName = 'Attendance Sheet';
-        return $mpdf->Output();
+        //return $mpdf->Output();
         
         return $this->render('template', [
             'date' => $date,
             'users' => $users,
-            'company_name' => $company->title
+            'company_name' => $company->title,   
+            'model' =>$model
         ]);
-    }
     
+    }
     public function actionToday()
     {
         $date = date('Y-m-d h:i:s ');
         if (isset($_GET['Attendance']['day'])) {
             $date = $_GET['Attendance']['day'];
         }
-        
-        $users = User::findActive(
-            User::STATE_ACTIVE
-            )->orderBy([
-                'full_name' => SORT_ASC
-            ])->all();
-            
+     
+        $users = Record::findActive()
+            ->where(['day'=> date('Y-m-d')])
+            ->orderBy([
+                'id' => SORT_ASC
+            ]);
             
             $company = Company::findOne([
                 'state_id' => Company::STATE_ACTIVE
             ]);
-            
+           
             $data = [
                 'date' => $date,
                 'users' => $users,
@@ -475,7 +477,7 @@ class RecordController extends TController
             $fileName = 'Today Attendance';
             return $mpdf->Output();
             
-            return $this->render('template', [
+            return $this->render('today', [
                 'date' => $date,
                 'users' => $users,
                 'company_name' => $company->title

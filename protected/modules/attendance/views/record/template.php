@@ -1,9 +1,31 @@
 <?php
-use app\modules\attendance\models\Record;
+use app\components\TActiveForm;
 use app\modules\attendance\models\LeaveRequest;
-use app\models\User;
+use yii\helpers\Html;
 ?>
+<?php
 
+  $form = TActiveForm::begin([
+        'layout' => 'horizontal',
+        'id'	=> 'record-form',
+    ]);
+    
+    echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class,
+        [
+            'options' => [ 'class' => 'form-control' ],
+            'clientOptions' =>
+            [
+                'changeMonth' => true,'changeYear' => true ] ])->label('Date');   
+            
+            echo Html::button ( 'OK',[
+                'class' => 'btn-success btn btn-sm',
+                'id' => 'mark-btn',
+                'name' => 'ok',
+                'type' => 'submit'
+            ] );
+            
+            ?>
+            
 	<div><h4 class="text-center" style="text-align:center;"><strong><u>Attendance Sheet</u></strong></h4></div>
 	<div id="page">
 	
