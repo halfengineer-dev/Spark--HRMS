@@ -1,11 +1,11 @@
 <?php
+use app\assets\AppAsset;
 use app\components\FlashMessage;
 use app\modules\shadow\components\ShadowWidget;
 use yii\bootstrap4\Breadcrumbs;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Menu;
-use app\assets\AppAsset;
 AppAsset::register($this);
 ?> <?php $this->beginPage()?>
 <!DOCTYPE html>
@@ -36,17 +36,35 @@ AppAsset::register($this);
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
 </head>
-<body> 
+<body class="sticky-header"> 
+<section>
+<div class="sidebar-left">
+			<!--responsive view logo start-->
+			<div class="logo theme-logo-bg reposnive-show">
+				<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3></a>
+			</div>
+			<!--responsive view logo start-->
+
+			<div class="logo theme-logo-bg visible-xs-* visible-sm-*">
+				<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3></a>
+			</div>
+
 <?php $this->beginBody()?>       
- <header id="header" class="clearfix" data-spy="affix"
+
+	<aside id="sidebar" class="bg-green">  
+ 		<?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'side-menu sidebar-nav' ] ] );?>
+		 <!--| MAIN MENU |-->
+		
+	</aside> 
+</div>			 
+	
+
+	<div  class="body-content"> 	
+		 <header id="header" class="clearfix" data-spy="affix"
 		data-offset-top="65">
 		<ul class="header-inner">
-			<!-- Logo -->
-			<li class="logo"><a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3></a>
-			</li>
-			<li class="nav-item"><a
-				class="nav-link sidebartoggler hidden-sm-down text-muted waves-effect waves-dark"
-				href="javascript:void(0)"><i class="icon-arrow-left-circle"></i></a>
+	
+			<li class="nav-item"><a class="toggle-btn"><i class="fa fa-outdent"></i></a>
 			</li>
 
 			<!-- Messages -->
@@ -361,6 +379,7 @@ AppAsset::register($this);
 				placeholder="Search..." type="text"> <i
 				class="ts-reset zmdi zmdi-close"></i></li>
 			<!-- Settings -->
+			
 			<li class="pull-right dropdown hidden-xs"><a href="#"
 				data-toggle="dropdown" class="d-flex"> <i
 					class="fa fa-user text-white"></i>&nbsp; <span
@@ -423,19 +442,14 @@ AppAsset::register($this);
 				</div>
 			</li>
 		</ul>
-	</header>
-	<aside id="sidebar" class="bg-green">  
- 
-		 <?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'side-menu sidebar-nav' ] ] );?>                      <!--| MAIN MENU |-->
-		
-	</aside> 			 
+	</header>	
+	<section id="content" class="main_wrapper page-wrapper"> 	
 	<?=Breadcrumbs::widget ( [ 'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] ] )?> 	<!--body wrapper start-->
-
-	<section id="content" class="main_wrapper page-wrapper"> 			
 		<?= FlashMessage::widget()?> 			
 		<?= ShadowWidget::widget ()?>                 
 		<?=$content;?> 			
-	</section>
+	
+	
 	<footer id="footer">
 		<div class="row text-center">
 			<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
@@ -445,9 +459,11 @@ AppAsset::register($this);
 			</p>
 		</div>
 	</footer>
+	</section>
+	</div>
 	<!-- body content end-->
 	<!-- Javascript Libraries  -->
-
+	</section>
 	<script
 		src="<?php echo $this->theme->getUrl ('vendors/bower_components/flot/jquery.flot.js' )?>"></script>
 	<script
