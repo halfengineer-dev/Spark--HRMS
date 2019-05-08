@@ -14,13 +14,14 @@ AppAsset::register($this);
 <html lang="en">
 <head>
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<?php $this->head()?>
+<script type="text/javascript"
+	src='http://code.jquery.com/jquery-1.11.1.min.js'></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ProMIS.ONE - Site</title>
-<meta name="keywords"
-	content="Promis">
-<meta name="description"
-	content="Promis">
+<meta name="keywords" content="Promis">
+<meta name="description" content="Promis">
 <meta name="author" content="ToXSL Technologies Pvt. Ltd" />
 <!-- Set the viewport width to device width for mobile -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,39 +36,75 @@ AppAsset::register($this);
 
 <!-- Bootstrap & FontAwesome & Entypo CSS -->
 
-<link href="<?php echo $this->theme->getUrl('css/new/bootstrap.min.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/new/font-awesome.min.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/font-entypo.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/fonts.css')?>" rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('css/new/bootstrap.min.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('css/font-awesome.min.css')?>"
+	rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/font-entypo.css')?>"
+	rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/fonts.css')?>"
+	rel="stylesheet" type="text/css">
 
 
 
 <!-- Plugin CSS -->
 
-<link href="<?php echo $this->theme->getUrl('plugins/jquery-ui/jquery-ui.custom.min.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/css/prettyPhoto.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/isotope/css/isotope.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/pnotify/css/jquery.pnotify.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/google-code-prettify/prettify.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/fonts.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/tagsInput/jquery.tagsinput.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/bootstrap-switch/bootstrap-switch.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/daterangepicker/daterangepicker-bs3.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/bootstrap-timepicker/bootstrap-timepicker.min.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/colorpicker/css/colorpicker.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('plugins/layerslider/css/layerslider.css')?>" rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/jquery-ui/jquery-ui.custom.min.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/css/prettyPhoto.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/isotope/css/isotope.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/pnotify/css/jquery.pnotify.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/google-code-prettify/prettify.css')?>"
+	rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/fonts.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/tagsInput/jquery.tagsinput.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/bootstrap-switch/bootstrap-switch.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/daterangepicker/daterangepicker-bs3.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/bootstrap-timepicker/bootstrap-timepicker.min.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/colorpicker/css/colorpicker.css')?>"
+	rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('plugins/layerslider/css/layerslider.css')?>"
+	rel="stylesheet" type="text/css">
 
 
 <!-- Specific CSS -->
-<link href="<?php echo $this->theme->getUrl('css/new/animate.css')?>" rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/new/animate.css')?>"
+	rel="stylesheet" type="text/css">
 <!-- Theme CSS -->
-<link href="<?php echo $this->theme->getUrl('css/new/theme.min.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/new/chrome.css')?>" rel="stylesheet" type="text/chrome">
+<link href="<?php echo $this->theme->getUrl('css/new/theme.min.css')?>"
+	rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/new/chrome.css')?>"
+	rel="stylesheet" type="text/chrome">
 <!-- chrome only css -->
 
 <!-- Responsive CSS -->
-<link href="<?php echo $this->theme->getUrl('css/theme-responsive.min.css')?>" rel="stylesheet" type="text/css">
+<link
+	href="<?php echo $this->theme->getUrl('css/theme-responsive.min.css')?>"
+	rel="stylesheet" type="text/css">
 
 <!-- for specific page in style css -->
 
@@ -75,16 +112,21 @@ AppAsset::register($this);
 
 
 <!-- Custom CSS -->
-<link href="<?php echo $this->theme->getUrl('css/custom.css')?>" rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/custom.css')?>"
+	rel="stylesheet" type="text/css">
 
 
 
 <!-- Head SCRIPTS -->
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/modernizr.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/mobile-detect.min.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/mobile-detect-modernizr.js')?>"></script>
+<script type="text/javascript"
+	src="<?php echo $this->theme->getUrl('js/modernizr.js')?>"></script>
+<script type="text/javascript"
+	src="<?php echo $this->theme->getUrl('js/mobile-detect.min.js')?>"></script>
+<script type="text/javascript"
+	src="<?php echo $this->theme->getUrl('js/mobile-detect-modernizr.js')?>"></script>
 
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
+<script type="text/javascript"
+	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
 <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
 <!--[if lt IE 9]>
       <script type="text/javascript" src="js/html5shiv.js"></script>
@@ -93,127 +135,165 @@ AppAsset::register($this);
 
 </head>
 
-<body id="login-page" class="middle-layout no-nav-left no-nav-right  nav-top-fixed background-login     responsive remove-navbar front-layout   clearfix" data-active="login-page "  data-smooth-scrolling="1">     
+<body id="login-page"
+	class="middle-layout no-nav-left no-nav-right  nav-top-fixed background-login     responsive remove-navbar front-layout   clearfix"
+	data-active="login-page " data-smooth-scrolling="1">     
+<?php $this->beginBody()?>
 <div class="vd_body">
-<!-- Header Start -->
-  <header class="header-2" id="header">
-      <div class="vd_top-menu-wrapper vd_bg-white light-top-menu">
-        <div class="container">
-          <div class="vd_top-nav vd_nav-width  no-padd col-sm-4  ">
-          <div class="vd_panel-header">
-          	<div class="logo">
-            	<a href="/">
-            		ProMIS.<span>ONE</span>
-            	
-            	            	</a>
-            </div>
-            <!-- logo -->
-            <div class="vd_panel-menu visible-sm visible-xs">
-                	<span class="menu visible-xs" data-action="submenu">
-	                    <i class="fa fa-bars"></i>
-                    </span>                                 
-            </div>                                     
-            <!-- vd_panel-menu -->
-          </div>
-          <!-- vd_panel-header -->
-            
-          </div>    
-          <div class="vd_container">
-          	<div class="row">
-            	<div class="col-sm-12 col-xs-12">
-              		<div class="vd_mega-menu-wrapper horizontal-menu">
-                    	<div class="vd_mega-menu">                
-            				<ul class="mega-ul nav custom-nav">   
-    <li class=""> <a href="/"class="mega-link"> <span class="menu-text">Home</span></a></li>
-    <li class=""> <a href="/site/features" class="mega-link">  <span class="menu-text">Features</span></a></li>
-    <li class=""> <a href="/site/pricing" class="mega-link"> <span class="menu-text"> Pricing</span></a></li>
-    <li class=""> <a href="/site/demo" class="mega-link"> <span class="menu-text"> Demo</span></a></li>
-    <li class=""> <a href="/user/login" class="mega-link">  <span class="menu-text">Login</span> </a>  </li>                  
-</ul>
-<!-- Head menu search form ends -->                         </div>
-                    </div>                    
-                </div>
-                
-                
-       
-            </div>
-          </div>
-        </div>
-        <!-- container --> 
-      </div>
-      <!-- vd_primary-menu-wrapper --> 
 
-  </header>
-  <!-- Header Ends --> 
+		<!-- Header Start -->
+		<header class="header-2" id="header">
+			<div class="vd_top-menu-wrapper vd_bg-white light-top-menu">
+				<div class="container">
+					<div class="vd_top-nav vd_nav-width  no-padd col-sm-4  ">
+						<div class="vd_panel-header">
+							<div class="logo">
+								<a href="/"> ProMIS.<span>ONE</span>
 
-          
-	<!-- body content start-->
-	<div class="main_wrapper">
+								</a>
+							</div>
+							<!-- logo -->
+							<div class="vd_panel-menu visible-sm visible-xs">
+								<span class="menu visible-xs" data-action="submenu"> <i
+									class="fa fa-bars"></i>
+								</span>
+							</div>
+							<!-- vd_panel-menu -->
+						</div>
+						<!-- vd_panel-header -->
+
+					</div>
+					<div class="vd_container">
+						<div class="row">
+							<div class="col-sm-12 col-xs-12">
+								<div class="vd_mega-menu-wrapper horizontal-menu">
+									<div class="vd_mega-menu">
+										<ul class="mega-ul nav custom-nav">
+											<li class=""><a href="/" class="mega-link"> <span
+													class="menu-text">Home</span></a></li>
+											<li class=""><a href="/site/features" class="mega-link"> <span
+													class="menu-text">Features</span></a></li>
+											<li class=""><a href="/site/pricing" class="mega-link"> <span
+													class="menu-text"> Pricing</span></a></li>
+											<li class=""><a href="/site/demo" class="mega-link"> <span
+													class="menu-text"> Demo</span></a></li>
+											<li class=""><a href="/user/login" class="mega-link"> <span
+													class="menu-text">Login</span>
+											</a></li>
+										</ul>
+										<!-- Head menu search form ends -->
+									</div>
+								</div>
+							</div>
+
+
+
+						</div>
+					</div>
+				</div>
+				<!-- container -->
+			</div>
+			<!-- vd_primary-menu-wrapper -->
+
+		</header>
+		<!-- Header Ends -->
+
+
+		<!-- body content start-->
+		<div class="main_wrapper">
                  <?= $content?>
         </div>
-	<!--body wrapper end-->
+		<!--body wrapper end-->
 
-	<!-- Footer Start -->
-  <footer class="footer-2"  id="footer">      
-  <div class="vd_bg-white clearfix soci-footer">
-  	   	<div class="text-center mgbt-xs-10">
-                	<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i class="fa fa-facebook fa-fw "></i></a>
-                    <a class="btn vd_btn vd_bg-googleplus vd_round-btn btn-sm  mgr-10"><i class="fa fa-google-plus fa-fw"></i></a>
-                    <a class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i class="fa fa-twitter fa-fw "></i></a>                    
-                </div> 
-  </div>
-    <div class="vd_bottom vd_bg-dark-green">
-        <div class="container">
-            <div class="row">
-              <div class=" col-xs-12">             
-                <div class="copyright text-center">
-                  	Copyright &copy;2015 ToXSL Technologies. All Rights Reserved 
-                
-                </div>
-              </div>
-            </div><!-- row -->
-        </div><!-- container -->
-    </div>
-  </footer>
-<!-- Footer END -->
+		<!-- Footer Start -->
+		<footer class="footer-2" id="footer">
+			<div class="vd_bg-white clearfix soci-footer">
+				<div class="text-center mgbt-xs-10">
+					<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
+						class="fa fa-facebook fa-fw "></i></a> <a
+						class="btn vd_btn vd_bg-googleplus vd_round-btn btn-sm  mgr-10"><i
+						class="fa fa-google-plus fa-fw"></i></a> <a
+						class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
+						class="fa fa-twitter fa-fw "></i></a>
+				</div>
+			</div>
+			<div class="vd_bottom vd_bg-dark-green">
+				<div class="container">
+					<div class="row">
+						<div class=" col-xs-12">
+							<div class="copyright text-center">Copyright &copy;2015 ToXSL
+								Technologies. All Rights Reserved</div>
+						</div>
+					</div>
+					<!-- row -->
+				</div>
+				<!-- container -->
+			</div>
+		</footer>
+		<!-- Footer END -->
 
-</div>
-<!-- .vc_body END  -->
-<a id="back-top" href="#" data-action="backtop" class="vd_back-top visible"> <i class="fa  fa-angle-up"> </i> </a>
+	</div>
+	<!-- .vc_body END  -->
+	<a id="back-top" href="#" data-action="backtop"
+		class="vd_back-top visible"> <i class="fa  fa-angle-up"> </i>
+	</a>
 
-<!--
+	<!--
 <a class="back-top" href="#" id="back-top"> <i class="icon-chevron-up icon-white"> </i> </a> -->
 
-<!-- Javascript =============================================== --> 
+	<!-- Javascript =============================================== -->
 
-<script type="text/javascript" src='<?php echo $this->theme->getUrl('plugins/jquery-ui/jquery-ui.custom.min.js')?>'></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js')?>"></script>
+	<script type="text/javascript"
+		src='<?php echo $this->theme->getUrl('plugins/jquery-ui/jquery-ui.custom.min.js')?>'></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js')?>"></script>
 
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/caroufredsel.js')?>"></script> 
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/plugins.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('js/caroufredsel.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('js/plugins.js')?>"></script>
 
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/breakpoints/breakpoints.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/dataTables/jquery.dataTables.min.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/js/jquery.prettyPhoto.js')?>"></script> 
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/breakpoints/breakpoints.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/dataTables/jquery.dataTables.min.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/js/jquery.prettyPhoto.js')?>"></script>
 
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/tagsInput/jquery.tagsinput.min.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/bootstrap-switch/bootstrap-switch.min.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/blockUI/jquery.blockUI.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/pnotify/js/jquery.pnotify.min.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/tagsInput/jquery.tagsinput.min.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/bootstrap-switch/bootstrap-switch.min.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/blockUI/jquery.blockUI.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/pnotify/js/jquery.pnotify.min.js')?>"></script>
 
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/theme.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
- 
-<!-- Specific Page Scripts Put Here -->
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/stellar/jquery.stellar.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/waypoints/waypoints.min.js')?>"></script>
-<script type="text/javascript" src="<?php echo $this->theme->getUrl('plugins/jquery-easing/jquery.easing.1.3.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('js/theme.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
 
-<script src="<?php echo $this->theme->getUrl('plugins/layerslider/js/greensock.js')?>" type="text/javascript"></script>
-<!-- LayerSlider script files -->
-<script src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.transitions.js')?>" type="text/javascript"></script>
-<script src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.kreaturamedia.jquery.js')?>" type="text/javascript"></script>
+	<!-- Specific Page Scripts Put Here -->
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/stellar/jquery.stellar.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/waypoints/waypoints.min.js')?>"></script>
+	<script type="text/javascript"
+		src="<?php echo $this->theme->getUrl('plugins/jquery-easing/jquery.easing.1.3.js')?>"></script>
+
+	<script
+		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/greensock.js')?>"
+		type="text/javascript"></script>
+	<!-- LayerSlider script files -->
+	<script
+		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.transitions.js')?>"
+		type="text/javascript"></script>
+	<script
+		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.kreaturamedia.jquery.js')?>"
+		type="text/javascript"></script>
 
 <script type="text/javascript">
 $(document).ready(function() {
@@ -438,13 +518,28 @@ $(document).ready(function() {
 </script>
 
 
+
 <script type="text/javascript">
-/*<![CDATA[*/
-jQuery(function($) {
-jQuery('[data-toggle=popover]').popover();
-jQuery('[data-toggle=tooltip]').tooltip();
+$(function(){
+  $('#portfolio').magnificPopup({
+    delegate: 'a',
+    type: 'image',
+    image: {
+      cursor: null,
+      titleSrc: 'title'
+    },
+    gallery: {
+      enabled: true,
+      preload: [0,1], // Will preload 0 - before current, and 1 after the current image
+      navigateByImgClick: true
+		}
+  });
 });
-/*]]>*/
 </script>
+
+
+
+<?php $this->endBody()?>
 </body>
+<?php $this->endPage()?>
 </html>
