@@ -1,12 +1,17 @@
 <?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
 namespace app\base;
 
+use app\models\File;
 use app\models\User;
+use app\modules\comment\models\Comment;
+use app\modules\workflow\models\Type as WorkflowType;
 use Yii;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
-use app\modules\comment\models\Comment;
-use app\modules\workflow\models\Type as WorkflowType;
 
 /**
  * This is the generic model class
@@ -54,7 +59,14 @@ class TBaseActiveRecord extends ActiveRecord
     {
         return Yii::$app->formatter->asDate(time(), 'long');
     }
-
+    public function getFiles()
+    {
+        return $this->hasMany(File::className(), [
+            'model_id' => 'id'
+        ])->andWhere([
+            'model_type' => self::className()
+        ]);
+    }
     public function getComments()
     {
         return $this->hasMany(Comment::class, [

@@ -6,7 +6,7 @@ RewriteEngine on
 # hide files
 #########################
 
-<FilesMatch "^(\.git(.*)|(.*)\.yml)$">
+<FilesMatch "^(\.git(.*)|(.*)\.yml|(.*)\.md|(.*)\.json|(.*)\.lock)$">
   Order allow,deny
   Deny from all
 </FilesMatch>
