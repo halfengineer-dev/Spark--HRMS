@@ -36,18 +36,18 @@ class Post extends \app\components\TActiveRecord
         return (string) $this->question;
     }
 
-    const STATE_DRAFT = 0;
+    const STATE_INACTIVE = 0;
 
-    const STATE_PUBLISHED = 1;
+    const STATE_ACTIVE = 1;
 
-    const STATE_COMPLETED = 2;
+    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_DRAFT => "Draft",
-            self::STATE_PUBLISHED => "Published",
-            self::STATE_COMPLETED => "Completed"
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -60,9 +60,9 @@ class Post extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_DRAFT => "default",
-            self::STATE_PUBLISHED => "success",
-            self::STATE_COMPLETED => "danger"
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -72,9 +72,9 @@ class Post extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_DRAFT => "Draft",
-            self::STATE_PUBLISHED => "Published",
-            self::STATE_COMPLETED => "Completed"
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -125,7 +125,7 @@ class Post extends \app\components\TActiveRecord
             [
                 [
                     'state_id',
-                   // 'type_id',
+                    // 'type_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -252,6 +252,13 @@ class Post extends \app\components\TActiveRecord
             'question_id' => 'id'
         ]);
     }
+    
+    public function getUsers()
+    {
+        return $this->hasMany(PollUser::className(), [
+            'poll_id' => 'id'
+        ]);
+    }
 
     public static function getHasManyRelations()
     {
@@ -293,7 +300,13 @@ class Post extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Response::deleteRelatedAll(['question_id'=>$this->id]);
+        Response::deleteRelatedAll([
+            'question_id' => $this->id
+        ]);
+        
+        PollUser::deleteRelatedAll([
+            'poll_id' => $this->id
+        ]);
         return true;
     }
 
@@ -393,42 +406,40 @@ class Post extends \app\components\TActiveRecord
             $model->option_3 = $faker->text(10);
             $model->option_4 = $faker->text(10);
             $model->option_5 = $faker->text(10);
-           
-            $model->state_id = $states[rand(0, count($states)-1)];
-            $model->type_id = $types[rand(0, count($types)-1)];
+            
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->type_id = $types[rand(0, count($types) - 1)];
             $model->created_by_id = User::getCurrentUser();
-           
+            
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->question = isset($item['question']) ? $item['question'] :  $faker->text(10);
-                $model->option_1 = isset($item['option_1']) ? $item['option_1'] :  $faker->text(10);
-                $model->option_2 = isset($item['option_2']) ? $item['option_2'] :  $faker->text(10);
-                $model->option_3 = isset($item['option_3']) ? $item['option_3'] :  $faker->text(10);
-                $model->option_4 = isset($item['option_4']) ? $item['option_4'] :  $faker->text(10);
-                $model->option_5 = isset($item['option_5']) ? $item['option_5'] :  $faker->text(10);
-                $model->state_id = self::STATE_ACTIVE;
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
-              
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->question = isset($item['question']) ? $item['question'] : $faker->text(10);
+            $model->option_1 = isset($item['option_1']) ? $item['option_1'] : $faker->text(10);
+            $model->option_2 = isset($item['option_2']) ? $item['option_2'] : $faker->text(10);
+            $model->option_3 = isset($item['option_3']) ? $item['option_3'] : $faker->text(10);
+            $model->option_4 = isset($item['option_4']) ? $item['option_4'] : $faker->text(10);
+            $model->option_5 = isset($item['option_5']) ? $item['option_5'] : $faker->text(10);
+            $model->state_id = self::STATE_ACTIVE;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
+            
+            $model->save();
+        }
     }
-    
-    public function getResponse() {
-        
+
+    public function getResponse()
+    {
         return $this->hasMany(Response::className(), [
             'question_id' => 'id'
         ]);
-        
     }
-    
- 
 }
