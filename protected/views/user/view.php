@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="panel">
 <?php
 
-echo \app\components\PageHeader::widget([
+echo \app\base\TBasePageHeader::widget([
     'model' => $model
 ]);
 ?>

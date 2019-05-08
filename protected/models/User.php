@@ -858,7 +858,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == User::ROLE_USER || self::isManager() );
+            return ($user->isActive() && $user->role_id == UserRole::findByTitle('Trainee')->id || self::isManager() );
     }
 
     public static function isManager()

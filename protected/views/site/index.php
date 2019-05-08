@@ -1,321 +1,485 @@
 <?php
-
-use app\modules\blog\models\Post;
-use app\modules\feature\models\Feature;
+use app\assets\AppAsset;
+use app\models\User;
 use yii\helpers\Html;
-use yii\helpers\StringHelper;
-
 use yii\helpers\Url;
-/* @var $this yii\web\View */
-// $this->title = Yii::$app->name;
+use app\modules\blog\models\Post;
+use app\components\gdpr\Gdpr;
+
+/* @var $this \yii\web\View */
+/* @var $content string */
+
+AppAsset::register($this);
 ?>
+<div id="front-1-banner"
+	class="vd_banner clearfix slide-waypoint"
+	data-waypoint="home">
+	<div id="layerslider" style="width: 100%; height: 500px;">
 
 
-<section id="promo" class="promo section">
-	<div class="container intro">
-		<h1 class="title">Talent Management System</h1>
-		<p class="summary">A powerful tool to recruit best candidates and
-			build great teams.</p>
-		<div class="row">
-			<div class="col-md-6">
-				<ul class="list-unstyled carousel-list">
-					<li><i class="fa fa-angle-right "></i><span> Artificial
-							Intelligence based software </span></li>
-					<li><i class="fa fa-angle-right "></i><span> Automatically download
-							the attachments </span></li>
-					<li><i class="fa fa-angle-right "></i><span> Automate recruitment
-							workflow/process </span></li>
-					<li><i class="fa fa-angle-right "></i><span> Interview schedule
-							management </span></li>
-					<li><i class="fa fa-angle-right"></i><span> In-built skill tests </span>
-					</li>
-					<li><i class="fa fa-angle-right"></i><span> Generate HR letters </span>
-					</li>
-					<li><i class="fa fa-angle-right"></i><span> Candidate performance
-							history </span></li>
-					<li><i class="fa fa-angle-right "></i><span> Digital (E-mail
-							marketing) </span></li>
-					<li><i class="fa fa-angle-right"></i><span> Store, track, segment
-							and manage email contact lists </span></li>
-					<li><i class="fa fa-angle-right"></i><span> Provide campaign-based
-							reporting and analytics </span></li>
-				</ul>
-				<a class="btn btn-cta btn-cta-secondary"
-					href="
-            <?//=Url::to(['demo']);?>
-            "> Learn More </a>
-			</div>
-			<div class="col-md-6 col-xs-12  hidden-xs hidden-sm">
-				<iframe width="100%" height="400"
-					src="https://www.youtube.com/embed/Vqd77JLjK1g?autoplay=1&rel=0;"
-					frameborder="0"
-					allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-					allowfullscreen></iframe>
+		<!-- -second layer -->
+
+		<div class="ls-slide" data-ls="transition2d:8; slidedelay:9000;">
+			<img src="<?php echo $this->theme->getUrl ('img/banner/fw-1.jpg' )?>"
+				class="ls-bg" alt="Slide background" /> <img
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-2-logo-center-macbook.png' )?>"
+				class="ls-l" style="top: 165px; left: 670px;"
+				data-ls="delayin: 5600;easingin:easeOutQuart; offsetyin:-50; offsetxin:0; durationin:2000;" />
+			<img
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-2-logo-center-desktop.png' )?>"
+				class="ls-l" style="top: 40px; left: 425px;"
+				data-ls="delayin: 200;easingin:easeOutQuart; offsetyin:-200; offsetxin:0; durationin:2000;" />
+			<img
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-2-logo-right-desktop.png' )?>"
+				class="ls-l" style="top: 40px; left: 800px;"
+				data-ls="delayin: 800;easingin:easeOutQuart; offsetyin:-0; offsetxin:0; rotateyin:-90; durationin:2000; showuntil:1200; offsetyout:210; offsetxout:360; durationout:620; easingout:linear; scaleyout:1.5; scalexout:1.5;" />
+			<img
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-2-logo-left-desktop.png' )?>"
+				class="ls-l" style="top: 40px; left: 50px;"
+				data-ls="delayin: 800; easingin:easeOutQuart; offsetyin:-0; offsetxin:0; rotateyin:90; durationin:2000; showuntil:1200; offsetyout:210; offsetxout:-400; durationout:600; easingout:linear; scaleyout:1.5; scalexout:1.5;" />
+
+			<p class="ls-l font-semibold"
+				style="top: 420px; left: 540px; font-weight: 300; font-size: 18px; color: #666; white-space: nowrap;"
+				data-ls="offsetxin:0; durationin:1500; offsetyin: 120; delayin:2800; offsetxout:400;durationout:100;skewxout:60; showuntil:1000;">
+				ProMIS.ONE</p>
+			<p class="ls-l font-semibold"
+				style="top: 420px; left: 540px; font-weight: 300; font-size: 18px; color: #666; white-space: nowrap;"
+				data-ls="offsetxin:0; durationin:1500; offsetyin: 120; delayin:2800; offsetxout:400;durationout:100;skewxout:60; showuntil:1000;">
+				ProMIS.ONE</p>
+			<p class="ls-l"
+				style="top: 420px; left: 420px; font-weight: 300; height: 40px; padding-right: 10px; padding-left: 10px; font-size: 30px; line-height: 37px; color: #ffffff; background: #1FAE66; border-radius: 3px; white-space: nowrap;"
+				data-ls="offsetxin:0;durationin:2000;delayin:5800;easingin:easeOutElastic;rotatexin:-90;transformoriginin:50% top 0;offsetxout:-200;durationout:1000;">
+				Project Management Information System.</p>
+			<p class="ls-l"
+				style="top: 420px; left: 705px; font-weight: 300; height: 40px; padding-right: 10px; padding-left: 10px; font-size: 30px; line-height: 37px; white-space: nowrap;"
+				data-ls="offsetxin:100;durationin:2000;delayin:5800;easingin:easeOutElastic;offsetxout:-200;durationout:1000;">
+			</p>
+			<img
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-2-logo-right-desktop-big.png' )?>"
+				class="ls-l" style="top: 150px; left: 1100px;"
+				data-ls="delayin: 4000;easingin:easeOutQuart; offsetyin:-220; offsetxin:-450;  durationin:2000; scalexin:.5; scaleyin:.5;" />
+			<img
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-2-logo-left-desktop-big.png' )?>"
+				class="ls-l" style="top: 150px; left: -500px;"
+				data-ls="delayin: 4000;easingin:easeOutQuart; offsetyin:-220; offsetxin:450;  durationin:2000; scalexin:.5; scaleyin:.5;" />
+			<img
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-2-logo-center-tab.png' )?>"
+				class="ls-l" style="top: 185px; left: 345px;"
+				data-ls="delayin: 5800;easingin:easeOutQuart; offsetyin:-50; offsetxin:0; durationin:2000;" />
+			<img
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-2-logo-center-phone.png' )?>"
+				class="ls-l" style="top: 262px; left: 460px;"
+				data-ls="delayin: 6000;easingin:easeOutQuart; offsetyin:-50; offsetxin:0; durationin:2000;" />
+			<img class="ls-l ls-linkto-1"
+				style="top: 40px; left: 600px; white-space: nowrap;"
+				data-ls="offsetxin:-50;delayin:6500;offsetxout:-50;"
+				src="<?php echo $this->theme->getUrl ('img/banner/left.png' )?>"><img
+				class="ls-l ls-linkto-3"
+				style="top: 40px; left: 650px; white-space: nowrap;"
+				data-ls="offsetxin:50;delayin:6500;offsetxout:50;"
+				src="<?php echo $this->theme->getUrl ('img/banner/right.png' )?>">
+
+		</div>
+
+
+
+		<!-- -second layer -->
+
+
+		<!-- -third layer -->
+
+
+		<div class="ls-slide" data-ls="transition2d:8; slidedelay:9000;">
+			<img src="<?php echo $this->theme->getUrl ('img/banner/fw-1.jpg' )?>"
+				class="ls-bg" alt="Slide background" /> <img class="ls-l"
+				style="top: 50px; left: 500px; white-space: nowrap;"
+				data-ls="offsetxin:0; offsetyin: 100; durationin:1500; delayin:800; offsetxout:-300;parallaxlevel:-10;"
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-3-desktop-1.png' )?>">
+			<img class="ls-l"
+				style="top: 130px; left: 600px; white-space: nowrap;"
+				data-ls="offsetxin:0; offsetyin: 100; durationin:1500; delayin:1300; offsetxout:-300;parallaxlevel:1;"
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-3-desktop-2.png' )?>">
+			<img class="ls-l"
+				style="top: 220px; left: 700px; white-space: nowrap;"
+				data-ls="offsetxin:0; offsetyin: 100; durationin:1500; delayin:1800; offsetxout:-300;parallaxlevel:10;"
+				src="<?php echo $this->theme->getUrl ('img/banner/banner-front-2-page-3-desktop-3.png' )?>">
+
+			<p class="ls-l vd_red"
+				style="top: 100px; left: 80px; font-weight: 300; height: 40px; padding-right: 10px; padding-left: 10px; font-size: 26px; line-height: 28px; white-space: nowrap;"
+				data-ls="offsetxin:50;durationin:1000;delayin:200;easingin:easeOutCubic;offsetxout:-200;durationout:1000;">
+				<strong class="font-semibold">Powerful Functionality </strong>
+			</p>
+
+
+			<p class="ls-l"
+				style="top: 150px; left: 90px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:-20;durationin:1500;delayin:2500;easingin:easeOutCubic;offsetxout:-400;">
+				<i class="fa fa-check vd_green"></i>
+			</p>
+			<p class="ls-l"
+				style="top: 150px; left: 120px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:20;durationin:1500;delayin:2500;easingin:easeOutCubic;offsetxout:-400;">
+				Project and Dashboard</p>
+			<p class="ls-l"
+				style="top: 180px; left: 90px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:-20;durationin:1500;delayin:3000;easingin:easeOutCubic;offsetxout:-400;">
+				<i class="fa fa-check vd_green"></i>
+			</p>
+			<p class="ls-l"
+				style="top: 180px; left: 120px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:20;durationin:1500;delayin:3000;easingin:easeOutCubic;offsetxout:-400;">
+				Wiki Documents</p>
+			<p class="ls-l"
+				style="top: 210px; left: 90px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:-20;durationin:1500;delayin:3500;easingin:easeOutCubic;offsetxout:-400;">
+				<i class="fa fa-check vd_green"></i>
+			</p>
+			<p class="ls-l"
+				style="top: 210px; left: 120px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:20;durationin:1500;delayin:3500;easingin:easeOutCubic;offsetxout:-400;">
+				Test Management System</p>
+			<p class="ls-l"
+				style="top: 240px; left: 90px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:-20;durationin:1500;delayin:4000;easingin:easeOutCubic;offsetxout:-400;">
+				<i class="fa fa-check vd_green"></i>
+			</p>
+			<p class="ls-l"
+				style="top: 240px; left: 120px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:20;durationin:1500;delayin:4500;easingin:easeOutCubic;offsetxout:-400;">
+				Status Report</p>
+
+			<p class="ls-l"
+				style="top: 270px; left: 90px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:-20;durationin:1500;delayin:5000;easingin:easeOutCubic;offsetxout:-400;">
+				<i class="fa fa-check vd_green"></i>
+			</p>
+
+			<p class="ls-l"
+				style="top: 270px; left: 120px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:20;durationin:1500;delayin:5500;easingin:easeOutCubic;offsetxout:-400;">
+				Employee Panel</p>
+
+
+
+			<p class="ls-l"
+				style="top: 300px; left: 90px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:-20;durationin:1500;delayin:6000;easingin:easeOutCubic;offsetxout:-400;">
+				<i class="fa fa-check vd_green"></i>
+			</p>
+
+			<p class="ls-l"
+				style="top: 300px; left: 120px; font-size: 18px; white-space: nowrap;"
+				data-ls="offsetxin:20;durationin:1500;delayin:6500;easingin:easeOutCubic;offsetxout:-400;">
+				and many more..</p>
+
+
+
+
+			<img class="ls-l ls-linkto-2"
+				style="top: 410px; left: 100px; white-space: nowrap;"
+				data-ls="offsetxin:-50;delayin:5200;offsetxout:-50;"
+				src="<?php echo $this->theme->getUrl ('img/banner/left.png')?>"><img
+				class="ls-l ls-linkto-1"
+				style="top: 410px; left: 150px; white-space: nowrap;"
+				data-ls="offsetxin:50;delayin:5200;offsetxout:50;"
+				src="<?php echo $this->theme->getUrl ('img/banner/right.png' )?>">
+		</div>
+
+		<!-- -third layer -->
+
+
+		<!-- -first layer -->
+
+		<!-- -first layer -->
+
+
+
+
+
+
+	</div>
+</div>
+
+
+
+
+
+<div data-waypoint="services" class="vd_section clearfix slide-waypoint "
+	id="front-1-services">
+	<div class="container">
+		<div class="vd_content clearfix">
+			<div class="row mgtp-20">
+				<div class="col-lg-12 col-md-12 mgbt-sm-12 mgbt-md-0">
+					<div class="font-bold font-md  text-center">
+
+						<h2 class="font-size-40 black-color font-bold">
+							<strong class="font-bold">ProMIS.ONE</strong> is a powerful Project Management Information
+								System.
+						</h2><br>
+					</div>
+
+				</div>
+
+
 			</div>
 		</div>
 	</div>
-	<div class="bg-slider-wrapper">
-		<div class="overlay"></div>
-		<div id="bg-slider" class="flexslider bg-slider">
-			<ul class="slides">
-				<li class="slide slide-2"></li>
-			</ul>
+	<div class="container">
+		<div class="vd_content clearfix">
+			<div class="row mgtp-20">
+				<div class="col-md-4 mgbt-sm-20">
+					<div class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
+						<!-- Service Icon -->
+						<div class="service-icon">
+							<i class="fa fa-tasks" aria-hidden="true"></i>
+						</div>
+						<h5 class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Manage
+							Tasks</h5>
+						<p class="font-size-14">Mange your task in ProMIS.ONE where you
+							can add tasks, publish posts, share files, arrange meetings, and
+							receive the most recent activities. You can also get a whole
+							grasp of the project through some statistic.</p>
+					</div>
+				</div>
+				<div class="col-md-4 mgbt-sm-20">
+					<div class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
+						<!-- Service Icon -->
+						<div class="service-icon">
+							<i class="fa fa-tasks" aria-hidden="true"></i>
+						</div>
+						<h2 class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Powerful
+							Functionality Tracking</h2>
+						<p class="font-size-14">ProMIS.ONE Business provides
+							administrative control with higher level. You can create
+							unlimited number of projects, and have advanced features to
+							manage access permission and project progress.</p>
+					</div>
+				</div>
+				<div class="col-md-4 mgbt-sm-20">
+					<div class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
+						<!-- Service Icon -->
+						<div class="service-icon">
+							<i class="fa fa-tasks" aria-hidden="true"></i>
+						</div>
+						<h2 class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Easy
+							To Use</h2>
+						<p class="font-size-14">Start your work with ProMIS.COM by
+							creating a new project or a task. ProMIS.COM helps you manage the
+							whole project with your colleagues efficiently, with Events,
+							Tasks, Posts and File Library..</p>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
-	<div class="clearfix"></div>
-	<section id="why" class="why section">
-		<div class="container">
-			<h2 class="title text-center">All The Features That Work For You</h2>
-      <?php
-    
-    $features = Feature::findActive()->orderBy('id desc')->limit(4);
-    ?>
-      <div class="row">
-				<div class="benefits col-md-12 col-sm-12 col-xs-12">
-					<div class="pd-1">
-            
-                        <?php
-                        
-                        foreach ($features->each() as $feature) {
-                            ?>
-         <?php
-                            
-                            $route = $feature->getUrl('view', [
-                                'id' => $feature->id
-                            ]);
-                            ?>
-            
-            
-               <div class="item  col-md-3">
-							<a
-								href="<?= $feature->getUrl() ?>">
-								<div class="outer-main clearfix">
-									<div class="icon text-center">
-										<span class="pe-icon pe-7s-paperclip"></span>
-									</div>
-									<div class="content col-md-12 col-xs-12">
-										<h3 class="title"><?php echo $feature->title;?></h3>
-										<p class="desc"> 
-                             <?=strip_tags(StringHelper::truncate($feature->description, 200, '...'))?>
-                           </p>
-									</div>
-								</div>
+</div>
+
+
+
+<div id="front-1-features" 
+	class="vd_section vd_banner clearfix slide-waypoint istsection vd_bg-white" 
+	data-waypoint="features">
+	<div class="container">
+		<div class="vd_content clearfix">
+			<div class="row">
+				<div class="col-md-5 mgbt-xs-20">
+					<h2 class="h1 font-size-44 bottomline">
+						<strong>Why</strong> <span class="font-light">Us?</span>
+					</h2>
+					<p class="font-size-14">We provide the flexible project management
+						web application , Multiple projects support ,Flexible role based
+						access control and Flexible issue tracking system.</p>
+					<br />
+					<p>
+						<a class="btn vd_btn vd_btn-bevel vd_bg-green btn-lg"
+							href="https://promis.one/user/login"> Get Started Now </a> <br />
+					</p>
+				</div>
+				<div class="col-md-6 col-md-offset-1">
+					
+					<div class="text-center shadowbox">
+						<iframe width="100%" height="280"
+							src="https://www.youtube.com/embed/mnqcVy3S1a4" frameborder="0"
+							allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+							allowfullscreen></iframe>
+					</div>
+				</div>
+			</div>
+			<br /> <br />
+			<hr />
+			<br /> <br />
+			<div class="row">
+				<div class="col-md-5 mgbt-xs-20">
+					<div class="text-center">
+						<img src="<?php echo $this->theme->getUrl ('img/banner/responsive-device.png' )?>" />
+					</div>
+				</div>
+				<div class="col-md-7">
+					<h2 class="h1 font-size-24">
+						<strong>ProMIS.ONE</strong> <span class="font-light"> is a simple
+							and beautiful all-in-one solution</span>
+					</h2>
+					<p class="font-size-14">ProMIS.ONE Business provides administrative
+						control with higher level. You can create unlimited number of
+						projects, and have advanced features to manage access permission
+						and project progress.</p>
+
+				</div>
+			</div>
+			<br /> <br />
+			<hr />
+			<br /> <br />
+
+
+
+			<div class="row">
+				<div class="col-md-12 text-center mgbt-xs-20">
+					<div
+						class="btn vd_btn vd_bg-white vd_round-btn  vd_bd-green vd_green btn-lg  mgbt-xs-15">
+						<i class="fa  fa-camera fa-fw"></i>
+					</div>
+					<h2 class="font-semibold font-size-24">ProMIS.ONE Screen Shot</h2>
+					<br />
+				</div>
+				<div class="vd_gallery">
+
+
+					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
+						<div class="gallery-item full-width gallery-1">
+							<a href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg')?>"> <img
+								src="/themes/promis/img/screenshot/vendroid-01-thumbs.jpg" />
+								<div class="bg-cover"></div>
 							</a>
+							<div class="vd_info">
+								<h3 class="mgbt-xs-15">
+									<span class="font-semibold">Stunning</span> Dashboard
+								</h3>
+								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
+									role="button"
+									href="/themes/promis/img/screenshot/vendroid-01.jpg"
+									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
+							</div>
 						</div>
-            <?php }?>
-               
-             
-               <div class="clearfix"></div>
-						<a class="read-more greenbtn" href="<?=Url::to(['/feature']);?>">View
-							more</a>
 					</div>
+
+
+
+					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
+						<div class="gallery-item full-width gallery-2">
+							<a href="/themes/promis/img/screenshot/vendroid-02.jpg"> <img
+								src="/themes/promis/img/screenshot/vendroid-02-thumbs.jpg" />
+								<div class="bg-cover"></div>
+							</a>
+							<div class="vd_info">
+								<h3 class="mgbt-xs-15">
+									<span class="font-semibold">Stunning</span> Dashboard
+								</h3>
+								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
+									role="button"
+									href="/themes/promis/img/screenshot/vendroid-02.jpg"
+									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
+							</div>
+						</div>
+					</div>
+
+
+
+					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
+						<div class="gallery-item full-width gallery-3">
+							<a href="/themes/promis/img/screenshot/vendroid-03.jpg"> <img
+								src="/themes/promis/img/screenshot/vendroid-03-thumbs.jpg" />
+								<div class="bg-cover"></div>
+							</a>
+							<div class="vd_info">
+								<h3 class="mgbt-xs-15">
+									<span class="font-semibold">Stunning</span> Dashboard
+								</h3>
+								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
+									role="button"
+									href="/themes/promis/img/screenshot/vendroid-03.jpg"
+									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
+						<div class="gallery-item full-width gallery-4">
+							<a href="/themes/promis/img/screenshot/vendroid-04.jpg"> <img
+								src="/themes/promis/img/screenshot/vendroid-04-thumbs.jpg" />
+								<div class="bg-cover"></div>
+							</a>
+							<div class="vd_info">
+								<h3 class="mgbt-xs-15">
+									<span class="font-semibold">Stunning</span> Dashboard
+								</h3>
+								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
+									role="button"
+									href="/themes/promis/img/screenshot/vendroid-04.jpg"
+									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
+							</div>
+						</div>
+					</div>
+
+
+
+					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
+						<div class="gallery-item full-width gallery-5">
+							<a href="/themes/promis/img/screenshot/vendroid-05.jpg"> <img
+								src="/themes/promis/img/screenshot/vendroid-05-thumbs.jpg" />
+								<div class="bg-cover"></div>
+							</a>
+							<div class="vd_info">
+								<h3 class="mgbt-xs-15">
+									<span class="font-semibold">Stunning</span> Dashboard
+								</h3>
+								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
+									role="button"
+									href="/themes/promis/img/screenshot/vendroid-05.jpg"
+									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
+							</div>
+						</div>
+					</div>
+
+
+
+
+
+					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
+						<div class="gallery-item full-width gallery-6">
+							<a href="/themes/promis/img/screenshot/vendroid-06.jpg"> <img
+								src="/themes/promis/img/screenshot/vendroid-06-thumbs.jpg" />
+								<div class="bg-cover"></div>
+							</a>
+							<div class="vd_info">
+								<h3 class="mgbt-xs-15">
+									<span class="font-semibold">Email</span> Ready Page
+								</h3>
+								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
+									role="button"
+									href="/themes/promis/img/screenshot/vendroid-06.jpg"
+									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
+							</div>
+						</div>
+					</div>
+
+
+
+
 				</div>
+				<!-- vd_gallery -->
 			</div>
-		</div>
-	</section>
 
 
-	<div
-		class="whychoose products--capability row white-text elements--no-v-margin elements--xl-v-padding elements--xl-h-padding"
-		id="capability-predictive-analytics-and-platform-intelligence"
-		style="background: url(<?= $this->theme->getUrl('img/s1.png');?>) no-repeat; -webkit-background-size: cover; background-size: cover;">
-		<div class="overlay"></div>
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12 text-center">
-					<h2>Why jiTalent</h2>
-					<p>Choosing jiTalent as Your Talent Management Software.</p>
-					<br>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-sm-4">
-					<div class="center-on-small-only text-center">
-						<div class="icon_div">
-							<img src="<?= $this->theme->getUrl('img/feature1.png');?>"
-								style="width: 70px !important;">
-						</div>
-						<h3>Build great teams with our robust features</h3>
-						<p>Power your talent management process and build strong teams
-							with our product. With jiTalent, we let you enhance your employee
-							experience, and boost up your employer brand.</p>
-					</div>
-				</div>
 
-				<div class="col-sm-4">
-					<div class="center-on-small-only text-center">
-						<div class="icon_div">
-							<img src="<?= $this->theme->getUrl('img/feature2.png');?>">
-						</div>
-						<h3>
-							We are ready to assist you <br>24/7/365
-						</h3>
-						<p>We have a group of experts holding years of technical expertise
-							in the hiring trends and techniques. As we offer 24/7/365
-							assistance, you get technical support from jiTalent team at all
-							times of the day.</p>
-					</div>
-				</div>
 
-				<div class="col-sm-4">
-					<div class="center-on-small-only text-center">
-						<div class="icon_div">
-							<img src="<?= $this->theme->getUrl('img/feature3.png');?>">
-						</div>
-						<h3>Rely on our secure &amp; trustworthy services</h3>
-						<p>Enhance your recruitment experience as never before! jiTalent
-							lets you enjoy all the robust features over a secure and reliable
-							platform. We guarantee you the most genuine and trustworthy
-							services at the most budget-friendly prices!</p>
-					</div>
-				</div>
-			</div>
+
 		</div>
 	</div>
+</div>
 
 
 
 
-	<section class="why section bg-white">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12 text-center">
-					<div class="jiWeb-section-title text-center" itemscope
-						itemtype="http://schema.org/Product">
-						<h4 itemprop="title" class="title-1">
-							Our <span>Testimonials</span>
-						</h4>
-						<div class="jiWeb-title-bdr"></div>
-					</div>
-				</div>
-				<div
-					class="testimonials col-md-12 col-sm-12 col-xs-12 testimonials-wrapper owl-carousel">
-					<div class="single-testimonial wow fadeIn animated item">
-						<div class="quote-box">
-							<i class="fa fa-quote-left"></i>
-							<blockquote class="quote">After searching a lot of vendors, I
-								found jiTalent as the best option which can tackle all-sized
-								business requirements. I would definitely recommend jiTalent if
-								you are searching for the best talent management software!!</blockquote>
-						</div>
-						<div class="bottom-content">
-							<div class="testimonials-image">
-								<img src="<?= $this->theme->getUrl('img/test2.jpg');?>">
-							</div>
-							<p class="details"></p>
-							<div class="name">Steven Turner</div>
-							<div class="title">Bristol, UK</div>
-							<p></p>
-						</div>
-					</div>
-					<div class="single-testimonial wow fadeIn animated item">
-						<div class="quote-box">
-							<i class="fa fa-quote-left"></i>
-							<blockquote class="quote">jiTalent is the one-stop solution if
-								you are having trouble with your hiring system. jiTalent
-								transformed the way our team carried out hiring. Now hiring has
-								become quick and easy for us! Keep it up jiTalent!</blockquote>
-						</div>
-						<div class="bottom-content">
-							<div class="testimonials-image">
-								<img src="<?= $this->theme->getUrl('img/test1.jpg');?>">
-							</div>
-							<p class="details"></p>
-							<div class="name">Michelle Cheung</div>
-							<div class="title">San Francisco, US</div>
-							<p></p>
-						</div>
-					</div>
 
-					<div class="single-testimonial wow fadeIn animated item">
-						<div class="quote-box">
-							<i class="fa fa-quote-left"></i>
-							<blockquote class="quote">Right from the startup of my business,
-								jiTalent has been the perfect vendor for hiring the right people
-								in our company. If you are looking for a budget-friendly vendor,
-								I would highly recommend you to go for jiTalent..</blockquote>
-						</div>
-						<div class="bottom-content">
-							<div class="testimonials-image">
-								<img src="<?= $this->theme->getUrl('img/test2.jpg');?>">
-							</div>
-							<p class="details"></p>
-							<div class="name">Steven Turner</div>
-							<div class="title">Bristol, UK</div>
-							<p></p>
-						</div>
-					</div>
-					<div class="single-testimonial wow fadeIn animated item">
-						<div class="quote-box">
-							<i class="fa fa-quote-left"></i>
-							<blockquote class="quote">I feel recruitment became fun instead
-								of tiring task as I got jiTalent implemented in my business. My
-								hiring team is quite convinced and satisfied with all its
-								services! Good Work jiTalent!</blockquote>
-						</div>
-						<div class="bottom-content">
-							<div class="testimonials-image">
-								<img src="<?= $this->theme->getUrl('img/test1.jpg');?>">
-							</div>
-							<p class="details"></p>
-							<div class="name">Michelle Cheung</div>
-							<div class="title">San Francisco, US</div>
-							<p></p>
-						</div>
-					</div>
-
-				</div>
-
-			</div>
-		</div>
-	</section>
-
-	<section class="blog-section bg">
-<?php
-
-$posts = Post::findActive()->orderBy('id desc')->limit(3);
-?>
-   <div class="">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-12 text-center">
-						<div class="jiWeb-section-title text-center" itemscope=""
-							itemtype="http://schema.org/Product">
-							<h2 class="title text-center mg-30">Latest Updates</h2>
-						</div>
-					</div>
-               <?php
-            
-            foreach ($posts->each() as $post) {
-                ?>
-         <?php
-                
-                $route = $post->getUrl('view', [
-                    'id' => $post->id
-                ]);
-                ?>
-            <div class=" col-md-4">
-						<div class="single-blog">
-							<div class="blog-img">
-								<a href=""<?php echo $route;?>">
-                     <?php
-                
-                echo Html::img($post->imageUrl, [
-                    'class' => 'img-responsive',
-                    'alt' => 'Image'
-                ]);
-                ?></a>
-							</div>
-							<h3>
-								<a href="<?php echo $route;?>"><?php echo $post->title;?></a>
-							</h3>
-							<p><?=strip_tags(StringHelper::truncate($post->content, 300, '...'))?></p>
-							<a class="read-more" href="<?php echo $route;?>">Read more</a>
-						</div>
-					</div>
-          <?php }?>
-         
-         </div>
-			</div>
-		</div>
-	</section>
+<!-- front-1-contacts -->

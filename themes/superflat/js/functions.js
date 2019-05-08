@@ -6,6 +6,113 @@ if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(naviga
 }
 
 $(document).ready(function(){
+	
+	// Sidebar toggle
+
+	jQuery('.menu-list > a').click(function() {
+
+		var parent = jQuery(this).parent();
+		var sub = parent.find('> ul');
+
+		if (!jQuery('body').hasClass('sidebar-collapsed')) {
+			if (sub.is(':visible')) {
+				sub.slideUp(300, function() {
+					parent.removeClass('nav-active');
+					jQuery('.body-content').css({
+						height : ''
+					});
+					adjustMainContentHeight();
+				});
+			} else {
+				visibleSubMenuClose();
+				parent.addClass('nav-active');
+				sub.slideDown(300, function() {
+					adjustMainContentHeight();
+				});
+			}
+		}
+		return false;
+	});
+
+	// Toggle Menu
+
+	jQuery('.toggle-btn').click(function() {
+		
+		var body = jQuery('body');
+		var bodyposition = body.css('position');
+
+		if (bodyposition != 'relative') {
+
+			if (!body.hasClass('sidebar-collapsed')) {
+				body.addClass('sidebar-collapsed');
+				jQuery('.side-navigation ul').attr('style', '');
+				console.log(2222)
+				  $( ".sidebar-collapsed .sm-sub > a" ).mouseover(function() {
+					  var s = $('#sidebar').css('width'); //This is to get the screen size. If it's 64px it's a mid screen size otherwise large/small screen.
+				        var x = $(this).closest('.sm-sub');
+				        x.find('ul').show()
+			    	});
+				 $( ".sidebar-collapsed .sm-sub > a" ).mouseout(function() {
+					  var s = $('#sidebar').css('width'); //This is to get the screen size. If it's 64px it's a mid screen size otherwise large/small screen.
+				        var x = $(this).closest('.sm-sub');
+				        x.find('ul').hide()
+			    	});
+				$.ajax({
+					url : base_url + "user/theme-param",
+				})
+
+			} else {
+				body.removeClass('sidebar-collapsed chat-view');
+				jQuery('.side-navigation li.active ul').css({
+					display : 'block'
+				});
+
+				$.ajax({
+					url : base_url + "user/theme-param",
+				})
+
+			}
+		} else {
+
+			if (body.hasClass('sidebar-open'))
+				body.removeClass('sidebar-open');
+			else
+				body.addClass('sidebar-open');
+
+			adjustMainContentHeight();
+		}
+
+		var owl = $("#news-feed").data("owlCarousel");
+		owl.reinit();
+		
+
+	});
+
+	//searchform_reposition();
+
+	jQuery(window).resize(function() {
+
+		if (jQuery('body').css('position') == 'relative') {
+
+			jQuery('body').removeClass('sidebar-collapsed');
+
+		} else {
+
+			jQuery('body').css({
+				left : '',
+				marginRight : ''
+			});
+		}
+
+		searchform_reposition();
+
+	});
+
+	
+	
+	
+	
+	
     /* --------------------------------------------------------
         Tooltips
     -----------------------------------------------------------*/
@@ -57,12 +164,12 @@ $(document).ready(function(){
         var s = $('#sidebar').css('width'); //This is to get the screen size. If it's 64px it's a mid screen size otherwise large/small screen.
         var x = $(this).closest('.sm-sub');
         
-        if (s == '240px') { //Only fire this on large/small screen.
-            x.find('ul').slideToggle(200);
-            x.toggleClass('toggled');
-            
-        }
+
+        x.find('ul').slideToggle(200);
+        x.toggleClass('toggled');
     });
+    
+  
     
     //Mobile Menu
     $('body').on('click', '#menu-trigger', function() {
@@ -494,7 +601,6 @@ $(window).load(function(){
                 target.text(commaSeparateNumber(Math.round(this.someValue)));
             }
         });
-
         function commaSeparateNumber(val){
             while (/(\d+)(\d{3})/.test(val.toString())){
                 val = val.toString().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
