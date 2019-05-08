@@ -108,7 +108,7 @@ class OrderController extends TController
     {
         $model = new Order();
         $model->loadDefaultValues();
-        $model->state_id = Order::STATE_APPROVED;
+        $model->state_id = Order::STATE_ACTIVE;
         
       /*  if (is_numeric($id)) {
             $resume = Resume::findOne($id);

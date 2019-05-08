@@ -32,18 +32,18 @@ class Currency extends \app\components\TActiveRecord
         return (string) $this->name;
     }
     
-    const STATE_DRAFT = 0; 
+    const STATE_INACTIVE = 0; 
     
-    const STATE_PUBLISHED = 1;
+    const STATE_ACTIVE = 1;
     
-    const STATE_ARCHIVED = 2;
+    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_DRAFT => "Draft",
-            self::STATE_PUBLISHED => "Published",
-            self::STATE_ARCHIVED => "Archive"
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -56,9 +56,9 @@ class Currency extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_DRAFT => "primary",
-            self::STATE_PUBLISHED => "info",
-            self::STATE_ARCHIVED => "warning"
+            self::STATE_INACTIVE => "primary",
+            self::STATE_ACTIVE => "info",
+            self::STATE_DELETED => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -68,9 +68,9 @@ class Currency extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_DRAFT => "Draft",
-            self::STATE_PUBLISHED => "Published",
-            self::STATE_ARCHIVED => "Archived"
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
         ];
     }
 

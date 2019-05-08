@@ -178,6 +178,24 @@ td,th{
         border:1px solid #ddd!important
     }
 }
+
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th {
+	text-align: left;
+	font-weight: bold;
+	font-size: 1.167em;
+	width: 29%;
+}
+
+td {
+	text-align: left;
+	padding: 5px;
+}
 .btn,.btn-danger.active,.btn-danger:active,.btn-info.active,.btn-info:active,.btn-primary.active,.btn-primary:active,.btn-warning.active,.btn-warning:active,.btn.active,.btn:active,.dropdown-menu>.disabled>a:focus,.dropdown-menu>.disabled>a:hover,.form-control,.navbar-toggle,.open>.dropdown-toggle.btn-danger,.open>.dropdown-toggle.btn-info,.open>.dropdown-toggle.btn-primary,.open>.dropdown-toggle.btn-warning{
     background-image:none
 }
@@ -9758,4 +9776,94 @@ a.thumbnail.active,a.thumbnail:focus,a.thumbnail:hover{
 .ui-widget {
 
     font-size: 0.9em;
+}
+
+
+
+
+
+.title1 {
+	color: black;
+	font-size: 1.833em;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.righttxt {
+	text-align: right;
+}
+
+.lefttxt {
+	text-align: left;
+}
+
+.tbl {
+	width: 700px;
+}
+
+.centertxt {
+	text-align: center;
+}
+
+.footnote {
+	color: #a2a2a2;
+	font-size: 9px;
+	text-align: right;
+	margin-top: 50px;
+	padding: 5px;
+}
+
+.tbltd {
+	border: 1px sold black;
+}
+
+.color-blue {
+	color: #3083B4;
+}
+
+.righttxt img {
+	float: right;
+}
+
+.righttxt {
+	text-align: right;
+}
+
+.heading {
+	text-align: center;
+	color: #fff;
+	background: #888;
+	font-size: 20px;
+	padding: 5px 0;
+	font-family: open sans;
+}
+
+.no-padding td {
+	padding: 0;
+}
+
+.no-padding {
+	width: 100%;
+	float: right;
+}
+
+.total tr:last-child {
+	border-bottom: none;
+}
+#page {
+	background-color: white;
+	width: 100%;
+	margin: 0 auto;
+	color: black;
+	padding: 20px;
+}
+.heading {
+	color: black;
+	font-size: 1.3em;
+	text-align: left;
+	text-transform: uppercase;
+	vertical-align: top;
+}
+.subheading {
+	font-weight: bold;
 }

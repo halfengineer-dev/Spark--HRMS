@@ -41,7 +41,7 @@ To install script module
 ```
 git clone http://192.168.10.21/common/scripts.git
 ```
-To install employee-past
+To install promis-one-1066
 
 ```
 bash script/setup.sh http://192.168.10.21/yii2/promis-one-1066.git
@@ -60,7 +60,8 @@ If you face database credentials permission error, then run command php console.
 
 Install default data using : 
 
-``` php console.php clear/default
+``` 
+php console.php clear/default
 ```
 
 if you have composer.json

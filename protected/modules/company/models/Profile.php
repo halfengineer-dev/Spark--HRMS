@@ -49,16 +49,16 @@ public static function getTypeOptions()
 
 	}
 			
-	const STATE_DRAFT       = 0;
+	const STATE_INACTIVE      = 0;
 	const STATE_ACTIVE	 	= 1;
-	const STATE_CLOSED      = 2;
+	const STATE_DELETED      = 2;
 
 	public static function getStateOptions()
 	{
 		return [
-		        self::STATE_DRAFT           => "Draft",
-		        self::STATE_ACTIVE 			=> "Active" ,
-		        self::STATE_CLOSED          => "Closed"
+		    self::STATE_INACTIVE        => "New",
+		    self::STATE_ACTIVE 			=> "Active" ,
+		    self::STATE_DELETED         => "Deleted"
 		];
 	}
 	public function getState()
@@ -70,18 +70,18 @@ public static function getTypeOptions()
 	public function getStateBadge()
 	{
 		$list = [
-		        self::STATE_DRAFT           => "primary",
-		        self::STATE_ACTIVE 			=> "success" ,
-		        self::STATE_CLOSED          => "info"
+		    self::STATE_INACTIVE        => "primary",
+		    self::STATE_ACTIVE 			=> "success" ,
+		    self::STATE_DELETED         => "info"
 		];
 		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
 	}
     public static function getActionOptions()
     {
         return [
-            self::STATE_DRAFT => "Draft",
+            self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_CLOSED => "Closed"
+            self::STATE_DELETED => "Delete"
             
         ];
     }

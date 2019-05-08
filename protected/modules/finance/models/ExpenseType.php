@@ -38,9 +38,9 @@ class ExpenseType extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "Published",
+            self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Draft"
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
