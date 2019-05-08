@@ -743,7 +743,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      * @param boolean $thumbnail
      * @return string
      */
-    public function getImageUrl($thumbnail = false)
+    /* public function getImageUrl($thumbnail = false)
     {
         $params = [
             $this->getControllerID() . '/image'
@@ -755,7 +755,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
             
             return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
-    }
+    } */
     
     
     public static function isPasswordResetTokenValid($token)

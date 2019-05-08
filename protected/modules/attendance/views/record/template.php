@@ -7,7 +7,8 @@ use yii\helpers\Html;
 
   $form = TActiveForm::begin([
         'layout' => 'horizontal',
-        'id'	=> 'record-form',
+        'id'	=> 'template-form',
+        'method' => 'GET',
     ]);
     
     echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class,
@@ -25,7 +26,8 @@ use yii\helpers\Html;
             ] );
             
             ?>
-            
+             <?php TActiveForm::end(); ?>
+            <a href="" class="btn vd_btn btn-xs vd_bg-green pull-right"> <i class="fa fa-download append-icon"></i> PDF </a>
 	<div><h4 class="text-center" style="text-align:center;"><strong><u>Attendance Sheet</u></strong></h4></div>
 	<div id="page">
 	
@@ -45,7 +47,7 @@ use yii\helpers\Html;
 				<td class="subheading centertxt" width="15%">Signature</td>
 			</tr>
 			<?php foreach($users as $user) {
-			    if($user->role_id != 1){
+			    if($user->role_id != 0){
 				  	$leave_request = LeaveRequest::isOnLeave($user->id, $date);
 				  	
 				  	if($leave_request != null){

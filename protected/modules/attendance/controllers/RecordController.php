@@ -403,46 +403,46 @@ class RecordController extends TController
     public function actionSheet()
     {
         $model = new Record();
+        
         $date = date('Y-m-d');
-        if (isset($_GET['Attendance']['day'])) {
-            $date = $_GET['Attendance']['day'];
-        }
         
         $users = User::findActive(
             User::STATE_ACTIVE
-        )->orderBy([
-            'full_name' => SORT_ASC
-        ])->all();
-        
-        
-        $company = Company::findOne([
-            'state_id' => Company::STATE_ACTIVE
-        ]);
-        
-        $data = [
-            'date' => $date,
-            'users' => $users,
-            'company_name' => $company->title
-        ];
-    
-        $mpdf = new TPdfWriter();
-        $mpdf->WriteHTML($this->renderPartial('template', [
-            'date' => $date,
-            'users' => $users,
-            'company_name' => $company->title,
-            'model' =>$model
-        ]));
-       
-        $fileName = 'Attendance Sheet';
-        //return $mpdf->Output();
-        
-        return $this->render('template', [
-            'date' => $date,
-            'users' => $users,
-            'company_name' => $company->title,   
-            'model' =>$model
-        ]);
-    
+            )->orderBy([
+                'full_name' => SORT_ASC
+            ])->all();
+            
+            
+            $company = Company::findOne([
+                'state_id' => Company::STATE_ACTIVE
+            ]);
+            
+            $mpdf = new TPdfWriter();
+            $mpdf->WriteHTML($this->renderPartial('template', [
+                'date' => $date,
+                'users' => $users,
+                'company_name' => $company->title,
+                'model' =>$model
+            ]));
+            
+            $fileName = 'Attendance Sheet';
+           // return $mpdf->Output();
+            $get = \yii::$app->request->get();
+            if (\yii::$app->request->isAjax && $model->load($get)) {
+                 \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+                 return TActiveForm::validate($model);
+            }
+            if( $model->load($get)){
+                $date = $get['Record']['day'];
+            }
+            
+            return $this->render('template', [
+                'date' => $date,
+                'users' => $users,
+                'company_name' => $company->title,
+                'model' =>$model
+            ]);
+          
     }
     public function actionToday()
     {
