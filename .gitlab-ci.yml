@@ -1,4 +1,3 @@
-
 variables:
   GIT_STRATEGY: clone
 #  GIT_SUBMODULE_STRATEGY: recursive
@@ -15,7 +14,7 @@ test:
         - chown -R gitlab-runner:gitlab-runner $CI_PROJECT_DIR/protected/config
         - rm /var/www/html/$CI_PROJECT_NAME || ln -s $CI_PROJECT_DIR /var/www/html/$CI_PROJECT_NAME
         - /home/gitlab-runner/scripts/clone-submodules.sh -l
-        - php /home/gitlab-runner/bin/composer.phar install --dev 
+        - composer install --dev 
         - php console.php installer/remove  -du=admin -dp=admin@123
         - php console.php installer/install  -du=admin -dp=admin@123
         - php console.php test/data 10
