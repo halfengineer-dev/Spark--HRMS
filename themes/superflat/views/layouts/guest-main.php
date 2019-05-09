@@ -15,8 +15,7 @@ AppAsset::register($this);
 <head>
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 <?php $this->head()?>
-<script type="text/javascript"
-	src='http://code.jquery.com/jquery-1.11.1.min.js'></script>
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ProMIS.ONE - Site</title>
@@ -206,8 +205,20 @@ AppAsset::register($this);
 		<!--body wrapper end-->
 
 		<!-- Footer Start -->
-		<footer class="footer-2" id="footer">
-			<div class="vd_bg-white clearfix soci-footer">
+		<footer class="footer-2 text-center" id="footer">
+			<div class="single-footer-widget">
+				<h3>Subscribe to our newsletter</h3>
+				<p>You can trust us. we only send offers, not a single spam.</p>
+				<div class="row">
+    				<div class="col-sm-4 col-sm-offset-4">
+        				<div class="d-flex">
+        					<input class="form-control" name="EMAIL" placeholder="Email address" type="email">
+        					<button class="genric-btn btn">Subscribe</button>
+        				</div>
+    				</div>
+				</div>
+			</div>
+			<div class=" clearfix soci-footer">
 				<div class="text-center mgbt-xs-10">
 					<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
 						class="fa fa-facebook fa-fw "></i></a> <a
@@ -217,7 +228,7 @@ AppAsset::register($this);
 						class="fa fa-twitter fa-fw "></i></a>
 				</div>
 			</div>
-			<div class="vd_bottom vd_bg-dark-green">
+			<div class="vd_bottom">
 				<div class="container">
 					<div class="row">
 						<div class=" col-xs-12">
@@ -295,7 +306,101 @@ AppAsset::register($this);
 		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.kreaturamedia.jquery.js')?>"
 		type="text/javascript"></script>
 
+
 <script type="text/javascript">
+    //Gallery image hover
+    $( ".img-wrapper" ).hover(
+      function() {
+        $(this).find(".img-overlay").animate({opacity: 1}, 600);
+      }, function() {
+        $(this).find(".img-overlay").animate({opacity: 0}, 600);
+      }
+    );
+    
+    // Lightbox
+    var $overlay = $('<div id="overlay"></div>');
+    var $image = $("<img>");
+    var $prevButton = $('<div id="prevButton"><i class="fa fa-chevron-left"></i></div>');
+    var $nextButton = $('<div id="nextButton"><i class="fa fa-chevron-right"></i></div>');
+    var $exitButton = $('<div id="exitButton"><i class="fa fa-times"></i></div>');
+    
+    // Add overlay
+    $overlay.append($image).prepend($prevButton).append($nextButton).append($exitButton);
+    $("#gallery").append($overlay);
+    
+    // Hide overlay on default
+    $overlay.hide();
+    
+    // When an image is clicked
+    $(".img-overlay").on('click',function(event) {
+      // Prevents default behavior
+      event.preventDefault();
+      // Adds href attribute to variable
+      var imageLocation = $(this).prev().attr("href");
+      // Add the image src to $image
+      $image.attr("src", imageLocation);
+
+    
+      // Fade in the overlay
+      $overlay.fadeIn("slow");
+   
+    });
+    
+    // When the overlay is clicked
+    $overlay.on('click',function() {
+      // Fade out the overlay
+      $(this).fadeOut("slow");
+    });
+    
+    // When next button is clicked
+    $nextButton.on('click',function(event) {
+      // Hide the current image
+      $("#overlay img").hide();
+      // Overlay image location
+      var $currentImgSrc = $("#overlay img").attr("src");
+      // Image with matching location of the overlay image
+      var $currentImg = $('#image-gallery img[src="' + $currentImgSrc + '"]');
+      // Finds the next image
+      var $nextImg = $($currentImg.closest(".image").next().find("img"));
+      // All of the images in the gallery
+      var $images = $("#image-gallery img");
+      // If there is a next image
+      if ($nextImg.length > 0) { 
+        // Fade in the next image
+        $("#overlay img").attr("src", $nextImg.attr("src")).fadeIn(800);
+      } else {
+        // Otherwise fade in the first image
+        $("#overlay img").attr("src", $($images[0]).attr("src")).fadeIn(800);
+      }
+      // Prevents overlay from being hidden
+      event.stopPropagation();
+    });
+    
+    // When previous button is clicked
+    $prevButton.on('click',function(event) {
+      // Hide the current image
+      $("#overlay img").hide();
+      // Overlay image location
+      var $currentImgSrc = $("#overlay img").attr("src");
+      // Image with matching location of the overlay image
+      var $currentImg = $('#image-gallery img[src="' + $currentImgSrc + '"]');
+      // Finds the next image
+      var $nextImg = $($currentImg.closest(".image").prev().find("img"));
+      // Fade in the next image
+      $("#overlay img").attr("src", $nextImg.attr("src")).fadeIn(800);
+      // Prevents overlay from being hidden
+      event.stopPropagation();
+    });
+    
+    // When the exit button is clicked
+    $exitButton.on('click',function() {
+      // Fade out the overlay
+      $("#overlay").fadeOut("slow");
+    });
+</script>
+
+
+	<script type="text/javascript">
 $(document).ready(function() {
 	
 	"use strict";
@@ -434,38 +539,7 @@ $(document).ready(function() {
 			});																			
 		
 		}, 	{ offset: 600	});
-		
-		$(".vd_gallery").waypoint(function () {
-			$(".vd_gallery .gallery-1").queue(function () {
-				$('.vd_gallery .gallery-1').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-2").delay(200).queue(function () {
-				$('.vd_gallery .gallery-2').addClass("animated fadeInUp");				
-			});				
-			$(".vd_gallery .gallery-3").delay(400).queue(function () {
-				$('.vd_gallery .gallery-3').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-4").delay(600).queue(function () {
-				$('.vd_gallery .gallery-4').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-5").delay(800).queue(function () {
-				$('.vd_gallery .gallery-5').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-6").delay(1000).queue(function () {
-				$('.vd_gallery .gallery-6').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-7").delay(1200).queue(function () {
-				$('.vd_gallery .gallery-7').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-8").delay(1400).queue(function () {
-				$('.vd_gallery .gallery-8').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-9").delay(1600).queue(function () {
-				$('.vd_gallery .gallery-9').addClass("animated fadeInUp");				
-			});	
-																																							
-		
-		}, 	{ offset: 600	});				
+			
 		
 		
 		//Create a function that will be passed a slide number and then will scroll to that slide using jquerys animate. The Jquery
@@ -498,14 +572,14 @@ $(document).ready(function() {
 		});		
 });
 </script>
-<!-- Specific Page Scripts END -->
+	<!-- Specific Page Scripts END -->
 
 
 
 
-<!-- Google Analytics: Change UA-XXXXX-X to be your site's ID. Go to http://www.google.com/analytics/ for more information. -->
+	<!-- Google Analytics: Change UA-XXXXX-X to be your site's ID. Go to http://www.google.com/analytics/ for more information. -->
 
-<script>
+	<script>
     var _gaq = _gaq || [];
     _gaq.push(['_setAccount', 'UA-43329142-3']);
     _gaq.push(['_trackPageview']);
@@ -517,25 +591,6 @@ $(document).ready(function() {
     })();
 </script>
 
-
-
-<script type="text/javascript">
-$(function(){
-  $('#portfolio').magnificPopup({
-    delegate: 'a',
-    type: 'image',
-    image: {
-      cursor: null,
-      titleSrc: 'title'
-    },
-    gallery: {
-      enabled: true,
-      preload: [0,1], // Will preload 0 - before current, and 1 after the current image
-      navigateByImgClick: true
-		}
-  });
-});
-</script>
 
 
 

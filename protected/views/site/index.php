@@ -11,8 +11,7 @@ use app\components\gdpr\Gdpr;
 
 AppAsset::register($this);
 ?>
-<div id="front-1-banner"
-	class="vd_banner clearfix slide-waypoint"
+<div id="front-1-banner" class="vd_banner clearfix slide-waypoint"
 	data-waypoint="home">
 	<div id="layerslider" style="width: 100%; height: 500px;">
 
@@ -204,8 +203,8 @@ AppAsset::register($this);
 
 
 
-<div data-waypoint="services" class="vd_section clearfix slide-waypoint "
-	id="front-1-services">
+<div data-waypoint="services"
+	class="vd_section clearfix slide-waypoint " id="front-1-services">
 	<div class="container">
 		<div class="vd_content clearfix">
 			<div class="row mgtp-20">
@@ -213,9 +212,10 @@ AppAsset::register($this);
 					<div class="font-bold font-md  text-center">
 
 						<h2 class="font-size-40 black-color font-bold">
-							<strong class="font-bold">ProMIS.ONE</strong> is a powerful Project Management Information
-								System.
-						</h2><br>
+							<strong class="font-bold">ProMIS.ONE</strong> is a powerful
+							Project Management Information System.
+						</h2>
+						<br>
 					</div>
 
 				</div>
@@ -228,12 +228,14 @@ AppAsset::register($this);
 		<div class="vd_content clearfix">
 			<div class="row mgtp-20">
 				<div class="col-md-4 mgbt-sm-20">
-					<div class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
+					<div
+						class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
 						<!-- Service Icon -->
 						<div class="service-icon">
 							<i class="fa fa-tasks" aria-hidden="true"></i>
 						</div>
-						<h5 class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Manage
+						<h5
+							class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Manage
 							Tasks</h5>
 						<p class="font-size-14">Mange your task in ProMIS.ONE where you
 							can add tasks, publish posts, share files, arrange meetings, and
@@ -242,12 +244,14 @@ AppAsset::register($this);
 					</div>
 				</div>
 				<div class="col-md-4 mgbt-sm-20">
-					<div class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
+					<div
+						class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
 						<!-- Service Icon -->
 						<div class="service-icon">
 							<i class="fa fa-tasks" aria-hidden="true"></i>
 						</div>
-						<h2 class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Powerful
+						<h2
+							class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Powerful
 							Functionality Tracking</h2>
 						<p class="font-size-14">ProMIS.ONE Business provides
 							administrative control with higher level. You can create
@@ -256,12 +260,14 @@ AppAsset::register($this);
 					</div>
 				</div>
 				<div class="col-md-4 mgbt-sm-20">
-					<div class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
+					<div
+						class="single-service-area mb-80 text-center feature-1 animated fadeInRightBig">
 						<!-- Service Icon -->
 						<div class="service-icon">
 							<i class="fa fa-tasks" aria-hidden="true"></i>
 						</div>
-						<h2 class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Easy
+						<h2
+							class="font-semibold mgbt-xs-15 content-font green-text font-size-24">Easy
 							To Use</h2>
 						<p class="font-size-14">Start your work with ProMIS.COM by
 							creating a new project or a task. ProMIS.COM helps you manage the
@@ -276,8 +282,8 @@ AppAsset::register($this);
 
 
 
-<div id="front-1-features" 
-	class="vd_section vd_banner clearfix slide-waypoint istsection vd_bg-white" 
+<div id="front-1-features"
+	class="vd_section vd_banner clearfix slide-waypoint istsection vd_bg-white"
 	data-waypoint="features">
 	<div class="container">
 		<div class="vd_content clearfix">
@@ -296,7 +302,7 @@ AppAsset::register($this);
 					</p>
 				</div>
 				<div class="col-md-6 col-md-offset-1">
-					
+
 					<div class="text-center shadowbox">
 						<iframe width="100%" height="280"
 							src="https://www.youtube.com/embed/mnqcVy3S1a4" frameborder="0"
@@ -309,16 +315,19 @@ AppAsset::register($this);
 			<hr />
 			<br /> <br />
 			<div class="row">
-				<div class="col-md-5 mgbt-xs-20">
+				<div class="col-md-6 mgbt-xs-20">
 					<div class="text-center">
-						<img src="<?php echo $this->theme->getUrl ('img/banner/responsive-device.png' )?>" />
+						<img
+							src="<?php echo $this->theme->getUrl ('img/banner/responsive-device.png' )?>"
+							class="fix-width" />
 					</div>
 				</div>
-				<div class="col-md-7">
-					<h2 class="h1 font-size-24">
+				<div class="col-md-6">
+					<h2 class="h1 font-size-44 bottomline">
 						<strong>ProMIS.ONE</strong> <span class="font-light"> is a simple
 							and beautiful all-in-one solution</span>
 					</h2>
+					<br>
 					<p class="font-size-14">ProMIS.ONE Business provides administrative
 						control with higher level. You can create unlimited number of
 						projects, and have advanced features to manage access permission
@@ -328,158 +337,118 @@ AppAsset::register($this);
 			</div>
 			<br /> <br />
 			<hr />
-			<br /> <br />
-
-
-
-			<div class="row">
-				<div class="col-md-12 text-center mgbt-xs-20">
-					<div
-						class="btn vd_btn vd_bg-white vd_round-btn  vd_bd-green vd_green btn-lg  mgbt-xs-15">
-						<i class="fa  fa-camera fa-fw"></i>
-					</div>
-					<h2 class="font-semibold font-size-24">ProMIS.ONE Screen Shot</h2>
-					<br />
-				</div>
-				<div class="vd_gallery">
-
-
-					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
-						<div class="gallery-item full-width gallery-1">
-							<a href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg')?>"> <img
-								src="/themes/promis/img/screenshot/vendroid-01-thumbs.jpg" />
-								<div class="bg-cover"></div>
-							</a>
-							<div class="vd_info">
-								<h3 class="mgbt-xs-15">
-									<span class="font-semibold">Stunning</span> Dashboard
-								</h3>
-								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
-									role="button"
-									href="/themes/promis/img/screenshot/vendroid-01.jpg"
-									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
-							</div>
-						</div>
-					</div>
-
-
-
-					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
-						<div class="gallery-item full-width gallery-2">
-							<a href="/themes/promis/img/screenshot/vendroid-02.jpg"> <img
-								src="/themes/promis/img/screenshot/vendroid-02-thumbs.jpg" />
-								<div class="bg-cover"></div>
-							</a>
-							<div class="vd_info">
-								<h3 class="mgbt-xs-15">
-									<span class="font-semibold">Stunning</span> Dashboard
-								</h3>
-								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
-									role="button"
-									href="/themes/promis/img/screenshot/vendroid-02.jpg"
-									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
-							</div>
-						</div>
-					</div>
-
-
-
-					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
-						<div class="gallery-item full-width gallery-3">
-							<a href="/themes/promis/img/screenshot/vendroid-03.jpg"> <img
-								src="/themes/promis/img/screenshot/vendroid-03-thumbs.jpg" />
-								<div class="bg-cover"></div>
-							</a>
-							<div class="vd_info">
-								<h3 class="mgbt-xs-15">
-									<span class="font-semibold">Stunning</span> Dashboard
-								</h3>
-								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
-									role="button"
-									href="/themes/promis/img/screenshot/vendroid-03.jpg"
-									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
-							</div>
-						</div>
-					</div>
-
-
-					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
-						<div class="gallery-item full-width gallery-4">
-							<a href="/themes/promis/img/screenshot/vendroid-04.jpg"> <img
-								src="/themes/promis/img/screenshot/vendroid-04-thumbs.jpg" />
-								<div class="bg-cover"></div>
-							</a>
-							<div class="vd_info">
-								<h3 class="mgbt-xs-15">
-									<span class="font-semibold">Stunning</span> Dashboard
-								</h3>
-								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
-									role="button"
-									href="/themes/promis/img/screenshot/vendroid-04.jpg"
-									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
-							</div>
-						</div>
-					</div>
-
-
-
-					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
-						<div class="gallery-item full-width gallery-5">
-							<a href="/themes/promis/img/screenshot/vendroid-05.jpg"> <img
-								src="/themes/promis/img/screenshot/vendroid-05-thumbs.jpg" />
-								<div class="bg-cover"></div>
-							</a>
-							<div class="vd_info">
-								<h3 class="mgbt-xs-15">
-									<span class="font-semibold">Stunning</span> Dashboard
-								</h3>
-								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
-									role="button"
-									href="/themes/promis/img/screenshot/vendroid-05.jpg"
-									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
-							</div>
-						</div>
-					</div>
-
-
-
-
-
-					<div class="col-lg-4 col-md-6 col-sm-6 mgbt-xs-15">
-						<div class="gallery-item full-width gallery-6">
-							<a href="/themes/promis/img/screenshot/vendroid-06.jpg"> <img
-								src="/themes/promis/img/screenshot/vendroid-06-thumbs.jpg" />
-								<div class="bg-cover"></div>
-							</a>
-							<div class="vd_info">
-								<h3 class="mgbt-xs-15">
-									<span class="font-semibold">Email</span> Ready Page
-								</h3>
-								<a class="vd_bg-green vd_white mgr-10 btn vd_round-btn btn-xs"
-									role="button"
-									href="/themes/promis/img/screenshot/vendroid-06.jpg"
-									data-rel="prettyPhoto[1]"><i class="fa fa-search"></i></a>
-							</div>
-						</div>
-					</div>
-
-
-
-
-				</div>
-				<!-- vd_gallery -->
-			</div>
-
-
-
-
-
+			
 		</div>
 	</div>
 </div>
+<section class=" vd_banner clearfix slide-waypoint vd_bg-white secondsection">
+	<div class="container">
+		<div class="col-md-12 text-center mgbt-xs-20">
+			<div
+				class="btn vd_btn vd_bg-white vd_round-btn  vd_bd-green vd_green btn-lg  mgbt-xs-15">
+				<i class="fa  fa-camera fa-fw"></i>
+			</div>
+			<h2 class="font-semibold font-size-24">ProMIS.ONE Screen Shot</h2>
+			<br>
+		</div>
+	</div>
 
+			<div class="container-fluid">
+				<div id="image-gallery">
+					<div class="row">
+						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+							<div class="img-wrapper">
+								<a
+									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>"><img
+									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>"
+									class="img-responsive"></a>
+								<div class="img-overlay">
+									<i class="fa fa-plus-circle" aria-hidden="true"></i>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+							<div class="img-wrapper">
+								<a
+									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>"><img
+									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>"
+									class="img-responsive"></a>
+								<div class="img-overlay">
+									<i class="fa fa-plus-circle" aria-hidden="true"></i>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+							<div class="img-wrapper">
+								<a
+									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>"><img
+									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>"
+									class="img-responsive"></a>
+								<div class="img-overlay">
+									<i class="fa fa-plus-circle" aria-hidden="true"></i>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+							<div class="img-wrapper">
+								<a
+									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>"><img
+									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>"
+									class="img-responsive"></a>
+								<div class="img-overlay">
+									<i class="fa fa-plus-circle" aria-hidden="true"></i>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+							<div class="img-wrapper">
+								<a
+									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>"><img
+									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>"
+									class="img-responsive"></a>
+								<div class="img-overlay">
+									<i class="fa fa-plus-circle" aria-hidden="true"></i>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+							<div class="img-wrapper">
+								<a
+									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>"><img
+									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>"
+									class="img-responsive"></a>
+								<div class="img-overlay">
+									<i class="fa fa-plus-circle" aria-hidden="true"></i>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+							<div class="img-wrapper">
+								<a
+									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>"><img
+									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>"
+									class="img-responsive"></a>
+								<div class="img-overlay">
+									<i class="fa fa-plus-circle" aria-hidden="true"></i>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+							<div class="img-wrapper">
+								<a
+									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>"><img
+									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>"
+									class="img-responsive"></a>
+								<div class="img-overlay">
+									<i class="fa fa-plus-circle" aria-hidden="true"></i>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- End row -->
+				</div>
+				<!-- End image gallery -->
+			</div>
+			<!-- End container -->
+		</section>
 
-
-
-
-<!-- front-1-contacts -->
