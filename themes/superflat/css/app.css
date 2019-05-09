@@ -5,9 +5,7 @@ hr,img{
 body,figure{
     margin:0
 }
-.sticky-header {
-	background: #4caf50 !important;
-}
+
 .btn-group>.btn-group,.btn-toolbar .btn,.btn-toolbar .btn-group,.btn-toolbar .input-group,.col-xs-1,.col-xs-10,.col-xs-11,.col-xs-12,.col-xs-2,.col-xs-3,.col-xs-4,.col-xs-5,.col-xs-6,.col-xs-7,.col-xs-8,.col-xs-9,.dropdown-menu{
     float:left
 }
@@ -6283,9 +6281,14 @@ label{
 .sticky-header .sidebar-left {
 	top: 62px;
 }
-.sticky-header .body-content {
-	padding-top: 60px;
+.sticky-header .body-content {    
+	padding-top: 60px;
+	min-width:  100vh;
+	background: #4caf50 !important;
 }
+
+
+
 .header-inner>li:not(.pull-right){
     float:left
 }

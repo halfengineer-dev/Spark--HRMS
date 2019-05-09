@@ -481,7 +481,7 @@ class PostController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['export'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Export</span>',
+                            'label' => '<span class="fa fa-cloud-download">Export</span>',
                             'title' => Yii::t('app', 'Export'),
                             'url' => array(
                                 'export',
@@ -492,7 +492,7 @@ class PostController extends TController
                         
                         );
                         $this->menu['clone'] = array(
-                            'label' => '<span class="fa fa-cloud-download">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-file"">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
@@ -500,15 +500,15 @@ class PostController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                        $this->menu['assign'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                            'title' => Yii::t('app', 'Assign User'),
-                            'url' => [
-                                'assign',
-                                'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
-                        ];
+//                         $this->menu['assign'] = [
+//                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
+//                             'title' => Yii::t('app', 'Assign User'),
+//                             'url' => [
+//                                 'assign',
+//                                 'id' => $model->id
+//                             ]
+//                             // 'visible' => User::isAdmin ()
+//                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
