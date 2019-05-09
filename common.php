@@ -14,7 +14,7 @@ if (YII_ENV == 'dev') {
     defined('YII_DEBUG') or define('YII_DEBUG', true);
     defined('FILE_MODE') or define('FILE_MODE', 0777);
 }
-define('ENABLE_LDAP', true);
+//define('ENABLE_LDAP', true);
 // defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
 defined('FILE_MODE') or define('FILE_MODE', 0755);
 if (isset($_COOKIE['codeception'])) {
