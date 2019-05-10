@@ -53,7 +53,8 @@
 		"codeception/base" : "*",
 		"codeception/verify" : "*",
 		"codeception/specify" : "*",
-		"guzzlehttp/guzzle" : ">=4.1.4 <7.0"
+		"guzzlehttp/guzzle" : ">=4.1.4 <7.0",
+		"phpunit/phpunit": "6.*"
 	},
 	"config" : {
 		"process-timeout" : 1800,
