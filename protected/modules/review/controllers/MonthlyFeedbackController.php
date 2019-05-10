@@ -5,17 +5,17 @@
  */
 namespace app\modules\review\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\Department;
+use app\models\User;
 use app\modules\review\models\MonthlyFeedback;
 use app\modules\review\models\search\MonthlyFeedback as MonthlyFeedbackSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\models\Department;
+use yii\web\NotFoundHttpException;
 
 /**
  * MonthlyFeedbackController implements the CRUD actions for MonthlyFeedback model.
@@ -48,7 +48,7 @@ class MonthlyFeedbackController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -155,6 +155,43 @@ class MonthlyFeedbackController extends TController
     {
         $model = $this->findModel($id);
         
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing MonthlyFeedback model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new MonthlyFeedback();
+        $model->loadDefaultValues();
+        $model->state_id = MonthlyFeedback::STATE_ACTIVE;
+        
+        // $model->id = $old->id;
+        $model->skill = $old->skill;
+        $model->hardwork = $old->hardwork;
+        $model->performance = $old->performance;
+        $model->overall_rating = $old->overall_rating;
+        $model->comment = $old->comment;
+        $model->type_id = $old->type_id;
+        $model->department_id = $old->department_id;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

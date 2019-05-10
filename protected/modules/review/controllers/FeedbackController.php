@@ -5,17 +5,17 @@
  */
 namespace app\modules\review\controllers;
 
-use Yii;
-use app\modules\review\models\Feedback;
-use app\modules\review\models\search\Feedback as FeedbackSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\models\User;
+use app\modules\review\models\Feedback;
+use app\modules\review\models\Goal;
+use app\modules\review\models\search\Feedback as FeedbackSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\review\models\Goal;
+use yii\web\NotFoundHttpException;
 
 /**
  * FeedbackController implements the CRUD actions for Feedback model.
@@ -48,7 +48,7 @@ class FeedbackController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -110,7 +110,7 @@ class FeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id)
+    public function actionAdd($id)
     {
         $model = new Feedback();
         $model->loadDefaultValues();
@@ -121,12 +121,11 @@ class FeedbackController extends TController
             if ($resume == null) {
                 throw new NotFoundHttpException('The requested offer letter does not exist.');
             }
-                $model->goal_id = $id;
-                $model->manager_id = $resume->manager_id;
-                $model->department_id = $resume->user->type_id;
-              
+            $model->goal_id = $id;
+            $model->manager_id = $resume->manager_id;
+            $model->department_id = $resume->user->type_id;
         }
-      
+        
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'goal_id' => Goal::class
@@ -156,6 +155,55 @@ class FeedbackController extends TController
     {
         $model = $this->findModel($id);
         
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing Feedback model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Feedback();
+        $model->loadDefaultValues();
+        $model->state_id = Feedback::STATE_ACTIVE;
+        
+        // $model->id = $old->id;
+        $model->month_year = $old->month_year;
+        $model->comment = $old->comment;
+        $model->performance = $old->performance;
+        $model->skill = $old->skill;
+        $model->hardwork = $old->hardwork;
+        $model->workload = $old->workload;
+        $model->training_ability = $old->training_ability;
+        $model->attitude = $old->attitude;
+        $model->communication = $old->communication;
+        $model->punctuality = $old->punctuality;
+        $model->manegerial_ability = $old->manegerial_ability;
+        $model->others = $old->others;
+        $model->training_required = $old->training_required;
+        $model->data = $old->data;
+        $model->type_id = $old->type_id;
+        $model->goal_id = $old->goal_id;
+        $model->manager_id = $old->manager_id;
+        $model->department_id = $old->department_id;
+        $model->rating = $old->rating;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
