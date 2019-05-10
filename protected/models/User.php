@@ -1100,7 +1100,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ];
         $params['id'] = $this->id;
         
-        $params['file'] = $this->profile_file;
+        if(isset($this->profile_file) && !empty($this->profile_file))
+        {
+            $params['file'] = $this->profile_file;
+        }
+        
         if ($thumbnail)
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
             

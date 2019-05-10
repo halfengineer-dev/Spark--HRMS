@@ -6,6 +6,7 @@
  */
 namespace app\controllers;
 
+use Imagine\Image\ManipulatorInterface;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\LoginForm;
@@ -13,6 +14,7 @@ use app\models\User;
 use app\models\search\User as UserSearch;
 use Exception;
 use Yii;
+use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
@@ -88,7 +90,8 @@ class UserController extends TController
                             'login',
                             'auto-responder',
                             'interview-scheduling',
-                            'automatic-attachment'
+                            'automatic-attachment',
+                            'image'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -489,6 +492,31 @@ class UserController extends TController
         return $this->goHome();
     }
 
+    
+    public function actionImage($id, $file = null, $thumbnail = false)
+    {
+        $model = User::findOne($id);
+        if (empty($model))
+            throw new NotFoundHttpException('The requested page does not exist.');
+            $file = UPLOAD_PATH . $model->profile_file;
+            
+            if (! is_file($file)) {
+                
+                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+                
+            }
+            if ($thumbnail) {
+                $h = is_numeric($thumbnail) ? $thumbnail : 100;
+                
+                $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
+                $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+                $img->save($thumb_path);
+                $file = $thumb_path;
+            }
+            return Yii::$app->response->sendFile($file);
+    }
+    
+    
     public function actionChangepassword($id)
     {
         $this->layout = 'main';

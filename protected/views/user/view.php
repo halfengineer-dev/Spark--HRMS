@@ -1,6 +1,7 @@
 <?php
 use app\models\User;
 use app\modules\workflow\widgets\UserAction;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
@@ -30,6 +31,25 @@ echo \app\base\TBasePageHeader::widget([
 
 		<div class="panel panel-body widget light-widget ">
 			<div class="user-view panel-body">
+			<div class="row">
+			
+			  <div class="col-md-2">
+		
+			<?php if(!empty($model->profile_file)) {
+			    ?>
+				<?php
+        echo Html::img($model->getImageUrl(), [
+            'class' => 'img-responsive',
+            'alt' => $model,
+            'width'=>'200','height'=>'200'
+        ])?><br /> <br />
+				<p>
+        			<?=Html::a('Download image ', $model->imageUrl, ['class' => 'btn btn-success'])?>
+   			 	</p>
+   			 	
+   			 	<?php }?>
+   			 	</div>
+<div class="col-md-10">	 
 
     <?php
 
