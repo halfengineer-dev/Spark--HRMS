@@ -113,7 +113,7 @@ use yii\helpers\ArrayHelper;
 	 		
 
 		
-		 <?php //echo $form->field($model, 'profile_file')->fileInput() ?>
+		 <?php echo $form->field($model, 'profile_file')->fileInput() ?>
 
 	 		
 
