@@ -31,9 +31,9 @@
 namespace app\modules\review\models;
 
 use app\models\User;
+use app\models\UserRole;
 use Yii;
 use yii\helpers\ArrayHelper;
-use app\models\UserRole;
 
 class Goal extends \app\components\TActiveRecord
 {
@@ -45,27 +45,29 @@ class Goal extends \app\components\TActiveRecord
 
     const STATE_INACTIVE = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_DEFINED = 1;
 
-    const STATE_DELETED = 2;
-    
+    const STATE_INREVIEW = 2;
+
+    const STATE_COMPLETED = 3;
+
+    const STATE_DELETED = 4;
+
     const TYPE_MONTHLY = 0;
-    
+
     const TYPE_QUARTELY = 1;
-    
+
     const TYPE_HALF_YEARLY = 2;
-    
+
     const TYPE_YEARLY = 3;
-    
-    
-    
-    
 
     public static function getStateOptions()
     {
         return [
             self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
+            self::STATE_DEFINED => "Definied",
+            self::STATE_INREVIEW => "In-Review",
+            self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -80,7 +82,9 @@ class Goal extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
+            self::STATE_DEFINED => "primary",
+            self::STATE_INREVIEW => "info",
+            self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
@@ -91,22 +95,22 @@ class Goal extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
+            self::STATE_INACTIVE => "New",
+            self::STATE_DEFINED => "Definied",
+            self::STATE_INREVIEW => "In-Review",
+            self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Delete"
         ];
     }
 
     public static function getTypeOptions()
     {
-       
-            return [
-                self::TYPE_MONTHLY => "Monthly",
-                self::TYPE_QUARTELY => "Quartely",
-                self::TYPE_HALF_YEARLY => "Half Yearly",
-                self::TYPE_YEARLY => "Yearly",
-            ];
-        
+        return [
+            self::TYPE_MONTHLY => "Monthly",
+            self::TYPE_QUARTELY => "Quartely",
+            self::TYPE_HALF_YEARLY => "Half Yearly",
+            self::TYPE_YEARLY => "Yearly"
+        ];
     }
 
     public function getType()
@@ -117,17 +121,14 @@ class Goal extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-       
-        return ArrayHelper::Map ( User::findActive ()->where([
-            'role_id' =>  UserRole::findByTitle('Manager')
-        ])->all(), 'id', 'full_name' );
+        return ArrayHelper::Map(User::findActive()->where([
+            'role_id' => UserRole::findByTitle('Manager')
+        ])->all(), 'id', 'full_name');
     }
-   
-    
+
     public static function getUserOptions()
     {
-      
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public function beforeValidate()
@@ -564,5 +565,22 @@ class Goal extends \app\components\TActiveRecord
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
             $model->save();
         }
+    }
+    
+    public static function convertToFilename($string) {
+        // Replace spaces with underscores and makes the string lowercase
+        $string = str_replace ( " ", "_", $string );
+        
+        $string = str_replace ( "..", ".", $string );
+        $string = strtolower ( $string );
+        
+        // Match any character that is not in our whitelist
+        preg_match_all ( "/[^0-9^a-z^_^.]/", $string, $matches );
+        
+        // Loop through the matches with foreach
+        foreach ( $matches [0] as $value ) {
+            $string = str_replace ( $value, "", $string );
+        }
+        return $string;
     }
 }

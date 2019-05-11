@@ -117,10 +117,6 @@ echo Highcharts::widget([
 			<div class="col-md-6">
 <?php
 $data = Goal::monthly();
-$goal = Goal::findActive()->count();
-$feebback = Feedback::findActive()->count();
-$monthlyFeedback = MonthlyFeedback::findActive()->count();
-$mies = My::findActive()->count();
 
 echo Highcharts::widget([
     'scripts' => [
@@ -168,25 +164,7 @@ echo Highcharts::widget([
                     [
                         'name' => 'Goals',
                         'color' => '#0096ff',
-                        'y' => (int) $goal,
-                        'selected' => true
-                    ],
-                    [
-                        'name' => 'Feedback',
-                        'color' => '#B22222',
-                        'y' => (int) $feebback,
-                        'selected' => true
-                    ],
-                    [
-                        'name' => 'MonthlyFeedback',
-                        'color' => '#FF6347',
-                        'y' => (int) $monthlyFeedback,
-                        'selected' => true
-                    ],
-                    [
-                        'name' => 'Mies',
-                        'color' => '#FFA07A',
-                        'y' => (int) $mies,
+                        'y' => (int) $data,
                         'selected' => true
                     ]
                 ]

@@ -6,19 +6,28 @@
  */
 namespace app\base;
 
-use yii\web\NotFoundHttpException;
 use app\components\TBaseWidget;
 
 class TBaseDashBox extends TBaseWidget
 {
-    
+
     public $items = [];
-    
+
+    public $color = [
+        "bg-amber",
+        "bg-cyan",
+        "bg-green",
+        "bg-bluegray",
+        "bg-green"
+    ];
+
     public function run()
     {
-        foreach ($this->items as &$item) {
+        foreach ($this->items as $key => &$item) {
+            
             if (! isset($item['color'])) {
-                $item['color'] = 'green';
+                $item['color'] = $this->color[$key];
+                $items[] = $item;
             }
             /*
              * if (! isset($item['data'])) {
@@ -28,7 +37,7 @@ class TBaseDashBox extends TBaseWidget
         }
         parent::run();
     }
-    
+
     public function renderHtml()
     {
         ?>
@@ -41,16 +50,18 @@ class TBaseDashBox extends TBaseWidget
 	
 	<div class="col-md-3 col-sm-3">
 		<a href="<?php echo $item['url']?>">
-                        <div class="o-item bg-amber  <?php echo $item['color']?>">
-                            <div class="oi-title">
-                                 <span><?php echo $item['header']?></span>
-                                <h4><?php echo $item['data']?></h4>
-                            </div>
-                            
-                            <div class="overview-chart-line text-center"><!-- 9,5,6,3,9,7,5,4,6,5,6,4,9 --></div>  
-                        </div>
-    	</a>
-    </div>
+			<div class="o-item  <?php echo $item['color']?>">
+				<div class="oi-title">
+					<span><?php echo $item['header']?></span>
+					<h4><?php echo $item['data']?></h4>
+				</div>
+
+				<div class="overview-chart-line text-center">
+					<!-- 9,5,6,3,9,7,5,4,6,5,6,4,9 -->
+				</div>
+			</div>
+		</a>
+	</div>
 
 
 <?php }?>

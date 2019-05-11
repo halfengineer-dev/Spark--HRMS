@@ -5,6 +5,7 @@
  */
 namespace app\modules\review\controllers;
 
+use Mpdf\Mpdf;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
@@ -34,7 +35,9 @@ class GoalController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'review',
+                            'pdf'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -274,6 +277,27 @@ class GoalController extends TController
         }
     }
 
+    public function actionReview($id = null)
+    {
+        $model = Goal::find($id)->one();
+        
+        return $this->render('review', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionPdf($id)
+    {
+        $model = Goal::find($id)->one();
+        $mpdf = new Mpdf();
+        $filename = Goal::convertToFilename($model->title) . '.pdf';
+        $mpdf->WriteHTML($this->render('review', [
+            'model' => $model
+        ]));
+        ;
+        $mpdf->Output($filename, 'D');
+    }
+
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
@@ -351,6 +375,18 @@ class GoalController extends TController
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
+                        );
+                        $this->menu['review'] = array(
+                            'label' => '<span class="glyphicon glyphicon-edit">Review Report</span>',
+                            'title' => Yii::t('app', 'Review Report'),
+                            'url' => [
+                                'review',
+                                'id' => $model->id
+                            ],
+                            'visible' => in_array($model->state_id, [
+                                Goal::STATE_INREVIEW,
+                                Goal::STATE_COMPLETED
+                            ])
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
