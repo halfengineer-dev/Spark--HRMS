@@ -4,6 +4,7 @@ use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use yii\helpers\Html;
 use app\components\TActiveForm;
+use app\base\TPageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserRole */
 
@@ -17,7 +18,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 		<h2>Are you sure you want to delete this item? All related data is deleted</h2></div>
 		<div
 			class="user-role-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  TPageHeader::widget(['model'=>$model]); ?>
 
 
 

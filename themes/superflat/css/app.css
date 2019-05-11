@@ -5,9 +5,7 @@ hr,img{
 body,figure{
     margin:0
 }
-.sticky-header {
-	background: #4caf50 !important;
-}
+
 .btn-group>.btn-group,.btn-toolbar .btn,.btn-toolbar .btn-group,.btn-toolbar .input-group,.col-xs-1,.col-xs-10,.col-xs-11,.col-xs-12,.col-xs-2,.col-xs-3,.col-xs-4,.col-xs-5,.col-xs-6,.col-xs-7,.col-xs-8,.col-xs-9,.dropdown-menu{
     float:left
 }
@@ -1126,6 +1124,17 @@ dt,kbd kbd{
 address,blockquote .small,blockquote footer,blockquote small,dd,dt,pre{
     line-height:1.42857143
 }
+
+
+
+
+
+
+.hi-messages .input-group {
+    margin: 13px 30px;
+}
+
+
 @media (min-width:768px){
     .lead{
         font-size:19.5px
@@ -3011,7 +3020,7 @@ tbody.collapse.in{
 }
 .input-group .form-control{
     position:relative;
-    z-index:2;
+    z-index:0;
     float:left;
     width:100%;
     margin-bottom:0
@@ -6283,6 +6292,9 @@ label{
 .sticky-header .sidebar-left {
 	top: 62px;
 }
+.sidebar-collapsed{
+	position:absolute;
+}
 .sticky-header .body-content {
 	padding-top: 60px;
 }
@@ -6312,8 +6324,12 @@ label{
 	color: #fff;
 }
 .header-inner > li > a > i {
-	line-height: 62px;
+
 	color: #fff;
+}
+.toggle-btn i{
+	line-height: 62px;
+	cursor:pointer;
 }
 .header-inner>li:not(.logo){
     text-align:center
@@ -6546,7 +6562,8 @@ label{
     .lab-item{
         width:60px;
         display:inline-block;
-        margin:10px
+        margin:10px;
+        vertical-align:top;
     }
     .lab-item:hover>a{
         opacity:.8;
@@ -6642,8 +6659,10 @@ label{
     height:calc(100% - 62px)
 }
 .sidebar-collapsed .sidebar-left {
-	width: 52px;
-	top: 62px;
+    width: 52px;
+    top: 62px;
+    position: absolute !important;
+    overflow: visible;
 }
 .sidebar-collapsed .body-content {
 	margin-left: 52px;
@@ -6690,10 +6709,12 @@ label{
 	z-index: 1000;
 }
 .sidebar-left {
-    width: 240px;
-    position: absolute;
+	width: 240px;
+	position: fixed;
+	height: 100vh;
+	overflow: hidden;
+	background: #4caf50 !important;
 }
-
 @media (max-width:768px){
     #sidebar.toggled{
         display:block;
@@ -7524,20 +7545,26 @@ h1 .label,h2 .label,h3 .label,h4 .label,h5 .label,h6 .label{
     position:relative
 }
 .content-section.panel .panel-heading {
-	padding: 10PX 15px;
-	background: #191c22;
 	color: #fff;
 	font-size: 15PX;
 	border-top-left-radius: 3px;
 	border-top-right-radius: 3px;
+	padding: 7px 10px;
 }
 .pagination>li>a>.zmdi,.pagination>li>span>.zmdi{
     font-size:22px;
     line-height:39px
 }
+.panel-heading h3 {
+	margin: 0;
+}
 .pagination>li.disabled{
     opacity:.5;
     filter:alpha(opacity=50)
+}
+.panel.panel-info {
+    border: 1px solid #bce8f1;
+    border-radius: 3px;
 }
 .lv-pagination{
     width:100%;
@@ -8762,6 +8789,7 @@ a.thumbnail.active,a.thumbnail:focus,a.thumbnail:hover{
 	padding-top: 15px;
 	padding-bottom: 15px;
 	background: #edecec;
+	z-index: 9;
 }
 #footer p{
 	width:100%;
@@ -19742,8 +19770,4 @@ a.thumbnail.active,a.thumbnail:focus,a.thumbnail:hover{
 	position: absolute !important;
 	left: 0 !important;
 }
-.sticky-header {
-	background: #4caf50 !important;
-}
-
 

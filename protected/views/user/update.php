@@ -1,5 +1,7 @@
 <?php
 
+use app\base\TPageHeader;
+
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
 
@@ -24,8 +26,9 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="user-update">
-
-<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
+<div class="panel">
+	<?=  TPageHeader::widget(['model' => $model]); ?>
+</div>
 </div>
 <div class="wrapper">
 	<div class="content-section clearfix panel">

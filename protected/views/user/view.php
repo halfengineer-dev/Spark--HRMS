@@ -1,6 +1,7 @@
 <?php
 use app\models\User;
 use app\modules\workflow\widgets\UserAction;
+use app\base\TPageHeader;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
@@ -19,7 +20,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="panel">
 <?php
 
-echo \app\base\TBasePageHeader::widget([
+echo TPageHeader::widget([
     'model' => $model
 ]);
 ?>

@@ -8,6 +8,8 @@
  * 'modelClass' => 'Calendar',
  * ]) . ' ' . $model->id;
  */
+use app\base\TPageHeader;
+
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Calendars'),
     'url' => [
@@ -26,7 +28,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 <div class="wrapper">
 	<div class=" panel ">
 		<div class="calendar-update">
-	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
+	<?=  TPageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>
 

@@ -1,5 +1,7 @@
 <?php
 
+use app\base\TPageHeader;
+
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\LoginHistory */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -20,7 +22,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			<div class=" panel ">
 				<div class="login-history-index">
 
-<?=  \app\components\PageHeader::widget(); ?>
+<?=  TPageHeader::widget(); ?>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
   </div>
