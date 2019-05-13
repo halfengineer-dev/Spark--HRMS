@@ -24,6 +24,7 @@ class TDefaultData
         User::log(__FUNCTION__);
         
         UserRole::addData([
+
             [
                 'title' => 'Directors',
                 'rank_id' => 100000
@@ -39,7 +40,7 @@ class TDefaultData
             ],
             [
                 'title' => 'TeamLead',
-                'rank_id' => 100
+                'rank_id' => 500
             ],
             [
                 'title' => 'Employee',
