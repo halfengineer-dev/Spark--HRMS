@@ -16,6 +16,7 @@ AppAsset::register($this);
 	<div id="layerslider" style="width: 100%; height: 500px;">
 
 
+
 		<!-- -second layer -->
 
 		<div class="ls-slide" data-ls="transition2d:8; slidedelay:9000;">

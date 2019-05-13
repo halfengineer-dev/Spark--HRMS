@@ -15,8 +15,6 @@ AppAsset::register($this);
 <head>
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 <?php $this->head()?>
-<script type="text/javascript"
-	src='http://code.jquery.com/jquery-1.11.1.min.js'></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ProMIS.ONE - Site</title>
@@ -25,7 +23,8 @@ AppAsset::register($this);
 <meta name="author" content="ToXSL Technologies Pvt. Ltd" />
 <!-- Set the viewport width to device width for mobile -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<script type="text/javascript"
+	src='http://code.jquery.com/jquery-1.11.1.min.js'></script>
 
 <!-- Fav and touch icons -->
 
