@@ -337,11 +337,12 @@ AppAsset::register($this);
 			</div>
 			<br /> <br />
 			<hr />
-			
+
 		</div>
 	</div>
 </div>
-<section class=" vd_banner clearfix slide-waypoint vd_bg-white secondsection">
+<section
+	class=" vd_banner clearfix slide-waypoint vd_bg-white secondsection">
 	<div class="container">
 		<div class="col-md-12 text-center mgbt-xs-20">
 			<div
@@ -353,102 +354,289 @@ AppAsset::register($this);
 		</div>
 	</div>
 
-			<div class="container-fluid">
-				<div id="image-gallery">
-					<div class="row">
-						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
-							<div class="img-wrapper">
-								<a
-									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>"><img
-									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>"
-									class="img-responsive"></a>
-								<div class="img-overlay">
-									<i class="fa fa-plus-circle" aria-hidden="true"></i>
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
-							<div class="img-wrapper">
-								<a
-									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>"><img
-									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>"
-									class="img-responsive"></a>
-								<div class="img-overlay">
-									<i class="fa fa-plus-circle" aria-hidden="true"></i>
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
-							<div class="img-wrapper">
-								<a
-									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>"><img
-									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>"
-									class="img-responsive"></a>
-								<div class="img-overlay">
-									<i class="fa fa-plus-circle" aria-hidden="true"></i>
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
-							<div class="img-wrapper">
-								<a
-									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>"><img
-									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>"
-									class="img-responsive"></a>
-								<div class="img-overlay">
-									<i class="fa fa-plus-circle" aria-hidden="true"></i>
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
-							<div class="img-wrapper">
-								<a
-									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>"><img
-									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>"
-									class="img-responsive"></a>
-								<div class="img-overlay">
-									<i class="fa fa-plus-circle" aria-hidden="true"></i>
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
-							<div class="img-wrapper">
-								<a
-									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>"><img
-									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>"
-									class="img-responsive"></a>
-								<div class="img-overlay">
-									<i class="fa fa-plus-circle" aria-hidden="true"></i>
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
-							<div class="img-wrapper">
-								<a
-									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>"><img
-									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>"
-									class="img-responsive"></a>
-								<div class="img-overlay">
-									<i class="fa fa-plus-circle" aria-hidden="true"></i>
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
-							<div class="img-wrapper">
-								<a
-									href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>"><img
-									src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>"
-									class="img-responsive"></a>
-								<div class="img-overlay">
-									<i class="fa fa-plus-circle" aria-hidden="true"></i>
-								</div>
-							</div>
-						</div>
+	<div class="container-fluid">
+		<div id="image-gallery">
+			<div class="row">
+				<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+					<div class="img-wrapper">
+						<a href="#gallery-1" class="btn-gallery"> <img
+							src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>"
+							alt="" />
+						</a>
 					</div>
-					<!-- End row -->
 				</div>
-				<!-- End image gallery -->
+				<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+					<div class="img-wrapper">
+						<a href="#gallery-2" class="btn-gallery"> <img
+							src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>"
+							alt="" />
+						</a>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+					<div class="img-wrapper">
+						<a href="#gallery-3" class="btn-gallery"> <img
+							src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>"
+							alt="" />
+						</a>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+					<div class="img-wrapper">
+						<a href="#gallery-4" class="btn-gallery"> <img
+							src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>"
+							alt="" />
+						</a>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+					<div class="img-wrapper">
+						<a href="#gallery-5" class="btn-gallery"> <img
+							src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>"
+							alt="" />
+						</a>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+					<div class="img-wrapper">
+						<a href="#gallery-6" class="btn-gallery"> <img
+							src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>"
+							alt="" /></a>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+					<div class="img-wrapper">
+						<a href="#gallery-7" class="btn-gallery"> <img
+							src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>"
+							alt="" /></a>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 image">
+					<div class="img-wrapper">
+						<a href="#gallery-8" class="btn-gallery"> <img
+							src="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>"
+							alt="" /></a>
+					</div>
+				</div>
 			</div>
-			<!-- End container -->
-		</section>
+			<!-- End row -->
+			<div id="gallery-1" class="hidden">
+			<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>">Image
+				1</a>
+				 <a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>">Image
+				2</a> 
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>">Image
+				2</a>
+		</div>
+
+		<div id="gallery-2" class="hidden">
+			<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>">Image
+				1</a>
+		</div>
+
+		<div id="gallery-3" class="hidden">
+			<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>">Image
+				1</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>">Image
+				2</a>
+		</div>
+
+		<div id="gallery-4" class="hidden">
+			<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>">Image
+				1</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>">Image
+				2</a>
+		</div>
+		
+		<div id="gallery-5" class="hidden">
+			
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>">Image
+				1</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>">Image
+				2</a>
+		</div>
+		<div id="gallery-6" class="hidden">
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>">Image
+				1</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>">Image
+				2</a>
+		</div>
+		<div id="gallery-7" class="hidden">
+				
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>">Image
+				1</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>">Image
+				2</a>
+		</div>
+		<div id="gallery-8" class="hidden">
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-08.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-01.jpg' )?>">Image
+				1</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-02.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-03.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-04.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-05.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-06.jpg' )?>">Image
+				2</a>
+				<a
+				href="<?php echo $this->theme->getUrl ('img/screenshot/vendroid-07.jpg' )?>">Image
+				2</a>
+		</div>
+		</div>
+		<!-- End image gallery -->
+	</div>
+	<!-- End container -->
+</section>
 
