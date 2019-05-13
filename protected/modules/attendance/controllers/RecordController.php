@@ -19,6 +19,7 @@ use app\components\TPdfWriter;
 use app\modules\company\models\Company;
 use app\modules\attendance\models\LeaveRequest;
 use yii\helpers\Url;
+use Mpdf\Mpdf;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -57,7 +58,8 @@ class RecordController extends TController
                             'sheet',
                             'today',
                             'export',
-                            'mark'
+                            'mark',
+                            'download-pdf'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -415,18 +417,9 @@ class RecordController extends TController
             
             $company = Company::findOne([
                 'state_id' => Company::STATE_ACTIVE
-            ]);
-            
-            $mpdf = new TPdfWriter();
-            $mpdf->WriteHTML($this->renderPartial('template', [
-                'date' => $date,
-                'users' => $users,
-                'company_name' => $company->title,
-                'model' =>$model
-            ]));
+            ]);   
             
             $fileName = 'Attendance Sheet';
-           // return $mpdf->Output();
             $get = \yii::$app->request->get();
             if (\yii::$app->request->isAjax && $model->load($get)) {
                  \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -443,6 +436,29 @@ class RecordController extends TController
                 'model' =>$model
             ]);
           
+    }
+    public function actionDownloadPdf($date){
+      
+        $model = new Record();
+       // $date = date('Y-m-d');
+        $users = User::findActive(
+            User::STATE_ACTIVE
+            )->orderBy([
+                'full_name' => SORT_ASC
+            ])->all();
+            $company = Company::findOne([
+                'state_id' => Company::STATE_ACTIVE
+            ]);
+            
+        $mpdf=new mPDF();
+        $mpdf->WriteHTML($this->renderPartial('pdf_sheet',[
+            'date' => $date,
+            'users' => $users,
+            'company_name' => $company->title,
+            'model' =>$model,
+        ]));
+       
+        $mpdf->Output('MyPDF.pdf', 'D');
     }
     public function actionToday()
     {
