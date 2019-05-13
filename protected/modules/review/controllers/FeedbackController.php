@@ -114,7 +114,7 @@ class FeedbackController extends TController
     {
         $model = new Feedback();
         $model->loadDefaultValues();
-        $model->state_id = Feedback::STATE_ACTIVE;
+        $model->state_id = Feedback::STATE_COMPLETED;
         
         if (is_numeric($id)) {
             $resume = Goal::findOne($id);
@@ -182,7 +182,7 @@ class FeedbackController extends TController
         
         $model = new Feedback();
         $model->loadDefaultValues();
-        $model->state_id = Feedback::STATE_ACTIVE;
+        $model->state_id = Feedback::STATE_COMPLETED;
         
         // $model->id = $old->id;
         $model->month_year = $old->month_year;

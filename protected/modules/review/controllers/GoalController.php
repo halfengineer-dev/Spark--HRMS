@@ -119,7 +119,7 @@ class GoalController extends TController
         
         $model = new Goal();
         $model->loadDefaultValues();
-        $model->state_id = Goal::STATE_ACTIVE;
+        $model->state_id = Goal::STATE_DEFINED;
         
         // $model->id = $old->id;
         $model->title = $old->title;
@@ -156,7 +156,7 @@ class GoalController extends TController
     {
         $model = new Goal();
         $model->loadDefaultValues();
-        $model->state_id = Goal::STATE_ACTIVE;
+        $model->state_id = Goal::STATE_DEFINED;
         
         /*
          * if (is_numeric($id)) {
@@ -178,7 +178,10 @@ class GoalController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        
+        if ($model->load($post)) {
+            $model->end_date = $model->getEndDate();
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -203,7 +206,9 @@ class GoalController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            $model->end_date = $model->getEndDate();
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
@@ -279,22 +284,41 @@ class GoalController extends TController
 
     public function actionReview($id = null)
     {
-        $model = Goal::find($id)->one();
+        $model = Goal::findOne($id);
+        
+        $output = self::Preview($id, true);
         
         return $this->render('review', [
-            'model' => $model
+            'model' => $model,
+            'output' => $output
         ]);
+    }
+
+    public function Preview($id = null, $ret = false)
+    {
+        $goal = Goal::findOne($id);
+        
+        $feedbacks = $goal->feedbacks;
+        $review_data = json_decode($goal->getUpdateData(), true);
+        
+        $data = array(
+            'goal' => $goal,
+            'feedbacks' => $feedbacks,
+            'review_data' => $review_data
+        );
+        $output = $this->renderPartial('review-report', $data, true);
+        
+        if ($ret)
+            return $output;
     }
 
     public function actionPdf($id)
     {
-        $model = Goal::find($id)->one();
+        $goal = Goal::findOne($id);
         $mpdf = new Mpdf();
-        $filename = Goal::convertToFilename($model->title) . '.pdf';
-        $mpdf->WriteHTML($this->render('review', [
-            'model' => $model
-        ]));
-        ;
+        $filename = Goal::convertToFilename($goal->title) . '.pdf';
+        $output = self::Preview($id, true);
+        $mpdf->WriteHTML($output);
         $mpdf->Output($filename, 'D');
     }
 

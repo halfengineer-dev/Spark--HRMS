@@ -32,7 +32,12 @@ namespace app\modules\review\models;
 
 use app\models\User;
 use app\models\UserRole;
+use app\modules\attendance\models\Record;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
+use app\modules\support\models\Ticket;
 use Yii;
+use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
 class Goal extends \app\components\TActiveRecord
@@ -55,7 +60,7 @@ class Goal extends \app\components\TActiveRecord
 
     const TYPE_MONTHLY = 0;
 
-    const TYPE_QUARTELY = 1;
+    const TYPE_QUARTERLY = 1;
 
     const TYPE_HALF_YEARLY = 2;
 
@@ -107,7 +112,7 @@ class Goal extends \app\components\TActiveRecord
     {
         return [
             self::TYPE_MONTHLY => "Monthly",
-            self::TYPE_QUARTELY => "Quartely",
+            self::TYPE_QUARTERLY => "Quartely",
             self::TYPE_HALF_YEARLY => "Half Yearly",
             self::TYPE_YEARLY => "Yearly"
         ];
@@ -252,6 +257,14 @@ class Goal extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
+            
+            ],
+            [
+                [
+                    'user_id'
+                ],
+                'checkReviewGoal'
+            
             ],
             [
                 [
@@ -299,6 +312,31 @@ class Goal extends \app\components\TActiveRecord
             'created_by_id' => Yii::t('app', 'Created By'),
             'created_on' => Yii::t('app', 'Created On')
         ];
+    }
+
+    public function checkReviewGoal($attribute, $params)
+    {
+        $query = Goal::find()->andFilterCompare('user_id', $this->user_id)->andWhere([
+            'state_id' => [
+                self::STATE_INACTIVE,
+                self::STATE_DEFINED,
+                self::STATE_INREVIEW
+            ]
+        ]);
+        
+        if (! $this->isNewRecord) {
+            $query->andWhere([
+                'not',
+                [
+                    'id' => $this->id
+                ]
+            ]);
+        }
+        
+        $model_count = $query->count();
+        if ($model_count > 0) {
+            $this->addError($attribute, 'You already have new or in-review goal for this user. So you cannot add a new goal.');
+        }
     }
 
     /**
@@ -417,9 +455,166 @@ class Goal extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        
         // TODO : start here
         
         return true;
+    }
+
+    public function getEndDate()
+    {
+        if ($this->start_date != null && $this->type_id != null) {
+            
+            if ($this->type_id == self::TYPE_MONTHLY) {
+                $this->end_date = date('Y-m-d', strtotime("+1 month" . $this->start_date));
+            } elseif ($this->type_id == self::TYPE_QUARTERLY) {
+                $this->end_date = date('Y-m-d', strtotime("+3 months" . $this->start_date));
+            } elseif ($this->type_id == self::TYPE_HALFYEARLY) {
+                $this->end_date = date('Y-m-d', strtotime("+6 months" . $this->start_date));
+            } elseif ($this->type_id == self::TYPE_YEARLY) {
+                $this->end_date = date('Y-m-d', strtotime("+1 year" . $this->start_date));
+            } else {
+                $this->end_date = date('Y-m-d', strtotime("+1 month" . date('Y-m-d')));
+            }
+        }
+        
+        return $this->end_date;
+    }
+
+    public function getUpdateData($month = null)
+    {
+        $data = array();
+        
+        $goal = $this->id;
+        if ($goal != null && $this->createdBy != null) {
+            $user = $this->createdBy;
+            
+            if ($month) {
+                $start_date = date('Y-m-01');
+                $end_date = date('Y-m-d');
+            } else {
+                $start_date = $this->start_date;
+                $end_date = $this->end_date;
+            }
+            $data['approved_leaves'] = self::getLeaveDays($start_date, $end_date, true);
+            $data['unapproved_leaves'] = self::getAbsentDays($start_date, $end_date, true);
+            $data['completed_tasks'] = self::getCompletedTasks($start_date, $end_date, 'Task');
+            $data['completed_test_requests'] = self::getCompletedTasks($start_date, $end_date, 'Request');
+            $data['completed_tickets'] = self::getCompletedTasks($start_date, $end_date, 'Ticket');
+        }
+        return json_encode($data);
+    }
+
+    public function getLeaveDays($month, $year, $range = false)
+    {
+        $leaves_count = 0;
+        $query = Record::find()->andFilterCompare('user_id', $this->user_id)->andWhere([
+            'state_id' => [
+                Record::STATE_LEAVE,
+                Record::STATE_HALFDAY,
+                Record::STATE_SHORTLEAVE
+            ]
+        ]);
+        if ($range) {
+            $query->andFilterWhere([
+                'between',
+                'day',
+                $month,
+                $year
+            ]);
+        } else {
+            $query->andFilterCompare('MONTH(`day`)', $month)->andFilterCompare('YEAR(`day`)', $year);
+        }
+        
+        $absentees = $query->each();
+        foreach ($absentees as $absent) {
+            if ($absent->state_id == Record::STATE_LEAVE) {
+                $leaves_count += 1;
+            } elseif ($absent->state_id == Record::STATE_HALFDAY) {
+                $leaves_count += 0.5;
+            } else {
+                $leaves_count += 0.25;
+            }
+        }
+        return $leaves_count;
+    }
+
+    public function getAbsentDays($month, $year, $range = false)
+    {
+        $absent_count = 0;
+        $query = Record::find()->andFilterCompare('user_id', $this->user_id)->andWhere([
+            'state_id' => [
+                Record::STATE_ABSENT,
+                Record::STATE_UNAPPROVED_HD
+            ]
+        ]);
+        
+        if ($range) {
+            $query->andFilterWhere([
+                'between',
+                'day',
+                $month,
+                $year
+            ]);
+        } else {
+            $query->andFilterCompare('MONTH(`day`)', $month)->andFilterCompare('YEAR(`day`)', $year);
+        }
+        $absentees = $query->each();
+        foreach ($absentees as $absent) {
+            if ($absent->state_id == Record::STATE_ABSENT) {
+                $absent_count += 1;
+            } else {
+                $absent_count += 0.5;
+            }
+        }
+        return $absent_count;
+    }
+
+    public function getCompletedTasks($start_date, $end_date, $model_type)
+    {
+        $query = new Query();
+        
+        if ($model_type == 'Task') {
+            $query = Task::find()->andWhere([
+                'state_id' => [
+                    Task::STATE_UNDERREVIEW,
+                    Task::STATE_FIXED,
+                    Task::STATE_CLOSED
+                ]
+            ])
+                ->andFilterWhere([
+                'between',
+                'end_date',
+                $start_date,
+                $end_date
+            ])
+                ->andFilterCompare('assign_to_id', $this->user_id);
+        }
+        
+        if ($model_type == 'Request') {
+            $query = Request::find()->andWhere([
+                'state_id' => [
+                    Request::STATE_CLOSED
+                ]
+            
+            ])
+                ->andFilterWhere([
+                'between',
+                'end_date',
+                $start_date,
+                $end_date
+            ])
+                ->andFilterCompare('assign_to_id', $this->user_id);
+        }
+        
+        if ($model_type == 'Ticket') {
+            $query = Ticket::find()->andWhere([
+                'state_id' => [
+                    Ticket::STATE_CLOSED
+                ]
+            ])->andFilterCompare('user_id', $this->user_id);
+        }
+        return $query->count();
     }
 
     public function asJson($with_relations = false)
@@ -566,20 +761,21 @@ class Goal extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
-    public static function convertToFilename($string) {
+
+    public static function convertToFilename($string)
+    {
         // Replace spaces with underscores and makes the string lowercase
-        $string = str_replace ( " ", "_", $string );
+        $string = str_replace(" ", "_", $string);
         
-        $string = str_replace ( "..", ".", $string );
-        $string = strtolower ( $string );
+        $string = str_replace("..", ".", $string);
+        $string = strtolower($string);
         
         // Match any character that is not in our whitelist
-        preg_match_all ( "/[^0-9^a-z^_^.]/", $string, $matches );
+        preg_match_all("/[^0-9^a-z^_^.]/", $string, $matches);
         
         // Loop through the matches with foreach
-        foreach ( $matches [0] as $value ) {
-            $string = str_replace ( $value, "", $string );
+        foreach ($matches[0] as $value) {
+            $string = str_replace($value, "", $string);
         }
         return $string;
     }
