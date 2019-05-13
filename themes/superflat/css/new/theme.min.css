@@ -7261,10 +7261,6 @@ footer#footer {
 	}
 }
 
-.main_wrapper {
-	padding: 50px 0;
-}
-
 .profile-name-card {
 	font-size: 30px;
 	font-weight: bold;
@@ -7357,8 +7353,7 @@ footer#footer {
     vertical-align: middle;
 }
 .row.login-box {
-
-    background: rgba(255,255,255,0.4);
-    padding: 40px;
-
+	background: rgba(255,255,255,0.4);
+	padding: 40px;
+	margin: 50px 0;
 }

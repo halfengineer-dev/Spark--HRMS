@@ -15,7 +15,8 @@ AppAsset::register($this);
 <head>
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 <?php $this->head()?>
-
+<script type="text/javascript"
+	src='http://code.jquery.com/jquery-1.11.1.min.js'></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ProMIS.ONE - Site</title>
@@ -88,7 +89,9 @@ AppAsset::register($this);
 <link
 	href="<?php echo $this->theme->getUrl('plugins/layerslider/css/layerslider.css')?>"
 	rel="stylesheet" type="text/css">
-
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css"
+	rel="stylesheet" type="text/css">
 
 <!-- Specific CSS -->
 <link href="<?php echo $this->theme->getUrl('css/new/animate.css')?>"
@@ -210,12 +213,13 @@ AppAsset::register($this);
 				<h3>Subscribe to our newsletter</h3>
 				<p>You can trust us. we only send offers, not a single spam.</p>
 				<div class="row">
-    				<div class="col-sm-4 col-sm-offset-4">
-        				<div class="d-flex">
-        					<input class="form-control" name="EMAIL" placeholder="Email address" type="email">
-        					<button class="genric-btn btn">Subscribe</button>
-        				</div>
-    				</div>
+					<div class="col-sm-4 col-sm-offset-4">
+						<div class="d-flex">
+							<input class="form-control" name="EMAIL"
+								placeholder="Email address" type="email">
+							<button class="genric-btn btn">Subscribe</button>
+						</div>
+					</div>
 				</div>
 			</div>
 			<div class=" clearfix soci-footer">
@@ -306,99 +310,28 @@ AppAsset::register($this);
 		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.kreaturamedia.jquery.js')?>"
 		type="text/javascript"></script>
 
-
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"
+		type="text/javascript"></script>
 <script type="text/javascript">
-    //Gallery image hover
-    $( ".img-wrapper" ).hover(
-      function() {
-        $(this).find(".img-overlay").animate({opacity: 1}, 600);
-      }, function() {
-        $(this).find(".img-overlay").animate({opacity: 0}, 600);
-      }
-    );
-    
-    // Lightbox
-    var $overlay = $('<div id="overlay"></div>');
-    var $image = $("<img>");
-    var $prevButton = $('<div id="prevButton"><i class="fa fa-chevron-left"></i></div>');
-    var $nextButton = $('<div id="nextButton"><i class="fa fa-chevron-right"></i></div>');
-    var $exitButton = $('<div id="exitButton"><i class="fa fa-times"></i></div>');
-    
-    // Add overlay
-    $overlay.append($image).prepend($prevButton).append($nextButton).append($exitButton);
-    $("#gallery").append($overlay);
-    
-    // Hide overlay on default
-    $overlay.hide();
-    
-    // When an image is clicked
-    $(".img-overlay").on('click',function(event) {
-      // Prevents default behavior
-      event.preventDefault();
-      // Adds href attribute to variable
-      var imageLocation = $(this).prev().attr("href");
-      // Add the image src to $image
-      $image.attr("src", imageLocation);
+$(document).ready(function() {
 
+	$('a.btn-gallery').on('click', function(event) {
+		event.preventDefault();
+		
+		var gallery = $(this).attr('href');
     
-      // Fade in the overlay
-      $overlay.fadeIn("slow");
-   
-    });
-    
-    // When the overlay is clicked
-    $overlay.on('click',function() {
-      // Fade out the overlay
-      $(this).fadeOut("slow");
-    });
-    
-    // When next button is clicked
-    $nextButton.on('click',function(event) {
-      // Hide the current image
-      $("#overlay img").hide();
-      // Overlay image location
-      var $currentImgSrc = $("#overlay img").attr("src");
-      // Image with matching location of the overlay image
-      var $currentImg = $('#image-gallery img[src="' + $currentImgSrc + '"]');
-      // Finds the next image
-      var $nextImg = $($currentImg.closest(".image").next().find("img"));
-      // All of the images in the gallery
-      var $images = $("#image-gallery img");
-      // If there is a next image
-      if ($nextImg.length > 0) { 
-        // Fade in the next image
-        $("#overlay img").attr("src", $nextImg.attr("src")).fadeIn(800);
-      } else {
-        // Otherwise fade in the first image
-        $("#overlay img").attr("src", $($images[0]).attr("src")).fadeIn(800);
-      }
-      // Prevents overlay from being hidden
-      event.stopPropagation();
-    });
-    
-    // When previous button is clicked
-    $prevButton.on('click',function(event) {
-      // Hide the current image
-      $("#overlay img").hide();
-      // Overlay image location
-      var $currentImgSrc = $("#overlay img").attr("src");
-      // Image with matching location of the overlay image
-      var $currentImg = $('#image-gallery img[src="' + $currentImgSrc + '"]');
-      // Finds the next image
-      var $nextImg = $($currentImg.closest(".image").prev().find("img"));
-      // Fade in the next image
-      $("#overlay img").attr("src", $nextImg.attr("src")).fadeIn(800);
-      // Prevents overlay from being hidden
-      event.stopPropagation();
-    });
-    
-    // When the exit button is clicked
-    $exitButton.on('click',function() {
-      // Fade out the overlay
-      $("#overlay").fadeOut("slow");
-    });
+		$(gallery).magnificPopup({
+      delegate: 'a',
+			type:'image',
+			gallery: {
+				enabled: true
+			}
+		}).magnificPopup('open');
+	});
+	
+});
 </script>
-
 
 	<script type="text/javascript">
 $(document).ready(function() {
