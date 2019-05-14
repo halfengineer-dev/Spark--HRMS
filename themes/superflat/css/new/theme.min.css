@@ -7357,3 +7357,13 @@ footer#footer {
 	padding: 40px;
 	margin: 50px 0;
 }
+.single-footer-widget ul {
+    padding: 0;
+    list-style: none;
+}
+.single-footer-widget ul li::before {
+    content: "\f105";
+    font-weight: 700;
+    color: #f00;
+    margin-right: 7px;
+}

@@ -235,15 +235,7 @@ AppAsset::register($this);
 						placeholder="Search..." type="text"> <i
 						class="ts-reset zmdi zmdi-close"></i></li>
 
-					<!-- Messages -->
-					<li class="dropdown"><a href="#" class="hi-messages">
-							<div class="input-group">
-								<input type="text" class="form-control"
-									value="98284 [2019-05-20] [Medium] Frontend deisgn also need to create new version of promis"
-									readonly> <span class="input-group-addon last btn bg-green"><i
-									class="zmdi zmdi-stop"></i></span>
-							</div>
-					</a></li>
+					
 					<!-- Settings -->
 
 					<li class="pull-right dropdown hidden-xs"><a href="#"
@@ -313,6 +305,14 @@ AppAsset::register($this);
 								id="t-sec"></span>
 						</div>
 					</li>
+					<li class="dropdown pull-right hidden-xs"><a href="#" class="hi-messages">
+							<div class="input-group">
+								<input type="text" class="form-control"
+									value="98284 [2019-05-20] [Medium] Frontend deisgn also need to create new version of promis"
+									readonly> <span class="input-group-addon last btn bg-green"><i
+									class="zmdi zmdi-stop"></i></span>
+							</div>
+					</a></li>
 				</ul>
 			</header>
 			<section id="content" class="main_wrapper page-wrapper"> 	

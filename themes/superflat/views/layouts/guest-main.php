@@ -1,10 +1,5 @@
 <?php
 use app\assets\AppAsset;
-use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
-use app\modules\blog\models\Post;
-use app\components\gdpr\Gdpr;
 
 AppAsset::register($this);
 ?>
@@ -207,28 +202,58 @@ AppAsset::register($this);
 		<!--body wrapper end-->
 
 		<!-- Footer Start -->
-		<footer class="footer-2 text-center" id="footer">
-			<div class="single-footer-widget">
-				<h3>Subscribe to our newsletter</h3>
-				<p>You can trust us. we only send offers, not a single spam.</p>
+		<footer class="footer-2" id="footer">
+			<div class="container">
 				<div class="row">
-					<div class="col-sm-4 col-sm-offset-4">
-						<div class="d-flex">
-							<input class="form-control" name="EMAIL"
-								placeholder="Email address" type="email">
-							<button class="genric-btn btn">Subscribe</button>
+					<div class="single-footer-widget col-sm-4">
+						<h3>Features</h3>
+						<br>
+						<ul>
+							<li>Project and dashboard</li>
+							<li>Reports And Finance</li>
+							<li>Test Management System ( TMS)</li>
+							<li>Reports And Finance</li>
+							<li>Employee Panel</li>
+							<li>Wiki Documents</li>
+							<li>IT Support</li>
+							<li>Messages</li>
+							<li>HRIS</li>
+						</ul>
+					</div>
+					<div class="single-footer-widget col-sm-4">
+						<h3>Other Links</h3>
+						<br>
+						<ul>
+							<li><i class=""></i>About Us</li>
+							<li>Pricing</li>
+							<li>Privacy & Policy</li>
+							<li>Terms & Conditions</li>
+							<li>Contact Us</li>
+						</ul>
+					</div>
+					<div class="single-footer-widget col-sm-4">
+						<h3>Subscribe to our newsletter</h3>
+						<p>You can trust us. we only send offers, not a single spam.</p>
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="d-flex">
+									<input class="form-control" name="EMAIL"
+										placeholder="Email address" type="email">
+									<button class="genric-btn btn">Subscribe</button>
+								</div>
+							</div>
+						</div>
+						<div class=" clearfix soci-footer">
+							<div class=" mgbt-xs-10">
+								<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
+									class="fa fa-facebook fa-fw "></i></a> <a
+									class="btn vd_btn vd_bg-googleplus vd_round-btn btn-sm  mgr-10"><i
+									class="fa fa-google-plus fa-fw"></i></a> <a
+									class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
+									class="fa fa-twitter fa-fw "></i></a>
+							</div>
 						</div>
 					</div>
-				</div>
-			</div>
-			<div class=" clearfix soci-footer">
-				<div class="text-center mgbt-xs-10">
-					<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
-						class="fa fa-facebook fa-fw "></i></a> <a
-						class="btn vd_btn vd_bg-googleplus vd_round-btn btn-sm  mgr-10"><i
-						class="fa fa-google-plus fa-fw"></i></a> <a
-						class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
-						class="fa fa-twitter fa-fw "></i></a>
 				</div>
 			</div>
 			<div class="vd_bottom">
@@ -312,7 +337,7 @@ AppAsset::register($this);
 	<script
 		src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"
 		type="text/javascript"></script>
-<script type="text/javascript">
+	<script type="text/javascript">
 $(document).ready(function() {
 
 	$('a.btn-gallery').on('click', function(event) {
