@@ -18,7 +18,7 @@ class TBaseDashBox extends TBaseWidget
         "bg-cyan",
         "bg-green",
         "bg-bluegray",
-        "bg-green"
+        "bg-deeppurple"
     ];
 
     public function run()
