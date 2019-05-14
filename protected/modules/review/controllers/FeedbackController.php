@@ -117,13 +117,16 @@ class FeedbackController extends TController
         $model->state_id = Feedback::STATE_COMPLETED;
         
         if (is_numeric($id)) {
-            $resume = Goal::findOne($id);
-            if ($resume == null) {
-                throw new NotFoundHttpException('The requested offer letter does not exist.');
+            $goal= Goal::findOne($id);
+            if ($goal == null ) {
+                throw new NotFoundHttpException('The requested goal does not exist.');
+            }
+            if ($goal->state_id == Goal::STATE_COMPLETED) {
+                throw new\yii\web\HttpException(403, 'The goal state is completed.');
             }
             $model->goal_id = $id;
-            $model->manager_id = $resume->manager_id;
-            $model->department_id = $resume->user->type_id;
+            $model->manager_id = $goal->manager_id;
+            $model->department_id = $goal->user->type_id;
         }
         
         $model->checkRelatedData([

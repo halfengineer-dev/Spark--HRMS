@@ -65,12 +65,12 @@
 								<tr style="border: 1px solid #999">
 									<td style="border: 1px solid #999" width="60%"><b> Status Not
 											Sent </b></td>
-									<td style="border: 1px solid #999"></td>
+									<td style="border: 1px solid #999"><?php if(!empty($review_data)){ echo $review_data['not_sent_status']; }?></td>
 								</tr>
 								<tr style="border: 1px solid #999">
 									<td style="border: 1px solid #999" width="60%"><b> Working Days
 									</b></td>
-									<td style="border: 1px solid #999"></td>
+									<td style="border: 1px solid #999"><?php if(!empty($review_data)){ echo $review_data['attendance']; }?></td>
 								</tr>
 							</table>
 						</td>
@@ -86,7 +86,7 @@
 								<tr style="border: 1px solid #999">
 									<td style="border: 1px solid #999" width="30%"><b> Completed
 											Projects </b></td>
-									<td style="border: 1px solid #999"></td>
+									<td style="border: 1px solid #999"><?php if(!empty($review_data)){ echo $review_data['completed_tasks']; }?></td>
 								</tr>
 								<tr style="border: 1px solid #999">
 									<td style="border: 1px solid #999" width="30%"><b> Completed
@@ -110,10 +110,10 @@
 					<tr style="border: 1px solid #999">
 						<td width="15%" style="border: 1px solid #999"><b>Average Working
 								Hours </b></td>
-						<td width="15%" style="border: 1px solid #999">Hours</td>
+						<td width="15%" style="border: 1px solid #999"><?php if(!empty($review_data)){ echo $review_data['working_hour']; }?> Hours</td>
 						<td width="15%" style="border: 1px solid #999"><b> Average Morning
 								time</b></td>
-						<td width="15%" style="border: 1px solid #999"></td>
+						<td width="15%" style="border: 1px solid #999"><?php echo $avg ?></td>
 						<td width="15%" style="border: 1px solid #999"><b> Experience</b></td>
 						<td width="20%" style="border: 1px solid #999"></td>
 

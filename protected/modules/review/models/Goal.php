@@ -32,11 +32,15 @@ namespace app\modules\review\models;
 
 use app\models\User;
 use app\models\UserRole;
+use app\models\UserStatus;
 use app\modules\attendance\models\Record;
+use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
+use app\modules\pms\models\Team;
 use app\modules\qa\models\Request;
 use app\modules\support\models\Ticket;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -501,14 +505,107 @@ class Goal extends \app\components\TActiveRecord
             $data['completed_tasks'] = self::getCompletedTasks($start_date, $end_date, 'Task');
             $data['completed_test_requests'] = self::getCompletedTasks($start_date, $end_date, 'Request');
             $data['completed_tickets'] = self::getCompletedTasks($start_date, $end_date, 'Ticket');
+            $data['completed_projects'] = self::getCompletedProjects($start_date, $end_date);
+            $data['not_sent_status'] = self::getUserStatusNotSent($this->user_id, $start_date, $end_date);
+            $data['attendance'] = self::getUserReviewAttendances($this->user_id, $start_date, $end_date, true);
+            $data['working_hour'] = self::getReviewWorkingHours($this->user_id, $start_date, $end_date);
         }
         return json_encode($data);
+    }
+
+    public static function getUserReviewAttendances($id, $start_date, $end_date, $count = null)
+    {
+        $dataProvider = null;
+        $query = Record::find()->where([
+            'user_id' => $id
+        ])
+            ->andFilterWhere([
+            'between',
+            'day',
+            $start_date,
+            $end_date
+        ])
+            ->andWhere([
+            'state_id' => [
+                Record::STATE_ABSENT,
+                Record::STATE_LEAVE,
+                Record::STATE_WEEKLY_OFF,
+                Record::STATE_OFFICIAL_OFF
+            
+            ]
+        ]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query
+        
+        ]);
+        
+        if ($count)
+            return $dataProvider->getCount();
+        else
+            return $dataProvider;
+    }
+
+    public function getCompletedProjects($start_date, $end_date)
+    {
+        $count = 0;
+        $query = Team::find()->where([
+            'user_id' => $this->id
+        ])
+            ->joinWith('project as p')
+            ->andWhere([
+            'state_id' => [
+                Project::STATE_MAINTANCE,
+                Project::STATE_CLOSED
+            
+            ]
+        ])
+            ->andFilterWhere([
+            'between',
+            'p.actual_end_date',
+            $start_date,
+            $end_date
+        ]);
+        $count = $query->count();
+        return $count;
+    }
+
+    public function getReviewWorkingHours($id, $start_date, $end_date)
+    {
+        $total = 0;
+        $avg = 0;
+        $count = 0;
+        $query = Record::find()->where([
+            'user_id' => $id
+        ])->andFilterWhere([
+            'between',
+            'day',
+            $start_date,
+            $end_date
+        ]);
+        
+        if (! empty($query)) {
+            
+            foreach ($query->each() as $result) {
+                
+                if ($result->getTotalTime() != 0) {
+                    
+                    $total += strtotime($result->getTotalTime());
+                    $count ++;
+                }
+            }
+            if (! $count == 0)
+                $avg = date('h:i:s', $total / $count);
+        }
+        
+        return $avg;
     }
 
     public function getLeaveDays($month, $year, $range = false)
     {
         $leaves_count = 0;
-        $query = Record::find()->andFilterCompare('user_id', $this->user_id)->andWhere([
+        $query = Record::find()->where([
+            'user_id' => $this->user_id
+        ])->andWhere([
             'state_id' => [
                 Record::STATE_LEAVE,
                 Record::STATE_HALFDAY,
@@ -525,24 +622,28 @@ class Goal extends \app\components\TActiveRecord
         } else {
             $query->andFilterCompare('MONTH(`day`)', $month)->andFilterCompare('YEAR(`day`)', $year);
         }
-        
-        $absentees = $query->each();
-        foreach ($absentees as $absent) {
-            if ($absent->state_id == Record::STATE_LEAVE) {
-                $leaves_count += 1;
-            } elseif ($absent->state_id == Record::STATE_HALFDAY) {
-                $leaves_count += 0.5;
-            } else {
-                $leaves_count += 0.25;
+        if (! empty($query)) {
+            $absentees = $query->each();
+            foreach ($absentees as $absent) {
+                if ($absent->state_id == Record::STATE_LEAVE) {
+                    $leaves_count += 1;
+                } elseif ($absent->state_id == Record::STATE_HALFDAY) {
+                    $leaves_count += 0.5;
+                } else {
+                    $leaves_count += 0.25;
+                }
             }
         }
+        
         return $leaves_count;
     }
 
     public function getAbsentDays($month, $year, $range = false)
     {
         $absent_count = 0;
-        $query = Record::find()->andFilterCompare('user_id', $this->user_id)->andWhere([
+        $query = Record::find()->where([
+            'user_id' => $this->user_id
+        ])->andWhere([
             'state_id' => [
                 Record::STATE_ABSENT,
                 Record::STATE_UNAPPROVED_HD
@@ -557,16 +658,23 @@ class Goal extends \app\components\TActiveRecord
                 $year
             ]);
         } else {
-            $query->andFilterCompare('MONTH(`day`)', $month)->andFilterCompare('YEAR(`day`)', $year);
+            $query->andWhere([
+                'MONTH(`day`)' => $month,
+                'YEAR(`day`)' => $year
+            ]);
         }
-        $absentees = $query->each();
-        foreach ($absentees as $absent) {
-            if ($absent->state_id == Record::STATE_ABSENT) {
-                $absent_count += 1;
-            } else {
-                $absent_count += 0.5;
+        
+        if (! empty($query)) {
+            $absentees = $query->each();
+            foreach ($absentees as $absent) {
+                if ($absent->state_id == Record::STATE_ABSENT) {
+                    $absent_count += 1;
+                } else {
+                    $absent_count += 0.5;
+                }
             }
         }
+        
         return $absent_count;
     }
 
@@ -575,7 +683,10 @@ class Goal extends \app\components\TActiveRecord
         $query = new Query();
         
         if ($model_type == 'Task') {
-            $query = Task::find()->andWhere([
+            $query = Task::find()->where([
+                'assign_to_id' => $this->user_id
+            ])
+                ->andWhere([
                 'state_id' => [
                     Task::STATE_UNDERREVIEW,
                     Task::STATE_FIXED,
@@ -587,12 +698,14 @@ class Goal extends \app\components\TActiveRecord
                 'end_date',
                 $start_date,
                 $end_date
-            ])
-                ->andFilterCompare('assign_to_id', $this->user_id);
+            ]);
         }
         
         if ($model_type == 'Request') {
-            $query = Request::find()->andWhere([
+            $query = Request::find()->where([
+                'assign_to_id' => $this->user_id
+            ])
+                ->andWhere([
                 'state_id' => [
                     Request::STATE_CLOSED
                 ]
@@ -603,18 +716,49 @@ class Goal extends \app\components\TActiveRecord
                 'end_date',
                 $start_date,
                 $end_date
-            ])
-                ->andFilterCompare('assign_to_id', $this->user_id);
+            ]);
         }
         
         if ($model_type == 'Ticket') {
-            $query = Ticket::find()->andWhere([
+            $query = Ticket::find()->where([
+                'user_id' => $this->user_id
+            ])->andWhere([
                 'state_id' => [
                     Ticket::STATE_CLOSED
                 ]
-            ])->andFilterCompare('user_id', $this->user_id);
+            ]);
         }
         return $query->count();
+    }
+
+    public function getUserStatusNotSent($id, $start_date, $end_date)
+    {
+        $query = Record::find()->where([
+            'user_id' => $id
+        ])
+            ->andFilterWhere([
+            'between',
+            'day',
+            $start_date,
+            $end_date
+        ])
+            ->andWhere([
+            'state_id' => [
+                Record::STATE_ABSENT,
+                Record::STATE_LEAVE,
+                Record::STATE_WEEKLY_OFF,
+                Record::STATE_OFFICIAL_OFF
+            
+            ]
+        ])
+            ->all();
+        $present = $query;
+        $sent = UserStatus::find()->where([
+            'created_by_id' => $id
+        ])->all();
+        
+        $diff = array_diff($present, $sent);
+        return count($diff);
     }
 
     public function asJson($with_relations = false)

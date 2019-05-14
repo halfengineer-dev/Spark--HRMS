@@ -9,6 +9,7 @@ use Mpdf\Mpdf;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\modules\attendance\models\Event;
 use app\modules\review\models\Goal;
 use app\modules\review\models\search\Goal as GoalSearch;
 use Yii;
@@ -37,7 +38,8 @@ class GoalController extends TController
                             'clear',
                             'delete',
                             'review',
-                            'pdf'
+                            'pdf',
+                            'preview'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -300,11 +302,40 @@ class GoalController extends TController
         
         $feedbacks = $goal->feedbacks;
         $review_data = json_decode($goal->getUpdateData(), true);
+        $attendances = Event::find()->where([
+            'user_id' => $goal->user_id
+        ])
+            ->andWhere([
+            'machine_event_id' => Event::MACHINE_TYPE_IN
+        
+        ])
+            ->andFilterCompare('time', '>=08:00:00')
+            ->andFilterCompare('time', '<=11:00:00')
+            ->andFilterWhere([
+            'between',
+            'DATE(date)',
+            $goal->start_date,
+            $goal->end_date
+        ]);
+        $total = 0;
+        $avg = 0;
+        
+        if ($attendances) {
+            $count = $attendances->count();
+            if ($count > 0) {
+                foreach ($attendances->each() as $attendance) {
+                    
+                    $total += strtotime($attendance->time);
+                }
+                $avg = date('h:i:s', $total / $count);
+            }
+        }
         
         $data = array(
             'goal' => $goal,
             'feedbacks' => $feedbacks,
-            'review_data' => $review_data
+            'review_data' => $review_data,
+            'avg' => $avg
         );
         $output = $this->renderPartial('review-report', $data, true);
         
@@ -411,6 +442,17 @@ class GoalController extends TController
                                 Goal::STATE_INREVIEW,
                                 Goal::STATE_COMPLETED
                             ])
+                        );
+                        $this->menu[] = array(
+                            'label' => '<span class="glyphicon glyphicon-comment">Add New Goal</span>',
+                            'url' => array(
+                                'add',
+                                'id' => $model->user_id
+                            ),
+                            'visible' => in_array($model->state_id, [
+                                Goal::STATE_COMPLETED
+                            ])
+                         
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
