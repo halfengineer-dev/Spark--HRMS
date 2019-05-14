@@ -452,7 +452,7 @@ class GoalController extends TController
                             'visible' => in_array($model->state_id, [
                                 Goal::STATE_COMPLETED
                             ])
-                         
+                        
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',

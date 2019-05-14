@@ -115,8 +115,7 @@
 								time</b></td>
 						<td width="15%" style="border: 1px solid #999"><?php echo $avg ?></td>
 						<td width="15%" style="border: 1px solid #999"><b> Experience</b></td>
-						<td width="20%" style="border: 1px solid #999"></td>
-
+						<td width="20%" style="border: 1px solid #999"><?php if(!empty($goal->createdBy->createdBy->joining_date)){ $duration=date_diff(date_create($goal->createdBy->createdBy->joining_date),date_create(date('Y-m-d')));echo $duration->format("%Y years %M months");}?> </td>
 					</tr>
 
 				</table>

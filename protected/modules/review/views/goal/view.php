@@ -22,7 +22,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class=" panel ">
-
 		<div class="goal-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
@@ -33,9 +32,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		
     <?php
     
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'goal-detail-view',
         'model' => $model,
         'options' => [
@@ -51,10 +51,6 @@ echo \app\components\TDetailView::widget([
             'other_targets:html',
             'final_rating',
             'comments:html',
-           /*  [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),], */
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()

@@ -127,6 +127,7 @@ class FeedbackController extends TController
             $model->goal_id = $id;
             $model->manager_id = $goal->manager_id;
             $model->department_id = $goal->user->type_id;
+            $model->data = $goal->getUpdateData();
         }
         
         $model->checkRelatedData([
