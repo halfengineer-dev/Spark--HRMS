@@ -7,7 +7,7 @@
 	],
 	"homepage" : "http://ProMIS.ONE/",
 	"type" : "project",
-	"license" : "BSD-3-Clause",
+	"license" : "commercial",
 	"support" : {
 		"issues" : "https://github.com/yiisoft/yii2/issues?state=open",
 		"forum" : "http://www.yiiframework.com/forum/",

@@ -1,5 +1,11 @@
 actor: Tester
 include:
+   - protected/modules/pms
+   - protected/modules/company
+   - protected/modules/poll
+   - protected/modules/qa
+   - protected/modules/training
+   - protected/modules/comment
    - protected/modules/emailreader
    - protected/modules/massemailer
    - protected/modules/contact

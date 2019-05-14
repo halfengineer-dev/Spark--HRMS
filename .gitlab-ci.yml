@@ -17,7 +17,7 @@ test:
         - composer install --dev 
         - php console.php installer/remove  -du=admin -dp=admin@123
         - php console.php installer/install  -du=admin -dp=admin@123
-        - php console.php test/data 10
+        - php console.php clear/default
         - bash /home/gitlab-runner/scripts/gitlab-runner-tests.sh
     artifacts:
         paths:

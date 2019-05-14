@@ -1029,16 +1029,16 @@
         },
         {
             "name": "kartik-v/bootstrap-fileinput",
-            "version": "v5.0.2",
+            "version": "v5.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kartik-v/bootstrap-fileinput.git",
-                "reference": "1d40e3e772e4de0f0777655eaf108a41c1d4cfd3"
+                "reference": "02943efa746d5a08a6a07f38815734603bdc83a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kartik-v/bootstrap-fileinput/zipball/1d40e3e772e4de0f0777655eaf108a41c1d4cfd3",
-                "reference": "1d40e3e772e4de0f0777655eaf108a41c1d4cfd3",
+                "url": "https://api.github.com/repos/kartik-v/bootstrap-fileinput/zipball/02943efa746d5a08a6a07f38815734603bdc83a6",
+                "reference": "02943efa746d5a08a6a07f38815734603bdc83a6",
                 "shasum": ""
             },
             "type": "library",
@@ -1078,7 +1078,7 @@
                 "progress",
                 "upload"
             ],
-            "time": "2019-04-18T19:58:53+00:00"
+            "time": "2019-05-12T09:48:54+00:00"
         },
         {
             "name": "kartik-v/bootstrap-star-rating",
