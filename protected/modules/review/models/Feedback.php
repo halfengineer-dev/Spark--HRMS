@@ -36,9 +36,9 @@
 namespace app\modules\review\models;
 
 use app\models\User;
+use app\models\UserRole;
 use Yii;
 use yii\helpers\ArrayHelper;
-use app\models\UserRole;
 
 class Feedback extends \app\components\TActiveRecord
 {
@@ -63,17 +63,17 @@ class Feedback extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_PENDING = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_COMPLETED = 1;
 
     const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
+            self::STATE_PENDING => "Pending",
+            self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -87,8 +87,8 @@ class Feedback extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
+            self::STATE_PENDING => "default",
+            self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
@@ -99,8 +99,8 @@ class Feedback extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
+            self::STATE_PENDING => "Pending",
+            self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Delete"
         ];
     }
@@ -117,13 +117,12 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        
-        return ArrayHelper::Map ( User::findActive ()->where([
+        return ArrayHelper::Map(User::findActive()->where([
             
             'role_id' => UserRole::findByTitle('Manager')
-        ])->all(), 'id', 'full_name' );
+        ])->all(), 'id', 'full_name');
     }
-    
+
     public function getManager()
     {
         $list = self::getManagerOptions();
@@ -362,6 +361,54 @@ class Feedback extends \app\components\TActiveRecord
         // TODO : start here
         
         return true;
+    }
+    
+    public function getOverallRate()
+    {
+        $skill = $this->skill;
+        $hardwork = $this->hardwork;
+        $performance = $this->performance;
+        $overall = intval(($skill + $hardwork + $performance) / 3);
+        return $overall;
+    }
+    public function getMonthYear()
+    {
+        return date('F Y', strtotime($this->month_year));
+    }
+    
+    public function getFormattedContent()
+    {
+        if ($this->data != null) {
+            $arr = json_decode($this->data, true);
+            $html = "";
+            if ($arr && is_array($arr)) {
+                $html .= self::_arrayToHtmlTableRecursive($arr);
+            }
+            return $html;
+        } else {
+            return null;
+        }
+    }
+    
+    public static function _arrayToHtmlTableRecursive($arr)
+    {
+        $str = "<table border='1'><tbody>";
+        foreach ($arr as $key => $val) {
+            $str .= "<tr>";
+            $str .= "<td>".str_replace('_', ' ', ucfirst($key))."</td>";
+            $str .= "<td>";
+            if (is_array($val)) {
+                if (! empty($val)) {
+                    $str .= self::_arrayToHtmlTableRecursive($val);
+                }
+            } else {
+                $str .= "<strong>$val</strong>";
+            }
+            $str .= "</td></tr>";
+        }
+        $str .= "</tbody></table>";
+        
+        return $str;
     }
 
     public function asJson($with_relations = false)

@@ -109,7 +109,7 @@ class ResponseController extends TController
     {
         $model = new Response();
         $model->loadDefaultValues();
-        $model->state_id = Response::STATE_PUBLISHED;
+        $model->state_id = Response::STATE_ACTIVE;
         
         $checkResponseSubmition = Response::findOne(['question_id' => $id, 'created_by_id' => Yii::$app->user->id]);
         if(!empty($checkResponseSubmition)){

@@ -141,7 +141,7 @@ class PostController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+            return $this->redirect($model->getUrl('view',$model->id));
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -149,46 +149,6 @@ class PostController extends TController
         ]);
     }
 
-    /*
-     * public function actionAssign( $id)
-     * {
-     * $searchModel = new \app\models\search\User();
-     * $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-     *
-     * $model = new Response();
-     * $model->loadDefaultValues();
-     * $model->state_id = Response::STATE_ACTIVE;
-     *
-     * if (is_numeric($id)) {
-     * $resume = Post::findOne($id);
-     * if ($resume)
-     * $model->question_id = $id;
-     * else
-     * throw new NotFoundHttpException('The requested resume does not exist.');
-     * }
-     *
-     *
-     * $model->checkRelatedData([
-     * 'created_by_id' => User::class,
-     * 'question_id' => Post::class,
-     * ]);
-     * $post = \yii::$app->request->post ();
-     * if (\yii::$app->request->isAjax && $model->load ( $post )) {
-     * \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-     * return TActiveForm::validate ( $model );
-     * }
-     * if ($model->load($post) && $model->save()) {
-     * return $this->redirect($model->getUrl());
-     * }
-     * $this->updateMenuItems();
-     * return $this->render('assign', [
-     * 'model' => $model,
-     * 'searchModel' => $searchModel,
-     * 'dataProvider' => $dataProvider
-     * ]);
-     *
-     * }
-     */
     public function actionAssign($id)
     {
         $searchModel = new \app\models\search\User();
@@ -477,49 +437,39 @@ class PostController extends TController
                         'url' => [
                             'index'
                         ]
-                        // 'visible' => User::isAdmin ()
+                    
                     ];
                     if ($model != null) {
                         $this->menu['export'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Export</span>',
+                            'label' => '<span class="fa fa-cloud-download">Export</span>',
                             'title' => Yii::t('app', 'Export'),
                             'url' => array(
                                 'export',
                                 'id' => $model->id,
                                 'export' => 1
                             )
-                            // 'visible' => User::isAdmin ()
-                        
                         );
                         $this->menu['clone'] = array(
-                            'label' => '<span class="fa fa-cloud-download">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-file"">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
                                 'id' => $model->id
                             ]
-                            // 'visible' => User::isAdmin ()
+                        
                         );
-                        $this->menu['assign'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                            'title' => Yii::t('app', 'Assign User'),
-                            'url' => [
-                                'assign',
-                                'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
-                        ];
+                        
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                        
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                        
                         ];
                     }
                 }

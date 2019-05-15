@@ -1,8 +1,9 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
 use kartik\range\RangeInput;
+use yii\helpers\Html;
+use app\modules\review\models\Goal;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Feedback */
@@ -27,30 +28,10 @@ use kartik\range\RangeInput;
 
 
 <div class="col-md-6">
-
-	
-		 <?php
-
-echo $form->field($model, 'month_year')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('+30 days')),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
-	 		
-         <?php echo  /* $form->field($model, 'training_required')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); */ $form->field($model, 'training_required')->textarea(['rows' => 6]);  ?>
+         <?php echo  $form->field($model, 'training_required')->textarea(['rows' => 6]);  ?>
 	 	
-         <?php echo  /* $form->field($model, 'others')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); */ $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
-	 		
-		 <?php echo  /* $form->field($model, 'data')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); */ $form->field($model, 'data')->textarea(['rows' => 6]); ?>
-	 		
-		 <?php echo  /* $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); */ $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
+         <?php echo $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
+	 	 <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
 	 		
 
 
@@ -59,94 +40,56 @@ echo $form->field($model, 'month_year')->widget(yii\jui\DatePicker::class, [
 	</div>
 	<div class="col-md-6">
 
-		<?php
- echo $form->field($model, 'manegerial_ability')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-    // 'addon' => ['append' => ['content' => '<i class="fas fa-star"></i>']]
- ]);
-	 ?>
-	
-		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-	 		
 
 <?php
- echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?>
+echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
+    'options' => [
+        'placeholder' => '(0 - 10)'
+    ],
+    'html5Container' => [
+        'style' => '90%'
+    ],
+    'html5Options' => [
+        'min' => 0,
+        'max' => 10
+    ]
+
+]);
+?>
 			
        <?php
- echo $form->field($model, 'skill')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?> 
+    echo $form->field($model, 'skill')->widget(RangeInput::classname(), [
+        'options' => [
+            'placeholder' => '(0 - 10)'
+        ],
+        'html5Container' => [
+            'style' => '90%'
+        ],
+        'html5Options' => [
+            'min' => 0,
+            'max' => 10
+        ]
+    
+    ]);
+    ?> 
 	 		
 	     <?php
- echo $form->field($model, 'hardwork')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?> 
+    echo $form->field($model, 'hardwork')->widget(RangeInput::classname(), [
+        'options' => [
+            'placeholder' => '(0 - 10)'
+        ],
+        'html5Container' => [
+            'style' => '90%'
+        ],
+        'html5Options' => [
+            'min' => 0,
+            'max' => 10
+        ]
+    
+    ]);
+    ?> 
 
-	      <?php
- echo $form->field($model, 'workload')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?> 		
-      <?php
- echo $form->field($model, 'training_ability')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?> 	
-	 	  <?php
- echo $form->field($model, 'attitude')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?> 	
-	 		  <?php
- echo $form->field($model, 'communication')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?> 	
-	 		
-	 <?php
- echo $form->field($model, 'punctuality')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?> 	
-	  <?php
- echo $form->field($model, 'rating')->widget(RangeInput::classname(), [
-     'options' => ['placeholder' => '(0 - 10)'],
-     'html5Container' => ['style' => '90%'],
-     'html5Options' => ['min' => 0, 'max' => 10],
-   
- ]);
-	 ?>
+
 	 		
 		 <?php //echo $form->field($model, 'goal_id')->dropDownList($model->getGoalOptions(), ['prompt' => '']) ?>
 	 		
