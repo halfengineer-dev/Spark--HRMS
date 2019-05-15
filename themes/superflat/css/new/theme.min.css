@@ -7105,7 +7105,7 @@ footer#footer {
 	color: #fff;
 }
 
-.copyright.text-center {
+.copyright {
 	padding: 20px 0 30px;
 	font-size: 15px;
 }
@@ -7223,6 +7223,7 @@ footer#footer {
 	margin-top: 15px;
 	margin-bottom: 15px;
 	overflow: hidden;
+	box-shadow: 0px 0px 5px rgba(0,0,0,0.4);
 }
 
 .img-wrapper img {
@@ -7241,7 +7242,9 @@ footer#footer {
 	position: relative;
 	display: block;
 }
-
+.bg_linkedin {
+	background-color: #007ab9 !important;
+}
 #exitButton {
 	color: #fff;
 	font-size: 2em;
@@ -7362,8 +7365,41 @@ footer#footer {
     list-style: none;
 }
 .single-footer-widget ul li::before {
-    content: "\f105";
-    font-weight: 700;
-    color: #f00;
-    margin-right: 7px;
+	content: "\f105";
+	font-weight: 700;
+	color: #1fae66;
+	margin-right: 7px;
+}
+.btn.btn-warning.btn-md {
+	border: 2px solid #f0ad4e;
+	background: #ec971f;
+	font-size: 16px;
+	width: 130px;
+}
+.hk_footer_links ul li:before{
+	display:none;
+}
+.hk_footer_links ul li a p {
+	color: #fff;
+	line-height: 20px;
+}
+.post-img {
+	margin-top: 5px;
+}
+.hk_footer_links ul li a {
+	margin-bottom: 10px;
+	border-bottom: 1px solid rgba(255,255,255,0.2);
+	display: block;
+	padding-bottom: 10px;
+}
+.noborder{
+	border-bottom:0 !important;
+}
+.inlinelist li {
+	display: inline-block;
+	padding: 20px 10px 0px;
+	font-size: 14px;
+}
+.inlinelist li a {
+	color: #fff;
 }

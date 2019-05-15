@@ -206,30 +206,77 @@ AppAsset::register($this);
 			<div class="container">
 				<div class="row">
 					<div class="single-footer-widget col-sm-4">
-						<h3>Features</h3>
+						<h3>About Us</h3>
 						<br>
-						<ul>
-							<li>Project and dashboard</li>
-							<li>Reports And Finance</li>
-							<li>Test Management System ( TMS)</li>
-							<li>Reports And Finance</li>
-							<li>Employee Panel</li>
-							<li>Wiki Documents</li>
-							<li>IT Support</li>
-							<li>Messages</li>
-							<li>HRIS</li>
-						</ul>
+						<p>
+							Meis illum vivendo sit ad, persius epicurei honestatis his no,
+							altera legimus legendos qui ad. At est legimus meliore
+							neglegentur, posse inermis sensibus ut vel. Pro ne suas integre.
+							Mei nostrud facilis cu, id nec meis commodo tibique.<a href="#">
+								Read more..</a>
+						</p>
+						<a href="#" class="btn btn-warning btn-md">See Demo</a>
 					</div>
+					
 					<div class="single-footer-widget col-sm-4">
-						<h3>Other Links</h3>
+						<h3>Recent Blogs</h3>
 						<br>
-						<ul>
-							<li><i class=""></i>About Us</li>
-							<li>Pricing</li>
-							<li>Privacy & Policy</li>
-							<li>Terms & Conditions</li>
-							<li>Contact Us</li>
-						</ul>
+						<div class="hk_footer_links">
+							<ul>
+
+
+								<li><a
+									href="#">
+										<div class="row">
+											<div class="col-md-4">
+												<div class="post-img">
+													<img class="img-responsive"
+														src="https://jitalent.com/blog/image/65/post-1555061782-image_file-user_id_4.png"
+														alt="">
+												</div>
+											</div>
+											<div class="col-md-8"><p>Applicant Tracking System: The
+												Recruitment Marketing Machine</p></div>
+										</div>
+								</a></li>
+
+
+
+								<li><a
+									href="#">
+										<div class="row">
+											<div class="col-md-4">
+												<div class="post-img">
+													<img class="img-responsive"
+														src="https://jitalent.com/blog/image/64/post-1554808634-image_file-user_id_4.png"
+														alt="">
+												</div>
+											</div>
+											<div class="col-md-8"><p>Talent Management Software: User's
+												Report</p></div>
+										</div>
+								</a></li>
+
+
+
+								<li><a
+									href="#" class="noborder">
+										<div class="row">
+											<div class="col-md-4">
+												<div class="post-img">
+													<img class="img-responsive"
+														src="https://jitalent.com/blog/image/63/post-1554466657-image_file-user_id_4.png"
+														alt="">
+												</div>
+											</div>
+											<div class="col-md-8"><p>Top Recruitment Challenges Which
+												Chatbots Can Solve</p></div>
+										</div>
+								</a></li>
+
+
+							</ul>
+						</div>
 					</div>
 					<div class="single-footer-widget col-sm-4">
 						<h3>Subscribe to our newsletter</h3>
@@ -247,22 +294,34 @@ AppAsset::register($this);
 							<div class=" mgbt-xs-10">
 								<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
 									class="fa fa-facebook fa-fw "></i></a> <a
-									class="btn vd_btn vd_bg-googleplus vd_round-btn btn-sm  mgr-10"><i
-									class="fa fa-google-plus fa-fw"></i></a> <a
+									class="btn vd_btn bg_linkedin vd_round-btn btn-sm  mgr-10"><i
+									class="fa fa-linkedin fa-fw"></i></a> <a
 									class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
 									class="fa fa-twitter fa-fw "></i></a>
 							</div>
 						</div>
 					</div>
 				</div>
+		
 			</div>
 			<div class="vd_bottom">
 				<div class="container">
 					<div class="row">
-						<div class=" col-xs-12">
-							<div class="copyright text-center">Copyright &copy;2015 ToXSL
-								Technologies. All Rights Reserved</div>
+						<div class=" col-xs-5">
+							<div class="copyright text-left">&copy;2015 ji Web Technologies
+								LLP. All Rights Reserved</div>
 						</div>
+						<div class="col-sm-7 text-right">
+						
+						<ul class="inlinelist">
+							<li><a href="">About Us</a></li>
+							<li><a href="">Pricing</a></li>
+							<li><a href="">Privacy & Policy</a></li>
+							<li><a href="">Terms & Conditions</a></li>
+							<li><a href="">Contact Us</a></li>
+						</ul>
+
+					</div>
 					</div>
 					<!-- row -->
 				</div>
