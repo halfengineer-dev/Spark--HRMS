@@ -362,6 +362,54 @@ class Feedback extends \app\components\TActiveRecord
         
         return true;
     }
+    
+    public function getOverallRate()
+    {
+        $skill = $this->skill;
+        $hardwork = $this->hardwork;
+        $performance = $this->performance;
+        $overall = intval(($skill + $hardwork + $performance) / 3);
+        return $overall;
+    }
+    public function getMonthYear()
+    {
+        return date('F Y', strtotime($this->month_year));
+    }
+    
+    public function getFormattedContent()
+    {
+        if ($this->data != null) {
+            $arr = json_decode($this->data, true);
+            $html = "";
+            if ($arr && is_array($arr)) {
+                $html .= self::_arrayToHtmlTableRecursive($arr);
+            }
+            return $html;
+        } else {
+            return null;
+        }
+    }
+    
+    public static function _arrayToHtmlTableRecursive($arr)
+    {
+        $str = "<table border='1'><tbody>";
+        foreach ($arr as $key => $val) {
+            $str .= "<tr>";
+            $str .= "<td>".str_replace('_', ' ', ucfirst($key))."</td>";
+            $str .= "<td>";
+            if (is_array($val)) {
+                if (! empty($val)) {
+                    $str .= self::_arrayToHtmlTableRecursive($val);
+                }
+            } else {
+                $str .= "<strong>$val</strong>";
+            }
+            $str .= "</td></tr>";
+        }
+        $str .= "</tbody></table>";
+        
+        return $str;
+    }
 
     public function asJson($with_relations = false)
     {

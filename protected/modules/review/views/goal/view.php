@@ -24,10 +24,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 		<div class="goal-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+	</div>
 	</div>
 
 	<div class=" panel ">
@@ -90,17 +87,15 @@ echo UserAction::widget([
 		</div>
 	</div>
 
-
-
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="goal-panel">
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model /*,null,true*/);
-$this->context->addPanel('Mies', 'mies', 'My', $model /*,null,true*/);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
+$this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model);
+$this->context->addPanel('Mies', 'mies', 'My', $model);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 
 $this->context->endPanel();
 ?>

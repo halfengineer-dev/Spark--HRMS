@@ -122,9 +122,11 @@ class FeedbackController extends TController
                 throw new NotFoundHttpException('The requested goal does not exist.');
             }
             if ($goal->state_id == Goal::STATE_COMPLETED) {
-                throw new\yii\web\HttpException(403, 'The goal state is completed.');
+                throw new HttpException(403, 'The goal state is completed.');
             }
+            
             $model->goal_id = $id;
+            $model->month_year = $goal->start_date;
             $model->manager_id = $goal->manager_id;
             $model->department_id = $goal->user->type_id;
             $model->data = $goal->getUpdateData();
@@ -139,7 +141,9 @@ class FeedbackController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            $model->rating = $model->getOverallRate();
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();

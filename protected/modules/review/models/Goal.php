@@ -30,6 +30,7 @@
  */
 namespace app\modules\review\models;
 
+use app\models\EmailQueue;
 use app\models\User;
 use app\models\UserRole;
 use app\models\UserStatus;
@@ -186,8 +187,6 @@ class Goal extends \app\components\TActiveRecord
                     'title',
                     'start_date',
                     'end_date',
-                    'primary_targets',
-                    'secondary_targets',
                     'manager_id',
                     'user_id',
                     'created_on'
@@ -198,7 +197,11 @@ class Goal extends \app\components\TActiveRecord
                 [
                     'start_date',
                     'end_date',
-                    'created_on'
+                    'created_on',
+                    'primary_targets',
+                    'secondary_targets',
+                    'comments',
+                    'final_rating'
                 ],
                 'safe'
             ],
@@ -208,6 +211,7 @@ class Goal extends \app\components\TActiveRecord
                     'secondary_targets',
                     'other_targets',
                     'comments'
+                
                 ],
                 'string'
             ],
@@ -228,6 +232,31 @@ class Goal extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 255
+            ],
+            [
+                [
+                    'end_date'
+                ],
+                'compare',
+                'compareAttribute' => "start_date",
+                'operator' => '>'
+            ],
+            [
+                [
+                    'secondary_targets',
+                    'primary_targets'
+                ],
+                'required',
+                'on' => 'target'
+            
+            ],
+            [
+                [
+                    'comments, final_rating'
+                ],
+                'required',
+                'on' => 'final'
+            
             ],
             [
                 [
@@ -291,6 +320,24 @@ class Goal extends \app\components\TActiveRecord
                 'range' => array_keys(self::getTypeOptions())
             ]
         ];
+    }
+
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        
+        $scenarios['final'] = [
+            'comments',
+            'final_rating'
+        
+        ];
+        
+        $scenarios['target'] = [
+            'secondary_targets',
+            'primary_targets'
+        ];
+        
+        return $scenarios;
     }
 
     /**
@@ -449,13 +496,50 @@ class Goal extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Feedback::deleteRelatedAll(['goal_id'=>$this->id]);
-        // My::deleteRelatedAll(['goal_id'=>$this->id]);
+        Feedback::deleteRelatedAll([
+            'goal_id' => $this->id
+        ]);
+        My::deleteRelatedAll([
+            'goal_id' => $this->id
+        ]);
         return true;
     }
 
     public function beforeSave($insert)
     {
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : '0';
+        
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                
+                case self::STATE_DEFINED:
+                    if (! User::isManager()) {
+                        return false;
+                    }
+                    if ($this->primary_targets == null) {
+                        $this->addError('state_id', 'Define targets first to mark the goal defined.');
+                        return false;
+                    } elseif ($old_state != self::STATE_INACTIVE) {
+                        if (self::STATE_DEFINED)
+                            $this->addError('state_id', 'Goal cannot move to this state.');
+                        return false;
+                    }
+                    break;
+                case self::STATE_INACTIVE:
+                    if ($old_state != self::STATE_DEFINED) {
+                        $this->addError('state_id', 'Goal cannot be marked new after defining targets.');
+                        return false;
+                    }
+                    break;
+                case self::STATE_INREVIEW:
+                    if ($old_state != self::STATE_DEFINED) {
+                        $this->addError('state_id', 'Goal cannot be marked inreview before defining targets');
+                        return false;
+                    }
+                    break;
+            }
+        }
+        
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -473,7 +557,7 @@ class Goal extends \app\components\TActiveRecord
                 $this->end_date = date('Y-m-d', strtotime("+1 month" . $this->start_date));
             } elseif ($this->type_id == self::TYPE_QUARTERLY) {
                 $this->end_date = date('Y-m-d', strtotime("+3 months" . $this->start_date));
-            } elseif ($this->type_id == self::TYPE_HALFYEARLY) {
+            } elseif ($this->type_id == self::TYPE_HALF_YEARLY) {
                 $this->end_date = date('Y-m-d', strtotime("+6 months" . $this->start_date));
             } elseif ($this->type_id == self::TYPE_YEARLY) {
                 $this->end_date = date('Y-m-d', strtotime("+1 year" . $this->start_date));
@@ -729,6 +813,42 @@ class Goal extends \app\components\TActiveRecord
             ]);
         }
         return $query->count();
+    }
+
+    public function sendGoalMailtoManger()
+    {
+        $sub = '[Review]' . "New Goal Created";
+        $view = 'goal';
+        $email = User::find()->where([
+            'id' => $this->manager_id
+        ])->one();
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'view' => $view,
+            'viewArgs' => [
+                'model' => $this
+            ]
+        ], true);
+    }
+
+    public function sendGoalMailtoUser()
+    {
+        $sub = '[Review]' . "New Goal defined";
+        $view = 'goaldefined';
+        $email = User::find()->where([
+            'id' => $this->user_id
+        ])->one();
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'view' => $view,
+            'viewArgs' => [
+                'model' => $this
+            ]
+        ], true);
     }
 
     public function getUserStatusNotSent($id, $start_date, $end_date)
