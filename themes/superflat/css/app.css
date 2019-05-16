@@ -5,9 +5,7 @@ hr,img{
 body,figure{
     margin:0
 }
-.sticky-header {
-	background: #4caf50 !important;
-}
+
 .btn-group>.btn-group,.btn-toolbar .btn,.btn-toolbar .btn-group,.btn-toolbar .input-group,.col-xs-1,.col-xs-10,.col-xs-11,.col-xs-12,.col-xs-2,.col-xs-3,.col-xs-4,.col-xs-5,.col-xs-6,.col-xs-7,.col-xs-8,.col-xs-9,.dropdown-menu{
     float:left
 }
@@ -6282,6 +6280,7 @@ label{
 }
 .sticky-header .sidebar-left {
 	top: 62px;
+	position:absolute;
 }
 .sticky-header .body-content {
 	padding-top: 60px;
@@ -6312,8 +6311,12 @@ label{
 	color: #fff;
 }
 .header-inner > li > a > i {
-	line-height: 62px;
+
 	color: #fff;
+}
+.toggle-btn i{
+	line-height: 62px;
+	cursor:pointer;
 }
 .header-inner>li:not(.logo){
     text-align:center
@@ -6691,7 +6694,8 @@ label{
 }
 .sidebar-left {
     width: 240px;
-    position: absolute;
+    position: fixed;
+    height: 100vh;
 }
 
 @media (max-width:768px){
@@ -7524,20 +7528,26 @@ h1 .label,h2 .label,h3 .label,h4 .label,h5 .label,h6 .label{
     position:relative
 }
 .content-section.panel .panel-heading {
-	padding: 10PX 15px;
-	background: #191c22;
 	color: #fff;
 	font-size: 15PX;
 	border-top-left-radius: 3px;
 	border-top-right-radius: 3px;
+	padding: 7px 10px;
 }
 .pagination>li>a>.zmdi,.pagination>li>span>.zmdi{
     font-size:22px;
     line-height:39px
 }
+.panel-heading h3 {
+	margin: 0;
+}
 .pagination>li.disabled{
     opacity:.5;
     filter:alpha(opacity=50)
+}
+.panel.panel-info {
+    border: 1px solid #bce8f1;
+    border-radius: 3px;
 }
 .lv-pagination{
     width:100%;

@@ -465,6 +465,7 @@ class Record extends \app\components\TActiveRecord
 
     public function getTotalTime()
     {
+      
         $in_time = $this->getInTimeOptions();
         $out_time = $this->out_time;
         $work_time = strtotime($out_time) - strtotime($in_time);

@@ -1,8 +1,4 @@
-<p align="center">
-    <a href="http://toxsl.com" target="_blank">
-        <img src="https://toxsl.com/themes/toxsl/img/toxsl_logo.png" width="400" alt="Yii Framework" />
-    </a>
-</p>
+[![pipeline status](http://192.168.10.21/yii2/promis-one-1066/badges/master/pipeline.svg)](http://192.168.10.21/yii2/promis-one-1066/commits/master)
 
 Yii 2 is a modern framework designed to be a solid foundation for your PHP application.
 

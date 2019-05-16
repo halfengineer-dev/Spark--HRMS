@@ -1,12 +1,12 @@
 <?php
 use app\components\TDashBox;
-use yii\helpers\Url;
-use miloschuman\highcharts\Highcharts;
-
-use app\modules\review\models\Goal;
 use app\modules\review\models\Feedback;
+use app\modules\review\models\Goal;
 use app\modules\review\models\MonthlyFeedback;
 use app\modules\review\models\My;
+use miloschuman\highcharts\Highcharts;
+use yii\helpers\Url;
+use app\modules\review\controllers\MyController;
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'review'),
     'url' => [
@@ -16,6 +16,7 @@ $this->params['breadcrumbs'][] = [
 
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
+
 ?>
 
 <div class="wrapper">
@@ -39,7 +40,7 @@ echo TDashBox::widget([
                 '/review/feedback/index'
             ]),
             
-            'data' =>Feedback::find()->count(),
+            'data' => Feedback::find()->count(),
             'header' => Feedback::label(2)
         ],
         
@@ -58,7 +59,7 @@ echo TDashBox::widget([
             
             'data' => My::find()->count(),
             'header' => My::label(2)
-        ],
+        ]
     ]
 ]);
 ?>
@@ -75,37 +76,40 @@ echo TDashBox::widget([
 			</div>
 
 			<div class="col-md-6">
-<?php    $data = Goal::monthly();
-    echo Highcharts::widget([
-        'options' => [
-            'credits' => array(
-                'enabled' => false
-            ),
-            
+<?php
+
+$data = Goal::monthly();
+
+echo Highcharts::widget([
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
+        
+        'title' => [
+            'text' => 'Monthly  '
+        ],
+        'chart' => [
+            'type' => 'spline'
+        ],
+        'xAxis' => [
+            'categories' => array_keys($data)
+        ],
+        'yAxis' => [
             'title' => [
-                'text' => 'Monthly  '
-            ],
-            'chart' => [
-                'type' => 'spline'
-            ],
-            'xAxis' => [
-                'categories' => array_keys($data)
-            ],
-            'yAxis' => [
-                'title' => [
-                    'text' => 'Count'
-                ]
-            ],
-            'series' => [
-                [
-                    'name' => 'Goals',
-                    'data' => array_values($data)
-                ]
-            
+                'text' => 'Count'
             ]
+        ],
+        'series' => [
+            [
+                'name' => 'Goals',
+                'data' => array_values($data)
+            ]
+        
         ]
-    ]);
-    ?>
+    ]
+]);
+?>
 	</div>
 
 
@@ -113,7 +117,6 @@ echo TDashBox::widget([
 			<div class="col-md-6">
 <?php
 $data = Goal::monthly();
-
 
 echo Highcharts::widget([
     'scripts' => [
@@ -158,7 +161,6 @@ echo Highcharts::widget([
                 'colorByPoint' => true,
                 
                 'data' => [
-                    
                     [
                         'name' => 'Goals',
                         'color' => '#0096ff',
@@ -166,10 +168,12 @@ echo Highcharts::widget([
                         'selected' => true
                     ]
                 ]
+            
             ]
         ]
     ]
-]);?>
+]);
+?>
 
 			</div>
 		</div>
@@ -180,17 +184,16 @@ echo Highcharts::widget([
 	<div class="panel">
 		<div class="panel-body">
 <?php
-   $searchModel = new \app\modules\review\models\search\Goal();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-   $dataProvider->pagination->pageSize = 5;
+$searchModel = new \app\modules\review\models\search\Goal();
+$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+$dataProvider->pagination->pageSize = 5;
 
-    
-    echo $this->render('/goal/_grid', [
-        'dataProvider' => $dataProvider,
-        'searchModel' => $searchModel
-    ]); 
-    
-    ?>
+echo $this->render('/goal/_grid', [
+    'dataProvider' => $dataProvider,
+    'searchModel' => $searchModel
+]);
+
+?>
 
 
 
