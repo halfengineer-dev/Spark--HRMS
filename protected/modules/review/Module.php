@@ -26,6 +26,7 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Feedbacks'), '//review/feedback', 'plug',Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Goals'), '//review/goal', 'plug',Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Monthly'), '//review/goal/manage', 'plug',Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Monthly Feedback'), '//review/monthly-feedback', 'plug',Module::isAdmin()),
             
         ]);

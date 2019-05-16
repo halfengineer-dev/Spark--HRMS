@@ -1,21 +1,29 @@
 <?php
-
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\MonthlyFeedback */
 
-/*$this->title =  $model->label() .' : ' . $model->id; */
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Reviews'), 'url' => ['/review']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Monthly Feedbacks'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+/* $this->title = $model->label() .' : ' . $model->id; */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Reviews'),
+    'url' => [
+        '/review'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Monthly Feedbacks'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="monthly-feedback-view panel-body">
+		<div class="monthly-feedback-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
@@ -25,10 +33,14 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'monthly-feedback-detail-view',
+    <?php
+    
+    echo \app\components\TDetailView::widget([
+        'id' => 'monthly-feedback-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
             'skill',
@@ -37,10 +49,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             'overall_rating',
             'comment:html',
             [
-			'attribute' => 'user_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('user_id'),
-			],
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('user_id')
+            ],
           /*   [
 			'attribute' => 'state_id',
 			'format'=>'raw',
@@ -51,48 +63,44 @@ $this->params['breadcrumbs'][] = (string)$model;
 			], */
             'created_on:datetime',
             [
-			'attribute' => 'department_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('department_id'),
-			],
+                'attribute' => 'department_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('department_id')
+            ],
             [
                 'attribute' => 'created_by_id',
-                'format'=>'raw',
-                'value' => $model->createdBy->full_name,
-            ],
-          
-        ],
-    ]) ?>
+                'format' => 'raw',
+                'value' => $model->createdBy->full_name
+            ]
+        
+        ]
+    ])?>
+<?php
 
-
-<?php  ?>
-
-
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="monthly-feedback-panel">
+		<div class=" panel-body ">
+			<div class="monthly-feedback-panel">
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed',$model);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">

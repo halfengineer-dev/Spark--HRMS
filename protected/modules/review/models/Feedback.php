@@ -38,6 +38,7 @@ namespace app\modules\review\models;
 use app\models\User;
 use app\models\UserRole;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 
 class Feedback extends \app\components\TActiveRecord
@@ -214,7 +215,7 @@ class Feedback extends \app\components\TActiveRecord
                     'manegerial_ability',
                     'type_id',
                     'state_id',
-                    'goal_id',
+                    //'goal_id',
                     'manager_id',
                     'department_id',
                     'rating',
@@ -231,17 +232,6 @@ class Feedback extends \app\components\TActiveRecord
                 'targetClass' => User::className(),
                 'targetAttribute' => [
                     'created_by_id' => 'id'
-                ]
-            ],
-            [
-                [
-                    'goal_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => Goal::className(),
-                'targetAttribute' => [
-                    'goal_id' => 'id'
                 ]
             ],
             [
@@ -362,7 +352,7 @@ class Feedback extends \app\components\TActiveRecord
         
         return true;
     }
-    
+
     public function getOverallRate()
     {
         $skill = $this->skill;
@@ -371,11 +361,14 @@ class Feedback extends \app\components\TActiveRecord
         $overall = intval(($skill + $hardwork + $performance) / 3);
         return $overall;
     }
+
     public function getMonthYear()
     {
         return date('F Y', strtotime($this->month_year));
     }
-    
+
+  
+
     public function getFormattedContent()
     {
         if ($this->data != null) {
@@ -389,13 +382,13 @@ class Feedback extends \app\components\TActiveRecord
             return null;
         }
     }
-    
+
     public static function _arrayToHtmlTableRecursive($arr)
     {
         $str = "<table border='1'><tbody>";
         foreach ($arr as $key => $val) {
             $str .= "<tr>";
-            $str .= "<td>".str_replace('_', ' ', ucfirst($key))."</td>";
+            $str .= "<td>" . str_replace('_', ' ', ucfirst($key)) . "</td>";
             $str .= "<td>";
             if (is_array($val)) {
                 if (! empty($val)) {
