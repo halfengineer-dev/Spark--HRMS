@@ -576,7 +576,7 @@ class Goal extends \app\components\TActiveRecord
         $goal = $this->id;
         if ($goal != null && $this->createdBy != null) {
             $user = $this->createdBy;
-            
+            // TODO : start here
             if ($month) {
                 $start_date = date('Y-m-01');
                 $end_date = date('Y-m-d');
