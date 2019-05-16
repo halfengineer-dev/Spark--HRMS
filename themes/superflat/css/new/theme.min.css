@@ -5935,11 +5935,11 @@ header .vd_top-menu-wrapper {
 	height: 63px;
 }
 
-header .vd_top-nav .vd_panel-header .logo {
+header .vd_top-nav .vd_panel-header .logo  {
 	float: left
 }
 
-header .vd_top-nav .vd_panel-header .logo a {
+header .vd_top-nav .vd_panel-header .logo a ,  .logo a {
 	display: inline-block;
 	width: 131px;
 	font-size: 24px;
@@ -5948,7 +5948,7 @@ header .vd_top-nav .vd_panel-header .logo a {
 	/* margin-top:10px; */
 }
 
-header .vd_top-nav .vd_panel-header .logo a span {
+header .vd_top-nav .vd_panel-header .logo a span , .logo a span {
 	color: #F79B2C;
 }
 
@@ -5966,6 +5966,12 @@ body.sticky-menu-active header {
 .vd_navbar {
 	background-color: #1fae66;
 	color: #fff
+}
+.brdrlight{
+	border-color:rgba(255,255,255,0.3);
+}
+.pt0{
+	padding-top:0 !important;
 }
 
 .vd_navbar, .navbar-tabs-menu {
@@ -7402,4 +7408,7 @@ footer#footer {
 }
 .inlinelist li a {
 	color: #fff;
+}
+.bg_utube{
+	background:#c4302b;
 }

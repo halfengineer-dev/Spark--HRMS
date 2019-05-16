@@ -205,82 +205,46 @@ AppAsset::register($this);
 		<footer class="footer-2" id="footer">
 			<div class="container">
 				<div class="row">
-					<div class="single-footer-widget col-sm-4">
-						<h3>About Us</h3>
-						<br>
-						<p>
-							Meis illum vivendo sit ad, persius epicurei honestatis his no,
-							altera legimus legendos qui ad. At est legimus meliore
-							neglegentur, posse inermis sensibus ut vel. Pro ne suas integre.
-							Mei nostrud facilis cu, id nec meis commodo tibique.<a href="#">
-								Read more..</a>
-						</p>
-						<a href="#" class="btn btn-warning btn-md">See Demo</a>
-					</div>
-					
-					<div class="single-footer-widget col-sm-4">
-						<h3>Recent Blogs</h3>
-						<br>
-						<div class="hk_footer_links">
-							<ul>
-
-
-								<li><a
-									href="#">
-										<div class="row">
-											<div class="col-md-4">
-												<div class="post-img">
-													<img class="img-responsive"
-														src="https://jitalent.com/blog/image/65/post-1555061782-image_file-user_id_4.png"
-														alt="">
-												</div>
-											</div>
-											<div class="col-md-8"><p>Applicant Tracking System: The
-												Recruitment Marketing Machine</p></div>
-										</div>
-								</a></li>
-
-
-
-								<li><a
-									href="#">
-										<div class="row">
-											<div class="col-md-4">
-												<div class="post-img">
-													<img class="img-responsive"
-														src="https://jitalent.com/blog/image/64/post-1554808634-image_file-user_id_4.png"
-														alt="">
-												</div>
-											</div>
-											<div class="col-md-8"><p>Talent Management Software: User's
-												Report</p></div>
-										</div>
-								</a></li>
-
-
-
-								<li><a
-									href="#" class="noborder">
-										<div class="row">
-											<div class="col-md-4">
-												<div class="post-img">
-													<img class="img-responsive"
-														src="https://jitalent.com/blog/image/63/post-1554466657-image_file-user_id_4.png"
-														alt="">
-												</div>
-											</div>
-											<div class="col-md-8"><p>Top Recruitment Challenges Which
-												Chatbots Can Solve</p></div>
-										</div>
-								</a></li>
-
-
-							</ul>
+					<div class="single-footer-widget col-sm-2">
+						<div class="certified">
+							<img
+								src="https://qsr.com/wp-content/uploads/2013/06/QSR_ribbon-badgeISO9001.png">
 						</div>
 					</div>
-					<div class="single-footer-widget col-sm-4">
+					<div class="single-footer-widget col-sm-10">
+						<div class="logo">
+							<a href="/" class=""> ProMIS.<span>ONE</span>
+
+							</a>
+						</div>
+
+						<p>
+							Meis illum vivendo sit ad, persius epicurei honestatis his no,
+							altera legimusposse inermis sensibus ut vel. Pro ne suas integre.
+							legendos quipersius epicurei honestatis his ad. At est legimus
+							meliore neglegentur, posse inermis sensibus ut vel. Pro ne suas
+							integre. Mei nostrud facilis cu, id nec meis commodo tibique.<a
+								href="#"> Read more..</a>
+						</p>
+						<div class=" clearfix soci-footer">
+							<div class=" mgbt-xs-10">
+								<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
+									class="fa fa-facebook fa-fw "></i></a> <a
+									class="btn vd_btn bg_utube vd_round-btn btn-sm  mgr-10"><i
+									class="fa fa-youtube fa-fw"></i></a> <a
+									class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
+									class="fa fa-twitter fa-fw "></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<br><br>
+				<div class="row">
+					<div class="single-footer-widget col-sm-6">
 						<h3>Subscribe to our newsletter</h3>
 						<p>You can trust us. we only send offers, not a single spam.</p>
+					</div>
+					<div class="single-footer-widget col-sm-6">
 						<div class="row">
 							<div class="col-sm-12">
 								<div class="d-flex">
@@ -290,19 +254,9 @@ AppAsset::register($this);
 								</div>
 							</div>
 						</div>
-						<div class=" clearfix soci-footer">
-							<div class=" mgbt-xs-10">
-								<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
-									class="fa fa-facebook fa-fw "></i></a> <a
-									class="btn vd_btn bg_linkedin vd_round-btn btn-sm  mgr-10"><i
-									class="fa fa-linkedin fa-fw"></i></a> <a
-									class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
-									class="fa fa-twitter fa-fw "></i></a>
-							</div>
-						</div>
 					</div>
 				</div>
-		
+				<br>
 			</div>
 			<div class="vd_bottom">
 				<div class="container">
@@ -312,16 +266,16 @@ AppAsset::register($this);
 								LLP. All Rights Reserved</div>
 						</div>
 						<div class="col-sm-7 text-right">
-						
-						<ul class="inlinelist">
-							<li><a href="">About Us</a></li>
-							<li><a href="">Pricing</a></li>
-							<li><a href="">Privacy & Policy</a></li>
-							<li><a href="">Terms & Conditions</a></li>
-							<li><a href="">Contact Us</a></li>
-						</ul>
 
-					</div>
+							<ul class="inlinelist">
+								<li><a href="">About Us</a></li>
+								<li><a href="">Pricing</a></li>
+								<li><a href="">Privacy & Policy</a></li>
+								<li><a href="">Terms & Conditions</a></li>
+								<li><a href="">Contact Us</a></li>
+							</ul>
+
+						</div>
 					</div>
 					<!-- row -->
 				</div>
