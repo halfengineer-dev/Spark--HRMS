@@ -517,7 +517,7 @@ class Goal extends \app\components\TActiveRecord
                         return false;
                     }
                     if ($this->primary_targets == null) {
-                        $this->addError('state_id', 'Define targets first to mark the goal defined.');
+                        $this->addError('danger', 'Define targets first to mark the goal defined.');
                         return false;
                     } elseif ($old_state != self::STATE_INACTIVE) {
                         if (self::STATE_DEFINED)
@@ -576,7 +576,7 @@ class Goal extends \app\components\TActiveRecord
         $goal = $this->id;
         if ($goal != null && $this->createdBy != null) {
             $user = $this->createdBy;
-            
+            // TODO : start here
             if ($month) {
                 $start_date = date('Y-m-01');
                 $end_date = date('Y-m-d');
@@ -760,6 +760,111 @@ class Goal extends \app\components\TActiveRecord
         }
         
         return $absent_count;
+    }
+
+    public static function getPendingReviews()
+    {
+        $now = date('m');
+        $month_end = date('m', strtotime('-1  month'));
+        $query = Goal::find()->alias('t')
+            ->where([
+            'YEAR(`end_date`)' => date('Y')
+        ])
+            ->andFilterWhere([
+            'between',
+            'MONTH(`end_date`)',
+            $month_end,
+            $now
+        ])
+            ->andFilterWhere([
+            'not',
+            [
+                't.state_id' => self::STATE_COMPLETED
+            ]
+        ])
+            ->joinWith('user as u')
+            ->andwhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'end_date ASC' => SORT_DESC
+                ]
+            ]
+        ]);
+        
+        return $dataProvider;
+    }
+
+    public static function getCompleteReviews()
+    {
+        $query = Goal::findActive()->alias('t')
+            ->where([
+            '<',
+            't.end_date',
+            date('Y-m-d')
+        
+        ])
+            ->joinWith('user as u')
+            ->andwhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => 't.id DESC'
+            ]
+        ]);
+        return $dataProvider;
+    }
+
+    public static function getGoalUsers()
+    {
+        $query = Goal::find()->alias('t')
+            ->andFilterWhere([
+            'not',
+            [
+                't.state_id' => self::STATE_COMPLETED
+            ]
+        ])
+            ->joinWith('user as u')
+            ->andwhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+        
+        $model = ArrayHelper::Map($query->all(), 'id', 'title');
+        
+        return $model;
+    }
+
+    public static function getPendingGoals()
+    {
+        $searchModel = new \app\modules\review\models\search\Goal();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $subQuery = Goal::find()->select('state_id')->where([
+            'state_id' => Goal::STATE_COMPLETED
+        ]);
+        $dataProvider->query->andWhere([
+            'not',
+            [
+                'state_id' => $subQuery
+            ]
+        
+        ]);
+        
+        return $dataProvider;
+    }
+
+    public static function getCompletedGoals()
+    {
+        $query = Goal::find()->where([
+            'state_id' => Goal::STATE_COMPLETED
+        ]);
+        return $query;
     }
 
     public function getCompletedTasks($start_date, $end_date, $model_type)

@@ -6,17 +6,13 @@ use app\modules\review\models\MonthlyFeedback;
 use app\modules\review\models\My;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
-use app\modules\review\controllers\MyController;
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'review'),
     'url' => [
         '/review'
     ]
 ];
-
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
-;
-
 ?>
 
 <div class="wrapper">
@@ -66,8 +62,6 @@ echo TDashBox::widget([
 
 </div>
 	</div>
-
-
 	<div class="panel">
 
 		<div class="panel-body">
@@ -79,7 +73,6 @@ echo TDashBox::widget([
 <?php
 
 $data = Goal::monthly();
-
 echo Highcharts::widget([
     'options' => [
         'credits' => array(
@@ -117,6 +110,8 @@ echo Highcharts::widget([
 			<div class="col-md-6">
 <?php
 $data = Goal::monthly();
+$pending = Goal::getPendingGoals()->getCount();
+$completed = Goal::getCompletedGoals()->count();
 
 echo Highcharts::widget([
     'scripts' => [
@@ -147,7 +142,6 @@ echo Highcharts::widget([
                 'dataLabels' => [
                     'enabled' => true
                 ],
-                // 'format' => '<b>{point.name}</b>:
                 'showInLegend' => true
             ]
         ],
@@ -162,9 +156,15 @@ echo Highcharts::widget([
                 
                 'data' => [
                     [
-                        'name' => 'Goals',
-                        'color' => '#0096ff',
-                        'y' => (int) $data,
+                        'name' => 'Pending',
+                        'color' => '#0084ff',
+                        'y' => (int) $pending,
+                        'selected' => true
+                    ],
+                    [
+                        'name' => 'Completed',
+                        'color' => '#ffa127',
+                        'y' => (int) $completed,
                         'selected' => true
                     ]
                 ]
@@ -173,9 +173,8 @@ echo Highcharts::widget([
         ]
     ]
 ]);
-?>
-
-			</div>
+?>	
+	</div>
 		</div>
 
 	</div>
