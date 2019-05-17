@@ -18,11 +18,11 @@ $config = [
     'vendorPath' => VENDOR_PATH,
     'timeZone' => date_default_timezone_get(),
     'components' => [
-
+        
         'request' => [
             'class' => 'app\components\TRequest'
         ],
-
+        
         'settings' => [
             'class' => 'app\components\Settings'
         ],
@@ -35,7 +35,7 @@ $config = [
         'user' => [
             'class' => 'app\components\WebUser'
         ],
-
+        
         'mailer' => require (MAILER_CONFIG_FILE_PATH),
         'log' => [
             'traceLevel' => defined('YII_DEBUG') ? 3 : 0,
@@ -50,7 +50,7 @@ $config = [
                 ]
             ]
         ],
-
+        
         'formatter' => [
             'class' => 'yii\i18n\Formatter',
             'thousandSeparator' => ',',
@@ -66,9 +66,9 @@ $config = [
         ],
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
-
+            
             'rules' => [
-
+                
                 [
                     'pattern' => 'sitemap',
                     'route' => 'sitemap/default/index',
@@ -79,17 +79,17 @@ $config = [
                     'route' => 'site/about'
                 ],
                 '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
+                '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
                 '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
                 '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view',
                 '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<module>/<controller>/<action>',
                 '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
-                '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
-                '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
+                '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view', 
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<controller>/<action>',
                 '<action:about|careers|privacy|settings|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
             ]
         ],
-
+        
         'view' => [
             'theme' => [
                 'class' => 'app\components\AppTheme',
@@ -97,9 +97,9 @@ $config = [
             ]
         ]
     ],
-
+    
     'params' => $params,
-
+    
     'modules' => [
         'api' => [
             'class' => 'app\modules\api\Api'
@@ -110,13 +110,13 @@ $config = [
                 'app\modules\pms\models\Project',
                 'app\modules\pms\models\Task'
             ],
-
+            
             'urls' => [
-
+                
                 [
                     'loc' => '/site/about'
                 ],
-
+                
                 [
                     'loc' => '/site/contact'
                 ]
@@ -131,7 +131,7 @@ $config = [
 ];
 
 if (file_exists(DB_CONFIG_FILE_PATH)) {
-
+    
     $config['components']['db'] = require (DB_CONFIG_FILE_PATH);
 } else {
     $config['modules']['installer'] = [
@@ -158,16 +158,16 @@ if (YII_ENV == 'dev') {
     $config['modules']['tugii'] = [
         'class' => 'app\modules\tugii\Module'
     ];
-    $config['bootstrap'][] =  'gii';
-    $config['bootstrap'][] =  'tugii';
+    $config['bootstrap'][] = 'gii';
+    $config['bootstrap'][] = 'tugii';
     
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
     ];
 } else {
-	$config['modules']['logger'] = [
-		'class' => 'app\modules\logger\Module'
-	];
+    $config['modules']['logger'] = [
+        'class' => 'app\modules\logger\Module'
+    ];
     $config['components']['errorHandler'] = [
         'errorAction' => 'logger/log/custom-error'
     ];

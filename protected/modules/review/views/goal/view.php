@@ -29,8 +29,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-		
-    <?php
+			<div class="row">
+			<?php if (!empty($model->reviewFeed)){?>
+					<?php if( $model->reviewFeed->data != null ) { ?>
+				<div class="col-3">
+					<?php echo $model->reviewFeed->getFormattedContent(); ?>			
+		</div>
+		<div class="col-md-9">
+		<?php } else { ?>
+		<div class="col-md-12">
+<?php } }?>
+	 <?php
     
     echo \app\components\TDetailView::widget([
         'id' => 'goal-detail-view',
@@ -70,11 +79,11 @@ $this->params['breadcrumbs'][] = (string) $model;
             'created_on:datetime'
         ]
     ])?>
-
-
-<?php  ?>
-
-
+		
+		</div>
+					</div>
+		
+   
 		<?php
 
 echo UserAction::widget([
@@ -85,11 +94,11 @@ echo UserAction::widget([
 ?>
 
 		</div>
-	</div>
+			</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-			<div class="goal-panel">
+			<div class=" panel ">
+				<div class=" panel-body ">
+					<div class="goal-panel">
 
 <?php
 $this->context->startPanel();
@@ -99,13 +108,13 @@ $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->endPanel();
 ?>
 				</div>
-		</div>
-	</div>
+				</div>
+			</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+			<div class=" panel ">
+				<div class=" panel-body ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
-	</div>
-</div>
+			</div>
+		</div>
