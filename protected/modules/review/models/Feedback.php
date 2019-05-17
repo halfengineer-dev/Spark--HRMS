@@ -38,7 +38,6 @@ namespace app\modules\review\models;
 use app\models\User;
 use app\models\UserRole;
 use Yii;
-use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 
 class Feedback extends \app\components\TActiveRecord
@@ -215,7 +214,7 @@ class Feedback extends \app\components\TActiveRecord
                     'manegerial_ability',
                     'type_id',
                     'state_id',
-                    //'goal_id',
+                    // 'goal_id',
                     'manager_id',
                     'department_id',
                     'rating',
@@ -367,8 +366,6 @@ class Feedback extends \app\components\TActiveRecord
         return date('F Y', strtotime($this->month_year));
     }
 
-  
-
     public function getFormattedContent()
     {
         if ($this->data != null) {
@@ -385,9 +382,9 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function _arrayToHtmlTableRecursive($arr)
     {
-        $str = "<table border='1'><tbody>";
+        $str = "<table class='table table-bordered'><tbody>";
         foreach ($arr as $key => $val) {
-            $str .= "<tr>";
+            $str .= "<tr >";
             $str .= "<td>" . str_replace('_', ' ', ucfirst($key)) . "</td>";
             $str .= "<td>";
             if (is_array($val)) {
