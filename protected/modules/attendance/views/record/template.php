@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\modules\attendance\models\LeaveRequest;
 use yii\helpers\Html;
+use yii\helpers\Url;
 ?>
 <?php
 
@@ -27,7 +28,7 @@ use yii\helpers\Html;
             
             ?>
              <?php TActiveForm::end(); ?>
-            <a href="" class="btn vd_btn btn-xs vd_bg-green pull-right"> <i class="fa fa-download append-icon"></i> PDF </a>
+        <a href="<?php echo Url::toRoute(['download-pdf','date'=>$date])?>" class="btn vd_btn btn-xs text-success vd_bg-green pull-right"> <i class="fa fa-download append-icon text-success"></i> PDF </a>
 	<div><h4 class="text-center" style="text-align:center;"><strong><u>Attendance Sheet</u></strong></h4></div>
 	<div id="page">
 	
