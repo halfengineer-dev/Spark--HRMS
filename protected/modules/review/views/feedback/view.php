@@ -1,6 +1,6 @@
 <?php
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Feedback */
 
@@ -25,15 +25,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		<div class="feedback-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-		<div class="row">
+			<div class="row">
 		<?php if( $model->data != null ) { ?>
 		<div class="col-md-4">
 			<?php echo $model->getFormattedContent(); ?>		
@@ -41,77 +38,72 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<?php }?>
 	<div class="col-md-8">
 	 <?php
-    
-    echo \app\components\TDetailView::widget([
-        'id' => 'feedback-detail-view',
-        'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
+
+echo \app\components\TDetailView::widget([
+    'id' => 'feedback-detail-view',
+    'model' => $model,
+    'options' => [
+        'class' => 'table table-bordered'
+    ],
+    'attributes' => [
+        'id',
+        [
+            'attribute' => 'month_year',
+            'value' => $model->getMonthYear()
         ],
-        'attributes' => [
-            'id',
-            [
-                'attribute' => 'month_year',
-                'value' => $model->getMonthYear()
-            ],
-            
-            [
-                'attribute' => 'goal_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('goal_id')
-            ],
-            
-            [
-                'attribute' => 'start_date',
-                'type' => 'date',
-                'value' => $model->goal->start_date
-            ],
-            [
-                'attribute' => 'end_date',
-                'type' => 'date',
-                'value' => $model->goal->end_date
-            ],
-            'performance',
-            'skill',
-            'hardwork',
-            'rating', 
-            [
-                'attribute' => 'type',
-                'value' => $model->goal->type
-            ],
-            'others:html',
-            'training_required:html',
-            'comment:html',
-            [
-                'attribute' => 'user_id',
-                'value' => $model->goal->user->full_name
-            ],
-           
-            [
-                'attribute' => 'manager_id',
-                'value' => $model->getManager()
-            ],
-            [
-                'attribute' => 'department_id',
-                'value' => $model->goal->user->department
-            ],
-            'department_id',
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
-            ],
-            'created_on:datetime'
-        ]
-    ])?>
+        
+        [
+            'attribute' => 'goal_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('goal_id')
+        ],
+        
+        [
+            'attribute' => 'start_date',
+            'type' => 'date',
+            'value' => $model->goal->start_date
+        ],
+        [
+            'attribute' => 'end_date',
+            'type' => 'date',
+            'value' => $model->goal->end_date
+        ],
+        'performance',
+        'skill',
+        'hardwork',
+        'rating',
+        [
+            'attribute' => 'type',
+            'value' => $model->goal->type
+        ],
+        'others:html',
+        'training_required:html',
+        'comment:html',
+        [
+            'attribute' => 'user_id',
+            'value' => $model->goal->user->full_name
+        ],
+        
+        [
+            'attribute' => 'manager_id',
+            'value' => $model->getManager()
+        ],
+        [
+            'attribute' => 'department_id',
+            'value' => $model->goal->user->department
+        ],
+        'department_id',
+        [
+            'attribute' => 'created_by_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('created_by_id')
+        ],
+        'created_on:datetime'
+    ]
+])?>
 	</div>
-	</div>
+			</div>
 	
-   
-
-
-
-
 		<?php
 
 echo UserAction::widget([

@@ -42,7 +42,8 @@ class GoalController extends TController
                             'preview',
                             'edit',
                             'target',
-                            'final-review'
+                            'final-review',
+                            'manage'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -90,6 +91,19 @@ class GoalController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
         return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionManage()
+    {
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $this->updateMenuItems();
+        
+        return $this->render('manage', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
@@ -156,11 +170,11 @@ class GoalController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id=null,$type=null)
+    public function actionAdd($id = null, $type = null)
     {
         $model = new Goal();
         $model->loadDefaultValues();
-       
+        
         if ($id != null) {
             $model->user_id = $id;
         }
@@ -169,7 +183,7 @@ class GoalController extends TController
         } else {
             $model->type_id = Goal::TYPE_YEARLY;
         }
-
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -270,17 +284,17 @@ class GoalController extends TController
             throw new HttpException(403, Yii::t('app', 'You can only give final review & rating when the goal is in inreview state.'));
         }
         
-       $model->scenario = 'final';
+        $model->scenario = 'final';
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         
-        if ($model->load($post)) { 
+        if ($model->load($post)) {
             if ($model->save()) {
                 return $this->redirect($model->getUrl('view', $model->id));
-            }else {
+            } else {
                 $model->getErrors();
             }
         }
@@ -518,6 +532,17 @@ class GoalController extends TController
                     ];
                 }
                 break;
+            case 'edit':
+                {
+                    $this->menu[] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'manage'
+                        ]
+                    ];
+                }
+                break;
             case 'final-review':
                 {
                     $this->menu[] = [
@@ -527,6 +552,33 @@ class GoalController extends TController
                             'manage'
                         ]
                         // 'visible' => User::isManager(),,
+                    
+                    ];
+                }
+                break;
+            case 'manage':
+                {
+                    $this->menu[] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'manage'
+                        ]
+                        // 'visible' => User::isManager(),,
+                    
+                    ];
+                    $this->menu[] = [
+                        'label' => '<span class="glyphicon glyphicon-plus">Add Goal</span>',
+                        'title' => Yii::t('app', 'Add Goal'),
+                        'url' => [
+                            'add'
+                        ]
+                    ];
+                    $this->menu[] = [
+                        'label' => Yii::t('app', 'Monthly Feedback'),
+                        'url' => [
+                            'feedback/team-monthly-review'
+                        ]
                     
                     ];
                 }
@@ -572,7 +624,7 @@ class GoalController extends TController
                                 'add',
                                 'id' => $model->user_id,
                                 'type' => $model->type_id
-                                
+                            
                             ],
                             'visible' => $model->state_id == Goal::STATE_COMPLETED
                         ];
@@ -586,6 +638,18 @@ class GoalController extends TController
                             'visible' => in_array($model->state_id, [
                                 Goal::STATE_INACTIVE,
                                 Goal::STATE_DEFINED
+                            ])
+                        ];
+                        $this->menu[] = [
+                            'label' => '<span class="glyphicon glyphicon-comment">Feedback</span>',
+                            'title' => Yii::t('app', 'Feedback'),
+                            'url' => [
+                                'feedback/add',
+                                'id' => $model->id
+                            ],
+                            'visible' => in_array($model->state_id, [
+                                Goal::STATE_DEFINED,
+                                Goal::STATE_INREVIEW
                             ])
                         ];
                         $this->menu[] = [

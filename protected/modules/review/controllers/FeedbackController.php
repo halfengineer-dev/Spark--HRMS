@@ -50,7 +50,9 @@ class FeedbackController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'team-monthly-review',
+                            'monthly-feedback'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -89,6 +91,80 @@ class FeedbackController extends TController
         ]);
     }
 
+    public function actionTeamMonthlyReview()
+    {
+        $searchModel = new FeedbackSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $this->updateMenuItems();
+        return $this->render('team-monthly-review', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionMonthlyFeedback()
+    {
+        $model = new Feedback();
+        
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'goal_id' => Goal::class
+        ]);
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            
+            $month = $post['Feedback']['month_year'];
+            $goal_ids = $post['Feedback']['goal_id'];
+            //TODO : start here
+            foreach ($goal_ids as $goal_id) {
+                $goal = Goal::find()->where([
+                    'id' => $goal_id
+                ])->one(); 
+              
+                $query = Feedback::find()->alias('t')
+                ->where([
+                'goal_id' => $goal->id
+            ])
+                ->andWhere([
+                'YEAR(`t`.`month_year`)' => date('Y', strtotime($month)),
+                'MONTH(`t`.`month_year`)' => date('m', strtotime($month))
+            ]);
+            
+            $model_count = $query->count();
+         
+            if (!($model_count > 0)) {
+                $model = new Feedback();
+                $model->setAttributes($post['Feedback']);
+                $model->goal_id = $goal->id;
+                $model->month_year = $post['Feedback']['month_year'];
+                $model->comment = '-';
+                $model->skill = 0;
+                $model->performance = 0;
+                $model->hardwork = 0;
+                $model->rating = 0;
+                $model->department_id = $goal->user->department->id;
+                $model->save();
+            }
+            }
+           
+            if($model->save())
+            {
+                return $this->redirect('team-monthly-review');
+            }
+           
+        }
+        
+        $this->updateMenuItems($model);
+        return $this->render('monthly-feedback', array(
+            'model' => $model
+        ));
+    }
+
     /**
      * Displays a single Feedback model.
      *
@@ -117,8 +193,8 @@ class FeedbackController extends TController
         $model->state_id = Feedback::STATE_COMPLETED;
         
         if (is_numeric($id)) {
-            $goal= Goal::findOne($id);
-            if ($goal == null ) {
+            $goal = Goal::findOne($id);
+            if ($goal == null) {
                 throw new NotFoundHttpException('The requested goal does not exist.');
             }
             if ($goal->state_id == Goal::STATE_COMPLETED) {
@@ -162,7 +238,7 @@ class FeedbackController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+        $model->state_id = Feedback::STATE_COMPLETED;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -309,7 +385,7 @@ class FeedbackController extends TController
                 break;
             case 'index':
                 {
-                   
+                    
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -330,6 +406,31 @@ class FeedbackController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
+            case 'team-monthly-review':
+                {
+                    
+                    $this->menu[''] = [
+                        'label' => '<span class="glyphicon glyphicon-plus">Create Monthly Feedback</span>',
+                        'title' => Yii::t('app', 'Create Monthly Feedback'),
+                        'url' => [
+                            'monthly-feedback'
+                        ]
+                    ];
+                }
+                break;
+            case 'monthly-feedback':
+                {
+                    
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
