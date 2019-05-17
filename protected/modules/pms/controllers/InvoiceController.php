@@ -52,6 +52,7 @@ class InvoiceController extends TController
                             'add',
                             'view',
                             'update',
+                            'clone',
                             // 'delete',
                             'ajax',
                             'mass',
@@ -104,9 +105,25 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
+        $output = $this->Preview($id, true);
         return $this->render('view', [
-            'model' => $model
+            'model' => $model,
+            'output' => $output
         ]);
+    }
+
+    public function Preview($id = null, $ret = false)
+    {
+        $model = $this->findModel($id);
+        $project = $model->project;
+        
+        $data = array(
+            'model' => $model
+        );
+        $output = $this->renderPartial('template', $data, true);
+        
+        if ($ret)
+            return $output;
     }
 
     /**
@@ -115,7 +132,7 @@ class InvoiceController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id)
+    public function actionAdd($id)
     {
         $model = new Invoice();
         $model->loadDefaultValues();
@@ -129,8 +146,6 @@ class InvoiceController extends TController
             
             $model->project_id = $id;
         }
-        
-
         
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -180,7 +195,65 @@ class InvoiceController extends TController
             'model' => $model
         ]);
     }
-
+    /**
+     * Clone an existing Invoice model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Invoice();
+        $model->loadDefaultValues();
+        $model->state_id = Invoice::STATE_DRAFT;
+        
+        
+        //$model->id  = $old->id;
+        
+        $model->amount  = $old->amount;
+        
+        $model->currency_type_id  = $old->currency_type_id;
+        
+        $model->gst  = $old->gst;
+        
+        $model->invoiced_on  = $old->invoiced_on;
+        
+        $model->paid_on  = $old->paid_on;
+        
+        $model->type_id  = $old->type_id;
+        //$model->state_id  = $old->state_id
+        $model->state_id  = $old->state_id;
+        
+        $model->description  = $old->description;
+        
+        $model->project_id  = $old->project_id;
+        
+        $model->milestone_id  = $old->milestone_id;
+        
+        $model->client_id  = $old->client_id;
+        
+        $model->company_id  = $old->company_id;
+        //$model->created_on  = $old->created_on
+        $model->created_on  = $old->created_on;
+        //$model->created_by_id  = $old->created_by_id
+        $model->created_by_id  = $old->created_by_id;
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
     /**
      * Deletes an existing Invoice model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -223,11 +296,11 @@ class InvoiceController extends TController
         
         $mpdf = new Mpdf();
         
-        $a = $mpdf->WriteHTML($this->renderPartial('newinvoice', [
+        $a = $mpdf->WriteHTML($this->renderPartial('template', [
             'model' => $model
         ]));
         $fileName = 'Export-' . time() . '.pdf';
-        $mpdf->Output($fileName, 'I');
+        $mpdf->Output($fileName, 'D');
         
         return $this->render('view', [
             'model' => $model,
@@ -324,6 +397,18 @@ class InvoiceController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
+            case 'clone':
+                {
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

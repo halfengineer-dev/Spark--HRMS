@@ -42,11 +42,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
-            /* [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),], */
-            /*'description:html',*/
+      
             [
 			'attribute' => 'project_id',
 			'format'=>'raw',
@@ -86,6 +82,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 				?>
 
 		</div>
+		<?php echo $output; ?>
 </div>
  
 

@@ -1,10 +1,9 @@
-<?php
-?>
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>jiSchool Invoice</title>
+<title>PromisOne Invoice</title>
 <style>
 body {
 	font-family: "Open Sans", "arial";
@@ -95,9 +94,7 @@ body {
 									<td align="center" style="vertical-align: top; height: 400px;"><?= $model->getRelatedDataLink('project_id')?></td>
 									<td align="center" style="vertical-align: top; height: 400px;"><?= $model->description?></td>
 									<td align="right" style="vertical-align: top; height: 400px;"
-										colspan="10"><img
-										src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK6PpKuGnspvRUITfycH53UbyJI6YR3VmO-oN_kdw_cgjeIZsh"
-										style="width: 10px; height: 15px;" /> <?= $model->amount?></td>
+										colspan="10"><?=  $model->getCurrencyType()?> <?= $model->amount?></td>
 								</tr>
 
 							</table>
@@ -106,15 +103,12 @@ body {
 								<tr>
 									<th style="text-align: right;" align="right">Sub Total</th>
 
-									<th style="text-align: right;" align="right"><img
-										src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK6PpKuGnspvRUITfycH53UbyJI6YR3VmO-oN_kdw_cgjeIZsh"
-										style="width: 10px; height: 15px;" /> <?= $model->amount?></th>
+									<th style="text-align: right;" align="right">
+										<?=  $model->getCurrencyType()?> <?= $model->amount?></th>
 								</tr>
 								<tr>
 									<th style="text-align: right;" align="right">GST</th>
-									<th style="text-align: right;" align="right"><img
-										src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK6PpKuGnspvRUITfycH53UbyJI6YR3VmO-oN_kdw_cgjeIZsh"
-										style="width: 10px; height: 15px;" /> <?= $model->gst?></th>
+									<th style="text-align: right;" align="right"><?=  $model->getCurrencyType()?><?= $model->gst?></th>
 								</tr>
 
 							</table>
@@ -133,8 +127,7 @@ body {
 
 					<tr align="center" style="clear: both; width: 100%;">
 						<td colspan="4" style="border-top: 1px solid #e6e6e6;"><p
-								style="margin-top: 40px;">If you have any query regarding the
-								invoice, please contact sales@jischoolerp.com</p></td>
+								style="margin-top: 40px;">This is a computer-generated document. No signature is required.</p></td>
 					</tr>
 				</table>
 	
