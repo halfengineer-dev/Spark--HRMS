@@ -1,0 +1,63 @@
+<?php 
+use app\modules\attendance\models\LeaveRequest;
+?>
+	<div class="panel panel-margin">
+		<div class="panel-body">
+			<div class="content-section clearfix">
+				
+<div><h4 class="text-center" style="text-align:center;"><strong><u>Attendance Sheet</u></strong></h4></div>
+	<div id="page">
+	
+		<table align="center" width="100%" border="1" cellspacing="0" cellpadding="5px" class="table-bordered">
+			<tr bgcolor="#ccc">
+				<td colspan="6" width="100%" style="text-align:center;"><b> <?php echo $company_name; ?> </b></td>
+			</tr>
+			<tr bgcolor="#ccc">
+				<td colspan="6" width="100%" style="text-align:center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
+			</tr>
+			<tr align="center">
+				<td class="subheading centertxt" width="15%">User ID</td>
+				<td class="subheading centertxt" width="30%">Name</td>
+				<td class="subheading centertxt" width="15%">Time In</td>
+				<td class="subheading centertxt" width="15%">Signature</td>
+				<td class="subheading centertxt" width="15%">Time Out</td>
+				<td class="subheading centertxt" width="15%">Signature</td>
+			</tr>
+			<?php foreach($users as $user) {
+			    if($user->role_id != 0){
+				  	$leave_request = LeaveRequest::isOnLeave($user->id, $date);
+				  	
+				  	if($leave_request != null){
+				  		if($leave_request->is_halfday == 0 && $leave_request->is_shortleave == 0){
+				  			$leave = '<small class="lesshour">On Leave</span>';
+				  		}
+				  		elseif($leave_request->is_halfday == 1){
+				  			$leave = '<small class="lesshour">On HalfDay</span>';
+				  		}
+				  		elseif($leave_request->is_shortleave == 1){
+				  			$leave = '<small class="lesshour">On ShortLeave</span>';
+				  		}
+				  	}else{
+				  		$leave = null;
+				  	}
+			?>
+			<tr align="center">
+				<td class="centertxt"><?php echo $user->id; ?></td>
+				<td class="centertxt"><?php echo $user->full_name; ?></td>
+				<td class="centertxt"><?php echo $leave; ?></td>
+				<td class="centertxt"><?php echo $leave; ?></td>
+				<td class="centertxt"><?php echo $leave; ?></td>
+				<td class="centertxt"><?php echo $leave; ?></td>
+			</tr>
+			<?php } } 
+			
+		 
+			?>
+		</table>
+	
+	</div>
+
+			</div>
+		</div>
+	</div>
+
