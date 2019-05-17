@@ -3,7 +3,6 @@ use app\components\TActiveForm;
 use app\models\User;
 use kartik\range\RangeInput;
 use yii\helpers\Html;
-use app\modules\review\models\Goal;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Feedback */
@@ -23,24 +22,13 @@ use app\modules\review\models\Goal;
     echo $form->errorSummary($model);
     ?>
 
-
-
-
-
 <div class="col-md-6">
+		 <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
          <?php echo  $form->field($model, 'training_required')->textarea(['rows' => 6]);  ?>
-	 	
-         <?php echo $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
+	     <?php echo $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
 	 	 <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
-	 		
-
-
-		
-
 	</div>
 	<div class="col-md-6">
-
-
 <?php
 echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
     'options' => [
@@ -88,18 +76,7 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
     
     ]);
     ?> 
-
-
-	 		
-		 <?php //echo $form->field($model, 'goal_id')->dropDownList($model->getGoalOptions(), ['prompt' => '']) ?>
-	 		
-		 <?php //echo $form->field($model, 'manager_id')->dropDownList($model->getManagerOptions(), ['prompt' => ''])  ?>
-	 		
-		 <?php //echo $form->field($model, 'department_id')->dropDownList($model->getDepartmentOptions(), ['prompt' => ''])  ?>
-	 		
-		
-		 
-		 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>
 	 			</div>
 

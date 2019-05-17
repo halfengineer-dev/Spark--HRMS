@@ -107,12 +107,7 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getGoalOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Goal::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map (Goal::find()->all(), 'id', 'title' );
     }
 
     public static function getManagerOptions()
