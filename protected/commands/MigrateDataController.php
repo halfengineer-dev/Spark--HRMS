@@ -158,10 +158,11 @@ class MigrateDataController extends Controller
 
     public function actionDesignation()
     {
-        echo __FUNCTION__ . ":Loading :" . __FUNCTION__ . PHP_EOL;
+        echo __FUNCTION__ . ":Loading :" .  PHP_EOL;
         $data_json = @file_get_contents(SERVER_URL . "/api/project/designations");
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
+            echo __FUNCTION__ . ":failed :" .  PHP_EOL;
             return;
         }
         foreach ($data['list'] as $detail) {
@@ -213,10 +214,12 @@ class MigrateDataController extends Controller
 
         while ($i < self::MAX) {
             $i ++;
-            echo __FUNCTION__ . ":Loading :" . $i . PHP_EOL;
-            $data_json = @file_get_contents(SERVER_URL . "/api/project/view/id/" . $i);
+            $url = SERVER_URL . "/api/project/view/id/" . $i;
+            echo __FUNCTION__ . ":Loading :" . $url . PHP_EOL;
+            $data_json = @file_get_contents($url);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['detail'])) {
+                echo __FUNCTION__ . ":Loading  failed:" . $url . PHP_EOL;
                 continue;
             }
             $detail = $data['detail'];
@@ -231,6 +234,7 @@ class MigrateDataController extends Controller
             echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
             if (defined('STATE_CHECK')) {
                 if ($detail['state_id'] >= Project::STATE_CLOSED) {
+                    echo __FUNCTION__ . ":closed  :" . $i . PHP_EOL;
                     continue;
                 }
             }
@@ -618,7 +622,7 @@ class MigrateDataController extends Controller
         $user->loadDefaultValues();
         $user->setAttributes($data);
         $user->id = $data['id'];
-        $user->role_id = $data['role_id'];
+
         $user->type_id = $data['department_id'];
         $user->created_on = $data['create_time'];
         $user->created_by_id = $data['create_user_id'];
@@ -639,7 +643,8 @@ class MigrateDataController extends Controller
 
         if (! empty($data['role'])) {
 
-            $this->saveRole($data['role']);
+            $role = $this->saveRole($data['role']);
+            $user->role_id = $role->id;
         }
         if (! empty($data['company'])) {
             $this->saveCompany($data['company']);
@@ -673,8 +678,10 @@ class MigrateDataController extends Controller
      */
     private function saveRole($role)
     {
-        $c = UserRole::findOne($role['id']);
-        if ($c == null) {
+        $model = UserRole::findOne([
+            'rank_id' => $role['rank_id']
+        ]);
+        if ($model == null) {
             $model = new UserRole();
             $model->loadDefaultValues();
             $model->setAttributes($role);
@@ -685,6 +692,7 @@ class MigrateDataController extends Controller
                 VarDumper::dump($model->errors);
             }
         }
+        return $model;
     }
 
     private function saveEmployee($data)
