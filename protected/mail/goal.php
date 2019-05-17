@@ -7,8 +7,8 @@
 <tr>
 	<td align="left"
 		style="font-family: Lato, sans-serif; padding-top: 30px; padding-bottom: 0; color: #333333;"><h3
-			style="margin: 0; font-weight: 500; font-size: 19px;">Dear Candidate
-			<?php echo $model->manager->full_name;?>,</h3></td>
+			style="margin: 0; font-weight: 500; font-size: 19px;">
+			Dear <?php echo $model->manager->full_name;?>,</h3></td>
 </tr>
 
 <tr>

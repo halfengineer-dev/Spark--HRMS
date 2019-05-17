@@ -1,5 +1,4 @@
 <?php
-use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $user common\models\User */
@@ -8,8 +7,8 @@ use yii\helpers\Html;
 <tr>
 	<td align="left"
 		style="font-family: Lato, sans-serif; padding-top: 30px; padding-bottom: 0; color: #333333;"><h3
-			style="margin: 0; font-weight: 500; font-size: 19px;">Dear Candidate
-			<?php echo $model->user->full_name;?>,</h3></td>
+			style="margin: 0; font-weight: 500; font-size: 19px;">
+			Dear <?php echo $model->user->full_name;?>,</h3></td>
 </tr>
 
 <tr>
