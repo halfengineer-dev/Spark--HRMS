@@ -930,7 +930,9 @@ class Goal extends \app\components\TActiveRecord
     public function sendGoalMailtoManger()
     {
         $sub = '[Review]' . "New Goal Created";
-        $view = 'goal';
+        $message = \yii::$app->view->renderFile('@app/modules/review/template/goal.php', [
+            'model' => $this
+        ]);
         $email = User::find()->where([
             'id' => $this->manager_id
         ])->one();
@@ -938,17 +940,16 @@ class Goal extends \app\components\TActiveRecord
         EmailQueue::add([
             'to' => $to_mail,
             'subject' => $sub,
-            'view' => $view,
-            'viewArgs' => [
-                'model' => $this
-            ]
+            'html' => $message
         ], true);
     }
 
     public function sendGoalMailtoUser()
     {
         $sub = '[Review]' . "New Goal defined";
-        $view = 'goaldefined';
+        $message = \yii::$app->view->renderFile('@app/modules/review/template/goaldefined.php', [
+            'model' => $this
+        ]);
         $email = User::find()->where([
             'id' => $this->user_id
         ])->one();
@@ -956,10 +957,7 @@ class Goal extends \app\components\TActiveRecord
         EmailQueue::add([
             'to' => $to_mail,
             'subject' => $sub,
-            'view' => $view,
-            'viewArgs' => [
-                'model' => $this
-            ]
+            'html' => $message
         ], true);
     }
 
