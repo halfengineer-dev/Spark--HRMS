@@ -32,11 +32,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
 			<div class="row">
 		<?php if( $model->data != null ) { ?>
-		<div class="col-md-4">
+		<div class="col-md-3">
 			<?php echo $model->getFormattedContent(); ?>		
 		</div>
-		<?php }?>
-	<div class="col-md-8">
+				<div class="col-md-9">
+		<?php } else{?>
+	<div class="col-md-12">
+	<?php } ?>
 	 <?php
 
 echo \app\components\TDetailView::widget([
@@ -102,7 +104,7 @@ echo \app\components\TDetailView::widget([
     ]
 ])?>
 	</div>
-			</div>
+				</div>
 	
 		<?php
 
@@ -114,11 +116,11 @@ echo UserAction::widget([
 ?>
 
 		</div>
-	</div>
+		</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-			<div class="feedback-panel">
+		<div class=" panel ">
+			<div class=" panel-body ">
+				<div class="feedback-panel">
 
 <?php
 $this->context->startPanel();
@@ -126,13 +128,13 @@ $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
 $this->context->endPanel();
 ?>
 				</div>
+			</div>
 		</div>
-	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+		<div class=" panel ">
+			<div class=" panel-body ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
+		</div>
 	</div>
-</div>

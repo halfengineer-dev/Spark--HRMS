@@ -120,43 +120,39 @@ class FeedbackController extends TController
             
             $month = $post['Feedback']['month_year'];
             $goal_ids = $post['Feedback']['goal_id'];
-            //TODO : start here
+            // TODO : start here
             foreach ($goal_ids as $goal_id) {
                 $goal = Goal::find()->where([
                     'id' => $goal_id
-                ])->one(); 
-              
+                ])->one();
+                
                 $query = Feedback::find()->alias('t')
-                ->where([
-                'goal_id' => $goal->id
-            ])
-                ->andWhere([
-                'YEAR(`t`.`month_year`)' => date('Y', strtotime($month)),
-                'MONTH(`t`.`month_year`)' => date('m', strtotime($month))
-            ]);
-            
-            $model_count = $query->count();
-         
-            if (!($model_count > 0)) {
-                $model = new Feedback();
-                $model->setAttributes($post['Feedback']);
-                $model->goal_id = $goal->id;
-                $model->month_year = $post['Feedback']['month_year'];
-                $model->comment = '-';
-                $model->skill = 0;
-                $model->performance = 0;
-                $model->hardwork = 0;
-                $model->rating = 0;
-                $model->department_id = $goal->user->department->id;
-                $model->save();
+                    ->where([
+                    'goal_id' => $goal->id
+                ])
+                    ->andWhere([
+                    'YEAR(`t`.`month_year`)' => date('Y', strtotime($month)),
+                    'MONTH(`t`.`month_year`)' => date('m', strtotime($month))
+                ]);
+                
+                $model_count = $query->count();
+                
+                if (! ($model_count > 0)) {
+                    
+                    $model = new Feedback();
+                    $model->setAttributes($post['Feedback']);
+                    $model->goal_id = $goal->id;
+                    $model->month_year = $post['Feedback']['month_year'];
+                    $model->comment = '-';
+                    $model->skill = 0;
+                    $model->performance = 0;
+                    $model->hardwork = 0;
+                    $model->rating = 0;
+                    $model->department_id = $goal->user->department->id;
+                    $model->save();
+                }
             }
-            }
-           
-            if($model->save())
-            {
-                return $this->redirect('team-monthly-review');
-            }
-           
+            return $this->redirect('team-monthly-review');
         }
         
         $this->updateMenuItems($model);
