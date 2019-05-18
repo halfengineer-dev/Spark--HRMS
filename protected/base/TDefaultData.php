@@ -25,10 +25,6 @@ class TDefaultData
         
         UserRole::addData([
             [
-                'title' => 'Employee',
-                'rank_id' => 100
-            ],
-            [
                 'title' => 'Directors',
                 'rank_id' => 100000
             ],
@@ -44,6 +40,10 @@ class TDefaultData
             [
                 'title' => 'TeamLead',
                 'rank_id' => 500
+            ],
+            [
+                'title' => 'Employee',
+                'rank_id' => 100
             ],
             [
                 'title' => 'Trainee',
