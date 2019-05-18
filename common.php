@@ -1,7 +1,11 @@
 <?php
 date_default_timezone_set('Asia/Kolkata');
+
 define('PROJECT_ID', 'promis_one');
 define('PROJECT_NAME', 'ProMIS.ONE');
+
+//define('ENABLE_LDAP', true);
+//defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
 
 defined( 'YII_ENV' ) or define ( 'YII_ENV', 'prod' );
 defined('YII_ENV') or define('YII_ENV', 'dev');
@@ -14,8 +18,7 @@ if (YII_ENV == 'dev') {
     defined('YII_DEBUG') or define('YII_DEBUG', true);
     defined('FILE_MODE') or define('FILE_MODE', 0777);
 }
-//define('ENABLE_LDAP', true);
-// defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
+
 defined('FILE_MODE') or define('FILE_MODE', 0755);
 if (isset($_COOKIE['codeception'])) {
     define('YII_TEST', true);

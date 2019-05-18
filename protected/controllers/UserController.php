@@ -43,22 +43,10 @@ class UserController extends TController
                             'view',
                             'logout',
                             'changepassword',
-                            'resetpassword',
-                            'profileImage',
+                            'image',
                             'toggle',
-                            'download',
-                            'clear',
-                            'dashboard',
-                            'recover',
-                            'add-admin',
-                            'image-manager',
+                           'image-manager',
                             'image-upload',
-                            'login',
-                            'mass',
-                            'auto-responder',
-                            'interview-scheduling',
-                            'automatic-attachment',
-                            'download-apk',
                             'theme-param'
                         ],
                         'allow' => true,
@@ -68,30 +56,11 @@ class UserController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
-                            'add',
+                           
                             'shadow',
-                            'view',
                             'update',
                             'delete',
-                            'logout',
-                            'changepassword',
-                            'resetpassword',
-                            'dashboard',
-                            'profileImage',
-                            'toggle',
-                            'download',
                             'clear',
-                            'dashboard',
-                            'recover',
-                            'add-admin',
-                            'image-manager',
-                            'image-upload',
-                            'login',
-                            'auto-responder',
-                            'interview-scheduling',
-                            'automatic-attachment',
-                            'image'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -104,10 +73,7 @@ class UserController extends TController
                             'add',
                             'view',
                             'update',
-                            'changepassword',
-                            'auto-responder',
-                            'interview-scheduling',
-                            'automatic-attachment'
+
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -125,9 +91,7 @@ class UserController extends TController
                             'profileImage',
                             'download',
                             'add-admin',
-                            'auto-responder',
-                            'interview-scheduling',
-                            'automatic-attachment'
+
                         
                         ],
                         'allow' => true,

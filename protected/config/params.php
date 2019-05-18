@@ -12,6 +12,6 @@ return [
     'twitter' => 'https://twitter.com/jitalent',
     'google' => 'https://plus.google.com/112315441761171420277',
     'user.passwordResetTokenExpire' => 3600,
-    //'domain' => 'jitalent.com',
-    //'extBaseUrl' => 'http://tms.jitalent.com:9090/'
+    //'domain' => 'promis.one',
+    //'extBaseUrl' => 'https://promis.one/'
 ];

@@ -1,5 +1,6 @@
 <?php
 use app\assets\AppAsset;
+use yii\helpers\Url;
 
 AppAsset::register($this);
 ?>
@@ -165,16 +166,18 @@ AppAsset::register($this);
 								<div class="vd_mega-menu-wrapper horizontal-menu">
 									<div class="vd_mega-menu">
 										<ul class="mega-ul nav custom-nav">
-											<li class=""><a href="/" class="mega-link"> <span
-													class="menu-text">Home</span></a></li>
-											<li class=""><a href="/site/features" class="mega-link"> <span
-													class="menu-text">Features</span></a></li>
-											<li class=""><a href="/site/pricing" class="mega-link"> <span
-													class="menu-text"> Pricing</span></a></li>
-											<li class=""><a href="/site/demo" class="mega-link"> <span
-													class="menu-text"> Demo</span></a></li>
-											<li class=""><a href="/user/login" class="mega-link"> <span
-													class="menu-text">Login</span>
+											<li class=""><a href="<?= Url::home();?>" class="mega-link">
+													<span class="menu-text">Home</span>
+											</a></li>
+											<li class=""><a href="<?= Url::toRoute('/site/features');?>"
+												class="mega-link"> <span class="menu-text">Features</span></a></li>
+											<li class=""><a href="<?= Url::toRoute('/site/pricing');?>"
+												class="mega-link"> <span class="menu-text"> Pricing</span></a></li>
+											<li class=""><a href="<?= Url::toRoute('/site/demo');?>"
+												class="mega-link"> <span class="menu-text"> Demo</span></a></li>
+											<li class=""><a
+												href="<?= Url::toRoute(Yii::$app->user->loginUrl);?>"
+												class="mega-link"> <span class="menu-text">Login</span>
 											</a></li>
 										</ul>
 										<!-- Head menu search form ends -->
@@ -213,7 +216,7 @@ AppAsset::register($this);
 					</div>
 					<div class="single-footer-widget col-sm-10">
 						<div class="logo">
-							<a href="/" class=""> ProMIS.<span>ONE</span>
+							<a href="<?= Url::home();?>" class=""> ProMIS.<span>ONE</span>
 
 							</a>
 						</div>
@@ -238,7 +241,7 @@ AppAsset::register($this);
 						</div>
 					</div>
 				</div>
-				<br><br>
+				<br> <br>
 				<div class="row">
 					<div class="single-footer-widget col-sm-6">
 						<h3>Subscribe to our newsletter</h3>
@@ -541,25 +544,7 @@ $(document).ready(function() {
 			skinsPath: 'plugins/layerslider/skins/'
 		});		
 });
-</script>
-	<!-- Specific Page Scripts END -->
 
-
-
-
-	<!-- Google Analytics: Change UA-XXXXX-X to be your site's ID. Go to http://www.google.com/analytics/ for more information. -->
-
-	<script>
-    var _gaq = _gaq || [];
-    _gaq.push(['_setAccount', 'UA-43329142-3']);
-    _gaq.push(['_trackPageview']);
-
-    (function() {
-        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-    })();
-</script>
 
 
 

@@ -46,15 +46,14 @@
  */
 namespace app\models;
 
-use app\modules\emailreader\helpers\RuleActionHelper;
-use app\modules\massemailer\helpers\EmailImportHelper;
+
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 
-class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
+class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface
 {
 
     public $search;
@@ -96,7 +95,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function __toString()
     {
-        return (string) $this->full_name; // . '[' . $this->department . ']';
+        return (string) $this->full_name  . '[' . $this->department . ']';
     }
 
     public static function getStateOptions()
@@ -952,17 +951,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public static function getEmails($states, $types)
-    {}
-
-    public static function checkExt($file)
-    {}
-
-    public static function getTypeOptions()
-    {}
-
-    public static function handleAction($rule, $data)
-    {}
+ 
 
     public static function findByEmail($email)
     {

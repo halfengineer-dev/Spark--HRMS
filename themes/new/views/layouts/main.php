@@ -33,7 +33,7 @@ $this->beginPage()?>
     
     
     <?php
-    
+
     $this->head()?>
     <meta name="viewport"
 	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -90,14 +90,9 @@ $this->beginBody()?>
 				<!-- visible small devices start-->
 
 				<!--sidebar nav start-->
-		<?php
 
-if (method_exists($this->context, 'renderNav')) {
-    ?>
 			<?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'nav  nav-stacked side-navigation' ],'submenuTemplate' => "\n<ul class='child-list'>\n{items}\n</ul>\n" ] );?>
-	<?php
-}
-?>
+
 		<!--sidebar nav end-->
 
 			</div>
@@ -129,7 +124,7 @@ if (method_exists($this->context, 'renderNav')) {
         $form = TActiveForm::begin([
             'layout' => 'inline',
             'id' => 'search-form',
-            
+
             'action' => Url::toRoute('/site/search'),
             'method' => 'get'
         ]);
@@ -151,10 +146,9 @@ if (method_exists($this->context, 'renderNav')) {
 
 							<li><a
 								href="<?php
-        
+
         echo Url::toRoute([
             '/calendar/index'
-        
         ]);
         ?>"> <span class="fa fa-calendar"></span> Calender
 							</a></li>
@@ -167,38 +161,19 @@ if (method_exists($this->context, 'renderNav')) {
                                 <span class=" fa fa-angle-down"></span>
 							</a>
 								<ul class="dropdown-menu dropdown-usermenu purple pull-right">
-									<li><a
-										href="<?php
-        
-        echo Url::toRoute([
-            '/user/view',
-            'id' => Yii::$app->user->id
-        ]);
-        ?>"> <i class="fa fa-user pull-right"></i> Profile
+									<li><a href="<?php echo $user->getUrl();?>"> <i
+											class="fa fa-user pull-right"></i> Profile
+									</a></li>
+									<li><a href="<?php  $user->getUrl('changepassword');?>"> <span
+											class="fa fa-key pull-right"></span> <span>Change Password</span>
+									</a></li>
+									<li><a href="<?php  $user->getUrl('update');?>"> <span
+											class="fa fa-pencil pull-right"></span> Update
 									</a></li>
 									<li><a
 										href="<?php
-        
-        echo Url::toRoute([
-            '/user/changepassword',
-            'id' => Yii::$app->user->id
-        ]);
-        ?>"> <span class="fa fa-key pull-right"></span> <span>Change
-												Password</span>
-									</a></li>
-									<li><a
-										href="<?php
-        
-        echo Url::toRoute([
-            '/user/update',
-            'id' => Yii::$app->user->id
-        ]);
-        ?>"> <span class="fa fa-pencil pull-right"></span> Update
-									</a></li>
-									<li><a
-										href="<?php
-        
-        echo Url::toRoute([
+
+echo Url::toRoute([
             '/user/logout'
         ]);
         ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out

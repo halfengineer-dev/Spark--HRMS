@@ -44,8 +44,7 @@ $config = [
                     'class' => 'yii\log\FileTarget',
                     'levels' => [
                         'error',
-                        'warning',
-                        'trace'
+                        'warning'
                     ]
                 ]
             ]
@@ -75,8 +74,8 @@ $config = [
                     'suffix' => '.xml'
                 ],
                 [
-                    'pattern' => 'aboutus',
-                    'route' => 'site/about'
+                    'pattern' => 'features',
+                    'route' => 'feature/index'
                 ],
                 '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
@@ -86,14 +85,14 @@ $config = [
                 '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view', 
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<controller>/<action>',
-                '<action:about|careers|privacy|settings|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
+                '<action:about|contact|privacy|settings|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
             ]
         ],
         
         'view' => [
             'theme' => [
                 'class' => 'app\components\AppTheme',
-                'name' => 'superflat'
+                'name' => 'new'
             ]
         ]
     ],
@@ -152,15 +151,9 @@ if (YII_ENV == 'dev') {
             '192.168.10.0/20'
         ]
     ];
-    $config['modules']['gii'] = [
-        'class' => 'yii\gii\Module'
-    ];
     $config['modules']['tugii'] = [
         'class' => 'app\modules\tugii\Module'
     ];
-    $config['bootstrap'][] = 'gii';
-    $config['bootstrap'][] = 'tugii';
-    
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
     ];
@@ -278,5 +271,8 @@ $config['modules']['workflow'] = [
 $config['modules']['payroll'] = [
     'class' => 'app\modules\payroll\Module',
     'employeeModel' => 'app\modules\employee\models\profile'
+];
+$config['modules']['contact'] = [
+    'class' => 'app\modules\contact\Module'
 ];
 return $config;

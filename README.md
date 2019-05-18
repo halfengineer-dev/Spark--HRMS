@@ -1,9 +1,7 @@
 [![pipeline status](http://192.168.10.21/yii2/promis-one-1066/badges/master/pipeline.svg)](http://192.168.10.21/yii2/promis-one-1066/commits/master)
 
-Yii 2 is a modern framework designed to be a solid foundation for your PHP application.
-
-It is fast, secure and efficient and works right out of the box pre-configured with reasonable defaults.
-The framework is easy to adjust to meet your needs, because Yii has been designed to be flexible.
+#### About 
+This project is   ProMIS .  
 
 Installation
 ------------
