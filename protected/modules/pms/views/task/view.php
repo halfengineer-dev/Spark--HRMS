@@ -1,7 +1,7 @@
 <?php
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
+use app\modules\workflow\widgets\UserAction;
 
 use yii\helpers\Html;
 

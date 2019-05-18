@@ -7,6 +7,7 @@ namespace app\modules\company\controllers;
 
 use Yii;
 use app\modules\company\models\Branch;
+use app\modules\company\models\Company;
 use app\modules\company\models\search\Branch as BranchSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;

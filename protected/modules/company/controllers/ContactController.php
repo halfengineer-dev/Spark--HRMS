@@ -6,6 +6,7 @@
 namespace app\modules\company\controllers;
 
 use Yii;
+use app\modules\company\models\Company;
 use app\modules\company\models\Contact;
 use app\modules\company\models\search\Contact as ContactSearch;
 use app\components\TController;

@@ -6,6 +6,7 @@
 namespace app\modules\finance\controllers;
 
 use Yii;
+use app\modules\finance\models\Currency;
 use app\modules\finance\models\CurrencyLog;
 use app\modules\finance\models\search\CurrencyLog as CurrencyLogSearch;
 use app\components\TController;

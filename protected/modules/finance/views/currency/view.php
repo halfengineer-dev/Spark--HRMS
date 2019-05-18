@@ -1,20 +1,28 @@
 <?php
-
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Currency */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Finances'), 'url' => ['/finance']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Currencies'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Finances'),
+    'url' => [
+        '/finance'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Currencies'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="currency-view panel-body">
+		<div class="currency-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
@@ -24,10 +32,14 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'currency-detail-view',
+    <?php
+    
+    echo \app\components\TDetailView::widget([
+        'id' => 'currency-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
             'name',
@@ -38,48 +50,49 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
             [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			],
-            'created_on:datetime',
-        ],
-    ]) ?>
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
+            'created_on:datetime'
+        ]
+    ])?>
 
 
 <?php  ?>
 
 
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="currency-panel">
+		<div class=" panel-body ">
+			<div class="currency-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('BankSummaries', 'bankSummaries', 'BankSummary',$model /*,null,true*/);
-	$this->context->addPanel('CurrencyLogs', 'currencyLogs', 'CurrencyLog',$model /*,null,true*/);
-	$this->context->addPanel('Expenses', 'expenses', 'Expense',$model /*,null,true*/);
-	$this->context->addPanel('Incomes', 'incomes', 'Income',$model /*,null,true*/);
-	$this->context->addPanel('Projections', 'projections', 'Projection',$model /*,null,true*/);
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('BankSummaries', 'bankSummaries', 'BankSummary', $model, null, false);
+$this->context->addPanel('CurrencyLogs', 'currencyLogs', 'CurrencyLog', $model, null, false);
+$this->context->addPanel('Expenses', 'expenses', 'Expense', $model, null, false);
+$this->context->addPanel('Incomes', 'incomes', 'Income', $model, null, false);
+$this->context->addPanel('Projections', 'projections', 'Projection', $model, null, false);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model, null, false);
 
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">
