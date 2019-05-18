@@ -14,14 +14,15 @@
  * @property integer $state_id
  * @property integer $type_id
  * @property string $created_on === Related data ===
+ * @property BankSummary[] $bankSummaries
+ * @property CurrencyLog[] $currencyLogs
+ * @property Expense[] $expenses
+ * @property Income[] $incomes
  * @property Projection[] $projections
  */
 namespace app\modules\finance\models;
 
-use app\models\Feed;
-use app\modules\pms\models\Milestone;
 use Yii;
-use app\modules\pms\models\Invoice;
 use yii\helpers\VarDumper;
 
 class Currency extends \app\components\TActiveRecord
@@ -31,11 +32,11 @@ class Currency extends \app\components\TActiveRecord
     {
         return (string) $this->name;
     }
-    
-    const STATE_INACTIVE = 0; 
-    
+
+    const STATE_INACTIVE = 0;
+
     const STATE_ACTIVE = 1;
-    
+
     const STATE_DELETED = 2;
 
     public static function getStateOptions()
@@ -56,9 +57,9 @@ class Currency extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "primary",
-            self::STATE_ACTIVE => "info",
-            self::STATE_DELETED => "warning"
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -200,9 +201,9 @@ class Currency extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getInvoices()
+    public function getBankSummaries()
     {
-        return $this->hasMany(Invoice::className(), [
+        return $this->hasMany(BankSummary::className(), [
             'currency_id' => 'id'
         ]);
     }
@@ -211,9 +212,31 @@ class Currency extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getMilestones()
+    public function getCurrencyLogs()
     {
-        return $this->hasMany(Milestone::className(), [
+        return $this->hasMany(CurrencyLog::className(), [
+            'currency_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExpenses()
+    {
+        return $this->hasMany(Expense::className(), [
+            'currency_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIncomes()
+    {
+        return $this->hasMany(Income::className(), [
             'currency_id' => 'id'
         ]);
     }
@@ -233,28 +256,40 @@ class Currency extends \app\components\TActiveRecord
     {
         $relations = [];
 
+        $relations['BankSummaries'] = [
+            'bankSummaries',
+            'BankSummary',
+            'id',
+            'currency_id'
+        ];
+        $relations['CurrencyLogs'] = [
+            'currencyLogs',
+            'CurrencyLog',
+            'id',
+            'currency_id'
+        ];
+        $relations['Expenses'] = [
+            'expenses',
+            'Expense',
+            'id',
+            'currency_id'
+        ];
+        $relations['Incomes'] = [
+            'incomes',
+            'Income',
+            'id',
+            'currency_id'
+        ];
         $relations['Projections'] = [
             'projections',
             'Projection',
             'id',
             'currency_id'
         ];
-        $relations['id'] = [
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
-        ];
-        $relations['Invoices'] = [
-            'invoices',
-            'PInvoice',
-            'id',
-            'currency_id'
-        ];
-        $relations['Milestones'] = [
-            'milestones',
-            'Milestone',
-            'id',
-            'currency_id'
         ];
         return $relations;
     }
@@ -265,21 +300,16 @@ class Currency extends \app\components\TActiveRecord
         return $relations;
     }
 
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
-    }
-
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
             return false;
         }
         // TODO : start here
+        // BankSummary::deleteRelatedAll(['currency_id'=>$this->id]);
+        // CurrencyLog::deleteRelatedAll(['currency_id'=>$this->id]);
+        // Expense::deleteRelatedAll(['currency_id'=>$this->id]);
+        // Income::deleteRelatedAll(['currency_id'=>$this->id]);
         // Projection::deleteRelatedAll(['currency_id'=>$this->id]);
         return true;
     }
@@ -305,6 +335,54 @@ class Currency extends \app\components\TActiveRecord
         $json['type_id'] = $this->type_id;
         $json['created_on'] = $this->created_on;
         if ($with_relations) {
+            // bankSummaries
+            $list = $this->bankSummaries;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['bankSummaries'] = $relationData;
+            } else {
+                $json['bankSummaries'] = $list;
+            }
+            // currencyLogs
+            $list = $this->currencyLogs;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['currencyLogs'] = $relationData;
+            } else {
+                $json['currencyLogs'] = $list;
+            }
+            // expenses
+            $list = $this->expenses;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['expenses'] = $relationData;
+            } else {
+                $json['expenses'] = $list;
+            }
+            // incomes
+            $list = $this->incomes;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['incomes'] = $relationData;
+            } else {
+                $json['incomes'] = $list;
+            }
             // projections
             $list = $this->projections;
 
@@ -315,27 +393,15 @@ class Currency extends \app\components\TActiveRecord
                 }
                 $json['projections'] = $relationData;
             } else {
-                $json['Projections'] = $list;
+                $json['projections'] = $list;
             }
         }
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/finance/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/finance/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -348,7 +414,7 @@ class Currency extends \app\components\TActiveRecord
             $model->name = $faker->text(10);
             $model->symbol = $faker->text(10);
             $model->ex_rate = $faker->text(10);
-            $model->state_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
             $model->type_id = 0;
             $model->save();
         }
@@ -359,19 +425,23 @@ class Currency extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->name = isset($item['name']) ? $item['name'] :  $faker->text(10);
-                $model->symbol = isset($item['symbol']) ? $item['symbol'] : $faker->text(10);
-                $model->ex_rate = isset($item['ex_rate']) ? $item['ex_rate'] :$faker->text(10);
-                $model->state_id = self::STATE_ACTIVE;
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                
-                $model->save();
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->name = isset($item['name']) ? $item['name'] : $faker->text(10);
+
+            $model->symbol = isset($item['symbol']) ? $item['symbol'] : $faker->text(10);
+
+            $model->ex_rate = isset($item['ex_rate']) ? $item['ex_rate'] : $faker->text(10);
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
             }
+        }
     }
-    
+
     public static function getByType($type)
     {
         if (is_numeric($type)) {
@@ -412,7 +482,8 @@ class Currency extends \app\components\TActiveRecord
     {
         $all = Currency::getActiveCurrencies();
 
-        foreach ($all as $name) {
+        foreach ($all as $c) {
+            $name = $c->name;
             $url = 'http://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
 
             $response = file_get_contents($url);
@@ -420,26 +491,13 @@ class Currency extends \app\components\TActiveRecord
 
             if (isset($data['USD_' . $name])) {
 
-                $model = Currency::getByName($name);
+                $new_model = new CurrencyLog();
+                $new_model->currency_id = $c->id;
 
-                $new_model = new Currency();
-                $new_model->name = trim($name);
-
-                $new_model->symbol = self::getCurrencySymbol($name);
                 $new_model->ex_rate = $data['USD_' . $name];
                 $new_model->state_id = self::STATE_ACTIVE;
 
-                if ($new_model->save()) {
-
-                    if ($model != null) {
-                        VarDumper::dump($model);
-                        $model->state_id = self::STATE_DELETED;
-                        $model->updateAttributes([
-                            'state_id'
-                        ]);
-                    }
-                }
-                self::log(VarDumper::dumpAsString($new_model->attributes));
+                $new_model->save();
             }
         }
     }
@@ -470,8 +528,8 @@ class Currency extends \app\components\TActiveRecord
             'state_id' => self::STATE_ACTIVE
         ])->all();
 
-        if ($all == null)
-            $all = [
+        if ($all == null) {
+            $list = [
                 'USD',
                 'AUD',
                 'SGD',
@@ -479,6 +537,19 @@ class Currency extends \app\components\TActiveRecord
                 'INR',
                 'GBP'
             ];
+            foreach ($list as $name) {
+                $new_model = new Currency();
+                $new_model->name = trim($name);
+
+                $new_model->symbol = self::getCurrencySymbol($name);
+                $new_model->ex_rate = 1;
+                $new_model->state_id = self::STATE_ACTIVE;
+
+                if ($new_model->save()) {
+                    $all[] = $new_model;
+                }
+            }
+        }
         return $all;
     }
 }
