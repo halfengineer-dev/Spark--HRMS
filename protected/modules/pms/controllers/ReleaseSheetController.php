@@ -107,7 +107,7 @@ class ReleaseSheetController extends TController
     {
         $model = new ReleaseSheet();
         $model->loadDefaultValues();
-        $model->state_id = ReleaseSheet::STATE_ACTIVE;
+        $model->state_id = ReleaseSheet::STATE_RELEASED;
         
       /*  if (is_numeric($id)) {
             $resume = Resume::findOne($id);

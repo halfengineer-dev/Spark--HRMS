@@ -64,7 +64,6 @@ class ProjectController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
                             'ajax',
                             'mass',
                             'calendar',
@@ -102,15 +101,15 @@ class ProjectController extends TController
         ]);
         
         $count = $tasksQuery->count();
+        
         if ($count > 0) {
-            
             foreach ($tasksQuery->each() as $task) {
                 $task->state_id = Task::STATE_CLOSED;
                 $task->save();
             }
-            Yii::app()->user->setFlash('success', $count . '  task(s) have been marked closed successfully!');
+            Yii::app()->session->setFlash('success', $count . '  task(s) have been marked closed successfully!');
         } else {
-            Yii::app()->user->setFlash('info', 'No under-review tasks found for this project!');
+            Yii::$app->session->setFlash('info', 'No under-review tasks found for this project!');
         }
         
         $this->redirect($model->getUrl());
@@ -158,7 +157,6 @@ class ProjectController extends TController
             'projects' => $events
         ]);
     }
-    
 
     /**
      * Lists all Project models.
@@ -187,6 +185,79 @@ class ProjectController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         return $this->render('view', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing Project model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Project();
+        $model->loadDefaultValues();
+        $model->state_id = Project::STATE_NSY;
+        
+        // $model->id = $old->id;
+        
+        $model->title = $old->title;
+        
+        $model->description = $old->description;
+        
+        $model->client_id = $old->client_id;
+        
+        $model->is_public = $old->is_public;
+        
+        $model->is_archived = $old->is_archived;
+        
+        $model->planned_start_date = $old->planned_start_date;
+        
+        $model->planned_end_date = $old->planned_end_date;
+        
+        $model->actual_start_date = $old->actual_start_date;
+        
+        $model->actual_end_date = $old->actual_end_date;
+        
+        $model->conclusion = $old->conclusion;
+        
+        $model->type_id = $old->type_id;
+        // $model->state_id = $old->state_id
+        $model->state_id = $old->state_id;
+        
+        $model->company_id = $old->company_id;
+        
+        $model->progress_id = $old->progress_id;
+        
+        $model->avg_rate = $old->avg_rate;
+        
+        $model->total_time = $old->total_time;
+        
+        $model->lead_id = $old->lead_id;
+        
+        $model->old_project_id = $old->old_project_id;
+        
+        $model->manager_id = $old->manager_id;
+        // $model->created_on = $old->created_on
+        $model->created_on = $old->created_on;
+        // $model->created_by_id = $old->created_by_id
+        $model->created_by_id = $old->created_by_id;
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
             'model' => $model
         ]);
     }
@@ -233,6 +304,7 @@ class ProjectController extends TController
         $model->state_id = Project::STATE_NSY;
         $model->type_id = 1;
         $model->manager_id = Yii::$app->user->id;
+        $model->progress_id = 0;
         $model->planned_start_date = date('Y-m-d');
         $model->planned_end_date = date('Y-m-d', strtotime("+15 day"));
         if (is_numeric($id)) {
@@ -461,6 +533,18 @@ class ProjectController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
+            case 'clone':
+                {
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

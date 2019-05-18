@@ -25,7 +25,6 @@ use yii\widgets\Pjax;
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             [
                 'name' => 'check',
                 'class' => 'yii\grid\CheckboxColumn',
@@ -34,26 +33,15 @@ use yii\widgets\Pjax;
             
             'id',
             'title',
-            /* 'description:html',*/
             [
-                'attribute' => 'client_id',
+                'attribute' => 'manager_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('client_id');
+                    return $data->getRelatedDataLink('manager_id');
                 }
             ],
-            /* 'is_public',*/
-            /* 'is_archived:boolean',*/
-            /* 'planned_start_date:date',*/
-             'planned_end_date:date',
-            /* 'actual_start_date:datetime',*/
-            /* 'actual_end_date:datetime',*/
-            /* 'conclusion:html',*/
-            /* [
-				'attribute' => 'type_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
-				],*/
+            'created_on:datetime',
+            'planned_end_date:date',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -80,19 +68,6 @@ use yii\widgets\Pjax;
                     ]);
                 }
             ],
-            /* 'avg_rate',*/
-            /* 'total_time:datetime',*/
-            /* 'lead_id',*/
-            /* 'old_project_id',*/
-            'created_on:datetime',
-            [
-                'attribute' => 'manager_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('manager_id');
-                }
-            ],
-            
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

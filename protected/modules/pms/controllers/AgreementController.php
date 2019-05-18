@@ -116,6 +116,7 @@ class AgreementController extends TController
         $model = new Agreement();
         $model->loadDefaultValues();
         $model->state_id = Agreement::STATE_ACTIVE;
+        $model->project_id = 3;
         
         if (is_numeric($id)) {
             $user = Client::findOne($id);
