@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use app\base\TPageHeader;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Department */
@@ -18,7 +19,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 				<div
 					class="department-index">
 
-<?=  \app\components\PageHeader::widget(); ?>
+<?=  TPageHeader::widget(); ?>
 
 
   </div>

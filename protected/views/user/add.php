@@ -1,4 +1,5 @@
 <?php
+use app\base\TPageHeader;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
@@ -13,8 +14,9 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 <div class="user-create">
-
-<?=  \app\components\PageHeader::widget(); ?>
+	<div class="panel">
+    	<?=  TPageHeader::widget(); ?>
+    </div>
 </div>
 <div class="wrapper">
 	<div class="content-section clearfix panel">

@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
 </div>
 <?php endif; ?>
 <div class="container">
-	<div class="site-changepassword">
+	<div class=" row login-box ">
 
 
 		<div class="page-head">

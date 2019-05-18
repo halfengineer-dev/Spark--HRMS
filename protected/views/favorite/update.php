@@ -1,6 +1,8 @@
 <?php
 
 
+use app\base\TPageHeader;
+
 /* @var $this yii\web\View */
 /* @var $model app\models\Favorite */
 
@@ -13,7 +15,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 	<div class=" panel ">
 		<div
 			class="favorite-update">
-	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
+	<?=  TPageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>
 

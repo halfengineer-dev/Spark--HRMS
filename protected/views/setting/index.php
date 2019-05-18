@@ -2,6 +2,7 @@
 use yii\helpers\Inflector;
 use yii\helpers\Url;
 use app\models\Setting;
+use app\base\TPageHeader;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Setting */
@@ -20,7 +21,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	<div class="user-index">
 		<div class=" panel ">
 			<div class="setting-index">
-				<?= \app\components\PageHeader::widget(); ?>
+				<?= TPageHeader::widget(); ?>
   			</div>
 		</div>
 		<div class="panel panel-margin">

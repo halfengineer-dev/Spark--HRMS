@@ -2,6 +2,7 @@
 
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\base\TPageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserStatus */
 
@@ -15,7 +16,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="user-status-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  TPageHeader::widget(['model'=>$model]); ?>
 
 
 

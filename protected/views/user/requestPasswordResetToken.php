@@ -27,16 +27,18 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 <?php endif; ?>
 
 <div class="container">
-		<div class="card card-container">
-			<p id="profile-name" class="profile-name-card">Reset Password</p>
-			<br>
-			<p>Please fill out your email. A link to reset password will be sent
-				there.</p>
+		<div class=" row login-box ">
+			<div class="col-sm-6 col-sm-offset-3 text-center">
+				<p id="profile-name" class="profile-name-card">Reset Password</p>
+				<br>
+				<p>Please fill out your email. A link to reset password will be sent
+					there.</p>
             <?php $form = ActiveForm::begin(['id' => 'request-password-reset-form']); ?>
                 <?= $form->field($model, 'email') ?>
                 <div class="form-group">
                     <?= Html::submitButton('Send', ['name'=>'send-button','class' => 'btn btn-primary btn-block btn-signin']) ?>
                 </div>
+			</div>
 		</div>
 	</div>
 </div>

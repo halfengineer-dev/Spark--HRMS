@@ -1,7 +1,6 @@
 <?php
-use app\modules\pms\models\Project;
+use app\base\TPageHeader;
 use yii2fullcalendar\yii2fullcalendar;
-use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
 use yii\web\JsExpression;
 
@@ -27,7 +26,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			<div class=" panel ">
 				<div class="calendar-index">
 
-<?=  \app\components\PageHeader::widget(); ?>
+<?=  TPageHeader::widget(); ?>
 
     <?php
  
