@@ -1,5 +1,7 @@
 <?php
 
+use app\base\TPageHeader;
+
 /* @var $this yii\web\View */
 /* @var $model app\models\Page */
 
@@ -26,7 +28,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 <div class="wrapper">
 	<div class=" panel ">
 		<div class="page-update">
-	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
+	<?=  TPageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>
 

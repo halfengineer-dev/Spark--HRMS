@@ -1,5 +1,7 @@
 <?php
 
+use app\base\TPageHeader;
+
 /* @var $this yii\web\View */
 /* @var $model app\models\Notice */
 
@@ -17,7 +19,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 	<div class="panel">
 
 		<div class="notice-create">
-	<?=  \app\components\PageHeader::widget(); ?>
+	<?=  TPageHeader::widget(); ?>
 </div>
 
 	</div>

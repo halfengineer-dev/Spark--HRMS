@@ -4,6 +4,8 @@
 /* @var $model app\models\Calendar */
 
 /* $this->title = Yii::t('app', 'Add'); */
+use app\base\TPageHeader;
+
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Calendars'),
     'url' => [
@@ -17,7 +19,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 	<div class="panel">
 
 		<div class="calendar-create">
-	<?=  \app\components\PageHeader::widget(); ?>
+	<?=  TPageHeader::widget(); ?>
 </div>
 
 	</div>

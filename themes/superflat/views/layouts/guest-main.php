@@ -1,10 +1,5 @@
 <?php
 use app\assets\AppAsset;
-use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
-use app\modules\blog\models\Post;
-use app\components\gdpr\Gdpr;
 
 AppAsset::register($this);
 ?>
@@ -15,8 +10,6 @@ AppAsset::register($this);
 <head>
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 <?php $this->head()?>
-<script type="text/javascript"
-	src='http://code.jquery.com/jquery-1.11.1.min.js'></script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ProMIS.ONE - Site</title>
@@ -25,7 +18,8 @@ AppAsset::register($this);
 <meta name="author" content="ToXSL Technologies Pvt. Ltd" />
 <!-- Set the viewport width to device width for mobile -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<script type="text/javascript"
+	src='http://code.jquery.com/jquery-1.11.1.min.js'></script>
 
 <!-- Fav and touch icons -->
 
@@ -89,7 +83,9 @@ AppAsset::register($this);
 <link
 	href="<?php echo $this->theme->getUrl('plugins/layerslider/css/layerslider.css')?>"
 	rel="stylesheet" type="text/css">
-
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css"
+	rel="stylesheet" type="text/css">
 
 <!-- Specific CSS -->
 <link href="<?php echo $this->theme->getUrl('css/new/animate.css')?>"
@@ -207,22 +203,78 @@ AppAsset::register($this);
 
 		<!-- Footer Start -->
 		<footer class="footer-2" id="footer">
-			<div class="vd_bg-white clearfix soci-footer">
-				<div class="text-center mgbt-xs-10">
-					<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
-						class="fa fa-facebook fa-fw "></i></a> <a
-						class="btn vd_btn vd_bg-googleplus vd_round-btn btn-sm  mgr-10"><i
-						class="fa fa-google-plus fa-fw"></i></a> <a
-						class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
-						class="fa fa-twitter fa-fw "></i></a>
+			<div class="container">
+				<div class="row">
+					<div class="single-footer-widget col-sm-2">
+						<div class="certified">
+							<img
+								src="https://qsr.com/wp-content/uploads/2013/06/QSR_ribbon-badgeISO9001.png">
+						</div>
+					</div>
+					<div class="single-footer-widget col-sm-10">
+						<div class="logo">
+							<a href="/" class=""> ProMIS.<span>ONE</span>
+
+							</a>
+						</div>
+
+						<p>
+							Meis illum vivendo sit ad, persius epicurei honestatis his no,
+							altera legimusposse inermis sensibus ut vel. Pro ne suas integre.
+							legendos quipersius epicurei honestatis his ad. At est legimus
+							meliore neglegentur, posse inermis sensibus ut vel. Pro ne suas
+							integre. Mei nostrud facilis cu, id nec meis commodo tibique.<a
+								href="#"> Read more..</a>
+						</p>
+						<div class=" clearfix soci-footer">
+							<div class=" mgbt-xs-10">
+								<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
+									class="fa fa-facebook fa-fw "></i></a> <a
+									class="btn vd_btn bg_utube vd_round-btn btn-sm  mgr-10"><i
+									class="fa fa-youtube fa-fw"></i></a> <a
+									class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
+									class="fa fa-twitter fa-fw "></i></a>
+							</div>
+						</div>
+					</div>
 				</div>
+				<br><br>
+				<div class="row">
+					<div class="single-footer-widget col-sm-6">
+						<h3>Subscribe to our newsletter</h3>
+						<p>You can trust us. we only send offers, not a single spam.</p>
+					</div>
+					<div class="single-footer-widget col-sm-6">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="d-flex">
+									<input class="form-control" name="EMAIL"
+										placeholder="Email address" type="email">
+									<button class="genric-btn btn">Subscribe</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<br>
 			</div>
-			<div class="vd_bottom vd_bg-dark-green">
+			<div class="vd_bottom">
 				<div class="container">
 					<div class="row">
-						<div class=" col-xs-12">
-							<div class="copyright text-center">Copyright &copy;2015 ToXSL
-								Technologies. All Rights Reserved</div>
+						<div class=" col-xs-5">
+							<div class="copyright text-left">&copy;2015 ji Web Technologies
+								LLP. All Rights Reserved</div>
+						</div>
+						<div class="col-sm-7 text-right">
+
+							<ul class="inlinelist">
+								<li><a href="">About Us</a></li>
+								<li><a href="">Pricing</a></li>
+								<li><a href="">Privacy & Policy</a></li>
+								<li><a href="">Terms & Conditions</a></li>
+								<li><a href="">Contact Us</a></li>
+							</ul>
+
 						</div>
 					</div>
 					<!-- row -->
@@ -295,7 +347,30 @@ AppAsset::register($this);
 		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.kreaturamedia.jquery.js')?>"
 		type="text/javascript"></script>
 
-<script type="text/javascript">
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"
+		type="text/javascript"></script>
+	<script type="text/javascript">
+$(document).ready(function() {
+
+	$('a.btn-gallery').on('click', function(event) {
+		event.preventDefault();
+		
+		var gallery = $(this).attr('href');
+    
+		$(gallery).magnificPopup({
+      delegate: 'a',
+			type:'image',
+			gallery: {
+				enabled: true
+			}
+		}).magnificPopup('open');
+	});
+	
+});
+</script>
+
+	<script type="text/javascript">
 $(document).ready(function() {
 	
 	"use strict";
@@ -434,38 +509,7 @@ $(document).ready(function() {
 			});																			
 		
 		}, 	{ offset: 600	});
-		
-		$(".vd_gallery").waypoint(function () {
-			$(".vd_gallery .gallery-1").queue(function () {
-				$('.vd_gallery .gallery-1').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-2").delay(200).queue(function () {
-				$('.vd_gallery .gallery-2').addClass("animated fadeInUp");				
-			});				
-			$(".vd_gallery .gallery-3").delay(400).queue(function () {
-				$('.vd_gallery .gallery-3').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-4").delay(600).queue(function () {
-				$('.vd_gallery .gallery-4').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-5").delay(800).queue(function () {
-				$('.vd_gallery .gallery-5').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-6").delay(1000).queue(function () {
-				$('.vd_gallery .gallery-6').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-7").delay(1200).queue(function () {
-				$('.vd_gallery .gallery-7').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-8").delay(1400).queue(function () {
-				$('.vd_gallery .gallery-8').addClass("animated fadeInUp");				
-			});	
-			$(".vd_gallery .gallery-9").delay(1600).queue(function () {
-				$('.vd_gallery .gallery-9').addClass("animated fadeInUp");				
-			});	
-																																							
-		
-		}, 	{ offset: 600	});				
+			
 		
 		
 		//Create a function that will be passed a slide number and then will scroll to that slide using jquerys animate. The Jquery
@@ -498,14 +542,14 @@ $(document).ready(function() {
 		});		
 });
 </script>
-<!-- Specific Page Scripts END -->
+	<!-- Specific Page Scripts END -->
 
 
 
 
-<!-- Google Analytics: Change UA-XXXXX-X to be your site's ID. Go to http://www.google.com/analytics/ for more information. -->
+	<!-- Google Analytics: Change UA-XXXXX-X to be your site's ID. Go to http://www.google.com/analytics/ for more information. -->
 
-<script>
+	<script>
     var _gaq = _gaq || [];
     _gaq.push(['_setAccount', 'UA-43329142-3']);
     _gaq.push(['_trackPageview']);
@@ -517,25 +561,6 @@ $(document).ready(function() {
     })();
 </script>
 
-
-
-<script type="text/javascript">
-$(function(){
-  $('#portfolio').magnificPopup({
-    delegate: 'a',
-    type: 'image',
-    image: {
-      cursor: null,
-      titleSrc: 'title'
-    },
-    gallery: {
-      enabled: true,
-      preload: [0,1], // Will preload 0 - before current, and 1 after the current image
-      navigateByImgClick: true
-		}
-  });
-});
-</script>
 
 
 

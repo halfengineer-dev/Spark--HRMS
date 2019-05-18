@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Html;
+use app\base\TPageHeader;
 
 
 /* @var $this yii\web\View */
@@ -16,7 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 		<div
 			class="setting-create">
-	<?=  \app\components\PageHeader::widget(); ?>
+	<?=  TPageHeader::widget(); ?>
 </div>
 
 	</div>

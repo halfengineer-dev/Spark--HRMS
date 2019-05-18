@@ -52,11 +52,11 @@ $(document).ready(function(){
 				        var x = $(this).closest('.sm-sub');
 				        x.find('ul').show()
 			    	});
-				 $( ".sidebar-collapsed .sm-sub > a" ).mouseout(function() {
-					  var s = $('#sidebar').css('width'); //This is to get the screen size. If it's 64px it's a mid screen size otherwise large/small screen.
-				        var x = $(this).closest('.sm-sub');
-				        x.find('ul').hide()
-			    	});
+//				 $( ".sidebar-collapsed .sm-sub > a" ).mouseout(function() {
+//					  var s = $('#sidebar').css('width'); //This is to get the screen size. If it's 64px it's a mid screen size otherwise large/small screen.
+//				        var x = $(this).closest('.sm-sub');
+//				        x.find('ul').hide()
+//			    	});
 				$.ajax({
 					url : base_url + "user/theme-param",
 				})

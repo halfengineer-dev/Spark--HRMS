@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\Setting;
+use app\base\TPageHeader;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Setting */
@@ -11,7 +12,7 @@ use app\models\Setting;
 	<div class="user-index">
 		<div class=" panel ">
 			<div class="setting-index">
-				<?= \app\components\PageHeader::widget(); ?>
+				<?= TPageHeader::widget(); ?>
   			</div>
 		</div>
 		<div class="panel panel-margin">

@@ -1,6 +1,7 @@
 <?php
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\base\TPageHeader;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Calendar */
@@ -19,9 +20,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="calendar-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
+			<?php echo  TPageHeader::widget(['model'=>$model]); ?>
 
 		</div>
 	</div>

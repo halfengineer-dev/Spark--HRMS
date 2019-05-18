@@ -1,4 +1,5 @@
 <?php
+use app\base\TPageHeader;
 use app\models\User;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
@@ -20,7 +21,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="panel">
 <?php
 
-echo \app\base\TBasePageHeader::widget([
+echo TPageHeader::widget([
     'model' => $model
 ]);
 ?>
@@ -31,31 +32,34 @@ echo \app\base\TBasePageHeader::widget([
 
 		<div class="panel panel-body widget light-widget ">
 			<div class="user-view panel-body">
-			<div class="row">
-			
-			  <div class="col-md-2">
+				<div class="row">
+
+					<div class="col-md-2">
 		
-			<?php if(!empty($model->profile_file)) {
-			    ?>
+			<?php
+
+if (! empty($model->profile_file)) {
+    ?>
 				<?php
-        echo Html::img($model->getImageUrl(), [
-            'class' => 'img-responsive',
-            'alt' => $model,
-            'width'=>'200','height'=>'200'
-        ])?><br /> <br />
-				<p>
+    echo Html::img($model->getImageUrl(), [
+        'class' => 'img-responsive',
+        'alt' => $model,
+        'width' => '200',
+        'height' => '200'
+    ])?><br /> <br />
+						<p>
         			<?=Html::a('Download image ', $model->imageUrl, ['class' => 'btn btn-success'])?>
    			 	</p>
    			 	
    			 	<?php }?>
    			 	</div>
-<div class="col-md-10">	 
+					<div class="col-md-10">	 
 
     <?php
-
+    
     echo \app\components\TDetailView::widget([
         'model' => $model,
-
+        
         'options' => [
             'class' => 'table table-bordered'
         ],
@@ -115,7 +119,7 @@ echo \app\base\TBasePageHeader::widget([
         ]
     ])?>
 					<?php
-
+    
     echo UserAction::widget([
         'model' => $model,
         'attribute' => 'state_id',
@@ -127,10 +131,10 @@ echo \app\base\TBasePageHeader::widget([
 
 
 
-		</div>
+				</div>
 
-		<div class=" panel ">
-			<div class=" panel-body ">
+				<div class=" panel ">
+					<div class=" panel-body ">
 <?php
 $this->context->startPanel();
 
@@ -145,12 +149,14 @@ $this->context->addPanel('Comments', 'comments', 'Comment', $model);
 $this->context->endPanel();
 ?>
 </div>
-		</div>
-		<div class=" panel ">
-			<div class=" panel-body ">
+				</div>
+				<div class=" panel ">
+					<div class=" panel-body ">
 				<?php echo  \app\modules\comment\widgets\CommentsWidget::widget(['model'=>$model]); ?>
 
 		</div>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>

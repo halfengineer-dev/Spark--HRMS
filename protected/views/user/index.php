@@ -1,5 +1,7 @@
 <?php
 
+use app\base\TPageHeader;
+
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\User */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -17,7 +19,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 <div class="user-index">
 <div class="panel">
-<?=  \app\components\PageHeader::widget(); ?>
+<?=  TPageHeader::widget(); ?>
 </div>
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
     

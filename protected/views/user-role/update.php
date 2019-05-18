@@ -1,6 +1,8 @@
 <?php
 
 
+use app\base\TPageHeader;
+
 /* @var $this yii\web\View */
 /* @var $model app\models\UserRole */
 
@@ -12,7 +14,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 	<div class=" panel ">
 		<div
 			class="user-role-update">
-	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
+	<?=  TPageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>
 

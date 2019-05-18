@@ -11,7 +11,7 @@ use Yii;
 use yii\helpers\Inflector;
 use app\components\TBaseWidget;
 
-class TBasePageHeader extends TBaseWidget
+class TPageHeader extends TBaseWidget
 {
 
     public $title;
