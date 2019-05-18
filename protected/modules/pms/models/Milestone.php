@@ -135,7 +135,8 @@ class Milestone extends \app\components\TActiveRecord
                 [
                     'title',
                     'project_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'description'
                 ],
                 'required'
             ],
@@ -164,6 +165,14 @@ class Milestone extends \app\components\TActiveRecord
                     'created_on'
                 ],
                 'safe'
+            ],
+            [
+                [
+                    'planned_end_date'
+                ],
+                'compare',
+                'compareAttribute' => 'planned_start_date',
+                'operator' => '>='
             ],
             [
                 [

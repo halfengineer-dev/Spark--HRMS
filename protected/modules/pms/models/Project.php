@@ -50,15 +50,14 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
+use app\models\UserRole;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
-use yii\db\ActiveQuery;
-use phpDocumentor\Reflection\DocBlock\Tags\Var_;
-use yii\helpers\VarDumper;
 
 class Project extends \app\components\TActiveRecord
 {
@@ -122,7 +121,9 @@ class Project extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return ArrayHelper::Map(User::findActive()->andWhere([
+            'role_id' => UserRole::findByRank('1000')->id
+        ])->all(), 'id', 'full_name');
     }
 
     public static function getStateOptions()
@@ -283,6 +284,14 @@ class Project extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 255
+            ],
+            [
+                [
+                    'planned_end_date'
+                ],
+                'compare',
+                'compareAttribute' => 'planned_start_date',
+                'operator' => '>='
             ],
             [
                 [
@@ -610,14 +619,14 @@ class Project extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        
         $relations['Files'] = [
             'files',
             'File',
             'id',
             'project_id'
         ];
-
+        
         $relations['Agreements'] = [
             'agreements',
             'Agreement',
@@ -710,7 +719,7 @@ class Project extends \app\components\TActiveRecord
             'User',
             'id'
         ];
-
+        
         $relations['manager_id'] = [
             'manager',
             'User',
@@ -792,7 +801,7 @@ class Project extends \app\components\TActiveRecord
         if ($with_relations) {
             // agreements
             $list = $this->agreements;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -804,7 +813,7 @@ class Project extends \app\components\TActiveRecord
             }
             // clientFeedbacks
             $list = $this->clientFeedbacks;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -816,7 +825,7 @@ class Project extends \app\components\TActiveRecord
             }
             // clientStatuses
             $list = $this->clientStatuses;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -828,7 +837,7 @@ class Project extends \app\components\TActiveRecord
             }
             // invoices
             $list = $this->invoices;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -840,7 +849,7 @@ class Project extends \app\components\TActiveRecord
             }
             // milestones
             $list = $this->milestones;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -852,7 +861,7 @@ class Project extends \app\components\TActiveRecord
             }
             // client
             $list = $this->client;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -864,7 +873,7 @@ class Project extends \app\components\TActiveRecord
             }
             // company
             $list = $this->company;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -876,7 +885,7 @@ class Project extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -888,7 +897,7 @@ class Project extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -900,7 +909,7 @@ class Project extends \app\components\TActiveRecord
             }
             // projectPlatforms
             $list = $this->projectPlatforms;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -912,7 +921,7 @@ class Project extends \app\components\TActiveRecord
             }
             // projectStatuses
             $list = $this->projectStatuses;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -924,7 +933,7 @@ class Project extends \app\components\TActiveRecord
             }
             // releaseSheetItems
             $list = $this->releaseSheetItems;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -936,7 +945,7 @@ class Project extends \app\components\TActiveRecord
             }
             // skillProjects
             $list = $this->skillProjects;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -948,7 +957,7 @@ class Project extends \app\components\TActiveRecord
             }
             // tasks
             $list = $this->tasks;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -960,7 +969,7 @@ class Project extends \app\components\TActiveRecord
             }
             // teams
             $list = $this->teams;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -984,14 +993,14 @@ class Project extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NSY:
                     if (! $this->isAllowed())
                         return false;
-
+                    
                     break;
                 case self::STATE_MAINTANCE:
                     $this->actual_end_date = date('Y-m-d H:i:s');
@@ -1003,7 +1012,7 @@ class Project extends \app\components\TActiveRecord
                     $this->actual_end_date = date('Y-m-d H:i:s');
                     if (! $this->isAllowed())
                         return false;
-
+                    
                     else if (! isset($this->conclusion))
                         Yii::$app->response->redirect([
                             '/project/view',
@@ -1016,7 +1025,7 @@ class Project extends \app\components\TActiveRecord
                     break;
             }
         }
-
+        
         return parent::beforeSave($insert);
     }
 
@@ -1024,7 +1033,7 @@ class Project extends \app\components\TActiveRecord
     {
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         $old_manager_id = isset($this->oldAttributes['manager_id']) ? $this->oldAttributes['manager_id'] : $this->manager_id;
-
+        
         if ($old_state != $this->state_id) {
             $subject = $this->getSubject();
             $content = $this->getContent($old_state);
@@ -1032,18 +1041,18 @@ class Project extends \app\components\TActiveRecord
                 case self::STATE_CLOSED:
                     $this->taskClose();
                     break;
-
+                
                 case self::STATE_MAINTANCE:
                     break;
-
+                
                 case self::STATE_HOLD:
                     $this->getProgressTasks();
                     break;
-
+                
                 case self::STATE_FAILED:
                     $this->taskClose();
                     break;
-
+                
                 case self::STATE_PLAN:
                 case self::STATE_DEV:
                 default:
@@ -1052,7 +1061,7 @@ class Project extends \app\components\TActiveRecord
             $this->sendMailToTeam($subject, $content);
             $this->updateFeeds($subject);
         }
-
+        
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -1103,7 +1112,7 @@ class Project extends \app\components\TActiveRecord
         $total = Milestone::find()->where([
             'project_id' => $this->id
         ])->count();
-
+        
         $completed = Milestone::find()->where([
             'project_id' => $this->id
         ])
@@ -1123,12 +1132,12 @@ class Project extends \app\components\TActiveRecord
         $per = 0;
         $paid_amount = $this->getPaidInvoices();
         $total_hr = $this->getTotalTime();
-
+        
         if ($total_hr == 0) {
             $total_hr = 1;
         }
         $per = ($paid_amount / $total_hr) * 10;
-
+        
         return round($per);
     }
 
@@ -1224,7 +1233,7 @@ class Project extends \app\components\TActiveRecord
                 }
             }
         }
-
+        
         if ($this->hasAttribute('id')) {
             $this->updateFeeds($msg);
         }
@@ -1257,23 +1266,23 @@ class Project extends \app\components\TActiveRecord
         $managers = array_keys(self::getManagerOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            
             $model->title = $faker->text(10);
             $model->description = $faker->text;
-
+            
             $model->client_id = $clients[rand(0, count($clients) - 1)];
-
+            
             $model->type_id = $types[rand(0, count($types) - 1)];
-
+            
             $model->is_public = 1;
             $model->is_archived = 1;
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->conclusion = $faker->text;
-
+            
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->company_id = $companies[rand(0, count($companies) - 1)];
-
+            
             $model->progress_id = 1;
             $model->avg_rate = $faker->text(10);
             $model->total_time = $faker->timezone;
@@ -1281,7 +1290,7 @@ class Project extends \app\components\TActiveRecord
             $model->old_project_id = 1;
             $model->manager_id = $managers[rand(0, count($managers) - 1)];
             $model->created_by_id = User::getCurrentUser();
-
+            
             $model->save();
         }
     }
@@ -1293,60 +1302,59 @@ class Project extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-
+            
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-
+            
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
-
+            
             $model->client_id = isset($item['client_id']) ? $item['client_id'] : 1;
-
+            
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
-
+            
             $model->is_public = isset($item['is_public']) ? $item['is_public'] : 1;
-
+            
             $model->is_archived = isset($item['is_archived']) ? $item['is_archived'] : 1;
-
+            
             $model->planned_start_date = isset($item['planned_start_date']) ? $item['planned_start_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-
+            
             $model->planned_end_date = isset($item['planned_end_date']) ? $item['planned_end_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-
+            
             $model->conclusion = isset($item['conclusion']) ? $item['conclusion'] : $faker->text;
             $model->state_id = self::STATE_ACTIVE;
-
+            
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
-
+            
             $model->progress_id = isset($item['progress_id']) ? $item['progress_id'] : 1;
-
+            
             $model->avg_rate = isset($item['avg_rate']) ? $item['avg_rate'] : $faker->text(10);
-
+            
             $model->total_time = isset($item['total_time']) ? $item['total_time'] : $faker->timezone;
-
+            
             $model->lead_id = isset($item['lead_id']) ? $item['lead_id'] : 1;
-
+            
             $model->old_project_id = isset($item['old_project_id']) ? $item['old_project_id'] : 1;
-
+            
             $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
             $model->save();
         }
     }
 
-
     public function handleReply(Email $email)
     {
         $email = Email::cleanEmailAddress($email->from);
-
+        
         $client = Client::findByEmail($email);
-
+        
         if ($client != null) {
-
+            
             $feedback = new ClientFeedback();
             $feedback->project_id = $this->id;
-
+            
             $feedback->created_by_id = User::getCurrentUser();
             $feedback->content = $email->subject;
-
+            
             if ($feedback->save()) {
-
+                
                 File::add($feedback, $email->getFiles()->all());
             }
             $feedback->save();

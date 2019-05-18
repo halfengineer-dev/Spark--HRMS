@@ -115,7 +115,7 @@ class ReleaseSheetItemController extends TController
     {
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
-        $model->state_id = ReleaseSheetItem::STATE_ACTIVE;
+        $model->state_id = ReleaseSheetItem::STATE_RELEASED;
         
         if (is_numeric($id)) {
             $project = Project::findOne($id);

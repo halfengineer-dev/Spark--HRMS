@@ -1,12 +1,12 @@
 <?php
-use yii\web\JsExpression;
-use yii2fullcalendar\yii2fullcalendar;
-use yii\helpers\Url;
-use yii2fullcalendar\models\Event;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
+use yii2fullcalendar\yii2fullcalendar;
+use yii2fullcalendar\models\Event;
+use yii\helpers\Url;
+use yii\web\JsExpression;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -51,8 +51,8 @@ $query = ReleaseSheetItem::find()->where([
     'in',
     'state_id',
     [
-        ReleaseSheetItem::STATE_ACTIVE,
-        ReleaseSheetItem::STATE_INACTIVE
+        ReleaseSheetItem::STATE_RELEASED,
+        ReleaseSheetItem::STATE_PENDING
     ]
 ]);
 foreach ($query->each() as $model) {

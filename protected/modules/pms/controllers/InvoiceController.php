@@ -103,24 +103,13 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        $output = $this->preview($id);
+        $output = $this->renderPartial('template', [
+            'model' => $model
+        ]);
         return $this->render('view', [
             'model' => $model,
             'output' => $output
         ]);
-    }
-
-    public function preview($id)
-    {
-        $model = $this->findModel($id);
-        $project = $model->project;
-        
-        $data = array(
-            'model' => $model
-        );
-        $output = $this->renderPartial('template', $data);
-        
-        return $output;
     }
 
     /**

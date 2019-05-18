@@ -39,8 +39,8 @@ body {
 								<b><?= $model->getRelatedDataLink('client_id')?></b>
 							</p>
 							<?php
-                             $client = $model->client;
-                             ?>
+    $client = $model->client;
+    ?>
 							<?=$client->address?><br>
 							Phone: <?=$client->phone?>
 							
@@ -127,7 +127,8 @@ body {
 
 					<tr align="center" style="clear: both; width: 100%;">
 						<td colspan="4" style="border-top: 1px solid #e6e6e6;"><p
-								style="margin-top: 40px;">This is a computer-generated document. No signature is required.</p></td>
+								style="margin-top: 40px;">This is a computer-generated document.
+								No signature is required.</p></td>
 					</tr>
 				</table>
 	
