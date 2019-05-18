@@ -4,7 +4,7 @@ use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Currency */
 
-/*$this->title =  $model->label() .' : ' . $model->name; */
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Finances'), 'url' => ['/finance']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Currencies'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
@@ -32,10 +32,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             'name',
             'symbol',
             'ex_rate',
-            [
+            /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),],*/
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
@@ -67,6 +67,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
+	$this->context->addPanel('BankSummaries', 'bankSummaries', 'BankSummary',$model /*,null,true*/);
+	$this->context->addPanel('CurrencyLogs', 'currencyLogs', 'CurrencyLog',$model /*,null,true*/);
+	$this->context->addPanel('Expenses', 'expenses', 'Expense',$model /*,null,true*/);
+	$this->context->addPanel('Incomes', 'incomes', 'Income',$model /*,null,true*/);
 	$this->context->addPanel('Projections', 'projections', 'Projection',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 

@@ -68,7 +68,7 @@ class ClearController extends Controller
         self::log('Assets cleaned');
     }
 
-    public function actionDb()
+    public function actionDb($dontSkip = 0)
     {
         if (YII_ENV == 'prod')
             return;
@@ -83,7 +83,7 @@ class ClearController extends Controller
             ->execute();
             
             foreach (\Yii::$app->db->schema->tableNames as $table) {
-                if (in_array($table, $skip_tables)) {
+                if (!$dontSkip  && in_array($table, $skip_tables)) {
                     continue;
                 }
                 self::log("Cleaning " . $table);

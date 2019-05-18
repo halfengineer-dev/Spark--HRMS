@@ -2,20 +2,17 @@
 
 class AcceptanceCest
 {
-    
-    
+
     public $id;
-    
+
     protected $data = [];
-    
+
     public function _data()
     {
         $this->data['full_name'] = \Helper::faker()->name;
         $this->data['email'] = \Helper::faker()->email;
-        
-        $password->data['password'] = \Helper::faker()->password;
-        
-        
+
+        $this->data['password'] = \Helper::faker()->password;
     }
 
     public function _before(AcceptanceTester $I)
@@ -28,7 +25,7 @@ class AcceptanceCest
     {
         $I->amOnPage('/user/add-admin');
         try {
-            
+
             $I->seeElement('#form-signup');
             $I->amGoingTo('submit sign up form for admin user');
             $this->name = 'admin';
@@ -44,59 +41,64 @@ class AcceptanceCest
             $I->dontSeeElement('#form-signup');
         } catch (Exception $e) {}
     }
+
     /**
      *
      * @group guest
      */
-    public function SignUpFormWorks(AcceptanceTester $I) {
-        $I->amOnPage ( '/user/signup' );
-        $I->seeElement ( '#form-signup' );
+    public function SignUpFormWorks(AcceptanceTester $I)
+    {
+        $I->amOnPage('/user/signup');
+        $I->seeElement('#form-signup');
         $I->canSeeResponseCodeIs(200);
     }
-    
+
     /**
      *
      * @group guest
      */
-    public function SignUpFormCanBeSubmittedEmpty(AcceptanceTester $I) {
-        $I->amOnPage ( '/user/signup' );
-        $I->seeElement ( '#form-signup' );
-        $I->amGoingTo ( 'submit sign up form without credentials' );
-        $I->click ( '//*[@id="form-signup"]/button' );
+    public function SignUpFormCanBeSubmittedEmpty(AcceptanceTester $I)
+    {
+        $I->amOnPage('/user/signup');
+        $I->seeElement('#form-signup');
+        $I->amGoingTo('submit sign up form without credentials');
+        $I->click('//*[@id="form-signup"]/button');
         $I->canSeeResponseCodeIs(200);
-        $I->expectTo ( 'see validations errors' );
-        $req = $I->grabMultiple ( '.required' );
-        $count = count ( $req );
-        $I->seeNumberOfElements ( '.has-error', $count );
-    } 
+        $I->expectTo('see validations errors');
+        $req = $I->grabMultiple('.required');
+        $count = count($req);
+        $I->seeNumberOfElements('.has-error', $count);
+    }
+
     /**
      *
      * @group guest
      */
-    public function SignUpFormWithRightCredentials(AcceptanceTester $I) {
+    public function SignUpFormWithRightCredentials(AcceptanceTester $I)
+    {
         $password = \Helper::faker()->password;
-        
-        $I->amOnPage ( '/user/signup' );
-        $I->seeElement ( '#form-signup' );
-        $I->amGoingTo ( 'submit sign up form for  user' );
+
+        $I->amOnPage('/user/signup');
+        $I->seeElement('#form-signup');
+        $I->amGoingTo('submit sign up form for  user');
         $I->fillField('User[full_name]', \Helper::faker()->name);
         $I->fillField('User[email]', \Helper::faker()->email);
         $I->fillField('User[password]', $password);
         $I->fillField('User[confirm_password]', $password);
-        $I->click ( '//*[@id="form-signup"]/button' );
+        $I->click('//*[@id="form-signup"]/button');
         $I->canSeeResponseCodeIs(200);
-       
     }
+
     /**
      *
      * @group guest
      */
-    
     public function LoginFormWorks(AcceptanceTester $I)
     {
         $I->amOnPage('/user/login');
         $I->seeElement('#login-form');
     }
+
     /**
      *
      * @group guest
