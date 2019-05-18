@@ -5,9 +5,9 @@
  */
 namespace app\modules\pms\controllers;
 
-use Mpdf\Mpdf;
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\TPdfWriter;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\pms\models\Client;
@@ -195,9 +195,11 @@ class InvoiceController extends TController
             'model' => $model
         ]);
     }
+
     /**
      * Clone an existing Invoice model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -209,51 +211,50 @@ class InvoiceController extends TController
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_DRAFT;
         
+        // $model->id = $old->id;
         
-        //$model->id  = $old->id;
+        $model->amount = $old->amount;
         
-        $model->amount  = $old->amount;
+        $model->currency_type_id = $old->currency_type_id;
         
-        $model->currency_type_id  = $old->currency_type_id;
+        $model->gst = $old->gst;
         
-        $model->gst  = $old->gst;
+        $model->invoiced_on = $old->invoiced_on;
         
-        $model->invoiced_on  = $old->invoiced_on;
+        $model->paid_on = $old->paid_on;
         
-        $model->paid_on  = $old->paid_on;
+        $model->type_id = $old->type_id;
+        // $model->state_id = $old->state_id
+        $model->state_id = $old->state_id;
         
-        $model->type_id  = $old->type_id;
-        //$model->state_id  = $old->state_id
-        $model->state_id  = $old->state_id;
+        $model->description = $old->description;
         
-        $model->description  = $old->description;
+        $model->project_id = $old->project_id;
         
-        $model->project_id  = $old->project_id;
+        $model->milestone_id = $old->milestone_id;
         
-        $model->milestone_id  = $old->milestone_id;
+        $model->client_id = $old->client_id;
         
-        $model->client_id  = $old->client_id;
+        $model->company_id = $old->company_id;
+        // $model->created_on = $old->created_on
+        $model->created_on = $old->created_on;
+        // $model->created_by_id = $old->created_by_id
+        $model->created_by_id = $old->created_by_id;
         
-        $model->company_id  = $old->company_id;
-        //$model->created_on  = $old->created_on
-        $model->created_on  = $old->created_on;
-        //$model->created_by_id  = $old->created_by_id
-        $model->created_by_id  = $old->created_by_id;
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
+
     /**
      * Deletes an existing Invoice model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -294,13 +295,13 @@ class InvoiceController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         
-        $mpdf = new Mpdf();
+        $mpdf = new TPdfWriter();
         
         $a = $mpdf->WriteHTML($this->renderPartial('template', [
             'model' => $model
         ]));
         $fileName = 'Export-' . time() . '.pdf';
-        $mpdf->Output($fileName, 'D');
+        $mpdf->Output();
         
         return $this->render('view', [
             'model' => $model,
