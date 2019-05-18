@@ -49,7 +49,7 @@ class MilestoneController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -111,7 +111,7 @@ class MilestoneController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id)
+    public function actionAdd($id)
     {
         $model = new Milestone();
         $model->loadDefaultValues();
@@ -162,6 +162,53 @@ class MilestoneController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing Milestone model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Milestone();
+        $model->loadDefaultValues();
+        $model->state_id = Milestone::STATE_NSY;
+        
+        $model->title = $old->title;
+        
+        $model->project_id = $old->project_id;
+        
+        $model->description = $old->description;
+        
+        $model->planned_start_date = $old->planned_start_date;
+        
+        $model->planned_end_date = $old->planned_end_date;
+        
+        $model->actual_start_date = $old->actual_start_date;
+        
+        $model->actual_end_date = $old->actual_end_date;
+        
+        $model->currency_type = $old->currency_type;
+        
+        $model->amount = $old->amount;
         
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -278,6 +325,17 @@ class MilestoneController extends TController
                     ];
                 }
                 break;
+            case 'clone':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                    ];
+                }
+                break;
             case 'update':
                 {
                     $this->menu['add'] = [
@@ -311,26 +369,24 @@ class MilestoneController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
+                     
+                        $this->menu['clone'] =[
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
                                 'id' => $model->id
                             ]
-                            // 'visible' => User::isAdmin ()
-                        );
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
                         ];
                     }
                 }

@@ -296,9 +296,10 @@ class Team extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public function sendMail($sub, $content, $model = null, $view = null)
     {
-        if (!is_null($view)) {
+        if (! is_null($view)) {
             $html = \Yii::$app->mailer->render($view, [
                 'model' => ($model === null) ? $this->project : $model,
                 'content' => $content
@@ -309,6 +310,7 @@ class Team extends \app\components\TActiveRecord
                 'content' => $content
             ]);
         }
+        
         EmailQueue::add([
             'model' => $this->project,
             'to' => $this->user->email,

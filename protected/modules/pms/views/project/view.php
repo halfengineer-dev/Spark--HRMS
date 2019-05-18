@@ -62,7 +62,6 @@ $this->context->addPanel('Platforms', 'projectPlatforms', 'ProjectPlatform', $mo
 $this->context->addPanel('Statuses', 'projectStatuses', 'ProjectStatus', $model, null, true);
 $this->context->addPanel('ReleaseSheets', 'releaseSheetItems', 'ReleaseSheetItem', $model, null, true);
 $this->context->addPanel('Skills', 'skillProjects', 'SkillProject', $model, null, true);
-
 $this->context->endPanel();
 ?>
 				</div>
