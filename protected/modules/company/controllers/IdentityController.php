@@ -6,6 +6,7 @@
 namespace app\modules\company\controllers;
 
 use Yii;
+use app\modules\company\models\Company;
 use app\modules\company\models\Identity;
 use app\modules\company\models\search\Identity as IdentitySearch;
 use app\components\TController;

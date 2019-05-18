@@ -7,6 +7,7 @@ namespace app\modules\company\controllers;
 
 use Yii;
 use app\modules\company\models\Bank;
+use app\modules\company\models\Company;
 use app\modules\company\models\search\Bank as BankSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
