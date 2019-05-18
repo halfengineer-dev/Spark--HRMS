@@ -45,4 +45,9 @@ If you are using Yii 2 base as part of your project there are some important poi
 
 > NOTE: Refer the [Coding Guidelines](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/coding-guidelines.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
 
+### To Run TestCase
+
+> Run this command     ./vendor/bin/codecept run -g guest -v
+
+
 
