@@ -17,7 +17,6 @@ use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use yii\helpers\HtmlPurifier;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -53,10 +52,9 @@ class InvoiceController extends TController
                             'view',
                             'update',
                             'clone',
-                            // 'delete',
                             'ajax',
                             'mass',
-                            'print'
+                            'export-pdf'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -105,14 +103,14 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        $output = $this->Preview($id, true);
+        $output = $this->preview($id);
         return $this->render('view', [
             'model' => $model,
             'output' => $output
         ]);
     }
 
-    public function Preview($id = null, $ret = false)
+    public function preview($id)
     {
         $model = $this->findModel($id);
         $project = $model->project;
@@ -120,10 +118,9 @@ class InvoiceController extends TController
         $data = array(
             'model' => $model
         );
-        $output = $this->renderPartial('template', $data, true);
+        $output = $this->renderPartial('template', $data);
         
-        if ($ret)
-            return $output;
+        return $output;
     }
 
     /**
@@ -211,8 +208,6 @@ class InvoiceController extends TController
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_DRAFT;
         
-        // $model->id = $old->id;
-        
         $model->amount = $old->amount;
         
         $model->currency_type_id = $old->currency_type_id;
@@ -224,7 +219,6 @@ class InvoiceController extends TController
         $model->paid_on = $old->paid_on;
         
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
         $model->state_id = $old->state_id;
         
         $model->description = $old->description;
@@ -236,10 +230,8 @@ class InvoiceController extends TController
         $model->client_id = $old->client_id;
         
         $model->company_id = $old->company_id;
-        // $model->created_on = $old->created_on
-        $model->created_on = $old->created_on;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
+        // $model->created_on = $old->created_on;
+        // $model->created_by_id = $old->created_by_id;
         
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -280,33 +272,15 @@ class InvoiceController extends TController
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
-        
-        $content = HtmlPurifier::process($model);
-        
-        $mpdf = new \Mpdf\Mpdf([
-            'tempDir' => Yii::getAlias("@runtime")
-        ]);
-        $mpdf->WriteHTML($content);
-        $mpdf->Output($model . '.pdf', 'D');
-    }
-
-    public function actionPrint($id)
-    {
-        $model = $this->findModel($id);
         $this->updateMenuItems($model);
         
         $mpdf = new TPdfWriter();
         
-        $a = $mpdf->WriteHTML($this->renderPartial('template', [
+        $mpdf->WriteHTML($this->renderPartial('template', [
             'model' => $model
         ]));
         $fileName = 'Export-' . time() . '.pdf';
-        $mpdf->Output();
-        
-        return $this->render('view', [
-            'model' => $model,
-            'id' => $model->id
-        ]);
+        $mpdf->Output($model . '.pdf', 'D');
     }
 
     /**
@@ -364,7 +338,6 @@ class InvoiceController extends TController
                         'url' => [
                             'index'
                         ]
-                        // 'visible' => User::isAdmin ()
                     ];
                 }
                 break;
@@ -376,7 +349,6 @@ class InvoiceController extends TController
                         'url' => [
                             'add'
                         ]
-                        // 'visible' => User::isAdmin ()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
@@ -396,7 +368,6 @@ class InvoiceController extends TController
                         'url' => [
                             'add'
                         ]
-                        // 'visible' => User::isAdmin ()
                     ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
@@ -404,7 +375,6 @@ class InvoiceController extends TController
                         'url' => [
                             'index'
                         ]
-                        // 'visible' => User::isAdmin ()
                     ];
                 }
                 break;
@@ -429,7 +399,6 @@ class InvoiceController extends TController
                         'url' => [
                             'index'
                         ]
-                        // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
@@ -439,25 +408,21 @@ class InvoiceController extends TController
                                 'clone',
                                 'id' => $model->id
                             ]
-                            // 'visible' => User::isAdmin ()
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['print'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Print'),
-                            'url' => $model->getUrl('print')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('export-pdf', $model->id)
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
                         ];
                     }
                 }
