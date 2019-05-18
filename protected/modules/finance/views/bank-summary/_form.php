@@ -59,7 +59,7 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php /*echo $form->field($model, 'bank_account_id')->dropDownList($model->getBankAccountOptions(), ['prompt' => '']) */ ?>
+		 <?php echo $form->field($model, 'bank_account_id')->dropDownList($model->getBankAccountOptions(), ['prompt' => ''])  ?>
 	 		
 
 
