@@ -7,7 +7,7 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 
 
 -- -------------------------------------------
--- TABLE `tbl_pms_currency`
+-- TABLE `tbl_finance_currency`
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_finance_currency`;
 CREATE TABLE IF NOT EXISTS `tbl_finance_currency` (
@@ -20,6 +20,23 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_currency` (
   `created_on` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   INDEX(`name`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- -------------------------------------------
+-- TABLE `tbl_finance_currency_log`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_finance_currency_log`;
+CREATE TABLE IF NOT EXISTS `tbl_finance_currency_log` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `ex_rate` float NOT NULL DEFAULT '1.0',
+  `currency_id` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '1',
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+    KEY `fk_finance_currency_log_currency_id` (`currency_id`),
+	
+  CONSTRAINT `fk_finance_currency_log_currency_id` FOREIGN KEY (`currency_id`) REFERENCES `tbl_finance_currency` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -138,6 +155,30 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_income` (
   CONSTRAINT `fk_finance_income_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)  
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+-- -------------------------------------------
+-- TABLE `tbl_income`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_finance_bank_summary`;
+CREATE TABLE IF NOT EXISTS `tbl_finance_bank_summary` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `currency_id` int(11) NOT NULL,
+  `amount` int(32) NOT NULL,
+  `day` date NOT NULL,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `bank_account_id` int(11) DEFAULT NULL,
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  KEY `fk_finance_bank_summary_create_user` (`created_by_id`),
+  KEY `fk_finance_bank_summary_currency_id` (`currency_id`),
+  KEY `fk_finance_bank_summary_bank_account_id` (`bank_account_id`),  
+  CONSTRAINT `fk_finance_bank_summary_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_finance_bank_summary_currency_id` FOREIGN KEY (`currency_id`) REFERENCES `tbl_finance_currency` (`id`),
+  CONSTRAINT `fk_finance_bank_summary_bank_account_id` FOREIGN KEY (`bank_account_id`) REFERENCES `tbl_company_bank` (`id`)  
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
