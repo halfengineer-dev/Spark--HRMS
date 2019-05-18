@@ -1,8 +1,8 @@
 <?php
-use app\components\useraction\UserAction;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\poll\models\Response;
+use app\modules\workflow\widgets\UserAction;
 use miloschuman\highcharts\Highcharts;
 /* @var $this yii\web\View */
 /* @var $model app\modules\poll\models\Post */
