@@ -416,7 +416,6 @@ class InvoiceController extends TController
                         'url' => [
                             'index'
                         ]
-                        // 'visible' => User::isAdmin ()
                     ];
                 }
                 break;
