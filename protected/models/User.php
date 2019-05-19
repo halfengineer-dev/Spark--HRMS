@@ -46,14 +46,15 @@
  */
 namespace app\models;
 
-
+use app\modules\emailreader\helpers\RuleActionHelper;
+use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 
-class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface
+class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
 
     public $search;
@@ -95,7 +96,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function __toString()
     {
-        return (string) $this->full_name  . '[' . $this->department . ']';
+        return (string) $this->full_name . '[' . $this->department . ']';
     }
 
     public static function getStateOptions()
@@ -146,7 +147,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     }
 
     public function getDepartment()
-    { 
+    {
         return $this->hasOne(Department::className(), [
             'id' => 'type_id'
         ]);
@@ -315,10 +316,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function beforeDelete()
     {
-        if ( !parent::beforeDelete())
-{
- return false;
-}
+        if (! parent::beforeDelete()) {
+            return false;
+        }
         if ($this->id == \Yii::$app->user->id)
             return false;
 
@@ -675,7 +675,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return static::findOne([
             'id' => $id,
             'state_id' => self::STATE_ACTIVE
-        
         ]);
     }
 
@@ -738,25 +737,25 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     }
 
     /**
-     * 
+     *
      * @param boolean $thumbnail
      * @return string
      */
-    /* public function getImageUrl($thumbnail = false)
-    {
-        $params = [
-            $this->getControllerID() . '/image'
-        ];
-        $params['id'] = $this->id;
-        
-        $params['file'] = $this->profile_file;
-        if ($thumbnail)
-            $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
-            
-            return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
-    } */
-    
-    
+    /*
+     * public function getImageUrl($thumbnail = false)
+     * {
+     * $params = [
+     * $this->getControllerID() . '/image'
+     * ];
+     * $params['id'] = $this->id;
+     *
+     * $params['file'] = $this->profile_file;
+     * if ($thumbnail)
+     * $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
+     *
+     * return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+     * }
+     */
     public static function isPasswordResetTokenValid($token)
     {
         if (empty($token)) {
@@ -857,7 +856,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-            return ($user->isActive() && $user->role_id == UserRole::findByTitle('Trainee')->id || self::isManager() );
+        return ($user->isActive() && $user->role_id == UserRole::findByTitle('Trainee')->id || self::isManager());
     }
 
     public static function isManager()
@@ -865,10 +864,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         if ($user == null)
             return false;
-            return ($user->isActive() && $user->role_id == UserRole::findByTitle('Manager')->id || self::isAdmin());
+        return ($user->isActive() && $user->role_id == UserRole::findByTitle('Manager')->id || self::isAdmin());
     }
-    
-    
 
     public function isSelf()
     {
@@ -951,7 +948,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
- 
+    public static function getEmails($states, $types)
+    {}
+
+    public static function checkExt($file)
+    {}
+
+    public static function getTypeOptions()
+    {}
+
+    public static function handleAction($rule, $data)
+    {}
 
     public static function findByEmail($email)
     {
@@ -1017,7 +1024,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $model->last_action_time = $faker->dateTime($max = 'now', $timezone = null);
             $model->last_password_change = $faker->dateTime($max = 'now', $timezone = null);
             $model->login_error_count = 0;
-           // $model->timezone = $faker->text(10);
+            // $model->timezone = $faker->text(10);
             $model->save();
         }
     }
@@ -1074,29 +1081,30 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
             $model->login_error_count = isset($item['login_error_count']) ? $item['login_error_count'] : $faker->numberBetween();
 
-            //$model->timezone = isset($item['timezone']) ? $item['timezone'] : $faker->text(10);
-            
+            // $model->timezone = isset($item['timezone']) ? $item['timezone'] : $faker->text(10);
+
             $model->setPassword($model->password);
-            
+
             if (! $model->save()) {
                 self::log($model->getErrorsString());
             }
         }
     }
+
     public function getImageUrl($thumbnail = false)
     {
-        $params = [ $this->getControllerID() . '/image'
+        $params = [
+            $this->getControllerID() . '/image'
         ];
         $params['id'] = $this->id;
-        
-        if(isset($this->profile_file) && !empty($this->profile_file))
-        {
+
+        if (isset($this->profile_file) && ! empty($this->profile_file)) {
             $params['file'] = $this->profile_file;
         }
-        
+
         if ($thumbnail)
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
-            
-            return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
 }

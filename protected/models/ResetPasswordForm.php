@@ -7,6 +7,7 @@ namespace app\models;
 
 use yii\base\InvalidParamException;
 use yii\base\Model;
+use yii\base\InvalidArgumentException;
 
 /**
  * Password reset form
@@ -18,7 +19,7 @@ class ResetPasswordForm extends Model
 
     /**
      *
-     * @var \common\models\User
+     * @var \app\models\User
      */
     private $_user;
 
@@ -33,11 +34,11 @@ class ResetPasswordForm extends Model
     public function __construct($token, $config = [])
     {
         if (empty($token) || ! is_string($token)) {
-            throw new InvalidParamException('Password reset token cannot be blank.');
+            throw new InvalidArgumentException('Password reset token cannot be blank.');
         }
         $this->_user = User::findByPasswordResetToken($token);
         if (! $this->_user) {
-            throw new InvalidParamException('Wrong password reset token.');
+            throw new InvalidArgumentException('Wrong password reset token.');
         }
         parent::__construct($config);
     }
