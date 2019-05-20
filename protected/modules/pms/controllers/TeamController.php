@@ -59,7 +59,7 @@ class TeamController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -114,31 +114,62 @@ class TeamController extends TController
     {
         $model = new Team();
         $model->loadDefaultValues();
-        
+
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            
+
             $model->project_id = $project->id;
         }
-        
+        $subQuery = Team::find()->select('user_id')->where([
+            'project_id' => $id
+        ]);
+        $dataProvider->query->andWhere([
+            'not',
+            [
+                'id' => $subQuery
+            ]
+        ]);
         $model->checkRelatedData([
             'project_id' => Project::class,
             'user_id' => User::class
         ]);
         $post = \yii::$app->request->post();
+
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+       
+        if (isset($post['Team']) && isset($post['Team']['ids'])) {
+
+            $teamIds = ($post['Team']['ids']);
+            if (! empty($teamIds)) {
+                foreach ($teamIds as $teamId) {
+
+                    $new = new Team();
+                    $new->loadDefaultValues();
+                    $new->project_id = $id;
+                    $new->role_id = Yii::app()->user->id;
+                    $new->user_id = $teamId;
+
+                    if (! $new->save()) {}
+                }
+                return $this->redirect([
+                    'project/view',
+                     'id' => $id
+                ]);
+            }
         }
         $this->updateMenuItems();
-        return $this->render('add', [
-            'model' => $model
+        return $this->render('assign', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -152,7 +183,7 @@ class TeamController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -177,7 +208,7 @@ class TeamController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -222,10 +253,10 @@ class TeamController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Team::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -235,7 +266,7 @@ class TeamController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -288,7 +319,7 @@ class TeamController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
