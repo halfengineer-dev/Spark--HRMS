@@ -4,8 +4,8 @@ date_default_timezone_set('Asia/Kolkata');
 define('PROJECT_ID', 'promis_one');
 define('PROJECT_NAME', 'ProMIS.ONE');
 
-//define('ENABLE_LDAP', true);
-//defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
+// define('ENABLE_LDAP', true);
+// defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
 
 defined( 'YII_ENV' ) or define ( 'YII_ENV', 'prod' );
 defined('YII_ENV') or define('YII_ENV', 'dev');
@@ -13,7 +13,7 @@ defined('YII_ENV') or define('YII_ENV', 'dev');
 if (YII_ENV == 'dev') {
     error_reporting(E_ALL);
     ini_set("display_errors", 1);
-    
+
     // remove the following lines when in production mode
     defined('YII_DEBUG') or define('YII_DEBUG', true);
     defined('FILE_MODE') or define('FILE_MODE', 0777);
@@ -38,16 +38,16 @@ defined('VENDOR_PATH') or define('VENDOR_PATH', __DIR__ . '/vendor/');
 defined('TMP_PATH') or define('TMP_PATH', sys_get_temp_dir());
 
 // create directories if required
-if (! file_exists(UPLOAD_PATH))
-    @mkdir(UPLOAD_PATH, FILE_MODE,true);
-if (! file_exists(DB_CONFIG_PATH))
+if (! is_dir(UPLOAD_PATH))
+    @mkdir(UPLOAD_PATH, FILE_MODE, true);
+if (! is_dir(DB_CONFIG_PATH))
     @mkdir(DB_CONFIG_PATH);
-if (! file_exists(DB_BACKUP_FILE_PATH))
+if (! is_dir(DB_BACKUP_FILE_PATH))
     @mkdir(DB_BACKUP_FILE_PATH);
-if (! file_exists(RUNTIME_PATH))
+if (! is_dir(RUNTIME_PATH))
     @mkdir(RUNTIME_PATH);
-if (! file_exists(dirname(__FILE__) . '/assets'))
+if (! is_dir(dirname(__FILE__) . '/assets'))
     @mkdir(dirname(__FILE__) . '/assets', FILE_MODE, true);
-if (file_exists(dirname(__FILE__) . '/protected/runtime'))
+if (is_dir(dirname(__FILE__) . '/protected/runtime'))
     @chmod(dirname(__FILE__) . '/protected/runtime', FILE_MODE);
 
