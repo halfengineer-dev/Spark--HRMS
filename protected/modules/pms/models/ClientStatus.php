@@ -23,6 +23,7 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class ClientStatus extends \app\components\TActiveRecord
 {
@@ -34,21 +35,17 @@ class ClientStatus extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
-    
+
     const STATE_DRAFT = 0;
-    
+
     const STATE_SUBMITTED = 1;
-    
+
     const STATE_APPROVED = 2;
-    
+
     const STATE_SENT = 3;
-    
+
     const STATE_REJECTED = 4;
 
     public static function getStateOptions()
@@ -250,7 +247,7 @@ class ClientStatus extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -299,7 +296,7 @@ class ClientStatus extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -317,7 +314,7 @@ class ClientStatus extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -329,7 +326,7 @@ class ClientStatus extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -366,7 +363,7 @@ class ClientStatus extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
             $model->project_id = 1;
             $model->content = \Helper::faker()->text;

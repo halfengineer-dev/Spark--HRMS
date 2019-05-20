@@ -105,24 +105,20 @@ class ProjectPlatformController extends TController
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id=null)
     {
         $model = new ProjectPlatform();
         $model->loadDefaultValues();
         $model->state_id = ProjectPlatform::STATE_ACTIVE;
-        
-      /*  if (is_numeric($id)) {
-            $resume = Resume::findOne($id);
-            if ($resume)
-                $model->id = $id;
-            else
-                throw new NotFoundHttpException('The requested resume does not exist.');
-        }*/
-        
+        if ($id != null){
+            $model->project_id = $id;
+        }
+            
+      
         $model->checkRelatedData([
        	'created_by_id' => User::class,
-	'project_id' => Project::class,
-	'type_id' => Platform::class,
+    	'project_id' => Project::class,
+    	'type_id' => Platform::class,
         ]);
 		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {

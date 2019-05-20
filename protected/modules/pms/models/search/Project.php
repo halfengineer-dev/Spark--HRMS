@@ -86,8 +86,9 @@ class Project extends ProjectModel
         $query = ProjectModel::find()->alias('t')
             ->joinWith('createdBy as u')
             ->joinWith('type as ty')
-            ->joinWith('company as c');
-        
+            ->joinWith('company as c')
+            ->joinWith('manager as m');
+
         if (! User::isAdmin()) {
             $query->andWhere([
                 'in',
@@ -95,7 +96,7 @@ class Project extends ProjectModel
                 Team::myProjects()
             ]);
         }
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -104,30 +105,28 @@ class Project extends ProjectModel
                 ]
             ]
         ]);
-        
-        if (! ($this->load($params) /* && $this->validate() */)) {
+
+        if (! ($this->load($params) /* && $this->validate() */
+        )) {
             return $dataProvider;
         }
-        
+
         $query->andFilterWhere([
-            'client_id' => $this->client_id,
-            'type_id' => $this->type_id,
-            'is_public' => $this->is_public,
-            'lead_id' => $this->lead_id,
-            'old_project_id' => $this->old_project_id,
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'manager_id' => $this->manager_id,
-            'created_by_id' => $this->created_by_id
+            't.client_id' => $this->client_id,
+            't.type_id' => $this->type_id,
+            't.is_public' => $this->is_public,
+            't.lead_id' => $this->lead_id,
+            't.old_project_id' => $this->old_project_id,
+            't.state_id' => $this->state_id
         ]);
-        
+
         $query->andWhere([
             'progress_id' => $this->progress_id
         ]);
-        
+
         $query->andFilterWhere([
             'like',
-            'id',
+            't.id',
             $this->id
         ])
             ->andFilterWhere([
@@ -137,42 +136,36 @@ class Project extends ProjectModel
         ])
             ->andFilterWhere([
             'like',
-            'is_archived',
-            $this->is_archived
+            'c.title',
+            $this->company_id
         ])
             ->andFilterWhere([
             'like',
-            't.planned_start_date',
-            $this->planned_start_date
+            'm.full_name',
+            $this->manager_id
         ])
             ->andFilterWhere([
             'like',
-            'planned_end_date',
+            't.planned_end_date',
             $this->planned_end_date
         ])
-            ->
-        andFilterWhere([
+            ->andFilterWhere([
             'like',
-            'actual_end_date',
+            't.actual_end_date',
             $this->actual_end_date
         ])
+            ->andFilterWhere([
+            'like',
+            't.avg_rate',
+            $this->avg_rate
+        ])
             ->
         andFilterWhere([
             'like',
-            'avg_rate',
-            $this->avg_rate
-        ])
-            ->andFilterWhere([
-            'like',
-            'total_time',
-            $this->total_time
-        ])
-            ->andFilterWhere([
-            'like',
-            'created_on',
+            't.created_on',
             $this->created_on
         ]);
-        
+
         return $dataProvider;
     }
 }

@@ -1,7 +1,7 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -17,7 +17,7 @@ use app\models\User;
         // 'layout' => 'horizontal',
         'id' => 'task-form'
     ]);
-    
+
     echo $form->errorSummary($model);
     ?>
 
@@ -40,11 +40,8 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
     ],
     'preset' => 'basic'
 ]);
-// $form->field($model, 'description')->textarea(['rows' => 6]); ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+?>
+		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
 	 		
 
 
@@ -54,31 +51,19 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
 
 		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
 
-
-		
-		 <?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
-	 		
-
 	</div>
 	<div class="col-md-3">
 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-	 		
-
-
+	 	
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => ''])  ?>
-	 		
-	 		
-
-
+		 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>
+	 
 		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
-	 		
-
-
+	 
 		 <?php
 
 echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
@@ -111,14 +96,8 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 
 
 		 <?php echo $form->field($model, 'estimated_time')->textInput() ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'actual_time')->textInput() ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+	 
+		 <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
 	 			</div>
 
 

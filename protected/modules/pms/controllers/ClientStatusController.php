@@ -5,17 +5,17 @@
  */
 namespace app\modules\pms\controllers;
 
-use Yii;
-use app\modules\pms\models\ClientStatus;
-use app\modules\pms\models\search\ClientStatus as ClientStatusSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\models\User;
+use app\modules\pms\models\ClientStatus;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\search\ClientStatus as ClientStatusSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\pms\models\Project;
+use yii\web\NotFoundHttpException;
 
 /**
  * ClientStatusController implements the CRUD actions for ClientStatus model.
@@ -48,7 +48,7 @@ class ClientStatusController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -59,7 +59,7 @@ class ClientStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -110,22 +110,13 @@ class ClientStatusController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new ClientStatus();
         $model->loadDefaultValues();
-        $model->state_id = ClientStatus::STATE_ACTIVE;
-        
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
-        
+        $model->state_id = ClientStatus::STATE_SUBMITTED;
+        $model->project_id = $id;
+        $model->date = date('Y-m-d');
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
@@ -154,7 +145,41 @@ class ClientStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing ClientStatus model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+
+        $model = new ClientStatus();
+        $model->loadDefaultValues();
+        $model->state_id = ClientStatus::STATE_DRAFT;
+
+        $model->date = $old->date;
+        $model->project_id = $old->project_id;
+        $model->content = $old->content;
+        $model->type_id = $old->type_id;
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -179,7 +204,7 @@ class ClientStatusController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -224,10 +249,10 @@ class ClientStatusController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = ClientStatus::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -237,7 +262,7 @@ class ClientStatusController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -290,7 +315,7 @@ class ClientStatusController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
