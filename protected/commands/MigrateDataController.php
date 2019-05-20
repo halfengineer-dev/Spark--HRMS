@@ -31,6 +31,7 @@ use yii\console\Controller;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use app\modules\qa\models\Type;
+use app\modules\finance\models\Currency;
 define('SERVER_URL', 'http://localhost/promis.one');
 
 // define('STATE_CHECK', true);
@@ -81,7 +82,7 @@ class MigrateDataController extends Controller
                     $this->saveUserId($detail['manager_id']);
                 }
                 echo __FUNCTION__ . ":Saving : " . $department . PHP_EOL;
-                if (! $department->save()) {
+                if (! $department->save(false)) {
                     VarDumper::dump($department->errors);
                     continue;
                 }
@@ -105,8 +106,9 @@ class MigrateDataController extends Controller
 
     public function actionCompany()
     {
-        echo __FUNCTION__ . ":Loading :" . __FUNCTION__ . PHP_EOL;
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/company");
+        $url = SERVER_URL . "/api/project/company";
+        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -125,7 +127,7 @@ class MigrateDataController extends Controller
             $company->loadDefaultValues();
             $company->setAttributes($detail);
             $company->id = $detail['id'];
-            $company->title = $detail['name'];
+            $company->title = current(explode(' ', $detail['name']));
             $company->legal_name = $detail['name'];
             $company->created_on = $detail['create_time'];
             $company->created_by_id = $detail['create_user_id'];
@@ -133,7 +135,7 @@ class MigrateDataController extends Controller
             try {
 
                 echo __FUNCTION__ . ":Saving : " . $company . PHP_EOL;
-                if (! $company->save()) {
+                if (! $company->save(false)) {
                     VarDumper::dump($company->errors);
                     VarDumper::dump($detail);
                     continue;
@@ -158,11 +160,13 @@ class MigrateDataController extends Controller
 
     public function actionDesignation()
     {
-        echo __FUNCTION__ . ":Loading :" .  PHP_EOL;
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/designations");
+        $url = SERVER_URL . "/api/project/designations";
+        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+        $data_json = @file_get_contents($url);
+
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" .  PHP_EOL;
+            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
         foreach ($data['list'] as $detail) {
@@ -342,11 +346,11 @@ class MigrateDataController extends Controller
     private function saveTasks($tasks)
     {
         foreach ($tasks as $task) {
-            // if (defined('STATE_CHECK')) {
-            if ($task['state_id'] >= Task::STATE_CLOSED) {
-                continue;
+            if (defined('STATE_CHECK')) {
+                if ($task['state_id'] >= Task::STATE_CLOSED) {
+                    continue;
+                }
             }
-            // }
             echo __FUNCTION__ . ":Reading  :" . $task['id'] . PHP_EOL;
             $model = Task::findOne($task['id']);
             if ($model != null) {
@@ -372,10 +376,16 @@ class MigrateDataController extends Controller
                 $model->assign_to_id = $model->created_by_id;
             }
             echo __FUNCTION__ . ":Saving Task :" . $model . PHP_EOL;
-            if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($task);
-                // return false;
+
+            try {
+
+                if (! $model->save(false)) {
+                    VarDumper::dump($model->errors);
+                    VarDumper::dump($task);
+                    // return false;
+                }
+            } catch (Exception $e) {
+                echo $e->getTraceAsString();
             }
         }
     }
@@ -398,6 +408,10 @@ class MigrateDataController extends Controller
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
                 $model->created_by_id = 3;
+            }
+            if (! empty($milestone['currency'])) {
+                $this->saveCurrency($milestone['currency']);
+                $model->currency_type = Currency::getByName($milestone['currency']['name']);
             }
             echo __FUNCTION__ . ":Saving  :" . $milestone['title'] . PHP_EOL;
             if (! $model->save()) {
@@ -422,13 +436,17 @@ class MigrateDataController extends Controller
             $model->setAttributes($invoice);
             $model->id = $invoice['id'];
             $model->amount = $invoice['ammount'];
-            $model->currency_type_id = $invoice['currency_type'];
 
             $model->created_on = $invoice['create_time'];
             $model->created_by_id = $invoice['create_user_id'];
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
                 $model->created_by_id = 3;
+            }
+            if (! empty($invoice['currency'])) {
+                $this->saveCurrency($invoice['currency']);
+
+                $model->currency_type_id = Currency::getByName($invoice['currency']['name']);
             }
             echo __FUNCTION__ . ":Saving  :" . $invoice['ammount'] . PHP_EOL;
             try {
@@ -439,6 +457,32 @@ class MigrateDataController extends Controller
             } catch (Exception $e) {
                 echo $e->getTraceAsString();
             }
+        }
+    }
+
+    private function saveCurrency($type)
+    {
+        echo __FUNCTION__ . ":Reading  :" . $type['name'] . PHP_EOL;
+        $model = Currency::findOne([
+            'name' => $type['name']
+        ]);
+        if ($model != null) {
+            return;
+        }
+        $model = new Currency();
+        $model->loadDefaultValues();
+        $model->setAttributes($type);
+        // $model->id = $type['id'];
+        $model->state_id = Type::STATE_ACTIVE;
+        echo __FUNCTION__ . ":Saving  :" . $type['title'] . PHP_EOL;
+        try {
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                VarDumper::dump($type);
+                // return false;
+            }
+        } catch (Exception $e) {
+            echo $e->getTraceAsString();
         }
     }
 
@@ -495,6 +539,7 @@ class MigrateDataController extends Controller
 
             if (! empty($request['type'])) {
                 $this->saveTestType($request['type']);
+                $model->type_id = $request['type']['id'];
             }
 
             $model->created_on = $request['create_time'];
@@ -504,10 +549,15 @@ class MigrateDataController extends Controller
                 $model->created_by_id = 3;
             }
             echo __FUNCTION__ . ":Saving  :" . $request['title'] . PHP_EOL;
-            if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($request);
-                // return false;
+            try {
+
+                if (! $model->save(false)) {
+                    VarDumper::dump($model->errors);
+                    VarDumper::dump($request);
+                    // return false;
+                }
+            } catch (Exception $e) {
+                echo $e->getTraceAsString();
             }
         }
     }
@@ -515,6 +565,10 @@ class MigrateDataController extends Controller
     private function saveTestType($type)
     {
         echo __FUNCTION__ . ":Reading  :" . $type['title'] . PHP_EOL;
+        $model = Type::findOne($type['id']);
+        if ($model != null) {
+            return;
+        }
         $model = new Type();
         $model->loadDefaultValues();
         $model->setAttributes($type);
@@ -610,11 +664,11 @@ class MigrateDataController extends Controller
         }
         $data = $data['detail'];
 
-        // if (defined('STATE_CHECK')) {
-        if ($data['state_id'] != User::STATE_ACTIVE) {
-            return false;
+        if (defined('STATE_CHECK')) {
+            if ($data['state_id'] != User::STATE_ACTIVE) {
+                return false;
+            }
         }
-        // }
 
         echo __FUNCTION__ . ":Loading User: " . $data['id'] . PHP_EOL;
 
@@ -627,10 +681,22 @@ class MigrateDataController extends Controller
         $user->created_on = $data['create_time'];
         $user->created_by_id = $data['create_user_id'];
 
+        if (! empty($data['role'])) {
+
+            $role = $this->saveRole($data['role']);
+            $user->role_id = $role->id;
+        }
+
+        if (! empty($data['company'])) {
+            $this->saveCompany($data['company']);
+        }
+        if (! empty($data['department'])) {
+            $this->saveDepartment($data['department']);
+        }
         echo __FUNCTION__ . ":Saving User: " . $user->email . PHP_EOL;
 
         try {
-            if (! $user->save()) {
+            if (! $user->save(false)) {
                 VarDumper::dump($user->errors);
                 return false;
             }
@@ -641,29 +707,17 @@ class MigrateDataController extends Controller
         }
         echo __FUNCTION__ . ":Saved User: " . $user->email . PHP_EOL;
 
-        if (! empty($data['role'])) {
+        if (! empty($data['files'])) {
+            $this->saveFiles($data['files'], $user);
+        }
+        if (! empty($data['feeds'])) {
+            $this->saveFeeds($data['feeds'], $user);
+        }
 
-            $role = $this->saveRole($data['role']);
-            $user->role_id = $role->id;
+        if (! empty($data['comments'])) {
+            $this->saveComments($data['comments'], $user);
         }
-        if (! empty($data['company'])) {
-            $this->saveCompany($data['company']);
-        }
-        if (! empty($data['department'])) {
-            $this->saveDepartment($data['department']);
-        }
-        /*
-         * if (! empty($data['files'])) {
-         * $this->saveFiles($data['files'], $user);
-         * }
-         * if (! empty($data['feeds'])) {
-         * $this->saveFeeds($data['feeds'], $user);
-         * }
-         *
-         * if (! empty($data['comments'])) {
-         * $this->saveComments($data['comments'], $user);
-         * }
-         */
+
         if ($loadProfile && ! empty($data['profiles'])) {
             $this->saveEmployee($data);
         }

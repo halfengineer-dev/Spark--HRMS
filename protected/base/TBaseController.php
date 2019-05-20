@@ -130,7 +130,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Award'), '//employee/award-type/index', 'king', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Expense'), '//finance/expense/type', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income/type', 'briefcase', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'tasks', User::isManager())
+                self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'tasks', User::isManager()),
+                self::addMenu(\Yii::t('app', 'QA Types'), '//qa/type', 'lock', User::isUser())
             ])
         ];
         if (yii::$app->hasModule('pms')) {
@@ -146,7 +147,9 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('qa')) {
             $nav_left['qa'] = self::addMenu(\Yii::t('app', 'QA'), '#', 'key ', User::isUser(), [
                 self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', User::isUser())
+                self::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', User::isUser()),
+
+                self::addMenu(\Yii::t('app', 'Types'), '//qa/type', 'lock', User::isUser())
             ]);
         }
         if (yii::$app->hasModule('gitlab')) {
@@ -214,14 +217,16 @@ abstract class TBaseController extends Controller
                 $nav_left['workflow'] = \app\modules\workflow\Module::subNav();
         }
 
-        if (isset($this->module) && $this->module->id != \Yii::$app->id && isset($nav_left[$this->module->id])) {
-            // VarDumper::dump($nav_left[$this->module->id]['items']);
-            $this->nav_left = $nav_left[$this->module->id]['items'];
-            if (! empty($this->nav_left)) {
-                $this->nav_left[] = self::addMenu(\Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
-                return $this->nav_left;
-            }
-        }
+        /*
+         * if (isset($this->module) && $this->module->id != \Yii::$app->id && isset($nav_left[$this->module->id])) {
+         * // VarDumper::dump($nav_left[$this->module->id]['items']);
+         * $this->nav_left = $nav_left[$this->module->id]['items'];
+         * if (! empty($this->nav_left)) {
+         * $this->nav_left[] = self::addMenu(\Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
+         * return $this->nav_left;
+         * }
+         * }
+         */
 
         $this->nav_left = $nav_left;
         return $this->nav_left;
