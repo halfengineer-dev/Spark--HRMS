@@ -32,9 +32,11 @@ use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use app\modules\qa\models\Type;
 use app\modules\finance\models\Currency;
+use app\modules\skill\models\Skill;
 define('SERVER_URL', 'http://localhost/promis.one');
 
-// define('STATE_CHECK', true);
+define('STATE_CHECK', true);
+
 class MigrateDataController extends Controller
 {
 
@@ -46,8 +48,20 @@ class MigrateDataController extends Controller
         $this->actionUsers();
         $this->actionDepartment();
         $this->actionCompany();
+        $this->actionClients();
         $this->actionProfiles();
         $this->actionProjects();
+
+        // TODO:
+        // $this->actionSkills();
+        // $this->actionTrainings();
+        // $this->actionAssets();
+        // $this->actionPolls();
+        // $this->actionTickets();
+        // $this->actionAnnoucement();
+        // $this->actionVendors();
+        // $this->actionReviews();
+        // $this->actionWikis();
     }
 
     public function actionDepartment()
@@ -189,7 +203,7 @@ class MigrateDataController extends Controller
             try {
 
                 echo __FUNCTION__ . ":Saving : " . $designation . PHP_EOL;
-                if (! $designation->save()) {
+                if (! $designation->save(true)) {
                     VarDumper::dump($designation->errors);
                     continue;
                 }
@@ -718,6 +732,14 @@ class MigrateDataController extends Controller
             $this->saveComments($data['comments'], $user);
         }
 
+        /*
+         * TODO:
+         */
+
+        if (! empty($data['comments'])) {
+            $this->saveComments($data['comments'], $user);
+        }
+
         if ($loadProfile && ! empty($data['profiles'])) {
             $this->saveEmployee($data);
         }
@@ -1027,6 +1049,166 @@ class MigrateDataController extends Controller
             echo __FUNCTION__ . ":Saving  :" . $card['card_id'] . PHP_EOL;
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
+                // return false;
+            }
+        }
+    }
+    public function actionClients()
+    {
+        $url = SERVER_URL . "/api/project/clients";
+        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+        $data_json = @file_get_contents($url);
+        
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['list'])) {
+            echo __FUNCTION__ . ":failed :" . PHP_EOL;
+            return;
+        }
+        foreach ($data['list'] as $detail) {
+            $client = Client::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            
+            if ($client != null) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Loaded :" . $detail['name'] . PHP_EOL;
+            
+            $client = new Client();
+            $client->loadDefaultValues();
+            $client->setAttributes($detail);
+            $client->id = $detail['id'];
+            $client->created_on = $detail['create_time'];
+            $client->created_by_id = $detail['create_user_id'];
+            
+            try {
+                
+                echo __FUNCTION__ . ":Saving : " . $client . PHP_EOL;
+                if (! $client->save(false)) {
+                    VarDumper::dump($client->errors);
+                    continue;
+                }
+                echo __FUNCTION__ . ":Saved : " . $client . PHP_EOL;
+                
+                if (! empty($detail['files'])) {
+                    $this->saveFiles($detail['files'], $client);
+                }
+                if (! empty($detail['comments'])) {
+                    $this->saveComments($detail['comments'], $client);
+                }
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $client);
+                }
+            } catch (\Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+                // return false;
+            }
+        }
+    }
+    public function actionSkills()
+    {
+        $url = SERVER_URL . "/api/project/skills";
+        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+        $data_json = @file_get_contents($url);
+
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['list'])) {
+            echo __FUNCTION__ . ":failed :" . PHP_EOL;
+            return;
+        }
+        foreach ($data['list'] as $detail) {
+            $skill = Skill::find()->where([
+                'id' => $detail['id']
+            ])->one();
+
+            if ($skill != null) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+
+            $skill = new Skill();
+            $skill->loadDefaultValues();
+            $skill->setAttributes($detail);
+            $skill->id = $detail['id'];
+            $skill->created_on = $detail['create_time'];
+            $skill->created_by_id = $skill['create_user_id'];
+
+            try {
+
+                echo __FUNCTION__ . ":Saving : " . $skill . PHP_EOL;
+                if (! $skill->save()) {
+                    VarDumper::dump($skill->errors);
+                    continue;
+                }
+                echo __FUNCTION__ . ":Saved : " . $skill . PHP_EOL;
+
+                if (! empty($detail['files'])) {
+                    $this->saveFiles($detail['files'], $skill);
+                }
+                if (! empty($detail['comments'])) {
+                    $this->saveComments($detail['comments'], $skill);
+                }
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $skill);
+                }
+            } catch (\Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+                // return false;
+            }
+        }
+    }
+
+    public function actionPolls()
+    {
+        $url = SERVER_URL . "/api/project/polls";
+        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+        $data_json = @file_get_contents($url);
+
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['list'])) {
+            echo __FUNCTION__ . ":failed :" . PHP_EOL;
+            return;
+        }
+        foreach ($data['list'] as $detail) {
+            $poll = \app\modules\poll\models\Post::find()->where([
+                'id' => $detail['id']
+            ])->one();
+
+            if ($poll != null) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+
+            $poll = new \app\modules\poll\models\Post();
+            $poll->loadDefaultValues();
+            $poll->setAttributes($detail);
+            $poll->id = $detail['id'];
+            $poll->created_on = $detail['create_time'];
+            $poll->created_by_id = $detail['create_user_id'];
+
+            try {
+
+                echo __FUNCTION__ . ":Saving : " . $poll . PHP_EOL;
+                if (! $poll->save()) {
+                    VarDumper::dump($poll->errors);
+                    continue;
+                }
+                echo __FUNCTION__ . ":Saved : " . $poll . PHP_EOL;
+
+                if (! empty($detail['files'])) {
+                    $this->saveFiles($detail['files'], $poll);
+                }
+                if (! empty($detail['comments'])) {
+                    $this->saveComments($detail['comments'], $poll);
+                }
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $poll);
+                }
+            } catch (\Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
                 // return false;
             }
         }
