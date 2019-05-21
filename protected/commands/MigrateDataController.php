@@ -411,7 +411,7 @@ class MigrateDataController extends Controller
             }
             if (! empty($milestone['currency'])) {
                 $this->saveCurrency($milestone['currency']);
-                $model->currency_type = Currency::getByName($milestone['currency']['name']);
+                $model->currency_type = Currency::getByName($milestone['currency']['name'])->id;
             }
             echo __FUNCTION__ . ":Saving  :" . $milestone['title'] . PHP_EOL;
             if (! $model->save()) {
@@ -446,7 +446,7 @@ class MigrateDataController extends Controller
             if (! empty($invoice['currency'])) {
                 $this->saveCurrency($invoice['currency']);
 
-                $model->currency_type_id = Currency::getByName($invoice['currency']['name']);
+                $model->currency_type_id = Currency::getByName($invoice['currency']['name'])->id;
             }
             echo __FUNCTION__ . ":Saving  :" . $invoice['ammount'] . PHP_EOL;
             try {
@@ -474,7 +474,7 @@ class MigrateDataController extends Controller
         $model->setAttributes($type);
         // $model->id = $type['id'];
         $model->state_id = Type::STATE_ACTIVE;
-        echo __FUNCTION__ . ":Saving  :" . $type['title'] . PHP_EOL;
+        echo __FUNCTION__ . ":Saving  :" . $type['name'] . PHP_EOL;
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
