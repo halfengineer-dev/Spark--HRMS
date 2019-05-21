@@ -43,14 +43,14 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'expected_date')->widget(yii\jui\DatePicker::class,
+		 <?php echo $form->field($model, 'expected_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
 	 				'clientOptions' =>
 	 				[
 			//'minDate' => 0,
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+			'changeMonth' => true,'changeYear' => true ] ])  ?>
 	 		
 
 

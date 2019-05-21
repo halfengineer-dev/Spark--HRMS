@@ -26,7 +26,9 @@ namespace app\modules\inventory\models;
 
 use app\models\Feed;
 use app\models\User;
+use app\modules\company\models\Company;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Item extends \app\components\TActiveRecord
 {
@@ -38,12 +40,7 @@ class Item extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
+         return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
     }
 
     const STATE_INACTIVE = 0;
@@ -51,13 +48,16 @@ class Item extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+    
+    const STATE_LOW = 3;
 
     public static function getStateOptions()
     {
         return [
             self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Deleted",
+            self::STATE_LOW => "Low"
         ];
     }
 
@@ -72,7 +72,8 @@ class Item extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "default",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "danger",
+            self::STATE_LOW => "warning"          
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -84,7 +85,8 @@ class Item extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DELETED => "Delete",
+            self::STATE_LOW => "Low" 
         ];
     }
 
@@ -336,12 +338,18 @@ class Item extends \app\components\TActiveRecord
     }
 
     public function beforeSave($insert)
-    {
+    {  
+        if(isset($this->current_stock)){
+            if($this->current_stock < $this->min_threshold){
+                $this->state_id = Item::STATE_LOW;
+            }elseif ($this->current_stock >= $this->min_threshold){
+                $this->state_id = Item::STATE_ACTIVE;
+            }
+        }
         if (! parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
-        
         return true;
     }
 

@@ -27,6 +27,7 @@ namespace app\modules\inventory\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Consume extends \app\components\TActiveRecord
 {
@@ -36,8 +37,7 @@ class Consume extends \app\components\TActiveRecord
 	}
 public static function getInventoryItemOptions()
 	{
-		return ["TYPE1","TYPE2","TYPE3"];
-					//return ArrayHelper::Map ( Item::findActive ()->all (), 'id', 'title' );
+					return ArrayHelper::Map ( Item::findActive ()->all (), 'id', 'title' );
 	}
 
 			public static function getTypeOptions()

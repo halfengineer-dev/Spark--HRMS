@@ -1,12 +1,57 @@
-<div class="inventory-default-index">
-    <h1><?= $this->context->action->uniqueId ?></h1>
-    <p>
-        This is the view content for action "<?= $this->context->action->id ?>".
-        The action belongs to the controller "<?= get_class($this->context) ?>"
-        in the "<?= $this->context->module->id ?>" module.
-    </p>
-    <p>
-        You may customize this page by editing the following file:<br>
-        <code><?= __FILE__ ?></code>
-    </p>
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+use yii\helpers\Url;
+use app\models\User;
+use app\components\notice\Notices;
+use app\modules\inventory\models\Item;
+ $this->params['breadcrumbs'][] = [
+ 'label' => Yii::t('app', 'Dashboard')
+ ];
+ ?>
+
+<?=Notices::widget(); ?>
+
+<div class="wrapper">
+	<!--state overview start-->
+
+	<div class="row state-overview">
+		<?php if(User::isAdmin()){?>
+		<a href="<?php echo Url::toRoute(['profile/index']);?>">
+			<div class="col-md-2">
+				<section class="panel green ">
+					<div class="symbol">
+						<i class="fa fa-users"></i>
+					</div>
+					<div class="value white">
+						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php echo Item::find()->where(['state_id' => Item::STATE_LOW])->count ();?></h3>
+						<p>Low Inventory</p>
+					</div>
+				</section>
+			</div>
+
+		</a>	<?php }?>
+		</div>
+		</div>
+		
+		<div class="panel">
+		<div class="panel-body">
+			Welcome <strong>
+                    <?php echo Yii::$app->user->identity->full_name; ?>
+							</strong>
+
+
+		</div>
+	</div>
+	
+	<div class="panel">
+		<div class="panel-body">
+	<?php
+    $searchModel = new \app\modules\inventory\models\search\Item();
+    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+    ?>
+	<?php echo $this->render('/item/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+</div>
 </div>
