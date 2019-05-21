@@ -5,7 +5,6 @@
  */
 namespace app\modules\pms\controllers;
 
-use app\base\RandomColor;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
@@ -18,7 +17,6 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii2fullcalendar\models\Event;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -51,7 +49,7 @@ class TaskController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass',
                             'more',
@@ -65,7 +63,7 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -126,7 +124,7 @@ class TaskController extends TController
         $model->platform_id = 1;
         $model->type_id = 1;
         $model->project_id = 5;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if ($project == null) {
@@ -134,7 +132,7 @@ class TaskController extends TController
             }
             $model->project_id = $project->id;
         }
-       
+
         $model->checkRelatedData([
             'assign_to_id' => User::class,
             'created_by_id' => User::class,
@@ -146,8 +144,10 @@ class TaskController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
        
+        if ($model->load($post)) {
+            $model->estimated_time = strtotime($post['Task']['estimated_time'])- strtotime('TODAY');;
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -166,7 +166,67 @@ class TaskController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        $model->estimated_time = date('H:i', $model->estimated_time);
         
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing Task model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+     
+        $model = new Task();
+        $model->loadDefaultValues();
+        $model->state_id = Task::STATE_ASSIGNED;
+
+        $model->id = $old->id;
+
+        $model->title = $old->title;
+
+        $model->description = $old->description;
+
+        $model->project_id = $old->project_id;
+
+        $model->type_id = $old->type_id;
+
+        $model->platform_id = $old->platform_id;
+
+        $model->test_request_id = $old->test_request_id;
+
+        $model->milestone_id = $old->milestone_id;
+
+        $model->duplicate_id = $old->duplicate_id;
+
+        $model->conclusion = $old->conclusion;
+
+        $model->priority_id = $old->priority_id;
+
+        $model->start_date = $old->start_date;
+
+        $model->end_date = $old->end_date;
+
+        $model->estimated_time = $old->estimated_time;
+
+        $model->actual_time = $old->actual_time;
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -191,7 +251,7 @@ class TaskController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -236,10 +296,10 @@ class TaskController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Task::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -249,7 +309,7 @@ class TaskController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -264,14 +324,16 @@ class TaskController extends TController
                 break;
             case 'index':
                 {
-                   /*  $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'Add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -302,7 +364,7 @@ class TaskController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
@@ -362,7 +424,7 @@ class TaskController extends TController
                 die();
             }
         }
-        
+
         return $this->render('conclusion', [
             'model' => $model
         ]);

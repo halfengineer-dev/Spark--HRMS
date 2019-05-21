@@ -1,11 +1,13 @@
 <?php
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\time\TimePicker;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
 /* @var $form yii\widgets\ActiveForm */
+
 ?>
 <header class="panel-heading">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
@@ -67,7 +69,6 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
 		 <?php
 
 echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
     'options' => [
         'class' => 'form-control'
     ],
@@ -82,7 +83,7 @@ echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
 		 <?php
 
 echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
+
     'options' => [
         'class' => 'form-control'
     ],
@@ -92,12 +93,24 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
         'changeYear' => true
     ]
 ])?>
-	 		
+	 	
 
+	 <?php
+echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+    'options' => [
+        'placeholder' => 'Enter estimated time...'
+    ],
+    'pluginOptions' => [
+        'format' => 'HH:ii',
+        'autoclose' => true,
+        'showMeridian' => false,
+        'defaultTime' => '00:30'
+    ]
+]);
+?>
 
-		 <?php echo $form->field($model, 'estimated_time')->textInput() ?>
 	 
-		 <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id), ['prompt' => '']) ?>
 	 			</div>
 
 

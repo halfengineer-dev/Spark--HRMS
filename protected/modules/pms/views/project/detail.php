@@ -138,7 +138,8 @@ echo TDashBox::widget([
                 	 <?php
                 	 echo ProgressBar::widget([
                 	     'clientOptions' => [
-                	         'value' => 75,
+                	         'value' => $model->progress_id +1
+        
                 	     ],
                 	 ]);
                      ?>
@@ -151,7 +152,7 @@ echo TDashBox::widget([
                 
                 	 echo ProgressBar::widget([
                 	     'clientOptions' => [
-                	         'value' => 75,
+                	         'value' => $model->progress_id +1
                 	     ],
                 	 ]);
                      ?>

@@ -45,9 +45,6 @@ use Yii;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
-use yii\helpers\VarDumper;
-use phpDocumentor\Reflection\DocBlock\Tags\Var_;
-use yii\base\Model;
 
 class Task extends \app\components\TActiveRecord
 {
@@ -131,7 +128,7 @@ class Task extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         if (User::isAdmin()) {
-            
+
             return [
                 self::STATE_NEW => "New",
                 self::STATE_ASSIGNED => "Assigned",
@@ -218,14 +215,17 @@ class Task extends \app\components\TActiveRecord
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
-    public static function getAssignToOptions()
+    public static function getAssignToOptions($id)
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return ArrayHelper::Map(User::findActive()->joinwith('team')
+            ->where([
+            'project_id' => $id
+        ])
+            ->all(), 'id', 'full_name');
     }
 
     public function beforeValidate()
     {
-       
         if ($this->isNewRecord) {
             if (empty($this->start_date)) {
                 $this->start_date = date('Y-m-d');
@@ -236,8 +236,7 @@ class Task extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->assign_to_id)) {
-            }
+            if (empty($this->assign_to_id)) {}
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
             }
@@ -266,7 +265,6 @@ class Task extends \app\components\TActiveRecord
                     'title',
                     'project_id',
                     'estimated_time',
-                    'actual_time',
                     'assign_to_id',
                     'created_by_id'
                 ],
@@ -288,7 +286,6 @@ class Task extends \app\components\TActiveRecord
                     'milestone_id',
                     'duplicate_id',
                     'priority_id',
-                    'estimated_time',
                     'actual_time',
                     'assign_to_id',
                     'created_by_id'
@@ -297,11 +294,19 @@ class Task extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'estimated_time',
                     'start_date',
                     'end_date',
-                    'created_on'
+                    'created_on',
+                    'actual_time'
                 ],
                 'safe'
+            ],
+            [
+                [
+                    'estimated_time'
+                ],
+                'validateTime'
             ],
             [
                 'end_date',
@@ -505,7 +510,7 @@ class Task extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['TaskLinks'] = [
             'taskLinks',
             'TaskLink',
@@ -581,7 +586,7 @@ class Task extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -680,7 +685,7 @@ class Task extends \app\components\TActiveRecord
     public function getContent($old_state)
     {
         $msg = 'TASK: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
-         return $msg;
+        return $msg;
     }
 
     public function asJson($with_relations = false)
@@ -708,7 +713,7 @@ class Task extends \app\components\TActiveRecord
         if ($with_relations) {
             // assignTo
             $list = $this->assignTo;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -720,7 +725,7 @@ class Task extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -732,7 +737,7 @@ class Task extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -744,7 +749,7 @@ class Task extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -756,7 +761,7 @@ class Task extends \app\components\TActiveRecord
             }
             // taskLinks
             $list = $this->taskLinks;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -768,7 +773,7 @@ class Task extends \app\components\TActiveRecord
             }
             // taskLinks0
             $list = $this->taskLinks0;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -780,7 +785,7 @@ class Task extends \app\components\TActiveRecord
             }
             // timers
             $list = $this->timers;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -793,11 +798,11 @@ class Task extends \app\components\TActiveRecord
         }
         return $json;
     }
+
     public function getControllerID()
     {
         return '/pms/' . parent::getControllerID();
     }
- 
 
     public static function addTestData($count = 1)
     {
@@ -810,31 +815,31 @@ class Task extends \app\components\TActiveRecord
         $user = array_keys(self::getAssignToOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
-            
+
             $model->description = $faker->text;
             $model->project_id = $projects[rand(0, count($projects) - 1)];
             $model->type_id = $types[rand(0, count($types) - 1)];
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->platform_id = $platforms[rand(0, count($platforms) - 1)];
-            
+
             $model->test_request_id = 1;
-            
+
             $model->milestone_id = 1;
             $model->duplicate_id = 1;
             $model->conclusion = $faker->text(10);
             $model->priority_id = $priority[rand(0, count($priority) - 1)];
-            
+
             $model->start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->estimated_time = 1;
-            
+
             $model->actual_time = 1;
             $model->assign_to_id = $user[rand(0, count($user) - 1)];
-            
+
             $model->created_by_id = User::getCurrentUser();
-            
+
             $model->save();
         }
     }
@@ -928,9 +933,41 @@ class Task extends \app\components\TActiveRecord
                 }
             }
         }
-        
+
         if ($this->hasAttribute('id')) {
             $this->updateFeeds($msg);
         }
     }
+
+    public function validateTime($attribute, $params)
+    {
+        $valid = true;
+        $timecheck = '0:30';
+        $time1 = strtotime($timecheck) - strtotime('TODAY');;
+        $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
+
+        if ($time2 < $time1) {
+            $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
+            $valid = false;
+        }
+    }
+    
+    public static function convert_seconds($time)
+    {
+        $days = floor($time / (60 * 60 * 24));
+        $time -= $days * (60 * 60 * 24);
+        
+        $hours = floor($time / (60 * 60));
+        $time -= $hours * (60 * 60);
+        
+        $minutes = floor($time / 60);
+        $time -= $minutes * 60;
+        
+        $seconds = floor($time);
+        $time -= $seconds;
+        
+        return date("H:i:s", strtotime("{$hours}:{$minutes}:{$seconds}"));
+    }
+    
+    
 }

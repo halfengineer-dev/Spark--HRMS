@@ -81,7 +81,8 @@ class Task extends TaskModel
         $query = TaskModel::find()->alias('t')
             ->joinWith('project as p')
             ->joinWith('createdBy as u')
-            ->joinWith('assignTo as a');
+            ->joinWith('assignTo as a')
+            ->joinWith('type as tp');
         
         if (! User::isAdmin()) {
             $query->andWhere([
@@ -113,13 +114,11 @@ class Task extends TaskModel
             ]
         ]);
         
-        if (! ($this->load($params) && $this->validate())) {
+        if (! ($this->load($params))) {
             return $dataProvider;
         }
         
         $query->andFilterWhere([
-            't.project_id' => $this->project_id,
-            't.type_id' => $this->type_id,
             't.state_id' => $this->state_id,
             't.platform_id' => $this->platform_id,
             't.test_request_id' => $this->test_request_id,
@@ -127,7 +126,6 @@ class Task extends TaskModel
             't.priority_id' => $this->priority_id,
             't.estimated_time' => $this->estimated_time,
             't.actual_time' => $this->actual_time,
-            't.assign_to_id' => $this->assign_to_id,
             't.created_by_id' => $this->created_by_id
         ]);
         
@@ -140,6 +138,11 @@ class Task extends TaskModel
             'like',
             't.title',
             $this->title
+        ])
+        ->andFilterWhere([
+            'like',
+            'tp.title',
+            $this->type_id
         ])
             ->andFilterWhere([
             'like',

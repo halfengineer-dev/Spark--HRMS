@@ -1,8 +1,8 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
 use app\modules\workflow\widgets\UserAction;
-
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
@@ -32,27 +32,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="alert alert-danger"
 		style="text-align: center; color: red;">
 		<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
+	
+	
 	
 	</div>
 		<?php } ?>
 	<div class=" panel ">
 		<div class=" panel-body ">
     <?php
-    
-echo \app\components\TDetailView::widget([
+
+    echo \app\components\TDetailView::widget([
         'id' => 'task-detail-view',
         'model' => $model,
         'options' => [
@@ -60,8 +49,6 @@ echo \app\components\TDetailView::widget([
         ],
         'attributes' => [
             'id',
-          //  'title',
-            /*'description:html',*/
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -72,11 +59,7 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('type_id')
             ],
-            /* [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ], */
+
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
@@ -88,7 +71,10 @@ echo \app\components\TDetailView::widget([
             'priority_id',
             'start_date:datetime',
             'end_date:datetime',
-            'estimated_time:time',
+            [
+                'attribute' => 'estimated_time',
+                'value' => Task::convert_seconds($model->estimated_time)
+            ],
             'actual_time:time',
             'created_on:datetime',
             [
@@ -128,9 +114,12 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /*,null,true*/);
-$this->context->addPanel('Timers', 'timers', 'Timer', $model /*,null,true*/);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
+$this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */
+);
+$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */
+);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
+);
 
 $this->context->endPanel();
 ?>

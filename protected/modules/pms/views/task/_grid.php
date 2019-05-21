@@ -1,14 +1,12 @@
 <?php
-
 use app\components\TGridView;
+use app\models\User;
+use app\modules\pms\models\Task;
 use yii\helpers\Html;
 use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\pms\models\search\Task $searchModel
@@ -17,59 +15,86 @@ use yii\widgets\Pjax;
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_task-grid"])?>
 <?php Pjax::begin(['id'=>'task-pjax-grid']); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'task-grid-view',
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'task-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-           [ 
-								'name' => 'check',
-								'class' => 'yii\grid\CheckboxColumn',
-								'visible' => User::isAdmin () 
-						],
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
 
             'id',
             'title',
-            /* 'description:html',*/
             [
-				'attribute' => 'project_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
-				],
+                'attribute' => 'project_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('project_id');
+                }
+            ],
             [
-				'attribute' => 'type_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
-				],
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
+                'value' => function ($data) {
+                    return $data->platform;
+                }
+            ],
             [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
-            /* 'platform_id',*/
-            /* 'test_request_id',*/
-            /* 'duplicate_id',*/
-            /* 'conclusion',*/
-            'priority_id',
-            /* 'start_date:datetime',*/
-            /* 'end_date:datetime',*/
-            'estimated_time:datetime',
-            'actual_time:datetime',
-            'created_on:datetime',
-             [
-				'attribute' => 'assign_to_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('assign_to_id');  },
-				],
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            [
+                'attribute' => 'assign_to_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('assign_to_id');
+                }
+            ],
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriority();
+                }
+            ],
+            [
+                'attribute' => 'estimated_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Task::convert_seconds($data->estimated_time);
+                }
+            ],
+            [
+                'attribute' => 'actual_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Task::convert_seconds($data->actual_time);
+                }
+            ],
+            'created_on:datetime',
+
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 <script> 
 $('#bulk_delete_task-grid').click(function(e) {

@@ -140,13 +140,8 @@ class TeamController extends TController
             'user_id' => User::class
         ]);
         $post = \yii::$app->request->post();
-
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-       
-        if (isset($post['Team']) && isset($post['Team']['ids'])) {
+        
+        if ( isset($post['Team']) && isset($post['Team']['ids'])) {
 
             $teamIds = ($post['Team']['ids']);
             if (! empty($teamIds)) {
@@ -155,7 +150,7 @@ class TeamController extends TController
                     $new = new Team();
                     $new->loadDefaultValues();
                     $new->project_id = $id;
-                    $new->role_id = Yii::app()->user->id;
+                    $new->role_id = Yii::$app->user->id;
                     $new->user_id = $teamId;
 
                     if (! $new->save()) {}
