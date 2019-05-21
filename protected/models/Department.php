@@ -163,7 +163,7 @@ class Department extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                    'email'
+                    //'email'
                 ],
                 'unique'
             ],

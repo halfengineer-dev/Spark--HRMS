@@ -161,7 +161,7 @@ class Currency extends \app\components\TActiveRecord
                 [
                     'name'
                 ],
-                'app\components\TNameValidator'
+                'unique'
             ],
             [
                 [
@@ -422,23 +422,18 @@ class Currency extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
-        $faker = \Faker\Factory::create();
-        if (self::find()->count() != 0)
-            return;
         foreach ($data as $item) {
             $model = new self();
 
-            $model->name = isset($item['name']) ? $item['name'] : $faker->text(10);
+            $model->name = trim($item['name']);
 
-            $model->symbol = isset($item['symbol']) ? $item['symbol'] : $faker->text(10);
+            $model->symbol = self::getCurrencySymbol($model->name);
 
-            $model->ex_rate = isset($item['ex_rate']) ? $item['ex_rate'] : $faker->text(10);
+            $model->ex_rate = 1;
             $model->state_id = self::STATE_ACTIVE;
 
-            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
-            }
+            $model->type_id = 0;
+            $model->save();
         }
     }
 
@@ -452,29 +447,23 @@ class Currency extends \app\components\TActiveRecord
             $type = $modelold->name;
         }
 
-        $model = Yii::$app->cache->get($type);
+        $model = self::find()->cache(1)->where([
+            'name' => $type,
+            'state_id' => self::STATE_PUBLISHED
+        ]);
 
-        if ($model == null) {
-            $model = self::find()->where([
-                'name' => $type,
-                'state_id' => self::STATE_PUBLISHED
-            ]);
-            Yii::$app->cache->set($type, $model);
-        }
         return $model;
     }
 
     public static function getByName($name = 'USD')
     {
-        $model = false; // Yii::$app->cache->get($name);
+        $model = self::find()->cache(3600)
+            ->where([
+            'name' => $name,
+            'state_id' => self::STATE_ACTIVE
+        ])
+            ->one();
 
-        if ($model == false) {
-            $model = self::find()->where([
-                'name' => $name,
-                'state_id' => self::STATE_ACTIVE
-            ])->one();
-            Yii::$app->cache->set($name, $model);
-        }
         return $model;
     }
 
