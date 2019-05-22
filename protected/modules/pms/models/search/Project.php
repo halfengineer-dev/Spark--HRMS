@@ -113,7 +113,6 @@ class Project extends ProjectModel
 
         $query->andFilterWhere([
             't.client_id' => $this->client_id,
-            't.type_id' => $this->type_id,
             't.is_public' => $this->is_public,
             't.lead_id' => $this->lead_id,
             't.old_project_id' => $this->old_project_id,
@@ -148,6 +147,11 @@ class Project extends ProjectModel
             'like',
             't.planned_end_date',
             $this->planned_end_date
+        ])
+        ->andFilterWhere([
+            'like',
+            'ty.title',
+            $this->type_id
         ])
             ->andFilterWhere([
             'like',

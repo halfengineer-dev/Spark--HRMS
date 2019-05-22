@@ -156,10 +156,9 @@ class AgreementController extends TController
           
             $model->title = Html::encode($project->title) . '_SLA';
             $output = $this->Preview($id, true, $post['Agreement']);
- 			if ($model->content == null) {
+            if ($model->content == null) {
                 $model->content = $output;
             }
-           
             $model->save();
             return $this->redirect($model->getUrl('update',$model->id));
         }

@@ -60,7 +60,7 @@ echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::clas
         'class' => 'form-control'
     ],
     'clientOptions' => [
-        // 'minDate' => 0,
+        'minDate' => date('Y-m-d'),
         'changeMonth' => true,
         'changeYear' => true
     ]
@@ -76,7 +76,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
         'class' => 'form-control'
     ],
     'clientOptions' => [
-        // 'minDate' => 0,
+        'minDate' => date('Y-m-d'),
         'changeMonth' => true,
         'changeYear' => true
     ]
