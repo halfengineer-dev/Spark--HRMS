@@ -207,12 +207,8 @@ class AgreementController extends TController
     {
 
             $model = $this->findModel($id);
-            
-            
-            $mpdf = new TPdfWriter();
-            
+            $mpdf = new TPdfWriter();    
             $mpdf->WriteHTML($model->content);
-            $fileName = 'Export-' . time() . '.pdf';
             $mpdf->Output($model . '.pdf', 'D');
     }
 
