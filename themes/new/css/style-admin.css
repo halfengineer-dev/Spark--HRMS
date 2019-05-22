@@ -1951,3 +1951,7 @@ body,
 .fc-event:hover {
 	box-shadow: 0px 0px 5px rgba(0,0,0,0.4) !important;
 }
+.main_wrapper {
+	background: #f3f3f3;
+	padding-bottom: 40px;
+}

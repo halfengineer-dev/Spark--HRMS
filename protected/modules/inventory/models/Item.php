@@ -24,6 +24,7 @@
  */
 namespace app\modules\inventory\models;
 
+use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
@@ -352,7 +353,26 @@ class Item extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-
+  
+    public function afterSave($insert, $changedAttributes)
+    {
+        if($this->state_id == Item::STATE_LOW) {
+        $sub = 'Low Inventory Report';
+        $message = \yii::$app->view->renderFile('@app/modules/inventory/template/items.php', [
+            'model' => $this
+        ]);
+        $email = User::find()->where([
+            'id' => $this->created_by_id
+        ])->one();
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+     }
+    }
     public function asJson($with_relations = false)
     {
         $json = [];

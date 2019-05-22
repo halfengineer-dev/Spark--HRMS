@@ -19,7 +19,7 @@ use app\modules\inventory\models\Item;
 
 	<div class="row state-overview">
 		<?php if(User::isAdmin()){?>
-		<a href="<?php echo Url::toRoute(['profile/index']);?>">
+		<a href="<?php echo Url::toRoute(['/inventory']);?>">
 			<div class="col-md-2">
 				<section class="panel green ">
 					<div class="symbol">

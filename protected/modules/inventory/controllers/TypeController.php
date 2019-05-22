@@ -47,7 +47,7 @@ class TypeController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone', 
                             'ajax',
                             'mass'
                         ],
@@ -166,7 +166,32 @@ class TypeController extends TController
             'model' => $model
         ]);
     }
-
+    
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Type();
+        $model->loadDefaultValues();
+        $model->state_id = Type::STATE_ACTIVE;
+        
+        $model->title  = $old->title;   
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Type model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -265,6 +290,18 @@ class TypeController extends TController
                             'clear'
                         ],
                         'visible' => User::isAdmin()
+                    ];
+                }
+                break;
+            case 'clone':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
                     ];
                 }
                 break;
