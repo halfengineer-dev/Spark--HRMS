@@ -20,42 +20,34 @@ use yii\helpers\Html;
     echo $form->errorSummary($model);
     ?>
 
-<div class="col-md-6">
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-	 	
-		 <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); ?>
-	 		
-		<?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '']) ?>
+	<div class="col-md-12">
 
-	</div>
-	<div class="col-md-6">
+		 <?php echo $form->field($model, 'is_scope')->checkbox(['checked' => 'true'])->label("Enable Scope")?>
+	 	
+		 <?php echo $form->field($model, 'is_terms')->checkbox(['checked' => 'true'])->label("Enable Terms") ?>
+	 		
+		 <?php echo $form->field($model, 'is_confidential')->checkbox(['checked' => 'true'])->label("Enable Confidential") ?>
+	 		
+		 <?php echo $form->field($model, 'is_warranty')->checkbox(['checked' => 'true'])->label("Enable Warranty") ?>
+	 		
+		 <?php echo $form->field($model, 'is_liability')->checkbox(['checked' => 'true'])->label("Enable Liability") ?>
 
-		 <?php echo $form->field($model, 'is_scope')->checkbox()->label("Enable Scope")?>
+		 <?php echo $form->field($model, 'is_parties')->checkbox(['checked' => 'true'])->label("Enable Parties") ?>
 	 	
-		 <?php echo $form->field($model, 'is_terms')->checkbox()->label("Enable Terms") ?>
-	 		
-		 <?php echo $form->field($model, 'is_confidential')->checkbox()->label("Enable Confidential") ?>
-	 		
-		 <?php echo $form->field($model, 'is_warranty')->checkbox()->label("Enable Warranty") ?>
-	 		
-		 <?php echo $form->field($model, 'is_liability')->checkbox()->label("Enable Liability") ?>
-
-		 <?php echo $form->field($model, 'is_parties')->checkbox()->label("Enable Parties") ?>
+		 <?php echo $form->field($model, 'is_mediation')->checkbox(['checked' => 'true'])->label("Enable Mediation") ?>
+		 <?php echo $form->field($model, 'is_miscellaneous')->checkbox(['checked' => 'true'])->label("Enable Miscellaneous") ?>
 	 	
-		 <?php echo $form->field($model, 'is_mediation')->checkbox()->label("Enable Mediation") ?>
-		 <?php echo $form->field($model, 'is_miscellaneous')->checkbox()->label("Enable Miscellaneous") ?>
+		 <?php echo $form->field($model, 'is_payment')->checkbox(['checked' => 'true'])->label("Enable Payment") ?>
+	 	<?php echo $form->field($model, 'is_task')->checkbox(['checked' => 'true'])->label("Enable Task") ?>
 	 	
-		 <?php echo $form->field($model, 'is_payment')->checkbox()->label("Enable Payment") ?>
-	 	<?php echo $form->field($model, 'is_task')->checkbox()->label("Enable Task") ?>
-	 	
-		 <?php echo $form->field($model, 'is_deliverable')->checkbox()->label("Enable Deliverable") ?>
+		 <?php echo $form->field($model, 'is_deliverable')->checkbox(['checked' => 'true'])->label("Enable Deliverable") ?>
 	
 	 			</div>
 
 	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'agreement-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Next') : Yii::t('app', 'Update'), ['id'=> 'agreement-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
 

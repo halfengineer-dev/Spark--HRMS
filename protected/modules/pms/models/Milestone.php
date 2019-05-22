@@ -501,4 +501,17 @@ class Milestone extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public static function totalAmount($id){
+        $currency = null;
+        $amount = 0;
+        $milestones =Milestone::findActive()->where(['project_id' => $id]);
+        if($milestones != null){
+            foreach ($milestones->each() as $milestone){
+                $currency = $milestone->currency->symbol;
+                $amount += $milestone->amount;
+            }
+        }
+        return $currency.$amount;
+    }
 }
