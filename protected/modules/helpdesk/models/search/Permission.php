@@ -1,0 +1,84 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+namespace app\modules\helpdesk\models\search;
+
+use Yii;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use app\modules\helpdesk\models\Permission as PermissionModel;
+
+/**
+ * Permission represents the model behind the search form about `app\modules\helpdesk\models\Permission`.
+ */
+class Permission extends PermissionModel
+{
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['id', 'helpdesk_id', 'type_id', 'state_id', 'priority_id', 'assign_to_id', 'created_by_id'], 'integer'],
+            [['title', 'description', 'conclusion', 'start_date', 'end_date', 'expired_date', 'created_on'], 'safe'],
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+    public function beforeValidate(){
+            return true;
+    }
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = PermissionModel::find();
+
+		        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+						'defaultOrder' => [
+								'id' => SORT_DESC
+						]
+				]
+        ]);
+
+        if (!($this->load($params) && $this->validate())) {
+            return $dataProvider;
+        }
+
+        $query->andFilterWhere([
+            'helpdesk_id' => $this->helpdesk_id,
+            'type_id' => $this->type_id,
+            'state_id' => $this->state_id,
+            'priority_id' => $this->priority_id,
+            'assign_to_id' => $this->assign_to_id,
+            'created_by_id' => $this->created_by_id,
+        ]);
+
+        $query->andFilterWhere(['like', 'id', $this->id])
+            ->andFilterWhere(['like', 'title', $this->title])
+            ->andFilterWhere(['like', 'description', $this->description])
+            ->andFilterWhere(['like', 'conclusion', $this->conclusion])
+            ->andFilterWhere(['like', 'start_date', $this->start_date])
+            ->andFilterWhere(['like', 'end_date', $this->end_date])
+            ->andFilterWhere(['like', 'expired_date', $this->expired_date])
+            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+
+        return $dataProvider;
+    }
+}
