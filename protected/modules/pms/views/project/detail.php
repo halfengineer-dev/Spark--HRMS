@@ -28,14 +28,6 @@ echo TDashBox::widget([
             'data' => $model->getPendingInvoices(),
             'header' => 'Invoice'
         ],
-        [
-            'url' => Url::toRoute([
-                '/pms/invoice/index'
-            ]),
-            
-            'data' => $model->getPendingInvoices(),
-            'header' => 'Invoice'
-        ]
     ]
 ]);
 ?>		</div>
