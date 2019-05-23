@@ -14,144 +14,149 @@ use app\modules\poll\models\search\Response as ResponseSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+
 /**
  * ResponseController implements the CRUD actions for Response model.
  */
 class ResponseController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												//'delete',
-												'ajax',
-												'mass'
-										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            // 'delete',
+                            'ajax',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
 
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all Response models.
+     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new ResponseSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single Response model.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionView($id)
     {
+       
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new Response model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
-    public function actionAdd( $id)
+    public function actionAdd($id)
     {
         $model = new Response();
         $model->loadDefaultValues();
         $model->state_id = Response::STATE_ACTIVE;
-        
-        $checkResponseSubmition = Response::findOne(['question_id' => $id, 'created_by_id' => Yii::$app->user->id]);
-        if(!empty($checkResponseSubmition)){
-            Yii::$app->getSession()->setFlash('danger','You already submitted answer for this Question.');
+
+        $checkResponseSubmition = Response::findOne([
+            'question_id' => $id,
+            'created_by_id' => Yii::$app->user->id
+        ]);
+        if (! empty($checkResponseSubmition)) {
+            Yii::$app->getSession()->setFlash('danger', 'You already submitted answer for this Question.');
             return $this->redirect(Yii::$app->request->referrer);
         }
-        
-        
+
         if (is_numeric($id)) {
             $resume = Post::findOne($id);
             if ($resume)
                 $model->question_id = $id;
-                else
-                    throw new NotFoundHttpException('The requested resume does not exist.');
+            else
+                throw new NotFoundHttpException('The requested post does not exist.');
         }
-        
-        
+
         $model->checkRelatedData([
-       	'created_by_id' => User::class,
-	'question_id' => Post::class,
+            'created_by_id' => User::class,
+            'question_id' => Post::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
-		
-		
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-  
-    
+
     /**
      * Updates an existing Response model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -159,24 +164,24 @@ class ResponseController extends TController
     {
         $model = $this->findModel($id);
 
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Deletes an existing Response model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -184,18 +189,21 @@ class ResponseController extends TController
     {
         $model = $this->findModel($id);
 
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
+
     /**
      * Truncate an existing Response model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -214,9 +222,22 @@ class ResponseController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Response::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+
     /**
      * Finds the Response model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return Response the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -225,18 +246,19 @@ class ResponseController extends TController
     {
         if (($model = Response::findOne($id)) !== null) {
 
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -251,24 +273,8 @@ class ResponseController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
-                    if ($model->exportData() == true)
-                        $this->menu['index'] = [
-                            'label' => '<i class="fa fa-print"></i> ' . Yii::t('app', 'Export'),
-                            'title' => 'Export',
-                            'url' => Url::current([
-                                'export' => 1
-                            ]),
-                            'visible' => User::isAdmin()
-                        ];
-                        
+                 
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -299,7 +305,7 @@ class ResponseController extends TController
                     ];
                 }
                 break;
- 
+
             default:
             case 'view':
                 {
@@ -318,10 +324,10 @@ class ResponseController extends TController
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => false
                         );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')

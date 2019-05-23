@@ -4,8 +4,6 @@ use app\modules\pms\models\Milestone;
 
 <font face="arial" size="">
 
-
-
 	<center align="center">SOFTWARE DEVELOPMENT AGREEMENT</center> <br /> <br />
 	<b>THIS AGREEMENT </b>is made on <b><?php echo date('M d,Y');?> BETWEEN</b>
 	<br /> <br /> 1. <b>[" <?php
@@ -293,7 +291,7 @@ if (! empty($client->name)) {
 			<td class="lefttxt" align="left"><?php echo $client->address;?>
 				</td>
 			<td class="righttxt" align="left">Address:</td>
-			<td class="righttxt" align="left"><?php //echo Yii::app()->params['address']; ?>
+			<td class="righttxt" align="left"><?php echo "ToXSL Technologies Pvt. Ltd"; ?>
 				</td>
 		</tr>
 

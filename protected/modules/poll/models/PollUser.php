@@ -20,7 +20,6 @@
  */
 namespace app\modules\poll\models;
 
-use app\modules\poll\models\Post;
 use app\models\User;
 use Yii;
 
@@ -268,7 +267,7 @@ class PollUser extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -313,8 +312,25 @@ class PollUser extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
+    }
+
+    public function getUrl($action = 'view', $id = null)
+    {
+        $params = [
+            '/poll/' . $this->getControllerID() . '/' . $action
+        ];
+        if ($id != null)
+            $params['id'] = $id;
+        else
+            $params['id'] = $this->id;
+        // add the title parameter to the URL
+        if ($this->hasAttribute('title'))
+            $params['title'] = $this->title;
+        else
+            $params['title'] = (string) $this;
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
 
     public function asJson($with_relations = false)
@@ -330,7 +346,7 @@ class PollUser extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -342,7 +358,7 @@ class PollUser extends \app\components\TActiveRecord
             }
             // poll
             $list = $this->poll;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -354,7 +370,7 @@ class PollUser extends \app\components\TActiveRecord
             }
             // user
             $list = $this->user;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -374,7 +390,7 @@ class PollUser extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->poll_id = 1;
             $model->user_id = 1;
             $model->state_id = $states[rand(0, count($states))];
@@ -390,12 +406,12 @@ class PollUser extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->poll_id = isset($item['poll_id']) ? $item['poll_id'] : 1;
-            
+
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             if (! $model->save()) {
                 self::log($model->getErrorsString());

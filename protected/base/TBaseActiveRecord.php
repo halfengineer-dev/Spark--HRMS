@@ -59,6 +59,7 @@ class TBaseActiveRecord extends ActiveRecord
     {
         return Yii::$app->formatter->asDate(time(), 'long');
     }
+
     public function getFiles()
     {
         return $this->hasMany(File::className(), [
@@ -67,6 +68,7 @@ class TBaseActiveRecord extends ActiveRecord
             'model_type' => self::className()
         ]);
     }
+
     public function getComments()
     {
         return $this->hasMany(Comment::class, [
@@ -119,5 +121,34 @@ class TBaseActiveRecord extends ActiveRecord
     {
         WorkflowType::afterModelDelete($this);
         return parent::afterDelete();
+    }
+
+    public static function massDelete($action = 'delete')
+    {
+        $Ids = \Yii::$app->request->post('ids', []);
+        $response['status'] = 'OK';
+        if (! empty($Ids)) {
+            try {
+                foreach ($Ids as $Id) {
+                    $model = self::findOne($Id);
+                    if (! empty($model) && ($model instanceof ActiveRecord)) {
+                        if ($action == 'delete') {
+                            if (($model instanceof User) && ($model->id == \Yii::$app->user->id)) {
+                                throw new \Exception('Could not delete');
+                            } else {
+                                $model->delete();
+                            }
+                        } else {
+                            throw new \Exception('Delete Action not performed');
+                        }
+                    }
+                }
+            } catch (\Exception $e) {
+                $response['status'] = 'NOK';
+                $response['error'] = $e->getMessage();
+            }
+        }
+        \Yii::$app->response->format = 'json';
+        return $response;
     }
 }

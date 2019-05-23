@@ -33,7 +33,7 @@ if (! empty($menu))
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+           
             
             'id',
             [
@@ -65,7 +65,6 @@ if (! empty($menu))
                     return $data->getType();
                 }
             ],
-            /* 'created_on:datetime',*/
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -76,6 +75,7 @@ if (! empty($menu))
             
             [
                 'class' => 'app\components\TActionColumn',
+                'template'=> "{view}&nbsp{delete}",
                 'header' => '<a>Actions</a>'
             ]
         ]
