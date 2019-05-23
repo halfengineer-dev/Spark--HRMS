@@ -1955,3 +1955,6 @@ body,
 	background: #f3f3f3;
 	padding-bottom: 40px;
 }
+.green .symbol i {
+    color: #fff;
+}

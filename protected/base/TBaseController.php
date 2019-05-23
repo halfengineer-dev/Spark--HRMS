@@ -98,9 +98,9 @@ abstract class TBaseController extends Controller
     public function renderNav()
     {
         $nav_left = [
-
-            self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'tachometer', (! User::isGuest())),
-
+            'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '#', 'dashboard', User::isManager(), [
+                self::addMenu(Yii::t('app', 'Developer'), '//dashboard/index', 'tachometer', (! User::isGuest()))
+           ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isManager()),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'tasks', User::isAdmin()),
