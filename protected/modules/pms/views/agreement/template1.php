@@ -216,7 +216,7 @@ if (! empty($client->company_name)) {
 			<?php foreach ($platforms as $key=> $platform) {?>
 			<tr align="center">
 			<td class="centertxt"><?php echo ++$key;?></td>
-			<td class="centertxt"><?php echo $platform->getPlatformOptions($platform->type_id).' Application';?></td>
+			<td class="centertxt"><?php echo $platform->type->title.' Application';?></td>
 		</tr>
 			<?php }?>
 

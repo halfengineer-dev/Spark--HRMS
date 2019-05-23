@@ -155,7 +155,7 @@ class AgreementController extends TController
         if ($model->load($post)) {
           
             $model->title = Html::encode($project->title) . '_SLA';
-            $output = $this->Preview($id, true, $post['Agreement']);
+            $output = $this->preview($id, true, $post['Agreement']);
             if ($model->content == null) {
                 $model->content = $output;
             }
@@ -168,7 +168,7 @@ class AgreementController extends TController
         ]);
     }
 
-    public function Preview($id = null, $ret = false, $checks = null)
+    public function preview($id = null, $ret = false, $checks = null)
     {
         
         $project = Project::findOne($id);
