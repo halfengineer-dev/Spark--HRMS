@@ -1,5 +1,6 @@
 <?php
 use app\assets\AppAsset;
+use app\components\FlashMessage;
 use app\components\TActiveForm;
 use app\modules\shadow\components\ShadowWidget;
 use yii\helpers\Html;
@@ -173,7 +174,7 @@ $this->beginBody()?>
 									<li><a
 										href="<?php
 
-echo Url::toRoute([
+        echo Url::toRoute([
             '/user/logout'
         ]);
         ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out
@@ -200,7 +201,7 @@ echo Url::toRoute([
 			 <?=Breadcrumbs::widget ( [ 'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] ] )?>
 			<!--body wrapper start-->
 			<section class="main_wrapper">
-
+			<?= FlashMessage::widget()?> 	
 			<?= ShadowWidget::widget ()?>
                 <?=$content;?>
 
