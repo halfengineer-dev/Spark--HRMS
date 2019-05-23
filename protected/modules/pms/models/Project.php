@@ -1227,7 +1227,7 @@ class Project extends \app\components\TActiveRecord
                         $change = $this->getState();
                     }
                     if ($key == 'type_id') {
-                        $change = $this->getType();
+                        $change = $this->type;
                     }
                     $msg .= " " . Inflector::camel2words($key) . " : $change ,";
                 }
@@ -1359,6 +1359,22 @@ class Project extends \app\components\TActiveRecord
             }
             $feedback->save();
         }
+    }
+    
+    public function getTotalTime()
+    {
+        $data = ProjectStatus::find()->select('work_time')
+        ->where([
+            'project_id' => $this->id
+        ])
+        ->sum('work_time');
+
+        if ($data){
+            return round($data->totalTime / 3600);
+        }else{
+            return 0;
+        }
+        
     }
 
 }
