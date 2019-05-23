@@ -1,0 +1,525 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+
+/**
+ * This is the model class for table "tbl_helpdesk_ticket".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property string $description
+ * @property integer $helpdesk_id
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property string $conclusion
+ * @property integer $priority_id
+ * @property string $start_date
+ * @property string $end_date
+ * @property integer $estimated_time
+ * @property integer $actual_time
+ * @property string $created_on
+ * @property integer $assign_to_id
+ * @property integer $created_by_id === Related data ===
+ * @property User $assignTo
+ * @property User $createdBy
+ * @property Type $helpdesk
+ * @property TicketType $type
+ */
+namespace app\modules\helpdesk\models;
+
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
+
+class Ticket extends \app\components\TActiveRecord
+{
+
+    public function __toString()
+    {
+        return (string) $this->title;
+    }
+
+    public static function getHelpdeskOptions()
+    {
+        return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
+    }
+
+    public static function getTypeOptions()
+    {
+        return ArrayHelper::Map ( TicketType::findActive ()->all (), 'id', 'title' );
+    }
+
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
+
+    public static function getPriorityOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+    }
+
+    public function getPriority()
+    {
+        $list = self::getPriorityOptions();
+        return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
+    }
+
+    public static function getAssignToOptions()
+    {
+        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->start_date)) {
+                $this->start_date = date('Y-m-d');
+            }
+            if (empty($this->end_date)) {
+                $this->end_date = date('Y-m-d');
+            }
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = self::getCurrentUser();
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%helpdesk_ticket}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'title',
+                    'helpdesk_id',
+                    'estimated_time',
+                    'actual_time',
+                    'assign_to_id',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'description'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'helpdesk_id',
+                    'type_id',
+                    'state_id',
+                    'priority_id',
+                    'estimated_time',
+                    'actual_time',
+                    'assign_to_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'start_date',
+                    'end_date',
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'title',
+                    'conclusion'
+                ],
+                'string',
+                'max' => 256
+            ],
+            [
+                [
+                    'assign_to_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'assign_to_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'helpdesk_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Type::className(),
+                'targetAttribute' => [
+                    'helpdesk_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => TicketType::className(),
+                'targetAttribute' => [
+                    'type_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'title',
+                    'conclusion'
+                ],
+                'trim'
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'title' => Yii::t('app', 'Title'),
+            'description' => Yii::t('app', 'Description'),
+            'helpdesk_id' => Yii::t('app', 'Helpdesk'),
+            'type_id' => Yii::t('app', 'Type'),
+            'state_id' => Yii::t('app', 'State'),
+            'conclusion' => Yii::t('app', 'Conclusion'),
+            'priority_id' => Yii::t('app', 'Priority'),
+            'start_date' => Yii::t('app', 'Start Date'),
+            'end_date' => Yii::t('app', 'End Date'),
+            'estimated_time' => Yii::t('app', 'Estimated Time'),
+            'actual_time' => Yii::t('app', 'Actual Time'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'assign_to_id' => Yii::t('app', 'Assign To'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAssignTo()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'assign_to_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getHelpdesk()
+    {
+        return $this->hasOne(Type::className(), [
+            'id' => 'helpdesk_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getType()
+    {
+        return $this->hasOne(TicketType::className(), [
+            'id' => 'type_id'
+        ]);
+    }
+
+    public static function getHasManyRelations()
+    {
+        $relations = [];
+
+        $relations['feeds'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+        return $relations;
+    }
+
+    public static function getHasOneRelations()
+    {
+        $relations = [];
+        $relations['assign_to_id'] = [
+            'assignTo',
+            'User',
+            'id'
+        ];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['helpdesk_id'] = [
+            'helpdesk',
+            'Type',
+            'id'
+        ];
+        $relations['type_id'] = [
+            'type',
+            'TicketType',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        return true;
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+
+        return true;
+    }
+
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['title'] = $this->title;
+        $json['description'] = $this->description;
+        $json['helpdesk_id'] = $this->helpdesk_id;
+        $json['type_id'] = $this->type_id;
+        $json['state_id'] = $this->state_id;
+        $json['conclusion'] = $this->conclusion;
+        $json['priority_id'] = $this->priority_id;
+        $json['start_date'] = $this->start_date;
+        $json['end_date'] = $this->end_date;
+        $json['estimated_time'] = $this->estimated_time;
+        $json['actual_time'] = $this->actual_time;
+        $json['created_on'] = $this->created_on;
+        $json['assign_to_id'] = $this->assign_to_id;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // assignTo
+            $list = $this->assignTo;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['assignTo'] = $relationData;
+            } else {
+                $json['assignTo'] = $list;
+            }
+            // createdBy
+            $list = $this->createdBy;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['createdBy'] = $list;
+            }
+            // helpdesk
+            $list = $this->helpdesk;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['helpdesk'] = $relationData;
+            } else {
+                $json['helpdesk'] = $list;
+            }
+            // type
+            $list = $this->type;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['type'] = $relationData;
+            } else {
+                $json['type'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public function getControllerID()
+    {
+        return '/helpdesk/' . parent::getControllerID();
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+
+            $model->title = $faker->text(10);
+            $model->description = $faker->text;
+            $model->helpdesk_id = 1;
+            $model->type_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
+            $model->conclusion = $faker->text(10);
+            $model->priority_id = 1;
+            $model->start_date = $faker->dateTime($max = 'now', $timezone = null);
+            $model->end_date = $faker->dateTime($max = 'now', $timezone = null);
+            $model->estimated_time = $faker->text(10);
+            $model->actual_time = $faker->text(10);
+            $model->assign_to_id = 1;
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+
+            $model->helpdesk_id = isset($item['helpdesk_id']) ? $item['helpdesk_id'] : 1;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->conclusion = isset($item['conclusion']) ? $item['conclusion'] : $faker->text(10);
+
+            $model->priority_id = isset($item['priority_id']) ? $item['priority_id'] : 1;
+
+            $model->start_date = isset($item['start_date']) ? $item['start_date'] : $faker->dateTime($max = 'now', $timezone = null);
+
+            $model->end_date = isset($item['end_date']) ? $item['end_date'] : $faker->dateTime($max = 'now', $timezone = null);
+
+            $model->estimated_time = isset($item['estimated_time']) ? $item['estimated_time'] : $faker->text(10);
+
+            $model->actual_time = isset($item['actual_time']) ? $item['actual_time'] : $faker->text(10);
+
+            $model->assign_to_id = isset($item['assign_to_id']) ? $item['assign_to_id'] : 1;
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
+        }
+    }
+}
