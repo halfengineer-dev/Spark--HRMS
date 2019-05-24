@@ -263,7 +263,7 @@ class ProjectStatusController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
+                   /*  $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
@@ -278,7 +278,7 @@ class ProjectStatusController extends TController
                             'clear'
                         ],
                         'visible' => User::isAdmin()
-                    ];
+                    ]; */
                 }
                 break;
             case 'update':
