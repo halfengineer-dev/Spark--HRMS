@@ -42,6 +42,7 @@ use app\models\File;
 use app\models\User;
 use app\modules\qa\models\Request;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
@@ -880,7 +881,69 @@ class Task extends \app\components\TActiveRecord
             'project_id',
             $projectid
         ]);
+
         return $task;
+    }
+
+    public static function assignedTasks($state_id = self::STATE_NEW)
+    {
+        $projectid = Team::find()->select([
+            'project_id'
+        ])->where([
+            'user_id' => \Yii::$app->user->id
+        ]);
+        $task = self::find()->Where([
+            'state_id' => $state_id
+        ])->andWhere([
+            'in',
+            'project_id',
+            $projectid
+        ]);
+
+        return $task;
+    }
+
+    public static function timerReport()
+    {
+        $query = self::find()->alias('t');
+        $query->andWhere([
+            '!=',
+            't.estimated_time',
+            '0'
+        ]);
+        $query->andWhere([
+            '!=',
+            't.actual_time',
+            '0'
+        ]);
+        $query->andWhere([
+            '!=',
+            'actual_time',
+            '0'
+        ]);
+        $query->andWhere([
+            'not in',
+            't.state_id', [
+                self::STATE_UNDERREVIEW,
+                self::STATE_CLOSED,
+                self::STATE_FIXED
+            ]
+        ]);
+        $query->andFilterWhere([
+            '>',
+            't.actual_time',
+            't.estimated_time'
+        ]);
+
+    
+        return new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
     }
 
     public function getTeamUsers()
@@ -943,7 +1006,8 @@ class Task extends \app\components\TActiveRecord
     {
         $valid = true;
         $timecheck = '0:30';
-        $time1 = strtotime($timecheck) - strtotime('TODAY');;
+        $time1 = strtotime($timecheck) - strtotime('TODAY');
+        ;
         $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
 
         if ($time2 < $time1) {
@@ -951,23 +1015,21 @@ class Task extends \app\components\TActiveRecord
             $valid = false;
         }
     }
-    
+
     public static function convert_seconds($time)
     {
         $days = floor($time / (60 * 60 * 24));
         $time -= $days * (60 * 60 * 24);
-        
+
         $hours = floor($time / (60 * 60));
         $time -= $hours * (60 * 60);
-        
+
         $minutes = floor($time / 60);
         $time -= $minutes * 60;
-        
+
         $seconds = floor($time);
         $time -= $seconds;
-        
+
         return date("H:i:s", strtotime("{$hours}:{$minutes}:{$seconds}"));
     }
-    
-    
 }
