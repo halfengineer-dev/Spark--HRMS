@@ -79,7 +79,16 @@ a.btn-cta-secondary:hover,
 .btn-cta-secondary:hover {
 	background: #fff;
 	border: 2px solid #51a746;
-	color: #51a746;
+	color: #51a746;.hk_footer_widgets .hk_widget_title h4 {
+    color: #fff;
+    display: inline-block;
+    font-size: 20px;
+    line-height: 20px;
+    margin-top: 0;
+    position: relative;
+    padding-bottom: 12px;
+    margin-top: 29px;
+}
 }
 
 a.btn-cta-secondary:hover .fa,
@@ -2212,4 +2221,163 @@ textarea.form-control {
     border-radius: 30px;
     text-transform: capitalize;
     box-shadow: 0 10px 16px 1px rgba(174, 199, 251, 1);
+}
+.hk_footer_widgets .hk_widget_title h4 {
+    color: #fff;
+    display: inline-block;
+    font-size: 20px;
+    line-height: 20px;
+    margin-top: 0;
+    position: relative;
+    padding-bottom: 12px;
+    margin-top: 29px;
+}
+.footer_social li i {
+    display: inline-block;
+    margin: 0 4px;
+    width: 70px;
+    height: 38px;
+    padding: 12px 0px;
+    border: 1px solid #8d8d8d;
+    border-radius:0;
+    font-size: 17px !important;
+    color: #dbdbdb;
+    background-color: #a5161600;
+    transition: all .5s ease-in-out;
+    -moz-transition: all .25s ease-in-out;
+    -webkit-transition: all .25s ease-in-out;
+}
+.footer {
+
+    background: #202736 none repeat scroll 0 0;
+    padding-bottom: 20px;
+
+}
+.main-title {
+    border-radius: 5px;
+    height: 300px;
+    margin-top: 30px;
+    padding:10px;
+}
+.form-panel {
+    color: white;
+    position:relative;
+}
+.form-panel:after{
+	    background: #8fcc87 none repeat scroll 0 0;
+    bottom: 0;
+    content: "";
+    height: 1px;
+    left: 0;
+    position: absolute;
+    width: 70px;
+    top: 35px;
+}
+.para-form {
+
+    color: #d2d2d2;
+
+}
+input[type=text]{
+	border-radius:0;
+	background: #f69a2b;
+	border:none;
+	color:white;
+	margin-bottom:20px;
+}
+input[type=email]{
+	border-radius:0;
+	background: #26AAE2;
+	border:none;
+	color:white;
+	margin-bottom:20px;
+}
+::placeholder {
+  color: white !important;
+}
+.custom {
+    width: 100%;
+    border-radius: 0;
+    height: 40px;
+
+}
+.u-floatRight {
+
+    float: right;
+
+}
+
+.para-about {
+    width: 80%;
+    color: white;
+    margin-top: 10px;
+    line-height: 25px;
+}
+.logo-promis {
+    margin-top: 60px;
+}
+.hk_footer_widgets .hk_widget_title {
+    padding-bottom: 3px;
+    padding-top: 50px;
+}
+.about-us {
+
+    border: 1px solid white;
+    height: 200px;
+    width: 80%;
+    margin-top: 60px;
+padding: 10px;
+position:relative;
+}
+.card {
+    background-color: #f7f7f7;
+    border-radius: 2px;
+    box-shadow: none;
+    margin: 0px auto 0px;
+    padding: 0px 0px 0px 0px;
+    border: 1px solid #eee;
+}
+.card-header {
+font-weight:700;
+    font-size: 25px;
+    background: #bfbbbb9e;
+}
+.card-title {
+
+    text-align: left;
+    font-size: 20px;
+
+}
+
+.card-text {
+
+    text-align: left;
+
+}
+.para-form {
+    padding-top: 15px;
+}
+.card-footer {
+    width: 100%;
+    background: #0c0b0b;
+    padding: 10px;
+    margin-top: 5px;
+    color: white;
+}
+
+.about-us {
+
+    overflow-y: scroll;
+ 
+
+}
+.hk_section_padding {
+    padding-bottom: 20px;
+    padding-top: 0px;
+}
+.card-header {
+    font-weight: 700;
+    font-size: 25px;
+    background: #337ab7;
+    color: white;
 }

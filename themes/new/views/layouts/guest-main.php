@@ -51,8 +51,7 @@ AppAsset::register($this);
 	<header id="header" class="header">
 		<div class="container">
 			<h1 class="logo pull-left">
-				<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3>
-				</a>
+				<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3> </a>
 			</h1>
 			<!--//logo-->
 			<nav id="main-nav" class="main-nav navbar-right" role="navigation">
@@ -78,11 +77,11 @@ AppAsset::register($this);
 						<li
 							class="<?php echo ( \Yii::$app->controller->id == 'site' && \Yii::$app->controller->action->id == 'pricing' ) ? 'active' : null; ?> nav-item"><a
 							href="<?=Url::to(['/pricing']);?>">Pricing</a></li>
-							
-							<li
+
+						<li
 							class="<?php echo ( \Yii::$app->controller->id == 'content' && \Yii::$app->controller->action->id == 'index' ) ? 'active' : null; ?> nav-item"><a
 							href="<?=Url::to(['/help']);?>">Help</a></li>
-							
+
 						<li
 							class="<?php echo ( \Yii::$app->controller->id == 'blog' && \Yii::$app->controller->action->id == 'index' ) ? 'active' : null; ?> nav-item"><a
 							href="<?=Url::to(['/blog']);?>">Blog</a></li>
@@ -127,60 +126,109 @@ AppAsset::register($this);
 	<!--body wrapper end-->
 
 	<footer>
-		<div class="hk_footer_wrapper hk_section_padding">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-3 col-sm-3 col-xs-12">
-						<div class="hk_about_us_wrapper">
-							<div class="hk_footer_logo">
-								<a href="<?= Url::home();?>"> <img
-									src="<?= $this->theme->getUrl('img/jitalent_white.png');?>"
-									width="130px" alt="jiTalent">
-								</a>
+		<div class="container">
+			<div class="row">
+				<div class="col-md-4 col-sm-3 col-xs-12">
+					<div class="hk_about_us_wrapper">
+						<div class="hk_footer_logo">
+							<a href="<?= Url::home();?>">
+								<h2 class="logo-promis">Promis.One</h2>
+							</a>
 
-							</div>
-							<div class="hk_about_us">
-								<p>
-									jiTalent allows organizations to manage their complete talent
-									acquisition process within a single platform.<br />
-									<a href="<?php echo Url::to(['/aboutus']);?>"
-										class="hk_read_more">Read More</a>
-								</p>
+						</div>
+						<div class="hk_about_us">
+							<p>
+								promis.one allows organizations to manage their complete talent
+								acquisition process within a single platform. <a
+									href="<?php echo Url::to(['/aboutus']);?>" class="hk_read_more">Read
+									More</a><br />
+							</p>
 
-							</div>
+						</div>
 
-							<ul class="footer_social list-inline">
+						<ul class="footer_social list-inline">
 
-								<li><a href="https://www.facebook.com/jiTalent/" target="blank"><i
-										class="fa fa-facebook"></i></a></li>
-								<li><a href="https://plus.google.com/+Bemployable"
-									target="blank"><i class="fa fa-google-plus"></i></a></li>
-								<li><a href="https://twitter.com/jitalent" target="blank"><i
-										class="fa fa-twitter"></i></a></li>
+							<li><a href="https://www.facebook.com/jiTalent/" target="blank"><i
+									class="fa fa-facebook"></i></a></li>
+							<li><a href="https://plus.google.com/+Bemployable" target="blank"><i
+									class="fa fa-google-plus"></i></a></li>
+							<li><a href="https://twitter.com/jitalent" target="blank"><i
+									class="fa fa-twitter"></i></a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="col-md-4 col-sm-3">
+					<div class="hk_footer_widgets">
+						<div class="hk_widget_title headline ">
+							<h4>Quick Links</h4>
+						</div>
+						<div class="hk_footer_links">
+							<ul>
+								<li><a href="<?php echo Url::to(['/terms']);?>">Terms of
+										services</a></li>
+								<li><a href="<?php echo Url::to(['/aboutus']);?>">About Us</a></li>
+								<li><a href="<?php echo Url::to(['/privacy']);?>">Privacy Policy</a></li>
+
 							</ul>
 						</div>
 					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="main-title">
+						<h3 class="form-panel">Subsccribe</h3>
+						<p class="para-form">Subscribe our newsletter for discount and
+							coupon codes</p>
+						<form>
 
 
-					<div class="col-md-3 col-sm-3">
-						<div class="hk_footer_widgets">
-							<div class="hk_widget_title headline ">
-								<h4>Quick Links</h4>
-							</div>
-							<div class="hk_footer_links">
-								<ul>
-									<li><a href="<?php echo Url::to(['/terms']);?>">Terms of
-											services</a></li>
-									<li><a href="<?php echo Url::to(['/aboutus']);?>">About Us</a></li>
-									<li><a href="<?php echo Url::to(['/privacy']);?>">Privacy
-											Policy</a></li>
+							<input type="text" class="form-control" placeholder="Name">
+							<button type="button" class="btn custom  btn-success">Subscribe</button>
 
-								</ul>
+						</form>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+		<div class="hk_footer_wrapper hk_section_padding">
+			<div class="container">
+				<div class="row">
+
+
+					<div class="col-md-4 col-sm-3">
+						<div class="about-us">
+							<div class="card text-center">
+								<div class="card-header">About-Us</div>
+								<div class="card-body">
+									<h5 class="card-title">feature</h5>
+									<p class="card-text">With supporting lead-in to additional content text below as a natural
+										lead-in to additional content.</p>
+										<h5 class="card-title">Detailes</h5>
+									<p class="card-text">With supporting lead-in to additional content text below as a natural
+										lead-in to additional content.</p>
+										
+										<img
+							src="<?php
+    echo $this->theme->getUrl('img/61247349_838319163200308_1561323768620515328_n.jpg')?>"
+							alt="jiwebtech">
+								<h5 class="card-title">Detailes</h5>
+									<p class="card-text">With supporting lead-in to additional content text below as a natural
+										lead-in to additional content.</p>
+										<img
+							src="<?php
+    echo $this->theme->getUrl('img/img_1.png')?>"
+							alt="jiwebtech">
+										
+							<div class="card-footer">End more</div>
+								</div>
+								
 							</div>
 						</div>
 					</div>
 
-					<div class="col-md-3 col-sm-3">
+					<div class="col-md-4 col-sm-3">
 						<div class="hk_footer_widgets">
 							<div class="hk_widget_title headline ">
 								<h4>Recent Blog</h4>
@@ -233,16 +281,16 @@ AppAsset::register($this);
 
 
 
-					<div class="col-md-3 col-sm-3">
+					<div class="col-md-4 col-sm-3">
 						<div class="hk_footer_widgets">
 							<div class="hk_widget_title headline ">
 								<h4>Contact Info</h4>
 							</div>
 							<div class="hk_footer_links">
 								<ul>
-									<li><span class=""></span><a href="#"> jiTalent </a></li>
+									<li><span class=""></span><a href="#"> Promis.One </a></li>
 									<li><a href="mailto:support@jiwebhosting.com"> <i
-											class="fa fa-map-marker"></i> jiTalent Technologies LLP.
+											class="fa fa-map-marker"></i> Promis.One Technologies LLP.
 											C-127, 4th floor, Phase 8, Industrial Area, Sector 72,
 											Mohali, Punjab
 									</a></li>
@@ -265,9 +313,8 @@ AppAsset::register($this);
 				<div class="col-md-12">
 					<div class="hk_tiny_footer">
 						<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
-								href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights Reserved.
-
-							Powered By <a target="_blank"
+								href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All
+							Rights Reserved. Powered By <a target="_blank"
 								href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
 						</p>
 					</div>
