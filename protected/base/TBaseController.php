@@ -112,6 +112,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Team User Status'), '//team/user-status', 'check-square-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team Timers'), '//timer/report', 'clock-o', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Team Goal'), '//review/default/teamReview', 'flag', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calender-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Tickets'), '//support/ticket', 'ticket', (! User::isGuest())),
             ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isManager()),

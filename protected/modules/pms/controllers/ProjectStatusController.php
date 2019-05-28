@@ -48,7 +48,7 @@ class ProjectStatusController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -115,9 +115,17 @@ class ProjectStatusController extends TController
         $model = new ProjectStatus();
         $model->loadDefaultValues();
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
-        
         $model->date = date('Y-m-d');
-        
+        $statusCount = ProjectStatus::find()->where([
+            'created_by_id' => Yii::$app->user->id,
+            'state_id' => ProjectStatus::STATE_REJECTED
+        ])->count();
+        if (($statusCount <= 3) && $statusCount > 0) {
+            if ($statusCount < 3)
+                \Yii::$app->session->setFlash('error', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
+            if ($statusCount == 3)
+                $model->addError('project_id', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
+        }
         if (is_numeric($id)) {
             $user = Project::findOne($id);
             if ($user == null) {
@@ -145,8 +153,8 @@ class ProjectStatusController extends TController
                 $model->addError('work_time', 'Work Time Should Not Be 00:00');
             } else {
                 $model->work_time = $minute;
-                $model->save();
             }
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -165,6 +173,44 @@ class ProjectStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new ProjectStatus();
+        $model->loadDefaultValues();
+        $model->state_id = ProjectStatus::STATE_SUBMITTED;
+        
+        $model->date = $old->date;
+        
+        $model->release_info = $old->release_info;
+        
+        $model->work_done = $old->work_done;
+        
+        $model->work_pending = $old->work_pending;
+        
+        $model->work_time = $old->work_time;
+        
+        $model->rate = $old->rate;
+        
+        $model->type_id = $old->type_id;
+        
+        $model->project_id = $old->project_id;
         
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -263,22 +309,24 @@ class ProjectStatusController extends TController
                 break;
             case 'index':
                 {
-                   /*  $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
-                    $this->menu['clear'] = [
-                        'label' => '<span class="glyphicon glyphicon-remove"></span>',
-                        'title' => Yii::t('app', 'Clear'),
-                        'url' => [
-                            'clear'
-                        ],
-                        'visible' => User::isAdmin()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'Add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     * $this->menu['clear'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-remove"></span>',
+                     * 'title' => Yii::t('app', 'Clear'),
+                     * 'url' => [
+                     * 'clear'
+                     * ],
+                     * 'visible' => User::isAdmin()
+                     * ];
+                     */
                 }
                 break;
             case 'update':
