@@ -109,7 +109,7 @@ echo TBaseDashBox::widget([
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams, true);
     
     $searchModelProject = new \app\modules\pms\models\search\ReleaseSheet();
-    $dataProviderProject = $searchModel->search(Yii::$app->request->queryParams, true);
+    $dataProviderProject = $searchModelProject->search(Yii::$app->request->queryParams, true);
     
     // $dataProvider->pagination = false;
     echo Tabs::widget([
@@ -125,7 +125,7 @@ echo TBaseDashBox::widget([
                 'label' => 'Todays Release Sheet',
                 'content' => $this->render('@app/modules/pms/views/release-sheet/_grid.php', [
                 'dataProvider' => $dataProviderProject,
-                    'searchModel' => $searchModelProject
+                 'searchModel' => $searchModelProject
                 ])
             ]
         

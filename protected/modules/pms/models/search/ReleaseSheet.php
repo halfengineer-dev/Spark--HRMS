@@ -13,8 +13,10 @@ use app\modules\pms\models\ReleaseSheet as ReleaseSheetModel;
 /**
  * ReleaseSheet represents the model behind the search form about `app\modules\pms\models\ReleaseSheet`.
  */
+
 class ReleaseSheet extends ReleaseSheetModel
 {
+   
     /**
      * @inheritdoc
      */
@@ -48,7 +50,7 @@ class ReleaseSheet extends ReleaseSheetModel
     {
         $query = ReleaseSheetModel::find();
 
-		        $dataProvider = new ActiveDataProvider([
+		    $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
 						'defaultOrder' => [
@@ -56,8 +58,9 @@ class ReleaseSheet extends ReleaseSheetModel
 						]
 				]
         ]);
-
+		   
         if (!($this->load($params) && $this->validate())) {
+           
             return $dataProvider;
         }
 

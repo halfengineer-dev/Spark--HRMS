@@ -100,7 +100,9 @@ abstract class TBaseController extends Controller
         $nav_left = [
             'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '#', 'dashboard', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Developer'), '//dashboard/index', 'tachometer', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'IT'), '//dashboard/it', 'tasks', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'IT'), '//dashboard/it', 'tachometer', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'BDE'), '//dashboard/bde', 'tachometer', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'HR'), '//dashboard/hr', 'tachometer', User::isAdmin()),
            ]),
             'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Rejected Project Status'), '//project-status/rejected', 'ban', (! User::isGuest())),
@@ -180,6 +182,7 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Projects'), '//report/project', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Milestone'), '//report/milestone', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//report/task', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tickets'), '//report/ticket', 'lock', User::isAdmin())

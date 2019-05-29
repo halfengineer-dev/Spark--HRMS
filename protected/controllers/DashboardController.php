@@ -23,6 +23,8 @@ class DashboardController extends TController
                     [
                         'actions' => [
                             'it',
+                            'hr',
+                            'bde'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -68,9 +70,15 @@ class DashboardController extends TController
         return $this->redirect(\Yii::$app->request->referrer);
     }
     public function actionIt() 
-    {
-        $this->updateMenuItems();
-        
+    {      
         return $this->render ('itindex');
+    }
+    public function actionHr()
+    {
+        return $this->render ('hrindex');
+    }
+    public function actionBde()
+    {
+        return $this->render ('bdeindex');
     }
 }
