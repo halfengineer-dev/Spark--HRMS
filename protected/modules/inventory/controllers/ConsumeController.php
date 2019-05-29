@@ -48,7 +48,7 @@ class ConsumeController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -169,6 +169,37 @@ class ConsumeController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Consume();
+        $model->loadDefaultValues();
+        $model->state_id = Consume::STATE_ACTIVE;     
+        
+        $model->inventory_item_id  = $old->inventory_item_id;
+        
+        $model->quantity  = $old->quantity;
+        
+        $model->description  = $old->description;
+        
+        $model->type_id  = $old->type_id;
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Consume model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -267,6 +298,18 @@ class ConsumeController extends TController
                             'clear'
                         ],
                         'visible' => User::isAdmin()
+                    ];
+                }
+                break;
+            case 'clone':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
                     ];
                 }
                 break;

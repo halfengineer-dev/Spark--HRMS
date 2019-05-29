@@ -48,7 +48,7 @@ class ItemController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -168,6 +168,46 @@ class ItemController extends TController
             'model' => $model
         ]);
     }
+    /**
+     * Clone an existing Item model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Item();
+        $model->loadDefaultValues();
+        $model->state_id = Item::STATE_ACTIVE;
+        
+        $model->title  = $old->title;
+        
+        $model->min_threshold  = $old->min_threshold;
+        
+        $model->max_threshold  = $old->max_threshold;
+        
+        $model->type_id  = $old->type_id;      
+        
+        $model->current_stock  = $old->current_stock;
+        
+        $model->company_id  = $old->company_id;     
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
 
     /**
      * Deletes an existing Item model.
@@ -267,6 +307,18 @@ class ItemController extends TController
                             'clear'
                         ],
                         'visible' => User::isAdmin()
+                    ];
+                }
+                break;
+            case 'clone':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
                     ];
                 }
                 break;
