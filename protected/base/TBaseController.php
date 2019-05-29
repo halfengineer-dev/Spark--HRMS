@@ -98,9 +98,23 @@ abstract class TBaseController extends Controller
     public function renderNav()
     {
         $nav_left = [
-
-            self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'tachometer', (! User::isGuest())),
-
+            'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '#', 'dashboard', User::isManager(), [
+                self::addMenu(Yii::t('app', 'Developer'), '//dashboard/index', 'tachometer', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'IT'), '//dashboard/it', 'tasks', User::isAdmin()),
+           ]),
+            'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::isManager(), [
+                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//project-status/rejected', 'ban', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//userStatus/rejected', 'ban', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status', 'check-square', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Daily Status'), '//user-status', 'check-square-o', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Team TODO'), '//team/todo', 'pencil', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Team Project Status'), '//team/project-status', 'check-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Team User Status'), '//team/user-status', 'check-square-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Team Timers'), '//timer/report', 'clock-o', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Team Goal'), '//review/default/teamReview', 'flag', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calender-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Tickets'), '//support/ticket', 'ticket', (! User::isGuest())),
+            ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isManager()),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'tasks', User::isAdmin()),

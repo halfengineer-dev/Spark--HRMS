@@ -1,12 +1,9 @@
 <?php
 
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  * @var yii\web\View $this
@@ -33,7 +30,7 @@ use yii\widgets\Pjax;
             'id',
             'date:date',
             ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
+			'value' => function ($data) { return $data->type;  },],
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],

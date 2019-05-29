@@ -6,12 +6,18 @@
 use app\base\TBaseDashBox;
 use app\components\notice\Notices;
 use app\models\EmailQueue;
+use app\models\Feed;
 use app\models\User;
 use app\modules\logger\models\Log;
 use app\modules\pms\models\Task;
 use app\modules\workflow\models\Approval;
 use app\modules\workflow\widgets\Workflow;
+use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\jui\Tabs;
+use yii\widgets\ListView;
+use yii\widgets\Pjax;
+use app\modules\pms\models\Project;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -21,6 +27,7 @@ $this->params['breadcrumbs'][] = [
 <?=Workflow::widget(); ?>
 
 <div class="wrapper">
+
 <?php
 echo TBaseDashBox::widget([
     'items' => [
@@ -28,23 +35,31 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/user/index'
             ]),
-
+            
             'data' => User::findActive()->count(),
-            'header' => User::label(2)
+            'header' => User::label(2),
         ],
         [
             'url' => Url::toRoute([
                 '/pms/task/index'
             ]),
-
+            
             'data' => Task::pendingTasks()->count(),
             'header' => "Pending Tasks"
         ],
         [
             'url' => Url::toRoute([
+                '/pms/project/index'
+            ]),
+            
+            'data' => Project::findActive()->count(),
+            'header' => Project::label(2),
+        ],
+        [
+            'url' => Url::toRoute([
                 '/workflow/approval/index'
             ]),
-
+            
             'data' => Approval::findActive(0)->count(),
             'header' => Approval::label(2)
         ],
@@ -52,7 +67,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/logger/log/index'
             ]),
-
+            
             'data' => Log::find()->count(),
             'header' => Log::label(2)
         ],
@@ -60,7 +75,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/email-queue/index'
             ]),
-
+            
             'data' => EmailQueue::findActive(0)->count(),
             'header' => EmailQueue::label(2)
         ]
@@ -80,30 +95,73 @@ echo TBaseDashBox::widget([
 	</div>
 
 	<div class="clearfix"></div>
+
 	<div class="panel">
+		<div class=" panel ">
+			<div class="goal-index">
+				<header><?php echo "Developer panel"?></header>
+			</div>
+		</div>
 		<div class="panel-body">
+			<div class="content-section clearfix">
 				<?php
-    $searchModel = new \app\modules\pms\models\search\Task();
+    $searchModel = new \app\modules\pms\models\search\Project();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams, true);
-    $dataProvider->query->andWhere([
-        'assign_to_id' => Yii::$app->user->id
-    ]);
+    
+    $searchModelProject = new \app\modules\pms\models\search\ReleaseSheet();
+    $dataProviderProject = $searchModel->search(Yii::$app->request->queryParams, true);
+    
     // $dataProvider->pagination = false;
-    ?>
-				<?php
-
-    echo $this->render('//dashboard/_ajax-grid', [
-        'dataProvider' => $dataProvider,
-        'searchModel' => $searchModel
+    echo Tabs::widget([
+        'items' => [
+            [
+                'label' => 'Projects',
+                'content' => $this->render('@app/modules/pms/views/project/_grid.php', [
+                    'dataProvider' => $dataProvider,
+                    'searchModel' => $searchModel
+                ])
+            ],
+            [
+                'label' => 'Todays Release Sheet',
+                'content' => $this->render('@app/modules/pms/views/release-sheet/_grid.php', [
+                'dataProvider' => $dataProviderProject,
+                    'searchModel' => $searchModelProject
+                ])
+            ]
+        
+        ]
     ]);
-
     ?>
+	
+<div class=" panel ">
+	<div class=" panel-body ">
+		<div class="col-md-6 admin-comments">
+			<div class="activity-table">
+				<ul class="list-group">
+					<?php
+    Pjax::begin([
+        'id' => 'feed-list-view-project',     
+        'enablePushState' => false,
+        'enableReplaceState' => false
+    ]);
+    echo ListView::widget([
+        'dataProvider' => Feed::getRecentFeeds( ),
+        'layout' => "{summary}\n\n{items}",
+        'itemView' => '//feed/_list'
+    ]);
+    Pjax::end();
+    ?>	
+				</ul>
+			</div>
+			<br /> <span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
 
-
-
-	</div>
-
-	</div>
+		</div>
 
 </div>
+</div>
 
+	</div>
+</div>
+		</div>
+
+	</div>
