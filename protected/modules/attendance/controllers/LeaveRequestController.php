@@ -47,7 +47,7 @@ class LeaveRequestController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -167,6 +167,41 @@ class LeaveRequestController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new LeaveRequest();
+        $model->loadDefaultValues();
+        $model->state_id = LeaveRequest::STATE_ACTIVE;
+        
+        $model->start_date  = $old->start_date;
+        
+        $model->end_date  = $old->end_date;
+        
+        $model->is_halfday  = $old->is_halfday;
+        
+        $model->is_shortleave  = $old->is_shortleave;
+        
+        $model->type_id  = $old->type_id;
+        
+        $model->description  = $old->description;
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing LeaveRequest model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
