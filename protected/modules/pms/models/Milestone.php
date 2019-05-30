@@ -517,4 +517,54 @@ class Milestone extends \app\components\TActiveRecord
         }
         return $currency . $amount;
     }
+
+    public static function getNewMilestones($date, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('t');
+        $query->andWhere([
+            'DATE(`t`.`created_on`)' => $date
+        ]);
+
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        $query->sum('amount');
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                $total += $model->amount;
+            }
+        }
+        return round($total);
+    }
+
+    public static function getCompletedMilestoneAmount($date, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('t');
+        $query->andWhere([
+            'DATE(`t`.`actual_end_date`)' => $date
+        ]);
+        $query->andWhere([
+            '`t`.`state_id`' => self::STATE_COMPLETED
+        ]);
+        $query->sum('amount');
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                $total += $model->amount;
+            }
+        }
+        return round($total);
+    }
 }
