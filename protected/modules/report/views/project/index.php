@@ -1,7 +1,7 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
-use yii\helpers\Url;
+use app\modules\pms\models\Invoice;
 use yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
@@ -32,7 +32,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		</div>
 		<div class="panel panel-margin">
 			<div class="panel-body">
-
+				<div class="">
+					<h3>Total Amount</h3>
+					 <?php // TODO : start here ?>
+					Projected Invoices ( USD ): <?php echo Invoice::getProjectedTotal();?><br>
+					Expected Invoices ( USD ):<?php echo Invoice::getExpextedTotal();?><br>
+				</div>
 				<div class="content-section clearfix">
 		<?php Pjax::begin(['id'=>'project-pjax-grid']); ?>
     <?php
@@ -48,12 +53,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'title',
             [

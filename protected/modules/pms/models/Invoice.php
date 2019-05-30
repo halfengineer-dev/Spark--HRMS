@@ -26,12 +26,11 @@
 namespace app\modules\pms\models;
 
 use app\models\User;
+use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
-use app\modules\company\models\Company;
-use yii\helpers\VarDumper;
 
 class Invoice extends \app\components\TActiveRecord
 {
@@ -73,17 +72,19 @@ class Invoice extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Currency::findActive()->distinct()->all(), 'id', 'symbol');
     }
-    
+
     public function getCurrencyType()
     {
         $list = self::getCurrencyOptions();
         return isset($list[$this->currency_type_id]) ? $list[$this->currency_type_id] : 'Not Defined';
     }
+
     public function getMilestoneType()
     {
         $list = self::getMilestoneOptions();
         return isset($list[$this->milestone_id]) ? $list[$this->milestone_id] : 'Not Defined';
     }
+
     public function getCompanyType()
     {
         $list = self::getCompanyOptions();
@@ -118,16 +119,17 @@ class Invoice extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-/* 
-     public static function getActionOptions()
-    {
-        return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
-        ];
-    }  */
 
+    /*
+     * public static function getActionOptions()
+     * {
+     * return [
+     * self::STATE_INACTIVE => "Deactivate",
+     * self::STATE_ACTIVE => "Activate",
+     * self::STATE_DELETED => "Delete"
+     * ];
+     * }
+     */
     public static function getTypeOptions()
     {
         return [
@@ -202,7 +204,7 @@ class Invoice extends \app\components\TActiveRecord
                     'paid_on',
                     'created_on',
                     'gst',
-                    'milestone_id',
+                    'milestone_id'
                 ],
                 'safe'
             ],
@@ -320,7 +322,7 @@ class Invoice extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -370,7 +372,7 @@ class Invoice extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -392,7 +394,7 @@ class Invoice extends \app\components\TActiveRecord
         if ($with_relations) {
             // client
             $list = $this->client;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -404,7 +406,7 @@ class Invoice extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -416,7 +418,7 @@ class Invoice extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -442,8 +444,48 @@ class Invoice extends \app\components\TActiveRecord
             'state_id',
             self::STATE_PAID
         ])->count();
-        
+
         return $query;
+    }
+
+    public static function getExpextedTotal()
+    {
+        $total = 0;
+        $results = self::find()->where([
+            '!=',
+            'state_id',
+            self::STATE_PAID
+        ]);
+
+        if (! empty($results)) {
+
+            foreach ($results->each() as $result) {
+
+                $total += $result->amount;
+            }
+        }
+
+        return $total;
+    }
+
+    public static function getProjectedTotal()
+    {
+        $total = 0;
+        $results = self::find()->where([
+            '!=',
+            'state_id',
+            self::STATE_PAID
+        ]);
+
+        if (! empty($results)) {
+
+            foreach ($results->each() as $result) {
+
+                $total += $result->amount;
+            }
+        }
+
+        return $total;
     }
 
     public static function getPaid($id = null)
@@ -455,7 +497,7 @@ class Invoice extends \app\components\TActiveRecord
                 'state_id' => self::STATE_PAID
             ])
                 ->sum();
-            
+
             $total = $data->getExchangedAmount('sum');
             return $total;
         }
@@ -476,6 +518,87 @@ class Invoice extends \app\components\TActiveRecord
         return $dataProvider;
     }
 
+    public static function getDailyExpected($date, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('i');
+        $query->andWhere([
+            'DATE(`i`.`invoiced_on`)' => $date
+        ]);
+        $query->andWhere([
+            'i.state_id' => self::STATE_SUBMITTED
+        ]);
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        $query->sum('amount');
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                $total += $model->amount;
+            }
+        }
+        return round($total);
+    }
+
+    public static function getDailyAmount($date, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('i');
+        $query->andWhere([
+            'DATE(`i`.`paid_on`)' => $date
+        ]);
+        $query->andWhere([
+            'i.state_id' => self::STATE_PAID
+        ]);
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        $query->sum('amount');
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                $total += $model->amount;
+            }
+        }
+        return round($total);
+    }
+
+    public function last7DaysPaid($dates, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('i');
+
+        $query->andWhere([
+            'i.state_id' => self::STATE_PAID
+        ]);
+        $query->andWhere([
+            'in',
+            'DATE(`paid_on`)',
+            $dates
+        ]);
+        $query->sum('amount');
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                $total += $model->amount;
+            }
+        }
+        return round($total);
+    }
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -488,7 +611,7 @@ class Invoice extends \app\components\TActiveRecord
         $company = array_keys(self::getCompanyOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->project_id = 1;
             $model->amount = $faker->randomDigit;
             $model->currency_type_id = $currency[rand(0, count($currency) - 1)];
@@ -497,18 +620,16 @@ class Invoice extends \app\components\TActiveRecord
             $model->paid_on = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->project_id = $project[rand(0, count($project) - 1)];
             $model->milestone_id = $milestone[rand(0, count($milestone) - 1)];
-            
+
             $model->company_id = $types[rand(0, count($company) - 1)];
-            
+
             $model->client_id = $types[rand(0, count($client) - 1)];
             $model->type_id = $types[rand(0, count($types) - 1)];
             $model->state_id = $states[rand(0, count($states) - 1)];
-            
+
             $model->description = $faker->text;
             $model->created_by_id = User::getCurrentUser();
-            
-          
-            
+
             $model->save();
         }
     }

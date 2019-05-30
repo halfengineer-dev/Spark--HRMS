@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\components\TGridView;
 use miloschuman\highcharts\Highcharts;
+use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
@@ -39,7 +40,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
 						<div class="col-md-4">
 				 <?php
     $form = TActiveForm::begin([
-        'id' => 'task-form',
+        'id' => 'milestone-form',
         'method' => "GET"
     ]);
 
@@ -61,6 +62,11 @@ echo DatePicker::widget([
 ?>
 </div>
 						<div class="form-group">
+							<div class="form-group">
+								<div class="col-md-6">
+        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success' ]) ?>
+    </div>
+							</div>
  <?php TActiveForm::end(); ?>
 </div>
 						<div class="well pull-right extended-summary" style="width: 300px">

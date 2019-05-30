@@ -58,6 +58,12 @@ class Invoice extends InvoiceModel
         ]);
 
         if (!($this->load($params) && $this->validate())) {
+            $query->andFilterWhere([
+                'in',
+                'DATE(invoiced_on)',
+                $params
+            ]);
+
             return $dataProvider;
         }
 

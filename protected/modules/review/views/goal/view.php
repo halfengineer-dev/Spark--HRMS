@@ -35,53 +35,53 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<div class="col-3">
 					<?php echo $model->reviewFeed->getFormattedContent(); ?>			
 		</div>
-		<div class="col-md-9">
+				<div class="col-md-9">
 		<?php } else { ?>
 		<div class="col-md-12">
 <?php } }?>
 	 <?php
-    
-    echo \app\components\TDetailView::widget([
-        'id' => 'goal-detail-view',
-        'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
+
+echo \app\components\TDetailView::widget([
+    'id' => 'goal-detail-view',
+    'model' => $model,
+    'options' => [
+        'class' => 'table table-bordered'
+    ],
+    'attributes' => [
+        'id',
+        'title',
+        'start_date:date',
+        'end_date:date',
+        'primary_targets:html',
+        'secondary_targets:html',
+        'other_targets:html',
+        'final_rating',
+        'comments:html',
+        [
+            'attribute' => 'type_id',
+            'value' => $model->getType()
         ],
-        'attributes' => [
-            'id',
-            'title',
-            'start_date:date',
-            'end_date:date',
-            'primary_targets:html',
-            'secondary_targets:html',
-            'other_targets:html',
-            'final_rating',
-            'comments:html',
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
-            [
-                'attribute' => 'manager_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('manager_id')
-            ],
-            [
-                'attribute' => 'user_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('user_id')
-            ],
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
-            ],
-            'created_on:datetime'
-        ]
-    ])?>
+        [
+            'attribute' => 'manager_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('manager_id')
+        ],
+        [
+            'attribute' => 'user_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('user_id')
+        ],
+        [
+            'attribute' => 'created_by_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('created_by_id')
+        ],
+        'created_on:datetime'
+    ]
+])?>
 		
 		</div>
-					</div>
+	
 		
    
 		<?php

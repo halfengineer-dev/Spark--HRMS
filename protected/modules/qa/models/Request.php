@@ -33,13 +33,14 @@
  */
 namespace app\modules\qa\models;
 
+use Codeception\Lib\Notification;
 use app\models\File;
 use app\models\User;
 use app\modules\pms\models\Platform;
 use app\modules\pms\models\Project;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
-use Codeception\Lib\Notification;
 
 class Request extends \app\components\TActiveRecord
 {
@@ -94,6 +95,10 @@ class Request extends \app\components\TActiveRecord
     const STATE_CLOSED = 4;
 
     const STATE_HOLD = 5;
+
+    const RESULT_PASS = 0;
+
+    const RESULT_FAIL = 1;
 
     public static function getStateOptions()
     {
@@ -269,12 +274,12 @@ class Request extends \app\components\TActiveRecord
                 [
                     'platform_id',
                     'test_plan_id',
-                    'project_id',
+
                     'type_id',
                     'state_id',
                     'priority_id',
                     'progress_id',
-                    'assign_to_id',
+
                     'created_by_id'
                 ],
                 'integer'
@@ -282,8 +287,10 @@ class Request extends \app\components\TActiveRecord
             [
                 [
                     'check_date',
+                    'project_id',
                     'start_date',
                     'end_date',
+                    'assign_to_id',
                     'created_on',
                     'update_time'
                 ],
@@ -322,17 +329,17 @@ class Request extends \app\components\TActiveRecord
                     'created_by_id' => 'id'
                 ]
             ],
-//             [
-//                 [
-//                     'test_plan_id'
-//                 ],
-//                 'exist',
-//                 'skipOnError' => true,
-//                 'targetClass' => TestPlan::className(),
-//                 'targetAttribute' => [
-//                     'test_plan_id' => 'id'
-//                 ]
-//             ],
+            // [
+            // [
+            // 'test_plan_id'
+            // ],
+            // 'exist',
+            // 'skipOnError' => true,
+            // 'targetClass' => TestPlan::className(),
+            // 'targetAttribute' => [
+            // 'test_plan_id' => 'id'
+            // ]
+            // ],
             [
                 [
                     'type_id'
@@ -652,6 +659,60 @@ class Request extends \app\components\TActiveRecord
     public function getControllerID()
     {
         return '/qa/' . parent::getControllerID();
+    }
+
+    public static function getLast12Months()
+    {
+        $date = new \DateTime();
+        $date->modify('-12 months');
+        $months[] = $date->format('Y-m');
+        for ($i = 0; $i < 12; $i ++) {
+            $date->modify('+1 months');
+            $months[] = $date->format('Y-m');
+        }
+        return $months;
+    }
+
+    public static function getMonthlyClosed($month, $year)
+    {
+        $query = self::find()->alias('r');
+        $query->where([
+            'MONTH(r.`end_date`)' => $month
+        ]);
+        $query->andWhere([
+            'YEAR(r.`end_date`)' => $year
+        ]);
+        $query->andWhere([
+            'r.state_id' => self::STATE_CLOSED
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query
+            
+        ]);
+      
+        return isset($dataProvider->count) ? (int) $dataProvider->count : 0;
+    }
+
+    public static function getMonthlyResult($month, $year, $result)
+    {
+        $query = self::find()->alias('r');
+        $query->where([
+            'MONTH(r.`end_date`)' => $month
+        ]);
+        $query->andWhere([
+            'YEAR(r.`end_date`)' => $year
+        ]);
+        $query->andWhere([
+            'r.result' => $result
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query
+            
+        ]);
+
+        return isset($dataProvider->count) ? (int) $dataProvider->count : 0;
     }
 
     public static function addTestData($count = 1)

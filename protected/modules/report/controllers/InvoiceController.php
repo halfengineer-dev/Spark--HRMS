@@ -59,7 +59,7 @@ class InvoiceController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -78,14 +78,54 @@ class InvoiceController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+   
+    public function actionIndex($duration = "weekly")
     {
+        $dates = [];
+        $request = Yii::$app->request;
+        $date = $request->get('date');
+
+        if (isset($date)) {
+            $cur_date = $date;
+        } else {
+            $date = date('Y-m-d');
+            $cur_date = date('Y-m-d');
+        }
+        $dates[] = $cur_date;
+     
+        if ($duration == "monthly") {
+            for ($i = 1; $i <= 30; $i ++) {
+                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
+                $dates[] = $prev_date;
+                $cur_date = $prev_date;
+            }
+        }else{
+            for ($i = 1; $i <= 6; $i ++) {
+                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
+                $dates[] = $prev_date;
+                $cur_date = $prev_date;
+            }
+        }
+        
+        $asc_dates = array_reverse($dates);
         $searchModel = new InvoiceSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+        $dataProvider = $searchModel->search($dates);
+
+        $data = [];
+        foreach ($asc_dates as $d) {
+            $data['paid'][$d] = (int) Invoice::getDailyAmount($d);
+            $data['expected'][$d] = (int) Invoice::getDailyExpected($d);
+        }
+        $model = new Invoice();
+
         return $this->render('index', [
+            'model' => $model,
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'data' => $data,
+            'dates' => $asc_dates,
+            'duration' => $duration,
+            'date' => $date
         ]);
     }
 
@@ -115,20 +155,20 @@ class InvoiceController extends TController
         $model = new Invoice();
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_ACTIVE;
-        
-        //$model->start_date = date('Y-m-d');
-        //$model->end_date = date('Y-m-d', strtotime("+1 day"));
-        //$model->estimated_time = 30;
-        
+
+        // $model->start_date = date('Y-m-d');
+        // $model->end_date = date('Y-m-d', strtotime("+1 day"));
+        // $model->estimated_time = 30;
+
         if (is_numeric($id)) {
             $user = Project::findOne($id);
             if ($user == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            
+
             $model->project_id = $id;
         }
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
@@ -157,7 +197,7 @@ class InvoiceController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -182,7 +222,7 @@ class InvoiceController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -227,10 +267,10 @@ class InvoiceController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Invoice::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -240,7 +280,7 @@ class InvoiceController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -293,7 +333,7 @@ class InvoiceController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

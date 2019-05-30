@@ -83,7 +83,7 @@ class MilestoneController extends TController
         $dates = [];
         $request = Yii::$app->request;
         $date = $request->get('date');
-       
+
         if (isset($date)) {
             $cur_date = $date;
         } else {
@@ -91,40 +91,41 @@ class MilestoneController extends TController
             $cur_date = date('Y-m-d');
         }
         $dates[] = $cur_date;
-        for ($i = 1; $i <= 6; $i ++) {
-            $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
-            $dates[] = $prev_date;
-            $cur_date = $prev_date;
-        }
-        if ($duration =="monthly") {
+       
+        if ($duration == "monthly") {
+            
             for ($i = 1; $i <= 30; $i ++) {
                 $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
                 $dates[] = $prev_date;
                 $cur_date = $prev_date;
             }
-        } 
-          
-        
-       
+        }else{
+            for ($i = 1; $i <= 6; $i ++) {
+                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
+                $dates[] = $prev_date;
+                $cur_date = $prev_date;
+            }
+        }
+
         $asc_dates = array_reverse($dates);
         $searchModel = new MilestoneSearch();
         $dataProvider = $searchModel->search($dates);
-     
+
         $data = [];
         foreach ($asc_dates as $d) {
             $data['new'][$d] = (int) Milestone::getNewMilestones($d);
-           $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d);
+            $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d);
         }
         $model = new Milestone();
-      
+
         return $this->render('index', [
-            'model' =>$model,
+            'model' => $model,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'data' => $data,
             'dates' => $asc_dates,
-            'duration' =>$duration,
-            'date' =>$date
+            'duration' => $duration,
+            'date' => $date
         ]);
     }
 

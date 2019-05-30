@@ -1,5 +1,6 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\widgets\Pjax;
 /**
  *
@@ -12,8 +13,8 @@ use yii\widgets\Pjax;
 
 <?php Pjax::begin(['id'=>'feedback-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-    
-echo TGridView::widget([
+
+    echo TGridView::widget([
         'id' => 'feedback-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -25,6 +26,7 @@ echo TGridView::widget([
             'month_year:date',
             [
                 'attribute' => 'manager_id',
+                'visible' => User::isAdmin(),
                 'value' => function ($data) {
                     return $data->getManager();
                 }
@@ -33,6 +35,7 @@ echo TGridView::widget([
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'visible' => User::isAdmin(),
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
@@ -44,7 +47,11 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('goal_id');
                 }
             ],
-            'rating',
+            [
+                'attribute' => 'rating',
+                'visible' => User::isAdmin()
+            ],
+
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -53,9 +60,13 @@ echo TGridView::widget([
                 }
             ],
             'created_on:datetime',
-            
-            [
+
+            User::isAdmin() ? [
                 'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ] : [
+                'class' => 'app\components\TActionColumn',
+                'template' => '{view}',
                 'header' => '<a>Actions</a>'
             ]
         ]
