@@ -131,14 +131,7 @@
 						<th style="border: 1px solid #999" width="15%"><b> Skill </b></th>
 						<th style="border: 1px solid #999" width="15%"><b> Performance </b></th>
 						<th style="border: 1px solid #999" width="15%"><b> HardWork </b></th>
-						<th style="border: 1px solid #999" width="15%"><b> Workload</b></th>
-						<th style="border: 1px solid #999" width="15%"><b> Training
-								Ability</b></th>
-						<th style="border: 1px solid #999" width="15%"><b> Attitude</b></th>
-						<th style="border: 1px solid #999" width="15%"><b> Communication</b></th>
-						<th style="border: 1px solid #999" width="15%"><b> Punctuality</b></th>
-						<th style="border: 1px solid #999" width="15%"><b> Manegerial
-								Ability</b></th>
+
 						<th style="border: 1px solid #999" width="15%"><b> Rating</b></th>
 						<th style="border: 1px solid #999" width="15%"><b> Created By </b></th>
 
@@ -149,12 +142,7 @@
 						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->skill ?></td>
 						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->performance ?></td>
 						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->hardwork ?></td>
-						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->workload ?></td>
-						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->training_ability ?></td>
-						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->attitude ?></td>
-						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->communication ?></td>
-						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->punctuality ?></td>
-						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->manegerial_ability ?></td>
+
 						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->rating ?></td>
 						<td style="border: 1px solid #999" width="15%"><?php echo $feedback->createdBy->full_name ?></td>
 					</tr>
@@ -173,7 +161,8 @@
 								Cycle </strong></td>
 						<td style="border: 1px solid #999" width="15%"><?php echo $goal->getType($goal->type_id)?></td>
 						<td style="border: 1px solid #999" width="15%"><strong>Offered CTC</strong></td>
-						<td style="border: 1px solid #999" width="15%"><?php echo $goal->user->createdBy->packages->ctc; ?></td>
+
+						<td style="border: 1px solid #999" width="15%">0</td>
 
 					</tr>
 				</table>
