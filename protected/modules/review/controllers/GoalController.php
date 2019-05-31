@@ -419,7 +419,7 @@ class GoalController extends TController
     {
         $model = Goal::findOne($id);
 
-        $output = self::Preview($id, true);
+        $output = self::preview($id, true);
 
         return $this->render('review', [
             'model' => $model,
@@ -427,7 +427,7 @@ class GoalController extends TController
         ]);
     }
 
-    public function Preview($id = null, $ret = false)
+    public function preview($id = null, $ret = false)
     {
         $goal = Goal::findOne($id);
 
