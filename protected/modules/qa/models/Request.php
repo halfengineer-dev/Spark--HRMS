@@ -663,9 +663,9 @@ class Request extends \app\components\TActiveRecord
 
     public static function getLast12Months()
     {
-        $date = new \DateTime();
-        $date->modify('-12 months');
-        $months[] = $date->format('Y-m');
+        $date = new \DateTime(date('Y-m'));
+        $date->modify('-1 year');
+        $months=[];
         for ($i = 0; $i < 12; $i ++) {
             $date->modify('+1 months');
             $months[] = $date->format('Y-m');
@@ -685,12 +685,11 @@ class Request extends \app\components\TActiveRecord
         $query->andWhere([
             'r.state_id' => self::STATE_CLOSED
         ]);
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query
-            
         ]);
-      
+
         return isset($dataProvider->count) ? (int) $dataProvider->count : 0;
     }
 
@@ -709,7 +708,6 @@ class Request extends \app\components\TActiveRecord
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query
-            
         ]);
 
         return isset($dataProvider->count) ? (int) $dataProvider->count : 0;

@@ -793,16 +793,16 @@ class Goal extends \app\components\TActiveRecord
             ->andwhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
-        
+          
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
-                    'end_date ASC' => SORT_DESC
+                    'end_date' => SORT_DESC
                 ]
             ]
         ]);
-        
+
         return $dataProvider;
     }
 

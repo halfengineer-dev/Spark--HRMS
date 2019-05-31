@@ -8,6 +8,8 @@ namespace app\modules\report\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\modules\company\models\Company;
+use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectType;
 use app\modules\pms\models\search\Project as ProjectSearch;
@@ -16,8 +18,6 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Client;
-use app\modules\company\models\Company;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -47,6 +47,7 @@ class ProjectController extends TController
                     [
                         'actions' => [
                             'index',
+                            'report',
                             'add',
                             'view',
                             'update',
@@ -61,7 +62,7 @@ class ProjectController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -82,13 +83,30 @@ class ProjectController extends TController
      */
     public function actionIndex()
     {
-    
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionReport()
+    {
+        $searchModel = new ProjectSearch();
+      
+        $projects = Project::monthlyReport();
+        $completedProjects = Project::monthlyReport(Project::STATE_CLOSED, 'actual_end_date');
+        $failedProjects = Project::monthlyReport(Project::STATE_FAILED, 'actual_end_date');
+        $inprogressProjects = Project::monthlyInprogress();
+
+        return $this->render('report', [
+            'projects' => $projects,
+            'inprogressProjects' => $inprogressProjects,
+            'failedProjects' => $failedProjects,
+            'completedProjects' => $completedProjects,
+            'searchModel' => $searchModel
         ]);
     }
 
@@ -113,26 +131,26 @@ class ProjectController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id = null)
+    public function actionAdd($id = null)
     {
         $model = new Project();
         $model->loadDefaultValues();
         $model->state_id = Project::STATE_NSY;
         $model->planned_start_date = date('Y-m-d');
         $model->planned_end_date = date('Y-m-d', strtotime("+1 day"));
-         
+
         if (is_numeric($id)) {
             $user = Client::findOne($id);
             if ($user == null) {
                 throw new NotFoundHttpException('The requested client does not exist.');
             }
-            
+
             $model->client_id = $id;
         }
-        
+
         $model->checkRelatedData([
-            
-            //'manager_id' => User::class,
+
+            // 'manager_id' => User::class,
             'client_id' => Client::class,
             'company_id' => Company::class,
             'type_id' => ProjectType::class
@@ -161,7 +179,7 @@ class ProjectController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -186,7 +204,7 @@ class ProjectController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -231,10 +249,10 @@ class ProjectController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Project::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -244,7 +262,7 @@ class ProjectController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -258,9 +276,7 @@ class ProjectController extends TController
                 }
                 break;
             case 'index':
-                {
-                 
-                }
+                {}
                 break;
             case 'update':
                 {
@@ -282,7 +298,7 @@ class ProjectController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
