@@ -48,7 +48,7 @@ class TeamController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -193,6 +193,32 @@ class TeamController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Team();
+        $model->loadDefaultValues();
+       
+        $model->project_id  = $old->project_id;
+        
+        $model->role_id  = $old->role_id;
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Team model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

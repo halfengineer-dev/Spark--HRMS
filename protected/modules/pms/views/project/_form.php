@@ -34,7 +34,7 @@ use yii\helpers\Html;
 
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
  		
-
+         <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
 	</div>
 	<div class="col-md-3">
 			 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => ''])  ?>

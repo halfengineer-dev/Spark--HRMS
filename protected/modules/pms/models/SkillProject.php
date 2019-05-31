@@ -39,14 +39,16 @@ class SkillProject extends \app\components\TActiveRecord
          return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
     }
 
-    public static function getSkillOptions()
+    public static function getSkillOptions($id)
     {
-        /* return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ]; */
-         return ArrayHelper::Map ( Skill::findActive ()->all (), 'id', 'title' );
+        $selected_skill = SkillProject::find()->select('skill_id')->where([
+            'project_id' => $id
+        ])->column();
+        
+        
+        return ArrayHelper::Map(\app\modules\skill\models\Skill::findActive()->where(['not in',
+            'id',
+            $selected_skill])->all(), 'id', 'title');
     }
 
     public function beforeValidate()
@@ -88,14 +90,14 @@ class SkillProject extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'project_id',
-                    'skill_id',
+                    'project_id',       
                     'skill_level'
                 ],
                 'integer'
             ],
             [
                 [
+                    'skill_id',
                     'created_on'
                 ],
                 'safe'
@@ -111,17 +113,17 @@ class SkillProject extends \app\components\TActiveRecord
                     'project_id' => 'id'
                 ]
             ],
-            [
-                [
+         /*    [
+                 [
                     'skill_id'
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Skill::className(),
+                'targetClass' => SkillProject::className(),
                 'targetAttribute' => [
                     'skill_id' => 'id'
                 ]
-            ]
+            ]   */
         ];
     }
 
