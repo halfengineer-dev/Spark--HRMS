@@ -567,6 +567,7 @@ class Expense extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     /**
      * Get Ammount reaned in each month
      *
@@ -578,27 +579,27 @@ class Expense extends \app\components\TActiveRecord
     public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on')
     {
         $date = new \DateTime(date('Y-m'));
-        
+
         $date->modify('-1 year');
-        
+
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $month = $date->format('Y-m');
-            
+
             $query->where([
                 'like',
                 'created_on',
                 $month
             ]);
-            
+
             if ($created_by_id !== null) {
                 $query->andWhere([
                     'created_by_id' => $created_by_id
                 ]);
             }
-            
+
             if ($state !== null) {
                 $state = is_array($state) ? $state : [
                     $state
@@ -613,20 +614,46 @@ class Expense extends \app\components\TActiveRecord
         }
         return $count;
     }
-    
+
+    public static function getTotalExpense($id = null, $dateAttribute = 'created_on')
+    {
+        $date = new \DateTime(date('Y-m'));
+        $count = [];
+        $query = self::find();
+        $month = $date->format('Y');
+
+        if ($id != null) {
+
+            $query->andWhere([
+                'type_id' => $id
+            ]);
+        }
+        $query->andWhere([
+            'like',
+            'day',
+            $month
+        ]);
+
+        $count = self::getTotal($query);
+
+        return $count;
+    }
+
     public $subtotal;
-    
+
     /**
      * total ammount
+     *
      * @param
      *            query
-     
+     *            
      */
-    protected static function getTotal($query )
+    protected static function getTotal($query)
     {
         $query->select('SUM(amount) as subtotal');
         $query->groupBy('currency_id');
         $total = 0;
+       
         foreach ($query->each() as $group) {
             $total += $group->subtotal;
         }

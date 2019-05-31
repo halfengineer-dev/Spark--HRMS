@@ -112,6 +112,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Team User Status'), '//team/user-status', 'check-square-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team Timers'), '//timer/report', 'clock-o', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Team Goal'), '//review/default/teamReview', 'flag', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'calender-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calender-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Tickets'), '//support/ticket', 'ticket', (! User::isGuest())),
             ]),
@@ -179,7 +180,12 @@ abstract class TBaseController extends Controller
         }
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
-                self::addMenu(\Yii::t('app', 'Projects'), '//report/project', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Projects Summary'), '//report/project', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Invoice'), '//report/invoice', 'money', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Milestone'), '//report/milestone', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Test Request'), '//report/request', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Projects'), '//report/project/report', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Expenses'), '//report/expense', 'money', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//report/task', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tickets'), '//report/ticket', 'lock', User::isAdmin())
