@@ -201,7 +201,7 @@ class Team extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+  
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {

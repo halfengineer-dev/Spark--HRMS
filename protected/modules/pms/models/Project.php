@@ -1184,8 +1184,6 @@ class Project extends \app\components\TActiveRecord
             'state_id' => $state
         ])->sum('amount');
     }
-    
-    
 
     public function getPendingMilestones()
     {
@@ -1199,8 +1197,6 @@ class Project extends \app\components\TActiveRecord
         ])
             ->sum('amount');
     }
-    
-    
 
     public function getPaidInvoices()
     {
@@ -1229,6 +1225,8 @@ class Project extends \app\components\TActiveRecord
         ])
             ->sum('amount');
     }
+
+
 
     public function getPendingTasks()
     {
