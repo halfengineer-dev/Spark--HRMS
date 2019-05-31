@@ -88,7 +88,7 @@ class TaskController extends TController
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
-        $tasks = Project::monthlyReport();
+        $tasks = Task::monthlyReport();
         $completedTasks = Task::monthlyReport(Task::STATE_UNDERREVIEW, 'end_date');
         $inProgressTasks = Task::monthlyReport(Task::STATE_INPROGRESS, 'start_date');
         $assignedTasks = Task::monthlyReport(Task::STATE_ASSIGNED);
