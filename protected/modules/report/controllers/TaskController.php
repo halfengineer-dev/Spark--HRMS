@@ -64,7 +64,7 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -88,9 +88,18 @@ class TaskController extends TController
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
+        $tasks = Project::monthlyReport();
+        $completedTasks = Task::monthlyReport(Task::STATE_UNDERREVIEW, 'end_date');
+        $inProgressTasks = Task::monthlyReport(Task::STATE_INPROGRESS, 'start_date');
+        $assignedTasks = Task::monthlyReport(Task::STATE_ASSIGNED);
+
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'tasks' => $tasks,
+            'inReviewTasks' => $completedTasks,
+            'inProgressTasks' => $inProgressTasks,
+            'assignedTasks' => $assignedTasks
         ]);
     }
 
@@ -123,16 +132,16 @@ class TaskController extends TController
         $model->start_date = date('Y-m-d');
         $model->end_date = date('Y-m-d', strtotime("+1 day"));
         $model->estimated_time = 30;
-        
+
         if (is_numeric($id)) {
             $user = Project::findOne($id);
             if ($user == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            
+
             $model->project_id = $id;
         }
-        
+
         $model->checkRelatedData([
             'assign_to_id' => User::class,
             'created_by_id' => User::class,
@@ -145,7 +154,7 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            $sub = 'New Task:' .$model;
+            $sub = 'New Task:' . $model;
             $content = 'A New Task has been assigned to you';
             $model->project->sendMailToTeam($sub, $content, $model, 'taskstatus');
             if (! empty($model->assign_to_id)) {
@@ -174,7 +183,7 @@ class TaskController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -199,7 +208,7 @@ class TaskController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -244,10 +253,10 @@ class TaskController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Task::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -257,7 +266,7 @@ class TaskController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -310,7 +319,7 @@ class TaskController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
@@ -370,7 +379,7 @@ class TaskController extends TController
                 die();
             }
         }
-        
+
         return $this->render('conclusion', [
             'model' => $model
         ]);
