@@ -5,17 +5,17 @@
  */
 namespace app\modules\pms\controllers;
 
-use Yii;
-use app\modules\pms\models\ClientFeedback;
-use app\modules\pms\models\search\ClientFeedback as ClientFeedbackSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\models\User;
+use app\modules\pms\models\ClientFeedback;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\search\ClientFeedback as ClientFeedbackSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\pms\models\Project;
+use yii\web\NotFoundHttpException;
 
 /**
  * ClientFeedbackController implements the CRUD actions for ClientFeedback model.
@@ -48,7 +48,7 @@ class ClientFeedbackController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -59,7 +59,7 @@ class ClientFeedbackController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -110,22 +110,21 @@ class ClientFeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new ClientFeedback();
         $model->loadDefaultValues();
         $model->state_id = ClientFeedback::STATE_ACTIVE;
-        
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
-        
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if ($project) {
+                $model->project_id = $id;
+            } else {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+        }
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
@@ -154,7 +153,42 @@ class ClientFeedbackController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing ClientFeedback model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+
+        $model = new ClientFeedback();
+        $model->loadDefaultValues();
+        $model->state_id = ClientFeedback::STATE_ACTIVE;
+
+        $model->project_id = $old->project_id;
+
+        $model->content = $old->content;
+
+        $model->type_id = $old->type_id;
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -179,7 +213,7 @@ class ClientFeedbackController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -224,10 +258,10 @@ class ClientFeedbackController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = ClientFeedback::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -237,7 +271,7 @@ class ClientFeedbackController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -270,6 +304,17 @@ class ClientFeedbackController extends TController
                     ];
                 }
                 break;
+            case 'clone':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                    ];
+                }
+                break;
             case 'update':
                 {
                     $this->menu['add'] = [
@@ -290,7 +335,7 @@ class ClientFeedbackController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

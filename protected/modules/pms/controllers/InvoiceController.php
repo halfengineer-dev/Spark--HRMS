@@ -268,7 +268,7 @@ class InvoiceController extends TController
         $mpdf->WriteHTML($this->renderPartial('template', [
             'model' => $model
         ]));
-        $fileName = 'Export-' . time() . '.pdf';
+        
         $mpdf->Output($model . '.pdf', 'D');
     }
 

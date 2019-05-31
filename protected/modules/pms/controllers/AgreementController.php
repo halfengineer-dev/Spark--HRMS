@@ -5,18 +5,23 @@
  */
 namespace app\modules\pms\controllers;
 
-use Yii;
-use app\modules\pms\models\Agreement;
-use app\modules\pms\models\search\Agreement as AgreementSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\components\TPdfWriter;
+use app\models\User;
+use app\modules\pms\models\Agreement;
+use app\modules\pms\models\Client;
+use app\modules\pms\models\Milestone;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectPlatform;
+use app\modules\pms\models\search\Agreement as AgreementSearch;
+use app\modules\pms\models\search\Task;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
+use yii\helpers\Html;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\Client;
+use yii\web\NotFoundHttpException;
 
 /**
  * AgreementController implements the CRUD actions for Agreement model.
@@ -49,7 +54,7 @@ class AgreementController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'pdf',
                             'ajax',
                             'mass'
                         ],
@@ -60,7 +65,7 @@ class AgreementController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -113,20 +118,31 @@ class AgreementController extends TController
      */
     public function actionAdd($id)
     {
-        $model = new Agreement();
-        $model->loadDefaultValues();
-        $model->state_id = Agreement::STATE_ACTIVE;
-        $model->project_id = 3;
-        
-        if (is_numeric($id)) {
-            $user = Client::findOne($id);
-            if ($user == null) {
-                throw new NotFoundHttpException('The requested client does not exist.');
-            }
-            
-            $model->client_id = $id;
+        $agreement = Agreement::find()->where([
+            'project_id' => $id
+        ])->one();
+      
+        if ($agreement != null) {
+            return $this->redirect([
+                'view',
+                'id' => $agreement->id
+            ]);
+        } else {
+            $model = new Agreement();
         }
-        
+        $model->loadDefaultValues();
+        $model->state_id = Agreement::STATE_INACTIVE;
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if ($project == null) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+
+            $model->project_id = $id;
+            $model->client_id = $project->client_id;
+        }
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
@@ -136,13 +152,64 @@ class AgreementController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+          
+            $model->title = Html::encode($project->title) . '_SLA';
+            $output = $this->preview($id, true, $post['Agreement']);
+            if ($model->content == null) {
+                $model->content = $output;
+            }
+            $model->save();
+            return $this->redirect($model->getUrl('update',$model->id));
         }
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
         ]);
+    }
+
+    public function preview($id = null, $ret = false, $checks = null)
+    {
+        
+        $project = Project::findOne($id);
+        
+        
+        $client = Client::findActive()->where(['id' => $project->client_id])->one();;
+       
+        $milestones = Milestone::findActive()->where([
+            'project_id' => $id
+        ])->all();
+     
+        $platforms = ProjectPlatform::findActive()->where([
+            'project_id' => $id
+        ])->all();
+        
+        $tasks = Task::findActive()->where([
+            'project_id' => $id
+        ])->all();
+        
+        $data = [
+            'project' => $project,
+            'client' => $client,
+            'milestones' => $milestones,
+            'tasks' => $tasks,
+            'platforms' => $platforms,
+            'checks' => $checks
+        ];
+
+        $output = $this->renderPartial('template1', $data);
+        
+        if ($ret)
+            return $output;
+    }
+    
+    public function actionPdf($id)
+    {
+
+            $model = $this->findModel($id);
+            $mpdf = new TPdfWriter();    
+            $mpdf->WriteHTML($model->content);
+            $mpdf->Output($model . '.pdf', 'D');
     }
 
     /**
@@ -155,7 +222,7 @@ class AgreementController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -165,7 +232,7 @@ class AgreementController extends TController
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
-        return $this->render('update', [
+        return $this->render('content', [
             'model' => $model
         ]);
     }
@@ -180,7 +247,7 @@ class AgreementController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -225,10 +292,10 @@ class AgreementController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Agreement::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -238,7 +305,7 @@ class AgreementController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -253,14 +320,6 @@ class AgreementController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -291,7 +350,7 @@ class AgreementController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
@@ -304,11 +363,11 @@ class AgreementController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
-                            'title' => Yii::t('app', 'Clone'),
+                        $this->menu['pdf'] = array(
+                            'label' => '<span class="glyphicon glyphicon-download">Pdf</span>',
+                            'title' => Yii::t('app', 'Pdf'),
                             'url' => [
-                                'clone',
+                                'pdf',
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()

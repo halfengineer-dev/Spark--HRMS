@@ -201,7 +201,7 @@ class Team extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+  
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -278,6 +278,14 @@ class Team extends \app\components\TActiveRecord
             
             $model->save();
         }
+    }
+
+    public static function myProjects()
+    {
+        $model = self::find()->select('id')->andWhere([
+            'user_id' => Yii::$app->user->id
+        ]);
+        return $model;
     }
 
     public static function addData($data)

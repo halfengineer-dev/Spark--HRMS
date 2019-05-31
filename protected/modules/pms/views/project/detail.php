@@ -4,9 +4,9 @@ use app\models\Feed;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\jui\ProgressBar;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
-use yii\jui\ProgressBar;
 ?>
 <div class=" panel ">
 	<div class=" panel-body ">		   
@@ -16,7 +16,7 @@ echo TDashBox::widget([
     'items' => [
         [
             'url' => $model->getUrl('tasks'),
-            
+
             'data' => $model->getPendingTasks(),
             'header' => 'Tasks'
         ],
@@ -24,15 +24,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/invoice/index'
             ]),
-            
-            'data' => $model->getPendingInvoices(),
-            'header' => 'Invoice'
-        ],
-        [
-            'url' => Url::toRoute([
-                '/pms/invoice/index'
-            ]),
-            
+
             'data' => $model->getPendingInvoices(),
             'header' => 'Invoice'
         ]
@@ -67,7 +59,7 @@ echo TDashBox::widget([
 		<div class="col-md-6">
 			<div class=" row ">
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'id' => 'project-detail-view',
         'model' => $model,
@@ -127,37 +119,37 @@ echo TDashBox::widget([
 			<div class="row">
 				<div class="col-md-12">
                 	 <?php
-                
-                        echo $model->description;
-                     ?>
+
+                echo $model->description;
+                ?>
     			</div>
-    		</div>
-    		<div class="row">
+			</div>
+			<div class="row">
 				<div class="col-md-12">
-				<label>Progress (<?php echo $model->progress_id; ?>)</label>
+					<label>Progress (<?php echo $model->progress_id; ?>)</label>
                 	 <?php
-                	 echo ProgressBar::widget([
-                	     'clientOptions' => [
-                	         'value' => 75,
-                	     ],
-                	 ]);
-                     ?>
+                echo ProgressBar::widget([
+                    'clientOptions' => [
+                        'value' => $model->progress_id + 1
+                    ]
+                ]);
+                ?>
     			</div>
-    		</div>
-    			<div class="row">
+			</div>
+			<div class="row">
 				<div class="col-md-12">
-				<label>Performance (<?php echo $model->progress_id; ?>)</label>
+					<label>Performance (<?php echo $model->progress_id; ?>)</label>
                 	 <?php
-                
-                	 echo ProgressBar::widget([
-                	     'clientOptions' => [
-                	         'value' => 75,
-                	     ],
-                	 ]);
-                     ?>
+
+                echo ProgressBar::widget([
+                    'clientOptions' => [
+                        'value' => $model->progress_id + 1
+                    ]
+                ]);
+                ?>
     			</div>
-    		</div>
-    		
+			</div>
+
 
 
 		</div>

@@ -1,13 +1,9 @@
 <?php
+use app\components\MassAction;
 use app\components\TGridView;
-use yii\helpers\Html;
-use yii\helpers\Url;
-
 use app\models\User;
-
-use yii\grid\GridView;
+use yii\helpers\Url;
 use yii\widgets\Pjax;
-use app\modules\poll\models\Response;
 /**
  *
  * @var yii\web\View $this
@@ -16,17 +12,23 @@ use app\modules\poll\models\Response;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_response-grid"])?>
+<?php
+if (User::isAdmin()) {
+    echo MassAction::widget([
+        'url' => Url::toRoute([
+            'response/mass'
+        ]),
+        'grid_id' => 'response-grid-view',
+        'pjax_grid_id' => 'response-pjax-grid'
+    ]);
+}
+?>
 <?php Pjax::begin(['id'=>'response-pjax-grid']); ?>
     <?php
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'response-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'exportable' => true,
-        'layout' => '{summary}{items}{pager}',
-        'exportColumns' => Response::getExportColumn(),
-    
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
@@ -37,16 +39,16 @@ echo TGridView::widget([
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
-            
+
             [
                 'attribute' => 'answer',
                 'value' => function ($data) {
                     return $data->getQuestionResponse($data->question_id, $data->answer);
                 }
             ],
-            
+
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -55,7 +57,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            
+
             'created_on:datetime',
             [
                 'attribute' => 'question_id',
@@ -71,7 +73,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
@@ -80,32 +82,5 @@ echo TGridView::widget([
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_response-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#response-grid-view').yiiGridView('getSelectedRows');
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['response/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#response-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

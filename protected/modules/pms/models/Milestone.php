@@ -294,7 +294,7 @@ class Milestone extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -341,7 +341,7 @@ class Milestone extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -353,7 +353,7 @@ class Milestone extends \app\components\TActiveRecord
             }
             // currency
             $list = $this->currency;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -365,7 +365,7 @@ class Milestone extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -393,7 +393,7 @@ class Milestone extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -414,7 +414,7 @@ class Milestone extends \app\components\TActiveRecord
         if ($this->isNewRecord) {
             $this->state_id = self::STATE_NSY;
         }
-        
+
         return true;
     }
 
@@ -468,8 +468,8 @@ class Milestone extends \app\components\TActiveRecord
         $projects = array_keys(self::getProjectOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
-            $model->title =  $faker->text(10);
+
+            $model->title = $faker->text(10);
             $model->project_id = $projects[rand(0, count($projects) - 1)];
             $model->description = $faker->text;
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
@@ -489,7 +489,7 @@ class Milestone extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->project_id = 1;
             $model->description = $faker->text;
@@ -500,5 +500,71 @@ class Milestone extends \app\components\TActiveRecord
             $model->amount = $faker->text(10);
             $model->save();
         }
+    }
+
+    public static function totalAmount($id)
+    {
+        $currency = null;
+        $amount = 0;
+        $milestones = Milestone::findActive()->where([
+            'project_id' => $id
+        ]);
+        if ($milestones != null) {
+            foreach ($milestones->each() as $milestone) {
+                $currency = $milestone->currency->symbol;
+                $amount += $milestone->amount;
+            }
+        }
+        return $currency . $amount;
+    }
+
+    public static function getNewMilestones($date, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('t');
+        $query->andWhere([
+            'DATE(`t`.`created_on`)' => $date
+        ]);
+
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        $query->sum('amount');
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                $total += $model->amount;
+            }
+        }
+        return round($total);
+    }
+
+    public static function getCompletedMilestoneAmount($date, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('t');
+        $query->andWhere([
+            'DATE(`t`.`actual_end_date`)' => $date
+        ]);
+        $query->andWhere([
+            '`t`.`state_id`' => self::STATE_COMPLETED
+        ]);
+        $query->sum('amount');
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                $total += $model->amount;
+            }
+        }
+        return round($total);
     }
 }

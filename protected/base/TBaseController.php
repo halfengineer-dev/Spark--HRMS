@@ -98,9 +98,26 @@ abstract class TBaseController extends Controller
     public function renderNav()
     {
         $nav_left = [
-
-            self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'tachometer', (! User::isGuest())),
-
+            'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '#', 'dashboard', User::isUser(), [
+                self::addMenu(Yii::t('app', 'Developer'), '//dashboard/index', 'tachometer', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'IT'), '//dashboard/it', 'tachometer', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'BDE'), '//dashboard/bde', 'tachometer', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'HR'), '//dashboard/hr', 'tachometer', User::isAdmin()),
+           ]),
+            'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::isUser(), [
+                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//project-status/rejected', 'ban', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//userStatus/rejected', 'ban', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status', 'check-square', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Daily Status'), '//user-status', 'check-square-o', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Team TODO'), '//team/todo', 'pencil', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Team Project Status'), '//team/project-status', 'check-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Team User Status'), '//team/user-status', 'check-square-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Team Timers'), '//timer/report', 'clock-o', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Team Goal'), '//review/default/teamReview', 'flag', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calender-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Tickets'), '//support/ticket', 'ticket', (! User::isGuest())),
+            ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isManager()),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'tasks', User::isAdmin()),
@@ -166,7 +183,10 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Projects'), '//report/project', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Invoice'), '//report/invoice', 'money', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Milestone'), '//report/milestone', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Test Request'), '//report/request', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//report/task', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tickets'), '//report/ticket', 'lock', User::isAdmin())
             ]);

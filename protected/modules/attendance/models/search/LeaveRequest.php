@@ -9,6 +9,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\modules\attendance\models\LeaveRequest as LeaveRequestModel;
+use app\models\User;
 
 /**
  * LeaveRequest represents the model behind the search form about `app\modules\attendance\models\LeaveRequest`.
@@ -66,9 +67,9 @@ class LeaveRequest extends LeaveRequestModel
      */
     public function search($params)
     {
-        $query = LeaveRequestModel::find()->alias('l')->joinWith('createdBy as u');
-        
-        $dataProvider = new ActiveDataProvider([
+         $query = LeaveRequestModel::find()->alias('l')->joinWith('createdBy as u')->where(['l.created_by_id'=> Yii::$app->user->id]);
+         
+         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [

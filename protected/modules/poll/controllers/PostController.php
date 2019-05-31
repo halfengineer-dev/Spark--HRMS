@@ -337,6 +337,18 @@ class PostController extends TController
             'index'
         ]);
     }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Post::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
 
     /**
      * Finds the Post model based on its primary key value.
@@ -424,6 +436,19 @@ class PostController extends TController
                             'export' => 1
                         ]),
                         'visible' => User::isAdmin()
+                    ];
+                }
+                break;
+ 
+            case 'clone':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
                     ];
                 }
                 break;

@@ -50,7 +50,6 @@ echo Tabs::widget([
         ],
         [
             'label' => 'Pending Goals',
-            'content' => 'gdgagag',
             'content' => $this->render('/goal/_grid', [
                 'dataProvider' => Goal::getPendingGoals(),
                 'searchModel' => new \app\modules\review\models\search\Goal()

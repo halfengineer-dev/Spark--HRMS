@@ -1,4 +1,5 @@
 <?php
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
@@ -31,6 +32,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="row">
+			<?php if (User::isAdmin()) {?>
 		<?php if( $model->data != null ) { ?>
 		<div class="col-md-3">
 			<?php echo $model->getFormattedContent(); ?>		
@@ -38,7 +40,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<div class="col-md-9">
 		<?php } else{?>
 	<div class="col-md-12">
-	<?php } ?>
+	<?php }} ?>
 	 <?php
 
 echo \app\components\TDetailView::widget([
@@ -53,13 +55,13 @@ echo \app\components\TDetailView::widget([
             'attribute' => 'month_year',
             'value' => $model->getMonthYear()
         ],
-        
+
         [
             'attribute' => 'goal_id',
             'format' => 'raw',
             'value' => $model->getRelatedDataLink('goal_id')
         ],
-        
+
         [
             'attribute' => 'start_date',
             'type' => 'date',
@@ -70,22 +72,49 @@ echo \app\components\TDetailView::widget([
             'type' => 'date',
             'value' => $model->goal->end_date
         ],
-        'performance',
-        'skill',
-        'hardwork',
-        'rating',
+        [
+            'attribute' => 'performance',
+            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+        ],
+        [
+            'attribute' => 'skill',
+            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+        ],
+        [
+            'attribute' => 'hardwork',
+            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+        ],
+        [
+            'attribute' => 'rating',
+            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+        ],
+
         [
             'attribute' => 'type',
             'value' => $model->goal->type
         ],
-        'others:html',
-        'training_required:html',
-        'comment:html',
+
+        [
+            'attribute' => 'others',
+            'type' => 'html',
+            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+        ],
+        [
+            'attribute' => 'comment',
+            'type' => 'html',
+            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+        ],
+        [
+            'attribute' => 'training_required',
+            'type' => 'html',
+            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+        ],
+
         [
             'attribute' => 'user_id',
             'value' => $model->goal->user->full_name
         ],
-        
+
         [
             'attribute' => 'manager_id',
             'value' => $model->getManager()
@@ -104,37 +133,40 @@ echo \app\components\TDetailView::widget([
     ]
 ])?>
 	</div>
-				</div>
+				
 	
 		<?php
+if (User::isAdmin()) {
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions()
+    ]);
+}
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
 ?>
 
 		</div>
-		</div>
+			</div>
 
-		<div class=" panel ">
-			<div class=" panel-body ">
-				<div class="feedback-panel">
+			<div class=" panel ">
+				<div class=" panel-body ">
+					<div class="feedback-panel">
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
+);
 $this->context->endPanel();
 ?>
 				</div>
+				</div>
 			</div>
-		</div>
 
-		<div class=" panel ">
-			<div class=" panel-body ">
+			<div class=" panel ">
+				<div class=" panel-body ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
+			</div>
 		</div>
-	</div>

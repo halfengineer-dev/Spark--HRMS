@@ -17,7 +17,7 @@ use yii\helpers\Html;
         // 'layout' => 'horizontal',
         'id' => 'milestone-form'
     ]);
-    
+
     echo $form->errorSummary($model);
     ?>
 
@@ -26,7 +26,7 @@ use yii\helpers\Html;
 	
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
 	 	
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
 	 	
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] );?>
 	 	

@@ -76,7 +76,7 @@ class ProjectController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -94,14 +94,14 @@ class ProjectController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        
+
         $tasksQuery = Task::find()->where([
             'project_id' => $model->id,
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
-        
+
         $count = $tasksQuery->count();
-        
+
         if ($count > 0) {
             foreach ($tasksQuery->each() as $task) {
                 $task->state_id = Task::STATE_CLOSED;
@@ -111,7 +111,7 @@ class ProjectController extends TController
         } else {
             Yii::$app->session->setFlash('info', 'No under-review tasks found for this project!');
         }
-        
+
         $this->redirect($model->getUrl());
     }
 
@@ -119,7 +119,7 @@ class ProjectController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        
+
         if ($restore) {
             $model->is_archived = false;
         } else {
@@ -127,7 +127,7 @@ class ProjectController extends TController
         }
         $model->updateHistory('Projected is ' . $model->is_archived ? 'Archived' : 'Unarchived');
         $model->updateAttributes('is_archived');
-        
+
         $this->redirect($model->getUrl());
     }
 
@@ -139,10 +139,10 @@ class ProjectController extends TController
     public function actionCalendar()
     {
         $projects = Project::findActive();
-        
+
         $events = [];
         foreach ($projects->each() as $model) {
-            
+
             $event = new Event();
             $event->id = $model->id;
             $event->title = "Project" . $model . '[' . $model->getState() . ']';
@@ -151,7 +151,7 @@ class ProjectController extends TController
             $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
-        
+
         $this->updateMenuItems();
         return $this->render('calendar', [
             'projects' => $events
@@ -199,55 +199,55 @@ class ProjectController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Project();
         $model->loadDefaultValues();
         $model->state_id = Project::STATE_NSY;
-        
+
         // $model->id = $old->id;
-        
+
         $model->title = $old->title;
-        
+
         $model->description = $old->description;
-        
+
         $model->client_id = $old->client_id;
-        
+
         $model->is_public = $old->is_public;
-        
+
         $model->is_archived = $old->is_archived;
-        
+
         $model->planned_start_date = $old->planned_start_date;
-        
+
         $model->planned_end_date = $old->planned_end_date;
-        
+
         $model->actual_start_date = $old->actual_start_date;
-        
+
         $model->actual_end_date = $old->actual_end_date;
-        
+
         $model->conclusion = $old->conclusion;
-        
+
         $model->type_id = $old->type_id;
         // $model->state_id = $old->state_id
         $model->state_id = $old->state_id;
-        
+
         $model->company_id = $old->company_id;
-        
+
         $model->progress_id = $old->progress_id;
-        
+
         $model->avg_rate = $old->avg_rate;
-        
+
         $model->total_time = $old->total_time;
-        
+
         $model->lead_id = $old->lead_id;
-        
+
         $model->old_project_id = $old->old_project_id;
-        
+
         $model->manager_id = $old->manager_id;
         // $model->created_on = $old->created_on
         $model->created_on = $old->created_on;
         // $model->created_by_id = $old->created_by_id
         $model->created_by_id = $old->created_by_id;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -272,7 +272,7 @@ class ProjectController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        
+
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andFilterWhere([
@@ -283,7 +283,7 @@ class ProjectController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
-        
+
         /*
          * return $this->render('tasks', [
          * 'model' => $model
@@ -312,12 +312,12 @@ class ProjectController extends TController
             if ($user == null) {
                 throw new NotFoundHttpException('The requested client does not exist.');
             }
-            
+
             $model->client_id = $id;
         }
-        
+
         $model->checkRelatedData([
-            
+
             'manager_id' => User::class,
             'client_id' => Client::class,
             'company_id' => Company::class,
@@ -360,11 +360,11 @@ class ProjectController extends TController
         $response['status'] = 'NOK';
         $Ids = Yii::$app->request->post('ids');
         $projectId = Yii::$app->request->post('pId');
-        
+
         $selected = Team::find()->where([
             'project_id' => $projectId
         ])->all();
-        
+
         $already_there = array();
         foreach ($selected as $user) {
             if (in_array($user->user_id, $Ids))
@@ -397,7 +397,7 @@ class ProjectController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -424,7 +424,7 @@ class ProjectController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -469,10 +469,10 @@ class ProjectController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Project::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -482,7 +482,7 @@ class ProjectController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -555,7 +555,7 @@ class ProjectController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
@@ -568,7 +568,7 @@ class ProjectController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        
+
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
@@ -596,7 +596,7 @@ class ProjectController extends TController
                             'url' => $model->getUrl('archived')
                             // 'visible' => User::isAdmin ()
                         ];
-                        
+
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
@@ -611,7 +611,7 @@ class ProjectController extends TController
     public function actionSearch($q)
     {
         $searchModel = new Project();
-        
+
         if (is_numeric($q)) {
             if (($model = Project::findOne($q)) !== null) {
                 return $this->redirect([
@@ -638,7 +638,7 @@ class ProjectController extends TController
                 ]
             ]
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,

@@ -30,6 +30,13 @@ class UserRole extends \app\components\TActiveRecord
             'title' => $title
         ]);
     }
+    
+    public static function findByRank($id)
+    {
+        return static::findOne([
+            'rank_id' => $id
+        ]);
+    }
     public function getRank()
     {
         return $this->rank_id;
