@@ -183,9 +183,9 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Projects Summary'), '//report/project', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Invoice'), '//report/invoice', 'money', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Milestone'), '//report/milestone', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Test Request'), '//report/request', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Invoices'), '//report/invoice', 'money', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Milestones'), '//report/milestone', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Test Requests'), '//report/request', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Projects'), '//report/project/report', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Expenses'), '//report/expense', 'money', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
