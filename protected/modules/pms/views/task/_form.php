@@ -43,19 +43,19 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
     'preset' => 'basic'
 ]);
 ?>
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
-	 		
-
-
-		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
+		
+		   <?php //echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
 
 	</div>
 	<div class="col-md-3">
 
+<?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
+
+		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
+		 
+		  <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
+	 		
+		 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 	
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>

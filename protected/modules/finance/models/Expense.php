@@ -654,7 +654,7 @@ class Expense extends \app\components\TActiveRecord
         return $total;
     }
 
-    public static function getExpenseAmount($duration, $state = -1)
+    public  function getExpenseAmount($duration, $state = -1)
     {
         $year = date('Y', strtotime($this->day));
         $month = date('Y-m', strtotime($this->day));

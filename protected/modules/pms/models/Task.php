@@ -832,8 +832,8 @@ class Task extends \app\components\TActiveRecord
             $model->conclusion = $faker->text(10);
             $model->priority_id = $priority[rand(0, count($priority) - 1)];
 
-            $model->start_date = $faker->date($format = 'Y-m-d', $max = 'now');
-            $model->end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->start_date = $faker->dateTime;
+            $model->end_date = $faker->dateTime;
             $model->estimated_time = 1;
 
             $model->actual_time = 1;
@@ -923,7 +923,8 @@ class Task extends \app\components\TActiveRecord
         ]);
         $query->andWhere([
             'not in',
-            't.state_id', [
+            't.state_id',
+            [
                 self::STATE_UNDERREVIEW,
                 self::STATE_CLOSED,
                 self::STATE_FIXED
@@ -935,7 +936,6 @@ class Task extends \app\components\TActiveRecord
             't.estimated_time'
         ]);
 
-    
         return new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -977,37 +977,10 @@ class Task extends \app\components\TActiveRecord
             ]
         ]);
     }
+
     public static function monthlyReport($state = null, $dateAttribute = 'created_on')
     {
-        $date = new \DateTime(date('Y-m'));
-        
-        $date->modify('-1 year');
-        
-        $count = [];
-        $query = self::find();
-        for ($i = 1; $i <= 12; $i ++) {
-            $date->modify('+1 months');
-            $month = $date->format('Y-m');
-            
-            $query->where([
-                'like',
-                $dateAttribute,
-                $month
-            ]);
-            
-            if ($state !== null) {
-                $state = is_array($state) ? $state : [
-                    $state
-                ];
-                $query->andWhere([
-                    'in',
-                    'state_id',
-                    $state
-                ]);
-            }
-            $count[$month] = (int) $query->count();
-        }
-        return $count;
+        return self::monthly($state, null, $dateAttribute);
     }
 
     protected function processFeed($insert, $changedAttributes)
@@ -1046,22 +1019,11 @@ class Task extends \app\components\TActiveRecord
             $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
             $valid = false;
         }
+        return $valid;
     }
 
     public static function convert_seconds($time)
     {
-        $days = floor($time / (60 * 60 * 24));
-        $time -= $days * (60 * 60 * 24);
-
-        $hours = floor($time / (60 * 60));
-        $time -= $hours * (60 * 60);
-
-        $minutes = floor($time / 60);
-        $time -= $minutes * 60;
-
-        $seconds = floor($time);
-        $time -= $seconds;
-
-        return date("H:i:s", strtotime("{$hours}:{$minutes}:{$seconds}"));
+        return gmdate("H:i:s", 685);
     }
 }
