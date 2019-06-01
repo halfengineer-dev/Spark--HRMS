@@ -46,7 +46,7 @@ class ReportController extends TController
     }
 
     /**
-     * Lists all Project Summary.
+     * Lists all Expenses Summary.
      */
     public function actionIndex($duration = "yearly")
     {

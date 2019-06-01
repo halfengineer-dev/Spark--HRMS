@@ -1,12 +1,12 @@
 <?php
 use app\components\TActiveForm;
 use app\components\TGridView;
+use app\modules\finance\models\Expense;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
-use app\modules\finance\models\Expense;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -144,27 +144,32 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('type_id');
                 },
-                'footer' =>'<b>Total Amount<b>'
-              
+                'footer' => '<b>Total Amount<b>'
             ],
 
             [
                 'header' => '<a>Amount (USD)</a>',
                 'attribute' => 'amount',
-                'footer' => Expense::getTotalAmount($dataProvider->models, 'amount'),   
-               
+                'footer' => Expense::getTotalAmount($dataProvider->models, 'amount')
             ],
             [
                 'header' => '<a>Paid (USD)</a>',
-                'attribute' => 'amount'
+                'attribute' => 'sum',
+                'value' => function ($data) {
+                    return $data->getExpenseAmount(Expense::TYPE_YEARLY, Expense::STATE_PAID);
+                }
             ],
             [
                 'header' => '<a>UnPaid (USD)</a>',
-                'attribute' => 'amount'
-            ],
+                'attribute' => 'sumpaid',
+                'value' => function ($data) {
+                    return $data->getExpenseAmount(Expense::TYPE_YEARLY, Expense::STATE_UNPAID);
+                }
+            ]
         ]
     ]);
     ?>
+
 <?php Pjax::end(); ?>
 				</div>
 			</div>
