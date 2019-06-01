@@ -1,5 +1,4 @@
 <?php
-use app\modules\qa\models\Request;
 use miloschuman\highcharts\Highcharts;
 
 /* @var $this yii\web\View */
@@ -7,6 +6,12 @@ use miloschuman\highcharts\Highcharts;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 /* $this->title = Yii::t('app', 'Index'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Qas'),
+    'url' => [
+        '/qa'
+    ]
+];
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Report'),
     'url' => [
@@ -58,7 +63,7 @@ echo Highcharts::widget([
                 'name' => 'Pass',
                 'data' => array_values($pass)
             ],
-            
+
             [
                 'name' => 'Fail',
                 'data' => array_values($fail)
@@ -67,7 +72,6 @@ echo Highcharts::widget([
                 'name' => 'Closed',
                 'data' => array_values($closed)
             ]
-            
         ]
     ]
 ]);

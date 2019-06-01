@@ -15,7 +15,7 @@ $this->params['breadcrumbs'][] = [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+$this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ;
 ?>
 <div class="wrapper">
@@ -23,11 +23,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<div class=" panel ">
 
 			<div class="project-index">
-
-<?=  \app\components\PageHeader::widget(); ?>
-
-
-  </div>
+				<h3><?php echo Yii::t('app','Projects');?></h3>
+			</div>
 
 		</div>
 		<div class="panel panel-margin">

@@ -1,0 +1,217 @@
+<?php
+/**
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
+namespace app\modules\pms\controllers;
+
+use app\components\TController;
+use app\models\User;
+use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Milestone;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
+use app\modules\pms\models\search\Invoice as InvoiceSearch;
+use app\modules\pms\models\search\Milestone as MilestoneSearch;
+use app\modules\pms\models\search\Project as ProjectSearch;
+use app\modules\pms\models\search\Task as TaskSearch;
+use Yii;
+use yii\filters\AccessControl;
+use yii\filters\AccessRule;
+
+class ReportController extends TController
+{
+
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'index',
+                            'project',
+                            'task',
+                            'invoice',
+                            'milestone'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ]
+                ]
+            ]
+        ];
+    }
+
+    /**
+     * Lists all Project Summary.
+     */
+    public function actionIndex()
+    {
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Displays a Projects Report.
+     */
+    public function actionProject()
+    {
+        $searchModel = new ProjectSearch();
+
+        $projects = Project::monthlyReport();
+        $completedProjects = Project::monthlyReport(Project::STATE_CLOSED, 'actual_end_date');
+        $failedProjects = Project::monthlyReport(Project::STATE_FAILED, 'actual_end_date');
+        $inprogressProjects = Project::monthlyInprogress();
+
+        return $this->render('report', [
+            'projects' => $projects,
+            'inprogressProjects' => $inprogressProjects,
+            'failedProjects' => $failedProjects,
+            'completedProjects' => $completedProjects,
+            'searchModel' => $searchModel
+        ]);
+    }
+
+    /**
+     * Displays a Tasks Report.
+     */
+    public function actionTask()
+    {
+        $searchModel = new TaskSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $tasks = Task::monthlyReport();
+        $completedTasks = Task::monthlyReport(Task::STATE_UNDERREVIEW, 'end_date');
+        $inProgressTasks = Task::monthlyReport(Task::STATE_INPROGRESS, 'start_date');
+        $assignedTasks = Task::monthlyReport(Task::STATE_ASSIGNED);
+
+        return $this->render('task', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'tasks' => $tasks,
+            'inReviewTasks' => $completedTasks,
+            'inProgressTasks' => $inProgressTasks,
+            'assignedTasks' => $assignedTasks
+        ]);
+    }
+
+    /**
+     * Displays a Invoices Report.
+     */
+    public function actionInvoice($duration = "weekly")
+    {
+        $dates = [];
+        $request = Yii::$app->request;
+        $date = $request->get('date');
+
+        if (isset($date)) {
+            $cur_date = $date;
+        } else {
+            $date = date('Y-m-d');
+            $cur_date = date('Y-m-d');
+        }
+        $dates[] = $cur_date;
+
+        if ($duration == "monthly") {
+            for ($i = 1; $i <= 30; $i ++) {
+                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
+                $dates[] = $prev_date;
+                $cur_date = $prev_date;
+            }
+        } else {
+            for ($i = 1; $i <= 6; $i ++) {
+                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
+                $dates[] = $prev_date;
+                $cur_date = $prev_date;
+            }
+        }
+
+        $asc_dates = array_reverse($dates);
+        $searchModel = new InvoiceSearch();
+        $dataProvider = $searchModel->search($dates);
+
+        $data = [];
+        foreach ($asc_dates as $d) {
+            $data['paid'][$d] = (int) Invoice::getDailyAmount($d);
+            $data['expected'][$d] = (int) Invoice::getDailyExpected($d);
+        }
+        $model = new Invoice();
+
+        return $this->render('invoice', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'data' => $data,
+            'dates' => $asc_dates,
+            'duration' => $duration,
+            'date' => $date
+        ]);
+    }
+
+    public function actionMilestone($duration = "weekly")
+    {
+        $dates = [];
+        $request = Yii::$app->request;
+        $date = $request->get('date');
+
+        if (isset($date)) {
+            $cur_date = $date;
+        } else {
+            $date = date('Y-m-d');
+            $cur_date = date('Y-m-d');
+        }
+        $dates[] = $cur_date;
+
+        if ($duration == "monthly") {
+
+            for ($i = 1; $i <= 30; $i ++) {
+                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
+                $dates[] = $prev_date;
+                $cur_date = $prev_date;
+            }
+        } else {
+            for ($i = 1; $i <= 6; $i ++) {
+                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
+                $dates[] = $prev_date;
+                $cur_date = $prev_date;
+            }
+        }
+
+        $asc_dates = array_reverse($dates);
+        $searchModel = new MilestoneSearch();
+        $dataProvider = $searchModel->search($dates);
+
+        $data = [];
+        foreach ($asc_dates as $d) {
+            $data['new'][$d] = (int) Milestone::getNewMilestones($d);
+            $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d);
+        }
+        $model = new Milestone();
+
+        return $this->render('milestone', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'data' => $data,
+            'dates' => $asc_dates,
+            'duration' => $duration,
+            'date' => $date
+        ]);
+    }
+}
