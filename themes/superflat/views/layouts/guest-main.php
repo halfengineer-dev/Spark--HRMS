@@ -208,82 +208,133 @@ AppAsset::register($this);
 		<footer class="footer-2" id="footer">
 			<div class="container">
 				<div class="row">
-					<div class="single-footer-widget col-sm-2">
-						<div class="certified">
-							<img
-								src="https://qsr.com/wp-content/uploads/2013/06/QSR_ribbon-badgeISO9001.png">
+					<div class=" col-sm-4 single-footer-widget">
+						<div class="single-footer-widget col-sm-10">
+							<div class="logo">
+								<a href="<?= Url::home();?>" class=""> ProMIS.<span>ONE</span>
+
+								</a>
+							</div>
+
+							<p class="logo-para">
+								Meis illum vivendo sit ad, persius epicurei honestatis his no,
+								altera legimusposse inermis sensibus ut vel. Pro ne suas
+								integre. legendos quipersius epicurei honestatis his ad. At est
+								legimus meliore neglegentur, posse inermis sensibus ut vel. Pro
+								ne suas integre. Mei nostrud facilis cu, id nec meis commodo
+								tibique.<a href="#"> Read more..</a>
+							</p>
+
 						</div>
 					</div>
-					<div class="single-footer-widget col-sm-10">
-						<div class="logo">
-							<a href="<?= Url::home();?>" class=""> ProMIS.<span>ONE</span>
+								<div class="col-md-2">
+				<div class="hk_footer_widgets">
+							<div class="hk_widget_title headline ">
+								<h4>Quick Links</h4>
+							</div>
+							<div class="hk_footer">
+								<ul>
+									<li><a href=""> > Terms of services</a></li>
+									<li><a href=""> > About Us</a></li>
+									<li><a href=""> > Privacy Policy</a></li>
 
-							</a>
-						</div>
-
-						<p>
-							Meis illum vivendo sit ad, persius epicurei honestatis his no,
-							altera legimusposse inermis sensibus ut vel. Pro ne suas integre.
-							legendos quipersius epicurei honestatis his ad. At est legimus
-							meliore neglegentur, posse inermis sensibus ut vel. Pro ne suas
-							integre. Mei nostrud facilis cu, id nec meis commodo tibique.<a
-								href="#"> Read more..</a>
-						</p>
-						<div class=" clearfix soci-footer">
-							<div class=" mgbt-xs-10">
-								<a class="btn vd_btn vd_bg-facebook vd_round-btn btn-sm  mgr-10"><i
-									class="fa fa-facebook fa-fw "></i></a> <a
-									class="btn vd_btn bg_utube vd_round-btn btn-sm  mgr-10"><i
-									class="fa fa-youtube fa-fw"></i></a> <a
-									class="btn vd_btn vd_bg-twitter vd_round-btn btn-sm mgr-10"><i
-									class="fa fa-twitter fa-fw "></i></a>
+								</ul>
 							</div>
 						</div>
-					</div>
-				</div>
-				<br> <br>
-				<div class="row">
-					<div class="single-footer-widget col-sm-6">
-						<h3>Subscribe to our newsletter</h3>
-						<p>You can trust us. we only send offers, not a single spam.</p>
-					</div>
-					<div class="single-footer-widget col-sm-6">
-						<div class="row">
-							<div class="col-sm-12">
-								<div class="d-flex">
-									<input class="form-control" name="EMAIL"
-										placeholder="Email address" type="email">
-									<button class="genric-btn btn">Subscribe</button>
+							
+</div>
+						<div class="col-md-3">
+						<div class="hk_footer_widgets">
+							<div class="hk_widget_title headline ">
+								<h4>Recent Blog</h4>
+							</div>
+							<div class="hk_footer_links">
+								<ul>
+									<li><a href="#">
+											<div class="row">
+												<div class="col-md-3">
+													<div class="post-img">
+														<img
+															src="<?php
+            echo $this->theme->getUrl('img/log.jpg');
+            ?>">
+													</div>
+												</div>
+												<div class="col-md-9">
+													<p class="para-sub">persius epicurei honestatis his no,
+														altera legimusposse inermis sensibus ut vel. Pro ne suas
+														integre. legendos quipersius</p>
+												</div>
+											</div>
+									</a></li>
+									<li><a href="#">
+											<div class="row">
+												<div class="col-md-3">
+													<div class="post-img-1">
+														<img
+															src="<?php
+            echo $this->theme->getUrl('img/log.jpg');
+            ?>">
+													</div>
+												</div>
+												<div class="col-md-9">
+													<p class="para-sub-1">persius epicurei honestatis his no,
+														altera legimusposse inermis sensibus ut vel. Pro ne suas
+														integre. legendos quipersius</p>
+												</div>
+											</div>
+									</a></li>
+								</ul>
+							</div>
+						</div>
+							
+						</div>
+						<div class="col-md-3">
+							<div class="widget">
+								<h4>Subscribe to our newsletter</h4>
+								<p class="para-subscribe">You can trust us. we only send offers,
+									not a single spam.</p>
+							</div>
+							<div class="d-flex relativediv">
+								<input class="form-control" name="EMAIL"
+									placeholder="Email address" type="email">
+								<button class="genric-btn btn">Subscribe</button>
+							</div>
+						</div>
+						</div>
+						
+								<div class="row">
+									<div class="col-12">
+										<!-- Social -->
+										
+										<!-- End Social -->
+										<!-- Copyright -->
+										
+											<div class="copyright text-center">
+											<ul class="social">
+											<li class="icons"><a href="#"><i class="fa fa-twitter"></i></a></li>
+											<li class="icons"><a href="#"><i class="fa fa-facebook"></i></a></li>
+											<li class="icons"><a href="#"><i class="fa fa-linkedin"></i></a></li>
+											<li class="icons"><a href="#"><i class="fa fa-youtube"></i></a></li>
+										</ul>
+											</div>
+											
+											<p class="para-copyright text-center">&copy;2015 ji Web Technologies
+										LLP. All Rights Reserved</p>
+										
+										<!--/ End Copyright -->
+									</div>
 								</div>
 							</div>
 						</div>
-					</div>
-				</div>
-				<br>
-			</div>
-			<div class="vd_bottom">
-				<div class="container">
-					<div class="row">
-						<div class=" col-xs-5">
-							<div class="copyright text-left">&copy;2015 ji Web Technologies
-								LLP. All Rights Reserved</div>
-						</div>
-						<div class="col-sm-7 text-right">
+						
 
-							<ul class="inlinelist">
-								<li><a href="">About Us</a></li>
-								<li><a href="">Pricing</a></li>
-								<li><a href="">Privacy & Policy</a></li>
-								<li><a href="">Terms & Conditions</a></li>
-								<li><a href="">Contact Us</a></li>
-							</ul>
-
-						</div>
-					</div>
-					<!-- row -->
 				</div>
-				<!-- container -->
 			</div>
+
+
+
+				
 		</footer>
 		<!-- Footer END -->
 
