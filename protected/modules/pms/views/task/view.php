@@ -1,4 +1,5 @@
 <?php
+use app\modules\pms\widgets\TimerWidget;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
@@ -33,8 +34,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 		style="text-align: center; color: red;">
 		<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state
 	
-	
-	
 	</div>
 		<?php } ?>
 	<div class=" panel ">
@@ -67,7 +66,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             'test_request_id',
             'duplicate_id',
-            'conclusion',
+           // 'conclusion',
             'priority_id',
             'start_date:datetime',
             'end_date:datetime',
@@ -92,6 +91,18 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 
 <?php  echo $model->description;?>
+<?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
+				 <?php
+	
+    // if (Yii::$app->user->id == $model->assign_to_id && Yii::$app->user->model->role_id == 4) {
+    echo TimerWidget::widget([
+        'model' => $model,
+        'model_id' => $model->id
+    ]);
+
+    // }
+    ?>
+			<?php } ?>	
 
 
 		<?php

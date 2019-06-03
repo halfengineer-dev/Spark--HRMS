@@ -8,8 +8,8 @@ namespace app\modules\pms\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
-use app\modules\pms\models\search\Task;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\filters\AccessControl;
@@ -48,6 +48,7 @@ class TimerController extends TController
                             'add',
                             'view',
                             'update',
+                            'start',
                             // 'delete',
                             'ajax',
                             'mass'
@@ -211,6 +212,31 @@ class TimerController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionStart($id)
+    {
+        $arr = array();
+
+        $model = Task::find()->where([
+            'id' => $id
+        ])->one();
+        if (! empty($model)) {
+            if (! $model->isAllowed())
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        Timer::start($model);
+
+        $arr['data'] = '1';
+        $timer = Timer::getCurrentTimer();
+        $arr['html'] = $timer->toLink() . '<input type="hidden" id="model-id"
+											value="' . $timer->task_id . '"> <input type="hidden"
+											id="model-class" value="' . $timer->type_id . '">
+										<a class="vd_menu-search-submit" id="stop-btn">
+											<i class="fa fa-stop"></i>
+										</a> ';
+        return $this->sendJSONResponse($arr);
     }
 
     /**
