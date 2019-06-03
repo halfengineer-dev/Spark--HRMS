@@ -280,6 +280,14 @@ class Team extends \app\components\TActiveRecord
         }
     }
 
+    public static function myProjects()
+    {
+        $model = self::find()->select('id')->andWhere([
+            'user_id' => Yii::$app->user->id
+        ]);
+        return $model;
+    }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();

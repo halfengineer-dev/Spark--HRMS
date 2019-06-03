@@ -236,6 +236,9 @@ class GoalController extends TController
         }
 
         if ($model->load($post)) {
+
+            $model->primary_targets = isset($post['Goal']['primary_targets']) ? $post['Goal']['primary_targets'] : "";
+            $model->secondary_targets = isset($post['Goal']['secondary_targets']) ? $post['Goal']['secondary_targets'] : "";
             $model->setAttributes($post, true);
             $model->end_date = $model->getEndDate();
             if ($model->save()) {

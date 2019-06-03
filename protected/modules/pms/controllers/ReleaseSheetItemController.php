@@ -49,7 +49,7 @@ class ReleaseSheetItemController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -169,6 +169,39 @@ class ReleaseSheetItemController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new ReleaseSheetItem();
+        $model->loadDefaultValues();
+        $model->state_id = ReleaseSheetItem::STATE_RELEASED;
+        
+        $model->project_id  = $old->project_id;
+        
+        $model->platform_id  = $old->platform_id;
+        
+        $model->type_id  = $old->type_id;
+       
+        $model->comment  = $old->comment;
+        
+        $model->release_sheet_id  = $old->release_sheet_id;
+      
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing ReleaseSheetItem model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
