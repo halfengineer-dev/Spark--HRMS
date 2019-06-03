@@ -866,7 +866,18 @@ class Task extends \app\components\TActiveRecord
         ]);
         return $task;
     }
-
+    public static function getMy()
+    {
+        $task = self::find()->Where([
+            'not in',
+            'state_id',
+            [
+                self::STATE_CLOSED,
+                self::STATE_FIXED
+            ]
+        ]);
+        return $task;
+    }
     public static function completeTasks()
     {
         $projectid = Team::find()->select([

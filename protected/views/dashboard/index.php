@@ -9,6 +9,7 @@ use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
 use app\modules\logger\models\Log;
+use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\Task;
 use app\modules\workflow\models\Approval;
 use app\modules\workflow\widgets\Workflow;
@@ -44,7 +45,7 @@ echo TBaseDashBox::widget([
                 '/pms/task/index'
             ]),
             
-            'data' => Task::pendingTasks()->count(),
+            'data' => Task::getMy()->count(),
             'header' => "Pending Tasks"
         ],
         [
@@ -124,7 +125,7 @@ echo TBaseDashBox::widget([
             [
                 'label' => 'Todays Release Sheet',
                 'content' => $this->render('@app/modules/pms/views/release-sheet/_grid.php', [
-                'dataProvider' => $dataProviderProject,
+                'dataProvider' => ReleaseSheet::getToday(),
                  'searchModel' => $searchModelProject
                 ])
             ]

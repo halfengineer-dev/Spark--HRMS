@@ -76,9 +76,9 @@ class ReleaseSheet extends ReleaseSheetModel
         ]);
         
         if (! ($this->load($params) && $this->validate())) {
-            $query->andWhere([
-                'DATE(`date`)' => date('y-m-d')
-            ]);
+//             $query->andWhere([
+//                 'DATE(`date`)' => date('y-m-d')
+//             ]);
             return $dataProvider;
         }
         

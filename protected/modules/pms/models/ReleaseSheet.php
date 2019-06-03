@@ -20,6 +20,8 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use app\modules\pms\models\search\ReleaseSheetItem;
+use yii\data\ActiveDataProvider;
 
 class ReleaseSheet extends \app\components\TActiveRecord
 {
@@ -46,8 +48,8 @@ class ReleaseSheet extends \app\components\TActiveRecord
     const STATE_NOT_RELEASED = 0;
 
     const STATE_RELEASED = 1;
-    
-    const STATE_DELETED     = 2;
+
+    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
@@ -322,21 +324,58 @@ class ReleaseSheet extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-                
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->state_id = self::STATE_ACTIVE;
-                
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+            
+            $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
+            
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+            
+            $model->save();
+        }
+    }
+
+    public static function getItemsCount($date)
+    {
+        $today = self::find()->where([
+            'DATE(date)' => $date
+        ])->one();
+        if ($today != null) {
+            $query = ReleaseSheetItem::find()->where([
+                'release_sheet_id' => $today->id]);
+            $releases = $query->count();
+        } else {
+            return "0";
+        }
+        return $releases;
+    }
+    public static function getToday() {
+        $release = self::find()->where([
+            'date' => date ( 'Y-m-d' )
+        ]);
+
+//         $model = new ReleaseSheet();
+//         if ($release != null) {
+//             $model = ReleaseSheetItem::find()->where([
+//                 'release_sheet_id' => $release->id]);
+//         } else {
+//             $model->andWhere( 'release_sheet_id IS NULL' );
+//         }
+        $dataProvider = new ActiveDataProvider ( [
+            'query' => $release,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ] );
+        return $dataProvider;
     }
 }
