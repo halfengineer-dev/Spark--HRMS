@@ -222,7 +222,7 @@ AppAsset::register($this);
 								integre. legendos quipersius epicurei honestatis his ad. At est
 								legimus meliore neglegentur, posse inermis sensibus ut vel. Pro
 								ne suas integre. Mei nostrud facilis cu, id nec meis commodo
-								tibique.<a href="#"> Read more..</a>
+								tibique.<a class="read-more" href="#"> Read more..</a>
 							</p>
 
 						</div>
@@ -312,10 +312,10 @@ AppAsset::register($this);
 										
 											<div class="copyright text-center">
 											<ul class="social">
-											<li class="icons"><a href="#"><i class="fa fa-twitter"></i></a></li>
-											<li class="icons"><a href="#"><i class="fa fa-facebook"></i></a></li>
-											<li class="icons"><a href="#"><i class="fa fa-linkedin"></i></a></li>
-											<li class="icons"><a href="#"><i class="fa fa-youtube"></i></a></li>
+											<li class="icons"><a  class="media" href="#"><i class="fa fa-twitter"></i></a></li>
+											<li class="icons"><a   class="media" href="#"><i class="fa fa-facebook"></i></a></li>
+											<li class="icons"><a   class="media" href="#"><i class="fa fa-linkedin"></i></a></li>
+											<li class="icons"><a   class="media" href="#"><i class="fa fa-youtube"></i></a></li>
 										</ul>
 											</div>
 											

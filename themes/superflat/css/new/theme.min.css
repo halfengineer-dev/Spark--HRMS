@@ -39,10 +39,18 @@ img {
 }
 
 a {
-	color: #1fae66
+	color:white;
 }
 
 a:hover, a:focus {
+	text-decoration: none;
+	color: #0D9C54;
+	outline: none
+}
+.read-more{
+	color:#0D9C54;
+}
+.read-more:hover, .read-more:focus {
 	text-decoration: none;
 	color: #0D9C54;
 	outline: none
@@ -7104,7 +7112,7 @@ img.fix-width {
 	margin-top: 45px;
 }
 
-footer#footer {
+#footer {
 	background: #333 !important;
 	padding: 50px 0 0px;
 	color: #fff;
@@ -7443,11 +7451,11 @@ button.genric-btn.btn {
 	font-weight: normal;
 }
 
-li a {
+.media {
 	color: white;
 }
 
-ul {
+.social{
 	list-style: none;
 }
 
@@ -7508,25 +7516,6 @@ ul {
 ::placeholder {
 	color: white !important;
 }
-.main{
-	
-	display:inline;
-}
-.mini-main-1{
-
-	display:inline-block;
-	
-}
-.mini-main-2{
-
-	display:inline-block;
-}
-.mini-main-3{
-
-	display:inline-block;
-	
-}
-
 .hk_footer {
 	padding-top: 29px;
 }
@@ -7545,7 +7534,7 @@ ul {
     text-align: center;
 }
 .copyright {
-    padding: 15px 0px 0px;
+    padding: 15px 0px 0;
     text-align:center !important;
 }
 .inlinelist li {
