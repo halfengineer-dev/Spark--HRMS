@@ -160,7 +160,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'work_time',
+                   // 'work_time',
                     'state_id',
                     'type_id',
                     'project_id',

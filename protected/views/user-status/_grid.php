@@ -36,19 +36,19 @@ use yii\widgets\Pjax;
             /* 'work_pending:html',*/
             'work_time:datetime',
             /* 'extra_work:html',*/
-            /* 'extra_time:datetime',*/
-            /* 'final_time:datetime',*/
+            'extra_time:datetime',
+            'final_time:datetime',
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
-            /* 'created_on:datetime',*/
-            [
+            /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+			'value' => function ($data) { return $data->getType();  },], */
+            'created_on:datetime',
+           /*  [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
+				], */
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],
