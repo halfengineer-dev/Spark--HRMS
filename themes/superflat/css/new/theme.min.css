@@ -38,14 +38,13 @@ img {
 	margin-bottom: 10px
 }
 
-a {
+.hk_footer ul li a {
 	color:white;
 }
 
-a:hover, a:focus {
-	text-decoration: none;
+.hk_footer ul li a:hover{
+	text-decoration:none;
 	color: #0D9C54;
-	outline: none
 }
 .read-more{
 	color:#0D9C54;
@@ -7451,9 +7450,6 @@ button.genric-btn.btn {
 	font-weight: normal;
 }
 
-.media {
-	color: white;
-}
 
 .social{
 	list-style: none;
