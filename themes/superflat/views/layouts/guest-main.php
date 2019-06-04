@@ -319,7 +319,7 @@ AppAsset::register($this);
 										</ul>
 											</div>
 											
-											<p class="para-copyright text-center">&copy;2015 ji Web Technologies
+											<p class="para-copyright text-center">&copy;2015 <a  class="para-sub" href="#">jiWeb Technologies</a>
 										LLP. All Rights Reserved</p>
 										
 										<!--/ End Copyright -->

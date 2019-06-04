@@ -176,13 +176,13 @@ AppAsset::register($this);
 				</div>
 				<div class="col-sm-4">
 					<div class="main-title">
-						<h3 class="form-panel">Subsccribe</h3>
+						<h3 class="form-panel">Newsletter</h3>
 						<p class="para-form">Subscribe our newsletter for discount and
 							coupon codes</p>
 						<form>
 
 
-							<input type="text" class="form-control" placeholder="Name">
+							<input type="email" class="form-control" placeholder="Email">
 							<button type="button" class="btn custom  btn-success">Subscribe</button>
 
 						</form>
@@ -219,7 +219,25 @@ AppAsset::register($this);
 										<img
 							src="<?php
     echo $this->theme->getUrl('img/img_1.png')?>"
+							alt="jiwebtech" width="250px">
+							<h5 class="card-title">feature</h5>
+									<p class="card-text">With supporting lead-in to additional content text below as a natural
+										lead-in to additional content.</p>
+										<h5 class="card-title">Detailes</h5>
+									<p class="card-text">With supporting lead-in to additional content text below as a natural
+										lead-in to additional content.</p>
+										
+										<img
+							src="<?php
+    echo $this->theme->getUrl('img/61247349_838319163200308_1561323768620515328_n.jpg')?>"
 							alt="jiwebtech">
+								<h5 class="card-title">Detailes</h5>
+									<p class="card-text">With supporting lead-in to additional content text below as a natural
+										lead-in to additional content.</p>
+										<img
+							src="<?php
+    echo $this->theme->getUrl('img/img_1.png')?>"
+							alt="jiwebtech" width="250px">
 										
 							<div class="card-footer">End more</div>
 								</div>
@@ -278,9 +296,6 @@ AppAsset::register($this);
 							</div>
 						</div>
 					</div>
-
-
-
 					<div class="col-md-4 col-sm-3">
 						<div class="hk_footer_widgets">
 							<div class="hk_widget_title headline ">
@@ -290,13 +305,13 @@ AppAsset::register($this);
 								<ul>
 									<li><span class=""></span><a href="#"> Promis.One </a></li>
 									<li><a href="mailto:support@jiwebhosting.com"> <i
-											class="fa fa-map-marker"></i> Promis.One Technologies LLP.
-											C-127, 4th floor, Phase 8, Industrial Area, Sector 72,
+											class="fa circle fa-map-marker"></i> Promis.One Technologies LLP.
+											C-127,Phase 8,<br> Industrial Area, Sector 72,
 											Mohali, Punjab
 									</a></li>
 
 									<li><span class=""></span> <a href="tel:+91-9569227788"> <i
-											class="fa fa-phone"></i> +91-9569227788
+											class="fa  circle fa-phone"></i> +91-9569227788
 									</a></li>
 
 								</ul>
