@@ -7513,7 +7513,7 @@ ul {
 	color: #0D9C54;
 }
 
-::placeholder {
+.relativediv ::placeholder {
 	color: white !important;
 }
 .hk_footer {
