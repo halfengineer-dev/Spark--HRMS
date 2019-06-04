@@ -118,8 +118,9 @@ class ProjectStatusController extends TController
         $model->date = date('Y-m-d');
         $statusCount = ProjectStatus::find()->where([
             'created_by_id' => Yii::$app->user->id,
-            'state_id' => ProjectStatus::STATE_REJECTED
+            'state_id' => ProjectStatus::STATE_SUBMITTED
         ])->count();
+       
         if (($statusCount <= 3) && $statusCount > 0) {
             if ($statusCount < 3)
                 \Yii::$app->session->setFlash('error', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
@@ -133,6 +134,10 @@ class ProjectStatusController extends TController
             }
             
             $model->project_id = $id;
+        }
+        $work_time = $model->todayProjectWorkTime();
+        if ($work_time != "00:00:00") {
+            $model->work_time = $work_time;
         }
         
         $model->checkRelatedData([

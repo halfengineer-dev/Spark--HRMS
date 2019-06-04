@@ -29,7 +29,7 @@ if (! empty($menu))
            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'work_time:datetime',
+            'work_time:time',
             [
 				'attribute' => 'task_id',
 				'format'=>'raw',
@@ -39,7 +39,7 @@ if (! empty($menu))
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
             'created_on:datetime',
-            'stopped_on:datetime',
+            'stopped_on:time',
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

@@ -24,8 +24,10 @@
  */
 namespace app\modules\pms\models;
 
+use const Doctrine\Common\Collections\Criteria\DESC;
 use app\models\Feed;
 use app\models\User;
+use app\modules\qa\models\Request;
 use Yii;
 use yii\helpers\ArrayHelper;
 
@@ -38,11 +40,11 @@ class ProjectStatus extends \app\components\TActiveRecord
     }
 
     const STATE_DRAFT = 0;
-    
+
     const STATE_SUBMITTED = 1;
-    
+
     const STATE_APPROVED = 2;
-    
+
     const STATE_REJECTED = 3;
 
     public static function getStateOptions()
@@ -267,7 +269,7 @@ class ProjectStatus extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -316,8 +318,57 @@ class ProjectStatus extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
+    }
+
+    public function todayProjectWorkTime()
+    {
+        $work_time = "00:00:00";
+        $time = "00:00:00";
+
+        $query = Task::find()->where([
+            'project_id' => $this->project_id
+        ]);
+        $query->andWhere([
+            'assign_to_id' => Yii::$app->user->id
+        ]);
+        $query->orderBy([
+            'state_id' => SORT_DESC,
+            
+        ]);
+        $tasks = $query;
+       
+        if ($tasks != null) {
+           
+            foreach($tasks->each() as $task) {
+               
+                $timers = Timer::find()->where([
+                    'created_by_id' => Yii::$app->user->id
+                ]);
+                $timers->andWhere([
+                    'task_id' => $task->id
+                ]);
+                $timers->andWhere([
+                    'like',
+                    'DATE(`created_on`)',
+                    date('Y-m-d')
+                ]);
+                
+                if ($timers != null) {
+                    $this->work_done .= $task->getRelatedDataLink('title').' [' .$task->created_on.' ] ['. $task->getPriority($task->priority_id) .' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
+                    foreach ($timers->each() as $timer) {
+                        if ($timer->state_id != Timer::STATE_STOP) {
+                            $timer->stopTimer();
+                        }
+                        $time = strtotime($work_time) + strtotime($timer->work_time) - strtotime('00:00:00');
+                        $work_time = date('G:i', $time);
+                    }
+                }
+            }
+        }
+       
+        return $work_time;
     }
 
     public function asJson($with_relations = false)
@@ -338,7 +389,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -350,7 +401,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -387,7 +438,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
             $model->release_info = \Helper::faker()->text;
             $model->work_done = \Helper::faker()->text;
@@ -400,32 +451,32 @@ class ProjectStatus extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-                
-                $model->release_info = isset($item['release_info']) ? $item['release_info'] : \Helper::faker()->text;
-                
-                $model->work_done = isset($item['work_done']) ? $item['work_done'] : \Helper::faker()->text;
-                
-                $model->work_pending = isset($item['work_pending']) ? $item['work_pending'] : \Helper::faker()->text;
-                
-                $model->work_time = isset($item['work_time']) ? $item['work_time'] : \Helper::faker()->text(10);
-                
-                $model->rate = isset($item['rate']) ? $item['rate'] : \Helper::faker()->text(10);
-                $model->state_id = self::STATE_ACTIVE;
-                
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                
-                $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
+
+            $model->release_info = isset($item['release_info']) ? $item['release_info'] : \Helper::faker()->text;
+
+            $model->work_done = isset($item['work_done']) ? $item['work_done'] : \Helper::faker()->text;
+
+            $model->work_pending = isset($item['work_pending']) ? $item['work_pending'] : \Helper::faker()->text;
+
+            $model->work_time = isset($item['work_time']) ? $item['work_time'] : \Helper::faker()->text(10);
+
+            $model->rate = isset($item['rate']) ? $item['rate'] : \Helper::faker()->text(10);
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+
+            $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+            $model->save();
+        }
     }
 }

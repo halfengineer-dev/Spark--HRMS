@@ -49,6 +49,7 @@ class TimerController extends TController
                             'view',
                             'update',
                             'start',
+                            'stop',
                             // 'delete',
                             'ajax',
                             'mass'
@@ -216,8 +217,6 @@ class TimerController extends TController
 
     public function actionStart($id)
     {
-        $arr = array();
-
         $model = Task::find()->where([
             'id' => $id
         ])->one();
@@ -228,15 +227,23 @@ class TimerController extends TController
 
         Timer::start($model);
 
-        $arr['data'] = '1';
-        $timer = Timer::getCurrentTimer();
-        $arr['html'] = $timer->toLink() . '<input type="hidden" id="model-id"
-											value="' . $timer->task_id . '"> <input type="hidden"
-											id="model-class" value="' . $timer->type_id . '">
-										<a class="vd_menu-search-submit" id="stop-btn">
-											<i class="fa fa-stop"></i>
-										</a> ';
-        return $this->sendJSONResponse($arr);
+        return true;
+    }
+
+    public function actionStop($id)
+    {
+        $model = Task::find()->where([
+            'id' => $id
+        ])->one();
+
+        if (! empty($model)) {
+            if (! $model->isAllowed())
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        Timer::stop($model);
+
+        return true;
     }
 
     /**

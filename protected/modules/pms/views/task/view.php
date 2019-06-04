@@ -67,14 +67,21 @@ $this->params['breadcrumbs'][] = (string) $model;
             'test_request_id',
             'duplicate_id',
            // 'conclusion',
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'value' =>$model->getPriority('priority_id')
+            ],
             'start_date:datetime',
             'end_date:datetime',
             [
                 'attribute' => 'estimated_time',
                 'value' => Task::convert_seconds($model->estimated_time)
             ],
-            'actual_time:time',
+            [
+                'attribute' => 'actual_time',
+                'value' => ($model->actual_time != 0) ?Task::convert_seconds($model->actual_time):""
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'assign_to_id',
@@ -89,8 +96,17 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 
+<?php 
+if ($model->conclusion != null) {
+    ?>
+								<p>
+							<strong>CONCLUSION : </strong> <?php echo $model->conclusion; ?> </p>
+						<hr />
+						<?php }?>
+
 
 <?php  echo $model->description;?>
+
 <?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
 				 <?php
 	

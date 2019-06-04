@@ -1,4 +1,5 @@
-<?php use app\modules\pms\models\Timer;
+<?php
+use app\modules\pms\models\Timer;
 use yii\helpers\Url;
 ?>
 <?php $timer_state = Timer::getTimerState($model); ?>
@@ -6,8 +7,7 @@ use yii\helpers\Url;
 	<!--<div class="row">-->
 	<div class="input-group">
 		<input type="text" placeholder="00:00:00" class="timer"
-			id="event-title" data-toggle="tooltip"
-			title="<?php echo $model;?>"
+			id="event-title" data-toggle="tooltip" title="<?php echo $model;?>"
 			data-placement="bottom" name="timer"
 			value="<?php echo isset($work_time) ? $work_time : null; ?>">
 		<div class="input-group-btn">
@@ -27,12 +27,12 @@ use yii\helpers\Url;
 	<small style="color: grey; margin-left: 15px;">Keep the page open.</small>
 </div>
 
+
 <script>
 
-<?php if ($timer_state != null &&  $timer_state == Timer::STATE_START ) {?>
+<?php if ($timer_state != null && $timer_state == Timer::STATE_START ) {?>
 		start(false);
 <?php }?>
-
 
 function update()
 {
@@ -40,16 +40,14 @@ function update()
          'url': '<?php echo Url::toRoute(['timer/update','id'=>$model->id])?>',
          'success':function(response) {
 				console.log(response);
-				//window.alert("Timer has started");
+				
              }
      });
-	
 	setTimeout(function(){update();},(5*60*1000));
 }
 
 function start($bool)
 {
-	
 		var start_time = $('.timer').val();
 		var start_time_seconds = new Date('1970-01-01T' + start_time + 'Z').getTime() / 1000;
 		
@@ -68,12 +66,12 @@ function start($bool)
 	            'url': '<?php echo Url::toRoute(['timer/start','id'=>$model->id])?>',
 	            'success':function(response) {
 					console.log(response);
-					$("#timer-run").html(response.html);
+					//$("#timer-run").html(response.html);
 					//window.alert("Timer has started");
 	                }
 	        });
 		}
-		 update();
+		// update();
 }
 
 function stop(){
@@ -83,29 +81,16 @@ function stop(){
 		$('.timer').timer('remove');
 		$('.remove-timer-btn').addClass('hidden');
 		$('.start-timer-btn').removeClass('hidden');
-		$('.pause-timer-btn, .resume-timer-btn').addClass('hidden');
 		 $.ajax({
 	            'url': '<?php echo Url::toRoute(['timer/stop','id'=>$model->id])?>',
 	            'success':function(response) {
-	            	$("#timer-run").html(response.html);
-	            	location.reload();
+	            	//$("#timer-run").html(response.html);
+	            	//location.reload();
 					console.log(response);
 	                }
 	        });
 		
 
-}
-
-function resume() {
-	$('.timer').timer('resume');
-	$('.resume-timer-btn').addClass('hidden');
-	$('.pause-timer-btn, .remove-timer-btn').removeClass('hidden');
-}
-
-function pause(){
-	$('.timer').timer('pause');
-	$('.pause-timer-btn').addClass('hidden');
-	$('.resume-timer-btn').removeClass('hidden');
 }
 
 (function(){
@@ -115,36 +100,12 @@ function pause(){
 		start(true);
 	});
 
-	// Init timer resume
-	$('.resume-timer-btn').on('click', function(){
-		resume();
-	});
-
-	// Init timer pause
-	$('.pause-timer-btn').on('click', function(){
-		pause();
-	});
-
 	// Remove timer
 	$('.remove-timer-btn').on('click', function(){
 		stop();
 	});
 
-	// Additional focus event 
-	$('.timer').on('focus', function() {
-		if(hasTimer) {
-			$('.pause-timer-btn').addClass('hidden');
-			$('.resume-timer-btn').removeClass('hidden');
-		}
-	});
 
-	// Additional blur event 
-	$('.timer').on('blur', function() {
-		if(hasTimer) {
-			$('.pause-timer-btn').removeClass('hidden');
-			$('.resume-timer-btn').addClass('hidden');
-		}
-	});
 })();
 
 

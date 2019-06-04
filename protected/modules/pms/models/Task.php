@@ -1024,6 +1024,6 @@ class Task extends \app\components\TActiveRecord
 
     public static function convert_seconds($time)
     {
-        return gmdate("H:i:s", 685);
+        return gmdate("H:i:s", $time);
     }
 }

@@ -111,11 +111,11 @@ class Timer extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'work_time',
+
                     'task_id',
                     'state_id',
                     'created_on',
-                    'stopped_on',
+
                     'created_by_id'
                 ],
                 'required'
@@ -131,6 +131,8 @@ class Timer extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'stopped_on',
+                    'work_time',
                     'created_on',
                     'stopped_on'
                 ],
@@ -372,10 +374,9 @@ class Timer extends \app\components\TActiveRecord
             'state_id' => self::STATE_START,
             'task_id' => $model->id
         ]);
-        print_r($timer_models);
-        die();
+
         if ($timer_models != null) {
-            foreach ($timer_models as $timer_model) {
+            foreach ($timer_models->each() as $timer_model) {
                 // Yii::log ( CVarDumper::DumpAsString ( $timer_model ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
                 $timer_model->stopTimer();
             }
@@ -383,28 +384,45 @@ class Timer extends \app\components\TActiveRecord
 
         $user_timers = self::find()->andWhere([
             'state_id' => self::STATE_START,
-            'create_user_id' => Yii::$app->user->id
+            'created_by_id' => Yii::$app->user->id
         ]);
         if (! empty($user_timers)) {
-            foreach ($user_timers as $user_timer) {
+            foreach ($user_timers->each() as $user_timer) {
                 // Yii::log ( CVarDumper::DumpAsString ( $user_timer ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
                 $user_timer->stopTimer();
             }
         }
 
         $timer = new Timer();
-        $timer->start_time = date('H:i:s');
+        $timer->created_on = date('Y-m-d H:i:s');
         $timer->task_id = $model->id;
         $timer->state_id = self::STATE_START;
+        $timer->work_time = '0';
+        $timer->stopped_on = "1970-01-01 00:00:00";
         $timer->save();
 
-        if (get_class($model) == 'Task') {
-            $task_model = Task::find()->andWhere([
-                'id' => $model->id
-            ]);
-            if ($task_model->state_id != Task::STATE_INPROGRESS) {
-                $task_model->state_id = Task::STATE_INPROGRESS;
-                $task_model->save();
+        $task_model = Task::find()->andWhere([
+            'id' => $model->id
+        ])->one();
+
+        if ($task_model->state_id != Task::STATE_INPROGRESS) {
+            $task_model->state_id = Task::STATE_INPROGRESS;
+            $task_model->save();
+        }
+
+        return true;
+    }
+
+    public static function stop($model)
+    {
+        $timers = self::find()->where([
+            'state_id' => self::STATE_START,
+            'task_id' => $model->id
+        ]);
+
+        if ($timers != null) {
+            foreach ($timers->each() as $timer) {
+                $timer->stopTimer();
             }
         }
         return true;
@@ -413,38 +431,46 @@ class Timer extends \app\components\TActiveRecord
     public function stopTimer()
     {
         if ($this->state_id != self::STATE_STOP) {
-            $this->stop_time = date("H:i:s", strtotime($this->update_time));
+            $this->stopped_on = date('Y-m-d H:i:s');
 
             $this->state_id = self::STATE_STOP;
-            $start = new \DateTime($this->start_time);
-            $stop = new \DateTime($this->stop_time);
+            $start = new \DateTime($this->created_on);
+            $stop = new \DateTime($this->stopped_on);
+            //TODO:start 
             $this->work_time = ($start->diff($stop)->h . ':' . $start->diff($stop)->i . ':' . $start->diff($stop)->s);
-
+            $this->work_time = "0";
             if ($this->work_time == '0:2:0') {
                 $this->delete();
             } else {
                 $this->save();
             }
 
-            $model = $this->getModel();
+            $model = Task::find()->where([
+                'id' => $this->task_id
+            ])->one();
+
             $time = self::getTotalWorkTime($model);
-            if ($model instanceof Task) {
+            if ($model) {
                 $model->actual_time = strtotime($time) - strtotime('TODAY');
                 $model->save();
             }
         }
     }
 
-    public static function getCurrentTimer()
+    public static function getTotalWorkTime($model)
     {
-        $query = self::find([
-            'create_user_id' => Yii::$app->user->id
+        $work_time = "00:00:00";
+        $time = "00:00:00";
+        $query = self::find()->where([
+            'task_id' => $model->id
         ]);
 
-        $query->andWhere([
-            'state_id' => self::STATE_START
-        ]);
-        $timer = $query->cache(1000);
-        return $timer;
+        if ($query != null) {
+            foreach ($query->each() as $timer) {
+                $time = strtotime($work_time) + strtotime($timer->work_time) - strtotime('00:00:00');
+                $work_time = date('H:i:s', $time);
+            }
+        }
+        return $work_time;
     }
 }
