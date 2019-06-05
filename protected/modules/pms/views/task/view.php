@@ -38,13 +38,28 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<?php } ?>
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class="col-sm-6">
+		
+		<?php 
+if ($model->conclusion != null) {
+    ?>
+								<p>
+							<strong>CONCLUSION : </strong> <?php echo $model->conclusion; ?> </p>
+						<hr />
+						<?php }?>
+						
+<?php  echo $model->description;?>
+
+						</div>
+		
+		<div class="col-sm-6">
     <?php
 
     echo \app\components\TDetailView::widget([
         'id' => 'task-detail-view',
         'model' => $model,
         'options' => [
-            'class' => 'table table-bordered'
+            'class' => 'table table-striped table-bordered detail-view'
         ],
         'attributes' => [
             'id',
@@ -95,17 +110,9 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
+</div>
 
-<?php 
-if ($model->conclusion != null) {
-    ?>
-								<p>
-							<strong>CONCLUSION : </strong> <?php echo $model->conclusion; ?> </p>
-						<hr />
-						<?php }?>
-
-
-<?php  echo $model->description;?>
+<div class="col-sm-12">
 
 <?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
 				 <?php
@@ -119,6 +126,9 @@ if ($model->conclusion != null) {
     // }
     ?>
 			<?php } ?>	
+			
+</div>
+
 
 
 		<?php
