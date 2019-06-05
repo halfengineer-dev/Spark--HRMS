@@ -170,11 +170,8 @@ class ProjectStatusController extends TController
                 $model->work_time = $minute;
             }
          
-           if($model->save())
-           {}else{
-               print_r($model->getErrors());
-               die();
-           }
+           $model->save();
+      
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
