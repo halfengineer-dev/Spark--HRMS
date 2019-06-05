@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\pms\controllers;
 
@@ -135,7 +141,9 @@ class ProjectStatusController extends TController
             
             $model->project_id = $id;
         }
+        $model->work_time = "00:00";
         $work_time = $model->todayProjectWorkTime();
+     
         if ($work_time != "00:00:00") {
             $model->work_time = $work_time;
         }
@@ -145,12 +153,14 @@ class ProjectStatusController extends TController
             'project_id' => Project::class
         ]);
         $post = \yii::$app->request->post();
+        
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            
+           
+            $model->release_info = isset($post['ProjectStatus']['release_info'])?$post['ProjectStatus']['release_info']:"";
             $worktime = $post['ProjectStatus']['work_time'];
             $minute = $model->getMinutes($worktime);
             
@@ -159,7 +169,12 @@ class ProjectStatusController extends TController
             } else {
                 $model->work_time = $minute;
             }
-            $model->save();
+         
+           if($model->save())
+           {}else{
+               print_r($model->getErrors());
+               die();
+           }
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();

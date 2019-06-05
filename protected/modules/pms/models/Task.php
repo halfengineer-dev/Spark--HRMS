@@ -295,7 +295,6 @@ class Task extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'estimated_time',
                     'start_date',
                     'end_date',
                     'created_on',
@@ -1012,9 +1011,8 @@ class Task extends \app\components\TActiveRecord
         $valid = true;
         $timecheck = '0:30';
         $time1 = strtotime($timecheck) - strtotime('TODAY');
-        ;
         $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
-
+        $this->estimated_time = $time2;
         if ($time2 < $time1) {
             $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
             $valid = false;

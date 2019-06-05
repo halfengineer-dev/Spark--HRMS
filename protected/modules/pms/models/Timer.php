@@ -397,8 +397,8 @@ class Timer extends \app\components\TActiveRecord
         $timer->created_on = date('Y-m-d H:i:s');
         $timer->task_id = $model->id;
         $timer->state_id = self::STATE_START;
-        $timer->work_time = '0';
-        $timer->stopped_on = "1970-01-01 00:00:00";
+        $timer->work_time = "0";
+        $timer->stopped_on = "0000-00-00 00:00:00";
         $timer->save();
 
         $task_model = Task::find()->andWhere([
@@ -436,10 +436,14 @@ class Timer extends \app\components\TActiveRecord
             $this->state_id = self::STATE_STOP;
             $start = new \DateTime($this->created_on);
             $stop = new \DateTime($this->stopped_on);
-            //TODO:start 
-            $this->work_time = ($start->diff($stop)->h . ':' . $start->diff($stop)->i . ':' . $start->diff($stop)->s);
-            $this->work_time = "0";
-            if ($this->work_time == '0:2:0') {
+
+            $hours = (($start->diff($stop)->h) * 3600);
+            $minutes = (($start->diff($stop)->i) * 60);
+            $seconds = $start->diff($stop)->s;
+            // TODO:start
+
+            $this->work_time = $hours + $minutes + $seconds;
+            if ($this->work_time == '0') {
                 $this->delete();
             } else {
                 $this->save();
@@ -451,26 +455,33 @@ class Timer extends \app\components\TActiveRecord
 
             $time = self::getTotalWorkTime($model);
             if ($model) {
-                $model->actual_time = strtotime($time) - strtotime('TODAY');
-                $model->save();
+
+                $model->updateAttributes([
+                    'actual_time' => $time
+                ]);
             }
         }
     }
 
     public static function getTotalWorkTime($model)
     {
-        $work_time = "00:00:00";
-        $time = "00:00:00";
+        $work_time = 0;
+        $time = 0;
         $query = self::find()->where([
             'task_id' => $model->id
         ]);
 
         if ($query != null) {
             foreach ($query->each() as $timer) {
-                $time = strtotime($work_time) + strtotime($timer->work_time) - strtotime('00:00:00');
-                $work_time = date('H:i:s', $time);
+                $time = $work_time + $timer->work_time;
+                $work_time = $time;
             }
         }
         return $work_time;
+    }
+
+    public function convert_seconds()
+    {
+        return gmdate("H:i:s", $this->work_time);
     }
 }

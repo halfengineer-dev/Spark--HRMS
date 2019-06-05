@@ -27,20 +27,26 @@ class TimerWidget extends TBaseWidget
                 'task_id' => $this->model_id
             ]);
 
-            $work_time = "00:00:00";
-            $time = "00:00:00";
-
+            $work_time = 0;
+            $time = 0;
             if ($timers) {
                 foreach ($timers->each() as $timer) {
 
                     if ($timer->stopped_on == null && $timer->state_id == Timer::STATE_START) {
+          
                         $start = new \DateTime($timer->created_on);
                         $stop = new \DateTime();
-                        $work_time = ($start->diff($stop)->h . ':' . $start->diff($stop)->i . ':' . $start->diff($stop)->s);
+                        $hours=(($start->diff($stop)->h) * 3600);
+                        $minutes= (($start->diff($stop)->i) *60);
+                        $seconds= $start->diff($stop)->s;
+                        $work_time = $hours + $minutes + $seconds;
                     }
-                    $time = strtotime($work_time) + strtotime($timer->work_time) - strtotime('00:00:00');
-                    $work_time = date('H:i:s', $time);
+
+                   $time = $work_time + $timer->work_time;
+
+                    $work_time = $time;
                 }
+                $work_time = gmdate("H:i:s", $work_time);
             }
             return $this->render('_view', [
                 'model' => $this->model,

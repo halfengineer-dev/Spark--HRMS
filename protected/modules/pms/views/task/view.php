@@ -110,13 +110,13 @@ if ($model->conclusion != null) {
 <?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
 				 <?php
 	
-    // if (Yii::$app->user->id == $model->assign_to_id && Yii::$app->user->model->role_id == 4) {
+    if (Yii::$app->user->id == $model->assign_to_id ) {
     echo TimerWidget::widget([
         'model' => $model,
         'model_id' => $model->id
     ]);
 
-    // }
+     }
     ?>
 			<?php } ?>	
 

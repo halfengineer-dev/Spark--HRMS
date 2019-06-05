@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
@@ -144,11 +150,12 @@ class TaskController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-       
+
         if ($model->load($post)) {
-            $model->actual_time= isset($post['Task']['actual_time'])?$post['Task']['actual_time']:'0';
-            $model->estimated_time = strtotime($post['Task']['estimated_time'])- strtotime('TODAY');
+            $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
+
             $model->save();
+
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -167,14 +174,15 @@ class TaskController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        $model->estimated_time = date('H:i', $model->estimated_time);
-        
+        $model->estimated_time = $model->convert_seconds($model->estimated_time);
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
@@ -193,7 +201,7 @@ class TaskController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-     
+
         $model = new Task();
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_ASSIGNED;
