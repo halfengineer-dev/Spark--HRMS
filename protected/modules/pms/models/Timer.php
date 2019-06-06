@@ -354,20 +354,6 @@ class Timer extends \app\components\TActiveRecord
         }
     }
 
-    public static function getTimerState($model)
-    {
-        $timer = self::find()->where([
-            'task_id' => $model->id,
-            'state_id' => self::STATE_START
-        ])->one();
-
-        if ($timer != null) {
-            return $timer->state_id;
-        } else {
-            return null;
-        }
-    }
-
     public static function start($model)
     {
         $timer_models = self::find()->where([
@@ -378,7 +364,7 @@ class Timer extends \app\components\TActiveRecord
         if ($timer_models != null) {
             foreach ($timer_models->each() as $timer_model) {
                 // Yii::log ( CVarDumper::DumpAsString ( $timer_model ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
-                $timer_model->stopTimer();
+               $timer_model->stopTimer();
             }
         }
 
@@ -386,7 +372,7 @@ class Timer extends \app\components\TActiveRecord
             'state_id' => self::STATE_START,
             'created_by_id' => Yii::$app->user->id
         ]);
-        if (! empty($user_timers)) {
+        if (!empty($user_timers)) {
             foreach ($user_timers->each() as $user_timer) {
                 // Yii::log ( CVarDumper::DumpAsString ( $user_timer ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
                 $user_timer->stopTimer();
@@ -398,7 +384,7 @@ class Timer extends \app\components\TActiveRecord
         $timer->task_id = $model->id;
         $timer->state_id = self::STATE_START;
         $timer->work_time = "0";
-        $timer->stopped_on = "0000-00-00 00:00:00";
+        $timer->stopped_on = date('Y-m-d H:i:s');
         $timer->save();
 
         $task_model = Task::find()->andWhere([

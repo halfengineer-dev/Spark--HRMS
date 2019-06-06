@@ -12,12 +12,19 @@ use yii\widgets\Pjax;
 
 ?>
 
-<?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+<?php 
+
+$searchModel = new \app\modules\pms\models\search\ReleaseSheet();
+$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+echo Html::a('Add',[
+    'release-sheet/add',
+    'id' => $model->id
+], [
+    'class' => 'glyphicon glyphicon-plus'
+]);;
+
 ?>
-
-
 
 <?php Pjax::begin(['id'=>'release-sheet-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([

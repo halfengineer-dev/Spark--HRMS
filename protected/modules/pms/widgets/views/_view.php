@@ -2,7 +2,7 @@
 use app\modules\pms\models\Timer;
 use yii\helpers\Url;
 ?>
-<?php $timer_state = Timer::getTimerState($model); ?>
+<?php $timer_state = $model->activeTimer; ?>
 <div class="col-md-2">
 	<!--<div class="row">-->
 	<div class="input-group">
@@ -27,12 +27,14 @@ use yii\helpers\Url;
 	<small style="color: grey; margin-left: 15px;">Keep the page open.</small>
 </div>
 
-
 <script>
+$( document ).ready(function() {
+	<?php if ( $timer_state != null  &&  $timer_state->state_id == Timer::STATE_START) {
+	   ?>
+    		start(false);
+    <?php }?>
 
-<?php if ($timer_state != null && $timer_state == Timer::STATE_START ) {?>
-		start(false);
-<?php }?>
+});
 
 function update()
 {
@@ -71,7 +73,7 @@ function start($bool)
 	                }
 	        });
 		}
-		// update();
+		 update();
 }
 
 function stop(){

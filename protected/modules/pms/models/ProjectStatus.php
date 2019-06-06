@@ -151,6 +151,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'confirm',
                     'release_info',
                     'date',
                     'created_on'
@@ -525,38 +526,39 @@ class ProjectStatus extends \app\components\TActiveRecord
     public function validateTimeField($attribute, $params)
     {
         $valid = true;
-        $timecheck = '8:30:00';
-        $time1 = strtotime($timecheck);
+        $timecheck = '08:30';
+        $time1 = strtotime($timecheck)-strtotime("TODAY");
 
         $time2 = $this->work_time;
-
+        
         if (strtotime($time2) == strtotime("00:00:00")) {
             $this->addError('work_time', 'Work Time Should Not Be 00:00');
-            Yii::$app->session->setFlash('error', 'Manual editing of work time needs approval from manager.');
+         //   Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
             $valid = false;
         }
 
-        $worktime = strtotime($time2);
+      //  $worktime = strtotime($time2)-strtotime("TODAY");
+    
+       // $timer_worktime = strtotime($this->getTimerTime())-strtotime("TODAY");
+        
+//         if ($timer_worktime != $worktime) {
+         
+//             if ($worktime < $time1) {
+//                 $this->addError($attribute, 'Working hours should not be greater then 8:30');
+//                 $valid = false;
+//             } else {
+             
+//                 if ($this->confirm != self::STATUS_CONFIRM) {
+                   
+//                     $this->confirm = self::STATUS_CONFIRM;
+//                    $this->addError($attribute, 'Working hours not same as timer time. Click Confirm to proceed.');
+//                     Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
+//                     return false;  
+//                 }
 
-        $timer_worktime = strtotime($this->getTimerTime());
-
-        if ($timer_worktime != $worktime) {
-            if ($worktime > $time1) {
-                $this->addError($attribute, 'Working hours should not be greater then 8:30');
-                $valid = false;
-            } else {
-
-                if ($this->confirm != self::STATUS_CONFIRM) {
-
-                    $this->confirm = self::STATUS_CONFIRM;
-                    $this->addError($attribute, 'Working hours not same as timer time. Click Confirm to proceed.');
-                    Yii::$app->session->setFlash('error', 'Manual editing of work time needs approval from manager.');
-                    $valid = false;
-                }
-
-                $this->state_id = self::STATE_SUBMITTED;
-            }
-        }
+//                 $this->state_id = self::STATE_SUBMITTED;
+//             }
+//         }
         return $valid;
     }
 
@@ -575,6 +577,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             'state_id' => SORT_DESC
         ]);
         $tasks = $query;
+     
         if ($tasks != null) {
 
             foreach ($tasks->each() as $task) {
@@ -590,7 +593,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                     'DATE(`created_on`)',
                     date('Y-m-d')
                 ]);
-
+                
                 if ($timers != null) {
 
                     foreach ($timers->each() as $timer) {
@@ -600,7 +603,9 @@ class ProjectStatus extends \app\components\TActiveRecord
                     }
                 }
             }
-            $work_time = gmdate("H:i:s", $work_time);
+            
+            $work_time = gmdate("H:i", $work_time);
+        
         }
         return $work_time;
     }

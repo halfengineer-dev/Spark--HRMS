@@ -159,22 +159,18 @@ class TimerController extends TController
      * @param integer $id
      * @return mixed
      */
+    
     public function actionUpdate($id)
     {
-        $model = $this->findModel($id);
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+        $timer = Timer::find()->where([
+            'task_id' => $id,
+            'state_id' => Timer::STATE_START
+            ])->one();
+            
+        if ($timer != null) {
+            $timer->stopped_on = date('Y-m-d H:i:s');
+            $timer->save();
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
-        $this->updateMenuItems($model);
-        return $this->render('update', [
-            'model' => $model
-        ]);
     }
 
     /**

@@ -46,8 +46,8 @@ class ReleaseSheet extends \app\components\TActiveRecord
     const STATE_NOT_RELEASED = 0;
 
     const STATE_RELEASED = 1;
-    
-    const STATE_DELETED     = 2;
+
+    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
@@ -200,7 +200,7 @@ class ReleaseSheet extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['ReleaseSheetItems'] = [
             'releaseSheetItems',
             'ReleaseSheetItem',
@@ -251,7 +251,7 @@ class ReleaseSheet extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -266,7 +266,7 @@ class ReleaseSheet extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -278,7 +278,7 @@ class ReleaseSheet extends \app\components\TActiveRecord
             }
             // releaseSheetItems
             $list = $this->releaseSheetItems;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -315,28 +315,43 @@ class ReleaseSheet extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
             $model->type_id = 0;
             $model->state_id = 0;
             $model->save();
         }
     }
-    
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-                
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->state_id = self::STATE_ACTIVE;
-                
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->save();
+        }
+    }
+
+    public function checkItem($id, $platform_id)
+    {
+        $query = ReleaseSheetItem::find()->andWhere([
+            'release_sheet_id' => $this->id,
+            'project_id' => $id,
+            'platform_id' =>$platform_id
+            ]);
+        $item = $query->count();
+        if ($item > 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

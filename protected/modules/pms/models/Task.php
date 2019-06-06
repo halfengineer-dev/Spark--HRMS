@@ -506,7 +506,17 @@ class Task extends \app\components\TActiveRecord
             'task_id' => 'id'
         ]);
     }
-
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveTimer()
+    {
+        return Timer::find()->where( [
+            'task_id' => $this->id,
+            'state_id' => Timer::STATE_START
+        ])->one();
+    }
     public static function getHasManyRelations()
     {
         $relations = [];
