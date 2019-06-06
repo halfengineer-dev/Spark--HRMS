@@ -1,8 +1,13 @@
 <?php
-
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\base;
 
@@ -128,7 +133,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'poll', User::isManager()),
                 self::addMenu(Yii::t('app', 'Features'), '//feature/index/', 'tasks', User::isManager()),
                 self::addMenu(Yii::t('app', 'Settings'), '//setting/index/', 'cog', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Logs'), '//logger/log/', 'file', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Logger'), '//logger/log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (! User::isGuest())),
@@ -182,12 +187,14 @@ abstract class TBaseController extends Controller
         }
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
-                self::addMenu(\Yii::t('app', 'Projects'), '//report/project', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Invoice'), '//report/invoice', 'money', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Milestone'), '//report/milestone', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Test Requests'), '//qa/report', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Projects'), '//pms/report/project', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Test Request'), '//report/request', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Tasks'), '//report/task', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Tasks'), '//pms/report/task', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tickets'), '//report/ticket', 'lock', User::isAdmin())
             ]);
         }

@@ -16,7 +16,7 @@ $this->params['breadcrumbs'][] = [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+$this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ;
 ?>
 <div class="wrapper">
@@ -33,7 +33,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<div class="panel panel-margin">
 			<div class="panel-body">
 								<?php
-        $data = Task::monthly();
         echo Highcharts::widget([
             'options' => [
                 'credits' => array(
@@ -47,7 +46,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                     'type' => 'spline'
                 ],
                 'xAxis' => [
-                    'categories' => array_keys($data)
+                    'categories' => array_keys($tasks)
                 ],
                 'yAxis' => [
                     'title' => [
@@ -57,19 +56,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'series' => [
                     [
                         'name' => 'New',
-                        'data' => array_values($data)
+                        'data' => array_values($tasks)
                     ],
                     [
                         'name' => 'Assigned',
-                        'data' => array_values($data)
+                        'data' => array_values($assignedTasks)
                     ],
                     [
                         'name' => 'In Progress',
-                        'data' => array_values($data)
+                        'data' => array_values($inProgressTasks)
                     ],
                     [
                         'name' => 'UnderReview',
-                        'data' => array_values($data)
+                        'data' => array_values($inReviewTasks)
                     ]
                 ]
             ]
@@ -84,7 +83,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
         'items' => [
             [
                 'label' => 'Assigned Tasks',
-                'content' => $this->render('/task/_report', [
+                'content' => $this->render('_task-report', [
                     'dataProvider' => new ActiveDataProvider([
                         'query' => Task::assignedTasks(Task::STATE_ASSIGNED),
                         'sort' => [
@@ -98,7 +97,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             ],
             [
                 'label' => 'InProgress Tasks',
-                'content' => $this->render('/task/_report', [
+                'content' => $this->render('_task-report', [
                     'dataProvider' => new ActiveDataProvider([
                         'query' => Task::assignedTasks(Task::STATE_INPROGRESS),
                         'sort' => [
@@ -112,7 +111,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             ],
             [
                 'label' => 'Onhold Tasks',
-                'content' => $this->render('/task/_report', [
+                'content' => $this->render('_task-report', [
                     'dataProvider' => new ActiveDataProvider([
                         'query' => Task::assignedTasks(Task::STATE_HOLD),
                         'sort' => [
@@ -126,7 +125,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             ],
             [
                 'label' => 'Overtime Tasks',
-                'content' => $this->render('/task/_report', [
+                'content' => $this->render('_task-report', [
                     'dataProvider' => Task::timerReport(),
                     'searchModel' => $searchModel
                 ])

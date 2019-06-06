@@ -371,6 +371,7 @@ class Item extends \app\components\TActiveRecord
             'html' => $message,
             'model' => $this
         ], true);
+        $this->processFeed($insert, $changedAttributes);
      }
     }
     public function asJson($with_relations = false)

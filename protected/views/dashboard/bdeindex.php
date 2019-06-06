@@ -39,7 +39,7 @@ echo TBaseDashBox::widget([
                 '/pms/client/index'
             ]),
             
-            'data' => Client::findActive()->count(),
+            'data' => Client::find()->count(),
             'header' => "Clients"
         ],
         [
@@ -71,7 +71,7 @@ echo TBaseDashBox::widget([
                 '/pms/release-sheet/index'
             ]),
             
-            'data' => ReleaseSheet::find()/* getItemsCount(date('Y-m-d')) */->count(),
+            'data' => ReleaseSheet:: getItemsCount(date('Y-m-d')),
             'header' => "Release Sheet"
         ]
     ]
@@ -118,8 +118,8 @@ echo TBaseDashBox::widget([
             ],
             [
             'label' => 'Todays Release Sheet',
-            'content' => $this->render('@app/modules/pms/views/release-sheet/_grid.php', [
-            'dataProvider' => $dataProviderProject,
+            'content' => $this->render('@app/modules/pms/views/release-sheet/_today.php', [
+            'dataProvider' => ReleaseSheet::getToday(),
             'searchModel' => $searchModelProject
             ])
             ]

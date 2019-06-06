@@ -2,7 +2,7 @@
 use app\components\TActiveForm;
 use app\components\TGridView;
 use miloschuman\highcharts\Highcharts;
-use yii\bootstrap\Html;
+use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
+$this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
 ;
 ?>
 <div class="wrapper">
@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 
 			<div class="task-index">
 				<h3>
-<?php echo Yii::t('app','Invoice Report').' : '. current( $dates ).' to '. end( $dates );?>
+<?php echo Yii::t('app','Milestone Report').' : '. current( $dates ).' to '. end( $dates );?>
 </h3>
 
 			</div>
@@ -37,14 +37,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 			<div class="panel-body">
 				<div class="content-section clearfix">
 					<div class="row">
-						<div class="col-md-4">
-				 <?php
-    $form = TActiveForm::begin([
-        'id' => 'task-form',
-        'method' => "GET"
-    ]);
+									 <?php
+        $form = TActiveForm::begin([
+            'id' => 'milestone-form',
+            'method' => "GET"
+        ]);
 
-    ?>
+        ?>
+						<div class="col-md-4">
+
 <?php
 
 echo DatePicker::widget([
@@ -61,39 +62,40 @@ echo DatePicker::widget([
 ]);
 ?>
 </div>
-						<div class="form-group">
-							<div class="col-md-6">
-        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'invoice-form-submit','class' =>  'btn btn-success' ]) ?>
+
+						<div class="col-md-6">
+        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success' ]) ?>
     </div>
-						</div>
  <?php TActiveForm::end(); ?>
 </div>
 					<div class="well pull-right extended-summary" style="width: 300px">
 <?php if (isset ( $company_id )){ ?>
-	Total Paid Amount : <?php echo $model->last7DaysPaid( $dates,$company_id); ?> ( USD ) <br>
+	Total Milestone Amount : <?php echo $model->getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
 	<?php } else {?>
-	Total Paid Amount : <?php echo  $model->last7DaysPaid($dates); ?> (USD) <br>
+	Total Milestone Amount : <?php echo  $model->getNewMilestones($dates); ?> (USD) <br>
 	<?php } ?>
 	</div>
 					<ul class="nav nav-tabs">
 						<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['index', 'duration' => 'weekly'])?>">Weekly</a></li>
+							href="<?=Url::to(['milestone', 'duration' => 'weekly'])?>">Weekly</a></li>
 						<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['index', 'duration' => 'monthly'])?>">Monthly</a></li>
+							href="<?=Url::to(['milestone', 'duration' => 'monthly'])?>">Monthly</a></li>
 
 					</ul>
-<?php Pjax::begin(['id'=>'invoice-pjax-grid']); ?>
+    <?php Pjax::begin(['id'=>'milestone-pjax-grid']); ?>
     <?php
 
     echo TGridView::widget([
-        'id' => 'invoice-grid-view',
+        'id' => 'milestone-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
         'columns' => [
+
             'id',
+            'title',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -101,22 +103,11 @@ echo DatePicker::widget([
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
-            [
-                'attribute' => 'client_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('client_id');
-                }
-            ],
-            'amount',
-            [
-                'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ],
-
+            /* 'description:html',*/
+             'planned_start_date:date',
+            'planned_end_date:date',
+            'actual_start_date:datetime',
+            'actual_end_date:datetime',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -125,30 +116,16 @@ echo DatePicker::widget([
                     return $data->getStateBadge();
                 }
             ],
-            [
-                'attribute' => 'currency_type_id',
-                'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
-                'value' => function ($data) {
-                    return $data->getCurrencyType();
-                }
-            ],
-            'invoiced_on:date',
-            'paid_on:datetime',
-            /* 'gst',*/
-            
-          
-           
-            /* 'description:html',*/
-           
-            /* 'milestone_id',*/
-           
-            /* 'company_id',*/
-            /* 'created_on:datetime',*/
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+            // 'currency_type',
+            'amount',
+            // 'created_on:datetime',
+            // [
+            // 'attribute' => 'created_by_id',
+            // 'format' => 'raw',
+            // 'value' => function ($data) {
+            // return $data->getRelatedDataLink('created_by_id');
+            // }
+            // ],
 
             [
                 'class' => 'app\components\TActionColumn',
@@ -168,7 +145,7 @@ echo Highcharts::widget([
         ),
 
         'title' => [
-            'text' => 'Invoice Report'
+            'text' => 'Milestone Report'
         ],
         'chart' => [
             'type' => 'spline'
@@ -183,12 +160,12 @@ echo Highcharts::widget([
         ],
         'series' => [
             [
-                'name' => 'Paid',
-                'data' => array_values($data['paid'])
+                'name' => 'New',
+                'data' => array_values($data['new'])
             ],
             [
-                'name' => 'Expected',
-                'data' => array_values($data['expected'])
+                'name' => 'Completed',
+                'data' => array_values($data['completed'])
             ]
         ]
     ]

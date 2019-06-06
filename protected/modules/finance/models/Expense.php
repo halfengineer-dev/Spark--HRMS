@@ -75,6 +75,10 @@ class Expense extends \app\components\TActiveRecord
 
     const STATE_CANCELLED = 2;
 
+    const TYPE_YEARLY = 0;
+
+    const TYPE_MONTHLY = 1;
+
     public static function getStateOptions()
     {
         return [
@@ -567,6 +571,7 @@ class Expense extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     /**
      * Get Ammount reaned in each month
      *
@@ -578,27 +583,27 @@ class Expense extends \app\components\TActiveRecord
     public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on')
     {
         $date = new \DateTime(date('Y-m'));
-        
+
         $date->modify('-1 year');
-        
+
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $month = $date->format('Y-m');
-            
+
             $query->where([
                 'like',
                 'created_on',
                 $month
             ]);
-            
+
             if ($created_by_id !== null) {
                 $query->andWhere([
                     'created_by_id' => $created_by_id
                 ]);
             }
-            
+
             if ($state !== null) {
                 $state = is_array($state) ? $state : [
                     $state
@@ -613,20 +618,99 @@ class Expense extends \app\components\TActiveRecord
         }
         return $count;
     }
-    
+
+    public static function getTotalExpense($id = null, $searchAttribute = null)
+    {
+        $count = [];
+        $query = self::find();
+
+        if ($id != null) {
+
+            $query->andWhere([
+                'type_id' => $id
+            ]);
+        }
+        if ($searchAttribute != null) {
+
+            $query->andWhere([
+                'like',
+                'day',
+                $searchAttribute
+            ]);
+        }
+
+        $count = self::getTotal($query);
+
+        return $count;
+    }
+
+    public static function getTotalAmount($provider, $fieldName)
+    {
+        $total = 0;
+        foreach ($provider as $item) {
+            $total += $item[$fieldName];
+        }
+
+        return $total;
+    }
+
+    public  function getExpenseAmount($duration, $state = -1)
+    {
+        $year = date('Y', strtotime($this->day));
+        $month = date('Y-m', strtotime($this->day));
+        $total = 0;
+        $query = self::find();
+
+        if ($duration == self::TYPE_YEARLY)
+            $query->andWhere([
+                'like',
+                'day',
+                $year
+            ]);
+        else if ($duration == self::TYPE_MONTHLY)
+
+            $query->andWhere([
+                'like',
+                'day',
+                $month
+            ]);
+
+        $query->andWhere([
+            'type_id' => $this->type_id
+        ]);
+
+        if ($state >= 0) {
+            $query->andWhere([
+                'state_id' => $state
+            ]);
+        } else {
+            $query->andWhere([
+                'not in',
+                'state_id',
+                self::STATE_CANCELLED
+            ]);
+        }
+
+        $total = self::getTotal($query);
+
+        return round($total);
+    }
+
     public $subtotal;
-    
+
     /**
      * total ammount
+     *
      * @param
      *            query
-     
+     *            
      */
-    protected static function getTotal($query )
+    protected static function getTotal($query)
     {
         $query->select('SUM(amount) as subtotal');
         $query->groupBy('currency_id');
         $total = 0;
+
         foreach ($query->each() as $group) {
             $total += $group->subtotal;
         }

@@ -832,8 +832,8 @@ class Task extends \app\components\TActiveRecord
             $model->conclusion = $faker->text(10);
             $model->priority_id = $priority[rand(0, count($priority) - 1)];
 
-            $model->start_date = $faker->date($format = 'Y-m-d', $max = 'now');
-            $model->end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->start_date = $faker->dateTime;
+            $model->end_date = $faker->dateTime;
             $model->estimated_time = 1;
 
             $model->actual_time = 1;
@@ -866,7 +866,18 @@ class Task extends \app\components\TActiveRecord
         ]);
         return $task;
     }
-
+    public static function getMy()
+    {
+        $task = self::find()->Where([
+            'not in',
+            'state_id',
+            [
+                self::STATE_CLOSED,
+                self::STATE_FIXED
+            ]
+        ]);
+        return $task;
+    }
     public static function completeTasks()
     {
         $projectid = Team::find()->select([
@@ -923,7 +934,8 @@ class Task extends \app\components\TActiveRecord
         ]);
         $query->andWhere([
             'not in',
-            't.state_id', [
+            't.state_id',
+            [
                 self::STATE_UNDERREVIEW,
                 self::STATE_CLOSED,
                 self::STATE_FIXED
@@ -935,7 +947,6 @@ class Task extends \app\components\TActiveRecord
             't.estimated_time'
         ]);
 
-    
         return new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -978,6 +989,11 @@ class Task extends \app\components\TActiveRecord
         ]);
     }
 
+    public static function monthlyReport($state = null, $dateAttribute = 'created_on')
+    {
+        return self::monthly($state, null, $dateAttribute);
+    }
+
     protected function processFeed($insert, $changedAttributes)
     {
         if ($insert)
@@ -1014,22 +1030,11 @@ class Task extends \app\components\TActiveRecord
             $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
             $valid = false;
         }
+        return $valid;
     }
 
     public static function convert_seconds($time)
     {
-        $days = floor($time / (60 * 60 * 24));
-        $time -= $days * (60 * 60 * 24);
-
-        $hours = floor($time / (60 * 60));
-        $time -= $hours * (60 * 60);
-
-        $minutes = floor($time / 60);
-        $time -= $minutes * 60;
-
-        $seconds = floor($time);
-        $time -= $seconds;
-
-        return date("H:i:s", strtotime("{$hours}:{$minutes}:{$seconds}"));
+        return gmdate("H:i:s", 685);
     }
 }

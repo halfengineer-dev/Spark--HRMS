@@ -9,6 +9,7 @@ use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
 use app\modules\logger\models\Log;
+use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\Task;
 use app\modules\workflow\models\Approval;
 use app\modules\workflow\widgets\Workflow;
@@ -18,6 +19,7 @@ use yii\jui\Tabs;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
 use app\modules\pms\models\Project;
+use app\modules\support\models\Ticket;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -44,7 +46,7 @@ echo TBaseDashBox::widget([
                 '/pms/task/index'
             ]),
             
-            'data' => Task::pendingTasks()->count(),
+            'data' => Task::getMy()->count(),
             'header' => "Pending Tasks"
         ],
         [
@@ -78,7 +80,15 @@ echo TBaseDashBox::widget([
             
             'data' => EmailQueue::findActive(0)->count(),
             'header' => EmailQueue::label(2)
-        ]
+        ],
+        [
+            'url' => Url::toRoute([
+                '/support/ticket'
+            ]),
+            
+            'data' => Ticket::findActive(0)->count(),
+            'header' => "Tickets"
+        ],
     ]
 ]);
 
@@ -124,7 +134,7 @@ echo TBaseDashBox::widget([
             [
                 'label' => 'Todays Release Sheet',
                 'content' => $this->render('@app/modules/pms/views/release-sheet/_grid.php', [
-                'dataProvider' => $dataProviderProject,
+                'dataProvider' => ReleaseSheet::getToday(),
                  'searchModel' => $searchModelProject
                 ])
             ]

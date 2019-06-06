@@ -1226,8 +1226,6 @@ class Project extends \app\components\TActiveRecord
             ->sum('amount');
     }
 
-
-
     public function getPendingTasks()
     {
         return Task::find()->where([
@@ -1241,6 +1239,128 @@ class Project extends \app\components\TActiveRecord
             ]
         ])
             ->count();
+    }
+
+    public static function monthlyReport($state = null, $dateAttribute = 'created_on')
+    {
+        $date = new \DateTime(date('Y-m'));
+
+        $date->modify('-1 year');
+
+        $count = [];
+        $query = self::find();
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $month = $date->format('Y-m');
+
+            $query->where([
+                'like',
+                $dateAttribute,
+                $month
+            ]);
+
+            if ($state !== null) {
+                $state = is_array($state) ? $state : [
+                    $state
+                ];
+                $query->andWhere([
+                    'in',
+                    'state_id',
+                    $state
+                ]);
+            }
+            $count[$month] = (int) $query->count();
+        }
+        return $count;
+    }
+
+    public static function monthlyInprogress()
+    {
+        $date = new \DateTime(date('Y-m'));
+
+        $date->modify('-1 year');
+
+        $count = [];
+        $query = self::find();
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $month = $date->format('Y-m');
+
+            $query->where([
+                'like',
+                'actual_start_date',
+                $month
+            ]);
+
+            $query->andWhere([
+                'in',
+                'state_id',
+                [
+                    self::STATE_DEV,
+                    self::STATE_PLAN
+                ]
+            ]);
+
+            $count[$month] = (int) $query->count();
+        }
+
+        return $count;
+    }
+
+    public static function projectData($new = false, $late = false, $onTime = false, $fail = false, $company_id = null)
+    {
+        $query = self::find()->alias('t');
+        
+       
+        $date = date('Y-m-d');
+        if ($new) {
+            $query->where([
+                't.state_id' => self::STATE_NSY
+            ]);
+        } elseif ($late) {
+            $query->andWhere([
+                '<',
+                't.state_id',
+                self::STATE_MAINTANCE
+            ]);
+
+            $query->andWhere([
+                '<',
+                't.planned_end_date',
+                $date
+            ]);
+        } elseif ($onTime) {
+            $query->andWhere([
+                '<',
+                't.state_id',
+                self::STATE_MAINTANCE
+            ]);
+            $query->andWhere([
+                '>',
+                't.planned_end_date',
+                $date
+            ]);
+        } elseif ($fail) {
+            $query->andWhere([
+                't.state_id' => self::STATE_FAILED
+            ]);
+        }
+        
+        if ($company_id != null) {
+            $query->andWhere([
+                'company_id ' => $company_id
+            ]);
+        }
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
     }
 
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
