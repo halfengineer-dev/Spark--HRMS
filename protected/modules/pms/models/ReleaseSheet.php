@@ -361,13 +361,6 @@ class ReleaseSheet extends \app\components\TActiveRecord
             'date' => date ( 'Y-m-d' )
         ]);
 
-//         $model = new ReleaseSheet();
-//         if ($release != null) {
-//             $model = ReleaseSheetItem::find()->where([
-//                 'release_sheet_id' => $release->id]);
-//         } else {
-//             $model->andWhere( 'release_sheet_id IS NULL' );
-//         }
         $dataProvider = new ActiveDataProvider ( [
             'query' => $release,
             'sort' => [

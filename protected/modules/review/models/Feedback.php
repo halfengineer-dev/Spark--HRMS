@@ -176,7 +176,11 @@ class Feedback extends \app\components\TActiveRecord
                     'month_year',
                     'goal_id',
                     'created_by_id',
-                    'created_on'
+                    'created_on',
+                    'comment',
+                    'skill',
+                    'hardwork',
+                    'performance'
                 ],
                 'required'
             ],

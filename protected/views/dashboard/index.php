@@ -19,6 +19,7 @@ use yii\jui\Tabs;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
 use app\modules\pms\models\Project;
+use app\modules\support\models\Ticket;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -79,7 +80,15 @@ echo TBaseDashBox::widget([
             
             'data' => EmailQueue::findActive(0)->count(),
             'header' => EmailQueue::label(2)
-        ]
+        ],
+        [
+            'url' => Url::toRoute([
+                '/support/ticket'
+            ]),
+            
+            'data' => Ticket::findActive(0)->count(),
+            'header' => "Tickets"
+        ],
     ]
 ]);
 

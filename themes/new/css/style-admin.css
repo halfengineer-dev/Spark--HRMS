@@ -1713,10 +1713,10 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .state-overview .green {
-	background: #21CB75;
-	color: #fff;
+    background: #21CB75;
+    color: #fff;
+    margin-bottom: 30px;
 }
-
 .panel.purple .symbol i {
 	color: #fff;
 }

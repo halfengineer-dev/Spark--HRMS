@@ -39,7 +39,7 @@ echo TBaseDashBox::widget([
                 '/pms/client/index'
             ]),
             
-            'data' => Client::findActive()->count(),
+            'data' => Client::find()->count(),
             'header' => "Clients"
         ],
         [

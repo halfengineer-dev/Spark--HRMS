@@ -50,7 +50,7 @@ echo TBaseDashBox::widget([
                 '/attendance/leave-request'
             ]),
             
-            'data' => LeaveRequest::find()->count(),
+            'data' => LeaveRequest::find()->where(['state_id'=> LeaveRequest::STATE_PENDING])->count(),
             'header' => "Leave Requests"
         ]
     ]

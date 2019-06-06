@@ -189,7 +189,9 @@ class Goal extends \app\components\TActiveRecord
                     'end_date',
                     'manager_id',
                     'user_id',
-                    'created_on'
+                    'created_on',
+                    'final_rating',
+                    'comments'        
                 ],
                 'required'
             ],
@@ -200,8 +202,6 @@ class Goal extends \app\components\TActiveRecord
                     'created_on',
                     'primary_targets',
                     'secondary_targets',
-                    'comments',
-                    'final_rating'
                 ],
                 'safe'
             ],
@@ -546,7 +546,7 @@ class Goal extends \app\components\TActiveRecord
                     break;
             }
         }
-        
+
         if (! parent::beforeSave($insert)) {
             return false;
         }
