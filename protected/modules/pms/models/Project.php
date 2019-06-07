@@ -57,6 +57,7 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
+use app\models\UserRole;
 
 class Project extends \app\components\TActiveRecord
 {
@@ -64,7 +65,7 @@ class Project extends \app\components\TActiveRecord
     public $files;
 
     public $platform;
-
+  
     const STATE_NSY = 0;
 
     const STATE_PLAN = 1;
@@ -122,13 +123,11 @@ class Project extends \app\components\TActiveRecord
 
     public static function getPlatformsOptions($id)
     {
-       
-        return ArrayHelper::Map(Platform::find()
-            ->joinWith('project as p')
+        return ArrayHelper::Map(Platform::find()->joinWith('project as p')
             ->andWhere([
             'p.project_id' => $id
         ])
-            ->all(),'id','title');
+            ->all(), 'id', 'title');
     }
 
     public static function getTrainerOptions()
@@ -278,6 +277,7 @@ class Project extends \app\components\TActiveRecord
                     'created_on',
                     'files',
                     'platform'
+                    
                 ],
                 'safe'
             ],
@@ -1372,6 +1372,13 @@ class Project extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
+    
+    public static function getManagerOptions()
+    {
+        return ArrayHelper::Map(User::findActive()->andWhere([
+            'role_id' => UserRole::findByRank('1000')->id
+        ])->all(), 'id', 'full_name');
+    }
 
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
     {
@@ -1529,14 +1536,15 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
+
+
     public function getTotalTime()
     {
-        $data = ProjectStatus::find()->select('work_time')
+        $data = ProjectStatus::find()->select('SUM(work_time) as totalTime')
             ->where([
             'project_id' => $this->id
-        ])
-            ->sum('work_time');
-
+        ])->all();
+      
         if ($data) {
             return round($data->totalTime / 3600);
         } else {
