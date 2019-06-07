@@ -33,7 +33,7 @@ use yii\helpers\VarDumper;
 use app\modules\qa\models\Type;
 use app\modules\finance\models\Currency;
 use app\modules\skill\models\Skill;
-define('SERVER_URL', 'http://localhost/promis.one');
+define('SERVER_URL', 'http://localhost/promis-one-api');
 
 define('STATE_CHECK', true);
 
@@ -228,7 +228,7 @@ class MigrateDataController extends Controller
 
     public function actionProjects()
     {
-        $i = 0;
+        $i = 947;
 
         while ($i < self::MAX) {
             $i ++;
@@ -257,8 +257,21 @@ class MigrateDataController extends Controller
                 }
             }
 
+            
+            
+            
+            
+            
             $project->loadDefaultValues();
             $project->setAttributes($detail);
+            
+            //VarDumper::dump($detail);
+            if(isset($project->actual_end_date) && $project->actual_end_date == "0000-00-00 00:00:00")
+            {
+                $project->actual_end_date = null;
+            }
+            //return FALSE; 
+            
             $project->id = $detail['id'];
             $project->client_id = $detail['client_id'];
             $project->manager_id = $detail['manager_id'];
@@ -282,6 +295,7 @@ class MigrateDataController extends Controller
             if (! $project->save()) {
                 VarDumper::dump($project->errors);
                 VarDumper::dump($detail);
+                die();
                 continue;
             }
 
@@ -688,11 +702,34 @@ class MigrateDataController extends Controller
 
         $user = new User();
         $user->loadDefaultValues();
+        
+        
+        if(isset($data["last_action_time"]) && $data["last_action_time"] == "0000-00-00 00:00:00")
+        {
+            $data["last_action_time"] = null;
+        }
+        
+        if(isset($data["last_password_change"]) && $data["last_password_change"] == "0000-00-00 00:00:00")
+        {
+            $data["last_password_change"] = null;
+        }
+        
+        if(isset($data["last_visit_time"]) && $data["last_visit_time"] == "0000-00-00 00:00:00")
+        {
+            $data["last_visit_time"] = null;
+        }
+        
         $user->setAttributes($data);
         $user->id = $data['id'];
 
         $user->type_id = $data['department_id'];
         $user->created_on = $data['create_time'];
+        
+        if(isset($data['create_time']) && $data['create_time'] == "0000-00-00 00:00:00")
+        {
+            $user->created_on = null;
+        }
+        
         $user->created_by_id = $data['create_user_id'];
 
         if (! empty($data['role'])) {
