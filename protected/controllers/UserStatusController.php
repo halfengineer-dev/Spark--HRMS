@@ -49,7 +49,8 @@ class UserStatusController extends TController
                             'update',
                             // 'delete',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'rejected'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -189,6 +190,16 @@ class UserStatusController extends TController
         ]);
     }
 
+    public function actionRejected()
+    {
+        $searchModel = new UserStatusSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('rejected', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
     /**
      * Truncate an existing UserStatus model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

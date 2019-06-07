@@ -58,7 +58,8 @@ class ProjectStatusController extends TController
                             'clone',
                             'ajax',
                             'mass',
-                            'update-state'
+                            'update-state',
+                            'rejected'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -302,6 +303,17 @@ class ProjectStatusController extends TController
         ]);
     }
 
+    public function actionRejected()
+    {
+        $searchModel = new ProjectStatusSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $this->updateMenuItems();
+        return $this->render('rejected', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
     /**
      * Truncate an existing ProjectStatus model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

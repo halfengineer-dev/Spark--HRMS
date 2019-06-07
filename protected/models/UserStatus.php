@@ -276,4 +276,8 @@ class UserStatus extends \app\components\TActiveRecord
                            	$model->save();
         }
 	}	
+	public function convert_seconds($time)
+	{
+	    return gmdate("H:i:s", $time);
+	}
 }

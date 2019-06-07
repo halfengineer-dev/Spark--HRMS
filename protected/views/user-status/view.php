@@ -34,10 +34,22 @@ $this->params['breadcrumbs'][] = (string)$model;
             'date:date',
             'work_done:html',
             'work_pending:html',
-            'work_time:datetime',
+            [
+                'attribute' => 'work_time',
+                'format' => 'raw',
+                'value' => $model->convert_seconds($model->work_time)
+            ],            
             'extra_work:html',
-            'extra_time:datetime',
-            'final_time:datetime',
+            [
+                'attribute' => 'extra_time',
+                'format' => 'raw',
+                'value' => $model->convert_seconds($model->extra_time)
+            ],
+            [
+                'attribute' => 'final_time',
+                'format' => 'raw',
+                'value' => $model->convert_seconds($model->final_time)
+            ],
             [
 			'attribute' => 'state_id',
 			'format'=>'raw',

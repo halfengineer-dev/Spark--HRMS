@@ -47,6 +47,9 @@ class UserStatus extends UserStatusModel
     public function search($params)
     {
         $query = UserStatusModel::find();
+        if( Yii::$app->controller->action->id == 'rejected'){
+            $query = UserStatusModel::find()->where(['state_id' => UserStatusModel::STATE_REJECTED]);
+        }
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
