@@ -60,7 +60,7 @@ $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model, null, true);
 $this->context->addPanel('Milestones', 'milestones', 'Milestone', $model, null, true);
 $this->context->addPanel('Platforms', 'projectPlatforms', 'ProjectPlatform', $model, null, true);
 $this->context->addPanel('Statuses', 'projectStatuses', 'ProjectStatus', $model, null, true);
-$this->context->addPanelPage('ReleaseSheets', $model, '/release-sheet/_ajax-grid');
+$this->context->addPanelPage('ReleaseSheets',$model, '/release-sheet/_grid');
 $this->context->addPanel('Skills', 'skillProjects', 'SkillProject', $model, null, true);
 $this->context->endPanel();
 ?>

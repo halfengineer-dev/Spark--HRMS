@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 
 /**
  * This is the model class for table "tbl_pms_task".
@@ -684,6 +690,21 @@ class Task extends \app\components\TActiveRecord
             ]);
         }
         return parent::afterSave($insert, $changedAttributes);
+    }
+    
+    
+    public function getTimerStatus()
+    {
+        $timer = Timer::find()->where([
+            'task_id' => $this->id,
+            'state_id' => Timer::STATE_START
+            
+        ])->one();
+        if ($timer != null) {
+            return "Running";
+        } else {
+            return null;
+        }
     }
 
     public function getSubject()

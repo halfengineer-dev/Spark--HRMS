@@ -27,7 +27,7 @@ echo $form->errorSummary($model);
 
 
 
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','readonly' => 'readonly']) ?>
 	 		
 
 
@@ -35,7 +35,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT----']) ?>
 	 		
 
 
@@ -47,7 +47,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'release_sheet_id')->dropDownList($model->getReleaseSheetOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'release_sheet_id')->dropDownList($model->getReleaseSheetOptions(), ['prompt' => '','readonly' => 'readonly']) ?>
 	 		
 
 

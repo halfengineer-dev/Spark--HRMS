@@ -37,6 +37,8 @@ use yii\helpers\ArrayHelper;
 
 class ProjectStatus extends \app\components\TActiveRecord
 {
+    
+    public $totalTime;
 
     public function __toString()
     {
@@ -154,7 +156,8 @@ class ProjectStatus extends \app\components\TActiveRecord
                     'confirm',
                     'release_info',
                     'date',
-                    'created_on'
+                    'created_on',
+                    'totalTime'
                 ],
                 'safe'
             ],

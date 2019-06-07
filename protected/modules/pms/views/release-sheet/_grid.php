@@ -13,10 +13,18 @@ use yii\widgets\Pjax;
 
 ?>
 <?php 
-$searchModel = new \app\modules\pms\models\search\ReleaseSheet();
-$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+if(isset($model)){
+    $searchModel = new \app\modules\pms\models\search\ReleaseSheet();
+    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+    echo Html::a('Add',[
+        'release-sheet/add',
+        'id' => $model->id
+    ], [
+        'class' => 'glyphicon glyphicon-plus'
+    ]);
+}
+
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_release-sheet-grid"])?>
 <?php Pjax::begin(['id'=>'release-sheet-pjax-grid']); ?>
     <?php
 
@@ -28,18 +36,20 @@ echo TGridView::widget([
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+          
             [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
+                'attribute' => 'id',
+                'filter' =>false
+               
             ],
-
-            'id',
-            'date:date',
+            [
+                'attribute' => 'date',
+                'filter' =>false
+                ],
             [
                 'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'filter' =>false,
+                //'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->type;
                 }
@@ -47,7 +57,8 @@ echo TGridView::widget([
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'filter' =>false,
+               // 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
@@ -55,6 +66,7 @@ echo TGridView::widget([
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
+                'filter' =>false,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
@@ -62,38 +74,11 @@ echo TGridView::widget([
 
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
+                'header' => '<a>Actions</a>',
+                 'template' => '{view}',
             ]
         ]
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_release-sheet-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#release-sheet-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['release-sheet/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#release-sheet-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

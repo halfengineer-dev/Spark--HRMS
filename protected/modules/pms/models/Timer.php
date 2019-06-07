@@ -426,8 +426,7 @@ class Timer extends \app\components\TActiveRecord
             $hours = (($start->diff($stop)->h) * 3600);
             $minutes = (($start->diff($stop)->i) * 60);
             $seconds = $start->diff($stop)->s;
-            // TODO:start
-
+           
             $this->work_time = $hours + $minutes + $seconds;
             if ($this->work_time == '0') {
                 $this->delete();

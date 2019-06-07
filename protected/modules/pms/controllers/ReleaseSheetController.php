@@ -14,14 +14,15 @@ namespace app\modules\pms\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheet;
+use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Project;
 
 /**
  * ReleaseSheetController implements the CRUD actions for ReleaseSheet model.
@@ -120,16 +121,14 @@ class ReleaseSheetController extends TController
     {
         $model = new ReleaseSheet();
         $model->loadDefaultValues();
-        $model->state_id = ReleaseSheet::STATE_RELEASED;
+        $model->state_id = ReleaseSheet::STATE_NOT_RELEASED;
 
-        
-          if (is_numeric($id)) {
-          $project = Project::findOne($id);
-          
-          if (empty($project))
-         throw new NotFoundHttpException('The requested project does not exist.');
-         }
-        
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+
+            if (empty($project))
+                throw new NotFoundHttpException('The requested project does not exist.');
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class
@@ -139,9 +138,54 @@ class ReleaseSheetController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+
+        $save = false;
         if ($model->load($post)) {
-          //TODO:create here
-            return $this->redirect($model->getUrl());
+            if ($post['Project']['platform'] == null) {
+                $model->addError('platform', "Platform cannot be blank");
+            } else {
+
+                $release_model = ReleaseSheet::find()->where([
+                    'date' => $post['ReleaseSheet']['date']
+                ])->one();
+
+                if ($release_model != null) {
+                    if (isset($release_model->releaseSheetItems)) {
+                        if ($release_model->checkItem($id, $post['Project']['platform'])) {
+                            $model->addError('platform', 'Project of same platform already exists in ReleaseSheet dated ' . $release_model->date);
+                        } else {
+                            $release_item = new ReleaseSheetItem();
+                            $release_item->project_id = $id;
+                            $release_item->platform_id = $post['Project']['platform'];
+                            $release_item->release_sheet_id = $release_model->id;
+                            if ($release_item->save()) {
+                                $save = true;
+                                Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
+                            }
+                        }
+                    }
+                } else {
+                    $new_release = new ReleaseSheet();
+                    $new_release->date = $post['ReleaseSheet']['date'];
+                    if ($new_release->save()) {
+                        $new_release_item = new ReleaseSheetItem();
+                        $new_release_item->project_id = $id;
+                        $new_release_item->platform_id = $post['Project']['platform'];
+                        $new_release_item->release_sheet_id = $new_release->id;
+                        if ($new_release_item->save()) {
+                            $save = true;
+                            Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
+                        }
+                    }
+                }
+
+                if ($save) {
+                    $this->redirect([
+                        'project/view',
+                        'id' => $id
+                    ]);
+                }
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -284,14 +328,14 @@ class ReleaseSheetController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+//                     $this->menu['add'] = [
+//                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
+//                         'title' => Yii::t('app', 'Add'),
+//                         'url' => [
+//                             'add'
+//                         ],
+//                         'visible' => User::isAdmin ()
+//                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -304,14 +348,6 @@ class ReleaseSheetController extends TController
                 break;
             case 'update':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

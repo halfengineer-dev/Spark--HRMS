@@ -262,6 +262,24 @@ class ReleaseSheet extends \app\components\TActiveRecord
 
         return true;
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        // TODO : start here
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+   
+            switch ($this->state_id) {
+                case self::STATE_NOT_RELEASED:
+                    break;
+                case self::STATE_RELEASED:
+                    break;
+            }
+        }
+      
+        
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     public function asJson($with_relations = false)
     {
@@ -379,5 +397,19 @@ class ReleaseSheet extends \app\components\TActiveRecord
             ]
         ]);
         return $dataProvider;
+    }
+    
+    public function checkItem($id, $platform_id) {
+        $item = ReleaseSheetItem::find()->where([
+            'release_sheet_id' => $this->id,
+            'project_id' => $id,
+            'platform_id' => $platform_id
+        ])->one();
+     
+        if ($item != null) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
