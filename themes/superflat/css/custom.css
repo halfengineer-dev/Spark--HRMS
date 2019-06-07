@@ -335,3 +335,41 @@ cursor:pointer;
 .no-margin .row {
   margin-top: -1px;
 }
+.social li a {
+     color:white;
+    display: inline-block;
+    border: 1px solid white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 9px 0px;
+    margin:5px;
+
+}
+.social li a:hover{
+	color:green;
+}
+.para-copyright a{
+	color:#1fae66;
+}
+.para-copyright a:hover{
+	color:#1fae66;
+	text-decoration:none;
+}
+.social{
+display: inline-flex;
+color:white;
+}
+.post-img img {
+    border-radius: 25%;
+}
+.post-img-1 img {
+    border-radius: 25%;
+}
+.widget {
+    padding-top: 15px;
+}
+.logo-para{
+	    font-size: 14px;
+}
+}
