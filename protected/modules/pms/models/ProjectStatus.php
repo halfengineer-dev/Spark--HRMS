@@ -142,7 +142,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             [
                 [
                     'date',
-                    'release_info',
+                    'project_id',
                     'work_done',
                     'work_time',
                     'created_by_id'
@@ -151,6 +151,8 @@ class ProjectStatus extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'confirm',
+                    'release_info',
                     'date',
                     'created_on'
                 ],
@@ -173,6 +175,18 @@ class ProjectStatus extends \app\components\TActiveRecord
                     'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'project_id'
+                ],
+                'validateProject'
+            ],
+            [
+                [
+                    'work_time'
+                ],
+                'validateTimeField'
             ],
             [
                 [
@@ -326,6 +340,56 @@ class ProjectStatus extends \app\components\TActiveRecord
         return true;
     }
 
+    public function todayProjectWorkTime()
+    {
+        $work_time = 0;
+        $time = 0;
+
+        $query = Task::find()->where([
+            'project_id' => $this->project_id
+        ]);
+        $query->andWhere([
+            'assign_to_id' => Yii::$app->user->id
+        ]);
+        $query->orderBy([
+            'state_id' => SORT_DESC
+        ]);
+        $tasks = $query;
+
+        if ($tasks != null) {
+
+            foreach ($tasks->each() as $task) {
+
+                $timers = Timer::find()->where([
+                    'created_by_id' => Yii::$app->user->id
+                ]);
+                $timers->andWhere([
+                    'task_id' => $task->id
+                ]);
+                $timers->andWhere([
+                    'like',
+                    'DATE(`created_on`)',
+                    date('Y-m-d')
+                ]);
+
+                if ($timers != null) {
+                    $this->work_done .= $task->getRelatedDataLink('title') . ' [' . $task->created_on . ' ] [' . $task->getPriority($task->priority_id) . ' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
+                    foreach ($timers->each() as $timer) {
+
+                        if ($timer->state_id != Timer::STATE_STOP) {
+                            $timer->stopTimer();
+                        }
+                        $time = ($work_time + $timer->work_time);
+                        $work_time = $time;
+                    }
+                }
+            }
+            $work_time = gmdate("H:i:s", $work_time);
+        }
+
+        return $work_time;
+    }
+
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -433,5 +497,116 @@ class ProjectStatus extends \app\components\TActiveRecord
             $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
             $model->save();
         }
+    }
+
+    public function getMinutes($times)
+    {
+        return (strtotime($times) - strtotime('TODAY'));
+    }
+
+    public function convert_seconds()
+    {
+        return gmdate("H:i:s", $this->work_time);
+    }
+
+    public function validateProject($attribute, $params)
+    {
+        $valid = true;
+        $statusCount = ProjectStatus::find()->where([
+            'created_by_id' => Yii::$app->user->id,
+            'state_id' => ProjectStatus::STATE_SUBMITTED
+        ])->count();
+        if ($statusCount == 3) {
+            $this->addError('project_id', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
+            $valid = false;
+        }
+        return $valid;
+    }
+
+    public function validateTimeField($attribute, $params)
+    {
+        $valid = true;
+        $timecheck = '08:30';
+        $time1 = strtotime($timecheck)-strtotime("TODAY");
+
+        $time2 = $this->work_time;
+        
+        if (strtotime($time2) == strtotime("00:00:00")) {
+            $this->addError('work_time', 'Work Time Should Not Be 00:00');
+         //   Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
+            $valid = false;
+        }
+
+      //  $worktime = strtotime($time2)-strtotime("TODAY");
+    
+       // $timer_worktime = strtotime($this->getTimerTime())-strtotime("TODAY");
+        
+//         if ($timer_worktime != $worktime) {
+         
+//             if ($worktime < $time1) {
+//                 $this->addError($attribute, 'Working hours should not be greater then 8:30');
+//                 $valid = false;
+//             } else {
+             
+//                 if ($this->confirm != self::STATUS_CONFIRM) {
+                   
+//                     $this->confirm = self::STATUS_CONFIRM;
+//                    $this->addError($attribute, 'Working hours not same as timer time. Click Confirm to proceed.');
+//                     Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
+//                     return false;  
+//                 }
+
+//                 $this->state_id = self::STATE_SUBMITTED;
+//             }
+//         }
+        return $valid;
+    }
+
+    public function getTimerTime()
+    {
+        $work_time = 0;
+        $time = 0;
+
+        $query = Task::find()->where([
+            'project_id' => $this->project_id
+        ]);
+        $query->andWhere([
+            'assign_to_id' => Yii::$app->user->id
+        ]);
+        $query->orderBy([
+            'state_id' => SORT_DESC
+        ]);
+        $tasks = $query;
+     
+        if ($tasks != null) {
+
+            foreach ($tasks->each() as $task) {
+
+                $timers = Timer::find()->where([
+                    'created_by_id' => Yii::$app->user->id
+                ]);
+                $timers->andWhere([
+                    'task_id' => $task->id
+                ]);
+                $timers->andWhere([
+                    'like',
+                    'DATE(`created_on`)',
+                    date('Y-m-d')
+                ]);
+                
+                if ($timers != null) {
+
+                    foreach ($timers->each() as $timer) {
+
+                        $time = ($work_time + $timer->work_time);
+                        $work_time = $time;
+                    }
+                }
+            }
+            
+            $work_time = gmdate("H:i", $work_time);
+        
+        }
+        return $work_time;
     }
 }
