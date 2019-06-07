@@ -20,8 +20,9 @@ use yii\helpers\Html;
     ]);
 
   echo $form->errorSummary($model);
+
+	?>
   
-    ?>
 
 
 

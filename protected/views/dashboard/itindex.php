@@ -34,7 +34,7 @@ echo TBaseDashBox::widget([
                 '/pms/task/index'
             ]),
             
-            'data' => Task::pendingTasks()->count(),
+            'data' => Task::getMy()->count(),
             'header' => "Pending Tasks"
         ],
         [
@@ -58,7 +58,7 @@ echo TBaseDashBox::widget([
                 '/attendance/leave-request'
             ]),
             
-            'data' => LeaveRequest::find()->count(),
+            'data' => LeaveRequest::find()->where(['state_id'=> LeaveRequest::STATE_PENDING])->count(),
             'header' => "Leave Requests"
         ]
     ]
@@ -107,7 +107,7 @@ echo TBaseDashBox::widget([
                 'label' => 'Assets',
                 'content' => $this->render('@app/modules/asset/views/device/_grid.php', [
                     'dataProvider' => $dataProviderAsset,
-                    'searchModel' => $searchModelAsset
+                    'searchModel' => $searchModelAsset,
                 ])
             ]
         

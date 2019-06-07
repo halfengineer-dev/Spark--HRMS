@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\time\TimePicker;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\UserStatus */
@@ -40,30 +41,41 @@ echo $form->errorSummary($model);
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) ?>
 	 		
-
+         <?php 
+	   echo $form->field($model, 'work_time')->widget(TimePicker::className(), [
+	       'pluginOptions' => [
+	           'format' => 'yyyy-mm-dd',
+	           'todayHighlight' => true,
+	           'showMeridian' => false,
+	           'autoclose' => true,
+	           'startDate' => date('Y-m-d')
+	       ]
+	   ]);?>  
 
 		 <?php echo  $form->field($model, 'work_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_done')->textarea(['rows' => 6]); ?>
-	 		
 
+		 <?php echo  $form->field($model, 'work_pending')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_pending')->textarea(['rows' => 6]); */ ?>
 
-		 <?php /*echo  $form->field($model, 'work_pending')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_pending')->textarea(['rows' => 6]); */ ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'work_time')->textInput() ?>
-	 		
-
-
-		 <?php /*echo  $form->field($model, 'extra_work')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'extra_work')->textarea(['rows' => 6]); */ ?>
+		
 	 		
 
 	</div>
 	<div class="col-md-6">
 
-		
-		 <?php /*echo $form->field($model, 'extra_time')->textInput() */ ?>
+	
+		<?php 
+	   echo $form->field($model, 'extra_time')->widget(TimePicker::className(), [
+	       'pluginOptions' => [
+	           'format' => 'yyyy-mm-dd',
+	           'todayHighlight' => true,
+	           'showMeridian' => false,
+	           'autoclose' => true,
+	           'startDate' => date('Y-m-d')
+	       ]
+	   ]);?>  
 	 		
-
+	     <?php echo  $form->field($model, 'extra_work')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'extra_work')->textarea(['rows' => 6]); */ ?>
+		
 
 		 <?php /*echo $form->field($model, 'final_time')->textInput() */ ?>
 	 		

@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 
 /**
@@ -19,7 +25,9 @@ namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
+use app\modules\pms\models\search\ReleaseSheetItem;
 use Yii;
+use yii\data\ActiveDataProvider;
 
 class ReleaseSheet extends \app\components\TActiveRecord
 {
@@ -340,18 +348,36 @@ class ReleaseSheet extends \app\components\TActiveRecord
         }
     }
 
-    public function checkItem($id, $platform_id)
+    public static function getItemsCount($date)
     {
-        $query = ReleaseSheetItem::find()->andWhere([
-            'release_sheet_id' => $this->id,
-            'project_id' => $id,
-            'platform_id' =>$platform_id
+        $today = self::find()->where([
+            'DATE(date)' => $date
+        ])->one();
+        if ($today != null) {
+            $query = ReleaseSheetItem::find()->where([
+                'release_sheet_id' => $today->id
             ]);
-        $item = $query->count();
-        if ($item > 0) {
-            return true;
+            $releases = $query->count();
         } else {
-            return false;
+            return "0";
         }
+        return $releases;
+    }
+
+    public static function getToday()
+    {
+        $release = self::find()->where([
+            'date' => date('Y-m-d')
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $release,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
     }
 }

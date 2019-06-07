@@ -114,7 +114,7 @@ class UserStatusController extends TController
         $model = new UserStatus();
         $model->loadDefaultValues();
         $model->state_id = UserStatus::STATE_SUBMITTED;
-        
+        $model->date = date('Y-m-d');
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);

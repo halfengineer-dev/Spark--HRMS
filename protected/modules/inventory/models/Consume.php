@@ -37,7 +37,7 @@ class Consume extends \app\components\TActiveRecord
 	}
 public static function getInventoryItemOptions()
 	{
-					return ArrayHelper::Map ( Item::findActive ()->all (), 'id', 'title' );
+					return ArrayHelper::Map ( Item::find ()->all (), 'id', 'title' );
 	}
 
 			public static function getTypeOptions()

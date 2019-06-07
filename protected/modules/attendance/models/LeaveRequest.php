@@ -23,6 +23,7 @@ namespace app\modules\attendance\models;
 
 use app\models\User;
 use Yii;
+use yii\data\ActiveDataProvider;
 
 class LeaveRequest extends \app\components\TActiveRecord
 {
@@ -419,11 +420,33 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : '0';
+        
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                
+                case self::STATE_CANCELLED:
+                   return true;
+                    break;
+                case self::STATE_REJECTED:
+                    return true;
+                    break;
+                case self::STATE_PENDING:
+                    if ($old_state != self::STATE_PENDING) {
+                        $this->addError('state_id', 'You are not allowed to perform this operation.');
+                        return false;
+                    }
+                    break;
+            }
+        }
+        
+        
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        
         // TODO : start here
-
+        
         return true;
     }
 
