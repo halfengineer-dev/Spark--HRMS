@@ -25,6 +25,7 @@ use yii\helpers\Url;
 	</div>
 	<div class="clearfix"></div>
 	<small style="color: grey; margin-left: 15px;">Keep the page open.</small>
+	<br><br>
 </div>
 
 <script>
