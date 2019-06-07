@@ -1,4 +1,5 @@
 <?php
+use app\modules\pms\widgets\TimerWidget;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
@@ -33,19 +34,32 @@ $this->params['breadcrumbs'][] = (string) $model;
 		style="text-align: center; color: red;">
 		<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state
 	
-	
-	
 	</div>
 		<?php } ?>
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class="col-sm-6">
+		
+		<?php 
+if ($model->conclusion != null) {
+    ?>
+								<p>
+							<strong>CONCLUSION : </strong> <?php echo $model->conclusion; ?> </p>
+						<hr />
+						<?php }?>
+						
+<?php  echo $model->description;?>
+
+						</div>
+		
+		<div class="col-sm-6">
     <?php
 
     echo \app\components\TDetailView::widget([
         'id' => 'task-detail-view',
         'model' => $model,
         'options' => [
-            'class' => 'table table-bordered'
+            'class' => 'table table-striped table-bordered detail-view'
         ],
         'attributes' => [
             'id',
@@ -67,15 +81,22 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             'test_request_id',
             'duplicate_id',
-            'conclusion',
-            'priority_id',
+           // 'conclusion',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'value' =>$model->getPriority('priority_id')
+            ],
             'start_date:datetime',
             'end_date:datetime',
             [
                 'attribute' => 'estimated_time',
                 'value' => Task::convert_seconds($model->estimated_time)
             ],
-            'actual_time:time',
+            [
+                'attribute' => 'actual_time',
+                'value' => ($model->actual_time != 0) ?Task::convert_seconds($model->actual_time):""
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'assign_to_id',
@@ -89,9 +110,25 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
+</div>
 
+<div class="col-sm-12">
 
-<?php  echo $model->description;?>
+<?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
+				 <?php
+	
+    if (Yii::$app->user->id == $model->assign_to_id ) {
+    echo TimerWidget::widget([
+        'model' => $model,
+        'model_id' => $model->id
+    ]);
+
+     }
+    ?>
+			<?php } ?>	
+			
+</div>
+
 
 
 		<?php

@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 
 /**
  * This is the model class for table "tbl_pms_task".
@@ -295,7 +301,6 @@ class Task extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'estimated_time',
                     'start_date',
                     'end_date',
                     'created_on',
@@ -507,7 +512,17 @@ class Task extends \app\components\TActiveRecord
             'task_id' => 'id'
         ]);
     }
-
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveTimer()
+    {
+        return Timer::find()->where( [
+            'task_id' => $this->id,
+            'state_id' => Timer::STATE_START
+        ])->one();
+    }
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -675,6 +690,21 @@ class Task extends \app\components\TActiveRecord
             ]);
         }
         return parent::afterSave($insert, $changedAttributes);
+    }
+    
+    
+    public function getTimerStatus()
+    {
+        $timer = Timer::find()->where([
+            'task_id' => $this->id,
+            'state_id' => Timer::STATE_START
+            
+        ])->one();
+        if ($timer != null) {
+            return "Running";
+        } else {
+            return null;
+        }
     }
 
     public function getSubject()
@@ -1023,9 +1053,8 @@ class Task extends \app\components\TActiveRecord
         $valid = true;
         $timecheck = '0:30';
         $time1 = strtotime($timecheck) - strtotime('TODAY');
-        ;
         $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
-
+        $this->estimated_time = $time2;
         if ($time2 < $time1) {
             $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
             $valid = false;
@@ -1035,6 +1064,6 @@ class Task extends \app\components\TActiveRecord
 
     public static function convert_seconds($time)
     {
-        return gmdate("H:i:s", 685);
+        return gmdate("H:i:s", $time);
     }
 }

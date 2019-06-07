@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 
 /**
@@ -31,6 +37,8 @@ use yii\helpers\ArrayHelper;
 
 class ProjectStatus extends \app\components\TActiveRecord
 {
+    
+    public $totalTime;
 
     public function __toString()
     {
@@ -38,11 +46,11 @@ class ProjectStatus extends \app\components\TActiveRecord
     }
 
     const STATE_DRAFT = 0;
-    
+
     const STATE_SUBMITTED = 1;
-    
+
     const STATE_APPROVED = 2;
-    
+
     const STATE_REJECTED = 3;
 
     public static function getStateOptions()
@@ -136,7 +144,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             [
                 [
                     'date',
-                    'release_info',
+                    'project_id',
                     'work_done',
                     'work_time',
                     'created_by_id'
@@ -145,8 +153,11 @@ class ProjectStatus extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'confirm',
+                    'release_info',
                     'date',
-                    'created_on'
+                    'created_on',
+                    'totalTime'
                 ],
                 'safe'
             ],
@@ -160,13 +171,25 @@ class ProjectStatus extends \app\components\TActiveRecord
             ],
             [
                 [
-                   // 'work_time',
+                    // 'work_time',
                     'state_id',
                     'type_id',
                     'project_id',
                     'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'project_id'
+                ],
+                'validateProject'
+            ],
+            [
+                [
+                    'work_time'
+                ],
+                'validateTimeField'
             ],
             [
                 [
@@ -267,7 +290,7 @@ class ProjectStatus extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -316,8 +339,58 @@ class ProjectStatus extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
+    }
+
+    public function todayProjectWorkTime()
+    {
+        $work_time = 0;
+        $time = 0;
+
+        $query = Task::find()->where([
+            'project_id' => $this->project_id
+        ]);
+        $query->andWhere([
+            'assign_to_id' => Yii::$app->user->id
+        ]);
+        $query->orderBy([
+            'state_id' => SORT_DESC
+        ]);
+        $tasks = $query;
+
+        if ($tasks != null) {
+
+            foreach ($tasks->each() as $task) {
+
+                $timers = Timer::find()->where([
+                    'created_by_id' => Yii::$app->user->id
+                ]);
+                $timers->andWhere([
+                    'task_id' => $task->id
+                ]);
+                $timers->andWhere([
+                    'like',
+                    'DATE(`created_on`)',
+                    date('Y-m-d')
+                ]);
+
+                if ($timers != null) {
+                    $this->work_done .= $task->getRelatedDataLink('title') . ' [' . $task->created_on . ' ] [' . $task->getPriority($task->priority_id) . ' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
+                    foreach ($timers->each() as $timer) {
+
+                        if ($timer->state_id != Timer::STATE_STOP) {
+                            $timer->stopTimer();
+                        }
+                        $time = ($work_time + $timer->work_time);
+                        $work_time = $time;
+                    }
+                }
+            }
+            $work_time = gmdate("H:i:s", $work_time);
+        }
+
+        return $work_time;
     }
 
     public function asJson($with_relations = false)
@@ -338,7 +411,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -350,7 +423,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -387,7 +460,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->date = \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
             $model->release_info = \Helper::faker()->text;
             $model->work_done = \Helper::faker()->text;
@@ -400,32 +473,143 @@ class ProjectStatus extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
+
+            $model->release_info = isset($item['release_info']) ? $item['release_info'] : \Helper::faker()->text;
+
+            $model->work_done = isset($item['work_done']) ? $item['work_done'] : \Helper::faker()->text;
+
+            $model->work_pending = isset($item['work_pending']) ? $item['work_pending'] : \Helper::faker()->text;
+
+            $model->work_time = isset($item['work_time']) ? $item['work_time'] : \Helper::faker()->text(10);
+
+            $model->rate = isset($item['rate']) ? $item['rate'] : \Helper::faker()->text(10);
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+
+            $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+            $model->save();
+        }
+    }
+
+    public function getMinutes($times)
+    {
+        return (strtotime($times) - strtotime('TODAY'));
+    }
+
+    public function convert_seconds()
+    {
+        return gmdate("H:i:s", $this->work_time);
+    }
+
+    public function validateProject($attribute, $params)
+    {
+        $valid = true;
+        $statusCount = ProjectStatus::find()->where([
+            'created_by_id' => Yii::$app->user->id,
+            'state_id' => ProjectStatus::STATE_SUBMITTED
+        ])->count();
+        if ($statusCount == 3) {
+            $this->addError('project_id', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
+            $valid = false;
+        }
+        return $valid;
+    }
+
+    public function validateTimeField($attribute, $params)
+    {
+        $valid = true;
+        $timecheck = '08:30';
+        $time1 = strtotime($timecheck)-strtotime("TODAY");
+
+        $time2 = $this->work_time;
+        
+        if (strtotime($time2) == strtotime("00:00:00")) {
+            $this->addError('work_time', 'Work Time Should Not Be 00:00');
+         //   Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
+            $valid = false;
+        }
+
+      //  $worktime = strtotime($time2)-strtotime("TODAY");
+    
+       // $timer_worktime = strtotime($this->getTimerTime())-strtotime("TODAY");
+        
+//         if ($timer_worktime != $worktime) {
+         
+//             if ($worktime < $time1) {
+//                 $this->addError($attribute, 'Working hours should not be greater then 8:30');
+//                 $valid = false;
+//             } else {
+             
+//                 if ($this->confirm != self::STATUS_CONFIRM) {
+                   
+//                     $this->confirm = self::STATUS_CONFIRM;
+//                    $this->addError($attribute, 'Working hours not same as timer time. Click Confirm to proceed.');
+//                     Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
+//                     return false;  
+//                 }
+
+//                 $this->state_id = self::STATE_SUBMITTED;
+//             }
+//         }
+        return $valid;
+    }
+
+    public function getTimerTime()
+    {
+        $work_time = 0;
+        $time = 0;
+
+        $query = Task::find()->where([
+            'project_id' => $this->project_id
+        ]);
+        $query->andWhere([
+            'assign_to_id' => Yii::$app->user->id
+        ]);
+        $query->orderBy([
+            'state_id' => SORT_DESC
+        ]);
+        $tasks = $query;
+     
+        if ($tasks != null) {
+
+            foreach ($tasks->each() as $task) {
+
+                $timers = Timer::find()->where([
+                    'created_by_id' => Yii::$app->user->id
+                ]);
+                $timers->andWhere([
+                    'task_id' => $task->id
+                ]);
+                $timers->andWhere([
+                    'like',
+                    'DATE(`created_on`)',
+                    date('Y-m-d')
+                ]);
                 
-                $model->date = isset($item['date']) ? $item['date'] : \Helper::faker()->date($format = 'Y-m-d', $max = 'now');
-                
-                $model->release_info = isset($item['release_info']) ? $item['release_info'] : \Helper::faker()->text;
-                
-                $model->work_done = isset($item['work_done']) ? $item['work_done'] : \Helper::faker()->text;
-                
-                $model->work_pending = isset($item['work_pending']) ? $item['work_pending'] : \Helper::faker()->text;
-                
-                $model->work_time = isset($item['work_time']) ? $item['work_time'] : \Helper::faker()->text(10);
-                
-                $model->rate = isset($item['rate']) ? $item['rate'] : \Helper::faker()->text(10);
-                $model->state_id = self::STATE_ACTIVE;
-                
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                
-                $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
-                $model->save();
+                if ($timers != null) {
+
+                    foreach ($timers->each() as $timer) {
+
+                        $time = ($work_time + $timer->work_time);
+                        $work_time = $time;
+                    }
+                }
             }
+            
+            $work_time = gmdate("H:i", $work_time);
+        
+        }
+        return $work_time;
     }
 }

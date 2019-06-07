@@ -40,18 +40,16 @@ class Timer extends \app\components\TActiveRecord
         ];
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_START = 0;
 
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
+    const STATE_STOP = 1;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_START => "Start",
+            self::STATE_STOP => "Stop"
+            // self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -64,9 +62,9 @@ class Timer extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_START => "default",
+            self::STATE_STOP => "success"
+            // self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -76,9 +74,9 @@ class Timer extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_START => "start",
+            self::STATE_STOP => "stop"
+            // self::STATE_DELETED => "Delete"
         ];
     }
 
@@ -113,11 +111,11 @@ class Timer extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'work_time',
+
                     'task_id',
                     'state_id',
                     'created_on',
-                    'stopped_on',
+
                     'created_by_id'
                 ],
                 'required'
@@ -133,6 +131,8 @@ class Timer extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'stopped_on',
+                    'work_time',
                     'created_on',
                     'stopped_on'
                 ],
@@ -212,7 +212,7 @@ class Timer extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -261,7 +261,7 @@ class Timer extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -278,7 +278,7 @@ class Timer extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -290,7 +290,7 @@ class Timer extends \app\components\TActiveRecord
             }
             // task
             $list = $this->task;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -327,7 +327,7 @@ class Timer extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->work_time = \Helper::faker()->text(10);
             $model->task_id = 1;
             $model->state_id = 0;
@@ -335,22 +335,138 @@ class Timer extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->work_time = isset($item['work_time']) ? $item['work_time'] : \Helper::faker()->text(10);
-                
-                $model->task_id = isset($item['task_id']) ? $item['task_id'] : 1;
-                $model->state_id = self::STATE_ACTIVE;
-                
-                $model->stopped_on = isset($item['stopped_on']) ? $item['stopped_on'] : \Helper::faker()->dateTime($max = 'now', $timezone = null);
-                $model->save();
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->work_time = isset($item['work_time']) ? $item['work_time'] : \Helper::faker()->text(10);
+
+            $model->task_id = isset($item['task_id']) ? $item['task_id'] : 1;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->stopped_on = isset($item['stopped_on']) ? $item['stopped_on'] : \Helper::faker()->dateTime($max = 'now', $timezone = null);
+            $model->save();
+        }
+    }
+
+    public static function start($model)
+    {
+        $timer_models = self::find()->where([
+            'state_id' => self::STATE_START,
+            'task_id' => $model->id
+        ]);
+
+        if ($timer_models != null) {
+            foreach ($timer_models->each() as $timer_model) {
+                // Yii::log ( CVarDumper::DumpAsString ( $timer_model ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
+               $timer_model->stopTimer();
             }
+        }
+
+        $user_timers = self::find()->andWhere([
+            'state_id' => self::STATE_START,
+            'created_by_id' => Yii::$app->user->id
+        ]);
+        if (!empty($user_timers)) {
+            foreach ($user_timers->each() as $user_timer) {
+                // Yii::log ( CVarDumper::DumpAsString ( $user_timer ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
+                $user_timer->stopTimer();
+            }
+        }
+
+        $timer = new Timer();
+        $timer->created_on = date('Y-m-d H:i:s');
+        $timer->task_id = $model->id;
+        $timer->state_id = self::STATE_START;
+        $timer->work_time = "0";
+        $timer->stopped_on = date('Y-m-d H:i:s');
+        $timer->save();
+
+        $task_model = Task::find()->andWhere([
+            'id' => $model->id
+        ])->one();
+
+        if ($task_model->state_id != Task::STATE_INPROGRESS) {
+            $task_model->state_id = Task::STATE_INPROGRESS;
+            $task_model->save();
+        }
+
+        return true;
+    }
+
+    public static function stop($model)
+    {
+        $timers = self::find()->where([
+            'state_id' => self::STATE_START,
+            'task_id' => $model->id
+        ]);
+
+        if ($timers != null) {
+            foreach ($timers->each() as $timer) {
+                $timer->stopTimer();
+            }
+        }
+        return true;
+    }
+
+    public function stopTimer()
+    {
+        if ($this->state_id != self::STATE_STOP) {
+            $this->stopped_on = date('Y-m-d H:i:s');
+
+            $this->state_id = self::STATE_STOP;
+            $start = new \DateTime($this->created_on);
+            $stop = new \DateTime($this->stopped_on);
+
+            $hours = (($start->diff($stop)->h) * 3600);
+            $minutes = (($start->diff($stop)->i) * 60);
+            $seconds = $start->diff($stop)->s;
+           
+            $this->work_time = $hours + $minutes + $seconds;
+            if ($this->work_time == '0') {
+                $this->delete();
+            } else {
+                $this->save();
+            }
+
+            $model = Task::find()->where([
+                'id' => $this->task_id
+            ])->one();
+
+            $time = self::getTotalWorkTime($model);
+            if ($model) {
+
+                $model->updateAttributes([
+                    'actual_time' => $time
+                ]);
+            }
+        }
+    }
+
+    public static function getTotalWorkTime($model)
+    {
+        $work_time = 0;
+        $time = 0;
+        $query = self::find()->where([
+            'task_id' => $model->id
+        ]);
+
+        if ($query != null) {
+            foreach ($query->each() as $timer) {
+                $time = $work_time + $timer->work_time;
+                $work_time = $time;
+            }
+        }
+        return $work_time;
+    }
+
+    public function convert_seconds()
+    {
+        return gmdate("H:i:s", $this->work_time);
     }
 }

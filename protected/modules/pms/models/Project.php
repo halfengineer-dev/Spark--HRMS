@@ -50,7 +50,6 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
-use app\models\UserRole;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
 use Yii;
@@ -58,12 +57,15 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
+use app\models\UserRole;
 
 class Project extends \app\components\TActiveRecord
 {
 
     public $files;
 
+    public $platform;
+  
     const STATE_NSY = 0;
 
     const STATE_PLAN = 1;
@@ -119,11 +121,18 @@ class Project extends \app\components\TActiveRecord
         ])->all();
     }
 
-    public static function getManagerOptions()
+    public static function getPlatformsOptions($id)
     {
-        return ArrayHelper::Map(User::findActive()->andWhere([
-            'role_id' => UserRole::findByRank('1000')->id
-        ])->all(), 'id', 'full_name');
+        return ArrayHelper::Map(Platform::find()->joinWith('project as p')
+            ->andWhere([
+            'p.project_id' => $id
+        ])
+            ->all(), 'id', 'title');
+    }
+
+    public static function getTrainerOptions()
+    {
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public static function getStateOptions()
@@ -266,7 +275,9 @@ class Project extends \app\components\TActiveRecord
                     'actual_start_date',
                     'actual_end_date',
                     'created_on',
-                    'files'
+                    'files',
+                    'platform'
+                    
                 ],
                 'safe'
             ],
@@ -1310,8 +1321,7 @@ class Project extends \app\components\TActiveRecord
     public static function projectData($new = false, $late = false, $onTime = false, $fail = false, $company_id = null)
     {
         $query = self::find()->alias('t');
-        
-       
+
         $date = date('Y-m-d');
         if ($new) {
             $query->where([
@@ -1345,7 +1355,7 @@ class Project extends \app\components\TActiveRecord
                 't.state_id' => self::STATE_FAILED
             ]);
         }
-        
+
         if ($company_id != null) {
             $query->andWhere([
                 'company_id ' => $company_id
@@ -1361,6 +1371,13 @@ class Project extends \app\components\TActiveRecord
             ]
         ]);
         return $dataProvider;
+    }
+    
+    public static function getManagerOptions()
+    {
+        return ArrayHelper::Map(User::findActive()->andWhere([
+            'role_id' => UserRole::findByRank('1000')->id
+        ])->all(), 'id', 'full_name');
     }
 
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
@@ -1519,14 +1536,15 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
+
+
     public function getTotalTime()
     {
-        $data = ProjectStatus::find()->select('work_time')
+        $data = ProjectStatus::find()->select('SUM(work_time) as totalTime')
             ->where([
             'project_id' => $this->id
-        ])
-            ->sum('work_time');
-
+        ])->all();
+      
         if ($data) {
             return round($data->totalTime / 3600);
         } else {

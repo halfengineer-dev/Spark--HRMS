@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\pms\controllers;
 
@@ -12,6 +18,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 use Yii;
+use yii\console\Exception;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
@@ -50,7 +57,8 @@ class ProjectStatusController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'update-state'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -59,7 +67,7 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -118,8 +126,9 @@ class ProjectStatusController extends TController
         $model->date = date('Y-m-d');
         $statusCount = ProjectStatus::find()->where([
             'created_by_id' => Yii::$app->user->id,
-            'state_id' => ProjectStatus::STATE_REJECTED
+            'state_id' => ProjectStatus::STATE_SUBMITTED
         ])->count();
+
         if (($statusCount <= 3) && $statusCount > 0) {
             if ($statusCount < 3)
                 \Yii::$app->session->setFlash('error', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
@@ -131,24 +140,36 @@ class ProjectStatusController extends TController
             if ($user == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            
+
             $model->project_id = $id;
         }
-        
+        $model->work_time = "00:00";
+        $work_time = $model->todayProjectWorkTime();
+
+        if ($work_time != "00:00:00") {
+            $model->work_time = $work_time;
+        }
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
         ]);
         $post = \yii::$app->request->post();
+
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+
         if ($model->load($post)) {
-            
+
+            $model->release_info = isset($post['ProjectStatus']['release_info']) ? $post['ProjectStatus']['release_info'] : "";
             $worktime = $post['ProjectStatus']['work_time'];
             $minute = $model->getMinutes($worktime);
-            
+
+            if (isset($post['ProjectStatus']['confirm'])) {
+                $model->confirm = ProjectStatus::STATUS_CONFIRM;
+            }
             if ($minute == 0 || $model->work_time == '00:00') {
                 $model->addError('work_time', 'Work Time Should Not Be 00:00');
             } else {
@@ -173,7 +194,7 @@ class ProjectStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -187,31 +208,64 @@ class ProjectStatusController extends TController
             'model' => $model
         ]);
     }
+    /**
+     * Updates an existing ProjectStatus model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+
+    public function actionUpdateState()
+    {
+        $users = User::findActive();
+        foreach ($users->each() as $user) {
+            try {
+                $query = ProjectStatus::find()->where([
+                    'state_id' => ProjectStatus::STATE_SUBMITTED,
+                    'created_by_id' => $user->id
+                ])
+                    ->orderBy('id asc')
+                    ->count();
+                if ($query >= 2) {
+                    ProjectStatus::updateAll([
+                        'state_id' => ProjectStatus::STATE_REJECTED
+                    ], [
+                        'state_id' => ProjectStatus::STATE_SUBMITTED,
+                        'created_by_id' => $user->id
+                    ]);
+                }
+            } catch (Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+            }
+        }
+    }
 
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new ProjectStatus();
         $model->loadDefaultValues();
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
-        
+
         $model->date = $old->date;
-        
+
         $model->release_info = $old->release_info;
-        
+
         $model->work_done = $old->work_done;
-        
+
         $model->work_pending = $old->work_pending;
-        
+
         $model->work_time = $old->work_time;
-        
+
         $model->rate = $old->rate;
-        
+
         $model->type_id = $old->type_id;
-        
+
         $model->project_id = $old->project_id;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -236,7 +290,7 @@ class ProjectStatusController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -281,10 +335,10 @@ class ProjectStatusController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = ProjectStatus::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -294,7 +348,7 @@ class ProjectStatusController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -349,7 +403,7 @@ class ProjectStatusController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
