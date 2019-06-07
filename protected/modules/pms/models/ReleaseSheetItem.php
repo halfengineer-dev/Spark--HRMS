@@ -162,8 +162,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 [
                     'project_id',
                     'release_sheet_id',
-                    'created_by_id',
-                    'comment'
+                    'created_by_id'
+                   
                 ],
                 'required'
             ],
@@ -194,6 +194,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
+            ],
+            [
+                [
+                    'comment'
+                ],
+                'required',
+                'on' => "update"
             ],
             [
                 [
@@ -283,6 +290,17 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return $this->hasOne(ReleaseSheet::className(), [
             'id' => 'release_sheet_id'
         ]);
+    }
+    
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        
+        $scenarios['update'] = [
+            'comments'   
+        ];
+        
+        return $scenarios;
     }
 
     public static function getHasManyRelations()

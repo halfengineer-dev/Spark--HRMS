@@ -158,9 +158,13 @@ class ReleaseSheetController extends TController
                             $release_item->project_id = $id;
                             $release_item->platform_id = $post['Project']['platform'];
                             $release_item->release_sheet_id = $release_model->id;
+                            $release_item->comment = "";
                             if ($release_item->save()) {
                                 $save = true;
                                 Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
+                            }else{
+                                print_r($release_item->getErrors());
+                                die();
                             }
                         }
                     }
@@ -172,9 +176,13 @@ class ReleaseSheetController extends TController
                         $new_release_item->project_id = $id;
                         $new_release_item->platform_id = $post['Project']['platform'];
                         $new_release_item->release_sheet_id = $new_release->id;
+                        $new_release_item->comment = "";
                         if ($new_release_item->save()) {
                             $save = true;
                             Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
+                        }else{
+                            print_r($new_release_item->getErrors());
+                            die();
                         }
                     }
                 }
@@ -204,7 +212,7 @@ class ReleaseSheetController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        $this->scenarios = "update";
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
