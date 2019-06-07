@@ -47,6 +47,9 @@ class ProjectStatus extends ProjectStatusModel
     public function search($params)
     {
         $query = ProjectStatusModel::find();
+        if( Yii::$app->controller->action->id == 'rejected'){
+            $query = ProjectStatusModel::find()->where(['state_id' => ProjectStatusModel::STATE_REJECTED]);
+        }
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
