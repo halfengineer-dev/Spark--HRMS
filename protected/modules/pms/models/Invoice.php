@@ -34,6 +34,8 @@ use yii\helpers\ArrayHelper;
 
 class Invoice extends \app\components\TActiveRecord
 {
+    
+    public $sum;
 
     const STATE_DRAFT = 0;
 
@@ -204,7 +206,8 @@ class Invoice extends \app\components\TActiveRecord
                     'paid_on',
                     'created_on',
                     'gst',
-                    'milestone_id'
+                    'milestone_id',
+                    'sum'
                 ],
                 'safe'
             ],

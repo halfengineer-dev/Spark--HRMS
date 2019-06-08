@@ -87,8 +87,8 @@ if ($model->conclusion != null) {
                 'format' => 'raw',
                 'value' =>$model->getPriority('priority_id')
             ],
-            'start_date:datetime',
-            'end_date:datetime',
+            'start_date:date',
+            'end_date:date',
             [
                 'attribute' => 'estimated_time',
                 'value' => Task::convert_seconds($model->estimated_time)
@@ -151,9 +151,9 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */
-);
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */
+    );
+$this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */
 );
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
 );

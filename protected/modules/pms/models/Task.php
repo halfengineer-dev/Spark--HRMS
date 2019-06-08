@@ -1066,4 +1066,18 @@ class Task extends \app\components\TActiveRecord
     {
         return gmdate("H:i:s", $time);
     }
+    
+    public function isDelayed()
+    {
+       
+        $start_date = $this->start_date;
+        $end_date = $this->end_date;
+        $begin = strtotime($start_date);
+        $now = time() - (1 * 24 * 60 * 60);
+        $end = strtotime($end_date);
+        if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW)
+            return true;
+            
+            return false;
+    }
 }
