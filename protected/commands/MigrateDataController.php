@@ -26,6 +26,7 @@ use app\modules\pms\models\ProjectPlatform;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\qa\models\Request;
+use app\modules\training\models\Session;
 use Exception;
 use yii\console\Controller;
 use yii\helpers\StringHelper;
@@ -41,6 +42,7 @@ class MigrateDataController extends Controller
 {
 
     const MAX = 1200;
+    const MAX_TRAINING = 10;
 
     public function actionIndex()
     {
@@ -51,6 +53,7 @@ class MigrateDataController extends Controller
         $this->actionClients();
         $this->actionProfiles();
         $this->actionProjects();
+        $this->actionTraining();
 
         // TODO:
         // $this->actionSkills();
@@ -225,6 +228,45 @@ class MigrateDataController extends Controller
             }
         }
     }
+    
+    public function actionTraining()
+    {
+        $i = 0;
+        while ($i < self::MAX_TRAINING) {
+            $i ++;
+            $url = SERVER_URL . "/api/training/view/id/" . $i;
+            echo __FUNCTION__ . ":Loading :" . $url . PHP_EOL;
+            $data_json = @file_get_contents($url);
+            $data = json_decode($data_json, true);
+            if ($data == null || empty($data['detail'])) {
+                echo __FUNCTION__ . ":Loading  failed:" . $url . PHP_EOL;
+                continue;
+            }
+            
+            $detail = $data['detail'];
+            $trainingSession = Session::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            
+            if ($trainingSession == null) {
+                $trainingSession = new Session();
+            }
+            
+            $trainingSession->loadDefaultValues();
+            $trainingSession->setAttributes($detail);
+            
+            $trainingSession->room_id = 0;
+            
+            if (! $trainingSession->save()) {
+                
+                VarDumper::dump($trainingSession->errors);
+                VarDumper::dump($detail);
+                
+                continue;
+            }            
+            
+        }
+    }
 
     public function actionProjects()
     {
@@ -256,11 +298,6 @@ class MigrateDataController extends Controller
                     continue;
                 }
             }
-
-            
-            
-            
-            
             
             $project->loadDefaultValues();
             $project->setAttributes($detail);
@@ -293,9 +330,10 @@ class MigrateDataController extends Controller
             }
             echo __FUNCTION__ . ":Saving Project: " . $project . PHP_EOL;
             if (! $project->save()) {
+                
                 VarDumper::dump($project->errors);
                 VarDumper::dump($detail);
-                die();
+                
                 continue;
             }
 
@@ -336,6 +374,9 @@ class MigrateDataController extends Controller
             }
         }
     }
+    
+    
+
 
     /**
      *
@@ -1250,4 +1291,6 @@ class MigrateDataController extends Controller
             }
         }
     }
+    
+   
 }
