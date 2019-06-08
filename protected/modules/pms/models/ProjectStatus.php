@@ -507,7 +507,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         return (strtotime($times) - strtotime('TODAY'));
     }
 
-    public function convert_seconds()
+    public function getWorkTimeString()
     {
         return gmdate("H:i:s", $this->work_time);
     }

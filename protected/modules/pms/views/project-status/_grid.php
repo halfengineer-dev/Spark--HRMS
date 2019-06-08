@@ -35,13 +35,7 @@ use yii\widgets\Pjax;
             /* 'release_info:html',*/
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
-            [
-                'attribute' => 'work_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->convert_seconds($data->work_time);
-                }
-                ],
+            'workTimeString',
             /* 'rate',*/
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,

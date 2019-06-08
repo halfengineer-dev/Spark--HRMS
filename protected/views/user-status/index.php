@@ -9,7 +9,7 @@ use app\base\TPageHeader;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', ''), 'url' => ['/']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Statuses'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Status'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
 <div class="wrapper">

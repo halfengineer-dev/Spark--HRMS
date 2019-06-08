@@ -41,12 +41,7 @@ echo \app\components\TDetailView::widget([
             'release_info:html',
             'work_done:html',
             'work_pending:html',
-            [
-                'attribute' => 'work_time',
-                'format' => 'raw',
-                'value' => $model->convert_seconds('work_time')
-            ],
-   
+            'workTimeString',
             'rate',
             [
                 'attribute' => 'state_id',

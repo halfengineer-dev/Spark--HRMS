@@ -12,7 +12,7 @@ use yii\widgets\Pjax;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', ''), 'url' => ['/']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Statuses'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Status'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
 <div class="wrapper">
@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 
 		<div class="user-status-view panel-body">
 			<h2>
-			<?php echo Yii::t('app','Rejected User Statuses')?>
+			<?php echo Yii::t('app','Rejected User Status')?>
 			
 			</h2>
 		</div>
@@ -48,28 +48,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
             'date:date',
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
-            [
-                'attribute' => 'work_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->convert_seconds($data->work_time);
-                }
-                ],
+            'workTimeString', 
             /* 'extra_work:html',*/
-                [
-                    'attribute' => 'extra_time',
-                    'format' => 'raw',
-                    'value' => function ($data) {
-                    return $data->convert_seconds($data->extra_time);
-                    }
-                    ],
-                    [
-                        'attribute' => 'final_time',
-                        'format' => 'raw',
-                        'value' => function ($data) {
-                        return $data->convert_seconds($data->final_time);
-                        }
-                        ],
+            'extraTimeString', 
+            'finalTimeString',
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],

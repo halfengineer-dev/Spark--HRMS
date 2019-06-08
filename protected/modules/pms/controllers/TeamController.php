@@ -52,7 +52,8 @@ class TeamController extends TController
                             'clone',
                             'ajax',
                             'mass',
-                            'project-status'
+                            'project-status',
+                            'user-status'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -96,6 +97,16 @@ class TeamController extends TController
         $searchModel = new \app\modules\pms\models\search\ProjectStatus();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         return $this->render('project-status', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionUserStatus()
+    {
+        $searchModel = new \app\models\search\UserStatus();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('user-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
