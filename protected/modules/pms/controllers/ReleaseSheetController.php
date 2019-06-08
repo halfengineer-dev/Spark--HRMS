@@ -158,13 +158,9 @@ class ReleaseSheetController extends TController
                             $release_item->project_id = $id;
                             $release_item->platform_id = $post['Project']['platform'];
                             $release_item->release_sheet_id = $release_model->id;
-                            $release_item->comment = "";
                             if ($release_item->save()) {
                                 $save = true;
                                 Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
-                            }else{
-                                print_r($release_item->getErrors());
-                                die();
                             }
                         }
                     }
@@ -176,13 +172,9 @@ class ReleaseSheetController extends TController
                         $new_release_item->project_id = $id;
                         $new_release_item->platform_id = $post['Project']['platform'];
                         $new_release_item->release_sheet_id = $new_release->id;
-                        $new_release_item->comment = "";
                         if ($new_release_item->save()) {
                             $save = true;
                             Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
-                        }else{
-                            print_r($new_release_item->getErrors());
-                            die();
                         }
                     }
                 }
@@ -212,7 +204,16 @@ class ReleaseSheetController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        $this->scenarios = "update";
+
+        $releaseId = ReleaseSheetItem::find()->where([
+            'release_sheet_id' => $id
+        ])->one();
+
+        $project = Project::find()->where([
+            'id' => $releaseId->project_id
+        ])->one();
+
+    
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -223,7 +224,8 @@ class ReleaseSheetController extends TController
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model
+            'model' => $model,
+            'project' => $project
         ]);
     }
 
@@ -233,6 +235,13 @@ class ReleaseSheetController extends TController
 
         $model = new ReleaseSheet();
         $model->loadDefaultValues();
+        $releaseId = ReleaseSheetItem::find()->where([
+            'release_sheet_id' => $id
+        ])->one();
+        
+        $project = Project::find()->where([
+            'id' => $releaseId->project_id
+        ])->one();
         $model->state_id = ReleaseSheet::STATE_RELEASED;
 
         $model->date = $old->date;
@@ -249,7 +258,8 @@ class ReleaseSheetController extends TController
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model
+            'model' => $model,
+            'project' => $project
         ]);
     }
 
@@ -336,14 +346,14 @@ class ReleaseSheetController extends TController
                 break;
             case 'index':
                 {
-//                     $this->menu['add'] = [
-//                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
-//                         'title' => Yii::t('app', 'Add'),
-//                         'url' => [
-//                             'add'
-//                         ],
-//                         'visible' => User::isAdmin ()
-//                     ];
+                    // $this->menu['add'] = [
+                    // 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                    // 'title' => Yii::t('app', 'Add'),
+                    // 'url' => [
+                    // 'add'
+                    // ],
+                    // 'visible' => User::isAdmin ()
+                    // ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

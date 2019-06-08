@@ -70,10 +70,21 @@ class ProjectController extends TController
                             'tasks'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
+                            'calendar'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                        return User::isUser();
+                        }
+                        ],
                     [
                         'actions' => [
 

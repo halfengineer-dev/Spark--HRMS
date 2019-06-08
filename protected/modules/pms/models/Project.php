@@ -1153,6 +1153,8 @@ class Project extends \app\components\TActiveRecord
     {
         $per = 0;
         $paid_amount = $this->getPaidInvoices();
+      
+       
         $total_hr = $this->getTotalTime();
 
         if ($total_hr == 0) {
@@ -1211,14 +1213,15 @@ class Project extends \app\components\TActiveRecord
 
     public function getPaidInvoices()
     {
-        $model = Invoice::find()->select('amount')
+        $paidInvoice = Invoice::find()->select('SUM(amount) as sum')
             ->where([
             'project_id' => $this->id,
             'state_id' => Invoice::STATE_PAID
-        ])
-            ->one();
-        if (! empty($model))
-            return $model->amount;
+        ]);
+            if (! empty($paidInvoice))
+                foreach($paidInvoice->each() as $paid){
+                    return $paid->sum;
+            }     
         return 0;
     }
 
@@ -1540,13 +1543,15 @@ class Project extends \app\components\TActiveRecord
 
     public function getTotalTime()
     {
-        $data = ProjectStatus::find()->select('SUM(work_time) as totalTime')
+        $projectStatus = ProjectStatus::find()->select('SUM(work_time) as totalTime')
             ->where([
             'project_id' => $this->id
-        ])->all();
-      
-        if ($data) {
-            return round($data->totalTime / 3600);
+            ]);
+            if ($projectStatus) {
+                foreach($projectStatus->each() as $project)
+                {
+                    return round($project->totalTime / 3600);
+                }
         } else {
             return 0;
         }

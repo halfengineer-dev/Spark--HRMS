@@ -32,7 +32,7 @@ class TimerWidget extends TBaseWidget
             if ($timers) {
                 foreach ($timers->each() as $timer) {
 
-                    if ($timer->stopped_on == null && $timer->state_id == Timer::STATE_START) {
+                    if ($timer->state_id == Timer::STATE_START) {
           
                         $start = new \DateTime($timer->created_on);
                         $stop = new \DateTime();

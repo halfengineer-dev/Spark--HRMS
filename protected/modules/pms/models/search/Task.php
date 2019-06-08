@@ -131,7 +131,7 @@ class Task extends TaskModel
         
         $query->andFilterWhere([
             'like',
-            'id',
+            't.id',
             $this->id
         ])
             ->andFilterWhere([
