@@ -12,13 +12,6 @@ use yii\widgets\Pjax;
 
 ?>
 
-<?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
-?>
-
-
-
 <?php Pjax::begin(['id'=>'release-sheet-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'release-sheet-ajax-grid-view',

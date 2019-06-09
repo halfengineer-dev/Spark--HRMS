@@ -1958,3 +1958,16 @@ body,
 .green .symbol i {
     color: #fff;
 }
+#event-title {
+    height: 35px;
+}
+#event-add {
+	background: #ec971f;
+	border: 1px solid #ec971f;
+	height: 35px;
+	color:#fff;
+}
+.lesshour {
+    background-color: #f2dede;
+    color: #a94442;
+}

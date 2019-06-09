@@ -17,6 +17,8 @@ use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
+use app\modules\pms\models\Timer;
+use app\modules\pms\models\search\Timer as TimerSearch;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use app\modules\pms\models\search\Project as ProjectSearch;
@@ -43,7 +45,8 @@ class ReportController extends TController
                             'project',
                             'task',
                             'invoice',
-                            'milestone'
+                            'milestone',
+                            'timer'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -212,6 +215,22 @@ class ReportController extends TController
             'dates' => $asc_dates,
             'duration' => $duration,
             'date' => $date
+        ]);
+    }
+
+    public function actionTimer()
+    {
+        $model = new Timer();
+        $searchModel = new TimerSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+//         $dataProvider->query->andWhere([
+//             'state_id' => Timer::STATE_START
+//         ]);
+
+        return $this->render('timer', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 }

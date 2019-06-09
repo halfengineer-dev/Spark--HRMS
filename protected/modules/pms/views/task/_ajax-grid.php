@@ -1,5 +1,6 @@
 <?php
 use app\components\TGridView;
+use app\modules\pms\models\Task;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
@@ -20,8 +21,8 @@ if (! empty($menu))
 
 <?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-    
-echo TGridView::widget([
+
+    echo TGridView::widget([
         'id' => 'task-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -30,7 +31,7 @@ echo TGridView::widget([
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
             'id',
             'title',
             /* 'description:html',*/
@@ -56,21 +57,29 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            /* 'platform_id',*/
-            /* 'test_request_id',*/
-            /* 'duplicate_id',*/
-            /* 'conclusion',*/
- [
+
+            [
                 'attribute' => 'priority_id',
                 'format' => 'html',
                 'value' => function ($data) {
                     return $data->getPriority();
                 }
             ],
-            /* 'start_date:datetime',*/
-            /* 'end_date:datetime',*/
-            'estimated_time:datetime',
-            'actual_time:datetime',
+
+            [
+                'attribute' => 'estimated_time',
+                'value' => function ($data) {
+
+                    return Task::convert_seconds($data->estimated_time);
+                }
+            ],
+            [
+                'attribute' => 'actual_time',
+                'value' => function ($data) {
+                    return Task::convert_seconds($data->actual_time);
+                }
+            ],
+
             'created_on:datetime',
             [
                 'attribute' => 'assign_to_id',

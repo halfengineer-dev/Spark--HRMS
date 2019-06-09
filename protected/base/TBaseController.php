@@ -110,13 +110,13 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'HR'), '//dashboard/hr', 'tachometer', User::isAdmin()),
            ]),
             'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//project-status/rejected', 'ban', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//userStatus/rejected', 'ban', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//user-status/rejected', 'ban', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status', 'check-square', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Daily Status'), '//user-status', 'check-square-o', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Team TODO'), '//team/todo', 'pencil', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Team Project Status'), '//team/project-status', 'check-square', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Team User Status'), '//team/user-status', 'check-square-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Team TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team Timers'), '//timer/report', 'clock-o', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Team Goal'), '//review/default/teamReview', 'flag', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calender-o', (! User::isGuest())),
@@ -195,6 +195,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//pms/report/task', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Timer'), '//pms/report/timer', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tickets'), '//report/ticket', 'lock', User::isAdmin())
             ]);
         }

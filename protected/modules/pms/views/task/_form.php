@@ -76,7 +76,25 @@ echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
         ]
     ])?>
 </div>
-		</div>	 
+		</div>	
+		<div class="row">
+		<div class="col-sm-12">
+		 <?php
+echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+    'options' => [
+        'placeholder' => 'Enter estimated time...'
+    ],
+    'pluginOptions' => [
+        'format' => 'HH:ii',
+        'autoclose' => true,
+        'showMeridian' => false,
+        'defaultTime' => '00:30'
+    ]
+]);
+?> 
+</div>
+
+</div>
 		 
 	 		
 

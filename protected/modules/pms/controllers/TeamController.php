@@ -16,6 +16,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\ProjectStatus;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -50,7 +51,9 @@ class TeamController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'project-status',
+                            'user-status'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -89,6 +92,26 @@ class TeamController extends TController
         ]);
     }
 
+    public function actionProjectStatus()
+    {
+        $searchModel = new \app\modules\pms\models\search\ProjectStatus();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('project-status', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionUserStatus()
+    {
+        $searchModel = new \app\models\search\UserStatus();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('user-status', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
     /**
      * Displays a single Team model.
      *

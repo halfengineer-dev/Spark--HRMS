@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 
 /**
  * This is the model class for table "tbl_pms_release_sheet_item".
@@ -28,6 +34,8 @@ use yii\helpers\ArrayHelper;
 
 class ReleaseSheetItem extends \app\components\TActiveRecord
 {
+    const TYPE_MEDIUM = 0;
+    const TYPE_CRITICAL = 1;
 
     public function __toString()
     {
@@ -62,9 +70,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Medium",
+            "Critical" 
         ];
     }
 
@@ -118,11 +125,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getReleaseSheetOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+//         return [
+//             "TYPE1",
+//             "TYPE2",
+//             "TYPE3"
+//         ];
+        return ArrayHelper::Map(ReleaseSheet::find()->all(), 'id', 'date');
     }
     public function beforeValidate()
     {
@@ -155,6 +163,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                     'project_id',
                     'release_sheet_id',
                     'created_by_id'
+                   
                 ],
                 'required'
             ],
@@ -185,6 +194,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
+            ],
+            [
+                [
+                    'comment'
+                ],
+                'required',
+                'on' => "update"
             ],
             [
                 [
@@ -274,6 +290,17 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return $this->hasOne(ReleaseSheet::className(), [
             'id' => 'release_sheet_id'
         ]);
+    }
+    
+    public function scenario()
+    {
+        $scenario = parent::scenario();
+        
+        $scenario['update'] = [
+            'comments'   
+        ];
+        
+        return $scenario;
     }
 
     public static function getHasManyRelations()
@@ -444,4 +471,44 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 $model->save();
             }
     }
+    
+    public function getProjectTasks($id, $platform_id) {
+        $query = Task::find()->where([
+            'project_id' => $id
+        ]);
+        
+        $query->andWhere([
+            'in',
+            'state_id',
+           [ Task::STATE_ASSIGNED,
+            Task::STATE_INPROGRESS]
+        ]);
+       
+        $query->andWhere([
+            'platform_id'=> $platform_id    
+        ]);
+
+        if ($query != null) {
+             
+            $value = '<ul>';
+ 
+            foreach ($query->each() as $task ) {
+             
+                $timer_state = $task->getTimerStatus ();
+               
+                if ($timer_state != null) {
+                    $timer = "&nbsp;<span class='label label-success'> Timer Running </span>";
+                } else {
+                    $timer = null;
+                }
+                $value .= '<li>' . $task->linkify () . ' (' . $task->getState ( $task->state_id ) . ') - ' . $task->assignTo . $timer . '</li>';
+            }
+          $value .= '</ul>';
+     
+            return $value;
+        } else {
+            return null;
+        }
+    }
+    
 }

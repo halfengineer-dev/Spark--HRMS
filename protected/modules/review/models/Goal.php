@@ -190,8 +190,7 @@ class Goal extends \app\components\TActiveRecord
                     'manager_id',
                     'user_id',
                     'created_on',
-                    'final_rating',
-                    'comments'        
+                    'final_rating',       
                 ],
                 'required'
             ],
@@ -513,7 +512,7 @@ class Goal extends \app\components\TActiveRecord
     }
 
     public function beforeSave($insert)
-    {
+    { 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : '0';
         
         if ($old_state != $this->state_id) {
@@ -546,7 +545,8 @@ class Goal extends \app\components\TActiveRecord
                     break;
             }
         }
-
+        
+        
         if (! parent::beforeSave($insert)) {
             return false;
         }

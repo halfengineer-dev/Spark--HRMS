@@ -85,6 +85,14 @@ class Platform extends \app\components\TActiveRecord
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
+    
+    public function getProject()
+    {
+        return $this->hasOne(ProjectPlatform::className(), [
+            'type_id' => 'id'
+        ]);
+    }
+    
 
     public function beforeValidate()
     {

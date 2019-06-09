@@ -1,15 +1,21 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
-use app\modules\pms\models\search\Task;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\filters\AccessControl;
@@ -48,6 +54,8 @@ class TimerController extends TController
                             'add',
                             'view',
                             'update',
+                            'start',
+                            'stop',
                             // 'delete',
                             'ajax',
                             'mass'
@@ -151,22 +159,18 @@ class TimerController extends TController
      * @param integer $id
      * @return mixed
      */
+    
     public function actionUpdate($id)
     {
-        $model = $this->findModel($id);
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+        $timer = Timer::find()->where([
+            'task_id' => $id,
+            'state_id' => Timer::STATE_START
+            ])->one();
+            
+        if ($timer != null) {
+            $timer->stopped_on = date('Y-m-d H:i:s');
+            $timer->save();
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
-        $this->updateMenuItems($model);
-        return $this->render('update', [
-            'model' => $model
-        ]);
     }
 
     /**
@@ -211,6 +215,37 @@ class TimerController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionStart($id)
+    {
+        $model = Task::find()->where([
+            'id' => $id
+        ])->one();
+        if (! empty($model)) {
+            if (! $model->isAllowed())
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        Timer::start($model);
+
+        return true;
+    }
+
+    public function actionStop($id)
+    {
+        $model = Task::find()->where([
+            'id' => $id
+        ])->one();
+
+        if (! empty($model)) {
+            if (! $model->isAllowed())
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        Timer::stop($model);
+
+        return true;
     }
 
     /**

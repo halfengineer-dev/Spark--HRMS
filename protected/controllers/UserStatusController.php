@@ -5,16 +5,17 @@
  */
 namespace app\controllers;
 
-use Yii;
-use app\models\UserStatus;
-use app\models\search\UserStatus as UserStatusSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
+use app\models\UserStatus;
+use app\models\search\UserStatus as UserStatusSearch;
+use app\modules\pms\models\ProjectStatus;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * UserStatusController implements the CRUD actions for UserStatus model.
@@ -49,7 +50,8 @@ class UserStatusController extends TController
                             'update',
                             // 'delete',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'rejected'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -112,9 +114,12 @@ class UserStatusController extends TController
     public function actionAdd(/* $id*/)
     {
         $model = new UserStatus();
+        $date = date('Y-m-d');
         $model->loadDefaultValues();
         $model->state_id = UserStatus::STATE_SUBMITTED;
-        $model->date = date('Y-m-d');
+        $model->date = $date;
+        $model->extra_time = 0;
+        
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -124,7 +129,38 @@ class UserStatusController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+        $model->work_time = "00:00:00";
+        $projects = ProjectStatus::find()->where([
+            'created_by_id' => Yii::$app->user->id,
+            'date' => $date
+        ]);
+        $work = "0";
+    
+        if ($projects != null) {
+            $time = strtotime($model->work_time);
+            foreach ($projects->each() as $project) {
+                if (! empty($project->work_done))
+                    $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . workTimeString . " Hours]" . "</h3>" . $project->work_done;
+                if (! empty($project->work_pending))
+                    $model->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
+                $work += $project->work_time;
+                
+            }
+            
+            $model->work_time = ;
+        }
+        $query = new UserStatus();
+     
+        $statusCount = UserStatus::find()->where([
+            'state_id' => UserStatus::STATE_REJECTED,
+            'created_by_id'=> Yii::$app->user->id
+        ])->count();
+        if ($statusCount >= 2) {
+            $model->addError('date', "You have " . $statusCount . " user status unapproved. You must get this status approved from project manager !");
+        }
+        $max_time = strtotime("08:30:00") - strtotime('TODAY');
+        $work_time = $model->work_time;
+        $model->extra_time = $model->extra_time;
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
@@ -152,6 +188,13 @@ class UserStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        if ($model->state_id == UserStatus::STATE_APPROVED) {
+            $model->addError('date', 'User status is in approved state, You Cannot update your user status.');
+        }
+        $max_time = strtotime("08:30:00") - strtotime('TODAY');
+        $work_time = $model->work_time;
+        $model->extra_time = $model->extra_time;
+        $model->final_time = $work_time + $model->extra_time;
         
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -186,6 +229,16 @@ class UserStatusController extends TController
         }
         return $this->render('delete', [
             'model' => $model
+        ]);
+    }
+
+    public function actionRejected()
+    {
+        $searchModel = new UserStatusSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('rejected', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 

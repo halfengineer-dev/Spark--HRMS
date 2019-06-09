@@ -1,6 +1,5 @@
 <?php
 
-use yii\helpers\Html;
 
 
 /* @var $this yii\web\View */
@@ -23,7 +22,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 	<div class="content-section clearfix panel">
 
-		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
+		<?= $this->render ( '_form', [ 'model' => $model,'project' => $project] )?></div>
 </div>
 
 

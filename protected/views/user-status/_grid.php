@@ -34,10 +34,10 @@ use yii\widgets\Pjax;
             'date:date',
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
-            'work_time:datetime',
+            'workTimeString',
             /* 'extra_work:html',*/
-            'extra_time:datetime',
-            'final_time:datetime',
+            'extraTimeString',
+            'finalTimeString',
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],

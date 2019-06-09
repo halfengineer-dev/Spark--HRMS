@@ -26,18 +26,18 @@
 				<td width="25%"><strong>Name </strong></td>
 				<td width="25%"><?php if(!empty($goal->user)){ echo $goal->user->full_name;}?></td>
 				<td width="25%"><strong> Employee ID </strong></td>
-				<td width="25%"><?php echo $goal->createdBy->createdBy->emp_code; ?></td>
+				<td width="25%"><?php echo $goal->user->profile->emp_code; ?></td>
 			</tr>
 			<tr>
 				<td width="25%"><strong> Designation</strong></td>
-				<td width="25%"><?php if(!empty($goal->user)){ echo $goal->createdBy->createdBy->designation;} ?></td>
+				<td width="25%"><?php if(!empty($goal->user)){ echo $goal->user->profile->designation->title;} ?></td>
 				<td width="25%"><strong> Reporting Manager </strong></td>
 				<td width="25%"><?php echo $goal->getRelatedDataLink('manager_id')?></td>
 			</tr>
 			<tr>
 				<td width="25%"><strong> Date of Joining </strong></td>
 
-				<td width="25%"><?php echo $goal->createdBy->createdBy->joining_date; ?></td>
+				<td width="25%"><?php echo $goal->user->profile->joining_date; ?></td>
 				<td width="25%"><strong>Department </strong></td>
 				<td width="25%"><?php if(!empty($goal->user)){ echo $goal->user->department;} ?></td>
 			</tr>

@@ -2,6 +2,7 @@
 
 use app\components\TActiveForm;
 use yii\helpers\Html;
+use kartik\time\TimePicker;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Task */

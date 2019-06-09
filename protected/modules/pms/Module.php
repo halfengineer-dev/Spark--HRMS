@@ -7,6 +7,7 @@ namespace app\modules\pms;
 
 use app\components\TController;
 use app\components\TModule;
+use app\modules\pms\assets\PmsAsset;
 
 /**
  * pms module definition class
@@ -18,6 +19,15 @@ class Module extends TModule
 
     public $controllerNamespace = 'app\modules\pms\controllers';
 
+    
+    public function init()
+    {
+        parent::init();
+        
+        PmsAsset::register(\Yii::$app->getView());
+        // custom initialization code goes here
+    }
+    
     // public $defaultRoute = 'pms';
     public static function subNav()
     {
