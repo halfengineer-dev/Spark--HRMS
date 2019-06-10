@@ -135,7 +135,8 @@ class Timer extends \app\components\TActiveRecord
                     'stopped_on',
                     'work_time',
                     'created_on',
-                    'stopped_on'
+                    'stopped_on',
+                    'totalTimerTime'
                 ],
                 'safe'
             ],

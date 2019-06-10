@@ -6,7 +6,7 @@ use app\modules\comment\widgets\CommentsWidget;
 
 /* $this->title = $model->label() .' : ' . $model->id; */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Project Statuses'),
+    'label' => Yii::t('app', 'Project Status'),
     'url' => [
         'index'
     ]

@@ -1,119 +1,118 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-
-use app\models\User;
 use yii\widgets\Pjax;
-
-
-/* @var $this yii\web\View */
-/* @var $searchModel app\models\search\Project */
-/* @var $dataProvider yii\data\ActiveDataProvider */
-
-/* $this->title = Yii::t('app', 'Index');*/
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Projects'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+/**
+ *
+ * @var yii\web\View $this
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var app\modules\training\models\search\Session $searchModel
+ */
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<div class=" panel ">
-				<div
-					class="project-index">
+	<div class=" panel ">
 
-<?=  \app\components\PageHeader::widget(); ?>
+		<div class="platform-view panel-body">
+			<h3>
+			<?php echo Yii::t("app","Manage Users");?>
+			</h3>
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
-  </div>
-			</div>
+
+
+
 		</div>
-		
-		
-		<div class="panel panel-margin">
-			<div class="panel-body">
-				
-		<div class="content-section clearfix">
-			<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+	</div>
+<div id="success-message" class="alert alert-info "
+							style="display: none;">
+							<div class="flash-success alert-link">Team Updated</div>
+</div>
 
-<?php Pjax::begin(['id'=>'project-pjax-grid']); ?>
+	<div class=" panel ">
+		<div class="team-index"></div>
+		
+<?php if (User::isManager()) echo Html::a('Add User',"#",['class'=>'btn btn-info','id'=>"bulk_delete_team-grid"])?>
+<?php if (User::isManager()) echo Html::a('Done',($model->getUrl('view',$model->id)),['class'=>'btn btn-danger pull-right'])?>
+<?php Pjax::begin(['id'=>'team-pjax-grid']); ?>
     <?php
-    
     echo TGridView::widget([
-        'id' => 'assign-grid-view',
+        'id' => 'team-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             [
                 'name' => 'check',
-                'class' => 'app\components\TCheckboxColumn',
-                'userData' => $model->id,
-                'checkboxOptions' => function ($data,$key,$index,$widget) {
-                    return [
-                        'checked' => $data->isProjectUser($widget->userData)
-                    ];
-                },
-               // 'visible' => User::isAdmin()
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isManager()
             ],
-            
+
             'id',
             'full_name',
-            'role_id',
+
             [
-                'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
+                'attribute' => 'type_id',
+                'label' => 'Department',
+                'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
+                'value' => function ($data) {
+                    return $data->department;
+                }
+            ],
+
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            [
+                'header' => '<a>Assigned Tasks</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getTasks()->count();
+                }
+            ],
+            [
+                'header' => '<a>Availability</a>',
+                'format' => 'boolean',
+                'value' => function ($data) {
+                    return $data->getTasks()->count() > 2 ? 0 : 1;
+                }
             ]
         ]
     ]);
     ?>
 <?php Pjax::end(); ?>
-<?php echo Html::a('Add','#',['class'=>'multiple-delete glyphicon glyphicon-plus','id'=>"bulk_add_project-team"])?>
-
-<?php echo Html::a('Done',Url::toRoute(['add-platform','id' => $model->id]),['class'=>'multiple-delete glyphicon glyphicon-ok','id'=>"bulk_add_project-team"])?>
 </div>
-		
-		
-		
-		
-		
-		
+
 </div>
-			</div>
-		</div>
-	</div>
-
-
 <script> 
-$('#bulk_add_project-team').click(function(e) {
-	e.preventDefault();
-	 var ProjectId = <?= $model->id?>;
-	 var keys = $('#assign-grid-view').yiiGridView('getSelectedRows');
+$('#bulk_delete_team-grid').click(function(e) {
+	 e.preventDefault();
+	 var keys = $('#team-grid-view').yiiGridView('getSelectedRows');
+
 	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to add these users?");
-			
-		if( ok ) {
 			$.ajax({
-				url  : '<?php echo Url::toRoute(['project/add-team'])?>', 
+				url  : '<?php echo Url::toRoute(['/pms/project/assign','id'=>$model->id])?>', 
 				type : "POST",
 				data : {
-					ids : keys,
-					pId : ProjectId
+					'Team[ids]' : keys,
 				},
 				success : function( response ) {
+					console.log(response);
 					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#project-pjax-grid'});
-						 $('#bulk_add_project-team').empty();
-						 $('#bulk_add_project-team').append('Added');
+						 $.pjax.reload({container: '#team-pjax-grid'});
+						 $("#success-message").show(); 
 					}
 				}
 		     });
-		}
 	 } else {
-		alert('Please select items to delete');
+		alert('Please select Team ');
 	 }
 });
 
