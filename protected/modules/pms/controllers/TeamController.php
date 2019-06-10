@@ -349,7 +349,8 @@ class TeamController extends TController
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
                         'url' => [
-                            'add'
+                            'add',
+                            'id' => $model->id
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
