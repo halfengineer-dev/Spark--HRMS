@@ -902,12 +902,14 @@ a.btn-view-all {
 	margin-top: 7px;
 }
 
+
 .right-notification .rounded {
 	border-radius: 100px;
 	background: #f3f3f3;
 	border: none;
 	box-shadow: none;
 }
+
 
 .right-notification .search .btn-sm, .right-notification .search .btn-group-sm>.btn
 	{
@@ -2038,6 +2040,7 @@ body,
   scrollbar-color: rgba(215,215,215,0.3) #222;
   scrollbar-width: thin;
 }
+
 .taskname {
 	line-height: inherit !important;
 }

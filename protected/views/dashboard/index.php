@@ -100,9 +100,9 @@ echo TBaseDashBox::widget([
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
 
-
 		</div>
 	</div>
+
 
 	<div class="clearfix"></div>
 

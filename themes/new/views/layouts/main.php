@@ -270,8 +270,10 @@ $this->beginBody()?>
 					</p>
 				</div>
 			</footer>
-
 			<!--footer section end-->
+			
+			
+			
 			<!--body wrapper end-->
 		</div>
 		<!-- body content end-->

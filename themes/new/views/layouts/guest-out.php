@@ -22,6 +22,7 @@ AppAsset::register($this);
     <?php $this->head()?>
 
 
+
 <link rel="shortcut icon"
 	href="<?= $this->theme->getUrl('img/favicon.ico')?>" type="image/png">
 

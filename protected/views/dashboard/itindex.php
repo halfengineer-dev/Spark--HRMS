@@ -66,6 +66,7 @@ echo TBaseDashBox::widget([
 
 ?>
 
+
 	<div class="panel">
 		<div class="panel-body">
 			Welcome <strong>

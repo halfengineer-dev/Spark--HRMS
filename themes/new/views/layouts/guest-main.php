@@ -99,6 +99,7 @@ AppAsset::register($this);
 	rel="stylesheet" type="text/chrome">
 <!-- chrome only css -->
 
+
 <!-- Responsive CSS -->
 <link
 	href="<?php echo $this->theme->getUrl('css/theme-responsive.min.css')?>"
