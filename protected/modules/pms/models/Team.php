@@ -21,6 +21,7 @@ namespace app\modules\pms\models;
 use app\models\EmailQueue;
 use app\models\User;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 
 class Team extends \app\components\TActiveRecord
@@ -177,7 +178,7 @@ class Team extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -201,7 +202,7 @@ class Team extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-  
+
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -217,7 +218,7 @@ class Team extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -233,7 +234,7 @@ class Team extends \app\components\TActiveRecord
         if ($with_relations) {
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -245,7 +246,7 @@ class Team extends \app\components\TActiveRecord
             }
             // user
             $list = $this->user;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -275,7 +276,7 @@ class Team extends \app\components\TActiveRecord
             $model->user_id = $user[rand(0, count($user) - 1)];
             $model->role_id = 1;
             $model->created_by_id = User::getCurrentUser();
-            
+
             $model->save();
         }
     }
@@ -295,11 +296,11 @@ class Team extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
-            
+
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
-            
+
             $model->role_id = isset($item['role_id']) ? $item['role_id'] : 1;
             $model->save();
         }
@@ -318,12 +319,126 @@ class Team extends \app\components\TActiveRecord
                 'content' => $content
             ]);
         }
-        
+
         EmailQueue::add([
             'model' => $this->project,
             'to' => $this->user->email,
             'subject' => $sub,
             'html' => $html
         ], true);
+    }
+
+    public static function getTeamUsers($id, $count = null)
+    {
+        $query = Team::find()->alias('t')->joinWith('user as u');
+        $query->andWhere([
+            't.project_id' => $id
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+
+        if ($count) {
+            return $dataProvider->getCount();
+        } else {
+            return $dataProvider;
+        }
+    }
+
+    public function getWorkTime()
+    {
+        $finalresult = '0';
+        $results = ProjectStatus::find()->select('SUM(work_time) as totalTime')->where([
+            'project_id' => $this->project_id,
+            'created_by_id' => $this->user_id
+        ]);
+
+        if ($results) {
+            foreach ($results->each() as $result) {
+                $finalresult = $result->totalTime;
+            }
+            return $finalresult;
+        } else {
+            return $this->projectTimerTime();
+        }
+        return null;
+    }
+
+    public $totalTimerTime;
+
+    public function projectTimerTime()
+    {
+        $ids = [];
+        $finalresult = '0';
+        $user = User::find()->where([
+            'id' => $this->user_id
+        ]);
+        if ($user) {
+            if ($user->department_id) {
+                $tasks = Task::find()->where([
+                    'project_id' => $this->project_id,
+                    'assign_to_id' => $this->user_id
+                ]);
+                if ($tasks != null) {
+                    foreach ($tasks->each() as $task) {
+                        $ids[] = $task->id;
+                    }
+                }
+
+                if (! empty($ids)) {
+                    $query = Timer::find();
+                    $query->andWhere([
+                        'in',
+                        'task_id',
+                        $ids
+                    ]);
+                    $query->andWhere([
+                        'created_by_id' => $this->user_id
+                    ]);
+
+                    $timers = $query->select('SUM(work_time) as totalTimerTime');
+                    if ($timers != null) {
+                        foreach ($timers->each() as $timer) {
+                            $finalresult = $timer->totalTimerTime;
+                        }
+                    }
+                    return $finalresult;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public function getAvgRate()
+    {
+        $avg_rate = 0;
+
+        $query = ProjectStatus::find();
+        $query->select('AVG(rate) as avg_rate');
+        $query->andWhere([
+            'created_by_id' => $this->user_id
+        ]);
+        $model = $query->groupBy('project_id');
+        if ($model != null && isset($model->avg_rate)) {
+            return round($model->avg_rate, 2);
+        }
+
+        return round($avg_rate, 2);
+    }
+
+    public function getTotalRate()
+    {
+        $avg_hrly_rate = $this->getAvgRate();
+        $avg_min_rate = $avg_hrly_rate / 60;
+        $work_time = $this->getWorkTime();
+        $totalrate = $avg_hrly_rate + $avg_min_rate + $work_time;
+        return round($totalrate, 2);
     }
 }

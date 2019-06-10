@@ -36,6 +36,7 @@ class Invoice extends \app\components\TActiveRecord
 {
     
     public $sum;
+    public $amount;
 
     const STATE_DRAFT = 0;
 
@@ -207,7 +208,8 @@ class Invoice extends \app\components\TActiveRecord
                     'created_on',
                     'gst',
                     'milestone_id',
-                    'sum'
+                    'sum',
+                    'amount'
                 ],
                 'safe'
             ],

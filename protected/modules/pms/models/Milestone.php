@@ -40,6 +40,7 @@ class Milestone extends \app\components\TActiveRecord
     const STATE_COMPLETED = 2;
 
     const STATE_INCOMPLETE = 3;
+    public $sum;
 
     public function __toString()
     {
@@ -162,7 +163,8 @@ class Milestone extends \app\components\TActiveRecord
                     'planned_end_date',
                     'actual_start_date',
                     'actual_end_date',
-                    'created_on'
+                    'created_on',
+                    'sum'
                 ],
                 'safe'
             ],
