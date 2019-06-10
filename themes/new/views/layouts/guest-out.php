@@ -47,7 +47,6 @@ AppAsset::register($this);
 <link id="theme-style" rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('assets/css/styles.css')?>">
 
-
 </head>
 <body class="home-page">
 <?php $this->beginBody()?>
