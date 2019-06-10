@@ -22,12 +22,12 @@ class Module extends TModule
     // public $defaultRoute = 'attendance';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Attendance'), '#', 'key ', User::isUser(), [
+        return TController::addMenu(\Yii::t('app', 'Attendance'), '#', 'key ', User::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//attendance', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Record'), '//attendance/record', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Leave Request'), '//attendance/leave-request', 'lock', User::isUser())
+            TController::addMenu(\Yii::t('app', 'Leave Request'), '//attendance/leave-request', 'lock', User::isAdmin())
         ]);
     }
 

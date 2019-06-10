@@ -35,18 +35,18 @@ use yii\widgets\Pjax;
             'email:email',
             'phone',
             /* 'alternate_email:email',*/
-            /* 'company_name',*/
+            'company_name',
             /* 'skype_id',*/
             'address',
             /* 'country',*/
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            [
+          /*   [
 				'attribute' => 'company_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
-				],
+				], */
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

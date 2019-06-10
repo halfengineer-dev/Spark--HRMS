@@ -48,7 +48,7 @@ class ClientController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone', 
                             'ajax',
                             'mass'
                         ],
@@ -169,6 +169,47 @@ class ClientController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Client();
+        $model->loadDefaultValues();
+        $model->state_id = Client::STATE_ACTIVE;
+        
+        $model->name  = $old->name;
+        
+        $model->email  = $old->email;
+        
+        $model->phone  = $old->phone;
+        
+        $model->alternate_email  = $old->alternate_email;
+        
+        $model->company_name  = $old->company_name;
+        
+        $model->skype_id  = $old->skype_id;
+        
+        $model->address  = $old->address;
+        
+        $model->country  = $old->country;
+        
+        $model->company_id  = $old->company_id;
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Client model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

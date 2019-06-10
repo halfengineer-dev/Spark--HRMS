@@ -12,6 +12,7 @@ use app\components\filters\AccessRule;
 use app\models\User;
 use app\models\UserStatus;
 use app\models\search\UserStatus as UserStatusSearch;
+use app\modules\attendance\models\LeaveRequest;
 use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\web\HttpException;
@@ -111,71 +112,122 @@ class UserStatusController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd()
     {
         $model = new UserStatus();
         $date = date('Y-m-d');
         $model->loadDefaultValues();
-        $model->state_id = UserStatus::STATE_SUBMITTED;
         $model->date = $date;
         $model->extra_time = 0;
+        $model->state_id = UserStatus::STATE_SUBMITTED;
+        $today_status = UserStatus::find()->where([
+            'date' => date('Y-m-d'),
+            'created_by_id' => Yii::$app->user->id
+        ])->one();
+        if ($today_status != null) {
+            $status_id = $today_status->id;
+            $this->redirect(array(
+                'update',
+                'id' => $status_id
+            ));
+        }
         
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
+        $model->work_done = "";
+        $model->work_pending = "";
         $model->work_time = "00:00:00";
+        
         $projects = ProjectStatus::find()->where([
             'created_by_id' => Yii::$app->user->id,
             'date' => $date
         ]);
-        $work = "0";
-    
+        
         if ($projects != null) {
-            $time = strtotime($model->work_time);
+            $time = '0';
             foreach ($projects->each() as $project) {
                 if (! empty($project->work_done))
-                    $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . workTimeString . " Hours]" . "</h3>" . $project->work_done;
+                    $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->work_time . " Hours]" . "</h3>" . $project->work_done;
                 if (! empty($project->work_pending))
                     $model->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
-                $work += $project->work_time;
                 
+                $time += $project->work_time;
             }
-            
-            $model->work_time = ;
+            $model->work_time = gmdate('H:i', $time);
         }
-        $query = new UserStatus();
-     
-        $statusCount = UserStatus::find()->where([
-            'state_id' => UserStatus::STATE_REJECTED,
-            'created_by_id'=> Yii::$app->user->id
-        ])->count();
-        if ($statusCount >= 2) {
-            $model->addError('date', "You have " . $statusCount . " user status unapproved. You must get this status approved from project manager !");
+        
+        if ($model->work_time == null) {
+            $model->work_time = "08:30:00";
         }
-        $max_time = strtotime("08:30:00") - strtotime('TODAY');
-        $work_time = $model->work_time;
-        $model->extra_time = $model->extra_time;
-        $model->checkRelatedData([
-            'created_by_id' => User::class
+        
+        if ($projects != null && $projects->count() == 0) {
+            $model->addError('work_time', 'Please submit your project status first.');
+        }
+        
+        $query = UserStatus::find();
+        $query->andWhere([
+            'created_by_id' => Yii::$app->user->id
         ]);
+        $query->andWhere([
+            'not',
+            [
+                'state_id' => UserStatus::STATE_APPROVED
+            ]
+        
+        ]);
+        
+        $statusCount = $query->count();
+        if ($statusCount >= 2) {
+            $model->addError('work_done', "You have " . $statusCount . " user status unapproved. You must get this status approved from project manager !");
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        
+        if ($statusCount <= 1) {
+            
+            if ($model->load($post)) {
+                $query = LeaveRequest::find();
+                $query->where([
+                    'created_by_id' => Yii::$app->user->id,
+                    'state_id' => LeaveRequest::STATE_APPROVED
+                ]);
+                $query->andWhere([
+                    'start_date' => date('Y-m-d')
+                ]);
+                $query->andWhere([
+                    '!=',
+                    'is_halfday',
+                    '0'
+                ]);
+                
+                $leave_id = null;
+                $max_time = $model->getMinutes("08:30:00");
+                if (! empty($on_leave)) {
+                    $max_time = $model->getMinutes("05:30:00");
+                    $leave_id = $on_leave->id;
+                }
+                
+                $work_time = $model->getMinutes($post['UserStatus']['work_time']);
+                $model->extra_time = $model->getMinutes($post['UserStatus']['extra_time']);
+                $model->final_time = $work_time + $model->extra_time;
+                
+                if ($model->save()) {
+                    $this->redirect(array(
+                        'view',
+                        'id' => $model->id,
+                        'on_leave' => $leave_id
+                    ));
+                }
+            }
         }
-        $this->updateMenuItems();
-        return $this->render('add', [
+        
+        $model->extra_time = "00:00";
+        
+        $this->updateMenuItems($model);
+        return $this->render('add', array(
             'model' => $model
-        ]);
+        ));
     }
 
     /**
@@ -191,6 +243,8 @@ class UserStatusController extends TController
         if ($model->state_id == UserStatus::STATE_APPROVED) {
             $model->addError('date', 'User status is in approved state, You Cannot update your user status.');
         }
+        // TODO:START HERE
+        //
         $max_time = strtotime("08:30:00") - strtotime('TODAY');
         $work_time = $model->work_time;
         $model->extra_time = $model->extra_time;
@@ -316,6 +370,9 @@ class UserStatusController extends TController
                         'title' => Yii::t('app', 'Clear'),
                         'url' => [
                             'clear'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete all items?"
                         ],
                         'visible' => User::isAdmin()
                     ];
