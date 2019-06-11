@@ -140,8 +140,18 @@ echo TBaseDashBox::widget([
         ]
     ]);
     ?>
+
+
+	</div>
+</div>
+		</div>
+
+
 	
 <div class=" panel ">
+<div class="goal-index panel-heading">
+	<header>Recent Activities</header>
+</div>
 	<div class=" panel-body ">
 		<div class="col-md-6 admin-comments">
 			<div class="activity-table">
@@ -167,9 +177,4 @@ echo TBaseDashBox::widget([
 
 </div>
 </div>
-
-	</div>
-</div>
-		</div>
-
 	</div>

@@ -47,9 +47,11 @@
  */
 namespace app\modules\pms\models;
 
+use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
+use app\models\UserRole;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
 use Yii;
@@ -57,7 +59,6 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
-use app\models\UserRole;
 
 class Project extends \app\components\TActiveRecord
 {
@@ -65,7 +66,7 @@ class Project extends \app\components\TActiveRecord
     public $files;
 
     public $platform;
-  
+
     const STATE_NSY = 0;
 
     const STATE_PLAN = 1;
@@ -277,7 +278,6 @@ class Project extends \app\components\TActiveRecord
                     'created_on',
                     'files',
                     'platform'
-                    
                 ],
                 'safe'
             ],
@@ -1153,8 +1153,7 @@ class Project extends \app\components\TActiveRecord
     {
         $per = 0;
         $paid_amount = $this->getPaidInvoices();
-      
-       
+
         $total_hr = $this->getTotalTime();
 
         if ($total_hr == 0) {
@@ -1213,31 +1212,65 @@ class Project extends \app\components\TActiveRecord
 
     public function getPaidInvoices()
     {
-        $paidInvoice = Invoice::find()->select('SUM(amount) as sum')
-            ->where([
+        $paidInvoice = Invoice::find()->select('SUM(amount) as sum')->where([
             'project_id' => $this->id,
             'state_id' => Invoice::STATE_PAID
         ]);
-            if (! empty($paidInvoice))
-                foreach($paidInvoice->each() as $paid){
+      
+        if (! empty($paidInvoice))
+            foreach ($paidInvoice->each() as $paid) {
+                if(isset($paid->sum)){
                     return $paid->sum;
-            }     
+                }    
+            }
+
         return 0;
+    }
+    
+    
+    public function getInvoicesTotalExpected()
+    {
+        $total =0;
+        $query= Invoice::find()->select('SUM(amount) as amount')
+        ->where([
+            'project_id' => $this->id
+        ]);
+        $query->andWhere([
+            'state_id' => Invoice::STATE_SUBMITTED
+        ]);
+     
+        $expectedInvoices = $query;
+        if (! empty($expectedInvoices))
+            foreach ($expectedInvoices->each() as $expectedInvoice) {
+                if(isset($expectedInvoice->amount)){
+                    $total = $expectedInvoice->amount;
+                    return  $total;
+                }
+            }
+  
+        return $total;
     }
 
     public function getPendingInvoices()
     {
-        return Invoice::find()->select('amount')
-            ->where([
+        $amount = 0;
+        $result= Invoice::find()->select('SUM(amount) as amount')
+        ->where([
             'project_id' => $this->id
         ])
-            ->andWhere([
+        ->andWhere([
             'not',
             [
                 'state_id' => Invoice::STATE_PAID
             ]
-        ])
-            ->sum('amount');
+        ]);
+        if (! empty($result))
+            foreach ($result->each() as $data) {
+                if(isset($data->amount)){
+                    return $data->amount;
+                }
+            }
+        return $amount;
     }
 
     public function getPendingTasks()
@@ -1247,7 +1280,7 @@ class Project extends \app\components\TActiveRecord
         ])
             ->andWhere([
             'in',
-            'project_id',
+            'state_id',
             [
                 Task::STATE_ASSIGNED
             ]
@@ -1375,7 +1408,7 @@ class Project extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-    
+
     public static function getManagerOptions()
     {
         return ArrayHelper::Map(User::findActive()->andWhere([
@@ -1539,21 +1572,160 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-
-
     public function getTotalTime()
     {
-        $projectStatus = ProjectStatus::find()->select('SUM(work_time) as totalTime')
-            ->where([
+        $projectStatus = ProjectStatus::find()->select('SUM(work_time) as totalTime')->where([
             'project_id' => $this->id
-            ]);
-            if ($projectStatus) {
-                foreach($projectStatus->each() as $project)
-                {
-                    return round($project->totalTime / 3600);
-                }
+        ]);
+        if ($projectStatus) {
+            foreach ($projectStatus->each() as $project) {
+                return round($project->totalTime / 3600);
+            }
         } else {
             return 0;
         }
     }
+
+    public function getLastReleases($data = false)
+    {
+        $query = ReleaseSheetItem::find();
+        $query->andWhere([
+            'project_id' => $this->id
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+
+        if ($data) {
+            return $dataProvider;
+        } else {
+            return $dataProvider->getCount();
+        }
+    }
+
+    public function removeTeam($user_id, $role_id = 0)
+    {
+        $team = Team::find()->where([
+            'project_id' => $this->id,
+            'user_id' => $user_id
+        ])->one();
+        if ($team == null) {
+            return true;
+        }
+
+        if ($team->delete()) {
+            $user = User::findIdentity($user_id);
+            if ($user) {
+                $to = $user->email;
+                $subject = '[Project Unassigned] : ' . $this->id . '-' . $this->title .'['. $this->getState().']';
+                $this->sendMail($to, $subject);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public function sendMail($to, $sub)
+    { 
+        $message = \yii::$app->view->renderFile('@app/modules/pms/template/projectRemoveTeam.php', [
+            'model' => $this
+        ]);
+        
+        EmailQueue::add([
+            'to' => $to,
+            'subject' => $sub,
+            'html' => $message
+        ], true);
+    }
+
+    public function getSkills()
+    {
+        $list = [];
+
+        foreach ($this->skillProjects as $skill) {
+            $list[$skill->id] = $skill->skill_id . '-' . $skill->id;
+        }
+
+        return implode(',', $list);
+    }
+
+    public function deleteZeroHoursMembers()
+    {
+        $count = 0;
+
+        $team_members = Team::getTeamUsers($this->id)->getData();
+
+        if (! empty($team_members)) {
+            foreach ($team_members as $team_member) {
+
+                $work_time = strtotime($team_member->getWorkTime());
+                $zero_time = strtotime('00:00:00');
+                $user = User::getUserById($team_member->user_id);
+
+                if (($work_time == $zero_time || $work_time == null) && ! in_array($user->role->rank_id, [
+                    User::USER_EXEC,
+                    User::USER_PROJECT_COORDINATOR,
+                    User::USER_BUSINESS_MANAGERS
+                ])) {
+                    $count += 1;
+                    $error = '';
+                    if (! $team_member->delete()) {
+                        foreach ($team_member->errors as $e) {
+                            $error .= implode(', ', $e);
+                        }
+                        Yii::$app->session->setFlash('error', "Task id : " . $task->id . " Error : " . $error);
+                    }
+                }
+            }
+
+            if ($count > 0) {
+                Yii::$app->session->setFlash('success', 'Team Members with zero working hours are successfully removed from the project team!');
+            } else {
+                Yii::$app->session->setFlash('error', 'No Team member with zero working hour found!');
+            }
+        }
+    }
+    
+    public function getTotalTasks()
+    {
+        $query = Task::find();
+        $query->andWhere([
+            'project_id' => $this->id
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+       
+            return $dataProvider->getCount();
+        
+    }
+    public function getMilestonesTotal()
+    {
+        $total = 0;
+        $query = Milestone::find()->select('sum(amount) as sum');
+        $query->andWhere([
+            'project_id' => $this->id
+        ]);
+        if($query){
+            foreach($query->each() as $data){
+                $total += $data->sum;
+            }
+        }
+       
+        return $total;
+    }
+    
+    
 }

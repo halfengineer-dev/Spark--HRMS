@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\Team;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -49,9 +50,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelPage('Activities', $model, 'detail');
+$this->context->addPanelPage('Activities', $model, 'home');
+$this->context->addPanelPage('Details', $model, 'detail');
 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, true);
-$this->context->addPanel('Teams', 'teams', 'Team', $model, null, true);
+$this->context->addPanelPage('Teams('.Team::getTeamUsers ( $model->id , $count = true).')',$model,'team-members');
 $this->context->addPanel('Files', 'files', 'File', $model, null, true);
 $this->context->addPanel('Agreements', 'agreements', 'Agreement', $model, null, true);
 $this->context->addPanel('ClientFeedbacks', 'clientFeedbacks', 'ClientFeedback', $model, null, true);
@@ -60,7 +62,7 @@ $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model, null, true);
 $this->context->addPanel('Milestones', 'milestones', 'Milestone', $model, null, true);
 $this->context->addPanel('Platforms', 'projectPlatforms', 'ProjectPlatform', $model, null, true);
 $this->context->addPanel('Statuses', 'projectStatuses', 'ProjectStatus', $model, null, true);
-$this->context->addPanelPage('ReleaseSheets',$model, '/release-sheet/_grid');
+$this->context->addPanelPage('ReleaseSheets('.$model->getLastReleases().')',$model, '_release');
 $this->context->addPanel('Skills', 'skillProjects', 'SkillProject', $model, null, true);
 $this->context->endPanel();
 ?>

@@ -96,6 +96,7 @@ AppAsset::register($this);
 <link href="<?php echo $this->theme->getUrl('css/theme.min.css')?>"
 	rel="stylesheet" type="text/css">
 <link href="<?php echo $this->theme->getUrl('css/chrome.css')?>"
+
 	rel="stylesheet" type="text/chrome">
 <!-- chrome only css -->
 
