@@ -333,8 +333,8 @@ class Item extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Consume::deleteRelatedAll(['inventory_item_id'=>$this->id]);
-        // Order::deleteRelatedAll(['inventory_item_id'=>$this->id]);
+         Consume::deleteRelatedAll(['inventory_item_id'=>$this->id]);
+         Order::deleteRelatedAll(['inventory_item_id'=>$this->id]);
         return true;
     }
 

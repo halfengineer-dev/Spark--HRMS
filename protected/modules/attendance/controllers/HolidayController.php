@@ -162,7 +162,6 @@ class HolidayController extends TController
         
         $model = new Holiday();
         $model->loadDefaultValues();
-        $model->state_id = Holiday::STATE_ACTIVE;
         
         $model->day  = $old->day;
         

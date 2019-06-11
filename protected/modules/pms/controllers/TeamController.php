@@ -8,6 +8,7 @@ namespace app\modules\pms\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\models\search\UserStatus as UserStatusModel;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Team as TeamSearch;
@@ -16,7 +17,6 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\ProjectStatus;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -53,7 +53,8 @@ class TeamController extends TController
                             'ajax',
                             'mass',
                             'project-status',
-                            'user-status'
+                            'user-status',
+                            'todo'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -101,17 +102,28 @@ class TeamController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionUserStatus()
     {
-        $searchModel = new \app\models\search\UserStatus();
+        $searchModel = new UserStatusModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         return $this->render('user-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
+    public function actionTodo()
+    {
+        //TODO:Start here
+        $searchModel = new UserStatusModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('todo', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
     /**
      * Displays a single Team model.
      *
@@ -163,8 +175,8 @@ class TeamController extends TController
             'user_id' => User::class
         ]);
         $post = \yii::$app->request->post();
-        
-        if ( isset($post['Team']) && isset($post['Team']['ids'])) {
+
+        if (isset($post['Team']) && isset($post['Team']['ids'])) {
 
             $teamIds = ($post['Team']['ids']);
             if (! empty($teamIds)) {
@@ -180,7 +192,7 @@ class TeamController extends TController
                 }
                 return $this->redirect([
                     'project/view',
-                     'id' => $id
+                    'id' => $id
                 ]);
             }
         }
@@ -219,29 +231,28 @@ class TeamController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Team();
         $model->loadDefaultValues();
-       
-        $model->project_id  = $old->project_id;
-        
-        $model->role_id  = $old->role_id;
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->project_id = $old->project_id;
+
+        $model->role_id = $old->role_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing Team model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

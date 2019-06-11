@@ -237,7 +237,7 @@ class Type extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Item::deleteRelatedAll(['type_id'=>$this->id]);
+         Item::deleteRelatedAll(['type_id'=>$this->id]);
         return true;
     }
 

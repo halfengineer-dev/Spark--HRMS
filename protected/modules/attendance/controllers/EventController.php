@@ -173,9 +173,7 @@ class EventController extends TController
         
         $model = new Event();
         $model->loadDefaultValues();
-        $model->state_id = Event::STATE_ACTIVE;
-        
-        
+    
         $model->event_type_id  = $old->event_type_id;
         
         $model->date  = $old->date;
