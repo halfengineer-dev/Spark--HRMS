@@ -24,6 +24,18 @@ use yii\widgets\Pjax;
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
+        'rowOptions' => function ($model, $index, $widget, $grid){
+        if(($model->isDelayed()))
+            return [
+                'class'=>'lesshour',
+                'data-url' => $model->getUrl()        
+            ];
+            else
+            return [
+                'class'=>'normal',
+                'data-url' => $model->getUrl()
+            ];
+        },
         'columns' => [
             [
                 'name' => 'check',

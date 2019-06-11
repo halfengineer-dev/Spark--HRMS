@@ -275,4 +275,7 @@ $config['modules']['payroll'] = [
 $config['modules']['contact'] = [
     'class' => 'app\modules\contact\Module'
 ];
+$config['modules']['logger'] = [
+    'class' => 'app\modules\logger\Module'
+];
 return $config;

@@ -70,10 +70,21 @@ class ProjectController extends TController
                             'tasks'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
+                            'calendar'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                        return User::isUser();
+                        }
+                        ],
                     [
                         'actions' => [
 
@@ -338,20 +349,77 @@ class ProjectController extends TController
         ]);
     }
 
-    public function actionAssign($id)
+    public function actionAssign($id, $action = null, $user = null)
     {
+        
         $model = $this->findModel($id);
         $model->loadDefaultValues();
-        $projectTeam = $model->getProjectTeamList(); // Find Project Team
+        
+        if (isset($action) && $action == 'remove') {
+            $model->removeTeam($user);
+            $this->redirect([
+                'view',
+                'id' => $model->id
+            ]);
+        }
+         // Find Project Team
+        $subQuery = Team::find()->select('user_id')->where([
+            'project_id' => $id
+        ]);
+       
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'not',
+            [
+                'id' => $subQuery
+            ]
+        ]);
+        $model->checkRelatedData([
+            'project_id' => Project::class,
+            'user_id' => User::class
+        ]);
+        $post = \yii::$app->request->post();
+        if ( isset($post['Team']) && isset($post['Team']['ids'])) {
+            
+            $teamIds = ($post['Team']['ids']);
+            if (! empty($teamIds)) {
+                \Yii::$app->response->format = 'json';
+                $response['status'] = 'NOK';
+                foreach ($teamIds as $teamId) {
+                    
+                    $new = new Team();
+                    $new->loadDefaultValues();
+                    $new->project_id = $id;
+                    $new->role_id = Yii::$app->user->id;
+                    $new->user_id = $teamId;
+                    if (! $new->save()) {
+                        return $response['status'] =  $new->getErrors();
+                    }
+      
+                }
+                $response['status'] = 'OK';
+                return $response;
+            }
+            Yii::$app->session->setFlash('success1', 'Team successfully updated');
+        }
         $this->updateMenuItems();
         return $this->render('assign', [
             'model' => $model,
             'dataProvider' => $dataProvider,
-            'projectTeam' => $projectTeam,
             'searchModel' => $searchModel
         ]);
+    }
+    
+    public function actionDeleteUser($id)
+    {
+        $model = $this->findModel($id);
+            $model->deleteZeroHoursMembers();
+            
+            $this->redirect([
+                'view',
+                'id' => $model->id
+            ]);
     }
 
     public function actionTeam()

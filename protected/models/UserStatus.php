@@ -128,14 +128,17 @@ class UserStatus extends \app\components\TActiveRecord
                 [
                     'date',
                     'work_done',
-                    'created_by_id'
+                    'created_by_id',
+                    'work_time',
+                   
                 ],
                 'required'
             ],
             [
                 [
                     'date',
-                    'created_on'
+                    'created_on',
+                    'final_time'
                 ],
                 'safe'
             ],
@@ -345,23 +348,28 @@ class UserStatus extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
+    public function getMinutes($times)
+    {
+        return (strtotime($times) - strtotime('TODAY'));
+    }
     public function getWorkTimeString()
     {
         return gmdate("H:i:s", $this->work_time);
     }
     public function getExtraTimeString()
     {
-        return gmdate("H:i:s", $this->work_time);
+        return gmdate("H:i:s", $this->extra_time);
     }
     public function getFinalTimeString()
     {
-        return gmdate("H:i:s", $this->work_time);
+        return gmdate("H:i:s", $this->final_time);
     }
     public function validateExtraWork($attribute)
     {
-        $max_time = "08:30:00";
-        $work_time = $this->WorkTimeString;
+        //TODO:start here
+        $max_time = strtotime("08:30:00") - strtotime("TODAY");
+        $work_time = $this->work_time;
+   
         
       
                 
@@ -381,7 +389,7 @@ class UserStatus extends \app\components\TActiveRecord
                 }
                 
                 if ($this->final_time > $max_time) {
-                    $this->addError('final_time', $this->getAttributeLabel('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
+                    $this->addError('final_time', ('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
                 } else {
                     
                     if (($this->extra_time != null && $this->extra_time != 0) && $this->extra_work == null) {

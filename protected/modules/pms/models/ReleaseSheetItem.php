@@ -292,15 +292,15 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         ]);
     }
     
-    public function scenarios()
+    public function scenario()
     {
-        $scenarios = parent::scenarios();
+        $scenario = parent::scenario();
         
-        $scenarios['update'] = [
+        $scenario['update'] = [
             'comments'   
         ];
         
-        return $scenarios;
+        return $scenario;
     }
 
     public static function getHasManyRelations()

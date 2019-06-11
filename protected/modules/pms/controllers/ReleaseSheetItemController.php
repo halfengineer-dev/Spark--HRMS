@@ -154,7 +154,7 @@ class ReleaseSheetItemController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+        $model->scenario = 'update';
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

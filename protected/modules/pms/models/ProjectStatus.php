@@ -39,6 +39,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 {
     
     public $totalTime;
+    public $avg_rate;
 
     public function __toString()
     {
@@ -157,7 +158,8 @@ class ProjectStatus extends \app\components\TActiveRecord
                     'release_info',
                     'date',
                     'created_on',
-                    'totalTime'
+                    'totalTime',
+                    'avg_rate'
                 ],
                 'safe'
             ],

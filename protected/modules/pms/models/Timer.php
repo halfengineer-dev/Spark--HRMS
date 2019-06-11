@@ -22,6 +22,7 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\data\ActiveDataProvider;
 
 class Timer extends \app\components\TActiveRecord
 {
@@ -134,7 +135,8 @@ class Timer extends \app\components\TActiveRecord
                     'stopped_on',
                     'work_time',
                     'created_on',
-                    'stopped_on'
+                    'stopped_on',
+                    'totalTimerTime'
                 ],
                 'safe'
             ],
@@ -364,7 +366,7 @@ class Timer extends \app\components\TActiveRecord
         if ($timer_models != null) {
             foreach ($timer_models->each() as $timer_model) {
                 // Yii::log ( CVarDumper::DumpAsString ( $timer_model ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
-               $timer_model->stopTimer();
+                $timer_model->stopTimer();
             }
         }
 
@@ -372,7 +374,7 @@ class Timer extends \app\components\TActiveRecord
             'state_id' => self::STATE_START,
             'created_by_id' => Yii::$app->user->id
         ]);
-        if (!empty($user_timers)) {
+        if (! empty($user_timers)) {
             foreach ($user_timers->each() as $user_timer) {
                 // Yii::log ( CVarDumper::DumpAsString ( $user_timer ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
                 $user_timer->stopTimer();
@@ -426,7 +428,7 @@ class Timer extends \app\components\TActiveRecord
             $hours = (($start->diff($stop)->h) * 3600);
             $minutes = (($start->diff($stop)->i) * 60);
             $seconds = $start->diff($stop)->s;
-           
+
             $this->work_time = $hours + $minutes + $seconds;
             if ($this->work_time == '0') {
                 $this->delete();
@@ -469,4 +471,6 @@ class Timer extends \app\components\TActiveRecord
     {
         return gmdate("H:i:s", $this->work_time);
     }
+
+
 }
