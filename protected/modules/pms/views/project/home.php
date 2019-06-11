@@ -31,7 +31,35 @@ use yii\widgets\Pjax;
 			<br /> <span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
 
 		</div>
+		
+		<div class="col-sm-6">
+			<div class="row">
+				<div class="col-md-12">
+					<label>Progress (<?php echo $model->progress_id; ?>)</label>
+                	 <?php
+                echo ProgressBar::widget([
+                    'clientOptions' => [
+                        'value' => $model->progress_id + 1
+                    ]
+                ]);
+                ?>
+    			</div>
+			</div>
+			<br>
+			<div class="row">
+				<div class="col-md-12">
+					<label>Performance (<?php echo $model->progress_id; ?>)</label>
+                	 <?php
 
+                echo ProgressBar::widget([
+                    'clientOptions' => [
+                        'value' => $model->progress_id + 1
+                    ]
+                ]);
+                ?>
+    			</div>
+			</div>
+		</div>
 		<div class="col-md-12">
 		
 		<?php
@@ -83,36 +111,18 @@ echo TDashBox::widget([
     ]
 ]);
 ?>
-			<div class="row">
-				<div class="col-md-12">
-					<label>Progress (<?php echo $model->progress_id; ?>)</label>
-                	 <?php
-                echo ProgressBar::widget([
-                    'clientOptions' => [
-                        'value' => $model->progress_id + 1
-                    ]
-                ]);
-                ?>
-    			</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12">
-					<label>Performance (<?php echo $model->progress_id; ?>)</label>
-                	 <?php
-
-                echo ProgressBar::widget([
-                    'clientOptions' => [
-                        'value' => $model->progress_id + 1
-                    ]
-                ]);
-                ?>
-    			</div>
-			</div>
+			
 
 
 
 		</div>
-		<div class=" row ">
+
+	</div>
+
+	</div>
+	
+	<div class="panel">
+			<div class=" ">
 	
 <?php
 echo UserAction::widget([
@@ -123,7 +133,4 @@ echo UserAction::widget([
 ]);
 ?> 	
 	</div>
-
-	</div>
-
 </div>
