@@ -355,7 +355,8 @@ class InvoiceController extends TController
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
                         'url' => [
-                            'add'
+                            'add',
+                            'id' => $model->id
                         ]
                     ];
                     $this->menu['manage'] = [

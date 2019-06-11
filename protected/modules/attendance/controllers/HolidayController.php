@@ -47,7 +47,7 @@ class HolidayController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone', 
                             'ajax',
                             'mass'
                         ],
@@ -156,6 +156,35 @@ class HolidayController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Holiday();
+        $model->loadDefaultValues();
+        $model->state_id = Holiday::STATE_ACTIVE;
+        
+        $model->day  = $old->day;
+        
+        $model->title  = $old->title;
+        
+        $model->is_working  = $old->is_working;
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Holiday model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
