@@ -401,10 +401,20 @@ class ProjectStatusController extends TController
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
                         'url' => [
-                            'add'
+                            'add',
+                            'id' => $model->id
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                $this->menu['view'] = [
+                'label' => '<span class="fa fa-eye"></span>',
+                'title' => Yii::t('app', 'view'),
+                'url' => [
+                'view',
+                'id' => $model->id
+                ]
+                // 'visible' => User::isAdmin ()
+                ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

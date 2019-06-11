@@ -111,22 +111,20 @@ class SkillProjectController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new SkillProject();
         $model->loadDefaultValues();
         
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+         if (is_numeric($id)) {
+         $project = Project::findOne($id);
+         if ($project == null)
+          {
+          throw new NotFoundHttpException('The requested project does not exist.');
+          }
+          $model->project_id = $id;  
+         }
+         
         
         $model->checkRelatedData([
             'project_id' => Project::class,

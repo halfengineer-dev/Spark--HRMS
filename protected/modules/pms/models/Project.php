@@ -1659,20 +1659,17 @@ class Project extends \app\components\TActiveRecord
     {
         $count = 0;
 
-        $team_members = Team::getTeamUsers($this->id)->getData();
-
+        $team_members = Team::getTeamUsers($this->id)->getModels();
+     
+  
         if (! empty($team_members)) {
             foreach ($team_members as $team_member) {
 
-                $work_time = strtotime($team_member->getWorkTime());
-                $zero_time = strtotime('00:00:00');
-                $user = User::getUserById($team_member->user_id);
+                $work_time = $team_member->getWorkTime();
+                $zero_time = 0;
+                $user = User::findIdentity($team_member->user_id);
 
-                if (($work_time == $zero_time || $work_time == null) && ! in_array($user->role->rank_id, [
-                    User::USER_EXEC,
-                    User::USER_PROJECT_COORDINATOR,
-                    User::USER_BUSINESS_MANAGERS
-                ])) {
+                if (($work_time == $zero_time || $work_time == null)) {
                     $count += 1;
                     $error = '';
                     if (! $team_member->delete()) {

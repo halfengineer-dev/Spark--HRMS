@@ -47,7 +47,7 @@ class EventController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone', 
                             'ajax',
                             'mass'
                         ],
@@ -167,6 +167,36 @@ class EventController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Event();
+        $model->loadDefaultValues();
+    
+        $model->event_type_id  = $old->event_type_id;
+        
+        $model->date  = $old->date;
+        
+        $model->time  = $old->time;
+        
+        $model->machine_event_id  = $old->machine_event_id;
+      
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Event model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

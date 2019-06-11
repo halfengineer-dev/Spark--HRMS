@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\pms\controllers;
 
@@ -45,13 +51,8 @@ class ProjectController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'assign',
-                            'deleteuser',
-                            'clone',
                             'archived',
-                            'delete',
-                            'close-all',
-                            'archived'
+                            'delete'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -64,27 +65,33 @@ class ProjectController extends TController
                             'add',
                             'view',
                             'update',
+                            'assign',
                             'ajax',
                             'mass',
                             'calendar',
-                            'tasks'
+                            'tasks',
+                            'delete-user',
+                            'clone',
+                            'close-all',
+                            'mark-fixed'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isManager();
+                            return User::isManager();
                         }
                     ],
                     [
                         'actions' => [
                             'index',
                             'view',
-                            'calendar'
+                            'calendar',
+                            'my-projects'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isUser();
+                            return User::isUser();
                         }
-                        ],
+                    ],
                     [
                         'actions' => [
 
@@ -125,6 +132,30 @@ class ProjectController extends TController
 
         $this->redirect($model->getUrl());
     }
+    
+    public function actionMarkFixed($id)
+    {
+        $model = $this->findModel($id);
+         
+        $tasksQuery = Task::find()->where([
+            'project_id' => $model->id,
+            'state_id' => Task::STATE_UNDERREVIEW
+        ]);
+        
+        $count = $tasksQuery->count();
+        
+        if ($count > 0) {
+            foreach ($tasksQuery->each() as $task) {
+                $task->state_id = Task::STATE_CLOSED;
+                $task->save();
+            }
+            $this->redirect($model->getUrl());
+        } else {
+            Yii::$app->session->setFlash('info', 'No under-review tasks found for this project!');
+        }
+        
+    }
+    
 
     public function actionArchived($id, $restore = null)
     {
@@ -180,6 +211,17 @@ class ProjectController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
         return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionMyProjects()
+    {
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        return $this->render('my-project', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
@@ -351,10 +393,10 @@ class ProjectController extends TController
 
     public function actionAssign($id, $action = null, $user = null)
     {
-        
         $model = $this->findModel($id);
+
         $model->loadDefaultValues();
-        
+
         if (isset($action) && $action == 'remove') {
             $model->removeTeam($user);
             $this->redirect([
@@ -362,11 +404,11 @@ class ProjectController extends TController
                 'id' => $model->id
             ]);
         }
-         // Find Project Team
+        // Find Project Team
         $subQuery = Team::find()->select('user_id')->where([
             'project_id' => $id
         ]);
-       
+
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
@@ -380,46 +422,45 @@ class ProjectController extends TController
             'user_id' => User::class
         ]);
         $post = \yii::$app->request->post();
-        if ( isset($post['Team']) && isset($post['Team']['ids'])) {
-            
+        if (isset($post['Team']) && isset($post['Team']['ids'])) {
+
             $teamIds = ($post['Team']['ids']);
             if (! empty($teamIds)) {
                 \Yii::$app->response->format = 'json';
                 $response['status'] = 'NOK';
                 foreach ($teamIds as $teamId) {
-                    
+
                     $new = new Team();
                     $new->loadDefaultValues();
                     $new->project_id = $id;
                     $new->role_id = Yii::$app->user->id;
                     $new->user_id = $teamId;
                     if (! $new->save()) {
-                        return $response['status'] =  $new->getErrors();
+                        return $response['status'] = $new->getErrors();
                     }
-      
                 }
                 $response['status'] = 'OK';
                 return $response;
             }
             Yii::$app->session->setFlash('success1', 'Team successfully updated');
         }
-        $this->updateMenuItems();
+        $this->updateMenuItems($model);
         return $this->render('assign', [
             'model' => $model,
             'dataProvider' => $dataProvider,
             'searchModel' => $searchModel
         ]);
     }
-    
+
     public function actionDeleteUser($id)
     {
         $model = $this->findModel($id);
-            $model->deleteZeroHoursMembers();
-            
-            $this->redirect([
-                'view',
-                'id' => $model->id
-            ]);
+        $model->deleteZeroHoursMembers();
+
+        $this->redirect([
+            'view',
+            'id' => $model->id
+        ]);
     }
 
     public function actionTeam()
@@ -454,9 +495,6 @@ class ProjectController extends TController
         $response['status'] = 'OK';
         return $response;
     }
-    
-
-    
 
     /**
      * Updates an existing Project model.
@@ -626,7 +664,134 @@ class ProjectController extends TController
                     ];
                 }
                 break;
-
+            case 'assign':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu['close-all'] = [
+                        'label' => '<span class="glyphicon glyphicon-remove">Close All</span>',
+                        'title' => Yii::t('app', 'CloseAll'),
+                        'url' => [
+                            'close-all',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu['release-sheet'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus">Release Sheet</span>',
+                        'title' => Yii::t('app', 'ReleaseSheet'),
+                        'url' => [
+                            'release-sheet/add',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+                    $this->menu['view'] = [
+                        'label' => '<span class="glyphicon glyphicon-eye-open"></span>',
+                        'title' => Yii::t('app', 'View'),
+                        'url' => [
+                            'view',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu['delete'] = [
+                        'label' => '<span class="glyphicon glyphicon-trash">Delete</span>',
+                        'title' => Yii::t('app', 'delete'),
+                        'url' => [
+                            'delete',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'add'),
+                        'url' => [
+                            'add'
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu['skills'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus">Skills</span>',
+                        'title' => Yii::t('app', 'add'),
+                        'url' => [
+                            'skill-project/add',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu['edit'] = [
+                        'label' => '<span class="glyphicon glyphicon-pencil"></span>',
+                        'title' => Yii::t('app', 'edit'),
+                        'url' => [
+                            'update',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+                    $this->menu['clone'] = [
+                        'label' => '<span class="glyphicon glyphicon-file"></span>',
+                        'title' => Yii::t('app', 'clone'),
+                        'url' => [
+                            'clone',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu['mark-fixed'] = [
+                        'label' => '<span class="glyphicon glyphicon-ok">Mark Fixed</span>',
+                        'title' => Yii::t('app', 'Mark-Fixed'),
+                        'url' => [
+                            'mark-fixed',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu['platform'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus">Project-Platform</span>',
+                        'title' => Yii::t('app', 'Project-Platform'),
+                        'url' => [
+                            'platform/add',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu[] = [
+                        'label' => '<span class="glyphicon glyphicon-plus">Client-Status</span>',
+                        'title' => Yii::t('app', 'Client-Status'),
+                        'url' => [
+                            'client-status/add',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+                    $this->menu['aggrement'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus">Agreement</span>',
+                        'title' => Yii::t('app', 'Project-Agreement'),
+                        'url' => [
+                            'agreement/add',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+                    $this->menu['send'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus">Send Message</span>',
+                        'title' => Yii::t('app', 'send-message'),
+                        'url' => [
+                            'message',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                }
+                break;
             default:
             case 'view':
                 {

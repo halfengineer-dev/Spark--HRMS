@@ -33,12 +33,12 @@ echo $form->errorSummary($model);
 	 				'options' => [ 'class' => 'form-control' ],
 	 				'clientOptions' =>
 	 				[
-			//'minDate' => 0,
+			'minDate' => date('Y-M-D'),
 			'changeMonth' => true,'changeYear' => true ] ]) ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
 	 		
 
 
