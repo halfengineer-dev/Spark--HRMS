@@ -165,7 +165,7 @@ if (YII_ENV == 'dev') {
     $config['components']['errorHandler'] = [
         'errorAction' => 'logger/log/custom-error'
     ];
-    
+  
 }
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
