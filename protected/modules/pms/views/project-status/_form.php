@@ -35,6 +35,7 @@ use yii\helpers\Html;
 	 <?php echo  $form->field($model, 'work_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_done')->textarea(['rows' => 6]); ?>
 	 	 
      <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+     <?php }?>
 		 
      <?php //echo  $form->field($model, 'release_info')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'release_info')->textarea(['rows' => 6]); ?>
 	 		
@@ -72,7 +73,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 	   
 	   <?php /*echo $form->field($model, 'rate')->textInput(['maxlength' => 255]) */ ?>
 	 		
-	 <?php }?>		
+		
 
 		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		

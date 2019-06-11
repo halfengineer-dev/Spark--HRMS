@@ -15,19 +15,13 @@ use yii\widgets\Pjax;
 	<div class=" panel ">
 
 		<div class="platform-view panel-body">
-			<h3>
-			<?php echo Yii::t("app","Manage Users");?>
-			</h3>
-
-
-
-
-		</div>
+		<?=  \app\components\PageHeader::widget(["title" => "Manage Users"]); ?>
 	</div>
-<div id="success-message" class="alert alert-info "
-							style="display: none;">
-							<div class="flash-success alert-link">Team Updated</div>
-</div>
+	</div>
+	<div id="success-message" class="alert alert-info "
+		style="display: none;">
+		<div class="flash-success alert-link">Team Updated</div>
+	</div>
 
 	<div class=" panel ">
 		<div class="team-index"></div>
@@ -49,7 +43,6 @@ use yii\widgets\Pjax;
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isManager()
             ],
-
             'id',
             'full_name',
 

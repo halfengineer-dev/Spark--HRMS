@@ -159,7 +159,8 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('pms')) {
             $nav_left['pms'] = self::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', User::isUser(), [
                 self::addMenu(\Yii::t('app', 'Home'), '//pms', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'th-list', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'th-list', User::isManager()),
+                self::addMenu(\Yii::t('app', 'Projects'), '//pms/project/my-projects', 'th-list', User::isUser()&& !User::isManager()),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::isUser()),
                 self::addMenu(\Yii::t('app', 'Clients'), '//pms/client', 'user', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::isAdmin()),
