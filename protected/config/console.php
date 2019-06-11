@@ -129,4 +129,7 @@ $config['modules']['payroll'] = [
     'class' => 'app\modules\payroll\Module',
     'employeeModel' => 'app\modules\employee\models\profile'
 ];
+$config['modules']['helpdesk'] = [
+    'class' => 'app\modules\helpdesk\Module'
+];
 return $config;
