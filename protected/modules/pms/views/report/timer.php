@@ -17,17 +17,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
+	<div class=" panel ">
 
-			<div class="task-index">
-				<h3>
-			<?php echo Yii::t('app','Timers');?>
+		<div class="panel-body">
+			<h3>
+			<?php echo Yii::t('app','Timers')?>
+			
 			</h3>
-
-			</div>
-
 		</div>
+	</div>
+
 		<div class="panel panel-margin">
 			<div class="panel-body">
 

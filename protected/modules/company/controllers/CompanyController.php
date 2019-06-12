@@ -44,7 +44,7 @@ class CompanyController extends TController
 												'add',
 												'view',
 												'update',
-												//'delete',
+										        'clone', 
 												'ajax',
 												'mass'
 										],
@@ -162,6 +162,44 @@ class CompanyController extends TController
 
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Company();
+        $model->loadDefaultValues();
+        $model->state_id = Company::STATE_ACTIVE;
+        
+        
+        $model->id  = $old->id;
+        
+        $model->title  = $old->title;
+        
+        $model->legal_name  = $old->legal_name;
+        
+        $model->logo_file  = $old->logo_file;
+        
+        $model->address  = $old->address;
+        
+        $model->country  = $old->country;
+       
+        $model->type_id  = $old->type_id;
+      
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Company model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

@@ -23,7 +23,10 @@
  */
 namespace app\models;
 
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
 use Yii;
+use app\modules\pms\models\Timer;
 
 class UserStatus extends \app\components\TActiveRecord
 {
@@ -130,7 +133,6 @@ class UserStatus extends \app\components\TActiveRecord
                     'work_done',
                     'created_by_id',
                     'work_time',
-                   
                 ],
                 'required'
             ],
@@ -144,7 +146,7 @@ class UserStatus extends \app\components\TActiveRecord
             ],
             [
                 [
-                   
+
                     'work_done',
                     'work_pending',
                     'extra_work'
@@ -152,18 +154,18 @@ class UserStatus extends \app\components\TActiveRecord
                 'string'
             ],
             [
-                [ 
-                   
-                   
+                [
+
                     'state_id',
                     'type_id',
                     'created_by_id'
                 ],
                 'integer'
-            ],[
-               [
-                   'final_time'
-               ],
+            ],
+            [
+                [
+                    'final_time'
+                ],
                 'validateExtraWork'
             ],
             [
@@ -230,7 +232,7 @@ class UserStatus extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -265,7 +267,7 @@ class UserStatus extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -287,7 +289,7 @@ class UserStatus extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -307,7 +309,7 @@ class UserStatus extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->work_done = $faker->text;
             $model->work_pending = $faker->text;
@@ -328,79 +330,149 @@ class UserStatus extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->work_done = isset($item['work_done']) ? $item['work_done'] : $faker->text;
-            
+
             $model->work_pending = isset($item['work_pending']) ? $item['work_pending'] : $faker->text;
-            
+
             $model->work_time = isset($item['work_time']) ? $item['work_time'] : $faker->text(10);
-            
+
             $model->extra_work = isset($item['extra_work']) ? $item['extra_work'] : $faker->text;
-            
+
             $model->extra_time = isset($item['extra_time']) ? $item['extra_time'] : $faker->text(10);
-            
+
             $model->final_time = isset($item['final_time']) ? $item['final_time'] : $faker->text(10);
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->save();
         }
     }
+
     public function getMinutes($times)
     {
         return (strtotime($times) - strtotime('TODAY'));
     }
-    public function getWorkTimeString()
+
+    public function getWorkTime()
     {
         return gmdate("H:i:s", $this->work_time);
     }
-    public function getExtraTimeString()
+
+    public function getExtraTime()
     {
         return gmdate("H:i:s", $this->extra_time);
     }
-    public function getFinalTimeString()
+
+    public function getFinalTime()
     {
         return gmdate("H:i:s", $this->final_time);
     }
+
     public function validateExtraWork($attribute)
     {
-        //TODO:start here
+        // TODO:start here
         $max_time = strtotime("08:30:00") - strtotime("TODAY");
         $work_time = $this->work_time;
-   
-        
-      
-                
-                /*
-                 * if ($this->extra_time != null) {
-                 * $this->addError('extra_time', 'You have already completed your working hours. So, you cannot add extra time.');
-                 * }
-                 */
-                
-                if ($this->extra_work != null) {
-                    $this->addError('extra_work', 'You have already completed your working hours. So, you cannot add extra work.');
+
+        /*
+         * if ($this->extra_time != null) {
+         * $this->addError('extra_time', 'You have already completed your working hours. So, you cannot add extra time.');
+         * }
+         */
+
+        if ($this->extra_work != null) {
+            $this->addError('extra_work', 'You have already completed your working hours. So, you cannot add extra work.');
+        } else {
+
+            /*
+             * if ($this->final_time == 0) {
+             * $this->addError('final_time', 'Working hours ( Work Time + Extra Time ) should not be 0:00');
+             * }
+             */
+
+            if ($this->final_time > $max_time) {
+                $this->addError('final_time', ('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
+            } else {
+
+                if (($this->extra_time != null && $this->extra_time != 0) && $this->extra_work == null) {
+                    $this->addError('extra_work', 'Please mention extra work done for ' . $this->getMinutes($this->extra_time));
                 }
-             else {
-                
-                if ($this->final_time == 0) {
-                    $this->addError('final_time', 'Working hours ( Work Time + Extra Time ) should not be 0:00');
-                }
-                
-                if ($this->final_time > $max_time) {
-                    $this->addError('final_time', ('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
-                } else {
-                    
-                    if (($this->extra_time != null && $this->extra_time != 0) && $this->extra_work == null) {
-                        $this->addError('extra_work', 'Please mention extra work done for ' . $this->getTimeFromSeconds($this->extra_time));
-                    }
-                    
-                    if (($this->extra_time == null || $this->extra_time == 0) && $this->extra_work != null) {
-                        $this->addError('extra_time', 'Extra time cannot be 0:00 for extra work done');
-                    }
+
+                if (($this->extra_time == null || $this->extra_time == 0) && $this->extra_work != null) {
+                    $this->addError('extra_time', 'Extra time cannot be 0:00 for extra work done');
                 }
             }
+        }
+    }
+
+    public function getTasks()
+    {
+        $tasks = [];
+        $ids = [];
+        $projects = Project::find()->andWhere([
+            'client_id' => '1'
+        ]);
+        $projects->andWhere([
+            'in',
+            'state_id',
+            Project::STATE_DEV,
+            Project::STATE_MAINTANCE
+        ]);
+       
+        if ($projects->count() > 0 ) {
+            foreach ($projects->each() as $project) {
+                $ids[] = $project->id;
+            }
+        }
+      
+        $query = Task::find();
+        $query->andWhere([
+            'assign_to_id' => $this->created_by_id
+        ]);
+        $query->andWhere([
+            'in',
+            'project_id',
+            $ids
+        ]);
+        $query->andWhere([
+            'in',
+            'state_id',
+            Task::STATE_ASSIGNED,
+            Task::STATE_INPROGRESS
+        ]);
+   
+        $tasks = $query;
+        $html = '';
+        if ($tasks->count() > 0) {
+            $html .= '<h4> Tasks </h4>';
+            $html .= '<ul>';
+            foreach ($tasks->each() as $task) {
+                $end_date = strtotime($task->end_date);
+                $badge = "Running";
+                $badge = $task->getTimerStatus();
+                if ($task->hasAttribute('project_id')) {
+                    if ($end_date <= time()) {
+                        $html .= '<li>' . "&nbsp;<span class='label label-danger'> Delayed </span>" . $task->linkify() . ' [' . $task->type  . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    } else {
+                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title. ' ' . $badge . '</li>';
+                    }
+                    
+                } else {
+                    if ($end_date <= time()) {
+                        $html .= '<li>' . $task->linkify() . ' ' . $badge . "&nbsp;<span class='label label-danger'> Delayed </span>" . '</li>';
+                    } else {
+                        $html .= '<li>' . $task->linkify() . ' ' . $badge . '</li>';
+                    }
+                   
+                }
+            }
+            $html .= '</ul>';
+        }
+
+        return $html;
     }
 }
 

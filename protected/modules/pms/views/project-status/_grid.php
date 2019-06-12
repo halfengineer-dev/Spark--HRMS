@@ -35,7 +35,7 @@ use yii\widgets\Pjax;
             /* 'release_info:html',*/
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
-            'workTimeString',
+            'workTime',
             /* 'rate',*/
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,

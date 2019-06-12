@@ -41,7 +41,7 @@ echo \app\components\TDetailView::widget([
             'release_info:html',
             'work_done:html',
             'work_pending:html',
-            'workTimeString',
+            'workTime',
             'rate',
             [
                 'attribute' => 'state_id',
