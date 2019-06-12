@@ -6,12 +6,13 @@ use app\modules\emailreader\models\EmailAccount;
 use yii\base\Exception;
 use yii\console\Controller;
 use app\models\EmailQueue;
+use app\models\User;
+use app\modules\pms\models\ProjectStatus;
 
 class ProjectController extends Controller
 {
 
     const MAX_ATTEMPTS = 5;
-
 
     public function actionRead()
     {
@@ -55,12 +56,10 @@ class ProjectController extends Controller
         }
     }
 
-
-
     public function actionClear($truncate = false)
     {
         $query = Email::find();
-        
+
         foreach ($query->batch() as $models) {
             foreach ($models as $model) {
                 Email::log('Deleting :' . $model->id);
@@ -71,6 +70,33 @@ class ProjectController extends Controller
             Email::truncate();
         }
         return 0;
+    }
+
+    public function actionUpdateState()
+    {
+        $users = User::findActive();
+        foreach ($users->each() as $user) {
+            User::log("Updating user status " . $user);
+            try {
+                $query = ProjectStatus::find()->where([
+                    'state_id' => ProjectStatus::STATE_SUBMITTED,
+                    'created_by_id' => $user->id
+                ])
+                    ->orderBy('id asc')
+                    ->count();
+                if ($query >= 2) {
+                    ProjectStatus::updateAll([
+                        'state_id' => ProjectStatus::STATE_REJECTED
+                    ], [
+                        'state_id' => ProjectStatus::STATE_SUBMITTED,
+                        'created_by_id' => $user->id
+                    ]);
+                }
+            } catch (Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+            }
+        }
     }
 }
 

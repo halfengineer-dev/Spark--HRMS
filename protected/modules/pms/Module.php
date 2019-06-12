@@ -19,15 +19,16 @@ class Module extends TModule
 
     public $controllerNamespace = 'app\modules\pms\controllers';
 
-    
     public function init()
     {
         parent::init();
-        
-        PmsAsset::register(\Yii::$app->getView());
+        if (\Yii::$app instanceof \yii\web\Application) {
+
+            PmsAsset::register(\Yii::$app->getView());
+        }
         // custom initialization code goes here
     }
-    
+
     // public $defaultRoute = 'pms';
     public static function subNav()
     {
@@ -48,7 +49,7 @@ class Module extends TModule
     {
         return [
 
-            'pms/<id:\d+>/<title>' => 'pms/type/view',
+            'pms/<id:\d+>/<title>' => 'pms/type/view'
         ];
     }
 }

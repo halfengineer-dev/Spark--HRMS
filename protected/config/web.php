@@ -277,5 +277,8 @@ $config['modules']['contact'] = [
 $config['modules']['helpdesk'] = [
     'class' => 'app\modules\helpdesk\Module'
 ];
+$config['modules']['notification'] = [
+    'class' => 'app\modules\notification\Module'
+];
 
 return $config;

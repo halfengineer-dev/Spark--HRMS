@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 
 /**
  * This is the model class for table "tbl_pms_task".
@@ -42,7 +42,7 @@
  */
 namespace app\modules\pms\models;
 
-use Codeception\Lib\Notification;
+
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
@@ -52,6 +52,7 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
+use app\modules\notification\models\Notification;
 
 class Task extends \app\components\TActiveRecord
 {
@@ -512,17 +513,19 @@ class Task extends \app\components\TActiveRecord
             'task_id' => 'id'
         ]);
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
      */
     public function getActiveTimer()
     {
-        return Timer::find()->where( [
+        return Timer::find()->where([
             'task_id' => $this->id,
             'state_id' => Timer::STATE_START
         ])->one();
     }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -691,14 +694,12 @@ class Task extends \app\components\TActiveRecord
         }
         return parent::afterSave($insert, $changedAttributes);
     }
-    
-    
+
     public function getTimerStatus()
     {
         $timer = Timer::find()->where([
             'task_id' => $this->id,
             'state_id' => Timer::STATE_START
-            
         ])->one();
         if ($timer != null) {
             return "Running";
@@ -896,6 +897,7 @@ class Task extends \app\components\TActiveRecord
         ]);
         return $task;
     }
+
     public static function getMy()
     {
         $task = self::find()->Where([
@@ -908,6 +910,7 @@ class Task extends \app\components\TActiveRecord
         ]);
         return $task;
     }
+
     public static function completeTasks()
     {
         $projectid = Team::find()->select([
@@ -1066,10 +1069,9 @@ class Task extends \app\components\TActiveRecord
     {
         return gmdate("H:i:s", $time);
     }
-    
+
     public function isDelayed()
     {
-       
         $start_date = $this->start_date;
         $end_date = $this->end_date;
         $begin = strtotime($start_date);
@@ -1077,7 +1079,7 @@ class Task extends \app\components\TActiveRecord
         $end = strtotime($end_date);
         if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW)
             return true;
-            
-            return false;
+
+        return false;
     }
 }

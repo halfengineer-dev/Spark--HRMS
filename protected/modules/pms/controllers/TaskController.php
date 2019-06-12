@@ -55,6 +55,7 @@ class TaskController extends TController
                             'update',
                             'clone', 
                             'mass',
+                            'fix-underreview'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -180,8 +181,9 @@ class TaskController extends TController
      * @return mixed
      */
     public function actionUpdate($id)
-    {
+    {        
         $model = $this->findModel($id);
+       
         $model->estimated_time = $model->convert_seconds($model->estimated_time);
 
         $post = \yii::$app->request->post();
@@ -190,12 +192,32 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
+            $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime("TODAY");
             $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
+        ]);
+    }
+    
+    public function actionFixUnderreview($id)
+    {
+        $models = Task::find()->where([
+            'project_id' => $id,
+            'state_id' => Task::STATE_UNDERREVIEW
+        ]);
+        if (!empty($models)) {
+            foreach ($models->each() as $model) {
+                $model->state_id = Task::STATE_FIXED;
+                $model->update('state_id');
+            }
+            Yii::$app->session->setFlash('success', 'All underreview task move to state fix');
+        }
+        $this->redirect([
+            '/pms/project/view',
+            'id' => $id
         ]);
     }
 
@@ -214,7 +236,7 @@ class TaskController extends TController
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_ASSIGNED;
 
-        $model->id = $old->id;
+       // $model->id = $old->id;
 
         $model->title = $old->title;
 
@@ -232,7 +254,7 @@ class TaskController extends TController
 
         $model->duplicate_id = $old->duplicate_id;
 
-        $model->conclusion = $old->conclusion;
+       // $model->conclusion = $old->conclusion;
 
         $model->priority_id = $old->priority_id;
 

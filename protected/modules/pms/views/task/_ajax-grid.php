@@ -1,7 +1,9 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use app\modules\pms\models\Task;
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -16,7 +18,11 @@ use yii\widgets\Pjax;
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 ?>
+<ul class="pull-right btn-group warning nav navbar-nav">
+	<li> <?php if (User::isManager()) echo Html::a('Close Underreview',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check pull-right']);?>
+					</li>
 
+</ul>
 
 
 <?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
@@ -77,6 +83,13 @@ if (! empty($menu))
                 'attribute' => 'actual_time',
                 'value' => function ($data) {
                     return Task::convert_seconds($data->actual_time);
+                }
+            ],
+            'end_date:date',
+            [
+                'header' => '<a>Timer Status</a>',
+                'value' => function ($data) {
+                    return ($data->getTimerStatus() != null) ? $data->getTimerStatus() : "";
                 }
             ],
 

@@ -1971,3 +1971,10 @@ body,
     background-color: #f2dede;
     color: #a94442;
 }
+.btn-group.navbar-nav li a {
+    background: #1fae66 none repeat scroll 0 0;
+    color: #fff;
+    font-size: 13px;
+    margin-right: 3px;
+    padding: 2px 10px;
+}
