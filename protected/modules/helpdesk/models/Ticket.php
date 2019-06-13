@@ -51,18 +51,30 @@ class Ticket extends \app\components\TActiveRecord
         return ArrayHelper::Map ( TicketType::findActive ()->all (), 'id', 'title' );
     }
 
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
+    const STATE_NEW = 0;
+    
+    const STATE_ASSIGNED = 1;
+    
+    const STATE_INPROGRESS = 2;
+    
+    const STATE_UNDERREVIEW = 3;
+    
+    const STATE_HOLD = 4;
+    
+    const STATE_FIXED = 5;
+    
+    const STATE_REJECTED = 6;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_NEW => "New",
+            self::STATE_ASSIGNED => "Assigned",
+            self::STATE_INPROGRESS => "InProgress",
+            self::STATE_UNDERREVIEW => "UnderReview",
+            self::STATE_HOLD => "Hold",
+            self::STATE_FIXED => "Fixed",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
@@ -75,9 +87,13 @@ class Ticket extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_NEW => "default",
+            self::STATE_ASSIGNED => "info",
+            self::STATE_INPROGRESS => "primary",
+            self::STATE_UNDERREVIEW => "success",
+            self::STATE_HOLD => "warning",
+            self::STATE_FIXED => "success",
+            self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -87,18 +103,23 @@ class Ticket extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_NEW => "New",
+            self::STATE_ASSIGNED => "Assigned",
+            self::STATE_INPROGRESS => "In-Progress",
+            self::STATE_UNDERREVIEW => "In-Review",
+            self::STATE_HOLD => "Hold",
+            self::STATE_FIXED => "Fixed",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
     public static function getPriorityOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Medium",
+            "Low",
+            "High",
+            "Critical"
         ];
     }
 
@@ -522,4 +543,10 @@ class Ticket extends \app\components\TActiveRecord
             }
         }
     }
+    
+    public static function convert_seconds($time)
+    {
+        return gmdate("H:i:s", $time);
+    }
+    
 }

@@ -8,6 +8,7 @@ use app\models\User;
 
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use app\modules\helpdesk\models\Ticket;
 /**
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
@@ -47,11 +48,30 @@ use yii\widgets\Pjax;
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
             /* 'conclusion',*/
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                return $data->getPriority();
+                }
+                ],
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
-            'estimated_time:datetime',
-            'actual_time:datetime',
+            [
+                'attribute' => 'estimated_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return Ticket::convert_seconds($data->estimated_time);
+                }
+                ],
+                [
+                    'attribute' => 'actual_time',
+                    'format' => 'raw',
+                    'value' => function ($data) {
+                    return Ticket::convert_seconds($data->actual_time);
+                    }
+                    ],
             /* 'created_on:datetime',*/
             /* [
 				'attribute' => 'assign_to_id',

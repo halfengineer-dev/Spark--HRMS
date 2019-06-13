@@ -2,6 +2,7 @@
 
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\helpdesk\models\Ticket;
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Ticket */
 
@@ -47,11 +48,21 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
             'conclusion',
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'value' => $model->getPriority('priority_id')
+            ],
             'start_date:datetime',
             'end_date:datetime',
-            'estimated_time:datetime',
-            'actual_time:datetime',
+            [
+                'attribute' => 'estimated_time',
+                'value' => Ticket::convert_seconds($model->estimated_time)
+            ],
+            [
+                'attribute' => 'actual_time',
+                'value' => ($model->actual_time != 0) ? Ticket::convert_seconds($model->actual_time) : ""
+            ],
             'created_on:datetime',
             [
 			'attribute' => 'assign_to_id',

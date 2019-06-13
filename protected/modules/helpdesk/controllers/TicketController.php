@@ -52,7 +52,8 @@ class TicketController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'reassign'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -95,6 +96,15 @@ class TicketController extends TController
         ]);
     }
 
+    public function actionReassign($id)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems();
+        return $this->render('reassign', [
+            'model' => $model
+        ]);
+    }
+    
     /**
      * Displays a single Ticket model.
      *
@@ -120,7 +130,7 @@ class TicketController extends TController
     {
         $model = new Ticket();
         $model->loadDefaultValues();
-        $model->state_id = Ticket::STATE_ACTIVE;
+        $model->state_id = Ticket::STATE_ASSIGNED;
 
         /*
          * if (is_numeric($id)) {
@@ -192,7 +202,7 @@ class TicketController extends TController
 
         $model = new Ticket();
         $model->loadDefaultValues();
-        $model->state_id = Ticket::STATE_ACTIVE;
+        $model->state_id = Ticket::STATE_ASSIGNED;
 
         $model->id = $old->id;
 
@@ -386,6 +396,12 @@ class TicketController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['reassign'] = [
+                            'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                            'title' => Yii::t('app', 'Reassign'),
+                            'url' => $model->getUrl('reassign')
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['delete'] = [

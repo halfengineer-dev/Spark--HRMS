@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\time\TimePicker;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Ticket */
@@ -85,11 +86,22 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'estimated_time')->textInput() ?>
+		 <?php echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+    'options' => [
+        'placeholder' => 'Enter estimated time...'
+    ],
+    'pluginOptions' => [
+        'format' => 'HH:ii',
+        'autoclose' => true,
+        'showMeridian' => false,
+        'defaultTime' => '00:30'
+    ]
+]);
+		 ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'actual_time')->textInput() ?>
+		 <?php //echo $form->field($model, 'actual_time')->textInput() ?>
 	 		
 
 
