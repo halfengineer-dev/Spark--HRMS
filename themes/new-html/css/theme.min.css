@@ -7808,3 +7808,39 @@ ul{
 .pt-0{
 	padding-top:0;
 }
+
+
+/*features*/
+.menu-icon.revse.feature-icons {
+    float: right !important;
+}
+.menu-text.proper {
+    margin-left: 0px !important;
+}
+.menu-icon.revse.feature-icons {
+    margin-bottom: 70px !important;
+}
+.menu-text.proper {
+
+    text-align: right !important;
+
+}
+.content-list.content-blog-small.clearfix.mt {
+
+    margin-top: 15px;
+
+}
+.content-list.content-blog-small.clearfix {
+
+    margin-top: 20px;
+
+}
+.content-blog-small .revse{
+	margin-left:22px !important;
+}
+.font-size-18 {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #474444 !important;
+}
+/*featues*/
