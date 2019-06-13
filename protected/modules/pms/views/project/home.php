@@ -33,33 +33,8 @@ use yii\widgets\Pjax;
 		</div>
 		
 		<div class="col-sm-6">
-			<div class="row">
-				<div class="col-md-12">
-					<label>Progress (<?php echo $model->progress_id; ?>)</label>
-                	 <?php
-                echo ProgressBar::widget([
-                    'clientOptions' => [
-                        'value' => $model->progress_id + 1
-                    ]
-                ]);
-                ?>
-    			</div>
-			</div>
-			<br>
-			<div class="row">
-				<div class="col-md-12">
-					<label>Performance (<?php echo $model->progress_id; ?>)</label>
-                	 <?php
-
-                echo ProgressBar::widget([
-                    'clientOptions' => [
-                        'value' => $model->progress_id + 1
-                    ]
-                ]);
-                ?>
-    			</div>
-			</div>
-		</div>
+			
+		<div class="row">
 		<div class="col-md-12">
 		
 		<?php
@@ -118,7 +93,32 @@ echo TDashBox::widget([
 		</div>
 
 	</div>
+<div class="row">
+				<div class="col-md-12">
+					<label>Progress (<?php echo $model->progress_id; ?>)</label>
+                	 <?php
+                echo ProgressBar::widget([
+                    'clientOptions' => [
+                        'value' => $model->progress_id + 1
+                    ]
+                ]);
+                ?>
+    			</div>
+			</div>
+			<br>
+			<div class="row">
+				<div class="col-md-12">
+					<label>Performance (<?php echo $model->progress_id; ?>)</label>
+                	 <?php
 
+                echo ProgressBar::widget([
+                    'clientOptions' => [
+                        'value' => $model->progress_id + 1
+                    ]
+                ]);
+                ?>
+    			</div>
+			</div>
 	</div>
 	
 	<div class="panel">

@@ -1,11 +1,8 @@
-
 body {
 	
 	font-size: 12px !important;
 
 }
-
-
 
 .m-t-10 {
 	margin-top: 10px;
@@ -1486,6 +1483,7 @@ a {
 	border-radius: 5px 5px 0 0;
 	color: white;
 	position: relative;
+	height: 31px;
 	top: 1px;
 }
 
@@ -1493,13 +1491,14 @@ a {
 	color: #333;
 }
 
-.ui-tabs .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor, .ui-tabs .ui-tabs-nav li.ui-state-disabled .ui-tabs-anchor,
-	.ui-tabs .ui-tabs-nav li.ui-tabs-loading .ui-tabs-anchor {
+.ui-tabs .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor, .ui-tabs .ui-tabs-nav li.ui-state-disabled .ui-tabs-anchor, .ui-tabs .ui-tabs-nav li.ui-tabs-loading .ui-tabs-anchor {
 	background-color: #fff;
 	color: black;
 	border-bottom: 0px;
 	position: relative;
-	top: 1px;
+	top: 0;
+	height:29px;
+	max-height: 29px;
 }
 
 .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active

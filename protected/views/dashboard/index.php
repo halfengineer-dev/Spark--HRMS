@@ -136,6 +136,7 @@ echo TBaseDashBox::widget([
                  'searchModel' => $searchModelProject
                 ])
             ]
+            
         
         ]
     ]);
