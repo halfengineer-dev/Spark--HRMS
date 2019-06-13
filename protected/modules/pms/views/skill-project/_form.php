@@ -28,7 +28,7 @@ echo $form->errorSummary($model);
 
 
 
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '',"disabled" => "disabled"]) ?>
 	 		
 
 

@@ -83,20 +83,22 @@ class Project extends ProjectModel
      */
     public function search($params)
     {
+       
         $query = ProjectModel::find()->alias('t')
             ->joinWith('createdBy as u')
             ->joinWith('type as ty')
             ->joinWith('company as c')
             ->joinWith('manager as m');
 
-        if (! User::isAdmin()) {
+        if (! User::isAdmin() && !User::isManager()) {
             $query->andWhere([
                 'in',
                 't.id',
                 Team::myProjects()
             ]);
+            
         }
-
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [

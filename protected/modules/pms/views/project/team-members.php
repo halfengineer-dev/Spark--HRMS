@@ -1,5 +1,6 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use app\modules\pms\models\Team;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -27,7 +28,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				<ul class="pull-right btn-group warning nav navbar-nav">
 					<li> <?php echo Html::a('Manage Users',Url::toRoute(['project/assign','id' => $model->id]),['class'=>'glyphicon glyphicon-plus'])?>
 					</li>
-					<li><?php echo Html::a('Delete Users',Url::toRoute(['project/delete','id' => $model->id]),['class'=>'glyphicon glyphicon-trash'])?>
+					<li><?php echo Html::a('Delete Users',Url::toRoute(['project/delete-user','id' => $model->id]),['class'=>'glyphicon glyphicon-trash'])?>
 					</li>
 				</ul>
 
@@ -60,7 +61,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'attribute' => 'work_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return ($data->getWorkTime() != null)? gmdate("H:i:s",$data->getWorkTime()):"";
+                    return ($data->getWorkTime() != null) ? gmdate("H:i:s", $data->getWorkTime()) : "";
                 }
             ],
             [
@@ -68,7 +69,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'header' => '<a>Average Hourly Rate</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getAvgRate();
+                    return $data->getAvgRate();
                 }
             ],
             [
@@ -76,7 +77,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'header' => '<a>Rate</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTotalRate();
+                    return $data->getTotalRate();
                 }
             ],
             [
@@ -92,18 +93,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',
                 'template' => '{delete}',
+                'visible' => User::isManager(),
                 'buttons' => [
                     'delete' => function ($url, $model, $key) {
-
-                        return Html::a("<span class='fa fa-trash-o' title='Delete'></span> ", [
-                            'project/assign',
-                            'id' => $model->project_id,
-                            'action' => 'remove',
-                            'user' =>$model->user_id
-                                
-                        ], [
-                            'class' => 'btn btn-danger'
-                        ]);
+                        if ($model->getWorkTime() == null) {
+                            return Html::a("<span class='fa fa-trash-o' title='Delete'></span> ", [
+                                'project/assign',
+                                'id' => $model->project_id,
+                                'action' => 'remove',
+                                'user' => $model->user_id
+                            ], [
+                                'class' => 'btn btn-danger'
+                            ]);
+                        }
                     }
                 ]
             ]

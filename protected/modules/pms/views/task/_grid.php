@@ -75,7 +75,13 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
-
+//             [
+//                 'attribute' => '<a>Assigned By<a>',
+//                 'format' => 'raw',
+//                 'value' => function ($data) {
+//                 return $data->getRelatedDataLink('created_by_id');
+//                 }
+//                 ],
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',

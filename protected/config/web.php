@@ -157,9 +157,6 @@ if (YII_ENV == 'dev') {
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
     ];
-    $config['components']['errorHandler'] = [
-        'errorAction' => 'logger/log/custom-error'
-    ];
     
 } else {
     $config['components']['errorHandler'] = [
@@ -277,7 +274,8 @@ $config['modules']['payroll'] = [
 $config['modules']['contact'] = [
     'class' => 'app\modules\contact\Module'
 ];
-$config['modules']['logger'] = [
-    'class' => 'app\modules\logger\Module'
+$config['modules']['helpdesk'] = [
+    'class' => 'app\modules\helpdesk\Module'
 ];
+
 return $config;

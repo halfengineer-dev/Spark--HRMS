@@ -36,13 +36,8 @@ echo TGridView::widget([
             /* 'release_info:html',*/
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
-            
-            [
-                'attribute' => 'work_time',
-                'value' => function ($data) {
-                return $data->convert_seconds('work_time');
-                }
-                ],
+            'workTimeString',
+      
             /* 'rate',*/
             [
                 'attribute' => 'state_id',
