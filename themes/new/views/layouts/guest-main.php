@@ -207,14 +207,14 @@ AppAsset::register($this);
         </div>
 		<!--body wrapper end-->
 
-		<!-- Footer Start -->
+			<!-- Footer Start -->
 		<footer class="footer-2" id="footer">
 			<div class="container">
 				<div class="row">
 					<div class=" col-sm-4 single-footer-widget">
 						<div class="single-footer-widget col-sm-10">
 							<div class="logo">
-								<a href="<?= Url::home();?>" class=""> ProMIS.<span>ONE</span>
+								<a href="/promis-one-1066/" class=""> ProMIS.<span>ONE</span>
 
 								</a>
 							</div>
@@ -256,11 +256,9 @@ AppAsset::register($this);
 									<li><a href="#">
 											<div class="row">
 												<div class="col-md-3">
-													<div class="post-img">
+													<div class="post-img-1">
 														<img
-															src="<?php
-            echo $this->theme->getUrl('img/log.jpg');
-            ?>">
+															src="<?php echo $this->theme->getUrl('img/log.jpg')?>">
 													</div>
 												</div>
 												<div class="col-md-9">
@@ -275,9 +273,7 @@ AppAsset::register($this);
 												<div class="col-md-3">
 													<div class="post-img-1">
 														<img
-															src="<?php
-            echo $this->theme->getUrl('img/log.jpg');
-            ?>">
+															src="<?php echo $this->theme->getUrl('img/log.jpg')?>">
 													</div>
 												</div>
 												<div class="col-md-9">
@@ -322,7 +318,7 @@ AppAsset::register($this);
 										</ul>
 											</div>
 											
-											<p class="para-copyright text-center">&copy;2015 <a  class="para-sub" href="#"> jiWeb Technologies</a>
+											<p class="para-copyright text-center">&copy;2015 <a href="#"> jiWeb Technologies</a>
 										LLP. All Rights Reserved</p>
 										
 										<!--/ End Copyright -->
@@ -346,6 +342,7 @@ AppAsset::register($this);
 	<a id="back-top" href="#" data-action="backtop"
 		class="vd_back-top visible"> <i class="fa  fa-angle-up"> </i>
 	</a>
+
 
 	<!--
 <a class="back-top" href="#" id="back-top"> <i class="icon-chevron-up icon-white"> </i> </a> -->
