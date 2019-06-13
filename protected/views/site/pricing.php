@@ -47,7 +47,7 @@ use yii\helpers\Url;
 								<div class="sh-pricing-content">
 
 									<div class="sh-pricing-icon">
-										<i class="ti-wallet"></i>
+										<i class="fa fa-money"></i>
 									</div>
 
 									<div class="sh-pricing-content-item">
@@ -115,7 +115,7 @@ use yii\helpers\Url;
 								<div class="sh-pricing-content">
 
 									<div class="sh-pricing-icon">
-										<i class="fa fa-wallet"></i>
+										<i class="fa fa-money"></i>
 									</div>
 
 									<div class="sh-pricing-content-item">
@@ -184,7 +184,7 @@ use yii\helpers\Url;
 								<div class="sh-pricing-content">
 
 									<div class="sh-pricing-icon">
-										<i class="fa fa-wallet"></i>
+										<i class="fa fa-money "></i>
 									</div>
 
 									<div class="sh-pricing-content-item">
@@ -251,7 +251,7 @@ use yii\helpers\Url;
 								<div class="sh-pricing-content">
 
 									<div class="sh-pricing-icon">
-										<i class="fa fa-wallet"></i>
+										<i class="fa fa-money"></i>
 									</div>
 
 									<div class="sh-pricing-content-item">
