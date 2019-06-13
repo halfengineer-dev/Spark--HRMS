@@ -79,37 +79,32 @@ if ($model->conclusion != null) {
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
-                'value' => $model->platform
+                'value' => $model->getRelatedDataLink('platform_id')
             ],
-            'test_request_id',
-            'duplicate_id',
-            // 'conclusion',
+            'start_date:date',
+            'end_date:date',
+            'EstimatedTime',
+            'ActualTime',
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
                 'value' => $model->getPriority('priority_id')
-            ],
-            'start_date:date',
-            'end_date:date',
-            [
-                'attribute' => 'estimated_time',
-                'value' => Task::convert_seconds($model->estimated_time)
-            ],
-            [
-                'attribute' => 'actual_time',
-                'value' => ($model->actual_time != 0) ? Task::convert_seconds($model->actual_time) : ""
-            ],
-            'created_on:datetime',
+            ], 
             [
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('assign_to_id')
             ],
+            'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id')
-            ]
+            ],
+            'test_request_id',
+            'duplicate_id',
+            // 'conclusion',
+           
         ]
     ])?>
 </div>

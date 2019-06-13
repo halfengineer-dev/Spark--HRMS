@@ -82,6 +82,8 @@ class Project extends \app\components\TActiveRecord
     const STATE_FAILED = 6;
 
     const STATE_ARCHIVED = 7;
+    
+    const IS_ARCHIVED = 1;
 
     public function __toString()
     {

@@ -23,27 +23,32 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
+		<div class="row">
+		<div class="col-md-6">
+		<?php echo $model->content;?>
+		</div>
+		<div  class="col-md-6">
+		 <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'client-status-detail-view',
         'model' => $model,
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-          //  'date:date',
+           'date:date',
             [
 			'attribute' => 'project_id',
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('project_id'),
 			],
-            /*'content:html',*/
+           
             /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),], */
-            [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			],
+//             [
+// 			'attribute' => 'type_id',
+// 			'value' => $model->getType(),
+// 			],
             'created_on:datetime',
             [
 			'attribute' => 'created_by_id',
@@ -53,7 +58,10 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 
-
+		
+		</div>
+		</div>
+   
 <?php  echo $model->content;?>
 
 

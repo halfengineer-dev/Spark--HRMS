@@ -31,6 +31,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Html;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -73,7 +74,8 @@ class ProjectController extends TController
                             'delete-user',
                             'clone',
                             'close-all',
-                            'mark-fixed'
+                            'mark-fixed',
+                            'message'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -450,6 +452,47 @@ class ProjectController extends TController
             'dataProvider' => $dataProvider,
             'searchModel' => $searchModel
         ]);
+    }
+    
+    public function actionMessage($id = null)
+    {
+        $model = $this->findModel($id);
+        $project_title = Html::encode($model->title);
+        $model->title = null;
+        $model->description = null;
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if (isset($post['Project'])) {
+           
+            if ($post['Project']['title'] == null) {
+                    $model->addError('title', 'Subject cannot be blank');
+                }
+                if ($post['Project']['description'] == null) {
+                    $model->addError('description', 'Message cannot be blank');
+                }
+                if ($post['Project']['title'] != null && $post['Project']['description'] != null) {
+                    $model->description = $post['Project']['description'];
+                    $model->title = $post['Project']['title'];
+                  
+                    $view= 'projectMeeting.php';
+                    $subject = $id . '-' . $project_title . ': ' . $post['Project']['title'];
+                   
+                    $model->sendMailToTeam($subject, $content,$model, $view);
+                    Yii::$app->session->setFlash('success', 'Your Message has been sent!');
+                    $this->redirect(array(
+                        'view',
+                        'id' => $id
+                    ));
+                }
+            }
+            
+            return $this->render('message',[
+                'model' => $model
+            ]);
     }
 
     public function actionDeleteUser($id)

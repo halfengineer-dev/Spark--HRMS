@@ -135,7 +135,7 @@ class TaskController extends TController
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_ASSIGNED;
         $model->start_date = date('Y-m-d H:i:s');
-        $model->end_date = date('Y-m-d', strtotime("+1 day"));
+        $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = 1;
         $model->project_id = 5;
@@ -162,7 +162,7 @@ class TaskController extends TController
 
         if ($model->load($post)) {
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
-
+            $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
             $model->save();
 
             return $this->redirect($model->getUrl());
@@ -184,15 +184,17 @@ class TaskController extends TController
     {        
         $model = $this->findModel($id);
        
-        $model->estimated_time = $model->convert_seconds($model->estimated_time);
+        $model->estimated_time = $model->getEstimatedTime();
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post)) {
-            $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime("TODAY");
+        if ($model->load($post)) {  
+            $model->start_date = date('Y-m-d H:i:s', strtotime($model->start_date));
+            $model->end_date = date('Y-m-d H:i:s', strtotime($model->end_date));
+            $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
             $model->save();
             return $this->redirect($model->getUrl());
         }
@@ -444,14 +446,18 @@ class TaskController extends TController
 
     public function actionConclusion($id)
     {
+       
         $model = $this->findModel($id);
+        $model->scenario = "conclusion";
         $model->loadDefaultValues();
+        $model->actual_time = $model->getActualTime();
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
+            $model->actual_time = strtotime($post['Task']['actual_time'])- strtotime("TODAY");
             if ($model->save()) {
                 return $this->redirect([
                     'view',

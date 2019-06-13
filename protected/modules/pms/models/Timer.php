@@ -467,7 +467,7 @@ class Timer extends \app\components\TActiveRecord
         return $work_time;
     }
 
-    public function convert_seconds()
+    public function getWorkTime()
     {
         return gmdate("H:i:s", $this->work_time);
     }

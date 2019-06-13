@@ -19,6 +19,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Milestone;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -38,7 +39,8 @@ class InvoiceController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -53,13 +55,12 @@ class InvoiceController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass',
                             'export-pdf'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [
@@ -125,13 +126,19 @@ class InvoiceController extends TController
         $model->state_id = Invoice::STATE_DRAFT;
         
         if (is_numeric($id)) {
-            $user = Project::findOne($id);
-            if ($user == null) {
+            $project = Project::findOne($id);
+            if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             
             $model->project_id = $id;
+            $ctype = Milestone::find()->where([
+                'project_id' => $id
+            ])->one();
+             
         }
+        if ($ctype != null)
+            $model->currency_type = $ctype->currency_type;
         
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -144,7 +151,13 @@ class InvoiceController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        if ($model->project_id != null) {
+            if ($model->project->is_archived == Project::IS_ARCHIVED || $model->project->state_id == Project::STATE_HOLD) {
+                $model->addError('project_id', "Project is in " . $model->project->getState() . " State");
+            }
+        }
         if ($model->load($post) && $model->save()) {
+            
             $sub = 'New Invoice';
             $content = 'A New Invoice has been created';
             $model->project->sendMailToTeam($sub, $content);

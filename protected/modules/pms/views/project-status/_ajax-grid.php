@@ -36,7 +36,7 @@ echo TGridView::widget([
             /* 'release_info:html',*/
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
-            'workTimeString',
+            'workTime',
       
             /* 'rate',*/
             [

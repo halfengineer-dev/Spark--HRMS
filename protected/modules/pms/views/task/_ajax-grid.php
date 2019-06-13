@@ -19,7 +19,7 @@ if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 ?>
 <ul class="pull-right btn-group warning nav navbar-nav">
-	<li> <?php if (User::isManager()) echo Html::a('Close Underreview',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check pull-right']);?>
+	<li> <?php if (User::isManager()) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check pull-right']);?>
 					</li>
 
 </ul>
@@ -71,20 +71,8 @@ if (! empty($menu))
                     return $data->getPriority();
                 }
             ],
-
-            [
-                'attribute' => 'estimated_time',
-                'value' => function ($data) {
-
-                    return Task::convert_seconds($data->estimated_time);
-                }
-            ],
-            [
-                'attribute' => 'actual_time',
-                'value' => function ($data) {
-                    return Task::convert_seconds($data->actual_time);
-                }
-            ],
+            'EstimatedTime',
+            'ActualTime',
             'end_date:date',
             [
                 'header' => '<a>Timer Status</a>',
