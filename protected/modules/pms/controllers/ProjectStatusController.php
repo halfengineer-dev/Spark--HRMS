@@ -66,21 +66,6 @@ class ProjectStatusController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'update',
-                            'clone',
-                            'ajax',
-                            'mass',
-                            'rejected'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
-                    ],
-                    [
-                        'actions' => [
-                            'index',
-                            'add',
                             'view',
                             'update',
                             'clone',
@@ -135,9 +120,7 @@ class ProjectStatusController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
-//           if (\Yii::$app->user->id != $model->created_by_id && ! User::isManager())
-//                 throw new HttpException(403, Yii::t('app', 'This doucment is private.You can not view it.'));
-        
+     
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
