@@ -120,7 +120,7 @@ class ProjectStatusController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
-     
+
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -209,13 +209,16 @@ class ProjectStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        $model->work_time = $model->getWorkTime();
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            $model->work_time = strtotime($post['ProjectStatus']['work_time']) - strtotime("Today");
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);

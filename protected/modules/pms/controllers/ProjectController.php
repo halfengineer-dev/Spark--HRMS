@@ -477,10 +477,12 @@ class ProjectController extends TController
                 if ($post['Project']['title'] != null && $post['Project']['description'] != null) {
                     $model->description = $post['Project']['description'];
                     $model->title = $post['Project']['title'];
-                  
+                   // $view = \yii::$app->view->renderFile('@app/modules/pms/template/projectMeeting.php', [
+                //        'model' => $this
+                //    ]);
                     $view= 'projectMeeting.php';
                     $subject = $id . '-' . $project_title . ': ' . $post['Project']['title'];
-                   
+                    $content = $id . '-' . $project_title . ': ' . $post['Project']['title'];
                     $model->sendMailToTeam($subject, $content,$model, $view);
                     Yii::$app->session->setFlash('success', 'Your Message has been sent!');
                     $this->redirect(array(

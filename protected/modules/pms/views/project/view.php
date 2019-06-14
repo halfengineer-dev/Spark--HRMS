@@ -73,7 +73,7 @@ $this->context->addPanel('Milestones', 'milestones', 'Milestone', $model, null, 
 $this->context->addPanel('Platforms', 'projectPlatforms', 'ProjectPlatform', $model, null, true);
 
 
-$this->context->addPanel('Statuses', 'projectStatuses', 'ProjectStatus', $model, null, true);
+$this->context->addPanel('Status', 'projectStatuses', 'ProjectStatus', $model, null, true);
 $this->context->addPanelPage('ReleaseSheets('.$model->getLastReleases().')',$model, '_release');
 if(User::isManager()){
     $this->context->addPanel('Skills', 'skillProjects', 'SkillProject', $model, null, true);
