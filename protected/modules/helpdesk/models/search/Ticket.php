@@ -75,7 +75,11 @@ class Ticket extends TicketModel
      */
     public function search($params, $user_id = null)
     {
-        $query = TicketModel::find();
+        $query = TicketModel::find()->where([
+             '!=', 
+             'state_id',
+              Ticket::STATE_FIXED 
+           ]);
 
         if ($user_id != null) {
             $query->andWhere([

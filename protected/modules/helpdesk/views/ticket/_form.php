@@ -101,7 +101,19 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php //echo $form->field($model, 'actual_time')->textInput() ?>
+		
+		 <?php echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
+    'options' => [
+        'placeholder' => 'Enter actual time...'
+    ],
+    'pluginOptions' => [
+        'format' => 'HH:ii',
+        'autoclose' => true,
+        'showMeridian' => false,
+      //  'defaultTime' => '00:30'
+    ]
+]);
+		 ?>
 	 		
 
 

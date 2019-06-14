@@ -218,6 +218,15 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
             ]);
         }
+        if (yii::$app->hasModule('helpdesk')) {
+            $nav_left['helpdesk'] = self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::isAdmin(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isAdmin()),
+            ]);
+        }
         if (yii::$app->hasModule('attendance'))
             $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
         if (yii::$app->hasModule('review'))

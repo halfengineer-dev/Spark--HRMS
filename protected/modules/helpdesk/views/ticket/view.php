@@ -53,6 +53,11 @@ $this->params['breadcrumbs'][] = (string)$model;
                 'format' => 'raw',
                 'value' => $model->getPriority('priority_id')
             ],
+            [
+                'attribute' => 'assign_to_id',
+                'format'=>'raw',
+                'value' => $model->getRelatedDataLink('assign_to_id'),
+            ],
             'start_date:datetime',
             'end_date:datetime',
             [
@@ -63,12 +68,7 @@ $this->params['breadcrumbs'][] = (string)$model;
                 'attribute' => 'actual_time',
                 'value' => ($model->actual_time != 0) ? Ticket::convert_seconds($model->actual_time) : ""
             ],
-            'created_on:datetime',
-            [
-			'attribute' => 'assign_to_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('assign_to_id'),
-			],
+            'created_on:datetime',  
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',

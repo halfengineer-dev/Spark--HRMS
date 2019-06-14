@@ -29,9 +29,11 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\models\EmailQueue;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use yii\data\ActiveDataProvider;
 
 class Ticket extends \app\components\TActiveRecord
 {
@@ -192,8 +194,8 @@ class Ticket extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'priority_id',
-                    'estimated_time',
-                    'actual_time',
+                  //  'estimated_time',
+                   // 'actual_time',
                     'assign_to_id',
                     'created_by_id'
                 ],
@@ -203,7 +205,9 @@ class Ticket extends \app\components\TActiveRecord
                 [
                     'start_date',
                     'end_date',
-                    'created_on'
+                    'created_on',
+                    'estimated_time',
+                    'actual_time',
                 ],
                 'safe'
             ],
@@ -408,7 +412,26 @@ class Ticket extends \app\components\TActiveRecord
 
         return true;
     }
-
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+            $sub = 'New Ticket Created';
+            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+                'model' => $this
+            ]);
+            $email = User::find()->where([
+                'id' => $this->created_by_id
+            ])->one();
+            $to_mail = $email->email;
+            EmailQueue::add([
+                'to' => $to_mail,
+                'subject' => $sub,
+                'html' => $message,
+                'model' => $this
+            ], true);
+            $this->processFeed($insert, $changedAttributes);
+    }
+    
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -548,5 +571,22 @@ class Ticket extends \app\components\TActiveRecord
     {
         return gmdate("H:i:s", $time);
     }
+
     
+    public static function getTicket()
+    {
+        $ticket = self::find()->where([
+            'state_id' => Ticket::STATE_FIXED
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $ticket,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
 }
