@@ -43,11 +43,7 @@ use app\modules\pms\models\search\SkillProject;
              'format' => 'raw',
              'value' => $model->getRelatedDataLink('client_id')
              ],
-            [
-                'attribute' => 'client_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('client_id')
-            ],
+          
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',

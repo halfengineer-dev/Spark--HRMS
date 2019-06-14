@@ -68,7 +68,9 @@ if(User::isManager()){
 if(User::isManager()){
     $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model, null, true);
 }
-$this->context->addPanel('Milestones', 'milestones', 'Milestone', $model, null, true);
+if(User::isManager()){
+    $this->context->addPanel('Milestones', 'milestones', 'Milestone', $model, null, true);
+}
 $this->context->addPanel('Platforms', 'projectPlatforms', 'ProjectPlatform', $model, null, true);
 
 
