@@ -1023,12 +1023,9 @@ class Project extends \app\components\TActiveRecord
                 case self::STATE_FAILED:
                 case self::STATE_CLOSED:
                     $this->actual_end_date = date('Y-m-d H:i:s');
-                    if (! $this->isAllowed())
-                        return false;
-
-                    else if (! isset($this->conclusion))
+                     if (!($this->conclusion))
                         Yii::$app->response->redirect([
-                            '/project/view',
+                            'pms/project/conclusion',
                             'id' => $this->id
                         ])->send();
                     break;
@@ -1649,11 +1646,11 @@ class Project extends \app\components\TActiveRecord
     public function getSkills()
     {
         $list = [];
-
-        foreach ($this->skillProjects as $skill) {
-            $list[$skill->id] = $skill->skill_id . '-' . $skill->id;
+       
+        foreach ($this->skillProjects as $skill) {       
+          
+            $list[$skill->id] = $skill->skill->title;
         }
-
         return implode(',', $list);
     }
 

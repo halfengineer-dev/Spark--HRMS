@@ -138,7 +138,7 @@ class TaskController extends TController
         $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = 1;
-        $model->project_id = 5;
+        
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -146,6 +146,7 @@ class TaskController extends TController
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             $model->project_id = $project->id;
+            $model->assign_to_id = $project->manager_id;
         }
 
         $model->checkRelatedData([

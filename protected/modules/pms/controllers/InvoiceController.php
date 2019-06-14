@@ -132,13 +132,15 @@ class InvoiceController extends TController
             }
             
             $model->project_id = $id;
+            $model->client_id = $project->client_id;
+            $model->company_id = $project->company_id;
             $ctype = Milestone::find()->where([
                 'project_id' => $id
             ])->one();
              
         }
         if ($ctype != null)
-            $model->currency_type = $ctype->currency_type;
+            $model->currency_type_id = $ctype->currency_type;
         
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -151,11 +153,7 @@ class InvoiceController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->project_id != null) {
-            if ($model->project->is_archived == Project::IS_ARCHIVED || $model->project->state_id == Project::STATE_HOLD) {
-                $model->addError('project_id', "Project is in " . $model->project->getState() . " State");
-            }
-        }
+       
         if ($model->load($post) && $model->save()) {
             
             $sub = 'New Invoice';

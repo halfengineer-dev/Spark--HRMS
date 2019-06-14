@@ -53,7 +53,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public static function getMilestoneOptions()
     {
-        return ArrayHelper::Map(Milestone::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map(Milestone::find()->all(), 'id', 'title');
     }
 
     public static function getClientOptions()
@@ -68,7 +68,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map(Project::find()->all(), 'id', 'title');
     }
 
     public static function getCurrencyOptions()
@@ -97,7 +97,7 @@ class Invoice extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_DRAFT => "Draft",
+            self::STATE_DRAFT => "Pending",
             self::STATE_SUBMITTED => "Submitted",
             self::STATE_PAID => "Paid",
             self::STATE_CANCELLED => "Cancelled"

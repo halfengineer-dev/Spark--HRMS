@@ -685,6 +685,7 @@ class Task extends \app\components\TActiveRecord
                 case self::STATE_NEW:
                     break;
                 case self::STATE_ASSIGNED:
+                  
                     $sub = 'New Task Assigned : ' . $this->id . $this->title;
                     $this->assignTaskMail($sub);
                     $this->project->sendMailToTeam($sub, $content);
@@ -1117,14 +1118,12 @@ class Task extends \app\components\TActiveRecord
     
     public function assignTaskMail($sub)
     {
-        
+      
         $message = \yii::$app->view->renderFile('@app/modules/pms/template/task.php', [
             'model' => $this
         ]);
-        $email = User::find()->where([
-            'id' => $this->assign_to_id
-        ])->one();
-        $to_mail = $this->assignTo->id;
+       
+        $to_mail = $this->assignTo->email;
         EmailQueue::add([
             'to' => $to_mail,
             'subject' => $sub,

@@ -332,15 +332,7 @@ class AgreementController extends TController
                 break;
             case 'update':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add',
-                            'id' => $model->id
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+                
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

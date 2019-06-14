@@ -17,9 +17,11 @@
  */
 namespace app\modules\pms\models;
 
-use app\modules\employee\models\Skill;
+
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\modules\skill\models\Skill;
+use app\models\User;
 
 class SkillProject extends \app\components\TActiveRecord
 {
@@ -31,12 +33,8 @@ class SkillProject extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        /* return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ]; */
-         return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
+       
+         return ArrayHelper::Map ( Project::find()->all (), 'id', 'title' );
     }
 
     public static function getSkillOptions($id)
@@ -152,7 +150,13 @@ class SkillProject extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
-
+    
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -189,6 +193,12 @@ class SkillProject extends \app\components\TActiveRecord
             'Skill',
             'id'
         ];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+   
         return $relations;
     }
 
