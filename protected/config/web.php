@@ -92,7 +92,7 @@ $config = [
         'view' => [
             'theme' => [
                 'class' => 'app\components\AppTheme',
-                'name' => 'new'
+                'name' => 'new-html'
             ]
         ]
     ],

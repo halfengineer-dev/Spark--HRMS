@@ -30,6 +30,7 @@ class SiteController extends TController
                             'pricing',
                             'privacy',
                             'terms',
+                            'features',
                             'captcha'
                         ],
                         'allow' => true,
@@ -95,6 +96,11 @@ class SiteController extends TController
     {
         $this->layout = 'guest-main';
         return $this->render('demo');
+    }
+    public function actionFeatures()
+    {
+        $this->layout = 'guest-main';
+        return $this->render('features');
     }
 
     public function actionPricing()

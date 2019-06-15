@@ -23,10 +23,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 </div>
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
     
-
+<header class="panel-heading head-border ">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+		
 		<div class="panel panel-body">
-			<header class="panel-heading head-border ">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
-		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+			<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>
 	</div>
 </div>

@@ -66,6 +66,7 @@ echo TBaseDashBox::widget([
 
 ?>
 
+
 	<div class="panel">
 		<div class="panel-body">
 			Welcome <strong>
@@ -79,11 +80,9 @@ echo TBaseDashBox::widget([
 	<div class="clearfix"></div>
 
 	<div class="panel">
-		<div class=" panel ">
-			<div class="goal-index">
+			<div class="goal-index panel-heading">
 				<header><?php echo "Developer panel"?></header>
 			</div>
-		</div>
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
