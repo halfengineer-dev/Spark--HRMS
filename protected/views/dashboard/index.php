@@ -100,18 +100,16 @@ echo TBaseDashBox::widget([
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
 
-
 		</div>
 	</div>
+
 
 	<div class="clearfix"></div>
 
 	<div class="panel">
-		<div class=" panel ">
-			<div class="goal-index">
+			<div class="goal-index panel-heading">
 				<header><?php echo "Developer panel"?></header>
 			</div>
-		</div>
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
@@ -138,12 +136,23 @@ echo TBaseDashBox::widget([
                  'searchModel' => $searchModelProject
                 ])
             ]
+            
         
         ]
     ]);
     ?>
+
+
+	</div>
+</div>
+		</div>
+
+
 	
 <div class=" panel ">
+<div class="goal-index panel-heading">
+	<header>Recent Activities</header>
+</div>
 	<div class=" panel-body ">
 		<div class="col-md-6 admin-comments">
 			<div class="activity-table">
@@ -169,9 +178,4 @@ echo TBaseDashBox::widget([
 
 </div>
 </div>
-
-	</div>
-</div>
-		</div>
-
 	</div>
