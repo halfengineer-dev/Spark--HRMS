@@ -1,3 +1,60 @@
+<style>
+
+.main {
+    margin-top: 50px;
+}
+.content-list.content-blog-small {
+    margin-top: 15px;
+
+}
+.content-list.content-blog-small {
+	height: 350px;
+	margin-top: 30px;
+	box-shadow: 0px 11px 62px 0px lightgray;
+	padding: 30px 5px 0px 5px;
+	border-radius: 5px;
+}
+.feature-text {
+    text-align:center;
+    margin-top:20px;
+    height: 12px;
+}
+.content-blog-small .menu-icon {
+	font-size: 32px;
+	text-align:center;
+}
+.vd_bg-white {
+	background-color: #fff !important;
+	padding-bottom: 70px;
+}
+.feature-icons i {
+background: #1fae66;
+    border-radius: 50%;
+    color: #fff;
+    height: 100px;
+    line-height: 80px;
+    width: 100px;
+    text-align: center;
+    padding-top: 10px;
+
+}
+ .para-faetures{
+    text-align: center;
+    color: #000000ba;
+    padding-top: 10px;
+}
+.social li a {
+     color:white;
+    display: inline-block;
+    border: 1px solid white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 9px 0px;
+    margin:5px;
+}
+</style>
+
 
 <div data-waypoint="services"
 	class="vd_section clearfix slide-waypoint  vd_bg-white"
