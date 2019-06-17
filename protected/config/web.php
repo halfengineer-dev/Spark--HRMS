@@ -278,5 +278,9 @@ $config['modules']['contact'] = [
 $config['modules']['helpdesk'] = [
     'class' => 'app\modules\helpdesk\Module'
 ];
+$config['modules']['favorite'] = [
+    'class' => 'app\modules\favorite\Module',   
+];
+
 
 return $config;

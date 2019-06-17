@@ -59,6 +59,7 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
+use app\models\Favorite;
 
 class Project extends \app\components\TActiveRecord
 {
@@ -627,6 +628,23 @@ class Project extends \app\components\TActiveRecord
         return $this->hasMany(File::className(), [
             'project_id' => 'id'
         ]);
+    }
+    
+    public function getFavorite()
+    {
+        return $this->hasMany(Favorite::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+    
+    public function getIsFavorite()
+    {
+       
+        return Favorite::find()->where([
+            'project_id' => $this->id,
+            'model_type' => get_class($this),
+            'state_id' => Favorite::STATE_ACTIVE
+        ])->one();
     }
 
     public static function getHasManyRelations()

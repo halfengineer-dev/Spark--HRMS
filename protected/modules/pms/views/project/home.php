@@ -134,4 +134,6 @@ echo UserAction::widget([
 ?> 	
 	</div>
 </div>
-</div></div>
+</div>
+</div>
+

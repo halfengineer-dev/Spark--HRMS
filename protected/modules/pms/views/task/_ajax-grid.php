@@ -17,6 +17,9 @@ use yii\widgets\Pjax;
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+
+ $searchModel = new \app\modules\pms\models\search\Task();
+ $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 ?>
 <ul class="pull-right btn-group warning nav navbar-nav">
 	<li> <?php if (User::isManager()) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check pull-right']);?>

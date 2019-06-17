@@ -54,6 +54,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
 use app\modules\notification\models\Notification;
 use app\models\EmailQueue;
+use app\models\Favorite;
 
 class Task extends \app\components\TActiveRecord
 {
@@ -542,6 +543,15 @@ class Task extends \app\components\TActiveRecord
         return Timer::find()->where([
             'task_id' => $this->id,
             'state_id' => Timer::STATE_START
+        ])->one();
+    }
+    
+    public function getIsFavorite()
+    {
+        return Favorite::find()->where([
+            'model_type' => get_class($this),
+            'model_id' =>  $this->id,
+            'state_id' => Favorite::STATE_ACTIVE
         ])->one();
     }
 
