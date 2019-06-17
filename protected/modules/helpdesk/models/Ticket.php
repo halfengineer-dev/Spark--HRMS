@@ -437,7 +437,7 @@ class Ticket extends \app\components\TActiveRecord
                 'html' => $message,
                 'model' => $this
             ], true);
-            
+         
             $this->processFeed($insert, $changedAttributes);
             
             
@@ -611,10 +611,10 @@ class Ticket extends \app\components\TActiveRecord
                 Ticket::STATE_INPROGRESS]
             
         ]);
-
+        
         return $query;
-
+        
     }
     
-    
+
 }

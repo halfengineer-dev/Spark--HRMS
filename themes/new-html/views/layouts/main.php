@@ -282,7 +282,7 @@ $this->beginBody()?>
 	<script src="<?php echo $this->theme->getUrl ('js/scripts.js')?>"></script>
 	<script src="<?php echo $this->theme->getUrl ('js/notify.js')?>"></script>
 	<script src="<?php echo $this->theme->getUrl ('js/custom-modal.js')?>"></script>	
-	<script src="<?php echo $this->theme->getUrl ('js/line-chart.js')?>"></script>
+
 	<script>
     $(document).ready(function() {
     	function setHeight() {

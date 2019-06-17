@@ -28,6 +28,7 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\models\EmailQueue;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
@@ -95,9 +96,10 @@ class Permission extends \app\components\TActiveRecord
     public static function getPriorityOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Medium",
+            "Low",
+            "High",
+            "Critical"
         ];
     }
 
@@ -385,6 +387,36 @@ class Permission extends \app\components\TActiveRecord
 
         return true;
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        $sub = 'New Ticket Created';
+        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+            'model' => $this
+        ]);
+        $email = User::find()->where([
+            'id' => $this->assign_to_id,
+        ])->one();
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+        
+        EmailQueue::sendEmailToAdmins([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+        
+        $this->processFeed($insert, $changedAttributes);
+        
+        
+    }
+    
 
     public function asJson($with_relations = false)
     {

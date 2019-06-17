@@ -134,11 +134,12 @@ class TicketController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new Ticket();
         $model->loadDefaultValues();
         $model->state_id = Ticket::STATE_ASSIGNED;
+        $model->helpdesk_id = $id;
 
         /*
          * if (is_numeric($id)) {
@@ -271,7 +272,7 @@ class TicketController extends TController
             'model' => $model
         ]);
     }
-
+    
     /**
      * Truncate an existing Ticket model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -338,7 +339,7 @@ class TicketController extends TController
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
-                            'add'
+                            'type/index'
                         ]
                         // 'visible' => User::isAdmin ()
                     ];

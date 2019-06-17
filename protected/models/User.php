@@ -1107,4 +1107,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
+    
+    public function getTeam()
+    {
+        return $this->hasMany(Team::className(), [
+            'user_id' => 'id'
+        ]);
+    }
+    
 }

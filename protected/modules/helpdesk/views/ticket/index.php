@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
     echo Tabs::widget([
         'items' => [
             [
-                'label' => 'Created',
+                'label' => 'Opened',
                 'content' => $this->render('@app/modules/helpdesk/views/ticket/_grid.php', [
                     'dataProvider' => $dataProvider,
                     'searchModel' => $searchModel
