@@ -31,9 +31,10 @@ namespace app\modules\helpdesk\models;
 
 use app\models\EmailQueue;
 use app\models\User;
+use app\modules\helpdesk\models\Ticket;
 use Yii;
-use yii\helpers\ArrayHelper;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 class Ticket extends \app\components\TActiveRecord
 {
@@ -420,7 +421,7 @@ class Ticket extends \app\components\TActiveRecord
                 'model' => $this
             ]);
             $email = User::find()->where([
-                'id' => $this->created_by_id
+                'id' => $this->assign_to_id,
             ])->one();
             $to_mail = $email->email;
             EmailQueue::add([
@@ -429,7 +430,17 @@ class Ticket extends \app\components\TActiveRecord
                 'html' => $message,
                 'model' => $this
             ], true);
+           
+            EmailQueue::sendEmailToAdmins([
+                'to' => $to_mail,
+                'subject' => $sub,
+                'html' => $message,
+                'model' => $this
+            ], true);
+            
             $this->processFeed($insert, $changedAttributes);
+            
+            
     }
     
     public function asJson($with_relations = false)
@@ -589,4 +600,21 @@ class Ticket extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
+    
+    public static function getOpenTickets()
+    {
+        $query = Ticket::find()->where([
+            'in',
+            'state_id',
+            [Ticket::STATE_NEW,
+                Ticket::STATE_ASSIGNED,
+                Ticket::STATE_INPROGRESS]
+            
+        ]);
+
+        return $query;
+
+    }
+    
+    
 }

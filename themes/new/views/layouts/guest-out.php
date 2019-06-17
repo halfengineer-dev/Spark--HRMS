@@ -22,6 +22,7 @@ AppAsset::register($this);
     <?php $this->head()?>
 
 
+
 <link rel="shortcut icon"
 	href="<?= $this->theme->getUrl('img/favicon.ico')?>" type="image/png">
 
@@ -46,7 +47,6 @@ AppAsset::register($this);
 <!-- Theme CSS -->
 <link id="theme-style" rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('assets/css/styles.css')?>">
-
 
 </head>
 <body class="home-page">

@@ -37,8 +37,8 @@ $this->params['breadcrumbs'][] = [
 		</div>
 	</div>
 
-	<div class="panel">
 
+	<div class="panel">
 		<div class="panel-body">
 			<div class="panel-heading">
 				<span class="tools pull-right"> </span>

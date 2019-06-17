@@ -34,7 +34,7 @@ $this->beginPage()?>
     
     
     <?php
-
+    
     $this->head()?>
     <meta name="viewport"
 	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -49,14 +49,15 @@ $this->beginPage()?>
 echo $this->theme->getUrl('css/style-admin.css')?>"
 	rel="stylesheet">
 
-
+<link
+	href="<?php echo $this->theme->getUrl('css/material-design-iconic-font.min.css')?>"
+	rel="stylesheet">
 <link
 	href="<?php
 
 echo $this->theme->getUrl('css/style-responsive.css')?>"
 	rel="stylesheet">
-<link
-	href="<?php
+<link href="<?php
 
 echo $this->theme->getUrl('css/font-awesome.css')?>"
 	rel="stylesheet">
@@ -73,7 +74,7 @@ $this->beginBody()?>
 
     <section>
 		<!-- sidebar left start-->
-		<div class="sidebar-left">
+		<div class="sidebar-left" id="scrollbar">
 			<!--responsive view logo start-->
 			<div class="logo theme-logo-bg visible-xs-* visible-sm-*">
 				<a href="<?= Url::home();?>"> <img
@@ -104,7 +105,7 @@ $this->beginBody()?>
 		<div class="body-content">
 
 			<!-- header section start-->
-			<div class="header-section bg-danger light-color">
+			<div class="header-section green light-color">
 
 				<!--logo and logo icon start-->
 				<div class="logo theme-logo-bg hidden-xs hidden-sm">
@@ -125,7 +126,7 @@ $this->beginBody()?>
         $form = TActiveForm::begin([
             'layout' => 'inline',
             'id' => 'search-form',
-
+            
             'action' => Url::toRoute('/site/search'),
             'method' => 'get'
         ]);
@@ -144,14 +145,67 @@ $this->beginBody()?>
 					<!--right notification start-->
 					<div class="right-notification">
 						<ul class="notification-menu">
-
+							<li><a href="" class="taskname">
+									<div class="input-group">
+										<input type="text" class="form-control"
+											value="98284 [2019-05-20] [Medium] Frontend deisgn also need to create new version of promis"
+											readonly=""> <span
+											class="input-group-addon last btn bg-green"><i
+											class="fa fa-stop"></i></span>
+									</div>
+							</a></li>
+							
+							
+					<!-- Quick Apps -->
+					<li class=" dropdown"><a href="#"
+						data-toggle="dropdown"> <i class="zmdi zmdi-apps mainicon"></i>
+					</a>
+						<div class="dropdown-menu pull-right" id="launch-apps">
+							<div class="dropdown-header bg-teal">Quick Links</div>
+							<div class="la-body">
+								<div class="lab-item">
+									<a href="#" class="green"> <i
+										class="zmdi zmdi-calendar"></i>
+									</a> <small>Webmail</small>
+								</div>
+								<div class="lab-item">
+									<a href="#" class=" bg-info"> <i
+										class="zmdi zmdi-file-text"></i>
+									</a> <small>TMS</small>
+								</div>
+								<div class="lab-item">
+									<a href="#" class="bg-primary"> <i class="zmdi zmdi-email"></i>
+									</a> <small>It Work</small>
+								</div>
+								<div class="lab-item">
+									<a href="#" class="bg-warning"> <i
+										class="zmdi zmdi-trending-up"></i>
+									</a> <small>Git</small>
+								</div>
+								<div class="lab-item">
+									<a href="#" class="bg-dark"> <i
+										class="zmdi zmdi-view-headline"></i>
+									</a> <small>Admin Work</small>
+								</div>
+								<div class="lab-item">
+									<a href="#" class="bg-danger"> <i class="zmdi zmdi-image"></i>
+									</a> <small>Hr Projects 2018</small>
+								</div>
+								<div class="lab-item">
+									<a href="#" class="bg-primary"> <i class="zmdi zmdi-image"></i>
+									</a> <small>Business Project</small>
+								</div>
+							</div>
+						</div></li>
+						
+						
 							<li><a
 								href="<?php
-
+        
         echo Url::toRoute([
             '/calendar/index'
         ]);
-        ?>"> <span class="fa fa-calendar"></span> Calender
+        ?>"> <span class="zmdi zmdi-calendar mainicon"></span> 
 							</a></li>
 							<li><a href="javascript:;"
 								class="btn btn-default dropdown-toggle" data-toggle="dropdown">
@@ -173,7 +227,7 @@ $this->beginBody()?>
 									</a></li>
 									<li><a
 										href="<?php
-
+        
         echo Url::toRoute([
             '/user/logout'
         ]);
@@ -206,36 +260,29 @@ $this->beginBody()?>
                 <?=$content;?>
 
 			</section>
-
+			<!--footer section start-->
 			<footer>
-
 				<div class="row text-center">
 					<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
 							href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights
 						Reserved. Powered By <a target="_blank"
 							href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
 					</p>
-
 				</div>
-
-
 			</footer>
-			<!--footer section start-->
 			<!--footer section end-->
+			
+			
+			
 			<!--body wrapper end-->
 		</div>
-
-
 		<!-- body content end-->
-
 	</section>
-
-
 	<!--common scripts for all pages-->
-	<script src="<?php echo $this->theme->getUrl ( 'js/scripts.js' )?>"></script>
-	<script src="<?php echo $this->theme->getUrl ( 'js/notify.js' )?>"></script>
-	<script
-		src="<?php echo $this->theme->getUrl ( 'js/custom-modal.js' )?>"></script>
+	<script src="<?php echo $this->theme->getUrl ('js/scripts.js')?>"></script>
+	<script src="<?php echo $this->theme->getUrl ('js/notify.js')?>"></script>
+	<script src="<?php echo $this->theme->getUrl ('js/custom-modal.js')?>"></script>	
+	<script src="<?php echo $this->theme->getUrl ('js/line-chart.js')?>"></script>
 	<script>
     $(document).ready(function() {
     	function setHeight() {
