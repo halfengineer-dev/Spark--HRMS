@@ -23,6 +23,8 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\favorite\models\Favorite;
+
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -69,6 +71,7 @@ class TaskController extends TController
                              'more',
                             'conclusion',
                             'ajax',
+                            'favorite'
                             
                         ],
                         'allow' => true,
@@ -327,6 +330,13 @@ class TaskController extends TController
         ]);
     }
 
+    
+    public function actionFavorite($id)
+    {
+        $model = Task::findOne($id);
+        Favorite::add($model);
+        return $this->redirect($model->getUrl());
+    }
     /**
      * Finds the Task model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -419,6 +429,12 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['favorite'] = [
+                            'label' => '<span class="' . (($model->isFavorite) ? 'glyphicon glyphicon-star' : 'glyphicon glyphicon-star-empty') . '"></span>',
+                            'title' => Yii::t('app', 'Favorite'),
+                            'url' => $model->getUrl('favorite')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
