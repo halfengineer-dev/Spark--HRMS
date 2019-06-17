@@ -55,6 +55,7 @@ class TaskController extends TController
                             'update',
                             'clone', 
                             'mass',
+                            'fix-underreview'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -134,10 +135,10 @@ class TaskController extends TController
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_ASSIGNED;
         $model->start_date = date('Y-m-d H:i:s');
-        $model->end_date = date('Y-m-d', strtotime("+1 day"));
+        $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = 1;
-        $model->project_id = 5;
+        
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -145,6 +146,7 @@ class TaskController extends TController
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             $model->project_id = $project->id;
+            $model->assign_to_id = $project->manager_id;
         }
 
         $model->checkRelatedData([
@@ -161,7 +163,7 @@ class TaskController extends TController
 
         if ($model->load($post)) {
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
-
+            $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
             $model->save();
 
             return $this->redirect($model->getUrl());
@@ -180,22 +182,45 @@ class TaskController extends TController
      * @return mixed
      */
     public function actionUpdate($id)
-    {
+    {        
         $model = $this->findModel($id);
-        $model->estimated_time = $model->convert_seconds($model->estimated_time);
+       
+        $model->estimated_time = $model->getEstimatedTime();
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post)) {
+        if ($model->load($post)) {  
+            $model->start_date = date('Y-m-d H:i:s', strtotime($model->start_date));
+            $model->end_date = date('Y-m-d H:i:s', strtotime($model->end_date));
+            $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
             $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
+        ]);
+    }
+    
+    public function actionFixUnderreview($id)
+    {
+        $models = Task::find()->where([
+            'project_id' => $id,
+            'state_id' => Task::STATE_UNDERREVIEW
+        ]);
+        if (!empty($models)) {
+            foreach ($models->each() as $model) {
+                $model->state_id = Task::STATE_FIXED;
+                $model->update('state_id');
+            }
+            Yii::$app->session->setFlash('success', 'All underreview task move to state fix');
+        }
+        $this->redirect([
+            '/pms/project/view',
+            'id' => $id
         ]);
     }
 
@@ -214,7 +239,7 @@ class TaskController extends TController
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_ASSIGNED;
 
-        $model->id = $old->id;
+       // $model->id = $old->id;
 
         $model->title = $old->title;
 
@@ -232,7 +257,7 @@ class TaskController extends TController
 
         $model->duplicate_id = $old->duplicate_id;
 
-        $model->conclusion = $old->conclusion;
+       // $model->conclusion = $old->conclusion;
 
         $model->priority_id = $old->priority_id;
 
@@ -422,14 +447,18 @@ class TaskController extends TController
 
     public function actionConclusion($id)
     {
+       
         $model = $this->findModel($id);
+        $model->scenario = "conclusion";
         $model->loadDefaultValues();
+        $model->actual_time = $model->getActualTime();
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
+            $model->actual_time = strtotime($post['Task']['actual_time'])- strtotime("TODAY");
             if ($model->save()) {
                 return $this->redirect([
                     'view',

@@ -85,13 +85,13 @@ echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
 
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); ?>
 
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '---SELECT---']) ?>
 
-		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => ''])  ?>
+		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => '---SELECT---'])  ?>
 
-		 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---']) ?>
 
-		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '---SELECT---']) ?>
 	 			</div>
 
 

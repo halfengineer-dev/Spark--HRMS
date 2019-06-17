@@ -9,7 +9,7 @@ use yii\helpers\Html;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="panel-heading">
-                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+                            <?php echo Yii::t("app","Project Status") ?>
                         </header>
 <div class="panel-body">
 

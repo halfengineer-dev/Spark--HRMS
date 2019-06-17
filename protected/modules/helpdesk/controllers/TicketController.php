@@ -52,7 +52,8 @@ class TicketController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'reassign'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -95,6 +96,23 @@ class TicketController extends TController
         ]);
     }
 
+    public function actionReassign($id)
+    {
+        $model = $this->findModel($id);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems();
+        return $this->render('reassign', [
+            'model' => $model
+        ]);
+    }
+    
     /**
      * Displays a single Ticket model.
      *
@@ -120,7 +138,7 @@ class TicketController extends TController
     {
         $model = new Ticket();
         $model->loadDefaultValues();
-        $model->state_id = Ticket::STATE_ACTIVE;
+        $model->state_id = Ticket::STATE_ASSIGNED;
 
         /*
          * if (is_numeric($id)) {
@@ -192,7 +210,7 @@ class TicketController extends TController
 
         $model = new Ticket();
         $model->loadDefaultValues();
-        $model->state_id = Ticket::STATE_ACTIVE;
+        $model->state_id = Ticket::STATE_NEW;
 
         $model->id = $old->id;
 
@@ -203,8 +221,6 @@ class TicketController extends TController
         $model->helpdesk_id = $old->helpdesk_id;
 
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
-        $model->state_id = $old->state_id;
 
         $model->conclusion = $old->conclusion;
 
@@ -217,13 +233,9 @@ class TicketController extends TController
         $model->estimated_time = $old->estimated_time;
 
         $model->actual_time = $old->actual_time;
-        // $model->created_on = $old->created_on
-        $model->created_on = $old->created_on;
-
+ 
         $model->assign_to_id = $old->assign_to_id;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
-
+  
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -386,6 +398,12 @@ class TicketController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['reassign'] = [
+                            'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                            'title' => Yii::t('app', 'Reassign'),
+                            'url' => $model->getUrl('reassign')
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['delete'] = [

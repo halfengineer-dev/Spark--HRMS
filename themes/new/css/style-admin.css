@@ -1974,22 +1974,6 @@ body,
     color: #a94442;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*custom css*/
 #launch-apps {
     padding: 0;
@@ -2072,6 +2056,11 @@ body,
     margin-right: 3px;
     padding: 2px 10px;
 }
+
+.detail-view a {
+    color: #21CB75 !important;
+}
+
 .panel-heading {
 	background: #f79b2c;
 	color: #fff;
@@ -2125,3 +2114,4 @@ body,
 	max-height: 400px;
 	overflow: auto;
 }
+

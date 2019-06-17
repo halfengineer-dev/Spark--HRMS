@@ -10,13 +10,13 @@ use app\components\TController;
 use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\SkillProject;
-use app\modules\pms\models\SkillProject as SkillProjectSearch;
-use app\modules\skill\models\Skill;
+use app\modules\pms\models\search\SkillProject as SkillProjectSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\skill\models\Skill;
 
 /**
  * SkillProjectController implements the CRUD actions for SkillProject model.
@@ -54,13 +54,13 @@ class SkillProjectController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -115,17 +115,15 @@ class SkillProjectController extends TController
     {
         $model = new SkillProject();
         $model->loadDefaultValues();
-        
-         if (is_numeric($id)) {
-         $project = Project::findOne($id);
-         if ($project == null)
-          {
-          throw new NotFoundHttpException('The requested project does not exist.');
-          }
-          $model->project_id = $id;  
-         }
-         
-        
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if ($project == null) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $model->project_id = $id;
+        }
+
         $model->checkRelatedData([
             'project_id' => Project::class,
             'skill_id' => Skill::class
@@ -135,8 +133,28 @@ class SkillProjectController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $skills = $post['SkillProject']['skill_id'];
+
+            if (! empty($skills)) {
+                if (! is_array($skills)) {
+                    $skills = (array) $skills;
+                }
+                foreach ($skills as $skill) {
+                    $newSkill = new SkillProject();
+                    $newSkill->loadDefaultValues();
+                    $newSkill->project_id = $id;
+                    $newSkill->skill_id = $skill;
+                    if (! $newSkill->save()) {
+                        print_r($newSkill->getErrors());
+                    }
+                }
+                return $this->redirect([
+                    '/pms/project/view',
+                    'id' => $id
+                ]);
+            }
+            
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -154,7 +172,7 @@ class SkillProjectController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -179,16 +197,16 @@ class SkillProjectController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new SkillProject();
         $model->loadDefaultValues();
-        
+
         $model->project_id = $old->project_id;
-        
+
         $model->skill_id = $old->skill_id;
-        
+
         $model->skill_level = $old->skill_level;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -213,7 +231,7 @@ class SkillProjectController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -258,10 +276,10 @@ class SkillProjectController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = SkillProject::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -271,7 +289,7 @@ class SkillProjectController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -327,7 +345,7 @@ class SkillProjectController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

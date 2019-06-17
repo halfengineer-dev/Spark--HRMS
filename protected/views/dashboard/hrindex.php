@@ -9,13 +9,13 @@ use app\models\Feed;
 use app\modules\asset\models\Device;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\pms\models\Task;
-use app\modules\support\models\Ticket;
 use app\modules\workflow\widgets\Workflow;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\Tabs;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
+use app\modules\helpdesk\models\Ticket;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -40,7 +40,7 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/support/ticket'
+                '/helpdesk/ticket'
             ]),
             
             'data' => Ticket::findActive(0)->count(),
@@ -78,14 +78,14 @@ echo TBaseDashBox::widget([
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
-    $searchModel = new \app\modules\support\models\search\Ticket();
+    $searchModel = new \app\modules\helpdesk\models\search\Ticket();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
     
     echo Tabs::widget([
         'items' => [
             [
                 'label' => 'Tickets',
-                'content' => $this->render('@app/modules/support/views/ticket/_grid.php', [
+                'content' => $this->render('@app/modules/helpdesk/views/ticket/_grid.php', [
                     'dataProvider' => $dataProvider,
                     'searchModel' => $searchModel
                 ])

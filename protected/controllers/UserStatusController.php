@@ -124,14 +124,7 @@ class UserStatusController extends TController
             'date' => date('Y-m-d'),
             'created_by_id' => Yii::$app->user->id
         ])->one();
-        if ($today_status != null) {
-            $status_id = $today_status->id;
-            $this->redirect(array(
-                'update',
-                'id' => $status_id
-            ));
-        }
-        
+       
         $model->work_done = "";
         $model->work_pending = "";
         $model->work_time = "00:00:00";
@@ -140,7 +133,7 @@ class UserStatusController extends TController
             'created_by_id' => Yii::$app->user->id,
             'date' => $date
         ]);
-        
+      
         if ($projects != null) {
             $time = '0';
             foreach ($projects->each() as $project) {
@@ -153,37 +146,32 @@ class UserStatusController extends TController
             }
             $model->work_time = gmdate('H:i', $time);
         }
-        
+     
         if ($model->work_time == null) {
             $model->work_time = "08:30:00";
         }
-        
+      
         if ($projects != null && $projects->count() == 0) {
             $model->addError('work_time', 'Please submit your project status first.');
         }
         
         $query = UserStatus::find();
         $query->andWhere([
-            'created_by_id' => Yii::$app->user->id
-        ]);
-        $query->andWhere([
-            'not',
-            [
-                'state_id' => UserStatus::STATE_APPROVED
-            ]
-        
+            'created_by_id' => Yii::$app->user->id,
+            'state_id' => UserStatus::STATE_REJECTED
         ]);
         
         $statusCount = $query->count();
         if ($statusCount >= 2) {
-            $model->addError('work_done', "You have " . $statusCount . " user status unapproved. You must get this status approved from project manager !");
+            $model->addError('date', "You have " . $statusCount . " user status unapproved. You must get this status approved from project manager !");
         }
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
+       
         if ($statusCount <= 1) {
             
             if ($model->load($post)) {
@@ -244,7 +232,6 @@ class UserStatusController extends TController
             $model->addError('date', 'User status is in approved state, You Cannot update your user status.');
         }
         // TODO:START HERE
-        //
         $max_time = strtotime("08:30:00") - strtotime('TODAY');
         $work_time = $model->work_time;
         $model->extra_time = $model->extra_time;

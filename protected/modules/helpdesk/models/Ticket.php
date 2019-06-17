@@ -29,8 +29,11 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\models\EmailQueue;
 use app\models\User;
+use app\modules\helpdesk\models\Ticket;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 
 class Ticket extends \app\components\TActiveRecord
@@ -51,18 +54,30 @@ class Ticket extends \app\components\TActiveRecord
         return ArrayHelper::Map ( TicketType::findActive ()->all (), 'id', 'title' );
     }
 
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
+    const STATE_NEW = 0;
+    
+    const STATE_ASSIGNED = 1;
+    
+    const STATE_INPROGRESS = 2;
+    
+    const STATE_UNDERREVIEW = 3;
+    
+    const STATE_HOLD = 4;
+    
+    const STATE_FIXED = 5;
+    
+    const STATE_REJECTED = 6;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_NEW => "New",
+            self::STATE_ASSIGNED => "Assigned",
+            self::STATE_INPROGRESS => "InProgress",
+            self::STATE_UNDERREVIEW => "UnderReview",
+            self::STATE_HOLD => "Hold",
+            self::STATE_FIXED => "Fixed",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
@@ -75,9 +90,13 @@ class Ticket extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_NEW => "default",
+            self::STATE_ASSIGNED => "info",
+            self::STATE_INPROGRESS => "primary",
+            self::STATE_UNDERREVIEW => "success",
+            self::STATE_HOLD => "warning",
+            self::STATE_FIXED => "success",
+            self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -87,18 +106,23 @@ class Ticket extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_NEW => "New",
+            self::STATE_ASSIGNED => "Assigned",
+            self::STATE_INPROGRESS => "In-Progress",
+            self::STATE_UNDERREVIEW => "In-Review",
+            self::STATE_HOLD => "Hold",
+            self::STATE_FIXED => "Fixed",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
     public static function getPriorityOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Medium",
+            "Low",
+            "High",
+            "Critical"
         ];
     }
 
@@ -171,8 +195,8 @@ class Ticket extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'priority_id',
-                    'estimated_time',
-                    'actual_time',
+                  //  'estimated_time',
+                   // 'actual_time',
                     'assign_to_id',
                     'created_by_id'
                 ],
@@ -182,7 +206,9 @@ class Ticket extends \app\components\TActiveRecord
                 [
                     'start_date',
                     'end_date',
-                    'created_on'
+                    'created_on',
+                    'estimated_time',
+                    'actual_time',
                 ],
                 'safe'
             ],
@@ -387,7 +413,36 @@ class Ticket extends \app\components\TActiveRecord
 
         return true;
     }
-
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+            $sub = 'New Ticket Created';
+            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+                'model' => $this
+            ]);
+            $email = User::find()->where([
+                'id' => $this->assign_to_id,
+            ])->one();
+            $to_mail = $email->email;
+            EmailQueue::add([
+                'to' => $to_mail,
+                'subject' => $sub,
+                'html' => $message,
+                'model' => $this
+            ], true);
+           
+            EmailQueue::sendEmailToAdmins([
+                'to' => $to_mail,
+                'subject' => $sub,
+                'html' => $message,
+                'model' => $this
+            ], true);
+            
+            $this->processFeed($insert, $changedAttributes);
+            
+            
+    }
+    
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -522,4 +577,44 @@ class Ticket extends \app\components\TActiveRecord
             }
         }
     }
+    
+    public static function convert_seconds($time)
+    {
+        return gmdate("H:i:s", $time);
+    }
+
+    
+    public static function getTicket()
+    {
+        $ticket = self::find()->where([
+            'state_id' => Ticket::STATE_FIXED
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $ticket,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
+    
+    public static function getOpenTickets()
+    {
+        $query = Ticket::find()->where([
+            'in',
+            'state_id',
+            [Ticket::STATE_NEW,
+                Ticket::STATE_ASSIGNED,
+                Ticket::STATE_INPROGRESS]
+            
+        ]);
+
+        return $query;
+
+    }
+    
+    
 }

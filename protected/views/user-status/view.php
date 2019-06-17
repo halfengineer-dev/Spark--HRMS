@@ -34,10 +34,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             'date:date',
             'work_done:html',
             'work_pending:html',  
-            'workTimeString',
+            'workTime',
             'extra_work:html',
-            'extraTimeString', 
-            'finalTimeString',
+            'extraTime', 
+            'finalTime',
             [
 			'attribute' => 'state_id',
 			'format'=>'raw',
