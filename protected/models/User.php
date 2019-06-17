@@ -1106,5 +1106,5 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
-    }   
+    }
 }
