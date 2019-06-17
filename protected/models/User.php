@@ -1106,13 +1106,5 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
-    }
-    
-    public function getTeam()
-    {
-        return $this->hasMany(Team::className(), [
-            'user_id' => 'id'
-        ]);
-    }
-    
+    }   
 }
