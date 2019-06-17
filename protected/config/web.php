@@ -208,7 +208,7 @@ $config['modules']['review'] = [
 $config['modules']['notification'] = [
     'class' => 'app\modules\notification\Module',
     'isNotify' => false,
-    '$isnotificationOnApp' =>  false
+    'isnotificationOnApp' =>  false
 ];
 $config['modules']['fileshare'] = [
     'class' => 'app\modules\fileshare\Module'
