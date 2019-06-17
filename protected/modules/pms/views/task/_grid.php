@@ -90,20 +90,8 @@ use yii\widgets\Pjax;
                     return $data->getPriority();
                 }
             ],
-            [
-                'attribute' => 'estimated_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return Task::convert_seconds($data->estimated_time);
-                }
-            ],
-            [
-                'attribute' => 'actual_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return Task::convert_seconds($data->actual_time);
-                }
-            ],
+            'EstimatedTime',
+            'ActualTime',
             'created_on:datetime',
 
             [

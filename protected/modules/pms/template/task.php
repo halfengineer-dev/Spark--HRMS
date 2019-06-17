@@ -4,6 +4,7 @@
 /* @var $user common\models\User */
 ?>
 <?= $this->render ( 'header.php' );?>
+
 <tr>
 	<td align="left"
 		style="font-family: Lato, sans-serif; padding-top: 30px; padding-bottom: 0; color: #333333;"><h3
@@ -17,7 +18,7 @@
 		<p>Project-<?= $model->project->title; ?></p>
 		<p
 			style="font-size: 14px; padding: 0 0px 23px; border-bottom: 1px solid #ececec; text-align: left; color: #666; margin-bottom: 8px;">
-			A New Task <?php $model->title." Assigned to ". $model->assignTo ?> </p>
+			A New Task <?php echo $model->title." Assigned to ". $model->assignTo ?> </p>
 
 	</td>
 </tr>

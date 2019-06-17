@@ -117,7 +117,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Team TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Team Timers'), '//timer/report', 'clock-o', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Team Goal'), '//review/default/teamReview', 'flag', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calender-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest())),
@@ -216,6 +216,15 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Inventory'), '//inventory', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
+            ]);
+        }
+        if (yii::$app->hasModule('helpdesk')) {
+            $nav_left['helpdesk'] = self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::isAdmin(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isAdmin()),
             ]);
         }
         if (yii::$app->hasModule('attendance'))

@@ -1,0 +1,97 @@
+<?php
+use app\components\TGridView;
+use app\models\User;
+use yii\helpers\Url;
+use yii\widgets\Pjax;
+use app\models\Department;
+/**
+ *
+ * @var yii\web\View $this
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var app\modules\pms\models\search\Team $searchModel
+ */
+
+?>
+<div class="wrapper">
+	<div class=" panel ">
+
+		<div class="panel-body">
+			<h3>
+			<?php echo Yii::t('app','Today Work')?>
+			
+			</h3>
+		</div>
+	</div>
+
+	<div class=" panel ">
+		<div class=" panel-body ">
+	<?php echo Yii::t('app','Pending Work')?>
+    <?php
+
+echo TGridView::widget([
+        'id' => 'team-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
+        'columns' => [
+            [
+                'attribute' => 'created_by_id',
+                'header' => '<a>User</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->createdBy;
+                }
+            ],
+            [
+                'attribute' => 'department_id',
+                'header' => '<a>Department</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->createdBy->department->title;
+                }
+                ],
+                [
+                    'attribute' => 'task',
+                    'header' => '<a>Task</a>',
+                    'format' => 'raw',
+                    'value' => function ($data) {
+                    return $data->getTasks();
+                    }
+                    ],
+            ]
+         ]);
+    ?>
+
+<script> 
+$('#bulk_delete_team-grid').click(function(e) {
+	e.preventDefault();
+	 var keys = $('#team-grid-view').yiiGridView('getSelectedRows');
+
+	 if ( keys != '' ) {
+		var ok = confirm("Do you really want to delete these items?");
+
+		if( ok ) {
+			$.ajax({
+				url  : '<?php echo Url::toRoute(['team/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
+				type : "POST",
+				data : {
+					ids : keys,
+				},
+				success : function( response ) {
+					if ( response.status == "OK" ) {
+						 $.pjax.reload({container: '#team-pjax-grid'});
+					}
+				}
+		     });
+		}
+	 } else {
+		alert('Please select items to delete');
+	 }
+});
+
+</script>
+</div>
+</div>
+</div>

@@ -8,7 +8,6 @@ use app\components\notice\Notices;
 use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
-use app\modules\logger\models\Log;
 use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\Task;
 use app\modules\workflow\models\Approval;
@@ -19,7 +18,7 @@ use yii\jui\Tabs;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
 use app\modules\pms\models\Project;
-use app\modules\support\models\Ticket;
+use app\modules\helpdesk\models\Ticket;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -67,14 +66,6 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/logger/log/index'
-            ]),
-            
-            'data' => Log::find()->count(),
-            'header' => Log::label(2)
-        ],
-        [
-            'url' => Url::toRoute([
                 '/email-queue/index'
             ]),
             
@@ -83,10 +74,10 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/support/ticket'
+                '/helpdesk/ticket'
             ]),
             
-            'data' => Ticket::findActive(0)->count(),
+            'data' => Ticket::getOpenTickets()->count(),
             'header' => "Tickets"
         ],
     ]
@@ -100,18 +91,16 @@ echo TBaseDashBox::widget([
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
 
-
 		</div>
 	</div>
+
 
 	<div class="clearfix"></div>
 
 	<div class="panel">
-		<div class=" panel ">
-			<div class="goal-index">
+			<div class="goal-index panel-heading">
 				<header><?php echo "Developer panel"?></header>
 			</div>
-		</div>
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
@@ -138,12 +127,23 @@ echo TBaseDashBox::widget([
                  'searchModel' => $searchModelProject
                 ])
             ]
+            
         
         ]
     ]);
     ?>
+
+
+	</div>
+</div>
+		</div>
+
+
 	
 <div class=" panel ">
+<div class="goal-index panel-heading">
+	<header>Recent Activities</header>
+</div>
 	<div class=" panel-body ">
 		<div class="col-md-6 admin-comments">
 			<div class="activity-table">
@@ -169,9 +169,4 @@ echo TBaseDashBox::widget([
 
 </div>
 </div>
-
-	</div>
-</div>
-		</div>
-
 	</div>

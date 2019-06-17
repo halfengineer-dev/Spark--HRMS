@@ -51,6 +51,19 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
+                            'clone',
+                            'ajax',
+                            'mass',
+                            'update-state',
+                            'rejected'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isManager();
+                        }
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'add',
                             'view',
@@ -68,15 +81,15 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
-
                             'view'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
-                    ]
+                        'matchCallback' => function () {
+                        return User::isSelf();
+                        }
+                    ],
+
+                  
                 ]
             ]
         ];
@@ -107,6 +120,7 @@ class ProjectStatusController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
+
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -195,13 +209,16 @@ class ProjectStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        $model->work_time = $model->getWorkTime();
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            $model->work_time = strtotime($post['ProjectStatus']['work_time']) - strtotime("Today");
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
@@ -209,6 +226,7 @@ class ProjectStatusController extends TController
             'model' => $model
         ]);
     }
+
     /**
      * Updates an existing ProjectStatus model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -217,31 +235,6 @@ class ProjectStatusController extends TController
      * @return mixed
      */
 
-    public function actionUpdateState()
-    {
-        $users = User::findActive();
-        foreach ($users->each() as $user) {
-            try {
-                $query = ProjectStatus::find()->where([
-                    'state_id' => ProjectStatus::STATE_SUBMITTED,
-                    'created_by_id' => $user->id
-                ])
-                    ->orderBy('id asc')
-                    ->count();
-                if ($query >= 2) {
-                    ProjectStatus::updateAll([
-                        'state_id' => ProjectStatus::STATE_REJECTED
-                    ], [
-                        'state_id' => ProjectStatus::STATE_SUBMITTED,
-                        'created_by_id' => $user->id
-                    ]);
-                }
-            } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
-            }
-        }
-    }
 
     public function actionClone($id)
     {
@@ -313,7 +306,7 @@ class ProjectStatusController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     /**
      * Truncate an existing ProjectStatus model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -346,8 +339,8 @@ class ProjectStatusController extends TController
      */
     protected function findModel($id, $accessCheck = true)
     {
-        if (($model = ProjectStatus::findOne($id)) !== null) {
-
+        if (($model = ProjectStatus::findOne($id)) !== null) {            
+           
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
@@ -406,15 +399,15 @@ class ProjectStatusController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                $this->menu['view'] = [
-                'label' => '<span class="fa fa-eye"></span>',
-                'title' => Yii::t('app', 'view'),
-                'url' => [
-                'view',
-                'id' => $model->id
-                ]
-                // 'visible' => User::isAdmin ()
-                ];
+                    $this->menu['view'] = [
+                        'label' => '<span class="fa fa-eye"></span>',
+                        'title' => Yii::t('app', 'view'),
+                        'url' => [
+                            'view',
+                            'id' => $model->id
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

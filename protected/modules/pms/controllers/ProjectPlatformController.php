@@ -47,11 +47,19 @@ class ProjectPlatformController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
                             'clone',
-                            'ajax',
                             'mass'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
+                        ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax',
                         ],
                         'allow' => true,
                         'roles' => [

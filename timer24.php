@@ -24,4 +24,4 @@ cmd ( $application, 'timer/expire' );
 cmd ( $application, 'timer/today' );
 cmd ( $application, 'pms/project/update' );
 cmd ( $application, 'clear/email-queue' );
-cmd ( $application, 'pms/project-status/update-state' );
+cmd ( $application, 'pms/project/update-state' );

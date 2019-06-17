@@ -43,20 +43,19 @@ $form = TActiveForm::begin([
 </div>
 <div class="col-md-4">
 	<div class="row">
-		<?php
-             echo $form->field($time, 'estimated_time')->widget(TimePicker::className(), [
-                'name' => 'estimated_time',
-                'pluginOptions' => [
-                    'showMeridian' => false,
-                    'defaultTime' => date('00:00')
-                ],
-                'addonOptions' => [
-                    'asButton' => true,
-                    'buttonOptions' => [
-                        'class' => 'btn btn-success'
-                    ]
-                ]
-            ]) ?>
+			 <?php
+echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
+    'options' => [
+        'placeholder' => 'Enter actual time...'
+    ],
+    'pluginOptions' => [
+        'format' => 'HH:ii',
+        'autoclose' => true,
+        'showMeridian' => false,
+        'defaultTime' => date('00:00')
+    ]
+]);
+?> 
 	</div>
 </div>
 <div class="form-group clearfix">

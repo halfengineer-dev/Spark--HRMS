@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="project-status-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  \app\components\PageHeader::widget(['title'=>"Project Status"]); ?>
 
 
 
@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'project-status-detail-view',
         'model' => $model,
         'options' => [
@@ -38,10 +38,7 @@ echo \app\components\TDetailView::widget([
         'attributes' => [
             'id',
             'date:date',
-            'release_info:html',
-            'work_done:html',
-            'work_pending:html',
-            'workTimeString',
+            'workTime',
             'rate',
             [
                 'attribute' => 'state_id',
@@ -66,11 +63,26 @@ echo \app\components\TDetailView::widget([
         ]
     ])?>
 
+<div class="row">
+				<div class="col-md-6">
+					<h4>Work Done</h4>
+					<p>
+				<?php
+    echo $model->work_done;
+    ?>
+				</p>
+				</div>
+				<div class="col-md-6">
+					<h4>Work Pending</h4>
+					<p>
+				<?php
 
-<?php  ?>
-
-
-		<?php
+    echo $model->work_pending;
+    ?>
+				</p>
+				</div>
+			</div>
+<?php
 
 echo UserAction::widget([
     'model' => $model,

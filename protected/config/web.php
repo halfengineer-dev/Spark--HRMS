@@ -92,7 +92,7 @@ $config = [
         'view' => [
             'theme' => [
                 'class' => 'app\components\AppTheme',
-                'name' => 'new'
+                'name' => 'new-html'
             ]
         ]
     ],
@@ -207,7 +207,8 @@ $config['modules']['review'] = [
 ];
 $config['modules']['notification'] = [
     'class' => 'app\modules\notification\Module',
-    'isNotify' => false
+    'isNotify' => false,
+    '$isnotificationOnApp' =>  false
 ];
 $config['modules']['fileshare'] = [
     'class' => 'app\modules\fileshare\Module'

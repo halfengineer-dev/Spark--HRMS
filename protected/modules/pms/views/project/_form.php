@@ -33,15 +33,15 @@ use yii\helpers\Html;
 
 
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
- 		
-         <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
+ 		 <?php echo $form->field($model, 'manager_id')->dropDownList($model->getManagerOptions(), ['prompt' => '---SELECT---']) ?>
+         <?php //echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
 	</div>
 	<div class="col-md-3">
-			 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => ''])  ?>
+			 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => ''])  ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		
 
 
@@ -49,7 +49,7 @@ use yii\helpers\Html;
 	 		
 
 
-		 <?php echo $form->field($model, 'is_archived')->checkbox() ?>
+		 <?php //echo $form->field($model, 'is_archived')->checkbox() ?>
 	 		
 	
 		 <?php
@@ -88,7 +88,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
 	 	
-		 <?php echo $form->field($model, 'manager_id')->dropDownList($model->getManagerOptions(), ['prompt' => '']) ?>
+		
 	 			</div>
 
 

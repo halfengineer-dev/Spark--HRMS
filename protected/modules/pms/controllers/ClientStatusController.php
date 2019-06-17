@@ -53,9 +53,9 @@ class ClientStatusController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [

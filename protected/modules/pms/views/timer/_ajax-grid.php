@@ -26,13 +26,8 @@ echo TGridView::widget([
 
             'id',
             //'work_time:time',
-            [
-                'attribute' => 'work_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->convert_seconds();
-                }
-            ],
+            'workTime',
+           
             [
                 'attribute' => 'task_id',
                 'format' => 'raw',

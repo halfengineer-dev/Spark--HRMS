@@ -35,7 +35,8 @@ class ClientController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -49,13 +50,13 @@ class ClientController extends TController
                             'view',
                             'update',
                             'clone', 
-                            'ajax',
-                            'mass'
+                            'ajax'
+                            
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [

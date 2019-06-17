@@ -29,6 +29,7 @@ use yii2fullcalendar\models\Event;
 use yii\data\ActiveDataProvider;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
+use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -73,7 +74,9 @@ class ProjectController extends TController
                             'delete-user',
                             'clone',
                             'close-all',
-                            'mark-fixed'
+                            'mark-fixed',
+                            'message',
+                            'conclusion'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -132,18 +135,18 @@ class ProjectController extends TController
 
         $this->redirect($model->getUrl());
     }
-    
+
     public function actionMarkFixed($id)
     {
         $model = $this->findModel($id);
-         
+
         $tasksQuery = Task::find()->where([
             'project_id' => $model->id,
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
-        
+
         $count = $tasksQuery->count();
-        
+
         if ($count > 0) {
             foreach ($tasksQuery->each() as $task) {
                 $task->state_id = Task::STATE_CLOSED;
@@ -153,9 +156,7 @@ class ProjectController extends TController
         } else {
             Yii::$app->session->setFlash('info', 'No under-review tasks found for this project!');
         }
-        
     }
-    
 
     public function actionArchived($id, $restore = null)
     {
@@ -168,7 +169,9 @@ class ProjectController extends TController
             $model->is_archived = true;
         }
         $model->updateHistory('Projected is ' . $model->is_archived ? 'Archived' : 'Unarchived');
-        $model->updateAttributes('is_archived');
+        $model->updateAttributes([
+            'is_archived'
+        ]);
 
         $this->redirect($model->getUrl());
     }
@@ -449,6 +452,92 @@ class ProjectController extends TController
             'model' => $model,
             'dataProvider' => $dataProvider,
             'searchModel' => $searchModel
+        ]);
+    }
+
+    public function actionConclusion($id)
+    {
+        $model = Project::find()->where([
+            'id' => $id
+        ])->one();
+      
+        $tasks = $model->tasks;
+     
+        if ($tasks != null) {
+            foreach ($tasks as $task) {
+                if ($task->state_id != Task::STATE_CLOSED) {
+                    $task->updateAttributes([
+                        'state_id' => Task::STATE_CLOSED,
+                        'conclusion' => "Project is Completed."
+                    ]);
+                }
+            }
+        }
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+
+        if ($model->load($post)) {
+            if ($model->conclusion == null)
+                $model->conclusion = "Project is Closed.";
+            $model->state_id = Project::STATE_CLOSED;
+
+            if ($model->save()) {
+                $this->redirect(array(
+                    'view',
+                    'id' => $model->id
+                ));
+            } 
+        }
+        $this->updateMenuItems($model);
+        return $this->render('conclusion', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionMessage($id = null)
+    {
+        $model = $this->findModel($id);
+        $project_title = Html::encode($model->title);
+        $model->title = null;
+        $model->description = null;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if (isset($post['Project'])) {
+
+            if ($post['Project']['title'] == null) {
+                $model->addError('title', 'Subject cannot be blank');
+            }
+            if ($post['Project']['description'] == null) {
+                $model->addError('description', 'Message cannot be blank');
+            }
+            if ($post['Project']['title'] != null && $post['Project']['description'] != null) {
+                $model->description = $post['Project']['description'];
+                $model->title = $post['Project']['title'];
+                // $view = \yii::$app->view->renderFile('@app/modules/pms/template/projectMeeting.php', [
+                // 'model' => $this
+                // ]);
+                $view = 'projectMeeting.php';
+                $subject = $id . '-' . $project_title . ': ' . $post['Project']['title'];
+                $content = $id . '-' . $project_title . ': ' . $post['Project']['title'];
+                $model->sendMailToTeam($subject, $content, $model, $view);
+                Yii::$app->session->setFlash('success', 'Your Message has been sent!');
+                $this->redirect(array(
+                    'view',
+                    'id' => $id
+                ));
+            }
+        }
+
+        return $this->render('message', [
+            'model' => $model
         ]);
     }
 

@@ -48,10 +48,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
             'date:date',
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
-            'workTimeString', 
+            'workTime', 
             /* 'extra_work:html',*/
-            'extraTimeString', 
-            'finalTimeString',
+            'extraTime', 
+            'finalTime',
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],

@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 
 /**
  * This is the model class for table "tbl_pms_task".
@@ -42,7 +42,7 @@
  */
 namespace app\modules\pms\models;
 
-use Codeception\Lib\Notification;
+
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
@@ -52,6 +52,8 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
+use app\modules\notification\models\Notification;
+use app\models\EmailQueue;
 
 class Task extends \app\components\TActiveRecord
 {
@@ -293,7 +295,6 @@ class Task extends \app\components\TActiveRecord
                     'milestone_id',
                     'duplicate_id',
                     'priority_id',
-                    'actual_time',
                     'assign_to_id',
                     'created_by_id'
                 ],
@@ -329,6 +330,13 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 256
+            ],
+            [
+                [
+                    'conclusion'
+                ],
+                'required',
+                'on' => "conclusion"
             ],
             [
                 [
@@ -436,6 +444,18 @@ class Task extends \app\components\TActiveRecord
         ]);
     }
 
+    
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        
+        $scenarios['conclusion'] = [
+            'conclusion'
+        ];
+        
+        return $scenarios;
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -512,17 +532,19 @@ class Task extends \app\components\TActiveRecord
             'task_id' => 'id'
         ]);
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
      */
     public function getActiveTimer()
     {
-        return Timer::find()->where( [
+        return Timer::find()->where([
             'task_id' => $this->id,
             'state_id' => Timer::STATE_START
         ])->one();
     }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -544,6 +566,7 @@ class Task extends \app\components\TActiveRecord
             'Feed',
             'model_id'
         ];
+      
         return $relations;
     }
 
@@ -568,6 +591,11 @@ class Task extends \app\components\TActiveRecord
         $relations['type_id'] = [
             'type',
             'TaskType',
+            'id'
+        ];
+        $relations['platform_id'] = [
+            'platform',
+            'ProjectPlatform',
             'id'
         ];
         return $relations;
@@ -617,23 +645,23 @@ class Task extends \app\components\TActiveRecord
                         return false;
                     break;
                 case self::STATE_INPROGRESS:
-                    $this->start_date = date("Y-m-d H:i:s");
+                 //  $this->start_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_UNDERREVIEW:
-                    if (! $this->isAllowed())
-                        return false;
-                    if (! isset($this->conclusion))
+                    if (!$this->conclusion)
+                    {
                         Yii::$app->response->redirect([
-                            '/task/conclusion',
+                            'pms/task/conclusion',
                             'id' => $this->id
                         ])->send();
+                    }
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
                     $this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_HOLD:
-                    $this->start_date = date("Y-m-d H:i:s");
+                    $this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_CLOSED:
                     $this->end_date = date("Y-m-d H:i:s");
@@ -657,9 +685,9 @@ class Task extends \app\components\TActiveRecord
                 case self::STATE_NEW:
                     break;
                 case self::STATE_ASSIGNED:
+                  
                     $sub = 'New Task Assigned : ' . $this->id . $this->title;
-                    $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
-                    $this->assignTo->assignTaskMail($sub);
+                    $this->assignTaskMail($sub);
                     $this->project->sendMailToTeam($sub, $content);
                     break;
                 case self::STATE_INPROGRESS:
@@ -691,14 +719,12 @@ class Task extends \app\components\TActiveRecord
         }
         return parent::afterSave($insert, $changedAttributes);
     }
-    
-    
+
     public function getTimerStatus()
     {
         $timer = Timer::find()->where([
             'task_id' => $this->id,
             'state_id' => Timer::STATE_START
-            
         ])->one();
         if ($timer != null) {
             return "Running";
@@ -896,6 +922,7 @@ class Task extends \app\components\TActiveRecord
         ]);
         return $task;
     }
+
     public static function getMy()
     {
         $task = self::find()->Where([
@@ -908,6 +935,7 @@ class Task extends \app\components\TActiveRecord
         ]);
         return $task;
     }
+
     public static function completeTasks()
     {
         $projectid = Team::find()->select([
@@ -1053,8 +1081,11 @@ class Task extends \app\components\TActiveRecord
         $valid = true;
         $timecheck = '0:30';
         $time1 = strtotime($timecheck) - strtotime('TODAY');
-        $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
-        $this->estimated_time = $time2;
+        $time2 = $this->estimated_time;
+        if (strstr($this->estimated_time, ':')) {
+            $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
+        }
+      
         if ($time2 < $time1) {
             $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
             $valid = false;
@@ -1062,14 +1093,18 @@ class Task extends \app\components\TActiveRecord
         return $valid;
     }
 
-    public static function convert_seconds($time)
-    {
-        return gmdate("H:i:s", $time);
-    }
     
+    public function getEstimatedTime()
+    {
+        return gmdate("H:i:s", $this->estimated_time);
+    }
+    public function getActualTime()
+    {
+        return gmdate("H:i:s", $this->actual_time);
+    }
+
     public function isDelayed()
     {
-       
         $start_date = $this->start_date;
         $end_date = $this->end_date;
         $begin = strtotime($start_date);
@@ -1077,7 +1112,22 @@ class Task extends \app\components\TActiveRecord
         $end = strtotime($end_date);
         if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW)
             return true;
-            
-            return false;
+
+        return false;
+    }
+    
+    public function assignTaskMail($sub)
+    {
+      
+        $message = \yii::$app->view->renderFile('@app/modules/pms/template/task.php', [
+            'model' => $this
+        ]);
+       
+        $to_mail = $this->assignTo->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message
+        ], true);
     }
 }
