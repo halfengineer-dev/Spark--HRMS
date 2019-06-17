@@ -25,6 +25,12 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class="col-sm-6">
+			<p>
+					<strong>CONCLUSION : </strong> <?php echo $model->conclusion;?>  </p> 
+		</div>
+		<div class="col-sm-6">
+		
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'ticket-detail-view',
         'model' => $model,
@@ -32,7 +38,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             /*'title',*/
-            /*'description:html',*/
+            'description:html',
             [
 			'attribute' => 'helpdesk_id',
 			'format'=>'raw',
@@ -76,7 +82,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			],
         ],
     ]) ?>
-
+</div>
 
 <?php  echo $model->description;?>
 
@@ -90,7 +96,6 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		</div>
 </div>
- 
 
 
 	<div class=" panel ">
