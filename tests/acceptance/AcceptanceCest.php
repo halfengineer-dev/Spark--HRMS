@@ -70,10 +70,7 @@ class AcceptanceCest
         $I->seeNumberOfElements('.has-error', $count);
     }
 
-    /**
-     *
-     * @group guest
-     */
+
     public function SignUpFormWithRightCredentials(AcceptanceTester $I)
     {
         $password = \Helper::faker()->password;
@@ -169,6 +166,6 @@ class AcceptanceCest
         $I->amGoingTo('submit email field without email');
         $I->click('send-button');
         $I->expectTo('see validations errors');
-        $I->seeElement('.required');
+        $I->seeElement('.has-error');
     }
 }
