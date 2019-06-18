@@ -2467,11 +2467,14 @@ div.tagsinput span.tag a {
 
 .content-list .menu-icon {
 	display: block;
-	float: left;
+	float: none;
 	width: 90px;
 	text-align: center;
 	font-size: 14px;
 	padding: 5px;
+	margin: auto !important;
+	margin-bottom: 20px !important;
+	margin-top: -40px !important;
 }
 
 .content-list .progress {
@@ -2488,9 +2491,7 @@ div.tagsinput span.tag a {
 
 .content-list .menu-text {
 	display: block;
-	margin-left: 26px;
 	text-transform: none;
-	padding-right: 15px
 }
 
 .content-list .menu-info {
@@ -2521,7 +2522,14 @@ div.tagsinput span.tag a {
 	color: #1fae66;
 	border-color: #1fae66
 }
-
+.list-wrapper.feature-2 {
+	background: #fff;
+	box-shadow: 0px 0px 5px #ccc;
+	padding: 15px;
+	text-align: center;
+	min-height: 300px !important;
+	margin-bottom: 70px;
+}
 .content-list ul li.align-right .menu-icon {
 	float: right;
 	margin-right: 0;
@@ -2662,11 +2670,6 @@ div.tagsinput span.tag a {
 
 .content-blog-small .menu-icon {
 	font-size: 32px;
-	margin-right: 22px
-}
-
-.content-blog-small .menu-text {
-	margin-left: 115px;
 }
 
 .content-blog-small .list-wrapper>li {
@@ -7147,7 +7150,6 @@ footer .vd_bottom {
 .banner-bottom h3 {
 	margin: 5px 0;
 }
-
 .feature-icons i {
 	background: #1fae66;
 	border-radius: 2px;
@@ -7155,8 +7157,9 @@ footer .vd_bottom {
 	height: 80px;
 	line-height: 80px;
 	width: 80px;
+	border-radius: 50%;
+	font-size: 35px;
 }
-
 .font-size-24 {
 	font-size: 24px !important;
 }
@@ -7811,36 +7814,10 @@ ul{
 
 
 /*features*/
-.menu-icon.revse.feature-icons {
-    float: right !important;
-}
-.menu-text.proper {
-    margin-left: 0px !important;
-}
-.menu-icon.revse.feature-icons {
-    margin-bottom: 70px !important;
-}
-.menu-text.proper {
-
-    text-align: right !important;
-
-}
-.content-list.content-blog-small.clearfix.mt {
-
-    margin-top: 15px;
-
-}
-.content-list.content-blog-small.clearfix {
-
-    margin-top: 20px;
-
-}
-.content-blog-small .revse{
-	margin-left:22px !important;
-}
-.font-size-18 {
-    font-size: 16px !important;
-    font-weight: 600 !important;
-    color: #474444 !important;
+.list-wrapper {
+	background: #fff;
+	box-shadow: 0px 0px 5px #ccc;
+	padding: 15px;
+	text-align: center;
 }
 /*featues*/
