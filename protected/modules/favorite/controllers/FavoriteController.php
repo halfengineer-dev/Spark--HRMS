@@ -189,7 +189,6 @@ class FavoriteController extends TController
             ->limit('5')->orderBy([
                 'id' => SORT_DESC
             ])
-            
             ->all();
             if ($favorites) {
                 foreach ($favorites as $favorite) {
