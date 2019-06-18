@@ -17,7 +17,7 @@
 
 			<br> <br>
 			<div class="row">
-				<div class="col-sm-3">
+				<div class="col-md-3 col-sm-4">
 
 					<div
 						class="list-wrapper  feature-2 animated fadeInRightBig">
@@ -39,7 +39,7 @@
 
 				</div>
 
-				<div class="col-sm-3">
+				<div class="col-md-3 col-sm-4">
 
 					<div
 						class="list-wrapper  feature-2 animated fadeInRightBig">
@@ -57,7 +57,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-3">
+				<div class="col-md-3 col-sm-4">
 					<div
 						class="list-wrapper  revse  feature-2 animated fadeInRightBig">
 						<div class="content-list content-blog-small clearfix mb">
@@ -77,7 +77,7 @@
 
 				</div>
 
-				<div class="col-sm-3">
+				<div class="col-md-3 col-sm-4">
 
 					<div
 						class="list-wrapper  revse  feature-2 animated fadeInRightBig">
@@ -96,7 +96,7 @@
 					</div>
 				</div>
 
-					<div class="col-sm-3">
+					<div class="col-md-3 col-sm-4">
 						<div
 							class="list-wrapper  feature-2 animated fadeInRightBig">
 							<div class="content-list content-blog-small clearfix mb">
@@ -114,7 +114,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-sm-3">
+					<div class="col-md-3 col-sm-4">
 						<div
 							class="list-wrapper  feature-2 animated fadeInRightBig">
 							<div class="content-list content-blog-small clearfix mb">
@@ -130,7 +130,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-sm-3">
+					<div class="col-md-3 col-sm-4">
 						<div
 							class="list-wrapper  feature-2 animated fadeInRightBig">
 							<div class="content-list content-blog-small clearfix mb">
@@ -148,7 +148,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-sm-3">
+					<div class="col-md-3 col-sm-4">
 						<div
 							class="list-wrapper  feature-2 animated fadeInRightBig">
 							<div class="content-list content-blog-small clearfix mb">
