@@ -219,12 +219,12 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('helpdesk')) {
-            $nav_left['helpdesk'] = self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::isAdmin(), [
-                self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isAdmin()),
+            $nav_left['helpdesk'] = self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::isUser(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isUser()),
             ]);
         }
         if (yii::$app->hasModule('attendance'))

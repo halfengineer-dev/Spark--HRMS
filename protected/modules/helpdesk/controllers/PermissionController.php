@@ -101,12 +101,13 @@ class PermissionController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new Permission();
         $model->loadDefaultValues();
         $model->state_id = Permission::STATE_ACTIVE;
-
+        $model->helpdesk_id = $id;
+       
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);

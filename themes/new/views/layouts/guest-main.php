@@ -363,8 +363,6 @@ AppAsset::register($this);
 		src="<?php echo $this->theme->getUrl('plugins/breakpoints/breakpoints.js')?>"></script>
 	<script type="text/javascript"
 		src="<?php echo $this->theme->getUrl('plugins/dataTables/jquery.dataTables.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/js/jquery.prettyPhoto.js')?>"></script>
 
 	<script type="text/javascript"
 		src="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js')?>"></script>

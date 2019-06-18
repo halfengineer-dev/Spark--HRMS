@@ -1,5 +1,6 @@
 <?php
 
+use app\components\TDashBox;
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -8,6 +9,7 @@ use app\models\User;
 
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use app\modules\helpdesk\models\Ticket;
 /**
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
@@ -17,6 +19,7 @@ use yii\widgets\Pjax;
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_type-grid"])?>
 <?php Pjax::begin(['id'=>'type-pjax-grid']); ?>
+
     <?php echo TGridView::widget([
     	'id' => 'type-grid-view',
         'dataProvider' => $dataProvider,

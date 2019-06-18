@@ -50,7 +50,7 @@ echo TBaseDashBox::widget([
                 '/helpdesk/ticket'
             ]),
             
-            'data' => Ticket::findActive(0)->count(),
+            'data' => Ticket::getOpenTickets()->count(),
             'header' => "Tickets"
         ],
         [

@@ -15,6 +15,7 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use yii\helpers\Url;
 /**
  * TypeController implements the CRUD actions for Type model.
  */
@@ -46,7 +47,8 @@ class TypeController extends TController
 												'update',
 												'clone',
 												'ajax',
-												'mass'
+												'mass',
+										        'category'
 										],
 										'allow' => true,
 										'roles' => [
@@ -78,10 +80,24 @@ class TypeController extends TController
     {
         $searchModel = new TypeSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $data =[];
+        $records = Type::findActive()->all();
+        foreach($records as $record){
+            $data['url'] = Url::toRoute([
+                'type/category',
+                'id'=>$record->id
+            ]);
+            $data['data'] = $record->id;
+            $data['header'] = $record->title;
+            $type[] = $data;
+        }
+        
  		$this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'type' => $type
         ]);
     }
 
@@ -98,6 +114,14 @@ class TypeController extends TController
 
     }
 
+    public function actionCategory($id)
+    {
+        return $this->render('category',[
+            'id' => $id
+        ]);
+    }
+    
+    
     /**
      * Creates a new Type model.
      * If creation is successful, the browser will be redirected to the 'view' page.

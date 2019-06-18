@@ -28,7 +28,7 @@ $dataProvider = $model->getLastReleases(true);
     echo TGridView::widget([
         'id' => 'release-sheet-grid-view',
         'dataProvider' => $dataProvider,
-       // 'filterModel' => $searchModel,
+        'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
