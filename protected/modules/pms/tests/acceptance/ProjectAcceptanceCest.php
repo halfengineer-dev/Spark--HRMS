@@ -3,7 +3,7 @@ namespace pms;
 
 use AcceptanceTester;
 
-class ProjectAcceptanceCesta
+class ProjectAcceptanceCest
 
 {
 
