@@ -82,6 +82,7 @@ class TypeController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
         $data =[];
+        $type =[];
         $records = Type::findActive()->all();
         foreach($records as $record){
             $data['url'] = Url::toRoute([

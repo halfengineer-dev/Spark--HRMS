@@ -249,6 +249,7 @@ class TaskController extends TController
         $model->description = $old->description;
 
         $model->project_id = $old->project_id;
+        $model->assign_to_id = $old->assign_to_id;
 
         $model->type_id = $old->type_id;
 

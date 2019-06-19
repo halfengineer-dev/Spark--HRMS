@@ -87,7 +87,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'TS-' . $this->id . ':' . $this->title;
+        return 'Task-' . $this->id . ':' . $this->title;
     }
 
     public static function getProjectOptions()
@@ -551,7 +551,8 @@ class Task extends \app\components\TActiveRecord
         return Favorite::find()->where([
             'model_type' => get_class($this),
             'model_id' =>  $this->id,
-            'state_id' => Favorite::STATE_ACTIVE
+            'state_id' => Favorite::STATE_ACTIVE,
+            'created_by_id' => \Yii::$app->user->id
         ])->one();
     }
 
@@ -1140,4 +1141,34 @@ class Task extends \app\components\TActiveRecord
             'html' => $message
         ], true);
     }
+    public static function favoriteTask()
+    {
+        $model= new Task();
+        $query = self::find();
+        
+        
+        $subQuery = Favorite::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+       
+        $query->andWhere([
+            'in',
+            'id',
+            $subQuery
+            
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
+    
 }

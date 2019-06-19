@@ -276,7 +276,8 @@ public static function getProjectOptions()
 	    
 	    $old = Favorite::find()->where([
 	        'model_type' => get_class($obj),
-	        'model_id' => $obj->id
+	        'model_id' => $obj->id,
+	        'created_by_id' => \Yii::$app->user->id
 	    ])->one();
 	    
 	    if ($old) {
