@@ -90,3 +90,118 @@ make sure you give READ/WRITE permission to your folder.
 ## License
 
 **www.toxsl.com** 
+
+
+**Dashboard**
+
+No need to show IT, BDE, HR, DEVELOPER for everyone, it will be for admin only as well as View will change for every indvidual user
+
+Stats will also changes same like the previous promis with pending approval, all stats will show in even sequence not in odd.
+
+**Helpdesk**
+ 
+ 1. Help desk module will create for Ticket genration and View where we can add ticket, can see list of tickets, Created ticket and closed tickets.
+
+2. There will be diffrent type Departments we can choose for ticket genration :
+
+**IT**
+
+**HR**
+
+**ADMIN**
+
+
+3. NOTIFICATIONS : 
+
+Whenever ticket will be created then notification will be send to that person who is assigned for that particular ticket.
+
+Email will be come to that person as well who has genrated the ticket.
+
+Number of days allowed for acess email send to user who has created ticket under permission Type Ticket 
+
+Email notifications will send to Assigned user as well for no of due days.
+
+email will be come for state change for example (rejected/assigned/underreview) 
+
+Once allowed days about to expire then day before email will be send to user as reminder.
+
+
+
+4. When we create ticket then there is two type categories :
+
+Permission based : where user will request for the login credintional and it has some timeline for the  user for acess for eg: 
+
+How many days allowed to that user for the acess. 
+il
+Report Based : Where user will explain Complete reason. 
+
+5. Add ticket: 
+
+Title feild (it will show suggestions, if ticket is created already or not, if already created then it will not create new one if previous one exsit)
+
+It will show Help suggestions as well if there is similar kind of ticket will be genrated. 
+
+Text area : User will explain all the details.
+
+6. Ticket Code : 
+
+Once ticket will be created then there will be Tikcet Code will be genrated for that particular ticket. 
+
+
+7. State: 
+
+There should be State also defined that it is on NEW, ASSIGNED, INPROGRESS, REJECTED, FIXED, UNDERREVIEW. 
+
+Fixed action can be perform from that user who has genrate the ticket.
+
+8. Comment section 
+
+This section will be like Threat where reply can be done. Everything will be done under one ticket all discussion. 
+
+**Trainings**
+
+
+There are sessions only and everything will be under sessions not show out of the session like attendies, feedback, skills.
+
+If training will create then it will be current date to 7 days.
+
+View of session feilds need to improve. 
+
+State should be correct everywhere. 
+
+Approved, scahdeule 
+
+Agenda will be on first even the form layout should be improve.
+
+View, add attandies, skills 
+
+**Clone**
+
+
+If we will clone then there should be option for checkbox to ask if you want to continue previous data or not.
+
+**PMS**
+
+
+It should be very specific for every  There should not be any other things, user can see thier own tasks  as well as user can see pending tasks.
+
+Platform should be linked
+
+everything should be in proper layout and show on up which is more important For example END DATE, START DATE.
+
+
+>Task Links
+
+Task ID 
+Correct task
+Relation with previous tasks.
+
+
+If there is any duplicay then there should be an option to Mark as duplicate. 
+
+Option for add link.
+
+ADD/VIEW/ DELETE 
+
+
+
