@@ -912,15 +912,7 @@ class ProjectController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-
-                        $this->menu['favorite'] = [
-                            'label' => '<span class="' . (($model->isFavorite) ? 'glyphicon glyphicon-star' : 'glyphicon glyphicon-star-empty') . '"></span>',
-                            'title' => Yii::t('app', 'Favorite'),
-                            'url' => $model->getUrl('favorite')
-                            // 'visible' => User::isAdmin ()
-                        ];
-
-                        $this->menu['update'] = [
+                          $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')

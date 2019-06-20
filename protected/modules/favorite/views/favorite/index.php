@@ -71,9 +71,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 					if (User::isAdmin()) {
 					    $item =     [
 					        'label' => 'Users',
-					        'content' => $this->render('@app/modules/training/views/session/_grid.php', [
-					            'dataProvider' => Session::favoriteSession(),
-					            'searchModel' => new \app\modules\training\models\search\Session()
+					        'content' => $this->render('//user/_grid.php', [
+					            'dataProvider' => User::favoriteUser(),
+					            'searchModel' => new app\models\search\User()
 					        ])
 					    ];
 					    array_push($items, $item);

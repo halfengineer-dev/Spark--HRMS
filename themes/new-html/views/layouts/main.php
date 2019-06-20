@@ -8,7 +8,7 @@ use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
 use app\modules\notification\widgets\NotificationWidget;
-use app\modules\favorite\widgets\FavoriteWidget;
+use app\modules\favorite\widgets\FavoriteNavbar;
 
 $user = Yii::$app->user->identity;
 
@@ -147,7 +147,7 @@ $this->beginBody()?>
 					<!--right notification start-->
 					<div class="right-notification">
 						<ul class="notification-menu">
-						<li><?php echo FavoriteWidget::widget();?></li>
+						<li><?php echo FavoriteNavbar::widget();?></li>
 							<li><?php echo NotificationWidget::widget();?></li>
 							<li><a href="" class="taskname">
 									<div class="input-group">
