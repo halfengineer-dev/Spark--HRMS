@@ -40,7 +40,7 @@ class Favorite extends \app\components\TActiveRecord
 {
 	public  function __toString()
 	{
-		return (string)$this->project_id;
+	    return (string)$this->title();
 	}
 public static function getProjectOptions()
 	{
@@ -273,8 +273,7 @@ public static function getProjectOptions()
 	}	
 	public static function add($obj)
 	{
-	    
-	    $old = Favorite::find()->where([
+	   $old = Favorite::find()->where([
 	        'model_type' => get_class($obj),
 	        'model_id' => $obj->id,
 	        'created_by_id' => \Yii::$app->user->id
@@ -318,8 +317,16 @@ public static function getProjectOptions()
 	public function createUrl($model,$id)
 	{
 	    $modelType = $model;
+	 
 	    $model = $modelType::findOne($id);
 	    return $model->getUrl();
+	}
+	
+	public function title()
+	{
+	    $modelType = $this->model_type; 
+	    $model = $modelType::findOne($this->model_id);
+	    return $model;
 	}
 	
 }

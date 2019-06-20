@@ -87,7 +87,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Task-' . $this->id . ':' . $this->title;
+        return $this->id .' [' . date("m/d/Y",strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ' . $this->title;
     }
 
     public static function getProjectOptions()

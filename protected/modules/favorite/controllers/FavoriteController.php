@@ -6,8 +6,7 @@
 namespace app\modules\favorite\controllers;
 
 use Yii;
-use app\models\Favorite;
-use app\models\search\Favorite as FavoriteSearch;
+
 use app\components\TController;
 use yii\web\NotFoundHttpException;
 use app\models\User;
@@ -16,6 +15,9 @@ use app\components\TActiveForm;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use yii\helpers\Url;
+use app\modules\favorite\models\Favorite;
+use app\modules\favorite\models\search\Favorite as FavoriteSearch;
+
 
 /**
  * FavoriteController implements the CRUD actions for Favorite model.
@@ -202,7 +204,7 @@ class FavoriteController extends TController
                     $response['data'][] = [
                         'key' => $favorite->id,
                         'html' => "<a class='content' data-id='{$favorite->id}' href='$url'> <div class='notification-item'>
-                        <p class='item-title'>$favorite->model_type   <spna class='pull-right'> $time </span></p>
+                        <p class='item-title'>$favorite<spna class='pull-right'> $time </span></p>
                        
                         </div>
                         </a>"
