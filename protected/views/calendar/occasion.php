@@ -26,12 +26,15 @@ use app\models\User;
             ];
         }
     }
-    $JSEventClick = <<<EOF
-    function(calEvent, jsEvent, view) {
-     window.location.href = calEvent.url;
-    }
-    EOF;
     ?>
+         <?php
+
+        $JSEventClick = <<<EOF
+        function(calEvent, jsEvent, view) {
+         window.location.href = calEvent.url;
+        }
+        EOF;
+        ?>
 
 <div class="page-head"></div>
 

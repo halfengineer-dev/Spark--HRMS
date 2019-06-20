@@ -53,13 +53,15 @@ use yii\web\JsExpression;
         $event->borderColor = "#FF9966";
         $events[] = $event;
     }
+    ?>  
+ <?php
 
-    $JSEventClick = <<<EOF
-    function(calEvent, jsEvent, view) {
-     window.location.href = calEvent.url;
-    }
-    EOF;
-    ?>
+$JSEventClick = <<<EOF
+function(calEvent, jsEvent, view) {
+ window.location.href = calEvent.url;
+}
+EOF;
+?>
 
 <div class="page-head"></div>
 
@@ -77,6 +79,7 @@ echo yii2fullcalendar::widget([
     ]
 ]);
 ?>
+
 
 
 
