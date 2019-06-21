@@ -9,6 +9,8 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\modules\helpdesk\models\Ticket as TicketModel;
+use app\models\User;
+use app\modules\helpdesk\models\search\Ticket;
 
 /**
  * Ticket represents the model behind the search form about `app\modules\helpdesk\models\Ticket`.
@@ -83,9 +85,16 @@ class Ticket extends TicketModel
 
         if ($user_id != null) {
             $query->andWhere([
-                'created_by_id' => $user_id
+                'created_by_id' => $user_id 
             ]);
         }
+        if(!User::isAdmin()){
+            $query->andWhere([
+                'assign_to_id'=>\Yii::$app->user->id,
+            ]);
+        }
+        
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [

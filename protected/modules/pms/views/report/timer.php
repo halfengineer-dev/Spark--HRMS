@@ -20,10 +20,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 	<div class=" panel ">
 
 		<div class="panel-body">
-			<h3>
-			<?php echo Yii::t('app','Timers')?>
-			
-			</h3>
+		<?=  \app\components\PageHeader::widget(['title'=>'Timers']); ?>			
+		
 		</div>
 	</div>
 
@@ -40,13 +38,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                 'label' => 'Running',
            
                 'content' => $this->render('_timer-report', [
-                    'dataProvider' => $dataProvider
+                    'dataProvider' => $model->teamTimers()
                 ])
             ],
             [
                 'label' => 'Not Running',
-                'content' => $this->render('_timer-report', [
-                    'dataProvider' => $dataProvider
+                'content' => $this->render('_list-report', [
+                    'dataProvider' => $model->teamNoTimers()
                 ])
             ]
         ],

@@ -34,11 +34,17 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
+		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
 	 		
 
+		 <?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
+	 		
 
-		 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '']) ?>
+	</div>
+	<div class="col-md-6">
+
+
+ <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
 	 		
 
 
@@ -48,13 +54,6 @@ echo $form->errorSummary($model);
 
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
-
-
-		 <?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
-	 		
-
-	</div>
-	<div class="col-md-6">
 
 		
 		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>

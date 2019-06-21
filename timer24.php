@@ -25,3 +25,4 @@ cmd ( $application, 'timer/today' );
 cmd ( $application, 'pms/project/update' );
 cmd ( $application, 'clear/email-queue' );
 cmd ( $application, 'pms/project/update-state' );
+cmd ( $application, 'attendance/record/sync-attendence');

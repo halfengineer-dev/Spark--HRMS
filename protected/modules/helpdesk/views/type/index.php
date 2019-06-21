@@ -16,28 +16,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
 <div class="wrapper">
 	<div class="panel">
-
+<?=  \app\components\PageHeader::widget(); ?>
 		<div class="panel-body">
 <?php
 echo TDashBox::widget([
-    'items' => [
-        [
-            'url' => Url::toRoute([
-                'type/add'
-            ]),
-
-            'data' => Ticket::findActive()->count(),
-            'header' => 'HR'
-        ],
-        [
-            'url' => Url::toRoute([
-                'type/add'
-            ]),
-            
-            'data' => Ticket::findActive()->count(),
-            'header' => 'IT'
-        ],
-    ]
+    'items' => 
+            $type
+    
 ]);
 ?>
 
@@ -55,5 +40,4 @@ echo TDashBox::widget([
 		</div>
 	</div>
 
-</div>
 

@@ -29,6 +29,8 @@
  */
 namespace app\modules\helpdesk\models;
 
+use Codeception\Lib\Notification;
+use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\helpdesk\models\Ticket;
@@ -152,10 +154,19 @@ class Ticket extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
+            if (empty($this->assign_to_id))
+                $this->assign_to_id = $this->getManagerId();
         } else {}
         return parent::beforeValidate();
     }
 
+    public function getManagerId()
+    {
+        $department = Department::find()->where(['title' => 'IT'])->one();
+        return $department->manager_id;
+    }
+    
+    
     /**
      *
      * @inheritdoc
@@ -178,7 +189,7 @@ class Ticket extends \app\components\TActiveRecord
                     'helpdesk_id',
                     'estimated_time',
                     'actual_time',
-                    'assign_to_id',
+                   // 'assign_to_id',
                     'created_by_id'
                 ],
                 'required'
@@ -197,7 +208,7 @@ class Ticket extends \app\components\TActiveRecord
                     'priority_id',
                   //  'estimated_time',
                    // 'actual_time',
-                    'assign_to_id',
+                    //'assign_to_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -209,6 +220,7 @@ class Ticket extends \app\components\TActiveRecord
                     'created_on',
                     'estimated_time',
                     'actual_time',
+                    'assign_to_id',
                 ],
                 'safe'
             ],
@@ -414,34 +426,93 @@ class Ticket extends \app\components\TActiveRecord
         return true;
     }
     
-    public function afterSave($insert, $changedAttributes)
+     public function getSubject()
     {
-            $sub = 'New Ticket Created';
-            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
-                'model' => $this
-            ]);
-            $email = User::find()->where([
-                'id' => $this->assign_to_id,
-            ])->one();
-            $to_mail = $email->email;
-            EmailQueue::add([
-                'to' => $to_mail,
-                'subject' => $sub,
-                'html' => $message,
-                'model' => $this
-            ], true);
-           
-            EmailQueue::sendEmailToAdmins([
-                'to' => $to_mail,
-                'subject' => $sub,
-                'html' => $message,
-                'model' => $this
-            ], true);
-            
-            $this->processFeed($insert, $changedAttributes);
-            
-            
+        $subject = '[' . $this . ']' . $this->title . ' State Changed to ' . $this->getState();
+        return $subject;
     }
+    
+    public function getContent($old_state)
+    {
+        $msg = 'TASK: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        return $msg;
+    }
+    
+    public function afterSave($insert, $changedAttributes)      
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+  
+        if ($old_state != $this->state_id) {
+            $sub = $this->getSubject();
+            $content = $this->getContent($old_state);
+          
+        switch ($this->state_id) {
+            case self::STATE_NEW:
+                break;
+            case self::STATE_ASSIGNED:
+                $this->userMail($sub);
+                break;
+            case self::STATE_INPROGRESS:
+                $this->mailSendToAssignUser($sub, $content);
+                break;
+            case self::STATE_UNDERREVIEW:
+                $this->mailSendToAssignUser($sub, $content);
+                break;
+        }
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
+  
+    public function userMail($sub)  
+    { 
+        $sub = 'New Ticket Created';
+        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+            'model' => $this
+        ]);
+        $email = User::find()->where([
+            'id' => $this->assign_to_id,
+        ])->one();
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+        
+        EmailQueue::sendEmailToAdmins([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+        
+       // $this->processFeed($insert, $changedAttributes);
+    }  
+    
+    public function mailSendToAssignUser($sub, $content)
+    {
+
+        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+            'model' => $this
+        ]);
+        
+        $email = User::find()->where([
+            'id' => $this->created_by_id,
+        ])->one();
+        
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'from' => yii::$app->user->identity->email,
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+       
+       //  $this->processFeed($insert, $changedAttributes);
+    }   
     
     public function asJson($with_relations = false)
     {
@@ -587,7 +658,8 @@ class Ticket extends \app\components\TActiveRecord
     public static function getTicket()
     {
         $ticket = self::find()->where([
-            'state_id' => Ticket::STATE_FIXED
+            'state_id' => Ticket::STATE_FIXED,
+            'assign_to_id'=>\Yii::$app->user->id,
         ]);
         
         $dataProvider = new ActiveDataProvider([
@@ -611,10 +683,10 @@ class Ticket extends \app\components\TActiveRecord
                 Ticket::STATE_INPROGRESS]
             
         ]);
-
+        
         return $query;
-
+        
     }
     
-    
+
 }

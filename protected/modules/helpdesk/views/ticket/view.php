@@ -53,7 +53,6 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
-            'conclusion',
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
