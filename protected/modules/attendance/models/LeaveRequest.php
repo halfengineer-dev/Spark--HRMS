@@ -544,4 +544,33 @@ class LeaveRequest extends \app\components\TActiveRecord
         }
         return null;
     }
+    
+    public static function getMy()
+    {
+        $data = "";
+        $now = strtotime(date('Y-m', strtotime('last month')));
+        $month_end = date('Y-m-t', strtotime('+ 1 month'));
+        $month_start = date('Y-m-d', $now);
+        $leave = self::find()->where([
+            'created_by_id'=>\Yii::$app->user->id,
+        ]);
+        $leave->andWhere([
+            'not in',
+            'state_id',
+            LeaveRequest::STATE_CANCELLED
+        ]);
+        $leave->andWhere([
+            'between',
+            'start_date',
+            $month_start,
+            $month_end
+        ]); 
+        if($leave->count() > 0){
+            return $leave->one();
+        }
+        
+        return $data;
+     
+    }
+    
 }
