@@ -637,15 +637,6 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getIsFavorite()
-    {
-        return Favorite::find()->where([
-            'project_id' => $this->id,
-            'model_type' => get_class($this),
-            'state_id' => Favorite::STATE_ACTIVE,
-            'created_by_id' => \Yii::$app->user->id
-        ])->one();
-    }
 
     public static function getHasManyRelations()
     {

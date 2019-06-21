@@ -471,5 +471,19 @@ class Record extends \app\components\TActiveRecord
         $work_time = strtotime($out_time) - strtotime($in_time);
         return date("H:i", $work_time);
     }
+    
+    public static function getPresentEmployees()
+    {
+        $query = Record::find();
+        $query->andWhere([
+            'day' => date('Y-m-d')
+        ]);
+        $query->andWhere([
+            'state_id' => Record::STATE_PRESENT
+        ]);
+        
+        $present = $query->all();
+        return $present;
+    }
    
 }

@@ -87,7 +87,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Task-' . $this->id . ':' . $this->title;
+        return $this->id .' [' . date("m/d/Y",strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ' . $this->title;
     }
 
     public static function getProjectOptions()
@@ -134,7 +134,7 @@ class Task extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    
     public static function getActionOptions()
     {
         if (User::isAdmin()) {
@@ -546,15 +546,7 @@ class Task extends \app\components\TActiveRecord
         ])->one();
     }
     
-    public function getIsFavorite()
-    {
-        return Favorite::find()->where([
-            'model_type' => get_class($this),
-            'model_id' =>  $this->id,
-            'state_id' => Favorite::STATE_ACTIVE,
-            'created_by_id' => \Yii::$app->user->id
-        ])->one();
-    }
+  
 
     public static function getHasManyRelations()
     {

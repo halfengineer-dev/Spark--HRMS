@@ -441,4 +441,5 @@ class Team extends \app\components\TActiveRecord
         $totalrate = $avg_hrly_rate + $avg_min_rate + $work_time;
         return round($totalrate, 2);
     }
+  
 }

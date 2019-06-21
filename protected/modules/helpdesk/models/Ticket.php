@@ -658,7 +658,8 @@ class Ticket extends \app\components\TActiveRecord
     public static function getTicket()
     {
         $ticket = self::find()->where([
-            'state_id' => Ticket::STATE_FIXED
+            'state_id' => Ticket::STATE_FIXED,
+            'assign_to_id'=>\Yii::$app->user->id,
         ]);
         
         $dataProvider = new ActiveDataProvider([

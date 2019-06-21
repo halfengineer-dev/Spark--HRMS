@@ -430,12 +430,7 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['favorite'] = [
-                            'label' => '<span class="' . (($model->isFavorite) ? 'glyphicon glyphicon-star' : 'glyphicon glyphicon-star-empty') . '"></span>',
-                            'title' => Yii::t('app', 'Favorite'),
-                            'url' => $model->getUrl('favorite')
-                            // 'visible' => User::isAdmin ()
-                        ];
+                       
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),

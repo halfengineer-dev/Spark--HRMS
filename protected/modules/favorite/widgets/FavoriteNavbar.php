@@ -1,30 +1,18 @@
 <?php
 namespace app\modules\favorite\widgets;
-use app\models\Favorite;
-use yii\base\Widget;
 use yii\helpers\Url;
+use app\components\TBaseWidget;
+use app\modules\favorite\models\Favorite;
 
-class FavoriteWidget extends Widget
+class FavoriteNavbar extends TBaseWidget
 {
-
-    public $browserMode = false;
 
     public $id = "favorite-container";
 
     public $class = 'dropdown one-icon mega-li';
+    
+    public $model="";
 
-    public $options;
-
-    public function init()
-    {
-        parent::init();
-       
-    }
-
-    public function run()
-    {
-        $this->renderHtml();
-    }
 
     public function renderHtml()
     {

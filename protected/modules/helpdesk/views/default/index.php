@@ -32,7 +32,7 @@ echo TDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/permission/index'
+                'permission/index'
             ]),
 
             'data' => Permission::findActive(0)->count(),
@@ -40,7 +40,7 @@ echo TDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/permission/index'
+                'permission/index'
             ]),
             
             'data' => Permission::findActive()->count(),
