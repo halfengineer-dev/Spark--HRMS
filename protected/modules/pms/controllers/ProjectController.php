@@ -614,13 +614,6 @@ class ProjectController extends TController
         ]);
     }
 
-    public function actionFavorite($id)
-    {
-        $model = Project::findOne($id);
-        Favorite::add($model);
-        return $this->redirect($model->getUrl());
-    }
-
     /**
      * Deletes an existing Project model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

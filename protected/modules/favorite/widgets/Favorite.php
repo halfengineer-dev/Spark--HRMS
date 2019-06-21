@@ -4,6 +4,7 @@ namespace app\modules\favorite\widgets;
 use app\components\TBaseWidget;
 use app\modules\favorite\models\Favorite as FavoriteModel;
 use yii\data\ActiveDataProvider;
+use yii\helpers\Url;
 
 class Favorite extends TBaseWidget
 {
@@ -11,16 +12,40 @@ class Favorite extends TBaseWidget
     public $model;
 
     public function renderHtml()
-    {
-        ?>
-        <div class="">
-        	<a href="<?php echo $this->model->getUrl('favorite');?>"> 
-        	<span
-        		class="<?php echo ($this->getIsFavorite()->getCount())?'glyphicon glyphicon-star':'glyphicon glyphicon-star-empty'?>">
-        	</span></a>
-        </div>
+    { ?>
+      
+        	<span id="favorite-item">
+        	&nbsp;<span
+        		class="<?php echo ($this->getIsFavorite()->getCount())?'glyphicon glyphicon-star gold-color':'glyphicon glyphicon-star-empty gold-color'?>">
+        	</span></span>
+       
 
 <?php
+$url = Url::toRoute(['/favorite/item/add']);
+$id= $this->model->id;
+$model=get_class($this->model);
+$model = json_encode($model);
+$js = "";
+$js .= "
+$('#favorite-item').click(function() { 
+                $.ajax({
+                    url : '$url',
+                    type:'POST',
+                    data:{
+                        model:'$model',
+                        id:'$id'
+                        },
+                    success : function (response) {
+                        if( response.status = 200 ) {
+                            
+
+                        }
+                    }
+                });
+            });";
+                
+                
+        $this->getView()->registerJs($js);
     }
 
     public function getIsFavorite()
