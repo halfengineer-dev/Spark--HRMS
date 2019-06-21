@@ -1,6 +1,6 @@
 
 <div data-waypoint="services"
-	class="vd_section clearfix slide-waypoint  vd_bg-white"
+	class="vd_section clearfix slide-waypoint"
 	id="front-1-services">
 	<div class="container">
 		<div class="vd_content clearfix">
@@ -17,10 +17,10 @@
 
 			<br> <br>
 			<div class="row">
-				<div class="col-sm-3">
+				<div class="col-md-3 col-sm-4">
 
 					<div
-						class="list-wrapper feature-item feature-5 animated fadeInRightBig">
+						class="list-wrapper  feature-2 animated fadeInRightBig">
 						<div class="content-list content-blog-small clearfix mt">
 							<div class="menu-icon  revse feature-icons">
 								<i class="fa fa-dashboard font-lg"></i>
@@ -39,10 +39,10 @@
 
 				</div>
 
-				<div class="col-sm-3">
+				<div class="col-md-3 col-sm-4">
 
 					<div
-						class="list-wrapper feature-item feature-2 animated fadeInRightBig">
+						class="list-wrapper  feature-2 animated fadeInRightBig">
 						<div class="content-list content-blog-small clearfix mt">
 							<div class="menu-icon revse  feature-icons">
 								<i class="fa fa-file-text font-lg"></i>
@@ -57,9 +57,9 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-sm-3">
+				<div class="col-md-3 col-sm-4">
 					<div
-						class="list-wrapper  revse feature-item feature-2 animated fadeInRightBig">
+						class="list-wrapper  revse  feature-2 animated fadeInRightBig">
 						<div class="content-list content-blog-small clearfix mb">
 							<div class="menu-icon feature-icons">
 								<i class="fa fa-cog font-lg "></i>
@@ -77,10 +77,10 @@
 
 				</div>
 
-				<div class="col-sm-3">
+				<div class="col-md-3 col-sm-4">
 
 					<div
-						class="list-wrapper  revse feature-item feature-2 animated fadeInRightBig">
+						class="list-wrapper  revse  feature-2 animated fadeInRightBig">
 						<div class="content-list content-blog-small clearfix mb">
 							<div class="menu-icon feature-icons">
 								<i class="fa fa-users font-lg "></i>
@@ -95,12 +95,10 @@
 						</div>
 					</div>
 				</div>
-			</div>
-			<div class="main">
-				<div class="row">
-					<div class="col-sm-3">
+
+					<div class="col-md-3 col-sm-4">
 						<div
-							class="list-wrapper feature-item feature-2 animated fadeInRightBig">
+							class="list-wrapper  feature-2 animated fadeInRightBig">
 							<div class="content-list content-blog-small clearfix mb">
 								<div class="menu-icon revse feature-icons">
 									<i class="fa fa-crosshairs font-lg"></i>
@@ -116,9 +114,9 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-sm-3">
+					<div class="col-md-3 col-sm-4">
 						<div
-							class="list-wrapper feature-item feature-2 animated fadeInRightBig">
+							class="list-wrapper  feature-2 animated fadeInRightBig">
 							<div class="content-list content-blog-small clearfix mb">
 								<div class="menu-icon revse  feature-icons">
 									<i class="fa fa-envelope font-lg"></i>
@@ -132,9 +130,9 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-sm-3">
+					<div class="col-md-3 col-sm-4">
 						<div
-							class="list-wrapper feature-item feature-2 animated fadeInRightBig">
+							class="list-wrapper  feature-2 animated fadeInRightBig">
 							<div class="content-list content-blog-small clearfix mb">
 								<div class="menu-icon revse feature-icons">
 									<i class="fa fa-paper-plane font-lg"></i>
@@ -150,9 +148,9 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-sm-3">
+					<div class="col-md-3 col-sm-4">
 						<div
-							class="list-wrapper feature-item feature-2 animated fadeInRightBig">
+							class="list-wrapper  feature-2 animated fadeInRightBig">
 							<div class="content-list content-blog-small clearfix mb">
 								<div class="menu-icon revse feature-icons">
 									<i class="fa fa-desktop font-lg"></i>
