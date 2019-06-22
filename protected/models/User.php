@@ -256,7 +256,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'assign_to_id' => 'id'
         ]);
     }
-   
+    
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -735,7 +735,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'token' => $this->activation_key
         ]);
     }
-   
+    
     /**
      *
      * @param boolean $thumbnail
@@ -1107,4 +1107,4 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
-  }
+}
