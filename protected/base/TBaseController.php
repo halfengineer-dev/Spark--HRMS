@@ -220,7 +220,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
             ]);
         }
-//         
+       
         if (yii::$app->hasModule('attendance'))
             $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
         if (yii::$app->hasModule('review'))
