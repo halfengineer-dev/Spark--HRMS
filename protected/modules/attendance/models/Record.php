@@ -481,33 +481,4 @@ class Record extends \app\components\TActiveRecord
         
         return $present;
     }
-    public static function getMy()
-    {
-        $data = "";
-        $now = strtotime(date('Y-m', strtotime('last month')));
-        $month_end = date('Y-m-t', strtotime('+ 1 month'));
-        $month_start = date('Y-m-d', $now);
-        $attendence = self::find()->where([
-            'created_by_id'=>\Yii::$app->user->id,
-        ]);
-        $attendence->andWhere([
-            'not in',
-            'state_id',
-            Record::STATE_PRESENT,
-            Record::STATE_UNAPPROVED_HD
-        ]);
-        $attendence->andWhere([
-            'between',
-            'day',
-            $month_start,
-            $month_end
-        ]);
-   
-        if($attendence->count() > 0){
-            return $attendence->one();
-        }
-        
-        return $data;
-        
-    }
 }
