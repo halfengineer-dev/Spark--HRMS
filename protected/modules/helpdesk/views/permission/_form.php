@@ -84,7 +84,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'expired_date')->widget(yii\jui\DatePicker::class,
+		 <?php echo $form->field($model, 'expired_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
@@ -92,7 +92,7 @@ echo $form->errorSummary($model);
 	 				[
 			'minDate' => date('Y-m-d'),
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+			'changeMonth' => true,'changeYear' => true ] ])  ?>
 	 		
 
 

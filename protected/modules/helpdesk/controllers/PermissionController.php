@@ -107,7 +107,7 @@ class PermissionController extends TController
         $model->loadDefaultValues();
         $model->state_id = Permission::STATE_ACTIVE;
         $model->helpdesk_id = $id;
-       
+        $model->expired_date = date('Y-m-d H:i:s', strtotime("+7 day"));
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);
