@@ -53,12 +53,6 @@ use app\modules\pms\models\Task;
 use Yii;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Team;
-use app\modules\employee\models\Profile;
-use app\modules\pms\models\Timer;
-use app\modules\attendance\models\Record;
-use app\modules\qa\models\Request;
-use yii\data\ActiveDataProvider;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -262,35 +256,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'assign_to_id' => 'id'
         ]);
     }
-    public function getTodayTimer()
-    {
-        return $this->hasOne(Timer::className(), [
-            'created_by_id' => 'id'
-        ])
-        ->andOnCondition([
-            'state_id' => Timer::STATE_START,
-            'DATE(`created_on`)'=>date('Y-m-d') 
-        ]);  
-    }
-    
-    public function isPresentToday()
-    {
-        $query = Record::find();
-        $query->where([
-            'user_id' =>  $this->id
-        ]);
-        $query->andWhere([
-            'DATE(`day`)' => date('Y-m-d')
-        ]);
-      
-        $model= $query->one();
-       
-        if ($model != null) {
-            return $model->getState();
-        } else {
-            return "";
-        }
-    }
+   
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -314,7 +280,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'Task',
             'id'
         ];
-     
 
         return $relations;
     }
@@ -770,19 +735,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'token' => $this->activation_key
         ]);
     }
-    public function getTeam()
-    {
-        return $this->hasMany(Team::className(), [
-            'user_id' => 'id'
-        ]);
-    }
-    
-    public function getProfile()
-    {
-        return $this->hasOne(Profile::className(), [
-            'created_by_id' => 'id'
-        ]);
-    }
+   
     /**
      *
      * @param boolean $thumbnail
@@ -903,7 +856,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == UserRole::findByTitle('Employee')->id || self::isManager());
+        return ($user->isActive() && $user->role_id == UserRole::findByTitle('Trainee')->id || self::isManager());
     }
 
     public static function isManager()
@@ -1154,103 +1107,4 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
-    
-    
-    public function sendTimerReminder()
-    {
-        $view = "timer";
-        $sub = "Timer not running reminder";
-        EmailQueue::add([
-            'to' => $this->email,
-            'subject' => $sub,
-            'view' => $view,
-            'viewArgs' => [
-                'model' => $this,
-            ]
-        ], true);
-    }
-    
-    public function getIsFavorite()
-    {
-        return Favorite::find()->where([
-            'model_type' => get_class($this),
-            'model_id' =>  $this->id,
-            'state_id' => Favorite::STATE_ACTIVE,
-            'created_by_id' => \Yii::$app->user->id
-        ])->one();
-    }
-    
-    public function getcountMyTasks()
-    {
-        return $this->hasMany(Task::className(), [
-            'assign_to_id' => 'id'
-        ])
-        ->andOnCondition([
-          '>',
-          'state_id',
-           Task::STATE_NEW
-        ])
-        ->andOnCondition([
-            '>',
-            'state_id',
-            Task::STATE_UNDERREVIEW
-        ])
-        ->count();
-    }
-    
-    public function getcountMyTests()
-    {
-        return $this->hasMany(Request::className(), [
-            'assign_to_id' => 'id'
-        ])
-        ->andOnCondition([
-            '>',
-            'state_id',
-            Request::STATE_CLOSED
-        ])
-        ->count();
-    }
-    
-    public function getTimer()
-    {
-        $query = Timer::find();
-        $query->andWhere([
-            'created_by_id' => $this->id,
-            'state_id'=>  Timer::STATE_START
-        ]);
-        $timer = $query->one();
-        if ($timer != null) {
-            return $timer->linkify();
-        } else {
-            return null;
-        }
-    }
-    public static function favoriteUser()
-    {
-        $model= new User();
-        $query = self::find();
-        
-        $subQuery = Favorite::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
-            'model_type' => get_class($model)
-        ]);
-        
-        $query->andWhere([
-            'in',
-            'id',
-            $subQuery
-        ]);
-        
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        return $dataProvider;
-    }
-    
-}
+  }

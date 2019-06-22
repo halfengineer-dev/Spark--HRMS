@@ -3,24 +3,15 @@
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
- *
- * All Rights Reserved.
- * Proprietary and confidential :  All information contained herein is, and remains
- * the property of ToXSL Technologies Pvt. Ltd. and its partners.
- * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\controllers;
 
 use Imagine\Image\ManipulatorInterface;
 use app\components\TActiveForm;
 use app\components\TController;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 use app\models\LoginForm;
 use app\models\User;
-use app\models\UserRole;
 use app\models\search\User as UserSearch;
-use app\modules\favorite\models\Favorite;
 use Exception;
 use Yii;
 use yii\imagine\Image;
@@ -28,6 +19,9 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UploadedFile;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\UserRole;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -62,10 +56,11 @@ class UserController extends TController
                     ],
                     [
                         'actions' => [
+                            
                             'shadow',
                             'update',
                             'delete',
-                            'clear'
+                            'clear',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -78,13 +73,14 @@ class UserController extends TController
                             'add',
                             'view',
                             'update'
+                            
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
                             return User::isManager();
                         }
                     ],
-
+                                
                     [
                         'actions' => [
                             'login',
@@ -95,6 +91,8 @@ class UserController extends TController
                             'profileImage',
                             'download',
                             'add-admin'
+                            
+                            
                         ],
                         'allow' => true,
                         'roles' => [
@@ -119,7 +117,7 @@ class UserController extends TController
     {
         $runtime = Yii::getAlias('@runtime');
         $this->cleanRuntimeDir($runtime);
-
+                    
         $this->cleanAssetsDir();
         return $this->goBack();
     }
@@ -410,20 +408,14 @@ class UserController extends TController
                 $model->setPassword($model->password);
                 $model->generatePasswordResetToken();
                 $model->state_id = User::STATE_ACTIVE;
-                $model->role_id = UserRole::findByRank('100');
-
-                if ($model->save()) {
+                $model->role_id = UserRole::findByTitle('Employee');
+                    if ($model->save(false)) {
                     $model->sendRegistrationMailtoAdmin();
                     \Yii::$app->user->login($model);
                     return $this->redirect([
                         'dashboard'
                     ]);
-                } else {
-                    echo "<pre>";
-                    print_r($model);
-                    print_r($model->getErrors());
-                    die();
-                }
+                } 
             }
         }
         return $this->render('signup', [
@@ -464,6 +456,7 @@ class UserController extends TController
         return $this->goHome();
     }
 
+    
     public function actionImage($id, $file = null, $thumbnail = false)
     {
         $model = User::findOne($id);
@@ -485,6 +478,8 @@ class UserController extends TController
         }
         return Yii::$app->response->sendFile($file);
     }
+    
+    
 
     public function actionChangepassword($id)
     {
@@ -615,12 +610,14 @@ class UserController extends TController
 					/* 'htmlOptions'=>[], */
 					'visible' => User::isManager()
                     );
+                    
                     $this->menu['add-profile'] = array(
                     'label' => '<span class="glyphicon glyphicon-plus">Profile</span>',
                     'title' => Yii::t('app', 'Add Profile'),
                     'url' => [
                         '/employee/profile/add',
                         'id' => $model->id
+                        
                     ],
                     'visible' => User::isManager()
                 );
@@ -669,5 +666,4 @@ class UserController extends TController
                     );
         }
     }
-
 }

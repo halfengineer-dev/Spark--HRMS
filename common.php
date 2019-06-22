@@ -7,8 +7,8 @@ define('PROJECT_NAME', 'ProMIS.ONE');
 // define('ENABLE_LDAP', true);
 // defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
 
-//defined( 'YII_ENV' ) or define ( 'YII_ENV', 'prod' );
-defined('YII_ENV') or define('YII_ENV', 'dev');
+defined( 'YII_ENV' ) or define ( 'YII_ENV', 'prod' );
+//defined('YII_ENV') or define('YII_ENV', 'dev');
 
 if (YII_ENV == 'dev') {
     error_reporting(E_ALL);
