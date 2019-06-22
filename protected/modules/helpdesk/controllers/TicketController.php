@@ -142,12 +142,17 @@ class TicketController extends TController
         $model = new Ticket();
         $model->loadDefaultValues();
         $model->state_id = Ticket::STATE_ASSIGNED;
+         if (is_numeric($id)) {
+            $ticket = Ticket::findOne($id);
+        }
+        if (!isset($ticket)){
+            throw new NotFoundHttpException('The requested ticket does not exist.');
+        } 
         $model->helpdesk_id = $id;
         $request = Yii::$app->request;
         
         $get = $request->get();
-//         print_r($get);
-//         die();
+
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);
@@ -159,7 +164,7 @@ class TicketController extends TController
          *
          * }
          */
-
+       
         $model->checkRelatedData([
             'assign_to_id' => User::class,
             'created_by_id' => User::class,
