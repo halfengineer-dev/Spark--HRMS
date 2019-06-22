@@ -31,6 +31,7 @@ use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\helpers\ArrayHelper;
+use yii\data\ActiveDataProvider;
 
 class Client extends \app\components\TActiveRecord
 {
@@ -342,6 +343,11 @@ class Client extends \app\components\TActiveRecord
             'User',
             'id'
         ];
+        $relations['company_id'] = [
+            'company',
+            'Company',
+            'id'
+        ];
         return $relations;
     }
 
@@ -473,6 +479,33 @@ class Client extends \app\components\TActiveRecord
             $model->company_id = $companies[rand(0, count($companies) - 1)];
             $model->created_by_id = User::getCurrentUser();
             $model->save();
+        }
+    }
+    
+    public static function activeClients($bool = false, $company_id = null)
+    {
+        $query = self::find();
+        $query->andWhere([
+            'state_id' => self::STATE_ACTIVE
+        ]); 
+       
+        if ($company_id != null) {
+            $query->andWhere([
+                'company_id' => $company_id
+            ]); 
+        }
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        if ($bool) {
+            return $dataProvider->getCount();
+        } else {
+            return $dataProvider;
         }
     }
 }

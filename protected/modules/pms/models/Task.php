@@ -54,7 +54,8 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
 use app\modules\notification\models\Notification;
 use app\models\EmailQueue;
-use app\models\Favorite;
+use app\modules\favorite\models\Favorite;
+
 
 class Task extends \app\components\TActiveRecord
 {
