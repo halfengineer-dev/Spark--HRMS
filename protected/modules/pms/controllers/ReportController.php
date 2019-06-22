@@ -27,6 +27,7 @@ use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
+use app\modules\pms\models\search\Client as ClientSearch;
 
 class ReportController extends TController
 {
@@ -49,7 +50,8 @@ class ReportController extends TController
                             'milestone',
                             'timer',
                             'reminder',
-                            'stop-all'
+                            'stop-all',
+                            'client'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -276,6 +278,16 @@ class ReportController extends TController
         }
         return $this->redirect([
             'timer'
+        ]);
+    }
+    
+    public function actionClient()
+    {
+        $searchModel = new ClientSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('client', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 

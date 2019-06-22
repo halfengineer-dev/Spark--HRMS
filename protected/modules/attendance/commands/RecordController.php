@@ -36,17 +36,17 @@ class RecordController extends Controller
                         'date' => $attendance_event->date
                     ])->one();
                    
-//                     if ($model == null)
-//                         $model = new Event();
-//                         $model->user_id =$model['user_id'];
-//                         $model->event_type_id = $model['event_type_id'];
-//                         $model->date = $model['date'];
-//                         $model->time = date('H:i:s', strtotime($model['created_on']));
+                    if ($model == null)
+                        $model = new Event();
+                        $model->user_id =$model['user_id'];
+                        $model->event_type_id = $model['event_type_id'];
+                        $model->date = $model['date'];
+                        $model->time = date('H:i:s', strtotime($model['created_on']));
                        
-//                         if ($model->save()) {
-//                             $arr['ids'][] = $model->id;
+                        if ($model->save()) {
+                            $arr['ids'][] = $model->id;
                             
-//                      }
+                     }
                    
                       $attend = Record::find()->where([
                           'user_id' => $model->user_id,
@@ -58,11 +58,7 @@ class RecordController extends Controller
                           $attendence->user_id = $model->user_id;
                           $attendence->type_id = Record::TYPE_AUTO;
                           $dayname = date('l', strtotime($date));
-                          if($dayname == "Saturday" || $dayname == "Sunday"){
-                              $attendence->state_id = Record::STATE_OFFICIAL_OFF;
-                          }else{
-                              $attendence->state_id =  Record::STATE_PRESENT;
-                          }
+                          $attendence->state_id = ($dayname != "Saturday") ? Record::STATE_PRESENT : Record::STATE_EXTRA_PAYABLE;
                           
                           $attendence->day = $date;
                           $attendence->in_time=$model->time;
@@ -73,14 +69,17 @@ class RecordController extends Controller
                               $presentUser[] = $attendence;
                           
                           }
-                          
+                         
                       }
-                 $users = User::findActive();
-                 foreach($users->each() as $user){
-                    $activeUser[]=$user;
-                 }
-                 $absentUser= array_diff($activeUser,$presentUser);  
+                      $presentUser[] = $attend->user_id;
                 }
+            
+                $users = User::findActive();
+                foreach($users->each() as $user){
+                    $activeUser[]=$user->id;
+                } 
+                $absentUser= array_diff($activeUser,$presentUser);
+                
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();

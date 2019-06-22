@@ -1,17 +1,26 @@
 <?php
-
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\controllers;
 
 use Imagine\Image\ManipulatorInterface;
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\LoginForm;
 use app\models\User;
+use app\models\UserRole;
 use app\models\search\User as UserSearch;
+use app\modules\favorite\models\Favorite;
 use Exception;
 use Yii;
 use yii\imagine\Image;
@@ -19,9 +28,6 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UploadedFile;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\models\UserRole;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -45,7 +51,7 @@ class UserController extends TController
                             'changepassword',
                             'image',
                             'toggle',
-                           'image-manager',
+                            'image-manager',
                             'image-upload',
                             'theme-param'
                         ],
@@ -56,11 +62,10 @@ class UserController extends TController
                     ],
                     [
                         'actions' => [
-                           
                             'shadow',
                             'update',
                             'delete',
-                            'clear',
+                            'clear'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -72,15 +77,14 @@ class UserController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',
-
+                            'update'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
                             return User::isManager();
                         }
                     ],
-                    
+
                     [
                         'actions' => [
                             'login',
@@ -90,9 +94,7 @@ class UserController extends TController
                             // 'dashboard',
                             'profileImage',
                             'download',
-                            'add-admin',
-
-                        
+                            'add-admin'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -117,7 +119,7 @@ class UserController extends TController
     {
         $runtime = Yii::getAlias('@runtime');
         $this->cleanRuntimeDir($runtime);
-        
+
         $this->cleanAssetsDir();
         return $this->goBack();
     }
@@ -165,7 +167,7 @@ class UserController extends TController
         $model = new User();
         $model->scenario = 'signup';
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
-            
+
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
@@ -201,7 +203,7 @@ class UserController extends TController
         $model->state_id = User::STATE_ACTIVE;
         $model->scenario = 'add';
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
-            
+
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
@@ -211,7 +213,7 @@ class UserController extends TController
             if (! empty($image)) {
                 $image->saveAs(UPLOAD_PATH . $image->baseName . '.' . $image->extension);
                 $model->profile_file = $image->baseName . '.' . $image->extension;
-                
+
                 Yii::$app->getSession()->setFlash('success', 'User Added Successfully.');
             }
             if ($model->validate()) {
@@ -241,12 +243,12 @@ class UserController extends TController
         if (isset($_POST['User'])) {
             $email = trim($_POST['User']['email']);
             if ($email != null) {
-                
+
                 $user = User::findOne([
                     'email' => $email
                 ]);
                 if ($user) {
-                    
+
                     $user->generatePasswordResetToken();
                     if (! $user->save()) {
                         throw new Exception("Cant Generate Authentication Key");
@@ -254,7 +256,7 @@ class UserController extends TController
                     $email = $user->email;
                     $view = "passwordResetToken";
                     $sub = "Recover Your Account at: " . \Yii::$app->params['company'];
-                    
+
                     Yii::$app->mailer->compose([
                         'html' => 'passwordResetToken'
                     ], [
@@ -264,10 +266,10 @@ class UserController extends TController
                         ->setFrom(\Yii::$app->params['adminEmail'])
                         ->setSubject($sub)
                         ->send();
-                    
+
                     \Yii::$app->session->setFlash('success', 'Please check your email to reset your password.');
                 } else {
-                    
+
                     \Yii::$app->session->setFlash('error', 'Email is not registered.');
                 }
             } else {
@@ -320,12 +322,12 @@ class UserController extends TController
         $post = \yii::$app->request->post();
         $old_image = $model->profile_file;
         $password = $model->password;
-        
+
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
+
         if ($model->load($post)) {
             if (! empty($post['User']['password']))
                 $model->setPassword($post['User']['password']);
@@ -339,7 +341,7 @@ class UserController extends TController
                     'id' => $model->id
                 ]);
         }
-        
+
         $model->password = '';
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -358,12 +360,12 @@ class UserController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        
+
         if (\Yii::$app->user->id == $model->id) {
             \Yii::$app->session->setFlash('user-action-error', 'You are not allowed to perform this operation.');
             return $this->goBack();
         }
-        
+
         $model->delete();
         return $this->redirect([
             'index'
@@ -377,16 +379,16 @@ class UserController extends TController
         $Ids = Yii::$app->request->post('ids');
         foreach ($Ids as $Id) {
             $model = $this->findModel($Id);
-            
+
             if ($action == 'delete') {
                 if (! $model->delete()) {
                     return $response['status'] = 'NOK';
                 }
             }
         }
-        
+
         $response['status'] = 'OK';
-        
+
         return $response;
     }
 
@@ -408,13 +410,19 @@ class UserController extends TController
                 $model->setPassword($model->password);
                 $model->generatePasswordResetToken();
                 $model->state_id = User::STATE_ACTIVE;
-                $model->role_id = UserRole::findByTitle('Employee');
-                if ($model->save(false)) {
+                $model->role_id = UserRole::findByRank('100');
+
+                if ($model->save()) {
                     $model->sendRegistrationMailtoAdmin();
                     \Yii::$app->user->login($model);
                     return $this->redirect([
                         'dashboard'
                     ]);
+                } else {
+                    echo "<pre>";
+                    print_r($model);
+                    print_r($model->getErrors());
+                    die();
                 }
             }
         }
@@ -426,13 +434,13 @@ class UserController extends TController
     public function actionLogin()
     {
         $this->layout = "guest-main";
-        
+
         if (! \Yii::$app->user->isGuest) {
             return $this->goHome();
         }
-        
+
         $model = new LoginForm();
-        
+
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
             // TODO: change redirect to return url
             return $this->goBack([
@@ -452,42 +460,39 @@ class UserController extends TController
     public function actionLogout()
     {
         Yii::$app->user->logout();
-        
+
         return $this->goHome();
     }
 
-    
     public function actionImage($id, $file = null, $thumbnail = false)
     {
         $model = User::findOne($id);
         if (empty($model))
             throw new NotFoundHttpException('The requested page does not exist.');
-            $file = UPLOAD_PATH . $model->profile_file;
-            
-            if (! is_file($file)) {
-                
-                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
-                
-            }
-            if ($thumbnail) {
-                $h = is_numeric($thumbnail) ? $thumbnail : 100;
-                
-                $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
-                $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
-                $img->save($thumb_path);
-                $file = $thumb_path;
-            }
-            return Yii::$app->response->sendFile($file);
+        $file = UPLOAD_PATH . $model->profile_file;
+
+        if (! is_file($file)) {
+
+            $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+        }
+        if ($thumbnail) {
+            $h = is_numeric($thumbnail) ? $thumbnail : 100;
+
+            $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
+            $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+            $img->save($thumb_path);
+            $file = $thumb_path;
+        }
+        return Yii::$app->response->sendFile($file);
     }
-    
-    
+
     public function actionChangepassword($id)
     {
         $this->layout = 'main';
         $model = $this->findModel($id);
         if (! ($model->isAllowed()))
             throw new \yii\web\HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-        
+
         $newModel = new User([
             'scenario' => 'changepassword'
         ]);
@@ -543,7 +548,7 @@ class UserController extends TController
          * ] );
          */
         $file = UPLOAD_PATH . '../../apk/ji_talent_app.apk';
-        
+
         if (file_exists($file)) {
             Yii::$app->response->sendFile($file);
         }
@@ -559,10 +564,10 @@ class UserController extends TController
     protected function findModel($id)
     {
         if (($model = User::findOne($id)) !== null) {
-            
+
             if (! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -598,7 +603,7 @@ class UserController extends TController
                 break;
             default:
             case 'view':
-                
+
                 if ($model != null && $model->id != 1)
                     $this->menu['shadow'] = array(
                         'label' => '<span class="glyphicon glyphicon-refresh ">Shadow</span>',
@@ -610,18 +615,16 @@ class UserController extends TController
 					/* 'htmlOptions'=>[], */
 					'visible' => User::isManager()
                     );
-                
-                $this->menu['add-profile'] = array(
+                    $this->menu['add-profile'] = array(
                     'label' => '<span class="glyphicon glyphicon-plus">Profile</span>',
                     'title' => Yii::t('app', 'Add Profile'),
                     'url' => [
                         '/employee/profile/add',
                         'id' => $model->id
-                        
                     ],
                     'visible' => User::isManager()
                 );
-                
+
                 if ($model != null)
                     $this->menu['changepassword'] = array(
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',
@@ -630,7 +633,7 @@ class UserController extends TController
                             'changepassword',
                             'id' => $model->id
                         ],
-                        
+
                         'visible' => User::isManager()
                     );
                 if ($model != null)
@@ -641,10 +644,10 @@ class UserController extends TController
                             'update',
                             'id' => $model->id
                         ],
-                        
+
                         'visible' => User::isManager()
                     );
-                
+
                 $this->menu['manage'] = array(
                     'label' => '<span class="glyphicon glyphicon-list"></span>',
                     'title' => Yii::t('app', 'Manage'),
@@ -661,9 +664,10 @@ class UserController extends TController
                             'delete',
                             'id' => $model->id
                         ],
-                        
+
                         'visible' => User::isAdmin()
                     );
         }
     }
+
 }
