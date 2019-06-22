@@ -48,7 +48,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 					        'label' => 'Projects',
 					        'content' => $this->render('@app/modules/pms/views/project/_grid.php', [
 					            'dataProvider' => Project::favoriteProject(),
-					            'searchModel' => new \app\modules\pms\models\search\Project()
+					            'searchModel' => $projectModel
 					        ])
 					        
 					    ],
@@ -56,14 +56,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 					        'label' => 'Tasks',
 					        'content' => $this->render('@app/modules/pms/views/task/_grid.php', [
 					            'dataProvider' => Task::favoriteTask(),
-					            'searchModel' => new \app\modules\pms\models\search\Task()
+					            'searchModel' => $taskModel
 					        ])
 					    ],
 					    [
 					        'label' => 'Trainings',
 					        'content' => $this->render('@app/modules/training/views/session/_grid.php', [
 					            'dataProvider' => Session::favoriteSession(),
-					            'searchModel' => new \app\modules\training\models\search\Session()
+					            'searchModel' => $sesssionModel
 					        ])
 					    ]];
 					    
@@ -73,7 +73,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 					        'label' => 'Users',
 					        'content' => $this->render('//user/_grid.php', [
 					            'dataProvider' => User::favoriteUser(),
-					            'searchModel' => new app\models\search\User()
+					            'searchModel' => $userModel
 					        ])
 					    ];
 					    array_push($items, $item);

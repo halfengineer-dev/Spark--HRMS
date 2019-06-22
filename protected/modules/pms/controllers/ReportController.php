@@ -19,6 +19,7 @@ use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
+use app\modules\pms\models\search\Client as ClientSearch;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use app\modules\pms\models\search\Project as ProjectSearch;
@@ -27,7 +28,6 @@ use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\modules\pms\models\search\Client as ClientSearch;
 
 class ReportController extends TController
 {
@@ -280,11 +280,12 @@ class ReportController extends TController
             'timer'
         ]);
     }
-    
+
     public function actionClient()
     {
         $searchModel = new ClientSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
         return $this->render('client', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

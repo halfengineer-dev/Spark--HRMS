@@ -2124,3 +2124,9 @@ body,
     font-size: 17px;
     vertical-align: middle;
 }
+.state-information {
+	right: 22px;
+	position: absolute;
+	top: 14px;
+}
+
