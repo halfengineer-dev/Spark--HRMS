@@ -15,20 +15,21 @@ use app\models\User;
         'MONTH(`date_of_birth`)',
         'date("m")',
         ]); 
-   
-        $query = Profile::getMy();
-        if($query != null){
+    $query->andWhere([
+        'created_by_id'=>\Yii::$app->user->id,
+    ]);
+    $user = $query->one();
+      if($user != null){
       
-        if ($query->state_id == User::STATE_ACTIVE) {
+          if ($user->state_id == User::STATE_ACTIVE) {
             $events[] = [
-                'title' => 'Birthday : ' . $query->full_name,
-                'start' => date($cur_year . '-m-d', strtotime($query->date_of_birth)),
+                'title' => 'Birthday : ' . $user->createdBy->full_name,
+                'start' => date($cur_year . '-m-d', strtotime($user->date_of_birth)),
                 'allDay' => true,
-                'url' => $query->getUrl()
+                'url' => $user->getUrl()
             ];
         }
     }
-
     
     ?>
         
