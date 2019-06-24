@@ -127,6 +127,11 @@ if ($model->conclusion != null) {
 
 
 
+
+		</div>
+	</div>
+
+
 		<?php
 
 echo UserAction::widget([
@@ -135,10 +140,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
-	</div>
-
 
 
 	<div class=" panel ">
@@ -161,9 +162,9 @@ $this->context->endPanel();
 	</div>
 
 	<div class=" panel ">
-		<div class=" panel-body ">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
 	</div>
-</div>
+

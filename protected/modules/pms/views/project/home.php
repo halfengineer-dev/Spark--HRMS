@@ -109,20 +109,28 @@ echo TDashBox::widget([
 			<div class="row">
 				<div class="col-md-12">
 					<label>Performance (<?php echo $model->progress_id; ?>)</label>
+					<div class="w3-light-grey">
                 	 <?php
 
                 echo ProgressBar::widget([
                     'clientOptions' => [
                         'value' => $model->progress_id + 1
+                    ],
+                    'options' => [
+                        'class' => 'w3-blue'
                     ]
                 ]);
                 ?>
     			</div>
+    			</div>
 			</div>
 	</div>
 	
-	<div class="panel">
-			<div class=" ">
+	
+</div>
+</div>
+<div class="panel">
+
 	
 <?php
 echo UserAction::widget([
@@ -133,7 +141,5 @@ echo UserAction::widget([
 ]);
 ?> 	
 	</div>
-</div>
-</div>
-</div>
+
 

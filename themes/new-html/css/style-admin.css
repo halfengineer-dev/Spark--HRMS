@@ -1058,10 +1058,7 @@ a.btn-view-all {
 	font-weight: 300;
 }
 
-.state-overview .symbol i {
-	color: #4caf50;
-	font-size: 25px;
-}
+
 
 .value.gray .purple-color.timer {
 	color: #0B72BA;
@@ -1725,11 +1722,6 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 	color: #fff;
 }
 
-.state-overview .green {
-    background: #4caf50;
-    color: #fff;
-    margin-bottom: 30px;
-}
 .panel.purple .symbol i {
 	color: #fff;
 }
@@ -2107,8 +2099,9 @@ body,
 	top: 0px;
 }
 .multiple-delete {
-	border-radius: 0;
-	margin-bottom: 10px;
+    border-radius: 0;
+    margin-bottom: 10px;
+    margin-top: 10px;
 }
 .ui-widget-content .mic-info{
 	color: #222222;
@@ -2124,9 +2117,15 @@ body,
     font-size: 17px;
     vertical-align: middle;
 }
-.state-information {
-	right: 22px;
-	position: absolute;
-	top: 14px;
+.ui-tabs .ui-tabs-nav li {
+	margin: 1px -0.1em 0 0;
+	border-left-color: #fff !important;
+	border-top-color: #4caf50 !important;
 }
 
+
+.state-overview .symbol i{    font-size: 25px;}
+.state-overview .red {    background: #f25022;    color: #fff;}
+.state-overview .orange {    background: #ffb900;    color: #fff;}
+.state-overview .bg-grey {    background: #737373;    color: #fff;}
+.state-overview section{    margin-bottom: 30px;}
