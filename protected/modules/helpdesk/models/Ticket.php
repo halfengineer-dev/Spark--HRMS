@@ -153,10 +153,11 @@ class Ticket extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-            if (empty($this->assign_to_id))
+            if (empty($this->assign_to_id)) {
                 $this->assign_to_id = $this->getManagerId();
-        } else {}
-        return parent::beforeValidate();
+            }
+            return parent::beforeValidate();
+        }
     }
 
     public function getManagerId()
@@ -483,7 +484,6 @@ class Ticket extends \app\components\TActiveRecord
                 case self::STATE_UNDERREVIEW:
                     $this->mailSendToAssignUser($sub, $content);
                     break;
-               
             }
 
             $to = $this->created_by_id;
@@ -523,8 +523,6 @@ class Ticket extends \app\components\TActiveRecord
             'html' => $message,
             'model' => $this
         ], true);
-
-     
     }
 
     public function mailSendToAssignUser($sub, $content)
@@ -545,8 +543,6 @@ class Ticket extends \app\components\TActiveRecord
                 'html' => $message,
                 'model' => $this
             ], true);
-
-          
         }
     }
 
