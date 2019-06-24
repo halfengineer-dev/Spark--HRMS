@@ -6,7 +6,7 @@ class Helper
     public static $email = 'admin@toxsltech.com';
     public static $password = 'admin@123';
     
-    public function login(AcceptanceTester $I)
+    public static function login(AcceptanceTester $I)
     {
         $I->amOnPage('/user/login');
         $I->seeElement('#login-form');
