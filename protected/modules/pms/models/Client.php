@@ -27,9 +27,11 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\World;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 
 class Client extends \app\components\TActiveRecord
@@ -38,11 +40,10 @@ class Client extends \app\components\TActiveRecord
     public function __toString()
     {
         $name = $this->name;
-        if (! empty($this->name)) 
-        {
+        if (! empty($this->name)) {
             $name .= '[' . $this->company_name . ']';
         }
-        return $name;
+        return (string) $name;
     }
 
     const STATE_INACTIVE = 0;
@@ -342,6 +343,11 @@ class Client extends \app\components\TActiveRecord
             'User',
             'id'
         ];
+        $relations['company_id'] = [
+            'company',
+            'Company',
+            'id'
+        ];
         return $relations;
     }
 
@@ -474,5 +480,99 @@ class Client extends \app\components\TActiveRecord
             $model->created_by_id = User::getCurrentUser();
             $model->save();
         }
+    }
+
+    public static function activeClients($bool = false, $company_id = null)
+    {
+        $query = self::find();
+        $query->andWhere([
+            'state_id' => self::STATE_ACTIVE
+        ]);
+
+        if ($company_id != null) {
+            $query->andWhere([
+                'company_id' => $company_id
+            ]);
+        }
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        if ($bool) {
+            return $dataProvider->getCount();
+        } else {
+            return $dataProvider;
+        }
+    }
+
+    public function getCountryName()
+    {
+        $id = $this->country;
+        $countries = World::countries();
+
+        return isset($countries[$id]) ? $countries[$id] : "";
+    }
+
+    public function getTotalClients($country)
+    {
+        $query = Client::find();
+        $query->andWhere([
+            'country' => $country
+        ]);
+        $count = $query->count();
+        return $count;
+    }
+
+    public static function countryCount()
+    {
+        $query = self::find()->select('country');
+
+        $query->andWhere([
+            'not',
+            [
+                'country' => null
+            ]
+        ])->distinct(true);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
+
+    public function getTotalSpend()
+    {
+        $total = 0;
+        $projects = [];
+        foreach ($this->projects as $project) {
+            $projects[] = $project->id;
+        }
+
+        $query = Invoice::find();
+        $query->andWhere([
+            'state_id' => Invoice::STATE_PAID
+        ]);
+        $query->andWhere([
+            'in',
+            'project_id',
+            $projects
+        ]);
+        $models = $query;
+        if ($models != null) {
+            foreach ($models->each() as $model) {
+                $total = $total + $model->amount;
+            }
+        }
+
+        return $total;
     }
 }

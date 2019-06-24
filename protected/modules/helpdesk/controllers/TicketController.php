@@ -17,6 +17,8 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\data\ActiveDataProvider;
+use yii\base\Response;
 
 /**
  * TicketController implements the CRUD actions for Ticket model.
@@ -53,7 +55,8 @@ class TicketController extends TController
                             'clone',
                             'ajax',
                             'mass',
-                            'reassign'
+                            'reassign',
+                            'search'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -139,7 +142,16 @@ class TicketController extends TController
         $model = new Ticket();
         $model->loadDefaultValues();
         $model->state_id = Ticket::STATE_ASSIGNED;
+         if (is_numeric($id)) {
+            $ticket = Ticket::findOne($id);
+        }
+        if (!isset($ticket)){
+            throw new NotFoundHttpException('The requested ticket does not exist.');
+        } 
         $model->helpdesk_id = $id;
+        $request = Yii::$app->request;
+        
+        $get = $request->get();
 
         /*
          * if (is_numeric($id)) {
@@ -152,13 +164,14 @@ class TicketController extends TController
          *
          * }
          */
-
+       
         $model->checkRelatedData([
             'assign_to_id' => User::class,
             'created_by_id' => User::class,
             'helpdesk_id' => Type::class,
             'type_id' => TicketType::class
         ]);
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -171,6 +184,27 @@ class TicketController extends TController
         return $this->render('add', [
             'model' => $model
         ]);
+    }
+    
+    public function actionSearch(){
+        $request = Yii::$app->request;
+        
+        $get = $request->get();
+        
+        $query = Ticket::find()->where([
+            '!=',
+            'state_id',
+            Ticket::STATE_FIXED
+        ]);
+        $query->andFilterWhere([
+            'like',
+            'title',
+             $get
+        ])->all();
+        
+     
+      
+        return $query->title;
     }
 
     /**

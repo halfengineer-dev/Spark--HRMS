@@ -19,6 +19,7 @@ use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
+use app\modules\pms\models\search\Client as ClientSearch;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use app\modules\pms\models\search\Project as ProjectSearch;
@@ -49,7 +50,8 @@ class ReportController extends TController
                             'milestone',
                             'timer',
                             'reminder',
-                            'stop-all'
+                            'stop-all',
+                            'client'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -276,6 +278,17 @@ class ReportController extends TController
         }
         return $this->redirect([
             'timer'
+        ]);
+    }
+
+    public function actionClient()
+    {
+        $searchModel = new ClientSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        return $this->render('client', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 

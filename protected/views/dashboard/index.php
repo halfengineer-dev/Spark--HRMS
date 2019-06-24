@@ -116,7 +116,7 @@ echo TBaseDashBox::widget([
             [
                 'label' => 'Projects',
                 'content' => $this->render('@app/modules/pms/views/project/_grid.php', [
-                    'dataProvider' => $dataProvider,
+                    'dataProvider' => Project::getMy(),
                     'searchModel' => $searchModel
                 ])
             ],

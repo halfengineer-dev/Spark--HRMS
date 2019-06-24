@@ -1,6 +1,7 @@
 <?php
 use app\base\TPageHeader;
 use yii\jui\Tabs;
+use app\models\User;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -29,7 +30,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 						<div class="content-section clearfix">
 	<?php
 
-echo Tabs::widget([
+  echo Tabs::widget([
     'items' => [
         [
             'label' => 'Calender',
@@ -39,16 +40,9 @@ echo Tabs::widget([
             'label' => 'Birthdays & Anniversaries',
             'content' => $this->render('/calendar/occasion')
         ],
-        [
-            'label' => 'HR',
-            'content' => $this->render('/calendar/appraisal')
-        ],
-        [
-            'label' => 'Projects',
-            'content' => $this->render('/calendar/project')
-        ]
     ]
-]);
+]);  
+  
 ?>
 
 </div>

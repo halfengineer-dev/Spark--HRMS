@@ -1,28 +1,35 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\favorite\controllers;
 
-use Yii;
-
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use yii\helpers\Url;
+use app\models\User;
 use app\modules\favorite\models\Favorite;
 use app\modules\favorite\models\search\Favorite as FavoriteSearch;
-
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
+use app\modules\pms\models\search\Project as ProjectSearch;
+use app\modules\pms\models\search\Task as TaskSearch;
+use app\models\search\User as UserSearch;
+use app\modules\training\models\search\Session as SessionSearch;
 
 /**
  * FavoriteController implements the CRUD actions for Favorite model.
  */
-class FavoriteController extends TController
+class ItemController extends TController
 {
 
     public function behaviors()
@@ -53,7 +60,7 @@ class FavoriteController extends TController
                             // 'delete',
                             'ajax',
                             'mass',
-                            'favorite'
+                            'count-favorite'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -62,7 +69,7 @@ class FavoriteController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -85,10 +92,18 @@ class FavoriteController extends TController
     {
         $searchModel = new FavoriteSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $projectModel = new ProjectSearch();
+        $taskModel = new TaskSearch();
+        $userModel = new UserSearch();
+        $sessionModel = new SessionSearch();
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'projectModel'=> $projectModel,
+            'taskModel' => $taskModel,
+            'userModel' => $userModel,
+            'sesssionModel' => $sessionModel
         ]);
     }
 
@@ -113,37 +128,24 @@ class FavoriteController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd()
     {
-        $model = new Favorite();
-        $model->loadDefaultValues();
-        $model->state_id = Favorite::STATE_ACTIVE;
-        
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
-        
-        $model->checkRelatedData([
-            'created_by_id' => User::class
-        ]);
+        \Yii::$app->response->format = 'json';
+        $response = [
+            'status' => '400',
+            'count' => 0
+        ];
         $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load($post) && $model->save()) {
+        if(!empty($post['model'] && $post['id'] )){
+            $type = $post['model'];
+            $modelClass = trim($type, '"');
+            $id = $post['id'];
+            $model = $modelClass::findOne($id);
+            Favorite::add($model);
+            $response['status'] = 200;
             return $this->redirect($model->getUrl());
         }
-        $this->updateMenuItems();
-        return $this->render('add', [
-            'model' => $model
-        ]);
+        return $response;
     }
 
     /**
@@ -156,7 +158,7 @@ class FavoriteController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -170,8 +172,8 @@ class FavoriteController extends TController
             'model' => $model
         ]);
     }
-    
-    public function actionFavorite()
+
+    public function actionCountFavorite()
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -182,25 +184,24 @@ class FavoriteController extends TController
             'state_id' => Favorite::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
         ])->count();
-        
+
         if (! empty($count)) {
             $favorites = Favorite::find()->where([
-             'state_id' => Favorite::STATE_ACTIVE,
-            'created_by_id' => \Yii::$app->user->id
+                'state_id' => Favorite::STATE_ACTIVE,
+                'created_by_id' => \Yii::$app->user->id
             ])
-            ->limit('5')->orderBy([
+                ->limit('5')
+                ->orderBy([
                 'id' => SORT_DESC
             ])
-            ->all();
+                ->all();
             if ($favorites) {
                 foreach ($favorites as $favorite) {
-                   
+
                     $time = \Yii::$app->formatter->asRelativeTime(strtotime($favorite->created_on));
-                    
-                    
-                    $url= $favorite->createUrl($favorite->model_type,$favorite->model_id);
-                  
-                 
+
+                    $url = $favorite->createUrl($favorite->model_type, $favorite->model_id);
+
                     $response['data'][] = [
                         'key' => $favorite->id,
                         'html' => "<a class='content' data-id='{$favorite->id}' href='$url'> <div class='notification-item'>
@@ -208,13 +209,13 @@ class FavoriteController extends TController
                        
                         </div>
                         </a>"
-                        ];
+                    ];
                 }
             }
             $response['status'] = 200;
             $response['count'] = $count;
         }
-        
+
         return $response;
     }
 
@@ -228,7 +229,7 @@ class FavoriteController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -273,10 +274,10 @@ class FavoriteController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Favorite::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -286,7 +287,7 @@ class FavoriteController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -339,7 +340,7 @@ class FavoriteController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

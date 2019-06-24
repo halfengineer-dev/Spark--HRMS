@@ -106,6 +106,13 @@ class PermissionController extends TController
         $model = new Permission();
         $model->loadDefaultValues();
         $model->state_id = Permission::STATE_ACTIVE;
+        $model->expired_date = date('Y-m-d H:i:s', strtotime("+7 day"));
+        if (is_numeric($id)) {
+            $permission = Permission::findOne($id);
+        }
+        if (!isset($permission)){
+            throw new NotFoundHttpException('The requested permission does not exist.');
+        } 
         $model->helpdesk_id = $id;
        
         /*

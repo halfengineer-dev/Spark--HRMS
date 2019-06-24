@@ -280,10 +280,10 @@ public static function getProjectOptions()
 	    ])->one();
 	    
 	    if ($old) {
-	        if ($old->state_id == Feed::STATE_ACTIVE) {
-	            $old->state_id = Feed::STATE_INACTIVE;
+	        if ($old->state_id == Favorite::STATE_ACTIVE) {
+	            $old->state_id = Favorite::STATE_INACTIVE;
 	        } else {
-	            $old->state_id = Feed::STATE_ACTIVE;
+	            $old->state_id = Favorite::STATE_ACTIVE;
 	        }
 	        $old->created_on= date("Y-m-d H:i:s");
 	        if (! $old->save()) {
@@ -297,7 +297,7 @@ public static function getProjectOptions()
 	        $class = get_class($obj);
 	        $model->model_type = $class;
 	        $model->model_id = $obj->id;
-	        $model->state_id = Feed::STATE_ACTIVE;
+	        $model->state_id = Favorite::STATE_ACTIVE;
 	        
 	        if ($obj->hasAttribute('project_id')) {
 	            $model->project_id = $obj->project_id;

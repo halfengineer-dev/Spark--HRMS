@@ -29,14 +29,13 @@
  */
 namespace app\modules\helpdesk\models;
 
-use Codeception\Lib\Notification;
 use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
-use app\modules\helpdesk\models\Ticket;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\modules\notification\models\Notification;
 
 class Ticket extends \app\components\TActiveRecord
 {
@@ -434,7 +433,7 @@ class Ticket extends \app\components\TActiveRecord
     
     public function getContent($old_state)
     {
-        $msg = 'TASK: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        $msg = 'TICKET: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         return $msg;
     }
     
@@ -459,6 +458,16 @@ class Ticket extends \app\components\TActiveRecord
                 $this->mailSendToAssignUser($sub, $content);
                 break;
         }
+        $to = $this->created_by_id;
+        if (\Yii::$app->user->id == $this->created_by_id) {
+            $to = $this->assign_to_id;
+        }
+        Notification::create([
+            'to_user_id' => $to,
+            'created_by_id' => \Yii::$app->user->id,
+            'model' => $this,
+            'title' => 'Ticket [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
+        ]);
         }
         return parent::afterSave($insert, $changedAttributes);
     }

@@ -474,16 +474,11 @@ class Record extends \app\components\TActiveRecord
     
     public static function getPresentEmployees()
     {
-        $query = Record::find();
-        $query->andWhere([
-            'day' => date('Y-m-d')
-        ]);
-        $query->andWhere([
+        $present = Record::find()->andWhere([
+            'day' => date('Y-m-d'),
             'state_id' => Record::STATE_PRESENT
-        ]);
+        ])->all();
         
-        $present = $query->all();
         return $present;
     }
-   
 }

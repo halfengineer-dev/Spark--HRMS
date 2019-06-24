@@ -13,33 +13,39 @@ use app\models\User;
     $query->andWhere([
         '>=',
         'MONTH(`date_of_birth`)',
-        'date("m")'
+        'date("m")',
+        ]); 
+    $query->andWhere([
+        'created_by_id'=>\Yii::$app->user->id,
     ]);
-    $bday_events = $query;
-    foreach ($bday_events->each() as $key => $value) {
-        if ($value->state_id == User::STATE_ACTIVE) {
+    $user = $query->one();
+      if($user != null){
+      
+          if ($user->state_id == User::STATE_ACTIVE) {
             $events[] = [
-                'title' => 'Birthday : ' . $value->full_name,
-                'start' => date($cur_year . '-m-d', strtotime($value->date_of_birth)),
+                'title' => 'Birthday : ' . $user->createdBy->full_name,
+                'start' => date($cur_year . '-m-d', strtotime($user->date_of_birth)),
                 'allDay' => true,
-                'url' => $value->getUrl()
+                'url' => $user->getUrl()
             ];
         }
     }
+    
     ?>
-         <?php
+        
+    <?php
+    $JSEventClick = <<<EOF
+function(calEvent, jsEvent, view) {
+ window.location.href = calEvent.url;
+}
+EOF;
+    ?>
 
-        $JSEventClick = <<<EOF
-        function(calEvent, jsEvent, view) {
-         window.location.href = calEvent.url;
-        }
-        EOF;
-        ?>
 
 <div class="page-head"></div>
 
 
-<?php
+	 <?php
 
 echo yii2fullcalendar::widget([
     'events' => $events,
@@ -52,7 +58,6 @@ echo yii2fullcalendar::widget([
     ]
 ]);
 ?>
-
 
 
 		

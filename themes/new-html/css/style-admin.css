@@ -1797,12 +1797,6 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 	text-align: center;
 }
 
-.state-information {
-	right: 22px;
-	position: absolute;
-	top: 14px;
-}
-
 .email-queue table tr td {
 	padding-left: 14px;
 }
@@ -1927,16 +1921,16 @@ body,
 	border: 1px solid #228B22;
 }
 .blue_sq {
-	background-color: #6B8E23;
-	border: 1px solid #6B8E23;
+	background-color: #0099FF;
+	border: 1px solid #0099FF;
 }
 .Red_sq {
 	background-color: #fa5604;
 	border: 1px solid #fa5604;
 }
 .DRed_sq {
-	background-color: #FF952B;
-	border: 1px solid #FF952B;
+	background-color: #FF0000 ;
+	border: 1px solid #FF0000 ;
 }
 .pink_sq{
 	background-color: #DC8C8C;
@@ -2125,3 +2119,14 @@ body,
 	max-height: 400px;
 	overflow: auto;
 }
+.gold-color {
+    color: #C5B358;
+    font-size: 17px;
+    vertical-align: middle;
+}
+.state-information {
+	right: 22px;
+	position: absolute;
+	top: 14px;
+}
+

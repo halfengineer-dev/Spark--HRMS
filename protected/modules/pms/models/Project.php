@@ -1758,4 +1758,21 @@ class Project extends \app\components\TActiveRecord
         return $total;
     }
 
+    public static function getMy()
+    {
+        $projects = self::find()->where([
+            'manager_id'=>\Yii::$app->user->id,
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $projects,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
+    
 }

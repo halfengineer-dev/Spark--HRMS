@@ -17,7 +17,7 @@ class FavoriteNavbar extends TBaseWidget
     public function renderHtml()
     {
         $url = Url::toRoute([
-            '/favorite/favorite/favorite'
+            '/favorite/item/count-favorite'
         ]);
      
         $count = Favorite::find()->where([

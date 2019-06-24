@@ -12,11 +12,9 @@ $events = [];
 $now = strtotime(date('Y-m', strtotime('last month')));
 $month_end = date('Y-m-t', strtotime('+ 1 month'));
 $month_start = date('Y-m-d', $now);
-
-$query = new LeaveRequest();
 $query = LeaveRequest::find();
 $query->andWhere([
-    '!=',
+    'not in',
     'state_id',
     LeaveRequest::STATE_CANCELLED
 ]);
@@ -25,23 +23,29 @@ $query->andWhere([
     'start_date',
     $month_start,
     $month_end
+]); 
+$query->andWhere([
+    'created_by_id'=>\Yii::$app->user->id,
 ]);
+//echo $query->createCommand()->getRawSql();die();
 
-foreach ($query->each() as $day) {
-    $dates = explode(',', $day->start_date);
+$users = $query;
+foreach ($users->each() as $user) {
+    $dates = explode(',', $user->start_date);
     foreach ($dates as $date) {
         $date = trim($date);
-        if ($day->state_id == User::STATE_ACTIVE && strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
+        
+        if ($user->state_id == User::STATE_ACTIVE && strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
 
-            if ($day->createdBy != null && $day->createdBy->department != null) {
-                $name = $day->createdBy->full_name . ' [' . $day->createdBy->department . ']';
+            if ($user->createdBy != null && $user->createdBy->department != null) {
+                $name = $user->createdBy->full_name . ' [' . $user->createdBy->department . ']';
             } else {
-                $name = $day->createdBy->full_name;
+                $name = $user->createdBy->full_name;
             }
 
-            if ($day->is_halfday == 1) {
+            if ($user->is_halfday == 1) {
                 $title = $name . ' (H)';
-            } elseif ($day->is_shortleave == 1) {
+            } elseif ($user->is_shortleave == 1) {
                 $title = $name . ' (S)';
             } else {
                 $title = $name;
@@ -50,33 +54,37 @@ foreach ($query->each() as $day) {
             $events[] = ([
                 'title' => $title,
                 'start' => $date,
-                'url' => $day->getUrl(),
+                'url' => $user->getUrl(),
                 'backgroundColor' => "#228B22"
             ]);
         }
     }
-    $holiday = new Holiday();
-    $holiday = Holiday::find();
-    $holiday->andWhere([
-        'between',
-        'day',
-        $month_start,
-        $month_end
-    ]);
+}
 
-    foreach ($holiday->each() as $day) {
-        $dates = explode(',', $day->day);
-        foreach ($dates as $date) {
+$holiday = Holiday::find();
+$holiday->andWhere([
+    'between',
+    'day',
+    $month_start,
+    $month_end
+]);
+$holiday->andWhere([
+    'created_by_id'=>\Yii::$app->user->id,
+]);
+$users = $holiday;
+foreach ($users->each() as $user) {
+    $dates = explode(',', $user->day);
+    foreach ($dates as $date){
             if (strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
                 $events[] = ([
-                    'title' => 'Holiday : ' . $day->title,
+                    'title' => 'Holiday : ' . $user->title,
                     'start' => $date,
-                    'url' => $day->getUrl()
+                    'url' => $user->getUrl()
                 ]);
             }
         }
     }
-    $attendence = new Record();
+    
     $attendence = Record::find();
     $attendence->andWhere([
         'not in',
@@ -90,12 +98,14 @@ foreach ($query->each() as $day) {
         $month_start,
         $month_end
     ]);
-
-    foreach ($attendence->each() as $day) {
-
+    $attendence->andWhere([
+        'created_by_id'=>\Yii::$app->user->id,
+    ]);
+    $users = $attendence;
+    foreach ($users->each() as $day) {
         $user = $day;
         if ($user != null && $user->state_id == User::STATE_ACTIVE) {
-
+     
             $u_dept = $day->user->department != null ? ' [ ' . $day->user->department . ' ]' : null;
 
             if (strtotime($day) >= strtotime($month_start) && strtotime($day) <= strtotime($month_end)) {
@@ -110,21 +120,20 @@ foreach ($query->each() as $day) {
                     'title' => $atitle,
                     'start' => $day->day,
                     'url' => $day->getUrl(),
-                    'backgroundColor' => "#ff4c4c"
+                    'backgroundColor' => "#FF0000"
                 );
             }
         }
-    }
-}
+    }  
 ?>
-        <?php
-
-        $JSEventClick = <<<EOF
-        function(calEvent, jsEvent, view) {
-         window.location.href = calEvent.url;
-        }
-        EOF;
-        ?>
+        
+    <?php
+    $JSEventClick = <<<EOF
+function(calEvent, jsEvent, view) {
+ window.location.href = calEvent.url;
+}
+EOF;
+    ?>
 
 
 
@@ -140,7 +149,7 @@ foreach ($query->each() as $day) {
 		<div></div>
 	</div>
 
-		 <?php
+			 <?php
 
 echo yii2fullcalendar::widget([
     'events' => $events,

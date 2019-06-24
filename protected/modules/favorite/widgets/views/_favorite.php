@@ -19,7 +19,7 @@ use yii\helpers\Url;
 			<div class="message-center-<?= $id ?>"></div>
 		</li>
 		<li><a class="text-center"
-			href="<?= Url::toRoute(['/favorite/favorite']) ?>"> <strong>See all
+			href="<?= Url::toRoute(['/favorite/item']) ?>"> <strong>See all
 					Starred</strong> <i class="fa fa-angle-right"></i>
 		</a></li>
 	</ul> <!-- /.dropdown-messages --></li>
