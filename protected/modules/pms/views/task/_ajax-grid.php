@@ -16,7 +16,10 @@ use yii\widgets\Pjax;
 
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], Url::toRoute([
+        'add',
+        'id' => $id
+    ]), $menu['htmlOptions']);
 
  $searchModel = new \app\modules\pms\models\search\Task();
  $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

@@ -41,6 +41,9 @@ use app\modules\finance\models\Projection as FinanceProjection;
 use app\modules\pms\models\Client as PmsClient;
 use app\modules\pms\models\Project as PmsProject;
 use Yii;
+use app\modules\favorite\models\Favorite;
+use yii\data\ActiveDataProvider;
+use app\modules\company\models\search\Company as CompanySearch;
 
 class Company extends \app\components\TActiveRecord
 {
@@ -738,5 +741,27 @@ class Company extends \app\components\TActiveRecord
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->save();
         }
+    }
+    public static function favoriteCompany()
+    {
+        $model= new Company();
+        $searchModel = new CompanySearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        
+        $subQuery = Favorite::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+        
+        $dataProvider->query->andWhere([
+            'in',
+            'id',
+            $subQuery
+            
+        ]);
+        
+        return $dataProvider;
     }
 }

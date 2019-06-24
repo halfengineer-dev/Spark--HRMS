@@ -329,4 +329,13 @@ public static function getProjectOptions()
 	    return $model;
 	}
 	
+	public static function glueArrays($arr1, $arr2) {
+	    // merges TWO (2) arrays without adding indexing.
+	    $myArr = $arr1;
+	    foreach ($arr2 as $arrayItem) {
+	        $myArr[] = $arrayItem;
+	    }
+	    return $myArr;
+	}
+	
 }

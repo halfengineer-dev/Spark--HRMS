@@ -32,7 +32,7 @@ use yii\filters\AccessRule;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\favorite\models\Favorite;
+
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -220,6 +220,8 @@ class ProjectController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+    
+    
 
     public function actionMyProjects()
     {

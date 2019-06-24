@@ -33,6 +33,8 @@ use app\modules\company\models\Company;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\modules\favorite\models\Favorite;
+use app\modules\pms\models\search\Client as ClientSearch;
 
 class Client extends \app\components\TActiveRecord
 {
@@ -542,7 +544,7 @@ class Client extends \app\components\TActiveRecord
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
-                    'id' => SORT_DESC
+                    'country' => SORT_DESC
                 ]
             ]
         ]);
@@ -574,5 +576,27 @@ class Client extends \app\components\TActiveRecord
         }
 
         return $total;
+    }
+    public static function favoriteClient()
+    {
+        $model= new Client();
+        $searchModel = new ClientSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        
+        $subQuery = Favorite::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+        
+        $dataProvider->query->andWhere([
+            'in',
+            'id',
+            $subQuery
+            
+        ]);
+      
+        return $dataProvider;
     }
 }
