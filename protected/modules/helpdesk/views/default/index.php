@@ -19,7 +19,7 @@ echo TDashBox::widget([
                 'ticket/index'
             ]),
 
-            'data' => Ticket::findActive(0)->count(),
+            'data' => Ticket::find()->where(['state_id' => Ticket::STATE_HOLD])->count(),  
             'header' => 'Pending Tickets'
         ],
         [
@@ -35,7 +35,7 @@ echo TDashBox::widget([
                 'permission/index'
             ]),
 
-            'data' => Permission::findActive(0)->count(),
+            'data' => Permission::find()->where(['state_id' => Permission::STATE_HOLD])->count(),
             'header' => 'Pending Permissions'
         ],
         [
@@ -58,9 +58,9 @@ echo TDashBox::widget([
 	<div class="panel">
 
 		<div class="panel-body">
-			<div class="panel-heading">
+		
 				<span class="tools pull-right"> </span>
-			</div>
+			
 
 			<div class="col-md-6">
 <?php

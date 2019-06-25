@@ -36,6 +36,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use app\modules\notification\models\Notification;
+use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 
 class Ticket extends \app\components\TActiveRecord
 {
@@ -156,9 +157,11 @@ class Ticket extends \app\components\TActiveRecord
             if (empty($this->assign_to_id)) {
                 $this->assign_to_id = $this->getManagerId();
             }
+           
+        } else {}
             return parent::beforeValidate();
         }
-    }
+    
 
     public function getManagerId()
     {
@@ -419,16 +422,20 @@ class Ticket extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+     
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+       
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_FIXED:
                     if (\Yii::$app->user->id == $this->created_by_id)
                         return true;
+                        break;
+                case self::STATE_NEW:
+                    return true;
                     break;
                 case self::STATE_ASSIGNED:
                     return true;
@@ -450,6 +457,7 @@ class Ticket extends \app\components\TActiveRecord
         }
         // TODO : start here
         return parent::beforeSave($insert);
+        
     }
 
     public function getSubject()
@@ -482,6 +490,15 @@ class Ticket extends \app\components\TActiveRecord
                     $this->mailSendToAssignUser($sub, $content);
                     break;
                 case self::STATE_UNDERREVIEW:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_HOLD:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_FIXED:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_REJECTED:
                     $this->mailSendToAssignUser($sub, $content);
                     break;
             }
@@ -688,19 +705,15 @@ class Ticket extends \app\components\TActiveRecord
 
     public static function getTicket()
     {
-        $ticket = self::find()->where([
+        
+        $searchModel = new TicketSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+   
+        $dataProvider->query->where([
             'state_id' => Ticket::STATE_FIXED,
             'assign_to_id' => \Yii::$app->user->id
         ]);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $ticket,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
+       
         return $dataProvider;
     }
 

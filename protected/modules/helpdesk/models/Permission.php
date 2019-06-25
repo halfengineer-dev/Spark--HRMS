@@ -404,9 +404,38 @@ class Permission extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_FIXED:
+                    if (\Yii::$app->user->id == $this->created_by_id)
+                        return true;
+                        break;
+                case self::STATE_NEW:
+                    return true;
+                    break;
+                case self::STATE_ASSIGNED:
+                    return true;
+                    break;
+                case self::STATE_INPROGRESS:
+                    return true;
+                    break;
+                case self::STATE_UNDERREVIEW:
+                    return true;
+                    break;
+                case self::STATE_HOLD:
+                    return true;
+                    break;
+                case self::STATE_REJECTED:
+                    return true;
+                    break;
+            }
+            return false;
+        }
         // TODO : start here
 
-        return true;
+        return parent::beforeSave($insert);
     }
     public function getSubject()
     {
@@ -437,6 +466,15 @@ class Permission extends \app\components\TActiveRecord
                     $this->mailSendToAssignUser($sub, $content);
                     break;
                 case self::STATE_UNDERREVIEW:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_HOLD:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_FIXED:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_REJECTED:
                     $this->mailSendToAssignUser($sub, $content);
                     break;
             }

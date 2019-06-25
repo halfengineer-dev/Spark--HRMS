@@ -58,22 +58,6 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/workflow/approval/index'
-            ]),
-            
-            'data' => Approval::findActive(0)->count(),
-            'header' => Approval::label(2)
-        ],
-        [
-            'url' => Url::toRoute([
-                '/email-queue/index'
-            ]),
-            
-            'data' => EmailQueue::findActive(0)->count(),
-            'header' => EmailQueue::label(2)
-        ],
-        [
-            'url' => Url::toRoute([
                 '/helpdesk/ticket'
             ]),
             
