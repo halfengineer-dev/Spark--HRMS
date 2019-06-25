@@ -26,6 +26,7 @@ use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
 use app\modules\employee\models\Profile as EmployeeProfile;
+use app\modules\employee\models\Profile;
 
 class Item extends \app\components\TActiveRecord
 {
@@ -69,6 +70,11 @@ class Item extends \app\components\TActiveRecord
             self::STATE_PAID => "Paid"
         ];
     }
+    
+    public static function getEmp()
+    {
+        return ArrayHelper::Map(Profile::findActive()->all(), 'id', 'full_name');
+    }
 
     public function getState()
     {
@@ -99,7 +105,7 @@ class Item extends \app\components\TActiveRecord
 
     public static function getEmployeeOptions()
     {
-        return ArrayHelper::Map(EmployeeProfile::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map(EmployeeProfile::findActive()->all(), 'id', 'full_name');
     }
 
     public function getEmployee()
@@ -153,6 +159,7 @@ class Item extends \app\components\TActiveRecord
             [
                 [
                     'month',
+                    'employee_id',
                     'created_on'
                 ],
                 'safe'
@@ -163,7 +170,6 @@ class Item extends \app\components\TActiveRecord
                     'head_id',
                     'type_id',
                     'state_id',
-                    'employee_id',
                     'created_by_id'
                 ],
                 'integer'

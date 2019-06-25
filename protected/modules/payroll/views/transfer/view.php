@@ -30,7 +30,10 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             /*'title',*/
-            'month:date',
+            [
+                'attribute' => 'month',
+                'value' => date("F",strtotime($model->month)),
+            ],
             'date_of_payment:date',
             [
 			'attribute' => 'type_id',

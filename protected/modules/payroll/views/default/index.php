@@ -30,6 +30,14 @@ echo TDashBox::widget([
             
             'data' => Transfer::findActive()->count(),
             'header' => 'Bank Transfer'
+        ],
+        [
+            'url' => Url::toRoute([
+                '/payroll/item'
+            ]),
+            
+            'data' => Item::findActive()->count(),
+            'header' => 'Extra Amount'
         ]
     ]
 ]);
