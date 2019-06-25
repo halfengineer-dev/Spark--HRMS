@@ -23,13 +23,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
-			<div class="goal-index">
-
-<?=  \app\components\PageHeader::widget(); ?>
-
-
-  </div>
+				<div class="goal-index panel-body">
+               		<?=  \app\components\PageHeader::widget(); ?>                
+                </div>
+			</div>
 
 		</div>
 		<div class="panel panel-margin">

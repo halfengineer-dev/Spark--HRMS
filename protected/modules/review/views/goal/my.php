@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'My');
 	<div class="user-index">
 		<div class=" panel ">
 
-			<div class="goal-index">
+			<div class="goal-index panel-body">
 <h3>
 <?php echo Yii::t('app','Reviews');?>
 <h3>

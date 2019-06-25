@@ -15,7 +15,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 <div class="wrapper">
 	<div class=" panel ">
 		<div
-			class="goal-update">
+			class="goal-update panel-body">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>

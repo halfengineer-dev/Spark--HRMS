@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 <div class="wrapper">
 	<div class="panel">
 
-		<div class="goal-create">
+		<div class="goal-create panel-body">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 

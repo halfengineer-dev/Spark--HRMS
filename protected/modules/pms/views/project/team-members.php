@@ -25,10 +25,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<div class="panel-body">
 
 			<div class="content-section clearfix">
-				<ul class="pull-right btn-group warning nav navbar-nav">
-					<li> <?php echo Html::a('Manage Users',Url::toRoute(['project/assign','id' => $model->id]),['class'=>'glyphicon glyphicon-plus'])?>
+				<ul class="pull-right btn-group list-inline">
+					<li> <?php echo Html::a('Manage Users',Url::toRoute(['project/assign','id' => $model->id]),['class'=>'glyphicon glyphicon-plus btn btn-warning'])?>
 					</li>
-					<li><?php echo Html::a('Delete Users',Url::toRoute(['project/delete-user','id' => $model->id]),['class'=>'glyphicon glyphicon-trash'])?>
+					<li><?php echo Html::a('Delete Users',Url::toRoute(['project/delete-user','id' => $model->id]),['class'=>'glyphicon glyphicon-trash btn btn-warning'])?>
 					</li>
 				</ul>
 

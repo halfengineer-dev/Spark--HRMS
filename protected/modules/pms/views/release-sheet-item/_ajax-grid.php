@@ -11,77 +11,83 @@ use yii\widgets\Pjax;
 
 ?>
 
-<?php Pjax::begin(['id'=>'release-sheet-item-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php
-
-    echo TGridView::widget([
-        'id' => 'release-sheet-item-ajax-grid-view',
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
-        'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-
-            'id',
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('project_id');
-                }
-            ],
-            [
-                'attribute' => 'Manager',
-                'value' => function ($data) {
-                    return $data->project->manager;
-                }
-            ],
-            [
-                'attribute' => 'Project Tasks',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->getProjectTasks($data->project_id, $data->platform_id);
-                }
-            ],
-            /* 'platform_id',*/
-            [
-                'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ],
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
-                'value' => function ($data) {
-                    return $data->getStateBadge();
-                }
-            ],
-            [
-                'attribute' => 'release_sheet_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('release_sheet_id');
-                }
-            ],
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('created_by_id');
-                }
-            ],
-
-            [
-                'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
-            ]
-        ]
-    ]);
-    ?>
-<?php Pjax::end(); ?>
+<div class="panel">
+	<div class="panel-body">
+		<div class="col-sm-12">
+            <?php Pjax::begin(['id'=>'release-sheet-item-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+                <?php
+            
+                echo TGridView::widget([
+                    'id' => 'release-sheet-item-ajax-grid-view',
+                    'dataProvider' => $dataProvider,
+                    'filterModel' => $searchModel,
+                    'tableOptions' => [
+                        'class' => 'table table-bordered'
+                    ],
+                    'columns' => [
+                        // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            
+                        'id',
+                        [
+                            'attribute' => 'project_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getRelatedDataLink('project_id');
+                            }
+                        ],
+                        [
+                            'attribute' => 'Manager',
+                            'value' => function ($data) {
+                                return $data->project->manager;
+                            }
+                        ],
+                        [
+                            'attribute' => 'Project Tasks',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                            return $data->getProjectTasks($data->project_id, $data->platform_id);
+                            }
+                        ],
+                        /* 'platform_id',*/
+                        [
+                            'attribute' => 'type_id',
+                            'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                            'value' => function ($data) {
+                                return $data->getType();
+                            }
+                        ],
+                        [
+                            'attribute' => 'state_id',
+                            'format' => 'raw',
+                            'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                            'value' => function ($data) {
+                                return $data->getStateBadge();
+                            }
+                        ],
+                        [
+                            'attribute' => 'release_sheet_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getRelatedDataLink('release_sheet_id');
+                            }
+                        ],
+                        [
+                            'attribute' => 'created_by_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getRelatedDataLink('created_by_id');
+                            }
+                        ],
+            
+                        [
+                            'class' => 'app\components\TActionColumn',
+                            'header' => '<a>Actions</a>'
+                        ]
+                    ]
+                ]);
+                ?>
+            <?php Pjax::end(); ?>
+        </div>
+   	</div>
+</div>
 
