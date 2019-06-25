@@ -31,12 +31,14 @@ use app\modules\finance\models\Currency;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\models\search\Favorite;
+use app\modules\pms\models\search\Invoice as InvoiceSearch;
 
 class Invoice extends \app\components\TActiveRecord
 {
     
     public $sum;
-    public $amount;
+   
 
     const STATE_DRAFT = 0;
 
@@ -208,8 +210,7 @@ class Invoice extends \app\components\TActiveRecord
                     'created_on',
                     'gst',
                     'milestone_id',
-                    'sum',
-                    'amount'
+                    'sum'
                 ],
                 'safe'
             ],
@@ -637,5 +638,28 @@ class Invoice extends \app\components\TActiveRecord
 
             $model->save();
         }
+    }
+    
+    public static function favoriteInvoice()
+    {
+        $model= new Invoice();
+        $searchModel = new InvoiceSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $subQuery = Favorite::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+        
+        $dataProvider->query->andWhere([
+            'in',
+            'id',
+            $subQuery
+            
+        ]);
+        
+       
+        return $dataProvider;
     }
 }

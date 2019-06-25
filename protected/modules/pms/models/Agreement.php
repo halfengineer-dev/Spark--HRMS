@@ -35,6 +35,10 @@ use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\modules\favorite\models\Favorite;
+use yii\data\ActiveDataProvider;
+use app\modules\pms\models\search\Agreement as AgreementSearch;
+
 
 class Agreement extends \app\components\TActiveRecord
 {
@@ -460,5 +464,27 @@ class Agreement extends \app\components\TActiveRecord
             $model->project_id = 1;
             $model->save();
         }
+    }
+    public static function favoriteAgreement()
+    {
+        $model= new Agreement();
+        $searchModel = new AgreementSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        
+        $subQuery = Favorite::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+        
+        $dataProvider->query->andWhere([
+            'in',
+            'id',
+            $subQuery
+            
+        ]);
+        
+        return $dataProvider;
     }
 }

@@ -5,6 +5,14 @@ use app\modules\pms\models\Task;
 use app\modules\training\models\Session;
 use yii\jui\Tabs;
 use app\models\User;
+use app\modules\pms\models\Client;
+use app\modules\pms\models\Invoice;
+use app\modules\review\models\Goal;
+use app\modules\pms\models\Agreement;
+use app\modules\inventory\models\Item;
+use app\modules\company\models\Company;
+use app\modules\favorite\models\Favorite;
+use app\modules\wiki\models\Document;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Favorite */
@@ -23,7 +31,6 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
-;
 ?>
 <div class="wrapper">
 	<div class="user-index">
@@ -42,47 +49,101 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				<div class="content-section clearfix">
 					<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
 					<?php
-					
+					$item=[];
 					$items = [
 					    [
 					        'label' => 'Projects',
 					        'content' => $this->render('@app/modules/pms/views/project/_grid.php', [
 					            'dataProvider' => Project::favoriteProject(),
-					            'searchModel' => new \app\modules\pms\models\search\Project()
-					        ])
+					            'searchModel' => $projectModel
+					       ])
 					        
 					    ],
 					    [
 					        'label' => 'Tasks',
 					        'content' => $this->render('@app/modules/pms/views/task/_grid.php', [
 					            'dataProvider' => Task::favoriteTask(),
-					            'searchModel' => new \app\modules\pms\models\search\Task()
+					            'searchModel' => $taskModel
 					        ])
 					    ],
 					    [
 					        'label' => 'Trainings',
 					        'content' => $this->render('@app/modules/training/views/session/_grid.php', [
 					            'dataProvider' => Session::favoriteSession(),
-					            'searchModel' => new \app\modules\training\models\search\Session()
+					            'searchModel' => $sesssionModel
 					        ])
-					    ]];
+					    ],
+					    [
+					        'label' => 'Documents',
+					        'content' => $this->render('@app/modules/wiki/views/document/_grid.php', [
+					            'dataProvider' => Document::favoriteDocument(),
+					            'searchModel' => $documentModel
+					        ])
+					    ]
+					
+					    
+					];
 					    
 				
-					if (User::isAdmin()) {
+					if (User::isManager()) {
 					    $item =     [
-					        'label' => 'Users',
+					      [
+					          'label' => 'Users',
 					        'content' => $this->render('//user/_grid.php', [
 					            'dataProvider' => User::favoriteUser(),
-					            'searchModel' => new app\models\search\User()
+					            'searchModel' => $userModel
 					        ])
+					          ],
+					        [
+					            'label' => 'Clients',
+					            'content' => $this->render('@app/modules/pms/views/client/_grid.php', [
+					                'dataProvider' => Client::favoriteClient(),
+					                'searchModel' => $clientModel
+					            ])
+					        ],
+					        [
+					            'label' => 'Invoices',
+					            'content' => $this->render('@app/modules/pms/views/invoice/_grid.php', [
+					                'dataProvider' => Invoice::favoriteInvoice(),
+					                'searchModel' => $invoiceModel
+					            ])
+					        ],
+					        [
+					            'label' => 'Agreements',
+					            'content' => $this->render('@app/modules/pms/views/agreement/_grid.php', [
+					                'dataProvider' => Agreement::favoriteAgreement(),
+					                'searchModel' => $agreementModel
+					            ])
+					        ],
+					        [
+					            'label' => 'Inventory Items',
+					            'content' => $this->render('@app/modules/inventory/views/item/_grid.php', [
+					                'dataProvider' => Item::favoriteItems(),
+					                'searchModel' => $itemModel
+					            ])
+					        ],
+					        [
+					            'label' => 'Goals',
+					            'content' => $this->render('@app/modules/review/views/goal/_grid.php', [
+					                'dataProvider' => Goal::favoriteGoal(),
+					                'searchModel' => $goalModel
+					            ])
+					        ],
+					        [
+					            'label' => 'Companies',
+					            'content' => $this->render('@app/modules/company/views/company/_grid.php', [
+					                'dataProvider' => Company::favoriteCompany(),
+					                'searchModel' => $companyModel
+					            ])
+					        ]
 					    ];
-					    array_push($items, $item);
+					   
 					    
 					}
 					
 
 echo Tabs::widget([
-    'items' => $items,
+    'items' => Favorite::glueArrays($items, $item),
         'options' => [
             'tag' => 'div'
         ],

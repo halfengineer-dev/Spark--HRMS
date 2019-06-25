@@ -7,6 +7,7 @@ namespace app\modules\helpdesk;
 
 use app\components\TController;
 use app\components\TModule;
+use app\models\User;
 
 /**
  * helpdesk module definition class
@@ -21,7 +22,12 @@ class Module extends TModule
     // public $defaultRoute = 'helpdesk';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Helpdesks'), '#', 'key ', Module::isAdmin(), [ // TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', Module::isAdmin()),
+        return TController::addMenu(\Yii::t('app', 'Helpdesks'), '#', 'key ', User::isUser(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isUser()),
+            TController::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock',  User::isUser()),
+            TController::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock',  User::isUser()),
+            TController::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isUser())
         ]);
     }
 

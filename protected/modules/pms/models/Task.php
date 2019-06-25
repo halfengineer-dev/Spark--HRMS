@@ -55,6 +55,8 @@ use yii\helpers\Inflector;
 use app\modules\notification\models\Notification;
 use app\models\EmailQueue;
 use app\modules\favorite\models\Favorite;
+use app\modules\pms\models\search\Task as TaskSearch;
+
 
 
 class Task extends \app\components\TActiveRecord
@@ -1137,8 +1139,8 @@ class Task extends \app\components\TActiveRecord
     public static function favoriteTask()
     {
         $model= new Task();
-        $query = self::find();
-        
+        $searchModel = new TaskSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
         $subQuery = Favorite::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
@@ -1146,21 +1148,14 @@ class Task extends \app\components\TActiveRecord
             'model_type' => get_class($model)
         ]);
        
-        $query->andWhere([
+        $dataProvider->query->andWhere([
             'in',
-            'id',
+            't.id',
             $subQuery
             
         ]);
         
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
+  
         return $dataProvider;
     }
     

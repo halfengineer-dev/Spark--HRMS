@@ -21,6 +21,17 @@ use app\modules\favorite\models\search\Favorite as FavoriteSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\search\Project as ProjectSearch;
+use app\modules\pms\models\search\Task as TaskSearch;
+use app\models\search\User as UserSearch;
+use app\modules\training\models\search\Session as SessionSearch;
+use app\modules\pms\models\search\Client as ClientSearch;
+use app\modules\pms\models\search\Invoice as InvoiceSearch;
+use app\modules\review\models\search\Goal as GoalSearch;
+use app\modules\pms\models\search\Agreement as AgreementSearch;
+use app\modules\inventory\models\search\Item as ItemSearch;
+use app\modules\company\models\search\Company as CompanySearch;
+use app\modules\wiki\models\search\Document as DocumentSearch;
 
 /**
  * FavoriteController implements the CRUD actions for Favorite model.
@@ -88,10 +99,32 @@ class ItemController extends TController
     {
         $searchModel = new FavoriteSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $projectModel = new ProjectSearch();
+        $taskModel = new TaskSearch();
+        $userModel = new UserSearch();
+        $sessionModel = new SessionSearch();
+        $clientModel = new ClientSearch();
+        $invoiceModel = new InvoiceSearch();
+        $goalModel = new GoalSearch();
+        $agreementModel = new AgreementSearch();
+        $itemModel = new ItemSearch();
+        $companyModel = new CompanySearch();
+        $documentModel = new DocumentSearch();
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'projectModel'=> $projectModel,
+            'taskModel' => $taskModel,
+            'userModel' => $userModel,
+            'sesssionModel' => $sessionModel,
+            'clientModel' => $clientModel,
+            'invoiceModel' => $invoiceModel,
+            'goalModel' => $goalModel,
+            'agreementModel' => $agreementModel,
+            'itemModel' => $itemModel,
+            'companyModel' => $companyModel,
+            'documentModel' => $documentModel
         ]);
     }
 
@@ -118,13 +151,22 @@ class ItemController extends TController
      */
     public function actionAdd()
     {
+        \Yii::$app->response->format = 'json';
+        $response = [
+            'status' => '400',
+            'count' => 0
+        ];
         $post = \yii::$app->request->post();
-        $type = $post['model'];
-        $modelClass = trim($type, '"');
-        $id = $post['id'];
-        $model = $modelClass::findOne($id);
-        Favorite::add($model);
-        return $this->redirect($model->getUrl());
+        if(!empty($post['model'] && $post['id'] )){
+            $type = $post['model'];
+            $modelClass = trim($type, '"');
+            $id = $post['id'];
+            $model = $modelClass::findOne($id);
+            Favorite::add($model);
+            $response['status'] = 200;
+            return $this->redirect($model->getUrl());
+        }
+        return $response;
     }
 
     /**
@@ -281,14 +323,7 @@ class ItemController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+                    
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

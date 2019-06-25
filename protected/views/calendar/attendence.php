@@ -12,24 +12,40 @@ $events = [];
 $now = strtotime(date('Y-m', strtotime('last month')));
 $month_end = date('Y-m-t', strtotime('+ 1 month'));
 $month_start = date('Y-m-d', $now);
+$query = LeaveRequest::find();
+$query->andWhere([
+    'not in',
+    'state_id',
+    LeaveRequest::STATE_CANCELLED
+]);
+$query->andWhere([
+    'between',
+    'start_date',
+    $month_start,
+    $month_end
+]); 
+$query->andWhere([
+    'created_by_id'=>\Yii::$app->user->id,
+]);
+//echo $query->createCommand()->getRawSql();die();
 
-$query = LeaveRequest::getMy();
+$users = $query;
+foreach ($users->each() as $user) {
+    $dates = explode(',', $user->start_date);
+    foreach ($dates as $date) {
+        $date = trim($date);
+        
+        if ($user->state_id == User::STATE_ACTIVE && strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
 
-if($query != null){
-    $dates = explode(',', $query->start_date);
-    if($query != null){
-        $date = trim($query);
-        if ($query->state_id == User::STATE_ACTIVE && strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
-
-            if ($query->createdBy != null && $query->createdBy->department != null) {
-                $name = $query->createdBy->full_name . ' [' . $query->createdBy->department . ']';
+            if ($user->createdBy != null && $user->createdBy->department != null) {
+                $name = $user->createdBy->full_name . ' [' . $user->createdBy->department . ']';
             } else {
-                $name = $query->createdBy->full_name;
+                $name = $user->createdBy->full_name;
             }
 
-            if ($query->is_halfday == 1) {
+            if ($user->is_halfday == 1) {
                 $title = $name . ' (H)';
-            } elseif ($query->is_shortleave == 1) {
+            } elseif ($user->is_shortleave == 1) {
                 $title = $name . ' (S)';
             } else {
                 $title = $name;
@@ -38,52 +54,77 @@ if($query != null){
             $events[] = ([
                 'title' => $title,
                 'start' => $date,
-                'url' => $query->getUrl(),
+                'url' => $user->getUrl(),
                 'backgroundColor' => "#228B22"
             ]);
         }
     }
 }
-    $holiday = Holiday::getMy();
-    if($holiday != null){
-        $dates = explode(',', $holiday->day);
-        if($query != null){
+
+$holiday = Holiday::find();
+$holiday->andWhere([
+    'between',
+    'day',
+    $month_start,
+    $month_end
+]);
+$holiday->andWhere([
+    'created_by_id'=>\Yii::$app->user->id,
+]);
+$users = $holiday;
+foreach ($users->each() as $user) {
+    $dates = explode(',', $user->day);
+    foreach ($dates as $date){
             if (strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
                 $events[] = ([
-                    'title' => 'Holiday : ' . $holiday->title,
+                    'title' => 'Holiday : ' . $user->title,
                     'start' => $date,
-                    'url' => $holiday->getUrl()
+                    'url' => $user->getUrl()
                 ]);
             }
         }
     }
     
-    $attendence = Record::getMy();
-    if($attendence != null){
-
-        $user = $attendence->createdBy;
-     
+    $attendence = Record::find();
+    $attendence->andWhere([
+        'not in',
+        'state_id',
+        Record::STATE_ABSENT,
+        Record::STATE_UNAPPROVED_HD
+    ]);
+    $attendence->andWhere([
+        'between',
+        'day',
+        $month_start,
+        $month_end
+    ]);
+    $attendence->andWhere([
+        'created_by_id'=>\Yii::$app->user->id,
+    ]);
+    $users = $attendence;
+    foreach ($users->each() as $day) {
+        $user = $day;
         if ($user != null && $user->state_id == User::STATE_ACTIVE) {
-         
-            $u_dept = $attendence->user->department != null ? ' [ ' . $attendence->user->department . ' ]' : null;
+     
+            $u_dept = $day->user->department != null ? ' [ ' . $day->user->department . ' ]' : null;
 
-            if (strtotime($attendence) >= strtotime($month_start) && strtotime($attendence) <= strtotime($month_end)) {
+            if (strtotime($day) >= strtotime($month_start) && strtotime($day) <= strtotime($month_end)) {
 
-                if ($attendence->state_id == Record::STATE_UNAPPROVED_HD) {
-                    $atitle = $attendence->user->full_name . ' (H)' . $u_dept;
+                if ($day->state_id == Record::STATE_UNAPPROVED_HD) {
+                    $atitle = $day->user->full_name . ' (H)' . $u_dept;
                 } else {
-                    $atitle = $attendence->user->full_name . $u_dept;
+                    $atitle = $day->user->full_name . $u_dept;
                 }
 
                 $events[] = array(
                     'title' => $atitle,
-                    'start' => $attendence->day,
-                    'url' => $attendence->getUrl(),
+                    'start' => $day->day,
+                    'url' => $day->getUrl(),
                     'backgroundColor' => "#FF0000"
                 );
             }
         }
-    }
+    }  
 ?>
         
     <?php

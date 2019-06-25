@@ -54,12 +54,13 @@ use app\models\User;
 use app\models\UserRole;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
+use app\modules\favorite\models\Favorite;
+use app\modules\pms\models\search\Project as ProjectSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
-use app\modules\favorite\models\Favorite;
 
 class Project extends \app\components\TActiveRecord
 {
@@ -636,7 +637,6 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
 
     public static function getHasManyRelations()
     {
@@ -1417,30 +1417,23 @@ class Project extends \app\components\TActiveRecord
 
     public static function favoriteProject()
     {
-        
-        $query = self::find();
-        
+        $model= new Project();
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
         $subQuery = Favorite::find()->select('project_id')->where([
             'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+
+        $dataProvider->query->andWhere([
+            'in',
+            't.id',
+            $subQuery
         ]);
         
-        $query->andWhere([
-            'in',
-            'id',
-            $subQuery
-            
-        ]);
- 
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
+      
         return $dataProvider;
     }
 
@@ -1761,9 +1754,9 @@ class Project extends \app\components\TActiveRecord
     public static function getMy()
     {
         $projects = self::find()->where([
-            'manager_id'=>\Yii::$app->user->id,
+            'manager_id' => \Yii::$app->user->id
         ]);
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $projects,
             'sort' => [
@@ -1774,5 +1767,4 @@ class Project extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-    
 }

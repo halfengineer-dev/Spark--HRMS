@@ -44,16 +44,30 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 				<div class="content-section clearfix">
 		<?php Pjax::begin(['id'=>'timer-pjax-grid']); ?>
     <?php
-
+  
     echo Tabs::widget([
         'items' => [
             [
                 'label' => 'Active Clients',
-                'content' => $this->render('/client/_grid', [
+                'content' => $this->render('active-client', [
                     'dataProvider' => Client::activeClients(),
                     'searchModel' => $searchModel
                 ])
+            ],
+            [
+                'label' => 'Country-wise Client\'s Count',
+                'content' => $this->render('country', [
+                    'dataProvider' => Client::countryCount(),
+                ])
+            ],
+            [
+                'label' => 'Amount Spent Wise',
+                'content' => $this->render('amount', [
+                    'dataProvider' => $dataProvider,
+                    'searchModel' => $searchModel
+                ])
             ]
+            
         ],
         'options' => [
             'tag' => 'div'
