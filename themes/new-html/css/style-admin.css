@@ -1100,10 +1100,21 @@ a.btn-view-all {
 }
 
 .state-overview .red {
-	background: #ff6c60;
+	background: #f25022;
 	color: #fff;
 }
-
+.state-overview .orange {
+	background: #ffb900;
+	color: #fff;
+}
+.state-overview .bg-gray {
+	background: #737373;
+	color: #fff;
+}
+.state-overview .symbol i{    
+	font-size: 25px;
+}
+.state-overview section{    margin-bottom:30px !important;}
 .state-overview .yellow {
 	background: #f8d347;
 	color: #fff;
@@ -1977,6 +1988,8 @@ body,
 
 
 /*custom css*/
+
+
 #launch-apps {
     padding: 0;
     text-align: center;
@@ -2124,8 +2137,3 @@ body,
 }
 
 
-.state-overview .symbol i{    font-size: 25px;}
-.state-overview .red {    background: #f25022;    color: #fff;}
-.state-overview .orange {    background: #ffb900;    color: #fff;}
-.state-overview .bg-grey {    background: #737373;    color: #fff;}
-.state-overview section{    margin-bottom: 30px;}
