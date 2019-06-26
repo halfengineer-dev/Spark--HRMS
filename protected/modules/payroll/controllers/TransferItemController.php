@@ -59,7 +59,7 @@ class TransferItemController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -115,7 +115,7 @@ class TransferItemController extends TController
         $model = new TransferItem();
         $model->loadDefaultValues();
         $model->state_id = TransferItem::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);
@@ -127,7 +127,7 @@ class TransferItemController extends TController
          *
          * }
          */
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'transfer_id' => Transfer::class
@@ -156,7 +156,7 @@ class TransferItemController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -181,7 +181,7 @@ class TransferItemController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -226,10 +226,10 @@ class TransferItemController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = TransferItem::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -239,7 +239,7 @@ class TransferItemController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -295,7 +295,7 @@ class TransferItemController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

@@ -27,7 +27,7 @@ class Module extends TModule
         return TController::addMenu(\Yii::t('app', 'Payroll'), '#', 'key ', User::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//payroll', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'List'), '//payroll/month', 'lock', User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Heads'), '//payroll/heads', 'lock', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Heads'), '//payroll/head', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'SalarySlips'), '//payroll/salary-slip', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Transfers'), '//payroll/transfer', 'lock', User::isAdmin())
         ]);

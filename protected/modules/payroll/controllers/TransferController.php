@@ -59,7 +59,7 @@ class TransferController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -114,8 +114,8 @@ class TransferController extends TController
     {
         $model = new Transfer();
         $model->loadDefaultValues();
-        $model->state_id = Transfer::STATE_ACTIVE;
-        
+        $model->state_id = Transfer::STATE_PENDING;
+
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);
@@ -127,7 +127,7 @@ class TransferController extends TController
          *
          * }
          */
-        
+
         $model->checkRelatedData([
             'company_id' => Company::class,
             'created_by_id' => User::class
@@ -137,7 +137,9 @@ class TransferController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            $model->month = $post['Transfer']['date_of_payment'];
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -156,7 +158,7 @@ class TransferController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -181,7 +183,7 @@ class TransferController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -226,10 +228,10 @@ class TransferController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Transfer::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -239,7 +241,7 @@ class TransferController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -295,7 +297,7 @@ class TransferController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

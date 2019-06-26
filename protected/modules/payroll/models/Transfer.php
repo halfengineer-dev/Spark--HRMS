@@ -25,6 +25,7 @@ namespace app\modules\payroll\models;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Transfer extends \app\components\TActiveRecord
 {
@@ -53,7 +54,7 @@ class Transfer extends \app\components\TActiveRecord
 
     const STATE_PAID = 1;
     
-    const STATE_DELETED     = 2;
+    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
@@ -93,12 +94,7 @@ class Transfer extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
     }
 
     public function beforeValidate()

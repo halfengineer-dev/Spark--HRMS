@@ -59,7 +59,7 @@ class ItemController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -114,8 +114,8 @@ class ItemController extends TController
     {
         $model = new Item();
         $model->loadDefaultValues();
-        $model->state_id = Item::STATE_ACTIVE;
-        
+        $model->state_id = Item::STATE_PENDING;
+
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);
@@ -127,7 +127,7 @@ class ItemController extends TController
          *
          * }
          */
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'head_id' => Head::class
@@ -137,7 +137,8 @@ class ItemController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post) /* && $model->save() */) {
+            print_r($post);exit;
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -156,7 +157,7 @@ class ItemController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -181,7 +182,7 @@ class ItemController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -226,10 +227,10 @@ class ItemController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Item::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -239,7 +240,7 @@ class ItemController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -295,7 +296,7 @@ class ItemController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
