@@ -11,6 +11,16 @@ use yii\helpers\Html;
  */
 
 ?>
+
+
+<div class="panel">
+	<div class="panel-body">
+
+		<div class="row mr0">
+			<div class="col-sm-12 ">
+				<br>
+				<ul class="pull-right btn-group list-inline">
+				<li>
 <?php 
 $searchModel = new \app\modules\pms\models\search\ReleaseSheet();
 $dataProvider = $model->getLastReleases(true);
@@ -18,10 +28,16 @@ $dataProvider = $model->getLastReleases(true);
     'release-sheet/add',
     'id' => $model->id
 ], [
-    'class' => 'btn btn-md btn-primary pull-right '
+    'class' => 'btn btn-md btn-primary '
 ]);
 ?>
+</li>
+</ul>
+</div>
+</div>
 
+<div class="row mr0">
+			<div class="col-sm-12 ">
 <?php Pjax::begin(['id'=>'release-sheet-pjax-grid']); ?>
     <?php
 
@@ -73,5 +89,9 @@ $dataProvider = $model->getLastReleases(true);
     ]);
     ?>
 <?php Pjax::end(); ?>
+</div>
+</div>
+</div>
+</div>
 
 

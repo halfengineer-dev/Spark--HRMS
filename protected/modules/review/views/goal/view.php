@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-			<div class="row">
+			<div class="row mr0">
 			<?php if (!empty($model->reviewFeed)){?>
 					<?php if( $model->reviewFeed->data != null ) { ?>
 				<div class="col-3">
@@ -82,8 +82,10 @@ echo \app\components\TDetailView::widget([
 		
 		</div>
 	
+		</div>
+		</div>
 		
-   
+   		<div class=" panel ">
 		<?php
 
 echo UserAction::widget([
@@ -94,7 +96,6 @@ echo UserAction::widget([
 ?>
 
 		</div>
-			</div>
 
 			<div class=" panel ">
 				<div class=" panel-body ">
@@ -112,9 +113,9 @@ $this->context->endPanel();
 			</div>
 
 			<div class=" panel ">
-				<div class=" panel-body ">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
+		
 			</div>
 		</div>

@@ -27,15 +27,19 @@ echo TPageHeader::widget([
 ?>
 </div>
 
-
-	<div class="content-section clearfix panel">
-
 		<div class="panel panel-body widget light-widget ">
 			<div class="user-view panel-body">
 				<div class="row">
 
-					<div class="col-md-2">
-		
+
+
+					<div class="col-md-2 pr0">
+						<div class="profileimage">
+							<img id="profile_file" class="profile-pic"
+								src="/yii2-base-admin-panel-api-578/themes/newBase/img/default.png"
+								alt="">
+						
+					
 			<?php
 
 if (! empty($model->profile_file)) {
@@ -47,19 +51,20 @@ if (! empty($model->profile_file)) {
         'width' => '200',
         'height' => '200'
     ])?><br /> <br />
-						<p>
+					<p>
         			<?=Html::a('Download image ', $model->imageUrl, ['class' => 'btn btn-success'])?>
    			 	</p>
    			 	
    			 	<?php }?>
    			 	</div>
-					<div class="col-md-10">	 
+   			 	</div>
+				<div class="col-md-10">	 
 
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'model' => $model,
-        
+
         'options' => [
             'class' => 'table table-bordered'
         ],
@@ -118,8 +123,22 @@ if (! empty($model->profile_file)) {
          */
         ]
     ])?>
-					<?php
-    
+		
+				</div>
+
+
+
+			</div>
+			
+
+</div>
+</div>
+
+<div class=" panel ">
+			<div class="row">
+				<div class="col-sm-12">
+								<?php
+
     echo UserAction::widget([
         'model' => $model,
         'attribute' => 'state_id',
@@ -128,13 +147,10 @@ if (! empty($model->profile_file)) {
     ]);
     ?>
 				</div>
-
-
-
-				</div>
-
-				<div class=" panel ">
-					<div class=" panel-body ">
+			</div>
+</div>
+			<div class=" panel ">
+				<div class=" panel-body ">
 <?php
 $this->context->startPanel();
 
@@ -149,14 +165,12 @@ $this->context->addPanel('Comments', 'comments', 'Comment', $model);
 $this->context->endPanel();
 ?>
 </div>
-				</div>
-				<div class=" panel ">
-					<div class=" panel-body ">
+			</div>
+			<div class=" panel ">
+
 				<?php echo  \app\modules\comment\widgets\CommentsWidget::widget(['model'=>$model]); ?>
 
-		</div>
-				</div>
+
 			</div>
 		</div>
-	</div>
-</div>
+

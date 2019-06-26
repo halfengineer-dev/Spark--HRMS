@@ -11,9 +11,13 @@ use yii\helpers\Html;
 
 ?>
 
+
+<div class="panel">
+	<div class="panel-body">
+		<div class="col-sm-12">
 <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'page-pjax-grid']); ?>
     <?php
-    
+
     echo TGridView::widget([
         'id' => 'file-ajax-grid-view',
         'dataProvider' => $dataProvider,
@@ -23,7 +27,7 @@ use yii\helpers\Html;
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
             'id',
             [
                 'attribute' => 'name',
@@ -33,11 +37,16 @@ use yii\helpers\Html;
                 }
             ],
             'size:shortSize',
-          'key',
+            'key',
             // 'model_type',
             // 'model_id',
-             ['attribute' => 'project_id','filter'=>isset($searchModel)?$searchModel->getProjectOptions():null,
-                 'value' => function ($data) { return $data->getProject(); },],
+            [
+                'attribute' => 'project_id',
+                'filter' => isset($searchModel) ? $searchModel->getProjectOptions() : null,
+                'value' => function ($data) {
+                    return $data->getProject();
+                }
+            ],
             /*
              * ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
              * 'value' => function ($data) { return $data->getType(); },],
@@ -50,7 +59,7 @@ use yii\helpers\Html;
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
@@ -59,4 +68,6 @@ use yii\helpers\Html;
     ]);
     ?>
 <?php Pjax::end(); ?>
-
+	</div>
+	</div>
+	</div>

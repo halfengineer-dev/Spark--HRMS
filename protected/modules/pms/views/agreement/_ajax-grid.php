@@ -17,7 +17,9 @@ if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 ?>
 
-
+<div class="panel">
+	<div class="panel-body">
+		<div class="col-sm-12">
 
 <?php Pjax::begin(['id'=>'agreement-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
@@ -64,4 +66,7 @@ if (! empty($menu))
         ],
     ]); ?>
 <?php Pjax::end(); ?>
+		</div>
+	</div>
+</div>
 

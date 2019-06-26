@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = [
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-			<div class="goal-index">
+			<div class="goal-index panel-body">
 				<?=  \app\components\PageHeader::widget(['title' =>'Review Panel']); ?>
 			</div>
 		</div>

@@ -18,50 +18,54 @@ if (! empty($menu))
 ?>
 
 
-
-<?php Pjax::begin(['id'=>'invoice-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'invoice-ajax-grid-view',
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
-        'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-
-            'id',
-            'amount',
-            ['attribute' => 'currency_type_id','filter'=>isset($searchModel)?$searchModel->getCurrencyOptions():null,
-			'value' => function ($data) { return $data->getCurrencyType();  },],
-            /* 'gst',*/
-            'invoiced_on:date',
-            /* 'paid_on:datetime',*/
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
-            [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
-            /* 'description:html',*/
-            [
-				'attribute' => 'project_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
-				],
-            /* 'milestone_id',*/
-            [
-				'attribute' => 'client_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('client_id');  },
-				],
-            /* 'company_id',*/
-            /* 'created_on:datetime',*/
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
-
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
-<?php Pjax::end(); ?>
-
+<div class="panel">
+	<div class="panel-body">
+		<div class="col-sm-12">
+            <?php Pjax::begin(['id'=>'invoice-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+                <?php echo TGridView::widget([
+                	'id' => 'invoice-ajax-grid-view',
+                    'dataProvider' => $dataProvider,
+                    'filterModel' => $searchModel,
+                    'tableOptions'=>['class'=>'table table-bordered'],
+                    'columns' => [
+                       // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            
+                        'id',
+                        'amount',
+                        ['attribute' => 'currency_type_id','filter'=>isset($searchModel)?$searchModel->getCurrencyOptions():null,
+            			'value' => function ($data) { return $data->getCurrencyType();  },],
+                        /* 'gst',*/
+                        'invoiced_on:date',
+                        /* 'paid_on:datetime',*/
+                        ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+            			'value' => function ($data) { return $data->getType();  },],
+                        [
+            			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
+            			'value' => function ($data) { return $data->getStateBadge();  },],
+                        /* 'description:html',*/
+                        [
+            				'attribute' => 'project_id',
+            				'format'=>'raw',
+            				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
+            				],
+                        /* 'milestone_id',*/
+                        [
+            				'attribute' => 'client_id',
+            				'format'=>'raw',
+            				'value' => function ($data) { return $data->getRelatedDataLink('client_id');  },
+            				],
+                        /* 'company_id',*/
+                        /* 'created_on:datetime',*/
+                        /* [
+            				'attribute' => 'created_by_id',
+            				'format'=>'raw',
+            				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
+            				],*/
+            
+                        ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
+                    ],
+                ]); ?>
+            <?php Pjax::end(); ?>
+		</div>
+	</div>
+</div>

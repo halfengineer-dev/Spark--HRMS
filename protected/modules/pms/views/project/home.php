@@ -7,6 +7,7 @@ use yii\helpers\Url;
 use yii\jui\ProgressBar;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
+use app\base\TBaseDashBox;
 ?>
 <div class=" panel ">
 	<div class=" panel-body ">
@@ -39,7 +40,7 @@ use yii\widgets\Pjax;
 		
 		<?php
 
-echo TDashBox::widget([
+echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => $model->getUrl('tasks'),

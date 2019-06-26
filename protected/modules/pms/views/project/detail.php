@@ -5,21 +5,21 @@ use app\modules\pms\models\search\SkillProject;
 
 <div class=" panel ">
 	<div class=" panel-body ">
-	<div class=" row ">
-		<div class="col-md-12">
-		<div class="clearfix"></div>
+		<div class=" row ">
+			<div class="col-md-12">
+				<div class="clearfix"></div>
 		<?php if( $model->description != null || $model->conclusion != null){?>
 		
 			<div class="col-md-6">
-				<p>
-					<strong>CONCLUSION : </strong> <?php echo $model->conclusion; ?> </p>
-				<hr />
+					<p>
+						<strong>CONCLUSION : </strong> <?php echo $model->conclusion; ?> </p>
+					<hr />
 				<?php
-				echo $model->description;
-				?>
+    echo $model->description;
+    ?>
 					
 			</div>
-		<div class="col-md-6">
+				<div class="col-md-6">
 			
 		<?php }else{?>	
 		
@@ -27,23 +27,23 @@ use app\modules\pms\models\search\SkillProject;
 			
 		<?php }?>
 			
-    <?php 
+    <?php
 
     echo \app\components\TDetailView::widget([
         'id' => 'project-detail-view',
         'model' => $model,
         'options' => [
-            'class'=>"table table-striped table-bordered detail-view"
+            'class' => "table table-striped table-bordered detail-view"
         ],
         'attributes' => [
-             'id',
-             'title',
-             [
-             'attribute' => 'client_id',
-             'format' => 'raw',
-             'value' => $model->getRelatedDataLink('client_id')
-             ],
-          
+            'id',
+            'title',
+            [
+                'attribute' => 'client_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('client_id')
+            ],
+
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
@@ -74,14 +74,14 @@ use app\modules\pms\models\search\SkillProject;
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
-            ], 
-           
+            ],
+
             'progress_id',
-          //  'avg_rate',
-            //'total_time:datetime',
+            // 'avg_rate',
+            // 'total_time:datetime',
             'lead_id',
-           // 'old_project_id',
-          
+            // 'old_project_id',
+
             [
                 'attribute' => 'skills',
                 'format' => 'raw',
@@ -96,10 +96,9 @@ use app\modules\pms\models\search\SkillProject;
         ]
     ])?>
     </div>
+				</div>
+
+			</div>
+
 		</div>
-
 	</div>
-
-</div>
-</div>
-

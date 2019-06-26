@@ -44,7 +44,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Target');
     
     echo $form->errorSummary($model);
     ?>
-    <div class="col-md-8">
+    <div class="col-md-6">
      <?php echo   $form->field($model, 'primary_targets')->textarea(['rows' => 6]); ?>
 	 		
 
@@ -53,12 +53,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Target');
 	 		
 
 
-		 <?php echo  $form->field($model, 'other_targets')->textarea(['rows' => 6]); ?>
+		 
     	
     </div>
+     <div class="col-md-6">
+     	<?php echo  $form->field($model, 'other_targets')->textarea(['rows' => 6]); ?>
+     </div>
 			<div class="form-group">
 				<div
-					class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+					class="col-md-12 bottom-admin-button btn-space-bottom text-right">
   <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Add') : Yii::t('app', 'Update'), ['id'=> 'goal-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
  				</div>
 			</div>

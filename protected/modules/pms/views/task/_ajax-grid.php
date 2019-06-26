@@ -14,23 +14,30 @@ use yii\widgets\Pjax;
 
 ?>
 
-<?php
-if (! empty($menu))
-    echo Html::a($menu['label'], Url::toRoute([
-        'add',
-        'id' => $id
-    ]), $menu['htmlOptions']);
+<div class="panel">
+	<div class="panel-body">
 
- $searchModel = new \app\modules\pms\models\search\Task();
- $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-?>
-<ul class="pull-right btn-group warning nav navbar-nav">
-	<li> <?php if (User::isManager()) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check pull-right']);?>
+		<div class="row mr0">
+			<div class="col-sm-12 ">
+				<br>
+				<ul class="pull-right btn-group list-inline">
+					<li><?php
+    if (! empty($menu))
+        echo Html::a($menu['label'], Url::toRoute([
+            'add',
+            'id' => $id
+        ]), $menu['htmlOptions']);
+
+    $searchModel = new \app\modules\pms\models\search\Task();
+    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+    ?></li>
+					<li> <?php if (User::isManager()) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check btn btn-success']);?>
 					</li>
 
-</ul>
-
-
+				</ul>
+			</div>
+		</div>
+		<div class="col-sm-12">
 <?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -109,4 +116,5 @@ if (! empty($menu))
     ]);
     ?>
 <?php Pjax::end(); ?>
-
+</div>
+	</div>
