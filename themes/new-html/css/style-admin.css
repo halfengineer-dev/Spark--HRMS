@@ -1058,10 +1058,7 @@ a.btn-view-all {
 	font-weight: 300;
 }
 
-.state-overview .symbol i {
-	color: #4caf50;
-	font-size: 25px;
-}
+
 
 .value.gray .purple-color.timer {
 	color: #0B72BA;
@@ -1103,10 +1100,21 @@ a.btn-view-all {
 }
 
 .state-overview .red {
-	background: #ff6c60;
+	background: #f25022;
 	color: #fff;
 }
-
+.state-overview .orange {
+	background: #ffb900;
+	color: #fff;
+}
+.state-overview .bg-gray {
+	background: #737373;
+	color: #fff;
+}
+.state-overview .symbol i{    
+	font-size: 25px;
+}
+.state-overview section{    margin-bottom:30px !important;}
 .state-overview .yellow {
 	background: #f8d347;
 	color: #fff;
@@ -1725,11 +1733,6 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 	color: #fff;
 }
 
-.state-overview .green {
-    background: #4caf50;
-    color: #fff;
-    margin-bottom: 30px;
-}
 .panel.purple .symbol i {
 	color: #fff;
 }
@@ -1795,12 +1798,6 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 	margin-top: 15px;
 	display: block;
 	text-align: center;
-}
-
-.state-information {
-	right: 22px;
-	position: absolute;
-	top: 14px;
 }
 
 .email-queue table tr td {
@@ -1927,16 +1924,16 @@ body,
 	border: 1px solid #228B22;
 }
 .blue_sq {
-	background-color: #6B8E23;
-	border: 1px solid #6B8E23;
+	background-color: #0099FF;
+	border: 1px solid #0099FF;
 }
 .Red_sq {
 	background-color: #fa5604;
 	border: 1px solid #fa5604;
 }
 .DRed_sq {
-	background-color: #FF952B;
-	border: 1px solid #FF952B;
+	background-color: #FF0000 ;
+	border: 1px solid #FF0000 ;
 }
 .pink_sq{
 	background-color: #DC8C8C;
@@ -1991,6 +1988,8 @@ body,
 
 
 /*custom css*/
+
+
 #launch-apps {
     padding: 0;
     text-align: center;
@@ -2113,8 +2112,9 @@ body,
 	top: 0px;
 }
 .multiple-delete {
-	border-radius: 0;
-	margin-bottom: 10px;
+    border-radius: 0;
+    margin-bottom: 10px;
+    margin-top: 10px;
 }
 .ui-widget-content .mic-info{
 	color: #222222;
@@ -2125,3 +2125,15 @@ body,
 	max-height: 400px;
 	overflow: auto;
 }
+.gold-color {
+    color: #C5B358;
+    font-size: 17px;
+    vertical-align: middle;
+}
+.ui-tabs .ui-tabs-nav li {
+	margin: 1px -0.1em 0 0;
+	border-left-color: #fff !important;
+	border-top-color: #4caf50 !important;
+}
+
+

@@ -3,6 +3,8 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\ArrayHelper;
+use app\modules\employee\models\Profile;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\payroll\models\Item */
@@ -51,15 +53,35 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 
 
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
+			
+			
+			
+			<div class="col-md-2">
+<?php  echo "<b>Select User</b>";?>
 
-		 <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>
+<div class="slctall">
+				<input type="checkbox" id="selectall" /> <span>Select All</span>
+			</div>
+</div>
+<div class="col-md-10">
+<?php echo $form->field($model, 'employee_id')->checkboxList($model->getEmp(),['options' => 'checkbox1']); 
+?>
+
+</div>  
+			
+			
+			
+			
+			
+			
+		 <?php //echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>
 	 		
 
 
@@ -73,3 +95,19 @@ echo $form->errorSummary($model);
     <?php TActiveForm::end(); ?>
 
 </div>
+<script type="text/javascript">
+$(document).ready(function() {
+    $('#selectall').click(function(event) {  //on click
+        if(this.checked) { // check select status
+            $('.checkbox1').each(function() { //loop through each checkbox
+                this.checked = true;  //select all checkboxes with class "checkbox1"              
+            });
+        }else{
+            $('.checkbox1').each(function() { //loop through each checkbox
+                this.checked = false; //deselect all checkboxes with class "checkbox1"                      
+            });        
+        } 
+    });
+   
+});
+</script>

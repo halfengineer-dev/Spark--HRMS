@@ -21,7 +21,7 @@ class SiteAcceptanceCest
     {
         $I->wantTo('frontpage works');
         $I->amOnPage('/');
-
+        
         $I->canSeeResponseCodeIs(200);
     }
 
@@ -34,6 +34,7 @@ class SiteAcceptanceCest
         $I->amOnPage('/');
         $I->click('Features');
         $I->canSeeResponseCodeIs(200);
+        $I->see('Features', 'h1');
     }
 
     /**
@@ -44,6 +45,28 @@ class SiteAcceptanceCest
     {
         $I->amOnPage('/');
         $I->click('Pricing');
+        $I->canSeeResponseCodeIs(200);
+    }
+
+    /**
+     *
+     * @group guest
+     */
+    public function demoWorks(AcceptanceTester $I)
+    {
+        $I->amOnPage('/');
+        $I->click('Demo');
+        $I->canSeeResponseCodeIs(200);
+    }
+
+    /**
+     *
+     * @group guest
+     */
+    public function loginWorks(AcceptanceTester $I)
+    {
+        $I->amOnPage('/');
+        $I->click('Login');
         $I->canSeeResponseCodeIs(200);
     }
 }

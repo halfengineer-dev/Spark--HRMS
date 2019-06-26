@@ -58,22 +58,6 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/workflow/approval/index'
-            ]),
-            
-            'data' => Approval::findActive(0)->count(),
-            'header' => Approval::label(2)
-        ],
-        [
-            'url' => Url::toRoute([
-                '/email-queue/index'
-            ]),
-            
-            'data' => EmailQueue::findActive(0)->count(),
-            'header' => EmailQueue::label(2)
-        ],
-        [
-            'url' => Url::toRoute([
                 '/helpdesk/ticket'
             ]),
             
@@ -116,7 +100,7 @@ echo TBaseDashBox::widget([
             [
                 'label' => 'Projects',
                 'content' => $this->render('@app/modules/pms/views/project/_grid.php', [
-                    'dataProvider' => $dataProvider,
+                    'dataProvider' => Project::getMy(),
                     'searchModel' => $searchModel
                 ])
             ],
@@ -126,9 +110,13 @@ echo TBaseDashBox::widget([
                 'dataProvider' => ReleaseSheet::getToday(),
                  'searchModel' => $searchModelProject
                 ])
+            ],
+            [
+            'label' => 'Recent Activities',
+            'content' => $this->render('feeds.php', [
+            'dataProvider' => Feed::getRecentFeeds( ),
+            ])
             ]
-            
-        
         ]
     ]);
     ?>
@@ -137,36 +125,4 @@ echo TBaseDashBox::widget([
 	</div>
 </div>
 		</div>
-
-
-	
-<div class=" panel ">
-<div class="goal-index panel-heading">
-	<header>Recent Activities</header>
-</div>
-	<div class=" panel-body ">
-		<div class="col-md-6 admin-comments">
-			<div class="activity-table">
-				<ul class="list-group">
-					<?php
-    Pjax::begin([
-        'id' => 'feed-list-view-project',     
-        'enablePushState' => false,
-        'enableReplaceState' => false
-    ]);
-    echo ListView::widget([
-        'dataProvider' => Feed::getRecentFeeds( ),
-        'layout' => "{summary}\n\n{items}",
-        'itemView' => '//feed/_list'
-    ]);
-    Pjax::end();
-    ?>	
-				</ul>
-			</div>
-			<br /> <span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
-
-		</div>
-
-</div>
-</div>
 	</div>

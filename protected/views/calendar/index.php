@@ -1,8 +1,7 @@
 <?php
 use app\base\TPageHeader;
-use yii2fullcalendar\yii2fullcalendar;
-use yii\helpers\Url;
-use yii\web\JsExpression;
+use yii\jui\Tabs;
+use app\models\User;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -27,43 +26,33 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				<div class="calendar-index">
 
 <?=  TPageHeader::widget(); ?>
+<div class="panel-body">
+						<div class="content-section clearfix">
+	<?php
 
-    <?php
- 
-    $JSEventClick = <<<EOF
-function(calEvent, jsEvent, view) {
- window.location.href = calEvent.url;
-}
-EOF;
-    ?>
-
-
-
-  </div>
-			</div>
-		</div>
-		<div class="page-head">
-
-		
-		 <?php
-
-echo yii2fullcalendar::widget([
-    'events' => $events,
-    'options' => [
-        'lang' => 'eng',
-        'ajaxEvents' => Url::to([
-            '/calendar/json'
-        ]),
-        'eventClick' => new JsExpression("function(calEvent, jsEvent, view) {
- window.location.href = calEvent.url;
-}")
+  echo Tabs::widget([
+    'items' => [
+        [
+            'label' => 'Calender',
+            'content' => $this->render('/calendar/attendence')
+        ],
+        [
+            'label' => 'Birthdays & Anniversaries',
+            'content' => $this->render('/calendar/occasion')
+        ],
     ]
-]);
+]);  
+  
 ?>
 
-		
-		
-	</div>
+</div>
+					</div>
+
+
+				</div>
+			</div>
+		</div>
+		<div class="page-head"></div>
 
 	</div>
 </div>

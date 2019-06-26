@@ -196,7 +196,9 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Employees'), '//report/employee', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//pms/report/task', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Clients'), '//pms/report/client', 'users', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Timer'), '//pms/report/timer', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Tickets'), '//report/ticket', 'lock', User::isAdmin())
             ]);
         }
@@ -218,15 +220,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
             ]);
         }
-        if (yii::$app->hasModule('helpdesk')) {
-            $nav_left['helpdesk'] = self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::isAdmin(), [
-                self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isAdmin()),
-            ]);
-        }
+       
         if (yii::$app->hasModule('attendance'))
             $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
         if (yii::$app->hasModule('review'))
@@ -243,7 +237,9 @@ abstract class TBaseController extends Controller
             $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
             $nav_left['help'] = \app\modules\help\Module::subNav();
-
+        if (yii::$app->hasModule('helpdesk'))
+                $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
+       
         if (User::isAdmin()) {
             if (yii::$app->hasModule('massemailer'))
                 $nav_left['massemailer'] = \app\modules\massemailer\Module::subNav();

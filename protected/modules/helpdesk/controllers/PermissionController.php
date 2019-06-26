@@ -101,12 +101,20 @@ class PermissionController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new Permission();
         $model->loadDefaultValues();
-        $model->state_id = Permission::STATE_ACTIVE;
-
+        $model->state_id = Permission::STATE_ASSIGNED;
+        $model->expired_date = date('Y-m-d H:i:s', strtotime("+7 day"));
+        if (is_numeric($id)) {
+            $permission = Permission::findOne($id);
+        }
+        if (!isset($permission)){
+            throw new NotFoundHttpException('The requested permission does not exist.');
+        } 
+        $model->helpdesk_id = $id;
+       
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);
@@ -177,7 +185,7 @@ class PermissionController extends TController
 
         $model = new Permission();
         $model->loadDefaultValues();
-        $model->state_id = Permission::STATE_ACTIVE;
+        $model->state_id = Permission::STATE_ASSIGNED;
 
         $model->id = $old->id;
 
@@ -304,14 +312,14 @@ class PermissionController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
+                   /*  $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
                         ]
                         // 'visible' => User::isAdmin ()
-                    ];
+                    ]; */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

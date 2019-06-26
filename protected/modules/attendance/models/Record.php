@@ -154,6 +154,7 @@ class Record extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
+
             if (empty($this->user_id)) {
                 $this->user_id = Yii::$app->user->id;
             }
@@ -168,6 +169,7 @@ class Record extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public static function tableName()
@@ -176,6 +178,7 @@ class Record extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -183,8 +186,10 @@ class Record extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'day',
+
                     'total_working_hours',
+                    'in_time',
+                    'out_time',
                     'created_on'
                 ],
                 'safe'
@@ -201,9 +206,7 @@ class Record extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'in_time',
-                    'out_time',
-                    'total_working_hours',
+                    'day',
                     'created_on'
                 ],
                 'required'
@@ -263,6 +266,7 @@ class Record extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -307,7 +311,7 @@ class Record extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -356,7 +360,7 @@ class Record extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -377,7 +381,7 @@ class Record extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -389,7 +393,7 @@ class Record extends \app\components\TActiveRecord
             }
             // user
             $list = $this->user;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -426,7 +430,7 @@ class Record extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->day = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->user_id = 1;
             $model->type_id = 0;
@@ -438,7 +442,7 @@ class Record extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function getInTimeOptions()
     {
         $event = Event::find()->where([
@@ -455,7 +459,7 @@ class Record extends \app\components\TActiveRecord
         ])
             ->orderBy('time ASC')
             ->one();
-        
+
         if ($event != null) {
             return date('h:i a', strtotime($event->time));
         } else {
@@ -465,11 +469,58 @@ class Record extends \app\components\TActiveRecord
 
     public function getTotalTime()
     {
-      
         $in_time = $this->getInTimeOptions();
         $out_time = $this->out_time;
         $work_time = strtotime($out_time) - strtotime($in_time);
         return date("H:i", $work_time);
     }
-   
+
+    public static function getPresentEmployees()
+    {
+        $present = Record::find()->andWhere([
+            'day' => date('Y-m-d'),
+            'state_id' => Record::STATE_PRESENT
+        ])->all();
+
+        return $present;
+    }
+
+    public function getTotalWorkHours()
+    {
+        $in_time = null;
+        $out_time = null;
+        $in_min_start = 0;
+        $in_min_end = 0;
+        $in_min_total = 0;
+        $totaltime = '00:00:00';
+
+        $events = Event::find()->where([
+            'date' => $this->day,
+            'user_id' => $this->user_id
+        ])->orderBy('time ASC');
+
+        foreach ($events->each() as $event) {
+
+            if ($event->event_type_id == Event::MACHINE_TYPE_IN) {
+                if ($in_time == null)
+                    $in_time = $event->time;
+
+                if ($in_min_end != 0) {
+                    $in_min_total += $in_min_end - strtotime($event->time);
+                } else {
+                    $in_min_start = strtotime($event->time);
+                }
+            }
+            if ($event->event_type_id == Event::MACHINE_TYPE_OUT) {
+                $out_time = $event->time;
+
+                if ($in_min_start != 0) {
+                    $in_min_total += strtotime($event->time) - $in_min_start;
+                } else {
+                    $in_min_end = strtotime($event->time);
+                }
+            }
+        }
+        return gmdate("H:i", $in_min_total);
+    }
 }

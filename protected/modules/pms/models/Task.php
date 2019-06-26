@@ -54,6 +54,10 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
 use app\modules\notification\models\Notification;
 use app\models\EmailQueue;
+use app\modules\favorite\models\Favorite;
+use app\modules\pms\models\search\Task as TaskSearch;
+
+
 
 class Task extends \app\components\TActiveRecord
 {
@@ -86,7 +90,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'TS-' . $this->id . ':' . $this->title;
+        return $this->id .' [' . date("m/d/Y",strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ' . $this->title;
     }
 
     public static function getProjectOptions()
@@ -133,7 +137,7 @@ class Task extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    
     public static function getActionOptions()
     {
         if (User::isAdmin()) {
@@ -544,6 +548,8 @@ class Task extends \app\components\TActiveRecord
             'state_id' => Timer::STATE_START
         ])->one();
     }
+    
+  
 
     public static function getHasManyRelations()
     {
@@ -1130,4 +1136,27 @@ class Task extends \app\components\TActiveRecord
             'html' => $message
         ], true);
     }
+    public static function favoriteTask()
+    {
+        $model= new Task();
+        $searchModel = new TaskSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $subQuery = Favorite::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+       
+        $dataProvider->query->andWhere([
+            'in',
+            't.id',
+            $subQuery
+            
+        ]);
+        
+  
+        return $dataProvider;
+    }
+    
 }

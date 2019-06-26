@@ -47,7 +47,14 @@ use yii\widgets\Pjax;
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
             /* 'conclusion',*/
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                return $data->getPriority();
+                }
+                ],
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
             /* 'expired_date:datetime',*/

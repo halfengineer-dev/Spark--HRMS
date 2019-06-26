@@ -1,7 +1,7 @@
 <?php
 use app\components\TGridView;
-use yii\widgets\Pjax;
 use app\models\User;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -21,19 +21,13 @@ use app\models\User;
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
-            'work_time:date',
+            'created_on:time',
             [
-                'attribute' => 'task_id',
+                'attribute' => 'User',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('task_id');
+                    return $data->getRelatedDataLink('created_by_id');
                 }
             ],
             [
@@ -44,20 +38,21 @@ use app\models\User;
                     return $data->getStateBadge();
                 }
             ],
-            'created_on:datetime',
-            'stopped_on:datetime',
             [
-                'attribute' => 'created_by_id',
+                'attribute' => 'task_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('created_by_id');
+                    return $data->getRelatedDataLink('task_id');
                 }
             ],
-
             [
-                'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
-            ]
+                'attribute' => 'Project',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->task->project->title;
+                }
+                ],
+
         ]
     ]);
     ?>

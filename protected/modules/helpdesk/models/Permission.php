@@ -28,7 +28,9 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\models\EmailQueue;
 use app\models\User;
+use app\modules\notification\models\Notification;
 use Yii;
 use yii\helpers\ArrayHelper;
 
@@ -50,18 +52,30 @@ class Permission extends \app\components\TActiveRecord
         return ArrayHelper::Map ( TicketType::findActive ()->all (), 'id', 'title' );
     }
 
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
+    const STATE_NEW = 0;
+    
+    const STATE_ASSIGNED = 1;
+    
+    const STATE_INPROGRESS = 2;
+    
+    const STATE_UNDERREVIEW = 3;
+    
+    const STATE_HOLD = 4;
+    
+    const STATE_FIXED = 5;
+    
+    const STATE_REJECTED = 6;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_NEW => "New",
+            self::STATE_ASSIGNED => "Assigned",
+            self::STATE_INPROGRESS => "InProgress",
+            self::STATE_UNDERREVIEW => "UnderReview",
+            self::STATE_HOLD => "Hold",
+            self::STATE_FIXED => "Fixed",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
@@ -74,9 +88,13 @@ class Permission extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_NEW => "default",
+            self::STATE_ASSIGNED => "info",
+            self::STATE_INPROGRESS => "primary",
+            self::STATE_UNDERREVIEW => "success",
+            self::STATE_HOLD => "warning",
+            self::STATE_FIXED => "success",
+            self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -86,18 +104,23 @@ class Permission extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_NEW => "New",
+            self::STATE_ASSIGNED => "Assigned",
+            self::STATE_INPROGRESS => "In-Progress",
+            self::STATE_UNDERREVIEW => "In-Review",
+            self::STATE_HOLD => "Hold",
+            self::STATE_FIXED => "Fixed",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
     public static function getPriorityOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Medium",
+            "Low",
+            "High",
+            "Critical"
         ];
     }
 
@@ -381,10 +404,143 @@ class Permission extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_FIXED:
+                    if (\Yii::$app->user->id == $this->created_by_id)
+                        return true;
+                        break;
+                case self::STATE_NEW:
+                    return true;
+                    break;
+                case self::STATE_ASSIGNED:
+                    return true;
+                    break;
+                case self::STATE_INPROGRESS:
+                    return true;
+                    break;
+                case self::STATE_UNDERREVIEW:
+                    return true;
+                    break;
+                case self::STATE_HOLD:
+                    return true;
+                    break;
+                case self::STATE_REJECTED:
+                    return true;
+                    break;
+            }
+            return false;
+        }
         // TODO : start here
 
-        return true;
+        return parent::beforeSave($insert);
     }
+    public function getSubject()
+    {
+        $subject = '[' . $this . ']' . $this->title . ' State Changed to ' . $this->getState();
+        return $subject;
+    }
+    
+    public function getContent($old_state)
+    {
+        $msg = 'TICKET: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        return $msg;
+    }
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        
+        if ($old_state != $this->state_id) {
+            $sub = $this->getSubject();
+            $content = $this->getContent($old_state);
+            
+            switch ($this->state_id) {
+                case self::STATE_NEW:
+                    break;
+                case self::STATE_ASSIGNED:
+                    $this->userMail($sub);
+                    break;
+                case self::STATE_INPROGRESS:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_UNDERREVIEW:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_HOLD:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_FIXED:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_REJECTED:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+            }
+            $to = $this->created_by_id;
+            if (\Yii::$app->user->id == $this->created_by_id) {
+                $to = $this->assign_to_id;
+            }
+            Notification::create([
+                'to_user_id' => $to,
+                'created_by_id' => \Yii::$app->user->id,
+                'model' => $this,
+                'title' => 'Ticket [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
+            ]);
+        }
+        return parent::afterSave($insert, $changedAttributes);
+        
+    }
+    public function userMail($sub)
+    {
+        $sub = 'Permission Based Ticket is Created';
+        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+            'model' => $this
+        ]);
+        $email = User::find()->where([
+            'id' => $this->assign_to_id,
+        ])->one();
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+        
+        EmailQueue::sendEmailToAdmins([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+        
+      
+    }
+    
+    public function mailSendToAssignUser($sub, $content)
+    {
+        
+        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+            'model' => $this
+        ]);
+        
+        $email = User::find()->where([
+            'id' => $this->created_by_id,
+        ])->one();
+        
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'from' => yii::$app->user->identity->email,
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+        
+        
+    }   
 
     public function asJson($with_relations = false)
     {

@@ -31,6 +31,7 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 
+
 <?php
 echo TBaseDashBox::widget([
     'items' => [
@@ -66,14 +67,6 @@ echo TBaseDashBox::widget([
             'data' => User::findActive()->count(),
             'header' => "Active Users"
         ],
-        [
-            'url' => Url::toRoute([
-                '/pms/release-sheet/index'
-            ]),
-            
-            'data' => ReleaseSheet:: getItemsCount(date('Y-m-d')),
-            'header' => "Release Sheet"
-        ]
     ]
 ]);
 
@@ -92,11 +85,9 @@ echo TBaseDashBox::widget([
 	<div class="clearfix"></div>
 
 	<div class="panel">
-		<div class=" panel ">
-			<div class="goal-index">
+			<div class="goal-index panel-heading">
 				<header><?php echo "Developer panel"?></header>
 			</div>
-		</div>
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
@@ -122,37 +113,17 @@ echo TBaseDashBox::widget([
             'dataProvider' => ReleaseSheet::getToday(),
             'searchModel' => $searchModelProject
             ])
+            ],
+            [
+            'label' => 'Recent Activities',
+            'content' => $this->render('feeds.php', [
+            'dataProvider' => Feed::getRecentFeeds( ),
+            ])
             ]
         ]
     ]);
     ?>
-	
-<div class=" panel ">
-					<div class=" panel-body ">
-						<div class="col-md-6 admin-comments">
-							<div class="activity-table">
-								<ul class="list-group">
-					<?php
-    Pjax::begin([
-        'id' => 'feed-list-view-project',
-        'enablePushState' => false,
-        'enableReplaceState' => false
-    ]);
-    echo ListView::widget([
-        'dataProvider' => Feed::getRecentFeeds(),
-        'layout' => "{summary}\n\n{items}",
-        'itemView' => '//feed/_list'
-    ]);
-    Pjax::end();
-    ?>	
-				</ul>
-							</div>
-							<br /> <span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
 
-						</div>
-
-					</div>
-				</div>
 
 			</div>
 		</div>

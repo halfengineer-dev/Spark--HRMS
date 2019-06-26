@@ -26,9 +26,14 @@ $this->params['breadcrumbs'][] = (string)$model;
 	<div class=" panel ">
 		<div class=" panel-body ">
 		<div class="col-sm-6">
+		<p>
+		<strong>Ticket Code: </strong>
+		<?= date('Y', strtotime($model->created_on)).":". $model->id?>
+		</p>
 			<p>
 					<strong>CONCLUSION : </strong> <?php echo $model->conclusion;?>  </p> 
 		</div>
+		
 		<div class="col-sm-6">
 		
     <?php echo \app\components\TDetailView::widget([
@@ -53,7 +58,6 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
-            'conclusion',
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',

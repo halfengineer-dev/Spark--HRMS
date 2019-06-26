@@ -29,12 +29,14 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
-use app\modules\helpdesk\models\Ticket;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\modules\notification\models\Notification;
+use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 
 class Ticket extends \app\components\TActiveRecord
 {
@@ -46,26 +48,26 @@ class Ticket extends \app\components\TActiveRecord
 
     public static function getHelpdeskOptions()
     {
-        return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
     }
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map ( TicketType::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(TicketType::findActive()->all(), 'id', 'title');
     }
 
     const STATE_NEW = 0;
-    
+
     const STATE_ASSIGNED = 1;
-    
+
     const STATE_INPROGRESS = 2;
-    
+
     const STATE_UNDERREVIEW = 3;
-    
+
     const STATE_HOLD = 4;
-    
+
     const STATE_FIXED = 5;
-    
+
     const STATE_REJECTED = 6;
 
     public static function getStateOptions()
@@ -134,7 +136,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public static function getAssignToOptions()
     {
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public function beforeValidate()
@@ -152,8 +154,21 @@ class Ticket extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
+            if (empty($this->assign_to_id)) {
+                $this->assign_to_id = $this->getManagerId();
+            }
+           
         } else {}
-        return parent::beforeValidate();
+            return parent::beforeValidate();
+        }
+    
+
+    public function getManagerId()
+    {
+        $department = Department::find()->where([
+            'title' => 'IT'
+        ])->one();
+        return $department->manager_id;
     }
 
     /**
@@ -178,7 +193,7 @@ class Ticket extends \app\components\TActiveRecord
                     'helpdesk_id',
                     'estimated_time',
                     'actual_time',
-                    'assign_to_id',
+                    // 'assign_to_id',
                     'created_by_id'
                 ],
                 'required'
@@ -195,9 +210,9 @@ class Ticket extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'priority_id',
-                  //  'estimated_time',
-                   // 'actual_time',
-                    'assign_to_id',
+                    // 'estimated_time',
+                    // 'actual_time',
+                    // 'assign_to_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -209,6 +224,7 @@ class Ticket extends \app\components\TActiveRecord
                     'created_on',
                     'estimated_time',
                     'actual_time',
+                    'assign_to_id'
                 ],
                 'safe'
             ],
@@ -406,43 +422,147 @@ class Ticket extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+     
         if (! parent::beforeSave($insert)) {
             return false;
         }
+       
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_FIXED:
+                    if (\Yii::$app->user->id == $this->created_by_id)
+                        return true;
+                        break;
+                case self::STATE_NEW:
+                    return true;
+                    break;
+                case self::STATE_ASSIGNED:
+                    return true;
+                    break;
+                case self::STATE_INPROGRESS:
+                    return true;
+                    break;
+                case self::STATE_UNDERREVIEW:
+                    return true;
+                    break;
+                case self::STATE_HOLD:
+                    return true;
+                    break;
+                case self::STATE_REJECTED:
+                    return true;
+                    break;
+            }
+            return false;
+        }
         // TODO : start here
-
-        return true;
+        return parent::beforeSave($insert);
+        
     }
-    
+
+    public function getSubject()
+    {
+        $subject = '[' . $this . ']' . $this->title . ' State Changed to ' . $this->getState();
+        return $subject;
+    }
+
+    public function getContent($old_state)
+    {
+        $msg = 'TICKET: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        return $msg;
+    }
+
     public function afterSave($insert, $changedAttributes)
     {
-            $sub = 'New Ticket Created';
-            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
-                'model' => $this
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+
+        if ($old_state != $this->state_id) {
+            $sub = $this->getSubject();
+            $content = $this->getContent($old_state);
+
+            switch ($this->state_id) {
+                case self::STATE_NEW:
+                    break;
+                case self::STATE_ASSIGNED:
+                    $this->userMail($sub);
+                    break;
+                case self::STATE_INPROGRESS:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_UNDERREVIEW:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_HOLD:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_FIXED:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+                case self::STATE_REJECTED:
+                    $this->mailSendToAssignUser($sub, $content);
+                    break;
+            }
+
+            $to = $this->created_by_id;
+            if (\Yii::$app->user->id == $this->created_by_id) {
+                $to = $this->assign_to_id;
+            }
+            Notification::create([
+                'to_user_id' => $to,
+                'created_by_id' => \Yii::$app->user->id,
+                'model' => $this,
+                'title' => 'Ticket [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
             ]);
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function userMail($sub)
+    {
+        $sub = 'New Ticket Created';
+        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+            'model' => $this
+        ]);
+        $email = User::find()->where([
+            'id' => $this->assign_to_id
+        ])->one();
+        $to_mail = $email->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+
+        EmailQueue::sendEmailToAdmins([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+    }
+
+    public function mailSendToAssignUser($sub, $content)
+    {
+        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+            'model' => $this
+        ]);
+        if (! empty($message)) {
             $email = User::find()->where([
-                'id' => $this->assign_to_id,
+                'id' => $this->created_by_id
             ])->one();
+
             $to_mail = $email->email;
             EmailQueue::add([
+                'from' => yii::$app->user->identity->email,
                 'to' => $to_mail,
                 'subject' => $sub,
                 'html' => $message,
                 'model' => $this
             ], true);
-           
-            EmailQueue::sendEmailToAdmins([
-                'to' => $to_mail,
-                'subject' => $sub,
-                'html' => $message,
-                'model' => $this
-            ], true);
-            
-            $this->processFeed($insert, $changedAttributes);
-            
-            
+        }
     }
-    
+
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -577,44 +697,38 @@ class Ticket extends \app\components\TActiveRecord
             }
         }
     }
-    
+
     public static function convert_seconds($time)
     {
         return gmdate("H:i:s", $time);
     }
 
-    
     public static function getTicket()
     {
-        $ticket = self::find()->where([
-            'state_id' => Ticket::STATE_FIXED
-        ]);
         
-        $dataProvider = new ActiveDataProvider([
-            'query' => $ticket,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
+        $searchModel = new TicketSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+   
+        $dataProvider->query->where([
+            'state_id' => Ticket::STATE_FIXED,
+            'assign_to_id' => \Yii::$app->user->id
         ]);
+       
         return $dataProvider;
     }
-    
+
     public static function getOpenTickets()
     {
         $query = Ticket::find()->where([
             'in',
             'state_id',
-            [Ticket::STATE_NEW,
+            [
+                Ticket::STATE_NEW,
                 Ticket::STATE_ASSIGNED,
-                Ticket::STATE_INPROGRESS]
-            
+                Ticket::STATE_INPROGRESS
+            ]
         ]);
 
         return $query;
-
     }
-    
-    
 }

@@ -13,16 +13,18 @@ namespace app\modules\pms\controllers;
 
 use app\components\TController;
 use app\models\User;
+use app\modules\attendance\models\Record;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
-use app\modules\pms\models\search\Timer as TimerSearch;
+use app\modules\pms\models\search\Client as ClientSearch;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
+use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
@@ -46,7 +48,10 @@ class ReportController extends TController
                             'task',
                             'invoice',
                             'milestone',
-                            'timer'
+                            'timer',
+                            'reminder',
+                            'stop-all',
+                            'client'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -223,14 +228,106 @@ class ReportController extends TController
         $model = new Timer();
         $searchModel = new TimerSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-//         $dataProvider->query->andWhere([
-//             'state_id' => Timer::STATE_START
-//         ]);
 
+        $this->updateMenuItems();
         return $this->render('timer', [
             'model' => $model,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
+    }
+
+    public function actionReminder($id = null)
+    {
+        if ($id != null) {
+            $model = User::findOne($id);
+
+            if ($model != null) {
+                $model->sendTimerReminder();
+                Yii::$app->session->setFlash('success', 'Reminder sent successfully.');
+            }
+        } else {
+            $presents = Record::getPresentEmployees();
+            if ($presents != null) {
+                foreach ($presents as $present) {
+                    if ($present->user != null && $present->user->state_id == User::STATE_ACTIVE) {
+                        if ($present->user->profile != null && $present->user->todayTimer == null) {
+
+                            $present->user->sendTimerReminder();
+                        }
+                    }
+                }
+                Yii::$app->session->setFlash('success', 'Reminders sent successfully.');
+            }
+        }
+        return $this->redirect([
+            'timer'
+        ]);
+    }
+
+    public function actionStopAll()
+    {
+        $timers = Timer::find()->where([
+            'state_id' => Timer::STATE_START
+        ]);
+
+        if ($timers != null) {
+            foreach ($timers->each() as $timer) {
+                $timer->stopTimer();
+            }
+        }
+        return $this->redirect([
+            'timer'
+        ]);
+    }
+
+    public function actionClient()
+    {
+        $searchModel = new ClientSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        return $this->render('client', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    protected function updateMenuItems($model = null)
+    {
+        switch (\Yii::$app->controller->action->id) {
+
+            case 'timer':
+                {
+                    $this->menu['calendar'] = [
+                        'label' => '<span class="glyphicon glyphicon-send"></span>',
+                        'title' => Yii::t('app', 'Send Reminder'),
+                        'url' => [
+                            'reminder'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['clear'] = [
+                        'label' => '<span class="glyphicon glyphicon-stop"></span>',
+                        'title' => Yii::t('app', 'Stop All'),
+                        'url' => [
+                            'stop-all'
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+                }
+                break;
+
+            default:
+            case 'view':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                    ];
+                }
+        }
     }
 }

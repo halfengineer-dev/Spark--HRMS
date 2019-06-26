@@ -33,6 +33,7 @@ use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
+
 /**
  * ProjectController implements the CRUD actions for Project model.
  */
@@ -88,7 +89,8 @@ class ProjectController extends TController
                             'index',
                             'view',
                             'calendar',
-                            'my-projects'
+                            'my-projects',
+                            'favorite'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -218,6 +220,8 @@ class ProjectController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+    
+    
 
     public function actionMyProjects()
     {
@@ -460,9 +464,9 @@ class ProjectController extends TController
         $model = Project::find()->where([
             'id' => $id
         ])->one();
-      
+
         $tasks = $model->tasks;
-     
+
         if ($tasks != null) {
             foreach ($tasks as $task) {
                 if ($task->state_id != Task::STATE_CLOSED) {
@@ -490,7 +494,7 @@ class ProjectController extends TController
                     'view',
                     'id' => $model->id
                 ));
-            } 
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('conclusion', [
@@ -903,7 +907,7 @@ class ProjectController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                        $this->menu['update'] = [
+                          $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')

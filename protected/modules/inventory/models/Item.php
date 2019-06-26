@@ -30,6 +30,8 @@ use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\models\search\Favorite;
+use yii\data\ActiveDataProvider;
 
 class Item extends \app\components\TActiveRecord
 {
@@ -490,5 +492,34 @@ class Item extends \app\components\TActiveRecord
                 $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
                 $model->save();
             }
+    }
+    public static function favoriteItems()
+    {
+        $model= new Item();
+        $query = self::find();
+        
+        
+        $subQuery = Favorite::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+        
+        $query->andWhere([
+            'in',
+            'id',
+            $subQuery
+            
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
     }
 }

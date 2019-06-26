@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
@@ -53,23 +53,22 @@ class TaskController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone', 
+                            'clone',
                             'mass',
                             'fix-underreview'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isManager();
+                            return User::isManager();
                         }
-                        ],
+                    ],
                     [
                         'actions' => [
                             'index',
                             'view',
-                             'more',
+                            'more',
                             'conclusion',
-                            'ajax',
-                            
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -138,7 +137,6 @@ class TaskController extends TController
         $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = 1;
-        
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -182,9 +180,9 @@ class TaskController extends TController
      * @return mixed
      */
     public function actionUpdate($id)
-    {        
+    {
         $model = $this->findModel($id);
-       
+
         $model->estimated_time = $model->getEstimatedTime();
 
         $post = \yii::$app->request->post();
@@ -192,7 +190,7 @@ class TaskController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post)) {  
+        if ($model->load($post)) {
             $model->start_date = date('Y-m-d H:i:s', strtotime($model->start_date));
             $model->end_date = date('Y-m-d H:i:s', strtotime($model->end_date));
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
@@ -204,14 +202,14 @@ class TaskController extends TController
             'model' => $model
         ]);
     }
-    
+
     public function actionFixUnderreview($id)
     {
         $models = Task::find()->where([
             'project_id' => $id,
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
-        if (!empty($models)) {
+        if (! empty($models)) {
             foreach ($models->each() as $model) {
                 $model->state_id = Task::STATE_FIXED;
                 $model->update('state_id');
@@ -239,13 +237,14 @@ class TaskController extends TController
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_ASSIGNED;
 
-       // $model->id = $old->id;
+        // $model->id = $old->id;
 
         $model->title = $old->title;
 
         $model->description = $old->description;
 
         $model->project_id = $old->project_id;
+        $model->assign_to_id = $old->assign_to_id;
 
         $model->type_id = $old->type_id;
 
@@ -257,7 +256,7 @@ class TaskController extends TController
 
         $model->duplicate_id = $old->duplicate_id;
 
-       // $model->conclusion = $old->conclusion;
+        // $model->conclusion = $old->conclusion;
 
         $model->priority_id = $old->priority_id;
 
@@ -419,6 +418,7 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
@@ -447,7 +447,6 @@ class TaskController extends TController
 
     public function actionConclusion($id)
     {
-       
         $model = $this->findModel($id);
         $model->scenario = "conclusion";
         $model->loadDefaultValues();
@@ -458,7 +457,7 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->actual_time = strtotime($post['Task']['actual_time'])- strtotime("TODAY");
+            $model->actual_time = strtotime($post['Task']['actual_time']) - strtotime("TODAY");
             if ($model->save()) {
                 return $this->redirect([
                     'view',

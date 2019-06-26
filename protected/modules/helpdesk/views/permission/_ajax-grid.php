@@ -45,7 +45,13 @@ if (! empty($menu))
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
             /* 'conclusion',*/
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'html',
+                'value' => function ($data) {
+                return $data->getPriority();
+                }
+                ],
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
             /* 'expired_date:datetime',*/

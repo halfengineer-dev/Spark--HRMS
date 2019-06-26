@@ -11,6 +11,7 @@ use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
 use miloschuman\highcharts\Highmaps;
 use yii\web\JsExpression;
+use app\modules\pms\models\Team;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -38,7 +39,12 @@ echo TDashBox::widget([
                 '/pms/project/index'
             ]),
 
-            'data' => Project::find()->count(),
+            'data' => Project::find()->andWhere([
+                    'in',
+                    'id',
+                    Team::myProjects()
+                
+            ])->count(),
             'header' => Project::label(2)
         ],
         [
@@ -46,7 +52,19 @@ echo TDashBox::widget([
                 '/pms/task/index'
             ]),
 
-            'data' => Task::find()->count(),
+            'data' => Task::find()->andWhere([
+                'assign_to_id' =>Yii::$app->user->id
+            ])->andFilterWhere([
+                'in',
+                'state_id',
+                [
+                    Task::STATE_ASSIGNED,
+                    Task::STATE_INPROGRESS,
+                    Task::STATE_NEW,
+                    Task::STATE_UNDERREVIEW,
+                    Task::STATE_HOLD
+                ]
+            ])->count(),
             'header' => Task::label(2)
         ]
     ]
