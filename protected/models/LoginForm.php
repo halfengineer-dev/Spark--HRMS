@@ -105,7 +105,7 @@ class LoginForm extends Model {
 				}
 				// TODO Sync local password
 				$user->setPassword ( $this->password );
-				$user->save ( false,['password' ]);
+				$user->updateAttributes ( ['password' ]);
 			} else if (! $user->validatePassword ( $this->password )) {
 				$this->addError ( $attribute, 'Incorrect email or password.' );
 			}

@@ -699,7 +699,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function findByUsername($username)
     {
         return static::findOne([
-            'email' => $username
+            'email' => $username,
+            'state_id' => self::STATE_ACTIVE
         ]);
     }
 

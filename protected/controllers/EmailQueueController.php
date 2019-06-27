@@ -8,16 +8,16 @@ namespace app\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
-use app\models\EmailQueue;
 use app\models\User;
 use app\models\search\EmailQueue as EmailQueueSearch;
 use app\modules\massemailer\models\CampaignEmail;
 use app\modules\massemailer\models\Unsubscribe;
 use Yii;
+use yii\filters\AccessControl;
+use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
+use app\modules\massemailer\models\EmailQueue;
 
 /**
  * EmailQueueController implements the CRUD actions for EmailQueue model.
@@ -111,19 +111,16 @@ class EmailQueueController extends TController
         return $response;
     }
 
-    public function actionClear($truncate = false)
+    public function actionClear($truncate = true)
     {
+        $query = EmailQueue::find();
+        foreach ($query->each() as $model) {
+            $model->delete();
+        }
         if ($truncate) {
             EmailQueue::truncate();
-        } else {
-            $query = EmailQueue::find();
-            
-            foreach ($query->batch() as $models) {
-                foreach ($models as $model) {
-                    $model->delete();
-                }
-            }
         }
+        \Yii::$app->session->setFlash('success', 'Done !!!');
         return $this->redirect([
             'index'
         ]);
@@ -224,6 +221,7 @@ class EmailQueueController extends TController
                 'id' => $model->id
             ]);
         }
+        $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
         ]);
@@ -273,8 +271,7 @@ class EmailQueueController extends TController
         $model = $this->findModel($id, false);
         if ($model == null)
             throw new NotFoundHttpException('The requested page does not exist.');
-        echo $model->message . $model->getFooter();
-        exit();
+            return $model->message;
     }
 
     public function actionUnsubscribe($id)
@@ -326,9 +323,9 @@ class EmailQueueController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+           
             case 'index':
-                {
+                 {
                     $this->menu['clear'] = array(
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
