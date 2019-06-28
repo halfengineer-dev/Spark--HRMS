@@ -8,21 +8,22 @@ use app\models\Page;
  * $this->params ['breadcrumbs'] [] = $this->title;
  */
 ?>
-<section><div id="heading">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="heading-content">
-                                <h1>Terms of services</h1>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div></section>
-<div class="site-about">
-	<div class="container">
-		<div class="row other-wrapper ">
-	<?php echo PageWidget::widget(['title'=>'terms and condition'])?>
+<section class="vd_section vd_banner  clearfix slide-waypoint">
+	<div id="heading">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12">
+					<h2 class="h1 font-size-44 bottomline">
+						<strong>Terms </strong> <span class="font-light">of services</span>
+					</h2>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="site-about">
+		<div class="container">
+			<div class="row other-wrapper ">
+			<div class="col-sm-12">
 	<?php
 $about = Page::find()->where([
     'type_id' => Page::TYPE_TERMS_AND_CONDITION
@@ -30,9 +31,11 @@ $about = Page::find()->where([
 if ($about) {
     echo $about->description;
 } else {
-    echo "Info will soon be available";
+    echo "<div class='empty'><p>Info will be available soon</p></div>";
 }
 ?>
 	</div>
 	</div>
-</div>
+		</div>
+	</div>
+</section>

@@ -15,8 +15,8 @@ class TBaseDashBox extends TDashBox
 
     public $color = [
         "red",
+        "bg-primary",
         "green",
-        "blue",
         "orange",
         "bg-info",
         "bg-gray"

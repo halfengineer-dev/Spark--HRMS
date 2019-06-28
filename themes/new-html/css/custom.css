@@ -24,18 +24,6 @@
 	padding: 20px;
 }
 
-.content-list .list-wrapper li {
-  border-bottom: 1px solid #eee;
-  list-style: outside none none;
-  padding-bottom: 5px;
-  padding-top: 5px;
-  position: relative;
-  text-align: left;
-}
-
-.content-list .list-wrapper li:hover {
-	background: none repeat scroll 0 0 #f5f5f5;
-}
 
 .comment_list .summary {
 	float: left;

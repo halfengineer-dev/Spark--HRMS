@@ -54,6 +54,7 @@ use app\models\User;
 use app\models\UserRole;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
+use app\modules\qa\models\Request;
 use app\modules\favorite\models\Favorite;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use Yii;
@@ -449,6 +450,14 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
+    
+    public function getTestRequests()
+    {
+        return $this->hasMany(Request::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+    
 
     /**
      *

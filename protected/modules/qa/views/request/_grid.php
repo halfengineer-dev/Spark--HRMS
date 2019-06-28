@@ -35,7 +35,14 @@ use yii\widgets\Pjax;
             /* 'description:html',*/
             'build_path',
             /* 'build_access:html',*/
-            'platform_id',
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
+                'value' => function ($data) {
+                return $data->platform;
+                }
+                ],
             [
 				'attribute' => 'test_plan_id',
 				'format'=>'raw',

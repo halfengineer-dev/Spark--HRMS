@@ -63,7 +63,7 @@ echo $this->theme->getUrl('css/style-responsive.css')?>"
 
 echo $this->theme->getUrl('css/font-awesome.css')?>"
 	rel="stylesheet">
-
+<link href="<?php echo $this->theme->getUrl('css/glyphicon.css')?>">
 </head>
 
 

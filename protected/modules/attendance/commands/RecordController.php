@@ -152,5 +152,46 @@ class RecordController extends Controller
             }
         
     }
+    
+    public function actionTimeReport()
+    {
+        //TODO:start here
+        $date = date("Y-m-d", strtotime("-1 day"));
+        $active_users = User::findActive();
+        $attends = [];
+        
+        foreach ($active_users->each() as $user) {
+            $attendance = $user->getPrevAttendance($date);
+            if ($attendance != null) {
+                if (($attendance->state_id == Record::STATE_PRESENT) || $attendance->state_id == Record::STATE_EXTRA_PAYABLE) {
+                    $in_time = $attendance->getInTimeOptions();
+                    $out_time = $attendance->getOutTimeOptions();
+                    $time = strtotime($out_time) - strtotime($in_time);
+                    $work_time = gmdate('H:i', $time);
+                    if ($work_time < '09:30') {
+                        $attends[] = $attendance;
+                        $msg = $attendance->user . ", your working hours are less than 09:30 on " . $date;
+                    }
+                }
+            }
+            
+            $events = $user->getPrevEvents($date);
+          
+            if ($events != null) {
+                
+                $to = $user->email;
+                $subject = '[Attendance]' . "My Attendance Report - " . $date;
+                $view = "attendance";
+                $data =[
+                    'model' => $user,
+                    'events' => $events,
+                    'date' => $date
+                ];
+               
+            }
+        }
+
+
+    }
 }
 

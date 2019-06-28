@@ -34,7 +34,11 @@ $this->params['breadcrumbs'][] = (string)$model;
             /*'description:html',*/
             'build_path',
             'build_access:html',
-            'platform_id',
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'value' => $model->getPlatforms('platform_id')
+            ],
             [
 			'attribute' => 'test_plan_id',
 			'format'=>'raw',
@@ -50,7 +54,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'value' => $model->getPriority('priority_id')
+            ],
             'progress_id',
             'check_date:datetime',
             'start_date:datetime',

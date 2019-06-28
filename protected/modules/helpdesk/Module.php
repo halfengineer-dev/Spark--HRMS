@@ -26,7 +26,7 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isUser()),
             TController::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock',  User::isUser()),
             TController::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock',  User::isUser()),
+            TController::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock',  User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isUser())
         ]);
     }

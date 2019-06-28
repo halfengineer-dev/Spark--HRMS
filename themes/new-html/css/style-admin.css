@@ -1070,16 +1070,15 @@ a.btn-view-all {
 
 .state-overview .symbol {
 	width: 30%;
-	padding: 50px 15px;
+	padding: 30px 15px;
+	background: #fff;
+	color: red;
 }
-
 .state-overview .value {
 	width: 68%;
-	margin-top: 30px;
-	border-left: 1px solid;
+	margin-top: 0;
 	padding-left: 10%;
 }
-
 .state-overview .value.gray {
 	border-color: #eaeaeb;
 }
@@ -1093,12 +1092,17 @@ a.btn-view-all {
 	background: #53d192;
 	color: #fff;
 }
-
+.state-overview .value.white h3{
+	font-size:30px;
+	margin-bottom:0;
+}
 .state-overview .purple {
 	background: #4caf50;
 	color: #fff;
 }
-
+.state-overview .value p {
+	font-size: 16px;
+}
 .state-overview .red {
 	background: #f25022;
 	color: #fff;
@@ -1111,10 +1115,13 @@ a.btn-view-all {
 	background: #737373;
 	color: #fff;
 }
-.state-overview .symbol i{    
-	font-size: 25px;
+.state-overview .symbol i{
+	font-size:40px !important;
 }
-.state-overview section{    margin-bottom:30px !important;}
+.state-overview section {
+	margin-bottom: 30px !important;
+	box-shadow: 0px 0px 5px #ddd;
+}
 .state-overview .yellow {
 	background: #f8d347;
 	color: #fff;
@@ -1147,6 +1154,7 @@ a.btn-view-all {
 .yellow-color, .text-warning {
 	color: #ffd200;
 }
+
 
 .red-color, .text-danger {
 	color: #e55957;
@@ -2157,4 +2165,30 @@ table tr.even {
 .table {
     border: 1px solid #ddd;
     margin: 5px 0;
+}
+
+
+.orange .symbol i {
+    color: #ffb900;
+}
+.blue .symbol i{
+	color:#57c8f2;
+}
+.red .symbol i{
+	color:#f25022;
+}
+.green .symbol i{
+	color:#4caf50;
+}
+.gray .symbol i{
+	color:#737373;
+}
+.bg-info .symbol i{
+	color:#6bd3f3;
+}
+.bg-primary .symbol i {
+    color: #337ab7;
+}
+.bg-gray .symbol i {
+	color: #737373;
 }

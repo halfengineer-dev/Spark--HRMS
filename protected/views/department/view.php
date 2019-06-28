@@ -63,7 +63,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
+				
 					<div
 						class="department-panel">
 
@@ -75,13 +75,10 @@ $this->context->startPanel();
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
+
 			</div>
 
 	<div class=" panel ">
-		<div class=" panel-body ">
-
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
 	</div>
-</div>

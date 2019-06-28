@@ -1,6 +1,9 @@
 <?php
 use app\assets\AppAsset;
 use yii\helpers\Url;
+use yii\helpers\Html;
+use app\models\Page;
+use yii\helpers\StringHelper;
 
 AppAsset::register($this);
 ?>
@@ -147,7 +150,7 @@ AppAsset::register($this);
 					<div class="vd_top-nav vd_nav-width  no-padd col-sm-4  ">
 						<div class="vd_panel-header">
 							<div class="logo">
-								<a href="/"> ProMIS.<span>ONE</span>
+								<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span>
 
 								</a>
 							</div>
@@ -171,10 +174,12 @@ AppAsset::register($this);
 											<li class=""><a href="<?= Url::home();?>" class="mega-link">
 													<span class="menu-text">Home</span>
 											</a></li>
-											<li class=""><a href="<?= Url::toRoute('/site/features');?>"
+											<li class=""><a href="<?= Url::toRoute('/features');?>"
 												class="mega-link"> <span class="menu-text">Features</span></a></li>
 											<li class=""><a href="<?= Url::toRoute('/site/pricing');?>"
 												class="mega-link"> <span class="menu-text"> Pricing</span></a></li>
+											<li class=""><a href="<?= Url::toRoute('/blog');?>"
+												class="mega-link"> <span class="menu-text"> Blog</span></a></li>
 											<li class=""><a href="<?= Url::toRoute('/site/demo');?>"
 												class="mega-link"> <span class="menu-text"> Demo</span></a></li>
 											<li class=""><a
@@ -211,22 +216,30 @@ AppAsset::register($this);
 			<div class="container">
 				<div class="row">
 					<div class=" col-sm-4 single-footer-widget">
-						<div class="single-footer-widget col-sm-10">
+						<div class="single-footer-widget">
 							<div class="logo">
 								<a href="/promis-one-1066/" class=""> ProMIS.<span>ONE</span>
 
 								</a>
 							</div>
-
+							
+							<div class="hk_footer">
+<?php
+    $about = Page::findActive()->where([
+        'type_id' => Page::TYPE_ABOUT_US
+    ])->one();
+    
+    ?>
+                           
 							<p class="logo-para">
-								Meis illum vivendo sit ad, persius epicurei honestatis his no,
-								altera legimusposse inermis sensibus ut vel. Pro ne suas
-								integre. legendos quipersius epicurei honestatis his ad. At est
-								legimus meliore neglegentur, posse inermis sensibus ut vel. Pro
-								ne suas integre. Mei nostrud facilis cu, id nec meis commodo
-								tibique.<a class="read-more" href="#"> Read more..</a>
+								<?php
+                        if ($about != null)
+                            echo strip_tags(StringHelper::truncate($about->description, 330, '...'));?><a class="read-more" href="<?php
+        echo Url::toRoute([
+            '/site/about'
+        ])?>"> Read more..</a>
 							</p>
-
+</div>
 						</div>
 					</div>
 								<div class="col-md-2">
@@ -236,9 +249,18 @@ AppAsset::register($this);
 							</div>
 							<div class="hk_footer">
 								<ul>
-									<li><a href=""> > Terms of services</a></li>
-									<li><a href=""> > About Us</a></li>
-									<li><a href=""> > Privacy Policy</a></li>
+									<li><a href="<?php
+        echo Url::toRoute([
+            '/site/terms'
+        ])?>"> > Terms of services</a></li>
+									<li><a href="<?php
+        echo Url::toRoute([
+            '/site/about'
+        ])?>"> > About Us</a></li>
+									<li><a href="<?php
+        echo Url::toRoute([
+            '/site/privacy'
+        ])?>"> > Privacy Policy</a></li>
 
 								</ul>
 							</div>
@@ -250,38 +272,45 @@ AppAsset::register($this);
 							<div class="hk_widget_title headline ">
 								<h4>Recent Blog</h4>
 							</div>
-							<div class="hk_footer_links">
+							<div class="hk_footer_links hk_footer">
 								<ul>
-									<li><a href="#">
+		<?php
+        $recent = \app\modules\blog\models\Post::findActive()->orderBy('id desc')
+            ->limit(3)
+            ->all();
+        
+        if ($recent) {
+            foreach ($recent as $blog) {
+                ?>
+								
+									<li><a href="<?php echo $blog->url;?>">
 											<div class="row">
-												<div class="col-md-3">
+												<div class="col-md-3 pr0">
 													<div class="post-img-1">
-														<img
-															src="<?php echo $this->theme->getUrl('img/log.jpg')?>">
+														<?php
+                
+                                        echo Html::img($blog->imageUrl, [
+                                            'class' => 'media-object'
+                                        ]);
+                                        ?>
+
+
 													</div>
 												</div>
 												<div class="col-md-9">
-													<p class="para-sub">persius epicurei honestatis his no,
-														altera legimusposse inermis sensibus ut vel. Pro ne suas
-														integre. legendos quipersius</p>
+													<p class="para-sub"><?php
+                
+                echo $blog->title;
+                ?>
+</p>
 												</div>
 											</div>
 									</a></li>
-									<li><a href="#">
-											<div class="row">
-												<div class="col-md-3">
-													<div class="post-img-1">
-														<img
-															src="<?php echo $this->theme->getUrl('img/log.jpg')?>">
-													</div>
-												</div>
-												<div class="col-md-9">
-													<p class="para-sub-1">persius epicurei honestatis his no,
-														altera legimusposse inermis sensibus ut vel. Pro ne suas
-														integre. legendos quipersius</p>
-												</div>
-											</div>
-									</a></li>
+						<?php
+            }
+        }
+        ?>
+
 								</ul>
 							</div>
 						</div>
@@ -310,16 +339,18 @@ AppAsset::register($this);
 										
 											<div class="copyright text-center">
 											<ul class="social">
-											<li><a href="#"><i class="fa fa-twitter"></i></a></li>
-											<li><a href="#"><i class="fa fa-facebook"></i></a></li>
-											<li><a href="#"><i class="fa fa-linkedin"></i></a></li>
-											<li><a href="#"><i class="fa fa-youtube"></i></a></li>
+											<li><a href="<?= Yii::$app->params['twitter']?>"><i class="fa fa-twitter"></i></a></li>
+											<li><a href="<?= Yii::$app->params['facebook']?>"><i class="fa fa-facebook"></i></a></li>
+											<li><a href="<?= Yii::$app->params['youtube']?>"><i class="fa fa-youtube"></i></a></li>
 										</ul>
 											</div>
-											
-											<p class="para-copyright text-center">&copy;2015 <a href="#"> jiWeb Technologies</a>
-										LLP. All Rights Reserved</p>
-										
+											<div class="row text-center">
+                                					<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
+                                							href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights
+                                						Reserved. Powered By <a target="_blank"
+                                							href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
+                                					</p>
+                                			</div>										
 										<!--/ End Copyright -->
 									</div>
 								</div>

@@ -148,6 +148,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Task'), '//pms/task-type/index', 'tumblr-square', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Poll'), '//poll/type/index', 'tumblr-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Feature'), '//feature/type/index', 'tumblr-square',User::isManager()),
                 self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Award'), '//employee/award-type/index', 'king', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Expense'), '//finance/expense/type', 'briefcase', User::isAdmin()),

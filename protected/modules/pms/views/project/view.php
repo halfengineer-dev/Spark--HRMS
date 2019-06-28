@@ -73,9 +73,10 @@ if(User::isManager()){
 }
 $this->context->addPanel('Platforms', 'projectPlatforms', 'ProjectPlatform', $model, null, true);
 
-
+$this->context->addPanel('TestRequests', 'testRequests', 'Request', $model, null, true);
 $this->context->addPanel('Status', 'projectStatuses', 'ProjectStatus', $model, null, true);
 $this->context->addPanelPage('ReleaseSheets('.$model->getLastReleases().')',$model, '_release');
+
 if(User::isManager()){
     $this->context->addPanel('Skills', 'skillProjects', 'SkillProject', $model, null, true);
 }

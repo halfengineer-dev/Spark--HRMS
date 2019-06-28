@@ -1,8 +1,8 @@
 <?php
-use app\components\TDashBox;
 use app\modules\attendance\models\Record;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\base\TBaseDashBox;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Events'),
@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <?php
 $today = date('Y-m-d');
 
-echo TDashBox::widget([
+echo TBaseDashBox::widget([
     'items' => [
         
         [

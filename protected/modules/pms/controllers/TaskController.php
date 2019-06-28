@@ -145,6 +145,7 @@ class TaskController extends TController
             }
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
+            $model->test_request_id = $project->id;
         }
 
         $model->checkRelatedData([

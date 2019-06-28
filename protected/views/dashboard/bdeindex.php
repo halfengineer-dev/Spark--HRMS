@@ -21,6 +21,7 @@ use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Invoice;
 use app\models\User;
 use app\modules\pms\models\ReleaseSheet;
+use app\modules\qa\models\Request;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -61,11 +62,11 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/user/index'
+                '/qa/request'
             ]),
             
-            'data' => User::findActive()->count(),
-            'header' => "Active Users"
+            'data' => Request::getTestingCount(),
+            'header' => "Test Requests"
         ],
     ]
 ]);

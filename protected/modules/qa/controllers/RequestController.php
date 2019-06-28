@@ -50,7 +50,7 @@ class RequestController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone', 
                             'ajax',
                             'mass'
                         ],
@@ -174,6 +174,62 @@ class RequestController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Request();
+        $model->loadDefaultValues();
+        $model->state_id = Request::STATE_ASSIGNED;
+ 
+        $model->title  = $old->title;
+        
+        $model->description  = $old->description;
+        
+        $model->build_path  = $old->build_path;
+        
+        $model->build_access  = $old->build_access;
+        
+        $model->platform_id  = $old->platform_id;
+        
+        $model->test_plan_id  = $old->test_plan_id;
+        
+        $model->project_id  = $old->project_id;
+        
+        $model->type_id  = $old->type_id;
+  
+        $model->priority_id  = $old->priority_id;
+        
+        $model->progress_id  = $old->progress_id;
+        
+        $model->check_date  = $old->check_date;
+        
+        $model->start_date  = $old->start_date;
+        
+        $model->end_date  = $old->end_date;
+        
+        $model->result  = $old->result;
+
+        $model->update_time  = $old->update_time;
+        
+        $model->assign_to_id  = $old->assign_to_id;
+     
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Request model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -271,6 +327,9 @@ class RequestController extends TController
                         'url' => [
                             'clear'
                         ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete all items?"
+                        ],
                         'visible' => User::isAdmin()
                     ];
                 }
@@ -321,6 +380,15 @@ class RequestController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['add-issue'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus">Add Issue</span>',
+                            'title' => Yii::t('app', 'Add Issue'),
+                            'url' => [
+                                '/pms/task/add',
+                                'id' => $model->id
+                            ]
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['delete'] = [

@@ -13,7 +13,7 @@ use yii\widgets\Pjax;
 ?>
 <div class="wrapper">
 	<div class=" panel ">
-
+	
 		<div class="platform-view panel-body">
 		<?=  \app\components\PageHeader::widget(["title" => "Manage Users"]); ?>
 	</div>
@@ -24,6 +24,7 @@ use yii\widgets\Pjax;
 	</div>
 
 	<div class=" panel ">
+			<div class="panel-body">
 		<div class="team-index"></div>
 		
 <?php if (User::isManager()) echo Html::a('Add User',"#",['class'=>'btn btn-info','id'=>"bulk_delete_team-grid"])?>
@@ -82,7 +83,7 @@ use yii\widgets\Pjax;
     ?>
 <?php Pjax::end(); ?>
 </div>
-
+</div>
 </div>
 <script> 
 $('#bulk_delete_team-grid').click(function(e) {

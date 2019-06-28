@@ -11,7 +11,7 @@ use app\base\TBaseDashBox;
 ?>
 <div class=" panel ">
 	<div class=" panel-body ">
-		<div class="col-md-6 admin-comments">
+		<div class="col-md-4 admin-comments">
 			<div class="activity-table">
 				<ul class="list-group">
 					<?php
@@ -33,7 +33,7 @@ use app\base\TBaseDashBox;
 
 		</div>
 		
-		<div class="col-sm-6">
+		<div class="col-sm-8">
 			
 		<div class="row">
 		<div class="col-md-12">
@@ -95,7 +95,7 @@ echo TBaseDashBox::widget([
 
 	</div>
 <div class="row">
-				<div class="col-md-12">
+				<div class="col-md-8">
 					<label>Progress (<?php echo $model->progress_id; ?>)</label>
                 	 <?php
                 echo ProgressBar::widget([
@@ -108,7 +108,7 @@ echo TBaseDashBox::widget([
 			</div>
 			<br>
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-8">
 					<label>Performance (<?php echo $model->progress_id; ?>)</label>
 					<div class="w3-light-grey">
                 	 <?php

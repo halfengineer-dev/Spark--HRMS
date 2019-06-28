@@ -3,15 +3,14 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-use app\components\TDashBox;
+use app\base\TBaseDashBox;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
-use miloschuman\highcharts\Highcharts;
-use yii\helpers\Url;
-use miloschuman\highcharts\Highmaps;
-use yii\web\JsExpression;
 use app\modules\pms\models\Team;
+use miloschuman\highcharts\Highcharts;
+use miloschuman\highcharts\Highmaps;
+use yii\helpers\Url;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -24,7 +23,7 @@ $this->params['breadcrumbs'][] = [
 	<div class="panel">
 		<div class="panel-body">
 <?php
-echo TDashBox::widget([
+echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([
@@ -40,10 +39,9 @@ echo TDashBox::widget([
             ]),
 
             'data' => Project::find()->andWhere([
-                    'in',
-                    'id',
-                    Team::myProjects()
-                
+                'in',
+                'id',
+                Team::myProjects()
             ])->count(),
             'header' => Project::label(2)
         ],
@@ -53,8 +51,9 @@ echo TDashBox::widget([
             ]),
 
             'data' => Task::find()->andWhere([
-                'assign_to_id' =>Yii::$app->user->id
-            ])->andFilterWhere([
+                'assign_to_id' => Yii::$app->user->id
+            ])
+                ->andFilterWhere([
                 'in',
                 'state_id',
                 [
@@ -64,7 +63,8 @@ echo TDashBox::widget([
                     Task::STATE_UNDERREVIEW,
                     Task::STATE_HOLD
                 ]
-            ])->count(),
+            ])
+                ->count(),
             'header' => Task::label(2)
         ]
     ]
@@ -154,9 +154,12 @@ echo Highmaps::widget([
                     [
                         'India',
                         10
-                    ],
+                    ]
                 ],
-                'joinBy'=> ['name', 'code3'],
+                'joinBy' => [
+                    'name',
+                    'code3'
+                ],
                 'name' => 'Random data',
                 'states' => [
                     'hover' => [

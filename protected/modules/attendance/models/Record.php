@@ -523,4 +523,43 @@ class Record extends \app\components\TActiveRecord
         }
         return gmdate("H:i", $in_min_total);
     }
+    public function getOutTimeOptions()
+    {
+        $start_date = $this->day;
+        $end_date = date("Y-m-d", strtotime($start_date . ' +1 day'));
+        
+        $event = Event::find()->where([
+            'state_id' => Event::MACHINE_TYPE_OUT,
+            'user_id' => $this->user_id
+        ])
+        ->andWhere([
+            'and',
+            [
+                'date' => $start_date
+            ],
+            [
+                '>=',
+                'time',
+                "08:00:00"
+            ]
+        ])
+        ->orWhere([
+            'and',
+            [
+                'date' => $end_date
+            ],
+            [
+                '<=',
+                'time',
+                "08:00:00"
+            ]
+        ])
+        ->orderBy('date DESC,time DESC')->one();
+        if ($event != null) {
+            return date('h:i a', strtotime($event->time));
+        } else {
+            return $this->out_time;
+        }
+    }
+    
 }
