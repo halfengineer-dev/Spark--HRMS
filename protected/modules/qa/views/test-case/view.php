@@ -33,13 +33,21 @@ $this->params['breadcrumbs'][] = (string)$model;
             'title',
             /*'description:html',*/
             'expected_result:html',
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'value' => $model->getPriority('priority_id')
+            ],
             [
 			'attribute' => 'type_id',
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('type_id'),
 			],
-            'platform_id',
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'value' => $model->getPlatform('platform_id')
+            ],
             [
 			'attribute' => 'state_id',
 			'format'=>'raw',

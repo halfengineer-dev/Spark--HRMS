@@ -78,19 +78,19 @@ echo UserAction::widget([
 		</div>
 	</div>
 <div class=" panel ">
-				<div class=" panel-body ">
+		
 <?php
 $this->context->startPanel();
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model);
 
 $this->context->endPanel();
 ?>
-				</div>
+			
 				</div>
 	<div class=" panel ">
-		<div class=" panel-body ">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
+			
 	</div>
 </div>

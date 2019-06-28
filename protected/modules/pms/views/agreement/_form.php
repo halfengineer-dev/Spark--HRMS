@@ -46,7 +46,7 @@ use yii\helpers\Html;
 
 	<div class="form-group">
 		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Next') : Yii::t('app', 'Update'), ['id'=> 'agreement-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

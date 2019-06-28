@@ -26,6 +26,7 @@ namespace app\modules\qa\models;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\modules\pms\models\Platform;
 
 class TestCase extends \app\components\TActiveRecord
 {
@@ -35,15 +36,24 @@ class TestCase extends \app\components\TActiveRecord
         return (string) $this->title;
     }
 
+    const PRIORITY_MEDIUM = 0;
+    
+    const PRIORITY_LOW = 1;
+    
+    const PRIORITY_HIGH = 2;
+    
+    const PRIORITY_CRITICAL = 3;
+    
     public static function getPriorityOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::PRIORITY_MEDIUM => "Medium",
+            self::PRIORITY_LOW => "Low",
+            self::PRIORITY_HIGH => "High",
+            self::PRIORITY_CRITICAL => "Critical"
         ];
     }
-
+    
     public function getPriority()
     {
         $list = self::getPriorityOptions();
@@ -57,11 +67,7 @@ class TestCase extends \app\components\TActiveRecord
 
     public static function getPlatformOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
     }
 
     public function getPlatform()

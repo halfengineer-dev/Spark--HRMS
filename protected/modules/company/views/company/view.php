@@ -51,8 +51,11 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 
-
 <?php  ?>
+</div>
+</div>
+
+<div class=" panel ">
 
 
 		<?php				echo UserAction::widget ( [
@@ -62,13 +65,12 @@ $this->params['breadcrumbs'][] = (string)$model;
 				] );
 				?>
 
-		</div>
 </div>
  
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
+	<div class=" panel-body ">
 					<div
 						class="company-panel">
 
@@ -89,14 +91,13 @@ $this->context->startPanel();
 
 $this->context->endPanel();
 ?>
-				</div>
+			
 				</div>
 			</div>
-
+</div>
 	<div class=" panel ">
-		<div class=" panel-body ">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
 	</div>
 </div>

@@ -71,7 +71,9 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 
 <?php  echo $model->description;?>
-
+</div>
+</div>
+<div class="panel">
 
 		<?php				echo UserAction::widget ( [
 						'model' => $model,
@@ -80,7 +82,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 				] );
 				?>
 
-		</div>
+		
 		<?php echo $output; ?>
 </div>
  

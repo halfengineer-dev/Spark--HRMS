@@ -54,6 +54,12 @@ class Request extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
     }
+    
+    public function getPlatforms()
+    {
+        $list = self::getPlatformOptions();
+        return isset($list[$this->platform_id]) ? $list[$this->platform_id] : 'Not Defined';
+    }
 
     public function getPlatform()
     {
@@ -739,4 +745,17 @@ class Request extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public static function getTestingCount()
+    {
+        $request = new Request();
+        $request = Request::find()->where([
+            'not in',
+            'state_id',
+            Request::STATE_CLOSED,
+            Request::STATE_HOLD
+        ]);
+        return $request->count();
+    }
+    
 }

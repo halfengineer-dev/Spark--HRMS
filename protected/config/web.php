@@ -117,8 +117,21 @@ $config = [
                 ],
                 
                 [
-                    'loc' => '/site/contact'
+                    'loc' => '/site/privacy'
+                ],
+                [
+                    'loc' => '/site/terms'
+                ],
+                [
+                    'loc' => '/blog'
+                ],
+                [
+                    'loc' => '/site/pricing'
+                ],
+                [
+                    'loc' => '/site/demo'
                 ]
+                
             ],
             'enableGzip' => true
         ]
@@ -197,7 +210,8 @@ $config['modules']['shadow'] = [
     'class' => 'app\modules\shadow\Module'
 ];
 $config['modules']['comment'] = [
-    'class' => 'app\modules\comment\Module'
+    'class' => 'app\modules\comment\Module',
+    'type' => 'facebook'
 ];
 $config['modules']['hris'] = [
     'class' => 'app\modules\hris\Module'

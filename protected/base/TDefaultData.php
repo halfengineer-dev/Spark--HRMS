@@ -15,6 +15,8 @@ use app\modules\pms\models\TaskType;
 use app\modules\qa\models\TestPlan;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
+use app\modules\feature\models\Feature;
+use app\modules\feature\models\Type as FeatureType;
 
 class TDefaultData
 {
@@ -260,6 +262,33 @@ class TDefaultData
                 'type_id' => 1
             ]
         ]);
+        if(\Yii::$app->hasModule('feature')){
+            if(class_exists(\Yii::$app->modules['feature']['class'])){
+                FeatureType::addData([
+                    [
+                        'title' => 'Features',
+                    ],
+                    
+                ]);
+                Feature::addData([
+                    [
+                        'title' => ' Project And Dashboard',
+                        'icon' => 'expense',
+                    ],
+                    [
+                        'title' => 'Reports And Finance',
+                        'icon' => 'expense',
+                    ],
+                    [
+                        'title' => 'Test Management System ( TMS)',
+                        'icon' => 'expense',
+                    ],
+                    
+                ]);
+            } 
+        }
+      
+        
         User::log(__FUNCTION__ . "End");
     }
 }
