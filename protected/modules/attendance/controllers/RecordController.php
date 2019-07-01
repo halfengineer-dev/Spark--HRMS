@@ -59,7 +59,8 @@ class RecordController extends TController
                             'today',
                             'export',
                             'mark',
-                            'download-pdf'
+                            'download-pdf',
+                            'sync-attendence'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -510,22 +511,49 @@ class RecordController extends TController
             'dataProvider' => $dataProvider,
         ]);          
     }
-   
-    public function actionMark($state = null, $day = null)
+
+    public function actionSyncAttendence($date = null)
+    {
+        //TODO:start here   
+        return  $this->redirect([
+            'index'
+        ]);
+    }
+    
+    public function actionMark($date = null, $user_id = null, $cid = null)
     {
         $model = new Record();
-        $date = date('Y-m-d');
         $searchModel = new RecordSearch();
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, $state, $day);
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        $request = Yii::$app->request;
+        $get = $request->get();
         
-        $this->updateMenuItems();
+        if (isset($get['sync'])) {
+            return $this->redirect([
+                'sync-attendence',
+                'date' => strtotime($get['Record']['day'])
+            ]);
+        }
+        
+        if (isset($get['Record']['day'])) {
+            $date = $get['Record']['day'];
+        }
+        
+        if ($date != null) {
+            $users = User::findActive();
+            
+            foreach ($users->each() as $user) {
+                Record::mark($date, $user);
+            }
+        }
+        
         return $this->render('mark', [
+            'model' => $model,
+            'date' => $date,
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'model' =>$model,
-            'date' => $date
+            'dataProvider' => $dataProvider
         ]);
-    } 
+    }
 }
 
 

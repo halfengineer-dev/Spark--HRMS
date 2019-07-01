@@ -48,7 +48,7 @@ class TestCaseController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone', 
                             'ajax',
                             'mass'
                         ],
@@ -169,6 +169,41 @@ class TestCaseController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new TestCase();
+        $model->loadDefaultValues();
+        $model->state_id = TestCase::STATE_ACTIVE;
+       
+        $model->title  = $old->title;
+        
+        $model->description  = $old->description;
+        
+        $model->expected_result  = $old->expected_result;
+        
+        $model->priority_id  = $old->priority_id;
+        
+        $model->type_id  = $old->type_id;
+        
+        $model->platform_id  = $old->platform_id;
+   
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing TestCase model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

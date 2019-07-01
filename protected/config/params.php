@@ -13,6 +13,7 @@ return [
     'youtube' => 'https://www.youtube.com/watch?v=mnqcVy3S1a4',
     'google' => 'https://plus.google.com/112315441761171420277',
     'user.passwordResetTokenExpire' => 3600,
+    'hr_email'  => 'hr@toxsl.com'
     //'domain' => 'promis.one',
     //'extBaseUrl' => 'https://promis.one/'
 ];

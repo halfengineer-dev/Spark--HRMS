@@ -21,6 +21,7 @@ namespace app\modules\qa\models;
 
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class TestCaseType extends \app\components\TActiveRecord
 {
@@ -74,11 +75,7 @@ class TestCaseType extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
     }
 
     public function getType()

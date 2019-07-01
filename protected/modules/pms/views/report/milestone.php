@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
 	<div class="user-index">
 		<div class=" panel ">
 
-			<div class="task-index">
+			<div class="task-index panel-body">
 				<h3>
 <?php echo Yii::t('app','Milestone Report').' : '. current( $dates ).' to '. end( $dates );?>
 </h3>

@@ -108,7 +108,7 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 	 		
 
 
-		 <?php echo  $form->field($model, 'result')->textarea(['rows' => 6]); ?>
+		 <?php echo  $form->field($model, 'result')->dropDownList($model->getResultOptions(), ['prompt' => '']) ?>
 	 		
 
 

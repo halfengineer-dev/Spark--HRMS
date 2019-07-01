@@ -22,15 +22,18 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 	<div class="user-index">
 		<div class=" panel ">
 
-			<div class="project-index">
+			<div class="project-index panel-body">
 				<h3><?php echo Yii::t('app','Projects');?></h3>
 			</div>
 
 		</div>
 		<div class="panel panel-margin">
+			<div class="panel-heading">
+				Total Amount
+			</div>
 			<div class="panel-body">
 				<div class="">
-					<h3>Total Amount</h3>
+					
 					 <?php // TODO : start here ?>
 					Projected Invoices ( USD ): <?php echo Invoice::getProjectedTotal();?><br>
 					Expected Invoices ( USD ):<?php echo Invoice::getExpextedTotal();?><br>

@@ -52,7 +52,8 @@ class RequestController extends TController
                             'update',
                             'clone', 
                             'ajax',
-                            'mass'
+                            'mass',
+                            'update-result'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -91,6 +92,33 @@ class RequestController extends TController
         ]);
     }
 
+     public function actionUpdateResult($id , $result=null) {
+         
+         //TODO:start here
+
+         $model = $this->findModel($id);
+        
+         $old_result = is_numeric ( $model->result ) ? $model->getResultOptions ( $model->result ) : null;
+        
+         $model->result = $result;
+         $model->state_id = Request::STATE_COMPLETED;
+         
+         if ($model->save( array (
+             'result',
+             'state_id'
+         ) )) {
+             if ($old_result == null) {
+                 $msg = 'Result Updated : To ' . $model->getResultOptions ( $model->result );
+             } else {
+                 $msg = 'Result Updated : From ' . $old_result . ' to ' . $model->getResultOptions ( $model->result );
+             }
+            
+             $model->addCommentHistory ( $msg );
+         }
+        
+        return $this->redirect ($model->getUrl());
+    } 
+    
     /**
      * Displays a single Request model.
      *
@@ -135,6 +163,8 @@ class RequestController extends TController
             'test_plan_id' => TestPlan::class,
             'type_id' => Type::class
         ]);
+        
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -143,6 +173,7 @@ class RequestController extends TController
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
+       
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
@@ -318,8 +349,8 @@ class RequestController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                         'visible' => User::isAdmin ()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

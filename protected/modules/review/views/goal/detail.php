@@ -42,7 +42,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
     
     echo $form->errorSummary($model);
     ?>
-    <div class="col-md-8">
+    <div class="col-md-6 col-md-offset-3">
     <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '--- SELECT ---']) ?>
     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '--- SELECT ---']) ?>
     	

@@ -5,14 +5,13 @@ use miloschuman\highcharts\Highcharts;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\Permission;
+use app\base\TBaseDashBox;
 ?>
 
 <div class="wrapper">
-	<div class="panel">
 
-		<div class="panel-body">
 <?php
-echo TDashBox::widget([
+echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([
@@ -50,9 +49,6 @@ echo TDashBox::widget([
     ]
 ]);
 ?>
-
-</div>
-	</div>
 
 
 	<div class="panel">

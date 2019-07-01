@@ -33,13 +33,25 @@ if (! empty($menu))
             /* 'description:html',*/
             'build_path',
             /* 'build_access:html',*/
-            'platform_id',
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->platform;
+                }
+                ],
             [
 				'attribute' => 'test_plan_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('test_plan_id');  },
 				],
-            'project_id',
+				[
+				    'attribute' => 'project_id',
+				    'format' => 'raw',
+				    'value' => function ($data) {
+				    return $data->getRelatedDataLink('project_id');
+				    }
+				    ],
             [
 				'attribute' => 'type_id',
 				'format'=>'raw',

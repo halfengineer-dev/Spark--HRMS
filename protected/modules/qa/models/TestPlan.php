@@ -22,7 +22,9 @@
 namespace app\modules\qa\models;
 
 use app\models\User;
+use app\modules\pms\models\Platform;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class TestPlan extends \app\components\TActiveRecord
 {
@@ -34,11 +36,7 @@ class TestPlan extends \app\components\TActiveRecord
 
     public static function getPlatformOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
     }
 
     public function getPlatform()
@@ -49,11 +47,7 @@ class TestPlan extends \app\components\TActiveRecord
 
     public static function getTestCaseTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(TestCaseType::findActive()->all(), 'id', 'title');
     }
 
     public function getTestCaseType()
@@ -64,11 +58,7 @@ class TestPlan extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
     }
 
     public function getType()

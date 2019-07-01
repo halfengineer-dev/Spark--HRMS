@@ -8,6 +8,7 @@ use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Record;
 use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\LeaveRequest;
+use app\models\EmailQueue;
 
 class RecordController extends Controller
 {
@@ -26,136 +27,136 @@ class RecordController extends Controller
             'd' => 'attendanceDate'
         ];
     }
-    /** 
+    /**
      * Sync attendance using date
-    *
-    * @param -d
-    * @example php console.php attendance/record/sync-attendence -d=2019-06-26
-    *
-    *@return mixed
-    */ 
+     *
+     * @param -d
+     * @example php console.php attendance/record/sync-attendence -d=2019-06-26
+     *
+     *@return mixed
+     */
     public function actionSyncAttendence($date = null)
     {
+        $date = $this->attendanceDate;
         
-       $date = $this->attendanceDate;
-     
         $arr = [];
         $data=[];
         $presentUser = [];
         $activeUsers=[];
         User::log("Updating user Attandance ");
-            try {
+        try {
+            
+            if ($date != null) {
+                //  $date = date('Y-m-d', $date);
+                $attendance_events = Event::find()->where([
+                    'date'=>$date
+                ])->all();
+            } else {
+                $date = date('Y-m-d');
+                $attendance_events = Event::find()->where([
+                    'date'=>$date
+                ])->all();
+            }
+            
+            if(count($attendance_events) > 0 ){
                 
-                if ($date != null) {
-                  //  $date = date('Y-m-d', $date);
-                    $attendance_events = Event::find()->where([
-                        'date'=>$date
-                    ])->all();
-                } else {
-                    $date = date('Y-m-d');
-                    $attendance_events = Event::find()->where([
-                        'date'=>$date
-                    ])->all();
-                }
-             
-                if(count($attendance_events) > 0 ){
-                    
                 foreach ($attendance_events as $attendance_event) {
-                        $user = AccessCard::find()->where([
-                            'user_id' => $attendance_event->user_id,
-                            'state_id' => AccessCard::STATE_ACTIVE
-                        ])->one(); 
-                       
-                        if ($user) {
-                            
-                            $model = Event::find()->andWhere([
-                                'date' => $attendance_event->date,
-                                'user_id' => $user->user_id
-                            ])->one();
-                        
-                            if ($model != null){
-                                $attend = Record::find()->where([
-                                    'user_id' => $model->user_id,
-                                    'day' => $model->date
-                                ])->one();
-                            }
-                           
-                                if ($attend == null) {
-                                    $attendence = new Record();
-                                    $attendence->user_id = $model->user_id;
-                                    $attendence->type_id = Record::TYPE_AUTO;
-                                    $dayname = date('l', strtotime($date));
-                                    $attendence->state_id = ($dayname != "Saturday") ? Record::STATE_PRESENT : Record::STATE_EXTRA_PAYABLE;
-                                    
-                                    $attendence->day = $date;
-                                    $attendence->in_time=$model->time;
-                                    $attendence->out_time="0";
-                                    $attendence->total_working_hours="0";
-                                    $attendence->created_by_id = $model->user_id;
-                                    $attendence->save();    
-                                }
-                                
-                                $presentUser[] = $model->user_id;
-                        }
-                        
-                       
-                }
-                
-            }
-         
-                $dayname = date('l', strtotime($date));
-                if ($dayname != "Saturday" && $dayname != "Sunday") {
-                    $active_users = User::findActive();
+                    $user = AccessCard::find()->where([
+                        'user_id' => $attendance_event->user_id,
+                        'state_id' => AccessCard::STATE_ACTIVE
+                    ])->one();
                     
-                    if(!empty($active_users))
-                    {
-                        foreach($active_users->each() as $active_user)
-                        {
-                           
-                            $result = LeaveRequest::find()->andWhere([
-                                'created_by_id' => $active_user->id,
-                                'start_date' => $date
+                    if ($user) {
+                        
+                        $model = Event::find()->andWhere([
+                            'date' => $attendance_event->date,
+                            'user_id' => $user->user_id
+                        ])->one();
+                        
+                        if ($model != null){
+                            $attend = Record::find()->where([
+                                'user_id' => $model->user_id,
+                                'day' => $model->date
                             ])->one();
+                        }
+                        
+                        if ($attend == null) {
+                            $attendence = new Record();
+                            $attendence->user_id = $model->user_id;
+                            $attendence->type_id = Record::TYPE_AUTO;
+                            $dayname = date('l', strtotime($date));
+                            $attendence->state_id = ($dayname != "Saturday") ? Record::STATE_PRESENT : Record::STATE_EXTRA_PAYABLE;
                             
-                            if($result == null){
-                                $activeUsers[]=$active_user->id;
+                            $attendence->day = $date;
+                            $attendence->in_time=$model->time;
+                            $attendence->out_time="0";
+                            $attendence->total_working_hours="0";
+                            $attendence->created_by_id = $model->user_id;
+                            if($attendence->save()){
+                                $data[] = $attendence;
                             }
                         }
+                        
+                        $presentUser[] = $model->user_id;
                     }
-                 
-                    $leftUsers = array_diff($activeUsers,$presentUser);
-                    foreach ($leftUsers as $leftUser){
-                        $attendence = new Record();
-                        $attendence->user_id = $leftUser;
-                        $attendence->type_id = Record::TYPE_AUTO;
-                        $dayname = date('l', strtotime($date));
-                        $attendence->state_id = Record::STATE_ABSENT;
-                        $attendence->created_by_id = $leftUser;
-                        $attendence->day = $date;
-                        $attendence->total_working_hours="0";
-                        $attendence->save();
-                       
-                    }
+                    
+                    
                 }
                 
-                if (! empty($data)) {
-                    foreach ($data as $attend_model) {
-                        $total_time = $attend_model->getTotalWorkHours();
-                        $attend_model->total_working_hours= $total_time;
-                        $attend_model->save();
-                    }
-                }
-                
-            } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
             }
+            
+            $dayname = date('l', strtotime($date));
+            if ($dayname != "Saturday" && $dayname != "Sunday") {
+                $active_users = User::findActive();
+                
+                if(!empty($active_users))
+                {
+                    foreach($active_users->each() as $active_user)
+                    {
+                        
+                        $result = LeaveRequest::find()->andWhere([
+                            'created_by_id' => $active_user->id,
+                            'start_date' => $date
+                        ])->one();
+                        
+                        if($result == null){
+                            $activeUsers[]=$active_user->id;
+                        }
+                    }
+                }
+                
+                $leftUsers = array_diff($activeUsers,$presentUser);
+                foreach ($leftUsers as $leftUser){
+                    $attendence = new Record();
+                    $attendence->user_id = $leftUser;
+                    $attendence->type_id = Record::TYPE_AUTO;
+                    $dayname = date('l', strtotime($date));
+                    $attendence->state_id = Record::STATE_ABSENT;
+                    $attendence->created_by_id = $leftUser;
+                    $attendence->day = $date;
+                    $attendence->total_working_hours="0";
+                    $attendence->save();
+                    
+                }
+            }
+            
+            if (! empty($data)) {
+                foreach ($data as $attend_model) {
+                    $total_time = $attend_model->getTotalWorkHours();
+                    $attend_model->total_working_hours= $total_time;
+                    $attend_model->save();
+                }
+            }
+            
+        } catch (Exception $e) {
+            echo $e->getMessage();
+            echo $e->getTraceAsString();
+        }
         
     }
     
     public function actionTimeReport()
     {
-        //TODO:start here
         $date = date("Y-m-d", strtotime("-1 day"));
         $active_users = User::findActive();
         $attends = [];
@@ -171,27 +172,45 @@ class RecordController extends Controller
                     if ($work_time < '09:30') {
                         $attends[] = $attendance;
                         $msg = $attendance->user . ", your working hours are less than 09:30 on " . $date;
+                        // Announcement::addNew($msg, $user->id);
                     }
                 }
             }
-            
             $events = $user->getPrevEvents($date);
-          
+            
             if ($events != null) {
-                
                 $to = $user->email;
-                $subject = '[Attendance]' . "My Attendance Report - " . $date;
-                $view = "attendance";
-                $data =[
+                $sub = '[Attendance]' . "My Attendance Report - " . $date;
+                $message = \yii::$app->view->renderFile('@app/modules/attendance/template/attendence.php', [
                     'model' => $user,
                     'events' => $events,
                     'date' => $date
-                ];
-               
+                ]);
+                EmailQueue::add([
+                    'to' => $to,
+                    'subject' => $sub,
+                    'html' => $message
+                ], true);
+                
             }
+            
         }
-
-
+        
+        if (! empty($attends)) {
+            $to = \Yii::$app->params['hr_email'];
+            $message = \yii::$app->view->renderFile('@app/modules/attendance/template/attendence-report.php', [
+                'models' => $attends,
+                'date' => $date
+            ]);
+            $sub = '[Attendance]' . "Attendance Report - " . $date;
+            
+            EmailQueue::add([
+                'to' => $to,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+        }
+        
     }
 }
 

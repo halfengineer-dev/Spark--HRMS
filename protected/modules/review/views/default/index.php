@@ -6,6 +6,7 @@ use app\modules\review\models\MonthlyFeedback;
 use app\modules\review\models\My;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\base\TBaseDashBox;
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'review'),
     'url' => [
@@ -20,7 +21,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 		<div class="panel-body">
 <?php
-echo TDashBox::widget([
+echo TBaseDashBox::widget([
     'items' => [
         
         [
@@ -65,9 +66,7 @@ echo TDashBox::widget([
 	<div class="panel">
 
 		<div class="panel-body">
-			<div class="panel-heading">
-				<span class="tools pull-right"> </span>
-			</div>
+
 
 			<div class="col-md-6">
 <?php

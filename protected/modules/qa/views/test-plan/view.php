@@ -32,7 +32,11 @@ $this->params['breadcrumbs'][] = (string)$model;
             'id',
             'title',
             /*'description:html',*/
-            'platform_id',
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'value' => $model->getPlatform()
+            ],
             [
 			'attribute' => 'test_case_type_id',
 			'value' => $model->getTestCaseType(),

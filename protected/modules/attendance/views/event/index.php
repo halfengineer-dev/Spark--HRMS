@@ -7,7 +7,7 @@ use yii\grid\GridView;
 /* @var $searchModel app\modules\attendance\models\search\Event */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-/* $this->title = Yii::t('app', 'Index');*/
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Attendances'), 'url' => ['/attendance']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Events'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
@@ -20,17 +20,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 
 <?=  \app\components\PageHeader::widget(); ?>
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+
   </div>
 			
 		</div>
 		<div class="panel panel-margin">
-		<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
-		
-			<div class="panel-body">
 				<div class="content-section clearfix">
-					<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
-</div>
+					<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+
 			</div>
 		</div>
 	</div>

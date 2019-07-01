@@ -27,50 +27,52 @@ use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use yii\data\ActiveDataProvider;
+use yii\helpers\VarDumper;
 
 class Record extends \app\components\TActiveRecord
 {
-
+    
     const TYPE_AUTO = 1;
-
+    
     const TYPE_MANUAL = 2;
-
+    
     const STATE_ABSENT = 0;
-
+    
     const STATE_PRESENT = 1;
-
+    
     const STATE_OFFICIAL_OFF = 2;
-
+    
     const STATE_LEAVE = 3;
-
+    
     const STATE_HALFDAY = 4;
-
+    
     const STATE_SHORTLEAVE = 5;
-
+    
     const STATE_REVIEW = 6;
-
+    
     const STATE_WEEKLY_OFF = 7;
-
+    
     const STATE_EXTRA_PAYABLE = 8;
-
+    
     const STATE_EPH = 9;
-
+    
     const STATE_UNAPPROVED_HD = 10;
-
+    
     const STATE_EPSL = 11;
-
+    
     const STATE_NOT_EXTRA_PAYABLE = 12;
-
+    
     public function __toString()
     {
         return (string) $this->day;
     }
-
+    
     public static function getUserOptions()
     {
         return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
-
+    
     public static function getTypeOptions()
     {
         return [
@@ -78,13 +80,13 @@ class Record extends \app\components\TActiveRecord
             self::TYPE_MANUAL => "Manual"
         ];
     }
-
+    
     public function getType()
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-
+    
     public static function getStateOptions()
     {
         return [
@@ -103,13 +105,13 @@ class Record extends \app\components\TActiveRecord
             self::STATE_NOT_EXTRA_PAYABLE => "Not Extra Payable"
         ];
     }
-
+    
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-
+    
     public function getStateBadge()
     {
         $list = [
@@ -131,7 +133,7 @@ class Record extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    
     public static function getActionOptions()
     {
         return [
@@ -150,11 +152,11 @@ class Record extends \app\components\TActiveRecord
             self::STATE_NOT_EXTRA_PAYABLE => "Not Extra Payable"
         ];
     }
-
+    
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-
+            
             if (empty($this->user_id)) {
                 $this->user_id = Yii::$app->user->id;
             }
@@ -167,7 +169,7 @@ class Record extends \app\components\TActiveRecord
         } else {}
         return parent::beforeValidate();
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -176,7 +178,7 @@ class Record extends \app\components\TActiveRecord
     {
         return '{{%attendance_record}}';
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -186,7 +188,7 @@ class Record extends \app\components\TActiveRecord
         return [
             [
                 [
-
+                    
                     'total_working_hours',
                     'in_time',
                     'out_time',
@@ -264,7 +266,7 @@ class Record extends \app\components\TActiveRecord
             ]
         ];
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -285,7 +287,7 @@ class Record extends \app\components\TActiveRecord
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -296,7 +298,7 @@ class Record extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -307,11 +309,11 @@ class Record extends \app\components\TActiveRecord
             'id' => 'user_id'
         ]);
     }
-
+    
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -319,7 +321,7 @@ class Record extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -335,7 +337,7 @@ class Record extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public function getFeeds()
     {
         return $this->hasMany(Feed::class, [
@@ -344,7 +346,7 @@ class Record extends \app\components\TActiveRecord
             'model_type' => self::class
         ]);
     }
-
+    
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -353,17 +355,17 @@ class Record extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-
+    
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
-
+        
         return true;
     }
-
+    
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -381,7 +383,7 @@ class Record extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -393,7 +395,7 @@ class Record extends \app\components\TActiveRecord
             }
             // user
             $list = $this->user;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -406,7 +408,7 @@ class Record extends \app\components\TActiveRecord
         }
         return $json;
     }
-
+    
     public function getUrl($action = 'view', $id = null)
     {
         $params = [
@@ -414,23 +416,23 @@ class Record extends \app\components\TActiveRecord
         ];
         if ($id != null)
             $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+            else
+                $params['id'] = $this->id;
+                // add the title parameter to the URL
+                if ($this->hasAttribute('title'))
+                    $params['title'] = $this->title;
+                    else
+                        $params['title'] = (string) $this;
+                        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
-
+    
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            
             $model->day = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->user_id = 1;
             $model->type_id = 0;
@@ -442,31 +444,31 @@ class Record extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
+    
     public function getInTimeOptions()
     {
         $event = Event::find()->where([
             'user_id' => $this->user_id
         ])
-            ->andWhere([
-            'machine_event_id' => Event::MACHINE_TYPE_IN,
+        ->andWhere([
+            'type_id' => Event::TYPE_IN,
             'date' => $this->day
         ])
-            ->andWhere([
+        ->andWhere([
             '>=',
             'time',
             "08:00:00"
         ])
-            ->orderBy('time ASC')
-            ->one();
-
+        ->orderBy('time ASC')
+        ->one();
+        
         if ($event != null) {
             return date('h:i a', strtotime($event->time));
         } else {
             return $this->in_time;
         }
     }
-
+    
     public function getTotalTime()
     {
         $in_time = $this->getInTimeOptions();
@@ -474,17 +476,17 @@ class Record extends \app\components\TActiveRecord
         $work_time = strtotime($out_time) - strtotime($in_time);
         return date("H:i", $work_time);
     }
-
+    
     public static function getPresentEmployees()
     {
         $present = Record::find()->andWhere([
             'day' => date('Y-m-d'),
             'state_id' => Record::STATE_PRESENT
         ])->all();
-
+        
         return $present;
     }
-
+    
     public function getTotalWorkHours()
     {
         $in_time = null;
@@ -493,27 +495,27 @@ class Record extends \app\components\TActiveRecord
         $in_min_end = 0;
         $in_min_total = 0;
         $totaltime = '00:00:00';
-
+        
         $events = Event::find()->where([
             'date' => $this->day,
             'user_id' => $this->user_id
         ])->orderBy('time ASC');
-
+        
         foreach ($events->each() as $event) {
-
-            if ($event->event_type_id == Event::MACHINE_TYPE_IN) {
+            
+            if ($event->type_id == Event::TYPE_IN) {
                 if ($in_time == null)
                     $in_time = $event->time;
-
-                if ($in_min_end != 0) {
-                    $in_min_total += $in_min_end - strtotime($event->time);
-                } else {
-                    $in_min_start = strtotime($event->time);
-                }
+                    
+                    if ($in_min_end != 0) {
+                        $in_min_total += $in_min_end - strtotime($event->time);
+                    } else {
+                        $in_min_start = strtotime($event->time);
+                    }
             }
-            if ($event->event_type_id == Event::MACHINE_TYPE_OUT) {
+            if ($event->type_id == Event::TYPE_OUT) {
                 $out_time = $event->time;
-
+                
                 if ($in_min_start != 0) {
                     $in_min_total += strtotime($event->time) - $in_min_start;
                 } else {
@@ -529,7 +531,7 @@ class Record extends \app\components\TActiveRecord
         $end_date = date("Y-m-d", strtotime($start_date . ' +1 day'));
         
         $event = Event::find()->where([
-            'state_id' => Event::MACHINE_TYPE_OUT,
+            'state_id' => Event::TYPE_OUT,
             'user_id' => $this->user_id
         ])
         ->andWhere([
@@ -555,10 +557,96 @@ class Record extends \app\components\TActiveRecord
             ]
         ])
         ->orderBy('date DESC,time DESC')->one();
+        
         if ($event != null) {
             return date('h:i a', strtotime($event->time));
         } else {
             return $this->out_time;
+        }
+    }
+    
+    public static function mark($date, $user = null)
+    {
+        $query = self::find();
+        if ($user != null && $user->hasJoinedBeforeDate($date)) {
+            
+            $attendance = Record::find()->andWhere([
+                'user_id' => $user->id,
+                'day' => $date
+            ])->one();
+            
+            if ($attendance == null) {
+                
+                $user_model = new Record();
+                $user_model->user_id = $user->id;
+                $dayname = date('l', strtotime($date));
+                
+                if ($dayname == "Sunday") {
+                    $user_model->state_id = Record::STATE_WEEKLY_OFF;
+                } elseif ($dayname == "Saturday") {
+                    $user_model->state_id = Record::STATE_OFFICIAL_OFF;
+                } else {
+                    $user_model->state_id = Record::STATE_ABSENT;
+                }
+                $user_model->is_verified = 0;
+                $user_model->day = $date;
+                $user_model->total_working_hours = 0;
+                
+                $dates = Holiday::find()->all();
+                
+                foreach ($dates as $d) {
+                    if ($date == $d->day) {
+                        $user_model->state_id = Record::STATE_OFFICIAL_OFF;
+                        $user_model->is_verified = 1;
+                    }
+                }
+                
+                $result = LeaveRequest::find()->andWhere([
+                    'created_by_id' => $user->id,
+                    'start_date' => $date
+                ])->one();
+                
+                if ($result) {
+                    
+                    if ($result->state_id == LeaveRequest::STATE_APPROVED) {
+                        if ($result->is_halfday == 1) {
+                            $user_model->state_id = Record::STATE_HALFDAY;
+                        } elseif ($result->is_shortleave == 1) {
+                            $user_model->state_id = Record::STATE_SHORTLEAVE;
+                        } else {
+                            $user_model->state_id = Record::STATE_LEAVE;
+                        }
+                    } else {
+                        if ($result->is_halfday == 1) {
+                            $user_model->state_id = Record::STATE_UNAPPROVED_HD;
+                        } elseif ($result->is_shortleave == 1) {
+                            $user_model->state_id = Record::STATE_REVIEW;
+                        } else {
+                            if ($dayname == "Saturday") {
+                                $user_model->state_id = Record::STATE_OFFICIAL_OFF;
+                            } else {
+                                $user_model->state_id = Record::STATE_ABSENT;
+                            }
+                        }
+                    }
+                }
+                $user_model->save();
+            }
+            
+        } else {
+            $query->andWhere([
+                'day' => $date
+            ]);
+            
+            $dataProvider = new ActiveDataProvider([
+                'query' => $query,
+                'sort' => [
+                    'defaultOrder' => [
+                        'id' => SORT_DESC
+                    ]
+                ]
+            ]);
+            return $dataProvider;
         }
     }
     

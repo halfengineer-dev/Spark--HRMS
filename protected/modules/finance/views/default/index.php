@@ -9,6 +9,7 @@ use app\modules\finance\models\Income;
 use app\modules\finance\models\Projection;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\base\TBaseDashBox;
 
 /* @var $this yii\web\View */
 $this->params['breadcrumbs'][] = [
@@ -19,10 +20,9 @@ $this->params['breadcrumbs'][] = [
 
 
 <div class="wrapper">
-	<div class="panel">
-		<div class="panel-body">
+
 <?php
-echo TDashBox::widget([
+echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([
@@ -51,17 +51,14 @@ echo TDashBox::widget([
     ]
 ]);
 ?>
-	</div>
-	</div>
+
 
 
 
 	<div class="panel">
 
 		<div class="panel-body">
-			<div class="panel-heading">
-				<span class="tools pull-right"> </span>
-			</div>
+
 
 			<div class="row">
 						<?php

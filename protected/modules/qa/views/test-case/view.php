@@ -36,7 +36,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
-                'value' => $model->getPriority('priority_id')
+                'value' => $model->getPriority()
             ],
             [
 			'attribute' => 'type_id',
@@ -46,7 +46,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
-                'value' => $model->getPlatform('platform_id')
+                'value' => $model->getPlatform()
             ],
             [
 			'attribute' => 'state_id',

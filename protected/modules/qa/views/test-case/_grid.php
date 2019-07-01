@@ -34,13 +34,27 @@ use yii\widgets\Pjax;
             'title',
             /* 'description:html',*/
             /* 'expected_result:html',*/
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                return $data->getPriority();
+                }
+                ],
             [
 				'attribute' => 'type_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
 				],
-            'platform_id',
+				[
+				    'attribute' => 'platform_id',
+				    'format' => 'raw',
+				    'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
+				    'value' => function ($data) {
+				    return $data->platform;
+				    }
+				    ],
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
