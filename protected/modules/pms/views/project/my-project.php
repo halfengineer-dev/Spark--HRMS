@@ -21,7 +21,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	<div class="user-index">
 		<div class=" panel ">
 
-			<div class="project-index">
+			<div class="project-index panel-body">
 
 <?=  \app\components\PageHeader::widget(); ?>
 

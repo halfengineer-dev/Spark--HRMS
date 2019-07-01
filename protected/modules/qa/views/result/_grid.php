@@ -35,8 +35,8 @@ use yii\widgets\Pjax;
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
             /* 'comment:html',*/
-            ['attribute' => 'image_file','filter'=>$searchModel->getFileOptions(),
-			'value' => function ($data) { return $data->getFileOptions($data->image_file);  },],
+            /* ['attribute' => 'image_file','filter'=>$searchModel->getFileOptions(),
+			'value' => function ($data) { return $data->getFileOptions($data->image_file);  },], */
             'test_request_id',
             [
 				'attribute' => 'test_case_id',

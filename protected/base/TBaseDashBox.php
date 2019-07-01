@@ -22,6 +22,14 @@ class TBaseDashBox extends TDashBox
         "bg-gray"
     ];
     
+    public $icon = [
+        "tasks",
+        "tasks",
+        "clock-o",
+        "file-text",
+        "money",
+        "file"
+    ];
     
     public function run()
     {
@@ -29,6 +37,7 @@ class TBaseDashBox extends TDashBox
 
             if (! isset($item['color'])) {
                 $item['color'] = $this->color[$key];
+                $item['icon'] = $this->icon[$key];
                 $items[] = $item;
             }
           
@@ -49,7 +58,7 @@ class TBaseDashBox extends TDashBox
 		<div class="col-md-3">
 			<section class=<?php echo $item['color']?>>
 				<div class="symbol">
-					<i class="fa fa-users"></i>
+					<i class="fa fa-<?php echo $item['icon']?>"></i>
 				</div>
 				<div class="value white">
 					<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php echo $item['data']?></h3>

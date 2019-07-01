@@ -170,10 +170,10 @@ abstract class TBaseController extends Controller
         }
         if (yii::$app->hasModule('qa')) {
             $nav_left['qa'] = self::addMenu(\Yii::t('app', 'QA'), '#', 'key ', User::isUser(), [
-                self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', User::isUser()),
 
-                self::addMenu(\Yii::t('app', 'Types'), '//qa/type', 'lock', User::isUser())
+                self::addMenu(\Yii::t('app', 'Types'), '//qa/type', 'lock', User::isAdmin())
             ]);
         }
         if (yii::$app->hasModule('gitlab')) {

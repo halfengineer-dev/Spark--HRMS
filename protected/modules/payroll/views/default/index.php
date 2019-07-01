@@ -6,14 +6,13 @@ use app\modules\payroll\models\Month;
 use app\modules\payroll\models\Transfer;
 use app\modules\payroll\models\Item;
 use app\modules\payroll\models\SalarySlip;
+use app\base\TBaseDashBox;
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-
-		<div class="panel-body">
+	
 <?php
-echo TDashBox::widget([
+echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([
@@ -43,16 +42,11 @@ echo TDashBox::widget([
 ]);
 ?>
 
-</div>
-	</div>
 
 
 	<div class="panel">
 
 		<div class="panel-body">
-			<div class="panel-heading">
-				<span class="tools pull-right"> </span>
-			</div>
 
 			<div class="col-md-6">
 <?php

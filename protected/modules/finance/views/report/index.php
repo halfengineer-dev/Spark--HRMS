@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
 	<div class="user-index">
 		<div class=" panel ">
 
-			<div class="task-index">
+			<div class="task-index panel-body">
 				<h3>
 <?php echo Yii::t('app', 'Summary Report'); ?> 
 </h3>

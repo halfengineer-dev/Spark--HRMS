@@ -83,7 +83,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 </div>
 <?php  echo $model->description;?>
 
+</div>
+</div>
 
+<div class="panel">
 		<?php				echo UserAction::widget ( [
 						'model' => $model,
 						'attribute' => 'state_id',
@@ -91,7 +94,6 @@ $this->params['breadcrumbs'][] = (string)$model;
 				] );
 				?>
 
-		</div>
 </div>
  
 
@@ -112,9 +114,8 @@ $this->context->endPanel();
 			</div>
 
 	<div class=" panel ">
-		<div class=" panel-body ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
+
 	</div>
 </div>

@@ -25,7 +25,9 @@
 namespace app\modules\qa\models;
 
 use app\models\User;
+use app\modules\pms\models\Platform;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Device extends \app\components\TActiveRecord
 {
@@ -35,7 +37,7 @@ class Device extends \app\components\TActiveRecord
 	}
 public static function getPlatformOptions()
 	{
-		return ["TYPE1","TYPE2","TYPE3"];
+	    return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
 				}
 
 	 	public function getPlatform()
@@ -82,7 +84,7 @@ public static function getPlatformOptions()
 
 		public static function getTypeOptions()
 	{
-		return ["TYPE1","TYPE2","TYPE3"];
+	    return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
 				}
 
 	 	public function getType()

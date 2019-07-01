@@ -54,14 +54,17 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_record` (
 DROP TABLE IF EXISTS `tbl_attendance_event`;
 CREATE TABLE IF NOT EXISTS `tbl_attendance_event` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `event_type_id` int(11) NOT NULL,
+  `type_id` int(11) NOT NULL,
   `date` date NOT NULL,
   `time` time NOT NULL,
   `machine_event_id` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
   `user_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`date`),
+  INDEX(`time`),
   KEY `fk_attendance_event_user` (`user_id`),
   KEY `fk_attendance_event_created_by` (`created_by_id`),
   CONSTRAINT `fk_attendance_event_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),

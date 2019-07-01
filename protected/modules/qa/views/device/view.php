@@ -31,7 +31,11 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             'title',
-            'platform_id',
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'value' => $model->getPlatform()
+            ],
             'version',
             /*'description:html',*/
             [

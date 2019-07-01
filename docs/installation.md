@@ -91,7 +91,6 @@ make sure you give READ/WRITE permission to your folder.
 
 **www.toxsl.com** 
 
-
 **Dashboard**
 
 No need to show IT, BDE, HR, DEVELOPER for everyone, it will be for admin only as well as View will change for every indvidual user
@@ -202,6 +201,3 @@ If there is any duplicay then there should be an option to Mark as duplicate.
 Option for add link.
 
 ADD/VIEW/ DELETE 
-
-
-

@@ -2,6 +2,11 @@
 
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\pms\widgets\TimerWidget;
+use app\models\User;
+use app\modules\qa\models\Request;
+use yii\helpers\Html;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
 
@@ -13,8 +18,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="request-view panel-body">
+		<div class="request-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
@@ -24,6 +28,13 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+			<div class="col-sm-6">
+				<p>
+					<strong>DESCRIPTION : </strong>
+				</p>
+			<?php  echo $model->description;?>
+			</div>
+			<div class="col-sm-6">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'request-detail-view',
         'model' => $model,
@@ -37,14 +48,18 @@ $this->params['breadcrumbs'][] = (string)$model;
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
-                'value' => $model->getPlatforms('platform_id')
+                'value' => $model->getPlatforms()
             ],
             [
 			'attribute' => 'test_plan_id',
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('test_plan_id'),
 			],
-            'project_id',
+            [
+                'attribute' => 'project_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('project_id')
+            ],
             [
 			'attribute' => 'type_id',
 			'format'=>'raw',
@@ -57,7 +72,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
-                'value' => $model->getPriority('priority_id')
+                'value' => $model->getPriority()
             ],
             'progress_id',
             'check_date:datetime',
@@ -66,7 +81,11 @@ $this->params['breadcrumbs'][] = (string)$model;
             'result:html',
             'created_on:datetime',
             'update_time:datetime',
-            'assign_to_id',
+            [
+                'attribute' => 'assign_to_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('assign_to_id')
+            ],
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',
@@ -75,8 +94,21 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 
+</div>
 
-<?php  echo $model->description;?>
+ <?php
+        echo TimerWidget::widget([
+            'model' => $model,
+            'model_id' => $model->id
+        ]);
+    ?>
+    
+    <ul class="pull-right btn-group list-inline">
+					<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id]),['class'=>'btn btn-warning'])?>
+					</li>
+					<li><?php echo Html::a('Pass',Url::toRoute(['/qa/request/update-result','id' => $model->id]),['class'=>'btn btn-warning'])?>
+					</li>
+				</ul>
 
 
 		<?php				echo UserAction::widget ( [
@@ -85,26 +117,27 @@ $this->params['breadcrumbs'][] = (string)$model;
 						'states' => $model->getStateOptions ()
 				] );
 				?>
-
+				
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="request-panel">
+		<div class=" panel-body ">
+			<div class="request-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
-
+$this->context->addPanelPage('Issues',$model, 'issues');
+$this->context->addPanelPage('UnderReview Tasks',$model, 'under-review');
+$this->context->addPanel('Timers', 'timers', 'Timer', $model);	
+$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">

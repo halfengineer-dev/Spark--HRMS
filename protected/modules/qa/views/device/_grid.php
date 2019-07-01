@@ -32,7 +32,14 @@ use yii\widgets\Pjax;
 
             'id',
             'title',
-            'platform_id',
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
+                'value' => function ($data) {
+                return $data->platform;
+                }
+                ],
             'version',
             /* 'description:html',*/
             [

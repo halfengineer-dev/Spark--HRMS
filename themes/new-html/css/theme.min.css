@@ -7463,9 +7463,9 @@ ul{
 }
 
 .empty {
-	min-height: 130px;
+	min-height: 200px;
 	text-align: center;
-	padding: 50px 0;
+	padding: 80px 0;
 }
 .content-list.content-image.menu-action-right ul li a {
     color: #555;
@@ -7478,4 +7478,15 @@ section.features-section {
 }
 .main_wrapper {
     min-height: 550px;
+}
+.cx-section {
+    padding: 0px 0 40px;
+    position: relative;
+}
+.p-bg {
+    padding: 50px 0px 0;
+    position: relative;
+}
+article.blog-post {
+    margin: 25px 0px;
 }

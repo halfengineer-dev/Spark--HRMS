@@ -2,16 +2,23 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
 /**
  * This is the model class for table "tbl_attendance_event".
  *
  * @property integer $id
- * @property integer $event_type_id
+ * @property integer $type_id
  * @property string $date
  * @property string $time
  * @property integer $machine_event_id
+ * @property integer $state_id
  * @property integer $user_id
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
@@ -20,46 +27,47 @@
  */
 namespace app\modules\attendance\models;
 
-use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\models\Feed;
 
 class Event extends \app\components\TActiveRecord
 {
-
-    const MACHINE_TYPE_IN = 0;
-
-    const MACHINE_TYPE_OUT = 1;
-
-    const TYPE_ALLOWED = 0;
-
-    const TYPE_NOT_ALLOWED = 1;
+    
+    const STATE_ALLOWED = 0;
+    
+    const STATE_NOT_ALLOWED = 1;
+    
+    const TYPE_IN = 0;
+    
+    const TYPE_OUT = 1;
 
     public function __toString()
     {
-        return (string) $this->event_type_id;
+        return (string) $this->type_id;
     }
 
-    public static function getEventTypeOptions()
+    public static function getTypeOptions()
     {
         return [
-            self::TYPE_ALLOWED => "Allowed",
-            self::TYPE_NOT_ALLOWED => "Not Allowed"
+            "In",
+            "Out"
         ];
     }
 
-    public function getEventType()
+    public function getType()
     {
-        $list = self::getEventTypeOptions();
-        return isset($list[$this->event_type_id]) ? $list[$this->event_type_id] : 'Not Defined';
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
     public static function getMachineEventOptions()
     {
         return [
-            self::MACHINE_TYPE_IN => "In",
-            self::MACHINE_TYPE_OUT => "Out"
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
         ];
     }
 
@@ -69,16 +77,49 @@ class Event extends \app\components\TActiveRecord
         return isset($list[$this->machine_event_id]) ? $list[$this->machine_event_id] : 'Not Defined';
     }
 
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_ALLOWED => "Allowed",
+            self::STATE_NOT_ALLOWED => "Not Allowed"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_ALLOWED => "success",
+            self::STATE_NOT_ALLOWED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_ALLOWED => "Allowed",
+            self::STATE_NOT_ALLOWED => "Not Allowed"
+        ];
+    }
+
     public static function getUserOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return ArrayHelper::Map (User::findActive ()->all (), 'id', 'full_name' );
     }
 
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
             if (empty($this->user_id)) {
-                $this->user_id = Yii::$app->user->id;
+                $this->user_id = self::getCurrentUser();
             }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
@@ -91,6 +132,7 @@ class Event extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public static function tableName()
@@ -99,6 +141,7 @@ class Event extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -106,7 +149,7 @@ class Event extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'event_type_id',
+                    'type_id',
                     'date',
                     'time',
                     'machine_event_id',
@@ -117,8 +160,9 @@ class Event extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'event_type_id',
+                    'type_id',
                     'machine_event_id',
+                    'state_id',
                     'user_id',
                     'created_by_id'
                 ],
@@ -156,25 +200,34 @@ class Event extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'event_type_id'
+                    'type_id'
                 ],
                 'in',
-                'range' => array_keys(self::getEventTypeOptions())
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
             ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function attributeLabels()
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'event_type_id' => Yii::t('app', 'Event Type'),
+            'type_id' => Yii::t('app', 'Type'),
             'date' => Yii::t('app', 'Date'),
             'time' => Yii::t('app', 'Time'),
             'machine_event_id' => Yii::t('app', 'Machine Event'),
+            'state_id' => Yii::t('app', 'State'),
             'user_id' => Yii::t('app', 'User'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
@@ -189,6 +242,15 @@ class Event extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
+        ]);
+    }
+    
+    public function getFeeds()
+    {
+        return $this->hasMany(Feed::class, [
+            'model_id' => 'id'
+        ])->andWhere([
+            'model_type' => self::class
         ]);
     }
 
@@ -206,8 +268,8 @@ class Event extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
-        $relations['id'] = [
+
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -231,15 +293,6 @@ class Event extends \app\components\TActiveRecord
         return $relations;
     }
 
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
-    }
-
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -255,7 +308,7 @@ class Event extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -263,17 +316,18 @@ class Event extends \app\components\TActiveRecord
     {
         $json = [];
         $json['id'] = $this->id;
-        $json['event_type_id'] = $this->event_type_id;
+        $json['type_id'] = $this->type_id;
         $json['date'] = $this->date;
         $json['time'] = $this->time;
         $json['machine_event_id'] = $this->machine_event_id;
+        $json['state_id'] = $this->state_id;
         $json['user_id'] = $this->user_id;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -281,11 +335,11 @@ class Event extends \app\components\TActiveRecord
                 }
                 $json['createdBy'] = $relationData;
             } else {
-                $json['CreatedBy'] = $list;
+                $json['createdBy'] = $list;
             }
             // user
             $list = $this->user;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -293,27 +347,15 @@ class Event extends \app\components\TActiveRecord
                 }
                 $json['user'] = $relationData;
             } else {
-                $json['User'] = $list;
+                $json['user'] = $list;
             }
         }
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/attendance/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/attendance/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -322,14 +364,38 @@ class Event extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
-            $model->event_type_id = 0;
+
+            $model->type_id = 0;
             $model->date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->time = $faker->time($format = 'H:i:s', $max = 'now');
             $model->machine_event_id = 1;
+            $model->state_id = $states[rand(0, count($states))];
             $model->user_id = 1;
             $model->save();
         }
     }
-    
+
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+
+            $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->time = isset($item['time']) ? $item['time'] : $faker->time($format = 'H:i:s', $max = 'now');
+
+            $model->machine_event_id = isset($item['machine_event_id']) ? $item['machine_event_id'] : 1;
+            $model->state_id = self::STATE_ALLOWED;
+
+            $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
+        }
+    }
 }

@@ -73,9 +73,9 @@ $this->context->endPanel();
 			</div>
 
 	<div class=" panel ">
-		<div class=" panel-body ">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
+		
 	</div>
 </div>

@@ -1158,5 +1158,4 @@ class Task extends \app\components\TActiveRecord
   
         return $dataProvider;
     }
-    
 }

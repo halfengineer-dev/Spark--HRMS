@@ -1,7 +1,13 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\attendance\controllers;
 
@@ -15,82 +21,78 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
-
 /**
  * EventController implements the CRUD actions for Event model.
  */
 class EventController extends TController
 {
+  public function behaviors() {
+		return [
+				'access' => [
+						'class' => AccessControl::className (),
+						'ruleConfig' => [
+								'class' => AccessRule::className ()
+						],
+						'rules' => [
+								[
+										'actions' => [
+												'clear',
+												'delete',
+										],
+										'allow' => true,
+										'matchCallback' => function () {
+                                            return User::isAdmin();
+                                        }
+								],
+								[
+										'actions' => [
+												'index',
+												'add',
+												'view',
+												'update',
+												'clone',
+												'ajax',
+												'mass'
+										],
+										'allow' => true,
+										'roles' => [
+												'@'
+										]
+								],
+								[
+										'actions' => [
 
-    public function behaviors()
-    {
-        return [
-            'access' => [
-                'class' => AccessControl::className(),
-                'ruleConfig' => [
-                    'class' => AccessRule::className()
-                ],
-                'rules' => [
-                    [
-                        'actions' => [
-                            'clear',
-                            'delete'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
-                            'index',
-                            'add',
-                            'view',
-                            'update',
-                            'clone', 
-                            'ajax',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
-                    ]
-                ]
-            ]
-        ];
-    }
+												'view',
+										],
+										'allow' => true,
+										'roles' => [
+												'?',
+												'*'
+										]
+								]
+						]
+				]
+		];
+	}
+
 
     /**
      * Lists all Event models.
-     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new EventSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+ 		$this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
         ]);
     }
 
     /**
      * Displays a single Event model.
-     *
      * @param integer $id
      * @return mixed
      */
@@ -98,131 +100,145 @@ class EventController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', [
-            'model' => $model
-        ]);
+        return $this->render('view', ['model' => $model]);
+
     }
 
     /**
      * Creates a new Event model.
      * If creation is successful, the browser will be redirected to the 'view' page.
-     *
      * @return mixed
      */
     public function actionAdd(/* $id*/)
     {
         $model = new Event();
         $model->loadDefaultValues();
+        $model->state_id = Event::STATE_ALLOWED;
         
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
+       /* if (is_numeric($id)) {
+            $post = Post::findOne($id);
+            if ($post == null)
+            {
+              throw new NotFoundHttpException('The requested post does not exist.');
+            }
+            $model->id = $id;
+                
+        }*/
         
         $model->checkRelatedData([
-            'created_by_id' => User::class,
-            'user_id' => User::class
+       	'created_by_id' => User::class,
+	'user_id' => User::class,
         ]);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
+		$post = \yii::$app->request->post ();
+		if (\yii::$app->request->isAjax && $model->load ( $post )) {
+			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+			return TActiveForm::validate ( $model );
+		}
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-            'model' => $model
-        ]);
+                'model' => $model,
+            ]);
+
     }
 
     /**
      * Updates an existing Event model.
      * If update is successful, the browser will be redirected to the 'view' page.
-     *
      * @param integer $id
      * @return mixed
      */
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
+
+ 		$post = \yii::$app->request->post ();
+		if (\yii::$app->request->isAjax && $model->load ( $post )) {
+			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+			return TActiveForm::validate ( $model );
+		}
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model
-        ]);
-    }
+                'model' => $model,
+            ]);
 
+    }
+    
+    /**
+     * Clone an existing Event model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     * @param integer $id
+     * @return mixed
+     */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
         
         $model = new Event();
         $model->loadDefaultValues();
-    
-        $model->event_type_id  = $old->event_type_id;
+        $model->state_id = Event::STATE_ALLOWED;
         
-        $model->date  = $old->date;
-        
-        $model->time  = $old->time;
-        
-        $model->machine_event_id  = $old->machine_event_id;
-      
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
-        }
+        		
+		//  $model->id  = $old->id;
+				
+		  $model->type_id  = $old->type_id;
+				
+		  $model->date  = $old->date;
+				
+		  $model->time  = $old->time;
+				
+		  $model->machine_event_id  = $old->machine_event_id;
+		//$model->state_id  = $old->state_id		
+		  $model->state_id  = $old->state_id;
+		//$model->user_id  = $old->user_id		
+		  $model->user_id  = $old->user_id;
+		//$model->created_on  = $old->created_on		
+		  $model->created_on  = $old->created_on;
+		//$model->created_by_id  = $old->created_by_id		
+		  $model->created_by_id  = $old->created_by_id;
+				
+ 		$post = \yii::$app->request->post ();
+		if (\yii::$app->request->isAjax && $model->load ( $post )) {
+			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+			return TActiveForm::validate ( $model );
+		}
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
-        ]);
-        
+                'model' => $model,
+            ]);
+
     }
     
     /**
      * Deletes an existing Event model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
-     *
      * @param integer $id
      * @return mixed
      */
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
-        if (\yii::$app->request->post()) {
-            $model->delete();
-            return $this->redirect([
-                'index'
-            ]);
-        }
-        return $this->render('delete', [
-            'model' => $model
-        ]);
-    }
 
+		if(\yii::$app->request->post())
+		{
+			$model->delete();
+        	return $this->redirect(['index']);
+		}
+		return $this->render('delete', [
+                'model' => $model,
+            ]);
+    }
     /**
      * Truncate an existing Event model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
-     *
      * @param integer $id
      * @return mixed
      */
@@ -244,7 +260,6 @@ class EventController extends TController
     /**
      * Finds the Event model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
-     *
      * @param integer $id
      * @return Event the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -252,17 +267,16 @@ class EventController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Event::findOne($id)) !== null) {
-            
-            if ($accessCheck && ! ($model->isAllowed()))
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
+			if ($accessCheck && ! ($model->isAllowed ()))
+				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-
-    protected function updateMenuItems($model = null)
+   protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
             
@@ -295,7 +309,7 @@ class EventController extends TController
                             'clear'
                         ],
                         'htmlOptions' => [
-                            'data-confirm' => "Are you sure to delete all items?"
+                            'data-confirm' => "Are you sure to delete these items?"
                         ],
                         'visible' => User::isAdmin()
                     ];
@@ -321,7 +335,7 @@ class EventController extends TController
                     ];
                 }
                 break;
-            
+ 
             default:
             case 'view':
                 {
@@ -337,13 +351,10 @@ class EventController extends TController
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('clone'),
                             // 'visible' => User::isAdmin ()
                         );
-                        $this->menu['update'] = [
+                      $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
