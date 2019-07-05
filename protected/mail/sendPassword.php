@@ -8,24 +8,17 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $user common\models\User */
 
-$Link = $user->getLoginUrl();
+$Link = $user->getResetUrl();
 ?>
 <?= $this->render ( 'header.php' );?>
 <div class="password-reset">
 	<p>Hello <?php echo  Html::encode($user->full_name) ?>,</p>
 	<p>
-	Thank you for registering with <?php echo Yii::$app->name ?>.
 	Your login Credentials are
 	<br>
 	Email: <?php echo $user->email;?>
 	<br>
-	<?php
-echo 'Password: ' . $pass;
-?>
-	<br>
-	
-	
-	<p>Follow the link :</p>
+	<p>Follow the link for set your password:</p>
 
 	<p><?= Html::a(Html::encode($Link), $Link) ?></p>
 </div>

@@ -464,11 +464,7 @@ class TaskController extends TController
                     'view',
                     'id' => $id
                 ]);
-            } else {
-                echo "<prE>";
-                print_r($model->getErrors());
-                die();
-            }
+            } 
         }
 
         return $this->render('conclusion', [

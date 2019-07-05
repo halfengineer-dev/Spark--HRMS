@@ -96,23 +96,21 @@ if (Yii::$app->session->hasFlash('success')) :
 							<span class="icon-align"> <i class="fa fa-check"
 								aria-hidden="true"></i></span><span> Fast implementation </span>
 						</h4>
-						<p class="style">Painless data migration from most platforms</p>
+						<p class="style">Painless data migration from all platforms</p>
 					</div>
 					<div class="content-bottom">
 						<h4>
 							<span class="icon-align"> <i class="fa fa-unlock-alt" aria-hidden="true"></i>
 							</span><span> Easy to use </span>
 						</h4>
-						<p class="style">Minimal training required, even for less savvy
-							users</p>
+						<p class="style">Minimal training required, even for less savvy users</p>
 					</div>
 					<div class="content-bottom">
 						<h4>
 							<span class="icon-align"> <i class="fa fa-code-fork" aria-hidden="true"></i>
 							</span> <span> Flexible </span>
 						</h4>
-						<p class="style">Most aspects of jiSchool are configurable to suit
-							your needs</p>
+						<p class="style">Most aspects of ProMIS.ONE are configurable to suit your needs</p>
 					</div>
 				</div>
 			</div>

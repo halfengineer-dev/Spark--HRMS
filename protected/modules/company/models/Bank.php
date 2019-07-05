@@ -30,6 +30,7 @@ namespace app\modules\company\models;
 
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Bank extends \app\components\TActiveRecord
 {
@@ -87,8 +88,7 @@ public static function getTypeOptions()
 
 		public static function getCompanyOptions()
 	{
-		return ["TYPE1","TYPE2","TYPE3"];
-					//return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+					return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
 	}
 
 				public function beforeValidate()

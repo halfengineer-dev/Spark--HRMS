@@ -440,7 +440,7 @@ class GoalController extends TController
             'user_id' => $goal->user_id
         ])
             ->andWhere([
-            'machine_event_id' => Event::MACHINE_TYPE_IN
+            'type_id' => Event::TYPE_IN
         ])
             ->andFilterCompare('time', '>=08:00:00')
             ->andFilterCompare('time', '<=11:00:00')

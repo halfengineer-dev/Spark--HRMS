@@ -20,6 +20,10 @@ use app\modules\company\models\Company;
 use app\modules\attendance\models\LeaveRequest;
 use yii\helpers\Url;
 use Mpdf\Mpdf;
+use app\modules\attendance\models\AccessCard;
+use app\modules\attendance\models\Event;
+use yii\helpers\VarDumper;
+use app\modules\employee\models\search\Profile as ProfileSearch;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -60,7 +64,8 @@ class RecordController extends TController
                             'export',
                             'mark',
                             'download-pdf',
-                            'sync-attendence'
+                            'sync-attendence',
+                            'event'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -284,13 +289,10 @@ class RecordController extends TController
                     $this->menu['export'] = array(
                         'label' => '<span class="glyphicon glyphicon-file">Export Monthly Sheet</span>',
                         'title' => Yii::t('app', 'Export'),
-                        'url' => array(
+                        'url' => [
                             'export',
                             'export' => 1
-                            
-                        )
-                        // 'visible' => User::isAdmin ()
-                        
+                         ] 
                     );
                     $this->menu['mark'] = [
                         'label' => '<span class="glyphicon glyphicon-download"> Mark Attendance</span>',
@@ -504,7 +506,7 @@ class RecordController extends TController
     public function actionExport()
     {
         $this->updateMenuItems('export');
-        $searchModel = new \app\modules\employee\models\search\Profile();  
+        $searchModel = new ProfileSearch();  
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
              return $this->render('export', [
             'searchModel' => $searchModel,
@@ -514,7 +516,7 @@ class RecordController extends TController
 
     public function actionSyncAttendence($date = null)
     {
-        //TODO:start here   
+        Record::syncAttendence($date);
         return  $this->redirect([
             'index'
         ]);
@@ -554,7 +556,73 @@ class RecordController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+    
+    public function actionEvent($cid, $tid, $gid)
+    {
+        //TODO:start here
+        \Yii::$app->response->format = 'json';
+        $response = [
+            'controller' => $this->id,
+            'action' => $this->action->id,
+            'status' => '400',
+            'count' => 0
+        ];
+        $card = AccessCard::find()->where([
+            'card_id' => $cid,
+            'state_id' => AccessCard::STATE_ACTIVE
+        ])->one();
+        if (empty($card)){
+            $response['error'] = 'Not Allowed, AccessCard is not active';
+            $response['status'] = '400';
+            return $response;
+        }
+        $model = new Event();
+        $model->user_id = $card->user_id;
+        $model->created_by_id = $card->user_id;
+        if (strcmp($tid, "/dev/input/event0") == 0) {
+            $model->type_id = Event::TYPE_IN;
+        } else {
+            $model->type_id = Event::TYPE_OUT;
+        }
+        
+        if($gid == 0){
+            $model->machine_event_id = Event::GATE_ONE;
+        }else{
+            $model->machine_event_id = Event::GATE_TWO;
+        }
+        
+        if ($card && $card->state_id == AccessCard::STATE_ACTIVE) {
+            $model->state_id = Event::STATE_ALLOWED;
+            $response['status'] = '200';
+            $response['card'] = $card->toArray();
+            
+            $user=$card->user;
+            if(!empty($user))
+            {
+                $response['card']['user']=$user->toArray();
+            }
+        } else {
+            $model->state_id = Event::STATE_NOT_ALLOWED;
+            $response['error'] = 'This operation is not allowed';
+            $response['status'] = '400';
+        }
+        
+        $query = Event::find()->where([
+            'user_id' => $model->user_id,
+            'type_id'=> $model->type_id,
+        ])->andWhere([
+            '>=',
+            'created_on',
+            date("Y-m-d H:i:s", strtotime("-60 seconds"))
+        ]);
+        $prev = $query->one();
+        if (!empty($prev)){
+            $response['prev'] = $prev;
+        }else{
+            $model->time = date('H:i:s');
+            $model->date = date("Y-m-d");
+            $model->save();
+        }
+         return $response;
+    }
 }
-
-
-

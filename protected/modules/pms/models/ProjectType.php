@@ -249,7 +249,7 @@ class ProjectType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Project::deleteRelatedAll(['type_id'=>$this->id]);
+         Project::deleteRelatedAll(['type_id'=>$this->id]);
         return true;
     }
 

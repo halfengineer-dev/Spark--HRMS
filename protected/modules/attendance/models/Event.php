@@ -42,6 +42,11 @@ class Event extends \app\components\TActiveRecord
     const TYPE_IN = 0;
     
     const TYPE_OUT = 1;
+    
+    const GATE_ONE = 0;
+    
+    const GATE_TWO = 1;
+    
 
     public function __toString()
     {

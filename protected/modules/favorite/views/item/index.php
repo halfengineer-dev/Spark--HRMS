@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 			<div class="favorite-index">
 
-<?=  TPageHeader::widget(); ?>
+<?=  TPageHeader::widget(['title' => 'All Starred']); ?>
 
 
   </div>
@@ -87,13 +87,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				
 					if (User::isManager()) {
 					    $item =     [
-// 					      [
-// 					          'label' => 'Users',
-// 					        'content' => $this->render('//user/_grid.php', [
-// 					            'dataProvider' => User::favoriteUser(),
-// 					            'searchModel' => $userModel
-// 					        ])
-// 					          ],
+					      [
+					          'label' => 'Users',
+					        'content' => $this->render('//user/_grid.php', [
+					            'dataProvider' => User::favoriteUser(),
+					            'searchModel' => $userModel
+					        ])
+					          ],
 					        [
 					            'label' => 'Clients',
 					            'content' => $this->render('@app/modules/pms/views/client/_grid.php', [

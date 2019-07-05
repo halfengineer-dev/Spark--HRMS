@@ -69,7 +69,7 @@ use yii\helpers\Url;
 
 								<div class="sh-pricing-bottom">
 
-									<a href="#" class="btn vd_btn vd_btn-bevel vd_bg-green btn-lg">
+									<a href="contact-us" class="btn vd_btn vd_btn-bevel vd_bg-green btn-lg">
 										BUY NOW
 									</a>
 
@@ -137,7 +137,7 @@ use yii\helpers\Url;
 
 								<div class="sh-pricing-bottom">
 
-									<a href="#" class="btn vd_btn vd_btn-bevel vd_bg-yellow btn-lg">
+									<a href="contact-us" class="btn vd_btn vd_btn-bevel vd_bg-yellow btn-lg">
 										BUY NOW
 									</a>
 
@@ -206,7 +206,7 @@ use yii\helpers\Url;
 
 								<div class="sh-pricing-bottom">
 
-									<a href="#" class="btn vd_btn vd_btn-bevel vd_bg-red btn-lg">
+									<a href="contact-us" class="btn vd_btn vd_btn-bevel vd_bg-red btn-lg">
 										BUY NOW
 									</a>
 
@@ -273,7 +273,7 @@ use yii\helpers\Url;
 
 								<div class="sh-pricing-bottom">
 
-									<a href="#" class="btn vd_btn vd_btn-bevel vd_bg-blue btn-lg">
+									<a href="contact-us" class="btn vd_btn vd_btn-bevel vd_bg-blue btn-lg">
 										BUY NOW
 									</a>
 

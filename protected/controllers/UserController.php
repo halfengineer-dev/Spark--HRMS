@@ -12,7 +12,6 @@ use app\components\TController;
 use app\models\LoginForm;
 use app\models\User;
 use app\models\search\User as UserSearch;
-use Exception;
 use Yii;
 use yii\imagine\Image;
 use yii\web\HttpException;
@@ -73,7 +72,7 @@ class UserController extends TController
                             'add',
                             'view',
                             'update',
-
+                            'resetpassword'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -216,8 +215,9 @@ class UserController extends TController
             }
             if ($model->validate()) {
                 $model->generatePasswordResetToken();
+                $model->sendRegistrationMailtoAdmin();
                 $model->sendRegistrationMailtoUser();
-                $model->setPassword($model->password);
+                $model->setPassword( $model->password);
                 if ($model->save()) {
                     Yii::$app->getSession()->setFlash('success', ' User Added Successfully.');
                     return $this->redirect([
@@ -249,7 +249,7 @@ class UserController extends TController
                     
                     $user->generatePasswordResetToken();
                     if (! $user->save()) {
-                        throw new Exception("Cant Generate Authentication Key");
+                        throw new HttpException("Cant Generate Authentication Key");
                     }
                     $email = $user->email;
                     $view = "passwordResetToken";

@@ -27,7 +27,9 @@ use app\models\User;
 
 <div class="col-md-6">
 
-	
+	     <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+	     
+	     
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		
 
@@ -52,7 +54,7 @@ use app\models\User;
 	 		
 
 
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+		
 	 		
 
 

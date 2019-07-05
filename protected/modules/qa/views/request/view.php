@@ -1,18 +1,26 @@
 <?php
-
-use app\components\useraction\UserAction;
+use app\modules\workflow\widgets\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
-use app\modules\pms\widgets\TimerWidget;
-use app\models\User;
+use app\modules\qa\widgets\TimerWidget;
 use app\modules\qa\models\Request;
 use yii\helpers\Html;
 use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qas'), 'url' => ['/qa']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Requests'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Qas'),
+    'url' => [
+        '/qa'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Requests'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
@@ -35,10 +43,14 @@ $this->params['breadcrumbs'][] = (string)$model;
 			<?php  echo $model->description;?>
 			</div>
 			<div class="col-sm-6">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'request-detail-view',
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'request-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
             'title',
@@ -51,24 +63,25 @@ $this->params['breadcrumbs'][] = (string)$model;
                 'value' => $model->getPlatforms()
             ],
             [
-			'attribute' => 'test_plan_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('test_plan_id'),
-			],
+                'attribute' => 'test_plan_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('test_plan_id')
+            ],
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id')
             ],
             [
-			'attribute' => 'type_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('type_id'),
-			],
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('type_id')
+            ],
             [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'value' => $model->getStateBadge()
+            ],
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
@@ -78,7 +91,11 @@ $this->params['breadcrumbs'][] = (string)$model;
             'check_date:datetime',
             'start_date:datetime',
             'end_date:datetime',
-            'result:html',
+            [
+                'attribute' => 'result',
+                'format' => 'raw',
+                'value' => $model->getResultBadge()
+            ],
             'created_on:datetime',
             'update_time:datetime',
             [
@@ -87,36 +104,40 @@ $this->params['breadcrumbs'][] = (string)$model;
                 'value' => $model->getRelatedDataLink('assign_to_id')
             ],
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
-        ],
-    ]) ?>
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
 
 </div>
 
- <?php
-        echo TimerWidget::widget([
-            'model' => $model,
-            'model_id' => $model->id
-        ]);
-    ?>
     
     <ul class="pull-right btn-group list-inline">
-					<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id]),['class'=>'btn btn-warning'])?>
+				<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_FAIL]),['class'=>'btn btn-warning'])?>
 					</li>
-					<li><?php echo Html::a('Pass',Url::toRoute(['/qa/request/update-result','id' => $model->id]),['class'=>'btn btn-warning'])?>
+				<li><?php echo Html::a('Pass',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_PASS]),['class'=>'btn btn-warning'])?>
 					</li>
-				</ul>
+			</ul>
 
+ <?php
+ if (Yii::$app->user->id == $model->assign_to_id) {
+echo TimerWidget::widget([
+    'model' => $model,
+    'model_id' => $model->id
+]);
+ }
+?>
 
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 				
 		</div>
 	</div>
@@ -129,10 +150,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelPage('Issues',$model, 'issues');
-$this->context->addPanelPage('UnderReview Tasks',$model, 'under-review');
-$this->context->addPanel('Timers', 'timers', 'Timer', $model);	
-$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanelPage('Issues', $model, 'issues');
+$this->context->addPanelPage('UnderReview Tasks', $model, 'under-review');
+$this->context->addPanel('Timers', 'timers', 'Timer', $model);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
+);
 $this->context->endPanel();
 ?>
 				</div>

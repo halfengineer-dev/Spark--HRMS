@@ -33,16 +33,18 @@
  */
 namespace app\modules\qa\models;
 
-use Codeception\Lib\Notification;
+use app\models\EmailQueue;
 use app\models\File;
 use app\models\User;
+use app\modules\notification\models\Notification;
 use app\modules\pms\models\Platform;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
-use app\modules\pms\models\Timer;
+use app\modules\qa\models\Timer;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use Faker\Provider\DateTime;
 
 class Request extends \app\components\TActiveRecord
 {
@@ -179,7 +181,7 @@ class Request extends \app\components\TActiveRecord
         public function getResult()
         {
             $list = self::getResultOptions();
-            return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+            return isset($list[$this->result]) ? $list[$this->result] : 'Not Defined';
         }
         
         public function getResultBadge()
@@ -188,6 +190,9 @@ class Request extends \app\components\TActiveRecord
                 self::RESULT_PASS => "default",
                 self::RESULT_FAIL => "info",
                ];
+            return isset($list[$this->result]) ? \yii\helpers\Html::tag('span', $this->getResult(), [
+                'class' => 'label label-' . $list[$this->result]
+            ]) : 'Not Defined';
         }
         
     const PRIORITY_MEDIUM = 0;
@@ -231,7 +236,6 @@ class Request extends \app\components\TActiveRecord
     
     public static function getAssignToOptions()
     {
-        //return self::listData(User::findActive()->all());
         return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
     
@@ -293,7 +297,7 @@ class Request extends \app\components\TActiveRecord
                     'platform_id',
                     'test_plan_id',
                     'project_id',
-                    'result',
+                  //  'result',
                     'assign_to_id',
                     'created_by_id'
                 ],
@@ -329,7 +333,8 @@ class Request extends \app\components\TActiveRecord
                     'end_date',
                     'assign_to_id',
                     'created_on',
-                    'update_time'
+                    'update_time',
+                    'result'
                 ],
                 'safe'
             ],
@@ -558,7 +563,6 @@ class Request extends \app\components\TActiveRecord
                     }
                     break;
                 case self::STATE_ASSIGNED:
-                    $this->conclusion = null;
                     if ($old_state == self::STATE_CLOSED)
                         return false;
                         break;
@@ -592,35 +596,31 @@ class Request extends \app\components\TActiveRecord
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_REJECTED:
+                    $sub = 'New Test Request : ' . $this->id . $this->title;
+                    $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
+                    $this->assignTaskMail($sub);
                     break;
                 case self::STATE_ASSIGNED:
-                    $sub = 'New Task Assigned : ' . $this->id . $this->title;
+                    $sub = 'New Test Request : ' . $this->id . $this->title;
                     $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
-                    $this->assignTo->assignTaskMail($sub);
-                    $this->project->sendMailToTeam($sub, $content);
+                    $this->assignTaskMail($sub);
                     break;
-                case self::STATE_INPROGRESS:
-                    $this->project->sendMailToTeam($sub, $content);
-                    break;
-                case self::STATE_INREVIEW:
-                    $this->project->sendMailToTeam($sub, $content);
-                    break;
-                case self::STATE_HOLD:
-                    $this->project->sendMailToTeam($sub, $content);
+                case self::STATE_COMPLETED:
+                    $this->mailSendToAdmin($sub, $content);
                     break;
                 case self::STATE_CLOSED:
-                    $this->project->sendMailToTeam($sub, $content);
+                    $this->mailSendToAdmin($sub, $content);
                     break;
             }
-            $to = $this->project->created_by_id;
-            if (\Yii::$app->user->id == $this->project->created_by_id) {
+            $to = $this->created_by_id;
+            if (\Yii::$app->user->id == $this->created_by_id) {
                 $to = $this->assign_to_id;
             }
             Notification::create([
                 'to_user_id' => $to,
                 'created_by_id' => \Yii::$app->user->id,
                 'model' => $this,
-                'title' => 'Task [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
+                'title' => 'Test Request [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
             ]);
         }
         return parent::afterSave($insert, $changedAttributes);
@@ -636,6 +636,35 @@ class Request extends \app\components\TActiveRecord
     {
         $msg = 'Test: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         return $msg;
+    }
+    
+    public function assignTaskMail($sub)
+    {
+        
+        $message = \yii::$app->view->renderFile('@app/modules/qa/template/test-request.php', [
+            'model' => $this
+        ]);
+        
+        $to_mail = $this->assignTo->email;
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message
+        ], true);
+    }
+    
+    public function mailSendToAdmin($sub, $content)
+        {
+            $message = \yii::$app->view->renderFile('@app/modules/qa/template/test-request.php', [
+                'model' => $this
+            ]);
+            $to_mail = $this->assignTo->email;
+        EmailQueue::sendEmailToAdmins([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
     }
     
     public function asJson($with_relations = false)
@@ -708,7 +737,7 @@ class Request extends \app\components\TActiveRecord
     
     public static function getLast12Months()
     {
-        $date = new \DateTime(date('Y-m'));
+        $date = new DateTime(date('Y-m'));
         $date->modify('-1 year');
         $months=[];
         for ($i = 0; $i < 12; $i ++) {
@@ -801,6 +830,60 @@ class Request extends \app\components\TActiveRecord
     return $count; 
     }
    
-
+    public function getUnderReviewTasks($provider = false)
+    {
+        $request = Task::find()->where([
+            'project_id' => $this->project_id,
+            'platform_id' => $this->platform_id,
+            'state_id' => Task::STATE_UNDERREVIEW
+        ])->all();
+        
+        if ($provider == false) {
+            $dataProvider = new ActiveDataProvider('Task', array(
+                'request' => $request
+            ));
+            return $dataProvider;
+        } else {
+            $tasks = $request;
+            return $tasks;
+        }
+    }
+    
+    public function checkRequest($id)
+    {
+         $requests = Request::find()->where([
+            'project_id' =>  $id,
+            'created_by_id' => Yii::$app->user->id,   
+        ])->andWhere([
+            'not in',
+            'state_id',
+            Request::STATE_CLOSED
+        ]); 
+      
+        $test_request = $requests->all();
+        if ($test_request != null) {
+            return $test_request;
+        } else {
+            return false;
+        }
+    }
+    public function getTimers()
+    {
+        return $this->hasMany(Timer::className(), [
+            'request_id' => 'id'
+        ]);
+    }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveTimer()
+    {
+        return Timer::find()->where([
+            'request_id' => $this->id,
+            'state_id' => Timer::STATE_START
+        ])->one();
+    }
 }
 

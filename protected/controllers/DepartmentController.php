@@ -47,7 +47,7 @@ class DepartmentController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone', 
                             'ajax',
                             'mass'
                         ],
@@ -189,6 +189,38 @@ class DepartmentController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Department();
+        $model->loadDefaultValues();
+        $model->state_id = Department::STATE_ACTIVE;
+        
+        
+        $model->id  = $old->id;
+        
+        $model->title  = $old->title;
+        
+        $model->email  = $old->email;
+        
+        $model->manager_id  = $old->manager_id;
+      
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Truncate an existing Department model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -263,6 +295,9 @@ class DepartmentController extends TController
                         'title' => Yii::t('app', 'Clear'),
                         'url' => [
                             'clear'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete all items?"
                         ],
                         'visible' => User::isAdmin()
                     ];

@@ -5,10 +5,10 @@
  */
 namespace app\modules\attendance\models\search;
 
+use app\modules\attendance\models\LeaveRequest as LeaveRequestModel;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\attendance\models\LeaveRequest as LeaveRequestModel;
 use app\models\User;
 
 /**
@@ -16,7 +16,9 @@ use app\models\User;
  */
 class LeaveRequest extends LeaveRequestModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -46,6 +48,7 @@ class LeaveRequest extends LeaveRequestModel
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -58,6 +61,7 @@ class LeaveRequest extends LeaveRequestModel
     {
         return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -67,9 +71,17 @@ class LeaveRequest extends LeaveRequestModel
      */
     public function search($params)
     {
-         $query = LeaveRequestModel::find()->alias('l')->joinWith('createdBy as u')->where(['l.created_by_id'=> Yii::$app->user->id]);
-         
-         $dataProvider = new ActiveDataProvider([
+        $query = LeaveRequestModel::find()->alias('l')
+            ->joinWith('createdBy as u');
+        
+            if(!User::isAdmin() && !User::isManager()){
+                $query->where([
+                    'l.created_by_id' => Yii::$app->user->id
+                ]);
+            }
+           
+
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
@@ -77,17 +89,17 @@ class LeaveRequest extends LeaveRequestModel
                 ]
             ]
         ]);
-        
+
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-        
+
         $query->andFilterWhere([
             'l.is_shortleave' => $this->is_shortleave,
             'l.type_id' => $this->type_id,
             'l.state_id' => $this->state_id
         ]);
-        
+
         $query->andFilterWhere([
             'like',
             'l.id',
@@ -123,7 +135,7 @@ class LeaveRequest extends LeaveRequestModel
             'u.full_name',
             $this->created_by_id
         ]);
-        
+
         return $dataProvider;
     }
 }

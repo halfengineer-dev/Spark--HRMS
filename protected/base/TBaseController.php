@@ -129,8 +129,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Notices'), '//notice/index/', 'tasks', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isManager()),
-                self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'blog', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'poll', User::isManager()),
+                self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'tasks', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'tasks', User::isManager()),
                 self::addMenu(Yii::t('app', 'Features'), '//feature/index/', 'tasks', User::isManager()),
                 self::addMenu(Yii::t('app', 'Settings'), '//setting/index/', 'cog', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Logger'), '//logger/log/', 'file', User::isAdmin()),
@@ -149,10 +149,9 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Poll'), '//poll/type/index', 'tumblr-square', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Feature'), '//feature/type/index', 'tumblr-square',User::isManager()),
-                self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Award'), '//employee/award-type/index', 'king', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Expense'), '//finance/expense/type', 'briefcase', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Income'), '//finance/income/type', 'briefcase', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Award'), '//employee/award-type/index', 'user', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Expense'), '//finance/expense-type', 'briefcase', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Income'), '//finance/income-type', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'tasks', User::isManager()),
                 self::addMenu(\Yii::t('app', 'QA Types'), '//qa/type', 'lock', User::isUser())
             ])
@@ -240,6 +239,9 @@ abstract class TBaseController extends Controller
             $nav_left['help'] = \app\modules\help\Module::subNav();
         if (yii::$app->hasModule('helpdesk'))
                 $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
+        if (yii::$app->hasModule('seo'))
+                    $nav_left['seo'] = \app\modules\seo\Module::subNav();
+                    
        
         if (User::isAdmin()) {
             if (yii::$app->hasModule('massemailer'))

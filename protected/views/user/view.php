@@ -35,15 +35,8 @@ echo TPageHeader::widget([
 
 					<div class="col-md-2 pr0">
 						<div class="profileimage">
-							<img id="profile_file" class="profile-pic"
-								src="/yii2-base-admin-panel-api-578/themes/newBase/img/default.png"
-								alt="">
 						
-					
-			<?php
-
-if (! empty($model->profile_file)) {
-    ?>
+	
 				<?php
     echo Html::img($model->getImageUrl(), [
         'class' => 'img-responsive',
@@ -54,8 +47,7 @@ if (! empty($model->profile_file)) {
 					<p>
         			<?=Html::a('Download image ', $model->imageUrl, ['class' => 'btn btn-success'])?>
    			 	</p>
-   			 	
-   			 	<?php }?>
+   			
    			 	</div>
    			 	</div>
 				<div class="col-md-10">	 

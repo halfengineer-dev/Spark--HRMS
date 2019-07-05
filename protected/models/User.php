@@ -53,6 +53,8 @@ use app\modules\pms\models\Task;
 use Yii;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\employee\models\Profile;
+
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -303,12 +305,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function sendRegistrationMailtoAdmin()
     {
         $sub = 'New User Registerd Successfully';
+        $admin = User::find()->where([
+            'role_id' => User::ROLE_ADMIN
+        ])->one();
         $from = $this->email;
         EmailQueue::sendEmailToAdmins([
             'from' => $from,
             'subject' => $sub,
             'view' => 'newUser',
             'viewArgs' => [
+                'admin' => $admin,
                 'user' => $this
             ]
         ], true);
@@ -1099,13 +1105,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ];
         $params['id'] = $this->id;
 
-        if (isset($this->profile_file) && ! empty($this->profile_file)) {
-            $params['file'] = $this->profile_file;
-        }
-
         if ($thumbnail)
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
+
+    public function getProfile()
+    {
+        return $this->hasOne(Profile::className(), [
+            'resume_id' => 'id'
+        ]);
+    }
+
 }
