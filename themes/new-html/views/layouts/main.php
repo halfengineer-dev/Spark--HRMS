@@ -42,7 +42,7 @@ $this->beginPage()?>
 	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 
 <link rel="shortcut icon"
-	href="<?=$this->theme->getUrl ( 'img/favicon.ico' )?>" type="image/png">
+	href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
 
 
 <!--common style-->
@@ -223,10 +223,10 @@ $this->beginBody()?>
 									<li><a href="<?php echo $user->getUrl();?>"> <i
 											class="fa fa-user pull-right"></i> Profile
 									</a></li>
-									<li><a href="<?php  $user->getUrl('changepassword');?>"> <span
+									<li><a href="<?php  echo $user->getUrl('changepassword');?>"> <span
 											class="fa fa-key pull-right"></span> <span>Change Password</span>
 									</a></li>
-									<li><a href="<?php  $user->getUrl('update');?>"> <span
+									<li><a href="<?php echo $user->getUrl('update');?>"> <span
 											class="fa fa-pencil pull-right"></span> Update
 									</a></li>
 									<li><a

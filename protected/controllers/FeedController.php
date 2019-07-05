@@ -45,7 +45,6 @@ class FeedController extends TController
                     [
                         'actions' => [
                             'index',
-                            'add',
                             'view',
                             'update',
                             'delete',
@@ -251,15 +250,7 @@ class FeedController extends TController
                 }
                 break;
             case 'index':
-                {
-                    $this->menu['add'] = array(
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    );
+                {  
                     $this->menu['clear'] = array(
                         'label' => '<span class=" glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

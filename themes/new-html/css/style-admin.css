@@ -2201,4 +2201,11 @@ table tr.even {
 	width:32% !important;
 	padding:30px 10px !important;
 }
+.addbuttons-main a.btn.btn-success.pull-right {
+        float: none !important;
+    }
+ .pr0{
+        padding-bottom:0 !important;
+    }
+}
 }

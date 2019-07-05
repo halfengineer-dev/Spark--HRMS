@@ -31,8 +31,9 @@
 								<div class="overlay">
 									<div class="text">
 										<h4 class="font-size-18 feature-text">Front End</h4>
-										<p class=" font-size-14">First, visit our live demonstration
-											site to get a feel for how invoice works.</p>
+										<p class=" font-size-14">Sign up on ProMIS.ONE and get
+											yourself registered to know how our software works in real
+											time! Try our task management software for free.</p>
 										<a class="btn vd_btn vd_bg-red btn-demo" href="#"> View Demo</a>
 									</div>
 								</div>
@@ -51,10 +52,10 @@
 						<div class="overlay">
 							<div class="text">
 								<h4 class="font-size-18 feature-text">Admin Login</h4>
-								<p class="font-size-14">Now, log on to the administration
-									section to see how the back-end works. The administration is
-									restricted so no changes can be made unless the user has the
-									correct privileges.</p>
+								<p class="font-size-14">Login to your ProMIS.ONE account and get
+									a quick glance of our user-friendly functionalities and know
+									how the back end works. You must have the correct credentials
+									to login the account.</p>
 
 								<a class="btn vd_btn vd_bg-red btn-demo" href="#"> View Demo</a>
 								<br><br>

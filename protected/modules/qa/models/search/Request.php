@@ -5,6 +5,7 @@
  */
 namespace app\modules\qa\models\search;
 
+use app\models\User;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
@@ -47,7 +48,11 @@ class Request extends RequestModel
     public function search($params)
     {
         $query = RequestModel::find();
-
+        if (! User::isAdmin()) {
+            $query->andWhere([
+                'assign_to_id' =>  \Yii::$app->user->id     
+            ]);
+        }
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [

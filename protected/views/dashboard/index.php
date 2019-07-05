@@ -40,8 +40,8 @@ echo TBaseDashBox::widget([
                 '/pms/project/index'
             ]),
 
-            'data' => Project::findActive()->count(),
-            'header' => Project::label(2)
+            'data' => Project::getMy()->count,
+            'header' => "Project"
         ],
         [
             'url' => Url::toRoute([

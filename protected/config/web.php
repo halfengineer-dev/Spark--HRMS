@@ -77,6 +77,10 @@ $config = [
                     'pattern' => 'features',
                     'route' => 'feature/index'
                 ],
+                [
+                    'pattern' => 'contact-us',
+                    'route' => '/site/contact'
+                ],
                 '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
                 '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
@@ -130,8 +134,10 @@ $config = [
                 ],
                 [
                     'loc' => '/site/demo'
-                ]
-                
+                ],
+                [
+                    'loc' => '/contact-us'
+                ]            
             ],
             'enableGzip' => true
         ]
@@ -170,7 +176,7 @@ if (YII_ENV == 'dev') {
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
     ];
-    
+
 } else {
     $config['components']['errorHandler'] = [
         'errorAction' => 'logger/log/custom-error'
@@ -295,6 +301,8 @@ $config['modules']['helpdesk'] = [
 $config['modules']['favorite'] = [
     'class' => 'app\modules\favorite\Module',   
 ];
-
+$config['modules']['logger'] = [
+    'class' => 'app\modules\logger\Module'
+];
 
 return $config;

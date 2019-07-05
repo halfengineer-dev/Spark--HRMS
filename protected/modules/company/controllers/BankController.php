@@ -45,7 +45,7 @@ class BankController extends TController
 												'add',
 												'view',
 												'update',
-												//'delete',
+										        'clone', 
 												'ajax',
 												'mass'
 										],
@@ -162,6 +162,48 @@ class BankController extends TController
 
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Bank();
+        $model->loadDefaultValues();
+        $model->state_id = Bank::STATE_ACTIVE;
+        
+        
+        $model->id  = $old->id;
+        
+        $model->title  = $old->title;
+        
+        $model->debit_account_no  = $old->debit_account_no;
+        
+        $model->swift_code  = $old->swift_code;
+        
+        $model->ifsc_code  = $old->ifsc_code;
+        
+        $model->branch  = $old->branch;
+        
+        $model->address  = $old->address;
+        
+        $model->type_id  = $old->type_id;
+        
+        $model->company_id  = $old->company_id;
+       
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Bank model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

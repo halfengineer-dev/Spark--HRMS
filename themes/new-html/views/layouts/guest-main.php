@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use app\models\Page;
 use yii\helpers\StringHelper;
+use app\components\gdpr\Gdpr;
 
 AppAsset::register($this);
 ?>
@@ -16,7 +17,8 @@ AppAsset::register($this);
 <?php $this->head()?>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ProMIS.ONE - Site</title>
+ <?= Html::csrfMetaTags()?>
+<title><?= Html::encode($this->title); ?></title>
 <meta name="keywords" content="Promis">
 <meta name="description" content="Promis">
 <meta name="author" content="ToXSL Technologies Pvt. Ltd" />
@@ -25,24 +27,7 @@ AppAsset::register($this);
 
 <!-- Fav and touch icons -->
 
-<link rel="shortcut icon" href="/themes/promis/img/favicon.png">
-
-
-<!-- CSS -->
-
-<!-- Bootstrap & FontAwesome & Entypo CSS -->
-
-<link
-	href="<?php echo $this->theme->getUrl('css/new/bootstrap.min.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('css/font-awesome.min.css')?>"
-	rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/font-entypo.css')?>"
-	rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/fonts.css')?>"
-	rel="stylesheet" type="text/css">
-
+<link rel="shortcut icon" href="<?=$this->theme->getUrl ('img/favicon.png')?>" >
 
 
 <!-- Plugin CSS -->
@@ -61,8 +46,6 @@ AppAsset::register($this);
 	rel="stylesheet" type="text/css">
 <link
 	href="<?php echo $this->theme->getUrl('plugins/google-code-prettify/prettify.css')?>"
-	rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/fonts.css')?>"
 	rel="stylesheet" type="text/css">
 <link
 	href="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.css')?>"
@@ -90,9 +73,6 @@ AppAsset::register($this);
 	rel="stylesheet" type="text/css">
 <link rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
-<!-- Specific CSS -->
-<link href="<?php echo $this->theme->getUrl('css/new/animate.css')?>"
-	rel="stylesheet" type="text/css">
 <!-- Theme CSS -->
 <link href="<?php echo $this->theme->getUrl('css/theme.min.css')?>"
 	rel="stylesheet" type="text/css">
@@ -101,23 +81,12 @@ AppAsset::register($this);
 	rel="stylesheet" type="text/chrome">
 <!-- chrome only css -->
 
-
-<!-- Responsive CSS -->
-<link
-	href="<?php echo $this->theme->getUrl('css/theme-responsive.min.css')?>"
-	rel="stylesheet" type="text/css">
-
-<!-- for specific page in style css -->
-
 <!-- for specific page responsive in style css -->
 
 
 <!-- Custom CSS -->
 <link href="<?php echo $this->theme->getUrl('css/custom.css')?>"
 	rel="stylesheet" type="text/css">
-
-<script type="text/javascript" src='https://promis.one/assets/ee010479/jquery.js'></script>
-
 
 <!-- Head SCRIPTS -->
 <script type="text/javascript"
@@ -129,6 +98,8 @@ AppAsset::register($this);
 
 <script type="text/javascript"
 	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
+<script type="text/javascript"
+	src="<?php echo $this->theme->getUrl('js/jquery-migrate-3.0.0.min.js')?>"></script>
 <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
 <!--[if lt IE 9]>
       <script type="text/javascript" src="js/html5shiv.js"></script>
@@ -182,6 +153,8 @@ AppAsset::register($this);
 												class="mega-link"> <span class="menu-text"> Blog</span></a></li>
 											<li class=""><a href="<?= Url::toRoute('/site/demo');?>"
 												class="mega-link"> <span class="menu-text"> Demo</span></a></li>
+											<li class=""><a href="<?= Url::toRoute('/contact-us');?>"
+												class="mega-link"> <span class="menu-text">Contact Us</span></a></li>
 											<li class=""><a
 												href="<?= Url::toRoute(Yii::$app->user->loginUrl);?>"
 												class="mega-link"> <span class="menu-text">Login</span>
@@ -208,6 +181,7 @@ AppAsset::register($this);
 		<!-- body content start-->
 		<div class="main_wrapper">
                  <?= $content?>
+                  <?= Gdpr::widget();?>
         </div>
 		<!--body wrapper end-->
 
@@ -225,9 +199,9 @@ AppAsset::register($this);
 							
 							<div class="hk_footer">
 <?php
-    $about = Page::findActive()->where([
+    $about = Page::findActive()->andWhere([
         'type_id' => Page::TYPE_ABOUT_US
-    ])->one();
+    ])->orderBy('id desc')->one();
     
     ?>
                            
@@ -290,7 +264,8 @@ AppAsset::register($this);
 														<?php
                 
                                         echo Html::img($blog->imageUrl, [
-                                            'class' => 'media-object'
+                                            'class' => 'media-object',
+                                            'alt' => $blog->title
                                         ]);
                                         ?>
 
@@ -298,10 +273,8 @@ AppAsset::register($this);
 													</div>
 												</div>
 												<div class="col-md-9">
-													<p class="para-sub"><?php
-                
-                echo $blog->title;
-                ?>
+													<p class="para-sub"><?=
+													Html::encode($blog->title); ?> 
 </p>
 												</div>
 											</div>
@@ -544,27 +517,10 @@ $(document).ready(function() {
 		});
 		
 	    var slide = $('.slide-waypoint');		
-		
-		//Setup waypoints plugin
 		slide.waypoint(function(direction) {
-	//  		alert('Direction example triggered scrolling ' + direction);
-			//cache the variable of the data-waypoint attribute associated with each slide
+
 			var dataslide = $(this).attr('data-waypoint');
-	
-	
-	
-			//If the user scrolls up change the navigation link that has the same data-waypoint attribute as the slide to active and 
-			//remove the active class from the previous navigation link 
-/*			if (direction === 'down') {	
-				resetActive();
-				$('.vc_primary-menu  ul li a[data-waypoint="' + dataslide + '"]').parent().addClass('active');		
-			}
-			else {
-				resetActive();
-				$('.vc_primary-menu  ul li a[data-waypoint="' + dataslide + '"]').parent().prev().addClass('active');						
-			}
-			*/
-	
+
 		},{offset:0});		
 		
 
@@ -594,10 +550,6 @@ $(document).ready(function() {
 		
 		}, 	{ offset: 600	});
 			
-		
-		
-		//Create a function that will be passed a slide number and then will scroll to that slide using jquerys animate. The Jquery
-		//easing plugin is also used, so we passed in the easing method of 'easeInOutQuint' which is available throught the plugin.
 		function goToByScroll(dataslide) {
 			if (dataslide=="home"){
 				$('html,body').animate({scrollTop:0},1500, 'easeInOutQuint');	

@@ -7,6 +7,7 @@ namespace app\modules\qa;
 
 use app\components\TController;
 use app\components\TModule;
+use app\modules\qa\assets\QaAsset;
 
 /**
  * test module definition class
@@ -17,6 +18,16 @@ class Module extends TModule
     const NAME = 'qa';
 
     public $controllerNamespace = 'app\modules\qa\controllers';
+    
+    public function init()
+    {
+        parent::init();
+        if (\Yii::$app instanceof \yii\web\Application) {
+            
+           QaAsset::register(\Yii::$app->getView());
+        }
+        // custom initialization code goes here
+    }
 
     // public $defaultRoute = 'test';
     public static function subNav()

@@ -8,6 +8,7 @@ namespace app\modules\qa\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\modules\pms\models\Project;
 use app\modules\qa\models\Request;
 use app\modules\qa\models\TestPlan;
 use app\modules\qa\models\Type;
@@ -17,7 +18,6 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Project;
 
 /**
  * RequestController implements the CRUD actions for Request model.
@@ -93,27 +93,25 @@ class RequestController extends TController
     }
 
      public function actionUpdateResult($id , $result=null) {
-         
-         //TODO:start here
 
          $model = $this->findModel($id);
         
-         $old_result = is_numeric ( $model->result ) ? $model->getResultOptions ( $model->result ) : null;
-        
+         $old_result = is_numeric ( $model->result ) ? $model->getResult() : null;
+      
          $model->result = $result;
          $model->state_id = Request::STATE_COMPLETED;
-         
+       
          if ($model->save( array (
              'result',
              'state_id'
          ) )) {
              if ($old_result == null) {
-                 $msg = 'Result Updated : To ' . $model->getResultOptions ( $model->result );
+                 $msg = 'Result Updated : To ' . $model->result;
              } else {
-                 $msg = 'Result Updated : From ' . $old_result . ' to ' . $model->getResultOptions ( $model->result );
+                 $msg = 'Result Updated : From ' . $old_result . ' to ' . $model->result;
              }
             
-             $model->addCommentHistory ( $msg );
+            
          }
         
         return $this->redirect ($model->getUrl());
@@ -144,7 +142,7 @@ class RequestController extends TController
     {
         $model = new Request();
         $model->loadDefaultValues();
-        $model->state_id = Request::STATE_ASSIGNED;
+        $model->state_id = Request::STATE_REJECTED;
         $model->start_date = date('Y-m-d H:i:s');
         $model->end_date = date('Y-m-d', strtotime("+1 day"));
         $model->platform_id = 1;
@@ -156,8 +154,17 @@ class RequestController extends TController
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             $model->project_id = $project->id;
+             if ($test = $model->checkRequest ( $id )) {  
+                 $model->addError ( 'project_id', "Test request on this project already exist." );
+            } 
         }
-
+        $tasks = $model->getUnderReviewTasks ( true );
+        if ($tasks != null) {
+            foreach ( $tasks as $task ) {
+                $model->description .=  $task->linkify ();
+            }
+        }
+      
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'test_plan_id' => TestPlan::class,

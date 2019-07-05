@@ -38,7 +38,8 @@ class TicketController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'update',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -51,7 +52,6 @@ class TicketController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',
                             'clone',
                             'ajax',
                             'mass',

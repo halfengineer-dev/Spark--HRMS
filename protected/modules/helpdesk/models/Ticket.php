@@ -728,7 +728,12 @@ class Ticket extends \app\components\TActiveRecord
                 Ticket::STATE_INPROGRESS
             ]
         ]);
-
+        if(!User::isAdmin() && !User::isManager()){
+            $query->andWhere([
+                'created_by_id'=>\Yii::$app->user->id,
+            ]);
+        }
+        
         return $query;
     }
 }

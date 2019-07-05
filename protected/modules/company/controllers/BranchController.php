@@ -45,7 +45,7 @@ class BranchController extends TController
 												'add',
 												'view',
 												'update',
-												//'delete',
+										        'clone', 
 												'ajax',
 												'mass'
 										],
@@ -164,6 +164,44 @@ class BranchController extends TController
 
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Branch();
+        $model->loadDefaultValues();
+        $model->state_id = Branch::STATE_ACTIVE;
+        
+        
+        $model->id  = $old->id;
+        
+        $model->title  = $old->title;
+        
+        $model->open_date  = $old->open_date;
+        
+        $model->address  = $old->address;
+        
+        $model->country  = $old->country;
+        
+        $model->type_id  = $old->type_id;
+
+        $model->company_id  = $old->company_id;
+       
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Branch model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

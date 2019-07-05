@@ -450,14 +450,13 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-    
+
     public function getTestRequests()
     {
         return $this->hasMany(Request::className(), [
             'project_id' => 'id'
         ]);
     }
-    
 
     /**
      *
@@ -1426,10 +1425,10 @@ class Project extends \app\components\TActiveRecord
 
     public static function favoriteProject()
     {
-        $model= new Project();
+        $model = new Project();
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $subQuery = Favorite::find()->select('project_id')->where([
             'created_by_id' => \Yii::$app->user->id,
             'state_id' => Favorite::STATE_ACTIVE,
@@ -1441,8 +1440,7 @@ class Project extends \app\components\TActiveRecord
             't.id',
             $subQuery
         ]);
-        
-      
+
         return $dataProvider;
     }
 
@@ -1762,9 +1760,26 @@ class Project extends \app\components\TActiveRecord
 
     public static function getMy()
     {
-        $projects = self::find()->where([
-            'manager_id' => \Yii::$app->user->id
+        $projects = self::find()->alias('t')
+            ->joinWith('teams as u')
+            ->andWhere([
+            'u.user_id' => \Yii::$app->user->id
         ]);
+        $projects = self::find()->alias('t')->where([
+            'in',
+            'state_id',
+            [
+                self::STATE_PLAN,
+                self::STATE_DEV
+            ]
+        ]);
+        if (! User::isAdmin() && ! User::isManager()) {
+            $projects->andWhere([
+                'in',
+                't.id',
+                Team::myProjects()
+            ]);
+        }
 
         $dataProvider = new ActiveDataProvider([
             'query' => $projects,

@@ -548,11 +548,13 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getPendingRequests()
     {
         $leave = new LeaveRequest();
-        $leave = LeaveRequest::find()->where('state_id', LeaveRequest::STATE_PENDING);
+        $leave = LeaveRequest::find()->where(['state_id' => LeaveRequest::STATE_PENDING]);
+        if(!User::isAdmin() && !User::isManager()){
         $leave->andWhere([
             'created_by_id'=>\Yii::$app->user->id,
         ]);
+        }
         return $leave;
+        
     }
-    
 }

@@ -938,6 +938,8 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_CLOSED,
                 self::STATE_FIXED
             ]
+        ])->andWhere([
+            'assign_to_id'=>\Yii::$app->user->id,
         ]);
         return $task;
     }

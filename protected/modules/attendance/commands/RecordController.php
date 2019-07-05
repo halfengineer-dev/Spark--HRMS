@@ -212,5 +212,54 @@ class RecordController extends Controller
         }
         
     }
+    
+    public function actionBreakReport()
+    {
+        $date = date("Y-m-d");
+        $active_users = User::findActive();
+        $attends = [];
+        
+        foreach ($active_users->each() as $user) {
+            $attendance = $user->getPrevAttendance($date);
+            if ($attendance != null) {
+                if (($attendance->state_id == Record::STATE_PRESENT) || $attendance->state_id == Record::STATE_EXTRA_PAYABLE) { 
+                    $query = Event::find()->where([
+                        'user_id' => $user->id,
+                        'type_id' => Event::TYPE_OUT
+                    ])->andWhere([
+                        'and',
+                        [
+                            'date' => $date
+                        ],
+                        [
+                            '<=',
+                            'time',
+                            "15:30:00"
+                        ]
+                    ])->orderBy('time DESC');
+                    
+                    $events= $query->one();
+                    if($events != null){
+                        $attends[] = $events;
+                    }
+                }            
+            }    
+        } 
+     
+        if (! empty($attends)) {
+            $to = \Yii::$app->params['hr_email'];
+            $sub = '[Attendance]' . "Attendance Report - " . $date;
+            $message = \yii::$app->view->renderFile('@app/modules/attendance/template/break-report.php', [
+                'events' => $attends,
+                'date' => $date
+            ]);
+            EmailQueue::add([
+                'to' => $to,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+            
+        }
+    }
 }
 

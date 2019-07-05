@@ -11,11 +11,14 @@ use yii\widgets\Pjax;
 
 ?>
 
+<div class="row mr0">
+	<div class="panel-body pr0 text-right">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 ?>
-
+</div>
+</div>
 <div class="panel">
 	<div class="panel-body">
 		<div class="col-sm-12">

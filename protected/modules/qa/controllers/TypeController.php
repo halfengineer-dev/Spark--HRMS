@@ -47,7 +47,7 @@ class TypeController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
@@ -165,6 +165,36 @@ class TypeController extends TController
         ]);
     }
 
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Type();
+        $model->loadDefaultValues();
+        $model->state_id = Type::STATE_ACTIVE;
+        
+        
+        $model->id  = $old->id;
+        
+        $model->title  = $old->title;
+        
+        $model->description  = $old->description;
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Deletes an existing Type model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -261,6 +291,9 @@ class TypeController extends TController
                         'title' => Yii::t('app', 'Clear'),
                         'url' => [
                             'clear'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete all items?"
                         ],
                         'visible' => User::isAdmin()
                     ];
