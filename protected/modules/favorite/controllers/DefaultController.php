@@ -12,6 +12,8 @@
 namespace app\modules\favorite\controllers;
 
 use app\components\TController;
+use yii\filters\AccessControl;
+use yii\filters\AccessRule;
 
 /**
  * Default controller for the `favorite` module

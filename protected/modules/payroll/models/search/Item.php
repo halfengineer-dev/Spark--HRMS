@@ -1,7 +1,13 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\payroll\models\search;
 
@@ -15,18 +21,39 @@ use app\modules\payroll\models\Item as ItemModel;
  */
 class Item extends ItemModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'amount', 'head_id', 'type_id', 'state_id', 'employee_id', 'created_by_id'], 'integer'],
-            [['title', 'month', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'amount',
+                    'head_id',
+                    'type_id',
+                    'state_id',
+                    'employee_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'month',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +61,12 @@ class Item extends ItemModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -46,18 +76,18 @@ class Item extends ItemModel
      */
     public function search($params)
     {
-        $query = ItemModel::find();
+        $query = ItemModel::find()->groupBy('employee_id');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
@@ -67,13 +97,29 @@ class Item extends ItemModel
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
             'employee_id' => $this->employee_id,
-            'created_by_id' => $this->created_by_id,
+            'created_by_id' => $this->created_by_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'month', $this->month])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'month',
+            $this->month
+        ])
+            ->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ]);
 
         return $dataProvider;
     }

@@ -27,8 +27,8 @@ use yii\widgets\Pjax;
 			<div class="panel-body">
 		<div class="team-index"></div>
 		
-<?php if (User::isManager()) echo Html::a('Add User',"#",['class'=>'btn btn-info','id'=>"bulk_delete_team-grid"])?>
-<?php if (User::isManager()) echo Html::a('Done',($model->getUrl('view',$model->id)),['class'=>'btn btn-danger pull-right'])?>
+<?php if (User::hasRole('Manager')) echo Html::a('Add User',"#",['class'=>'btn btn-info','id'=>"bulk_delete_team-grid"])?>
+<?php if (User::hasRole('Manager')) echo Html::a('Done',($model->getUrl('view',$model->id)),['class'=>'btn btn-danger pull-right'])?>
 <?php Pjax::begin(['id'=>'team-pjax-grid']); ?>
     <?php
     echo TGridView::widget([
@@ -42,7 +42,7 @@ use yii\widgets\Pjax;
             [
                 'name' => 'check',
                 'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isManager()
+                'visible' => User::hasRole('Manager')
             ],
             'id',
             'full_name',

@@ -38,6 +38,7 @@ class EventController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										         'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -52,7 +53,7 @@ class EventController extends TController
 												'update',
 												'clone',
 												'ajax',
-												'mass'
+												
 										],
 										'allow' => true,
 										'roles' => [
@@ -349,7 +350,7 @@ class EventController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
                             // 'visible' => User::isAdmin ()
@@ -369,5 +370,16 @@ class EventController extends TController
                     }
                 }
         }
+    }
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Event::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

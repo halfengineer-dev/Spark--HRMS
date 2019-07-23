@@ -9,6 +9,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\modules\pms\models\ProjectStatus as ProjectStatusModel;
+use app\models\User;
 
 /**
  * ProjectStatus represents the model behind the search form about `app\modules\pms\models\ProjectStatus`.
@@ -46,12 +47,17 @@ class ProjectStatus extends ProjectStatusModel
      */
     public function search($params)
     {
-        $query = ProjectStatusModel::find();
+        $query = ProjectStatusModel::find()->alias('t')->joinWith('project as p')->joinWith('createdBy as c');
         if( Yii::$app->controller->action->id == 'rejected'){
-            $query = ProjectStatusModel::find()->where(['state_id' => ProjectStatusModel::STATE_REJECTED]);
+            $query = $query->andWhere(['t.state_id' => ProjectStatusModel::STATE_REJECTED]);
+        }
+        if(!User::isAdmin()){
+            $query->andWhere([
+                't.created_by_id' => \Yii::$app->user->id
+            ]);
         }
 
-		        $dataProvider = new ActiveDataProvider([
+		     $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
 						'defaultOrder' => [
@@ -60,25 +66,36 @@ class ProjectStatus extends ProjectStatusModel
 				]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (!($this->load($params) /* && $this->validate() */)) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'work_time' => $this->work_time,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'project_id' => $this->project_id,
-            'created_by_id' => $this->created_by_id,
+            't.work_time' => $this->work_time,
+            't.state_id' => $this->state_id,
+            't.type_id' => $this->type_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'date', $this->date])
-            ->andFilterWhere(['like', 'release_info', $this->release_info])
-            ->andFilterWhere(['like', 'work_done', $this->work_done])
-            ->andFilterWhere(['like', 'work_pending', $this->work_pending])
-            ->andFilterWhere(['like', 'rate', $this->rate])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 't.id', $this->id])
+            ->andFilterWhere(['like', 't.date', $this->date])
+            ->andFilterWhere(['like', 't.release_info', $this->release_info])
+            ->andFilterWhere(['like', 't.work_done', $this->work_done])
+            ->andFilterWhere(['like', 't.work_pending', $this->work_pending])
+            ->andFilterWhere(['like', 't.rate', $this->rate])
+            ->andFilterWhere(['like', 't.created_on', $this->created_on]);
+        
+            $query->andFilterWhere([
+                'like', 
+                'p.title', 
+                $this->project_id
+                
+            ]);
+            $query->andFilterWhere([
+                'like',
+                'c.full_name',
+                $this->created_by_id
+                
+            ]);
 
         return $dataProvider;
     }

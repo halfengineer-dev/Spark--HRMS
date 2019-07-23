@@ -14,11 +14,17 @@ use app\models\search\Calendar as CalendarSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
+use app\modules\employee\models\Profile;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\Team;
 use yii2fullcalendar\models\Event;
 use app\modules\pms\models\Task;
+use app\modules\training\models\Session;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\training\models\Attendee;
 
 /**
  * CalendarController implements the CRUD actions for Calendar model.
@@ -43,9 +49,6 @@ class CalendarController extends TController
                             'update',
                             'delete',
                             'ajax',
-                            'projects',
-                            'tasks',
-                            'events',
                             'review'
                         ],
                         'allow' => true,
@@ -89,41 +92,198 @@ class CalendarController extends TController
      */
     public function actionIndex()
     {
-        $searchModel = new CalendarSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
-        $this->updateMenuItems();
-        return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+        $projects = Team::find();
+        $events = [];
+        $projects->andWhere([
+            'user_id'=>\Yii::$app->user->id,
         ]);
-    }
-
-    /**
-     * Lists all Calendar models.
-     *
-     * @return mixed
-     */
-    public function actionProjects()
-    {
-        $models = Project::find()->where([
+        
+        if ($projects != null) {
+            foreach ($projects->each() as $model) {
+                
+                $event = new Event();
+                $event->id = $model->project->id;
+                $event->title = "End: " . $model->project;
+                $event->url =  $model->project->url;
+                $event->start = date('Y-m-d', strtotime( $model->project->planned_end_date));
+                $event->backgroundColor = "#fa5604";
+                $event->borderColor = "#fa5604";
+                $events[] = $event;
+            }
+            foreach ($projects->each() as $model) {
+                
+                $event = new Event();
+                $event->id =  $model->project->id;
+                $event->title = "Start: " .  $model->project;
+                $event->url =  $model->project->url;
+                $event->start = date('Y-m-d', strtotime( $model->project->planned_start_date));
+                $event->backgroundColor = "#228B22";
+                $event->borderColor = "#228B22";
+                $events[] = $event;
+            }
+        }
+        $query = Task::find()->where([
             'in',
             'state_id',
             [
-                Project::STATE_ACTIVE
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
             ]
-        ])->all();
-        $events = [];
-        if (! empty($models)) {
-            foreach ($models as $model) {
+        ]);
+        
+        
+        $query->andWhere([
+            'assign_to_id'=>\Yii::$app->user->id,
+        ]);
+        
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                
                 $event = new Event();
                 $event->id = $model->id;
-                $event->title = $model->title . '[' . $model->getState() . ']';
+                $event->title = ' Task: ' . $model->title;
                 $event->url = $model->url;
-                $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_start_date));
-                $event->backgroundColor = "#fa5604";
+                $event->start = date('Y-m-d', strtotime($model->end_date));
+                $event->backgroundColor = "#FF9966";
+                $event->borderColor = "#FF9966";
                 $events[] = $event;
             }
+        }
+        
+        $now = strtotime(date('Y-m', strtotime('last month')));
+        $month_end = date('Y-m-t', strtotime('+ 1 month'));
+        $month_start = date('Y-m-d', $now);
+        
+        $query = LeaveRequest::find()->where([
+            'or',[ 'state_id' => LeaveRequest::STATE_APPROVED],
+            ['created_by_id' => Yii::$app->user->id]
+        ])->orwhere([
+            'between',
+            'start_date',
+            $month_start,
+            $month_end
+        ]);
+        
+        $query->andWhere([
+            'created_by_id'=>\Yii::$app->user->id,
+        ]);
+        
+        $leaves = $query->one();
+        
+        if ($leaves != null) {
+            $dates = explode(',', $leaves->start_date);
+            foreach ($dates as $date) {
+                $date = trim($date);
+                if ($leaves->createdBy != null && strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
+                    
+                    $dept = $leaves->createdBy->department;
+                    $full_name = $leaves->createdBy->full_name;
+                    
+                    if ($dept != null) {
+                        $name = $full_name . ' [' . $dept . ']';
+                    } else {
+                        $name = $full_name;
+                    }
+                    
+                    if ($leaves->is_halfday == 1) {
+                        $title = $name . ' (H)';
+                    } elseif ($leaves->is_shortleave == 1) {
+                        $title = $name . ' (S)';
+                    } else {
+                        $title = $name;
+                    }
+                    
+                    $events[] = [
+                        'title' => $title,
+                        'start' => $date,
+                        'url' => $leaves->getUrl(),
+                        'backgroundColor' => $this->getColor($leaves->state_id)
+                    ];
+                }
+            }
+        }
+        
+        $query2 = Record::find()->where([
+            'day' => date('Y-m-d')
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_ABSENT,
+                Record::STATE_UNAPPROVED_HD
+            ]
+        ]);
+        
+        $query2->andWhere([
+            'created_by_id'=>\Yii::$app->user->id,
+        ]);
+        
+        $attendances = $query2->one();
+        
+        if ($attendances != null) {
+            
+            if (strtotime($attendances) >= strtotime($month_start) && strtotime($attendances) <= strtotime($month_end)) {
+                
+                if ($attendances->state_id == Record::STATE_UNAPPROVED_HD) {
+                    $events[] = array(
+                        'title' => $attendances->user->full_name . ' (H)' . "[" . $attendances->user->department . "]",
+                        'start' => $attendances->day,
+                        'url' => $attendances->getUrl(),
+                        'backgroundColor' => "#ff4c4c"
+                    );
+                    
+                } else {
+                    $events[] = array(
+                        'title' => $attendances->user->full_name . " [" . $attendances->user->department . "]",
+                        'start' => $attendances->day,
+                        'url' => $attendances->getUrl(),
+                        'backgroundColor' => "#ff4c4c"
+                    );
+                }
+            }
+        }
+        
+        $cur_year = date('Y');
+        $query = Profile::find()->where([
+            '>=',
+            'MONTH(`date_of_birth`)',
+            'date("m")',
+        ]);
+        $query->andWhere([
+            'resume_id'=>\Yii::$app->user->id,
+        ]);
+        
+        $users = $query->one();
+        
+        if ($users != null && $users->state_id == User::STATE_ACTIVE) {
+            $events[] = [
+                'title' => 'Birthday : ' . $users->full_name,
+                'start' => date($cur_year . '-m-d', strtotime($users->date_of_birth)),
+                'allDay' => true,
+                'url' => $users->getUrl()
+            ];
+        }
+        
+        $query = Attendee::find()->where([
+            'in',
+            'state_id',
+            [
+                Session::STATE_SCHEDULED,
+            ]
+        ]);
+        
+        $query->andWhere([
+            'user_id'=>\Yii::$app->user->id,
+        ]);
+        
+        foreach ($query->each() as $model) {
+            $event = new Event();
+            $event->id = $model->session->id;
+            $event->title =  $model->session->getState()  .'  :  '.$model->session->title. ' [ '.$model->session->trainer->full_name.' ] ';
+            $event->url = $model->session->url;
+            $event->start = date('Y-m-d', strtotime($model->session->date));
+            $event->backgroundColor = "#6699FF";
+            $events[] = $event;
         }
         
         $this->updateMenuItems();
@@ -132,79 +292,20 @@ class CalendarController extends TController
         ]);
     }
 
-    /**
-     * Lists all Calendar models.
-     *
-     * @return mixed
-     */
-    public function actionTasks()
+    public function getColor($id)
     {
-        $models = Task::find()->where([
-            'in',
-            'state_id',
-            [
-                Task::STATE_INPROGRESS,
-                Task::STATE_ASSIGNED
-            ]
-        ])->all();
-        $events = [];
-        if (! empty($models)) {
-            foreach ($models as $model) {
-                $event = new Event();
-                $event->id = $model->id;
-                $event->title = $model->title . '[' . $model->getState() . ']';
-                $event->url = $model->url;
-                $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_start_date));
-                $event->backgroundColor = "#fa5604";
-                $events[] = $event;
-            }
-        }
         
-        $this->updateMenuItems();
-        return $this->render('index', [
-            'events' => $events
-        ]);
+        $colors = array(
+            LeaveRequest::STATE_PENDING => "#33a2ff",
+            LeaveRequest::STATE_APPROVED => "#00C957",
+            LeaveRequest::STATE_CANCELLED => "#808080",
+            LeaveRequest::STATE_REJECTED => "#FF7F00"
+        );
+        
+        $values = array_values($colors);
+        return $values[$id % count($values)];
     }
 
-    /**
-     * Lists all Calendar models.
-     *
-     * @return mixed
-     */
-    public function actionEvents()
-    {
-        $models = User::find()->where([
-            'in',
-            'state_id',
-            [
-                Project::STATE_ACTIVE
-            ]
-        ])->all();
-        $events = [];
-        if (! empty($models)) {
-            foreach ($models as $model) {
-                $event = new Event();
-                $event->id = $model->id;
-                $event->title = $model->title . '[' . $model->getState() . ']';
-                $event->url = $model->url;
-                $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->date_of_birth));
-                $event->backgroundColor = "#fa5604";
-                $events[] = $event;
-            }
-        }
-        
-        $this->updateMenuItems();
-        return $this->render('index', [
-            'events' => $events
-        ]);
-    }
-
-    /**
-     * Displays a single Calendar model.
-     *
-     * @param integer $id
-     * @return mixed
-     */
     public function actionView($id)
     {
         $model = $this->findModel($id);

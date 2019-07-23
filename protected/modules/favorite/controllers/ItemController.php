@@ -368,7 +368,7 @@ class ItemController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',

@@ -7,6 +7,7 @@ use app\modules\payroll\models\Transfer;
 use app\modules\payroll\models\Item;
 use app\modules\payroll\models\SalarySlip;
 use app\base\TBaseDashBox;
+use app\modules\payroll\models\Head;
 ?>
 
 <div class="wrapper">
@@ -16,11 +17,19 @@ echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([
-                '/payroll/index'
+                '/payroll/month'
             ]),
             
             'data' => Month::findActive()->count(),
             'header' => 'Payroll'
+        ],
+        [
+            'url' => Url::toRoute([
+                '/payroll/head'
+            ]),
+            
+            'data' => Head::findActive()->count(),
+            'header' => 'Salary Head'
         ],
         [
             'url' => Url::toRoute([
@@ -36,7 +45,7 @@ echo TBaseDashBox::widget([
             ]),
             
             'data' => Item::findActive()->count(),
-            'header' => 'Extra Amount'
+            'header' => 'Payroll items'
         ]
     ]
 ]);
@@ -51,7 +60,8 @@ echo TBaseDashBox::widget([
 			<div class="col-md-6">
 <?php
 
-$data = SalarySlip::monthly();
+$data = Transfer::monthly(Transfer::STATE_PAID, null, 'month');
+// print_r($data);exit;
 echo Highcharts::widget([
     'options' => [
         'credits' => array(
@@ -59,7 +69,7 @@ echo Highcharts::widget([
         ),
         
         'title' => [
-            'text' => 'Monthly  '
+            'text' => 'Monthly'
         ],
         'chart' => [
             'type' => 'spline'
@@ -74,7 +84,7 @@ echo Highcharts::widget([
         ],
         'series' => [
             [
-                'name' => 'Salary',
+                'name' => 'Bank Transfer',
                 'data' => array_values($data)
             ]
         
@@ -89,7 +99,7 @@ echo Highcharts::widget([
 			<div class="col-md-6">
 <?php
 $dataSalary = SalarySlip::monthly();
-$dataSalaryPending = SalarySlip::monthly(SalarySlip::STATE_PENDING);
+$dataSalaryPending = SalarySlip::monthly(SalarySlip::STATE_CURRENT);
 echo Highcharts::widget([
     'scripts' => [
         'highcharts-3d',

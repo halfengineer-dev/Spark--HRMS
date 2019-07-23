@@ -9,13 +9,10 @@ use app\modules\contact\widgets\ContactWidget;
 <br>
 <section id="contact-main" class="contact-main section">
 	<div class="container text-center">
-		<!-- <div class="row mp-t3">
-         <div class="col-sm-12">
-           
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.1906504437534!2d76.707108215131!3d30.71304028164403!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fefefe8629d75%3A0x81486f2f5991b3fc!2sKingTasker!5e0!3m2!1sen!2sin!4v1537875013305" width="100%" height="400" frameborder="0" style="border:0" allowfullscreen></iframe>
-         </div>
-      </div> -->
-		<h2 class="title">Get in touch</h2>
+		<h2 class="h1 font-size-44 bottomline-center">
+			<strong>Get in </strong>
+			<span class="font-light">touch</span>
+		</h2>
 		<p class="intro">We have a great customer support team who would love
 			to hear from you.</p>
 	</div>

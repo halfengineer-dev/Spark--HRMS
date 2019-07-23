@@ -1,18 +1,31 @@
 <?php
 
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\payroll\models\Setting */
-
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Payrolls'), 'url' => ['/payroll']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Settings'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => $model->title, 'url' => ['view', 'id' => $model->id]];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Payrolls'),
+    'url' => [
+        '/payroll'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Settings'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => $model->title,
+    'url' => [
+        'view',
+        'id' => $model->id
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="wrapper">
 	<div class=" panel ">
-		<div
-			class="setting-update">
+		<div class="setting-update">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>

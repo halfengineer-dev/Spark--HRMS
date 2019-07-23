@@ -17,6 +17,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\models\UserStatus;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -54,7 +55,8 @@ class TeamController extends TController
                             'mass',
                             'project-status',
                             'user-status',
-                            'todo'
+                            'todo',
+                            'send'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -117,12 +119,13 @@ class TeamController extends TController
     {
         //TODO:Start here
         $searchModel = new UserStatusModel();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+       $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         return $this->render('todo', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+           'dataProvider' => $dataProvider
         ]);
     }
+    
 
     /**
      * Displays a single Team model.
@@ -274,6 +277,38 @@ class TeamController extends TController
             'model' => $model
         ]);
     }
+    public function actionSend()
+    {
+        $currentdate = date('Y-m-d');
+        $date = date('Y-m-d', strtotime($currentdate . ' -1 day'));
+        
+        $users_ids = [];
+        $users_ids = User::findActive();
+        
+        $model_ids = [];
+        $models = [];
+        foreach ($users_ids->each() as $user) {
+            
+            $query = UserStatus::find()->alias('t')->where([
+                't.created_by_id' => $user->id
+            ])->orderBy('date desc');         
+            $user_status = $query->one();    
+            if ($user_status)
+                $model_ids[] = $user_status->id;
+        }
+        
+        $query1=UserStatus::find()->alias('t')->andWhere([
+            'in',
+            't.id',
+            $model_ids
+        ])->joinWith('createdBy as u')->orderBy('t.created_by_id ASC');
+        $models = $query1->all();
+  
+        $response = UserStatus::todo($models);
+        Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Your todo message has been sent successfully.');
+      return  $this->redirect('todo');
+    }
+    
 
     /**
      * Truncate an existing Team model.
@@ -389,7 +424,7 @@ class TeamController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',

@@ -56,6 +56,8 @@ use app\modules\notification\models\Notification;
 use app\models\EmailQueue;
 use app\modules\favorite\models\Favorite;
 use app\modules\pms\models\search\Task as TaskSearch;
+use app\modules\gitlab\models\Commit;
+
 
 
 
@@ -90,7 +92,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return $this->id .' [' . date("m/d/Y",strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ' . $this->title;
+        return $this->id . ' [' . $this->title . '] '  . ' [' . date("m/d/Y",strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ' ;
     }
 
     public static function getProjectOptions()
@@ -152,7 +154,7 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_CLOSED => "Closed"
             ];
         }
-        if (User::isManager()) {
+        if (User::hasRole('Manager')) {
             return [
                 self::STATE_NEW => "New",
                 self::STATE_ASSIGNED => "Assigned",
@@ -162,7 +164,7 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_HOLD => "Hold"
             ];
         }
-        if (User::isUser()) {
+        if (User::hasRole('Employee')) {
             return [
                 self::STATE_UNDERREVIEW => "In-Review"
             ];
@@ -536,7 +538,15 @@ class Task extends \app\components\TActiveRecord
             'task_id' => 'id'
         ]);
     }
-
+    
+    public function getCommits()
+    {
+        return $this->hasMany(Commit::className(), [
+            'task_id' => 'id'
+        ]);
+    }
+    
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -633,6 +643,7 @@ class Task extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+      
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -654,6 +665,11 @@ class Task extends \app\components\TActiveRecord
                  //  $this->start_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_UNDERREVIEW:
+                    if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRole("Manager"))) {
+                        $this->addError('state_id', '<br/> You cannot mark the task under-review as there is no commit on the task.');
+                        return false;
+                    }
+                    $this->stopTimer();
                     if (!$this->conclusion)
                     {
                         Yii::$app->response->redirect([
@@ -661,6 +677,8 @@ class Task extends \app\components\TActiveRecord
                             'id' => $this->id
                         ])->send();
                     }
+                  
+                   
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
@@ -733,7 +751,7 @@ class Task extends \app\components\TActiveRecord
             'state_id' => Timer::STATE_START
         ])->one();
         if ($timer != null) {
-            return "Running";
+            return "<span class='label label-success'>Running</span>";
         } else {
             return null;
         }
@@ -938,10 +956,17 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_CLOSED,
                 self::STATE_FIXED
             ]
-        ])->andWhere([
-            'assign_to_id'=>\Yii::$app->user->id,
         ]);
-        return $task;
+        if(!User::isAdmin()){
+            $task->andWhere([
+                'assign_to_id'=>\Yii::$app->user->id,
+            ]);
+        }
+      
+        $dataProvider = new ActiveDataProvider( [
+            'query' => $task,
+        ] );
+        return $dataProvider;
     }
 
     public static function completeTasks()
@@ -1160,4 +1185,68 @@ class Task extends \app\components\TActiveRecord
   
         return $dataProvider;
     }
+    
+    public static function reassign($assign_user_id, $id)
+    {
+        $tasks = Task::find()->where([
+            'assign_to_id' =>  $id
+        ])->andWhere([
+            'not in',
+            'state_id',
+            Task::STATE_CLOSED
+        ]);
+
+        foreach ($tasks->each() as $task) {
+            $task->assign_to_id = $assign_user_id;
+            $error = '';
+            if (! $task->save()) {
+                foreach ($task->errors as $e) {
+                    $error .= implode(', ', $e);
+                }
+                Yii::$app->session->setFlash('error', Yii::$app->user->getFlash('info') . "Task id : " . $task->id . "Error : " . $error);
+            }
+        }
+    }
+    public function stopTimer()
+    {
+        $timers = $this->timers;
+        foreach ($timers as $timer) {
+            if ($timer->state_id == Timer::STATE_START) {
+                $timer->stopTimer();
+            }
+        }
+    }
+    public function hasCommit()
+    {
+        $model = Commit::findOne([
+            'task_id' => $this->id
+        ]);
+        if ($model != null) {
+            return true;
+        }
+        return false;
+    }
+    
+    public static function getAllCommits($id,$count = null)
+    {
+        $query = Commit::find()->where([
+            'task_id'=> $id
+        ]);
+       
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        
+        if ($count) {
+            return $dataProvider->getCount();
+        } else {
+            return $dataProvider;
+        }
+    }
+    
 }

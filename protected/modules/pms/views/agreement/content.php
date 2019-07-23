@@ -37,7 +37,12 @@ $form = TActiveForm::begin([
 echo $form->errorSummary($model);
 ?>  
     <div class="col-md-12">
-     <?php echo  $form->field($model,'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 12 ],'preset' => 'basic' ] ); ?>
+    <?php echo  $form->field($model,'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 12 ],'preset' => 'basic','clientOptions' => [
+'allowedContent' => true,
+'fullPage' => true,
+'extraPlugins' => 'docprops',
+
+],] ); ?>
     </div>
 		<div class="form-group">
 			<div

@@ -34,6 +34,7 @@ use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\modules\gitlab\models\Commit;
 
 class ProjectStatus extends \app\components\TActiveRecord
 {
@@ -43,7 +44,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->date;
+        return "Project Status:" . $this->createdBy;
     }
 
     const STATE_DRAFT = 0;
@@ -176,8 +177,8 @@ class ProjectStatus extends \app\components\TActiveRecord
                     // 'work_time',
                     'state_id',
                     'type_id',
-                    'project_id',
-                    'created_by_id'
+                   // 'project_id',
+                   // 'created_by_id'
                 ],
                 'integer'
             ],
@@ -349,7 +350,7 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         $work_time = 0;
         $time = 0;
-
+        $date = date('Y-m-d');
         $query = Task::find()->where([
             'project_id' => $this->project_id
         ]);
@@ -364,7 +365,12 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($tasks != null) {
 
             foreach ($tasks->each() as $task) {
-
+                
+                $commits = Commit::find()->where([
+                    'task_id' => $task->id,
+                    'DATE(created_on)'=> $date
+                ])->all();
+                
                 $timers = Timer::find()->where([
                     'created_by_id' => Yii::$app->user->id
                 ]);
@@ -379,6 +385,13 @@ class ProjectStatus extends \app\components\TActiveRecord
 
                 if ($timers != null) {
                     $this->work_done .= $task->getRelatedDataLink('title') . ' [' . $task->created_on . ' ] [' . $task->getPriority($task->priority_id) . ' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
+                    if(!empty($commits)){
+                        foreach ($commits as $commit){
+                            $this->work_done .= "<br/>" ."Commits :-" . "<br/>" . $commit->url . "<br/><br/>";
+                        }
+                    }else{
+                        $this->work_done .=  "<br/>" . "No commit found." . "<br/>";
+                    }
                     foreach ($timers->each() as $timer) {
 
                         if ($timer->state_id != Timer::STATE_STOP) {

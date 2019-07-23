@@ -5,6 +5,7 @@ use app\modules\pms\models\Task;
 use app\modules\pms\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
+use yii\helpers\HtmlPurifier;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -32,7 +33,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<?php if ($model->project->state_id == Project::STATE_HOLD) {?>
 			<div class="alert alert-danger"
 		style="text-align: center; color: red;">
-		<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state
+		<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state</h3>
 	
 	
 	
@@ -46,11 +47,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 if ($model->conclusion != null) {
     ?>
 								<p>
-					<strong>CONCLUSION : </strong> <?php echo $model->conclusion; ?> </p>
+					<strong>CONCLUSION : </strong> <?php echo HtmlPurifier::process($model->conclusion); ?> </p>
 				<hr />
 						<?php }?>
 						
-<?php  echo $model->description;?>
+<?php  echo HtmlPurifier::process($model->description);?>
 
 						</div>
 
@@ -152,6 +153,7 @@ $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */
 );
 $this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */
 );
+$this->context->addPanelPage('Commits['.Task::getAllCommits($model->id ,$count = true).']',$model,'commit');
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
 );
 

@@ -2,6 +2,12 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
 /**
@@ -25,28 +31,33 @@ namespace app\modules\payroll\models;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
-use app\modules\employee\models\Profile as EmployeeProfile;
 use app\modules\employee\models\Profile;
 
 class Item extends \app\components\TActiveRecord
 {
+
+    const TYPE_EARNING = 0;
+
+    const TYPE_DEDUCTION = 1;
+
+    const STATE_OLD = 0;
+
+    const STATE_CURRENT = 1;
+
+    const IS_MONTHLY = 1;
+
+    const IS_YEARLY = 2;
 
     public function __toString()
     {
         return (string) $this->title;
     }
 
-    public static function getHeadOptions()
-    {
-        return ArrayHelper::Map(Head::findActive()->all(), 'id', 'title');
-    }
-
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_EARNING => "Earning",
+            self::TYPE_DEDUCTION => "Deduction"
         ];
     }
 
@@ -56,24 +67,12 @@ class Item extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_NIL = 0;
-
-    const STATE_PENDING = 1;
-
-    const STATE_PAID = 2;
-
     public static function getStateOptions()
     {
         return [
-            self::STATE_NIL => "Nil",
-            self::STATE_PENDING => "Pending",
-            self::STATE_PAID => "Paid"
+            self::STATE_OLD => "Old",
+            self::STATE_CURRENT => "Current"
         ];
-    }
-    
-    public static function getEmp()
-    {
-        return ArrayHelper::Map(Profile::findActive()->all(), 'id', 'full_name');
     }
 
     public function getState()
@@ -85,9 +84,8 @@ class Item extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_NIL => "default",
-            self::STATE_PENDING => "success",
-            self::STATE_PAID => "danger"
+            self::STATE_OLD => "default",
+            self::STATE_CURRENT => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -97,22 +95,31 @@ class Item extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_NIL => "Nil",
-            self::STATE_PENDING => "Pending",
-            self::STATE_PAID => "Paid"
+            self::STATE_OLD => "Old",
+            self::STATE_CURRENT => "Current"
         ];
+    }
+
+    public static function getHeadOptions()
+    {
+        return ArrayHelper::map(Head::findActive()->all(), 'id', 'title');
+    }
+
+    public function getHeadData()
+    {
+        $list = self::getHeadOptions();
+        return isset($list[$this->head_id]) ? $list[$this->head_id] : 'Not Defined';
     }
 
     public static function getEmployeeOptions()
     {
-        return ArrayHelper::Map(EmployeeProfile::findActive()->all(), 'id', 'full_name');
+        return ArrayHelper::Map(Profile::findActive()->all(), 'id', 'full_name');
     }
 
     public function getEmployee()
     {
-        return $this->hasOne(EmployeeProfile::className(), [
-            'id' => 'employee_id'
-        ]);
+        $list = self::getEmployeeOptions();
+        return isset($list[$this->employee_id]) ? $list[$this->employee_id] : 'Not Defined';
     }
 
     public function beforeValidate()
@@ -148,7 +155,7 @@ class Item extends \app\components\TActiveRecord
                 [
                     'title',
                     'month',
-                    'amount',
+                    // 'amount',
                     'head_id',
                     'employee_id',
                     'created_by_id',
@@ -159,7 +166,6 @@ class Item extends \app\components\TActiveRecord
             [
                 [
                     'month',
-                    'employee_id',
                     'created_on'
                 ],
                 'safe'
@@ -170,6 +176,7 @@ class Item extends \app\components\TActiveRecord
                     'head_id',
                     'type_id',
                     'state_id',
+                    'employee_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -268,10 +275,29 @@ class Item extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getEmployeeData()
+    {
+        return $this->hasOne(Profile::className(), [
+            'id' => 'employee_id'
+        ]);
+    }
+
+    public function getSalaryDetails()
+    {
+        $amount = self::findActive([
+            'state_id' => self::STATE_CURRENT
+        ])->andWhere([
+            'employee_id' => $this->id,
+            'month' => $this->month,
+            'type_id' => self::TYPE_EARNING
+        ])->sum('amount');
+        return $amount;
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -311,7 +337,7 @@ class Item extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -331,7 +357,7 @@ class Item extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -343,7 +369,7 @@ class Item extends \app\components\TActiveRecord
             }
             // head
             $list = $this->head;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -368,7 +394,7 @@ class Item extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->month = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->amount = $faker->text(10);
@@ -387,20 +413,238 @@ class Item extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
-            $model->title = isset($item['title'])?$item['title']:$faker->text(10);
-            
-            $model->month = isset($item['month'])?$item['month']:$faker->date($format = 'Y-m-d', $max = 'now');
-            
-            $model->amount = isset($item['amount'])?$item['amount']:$faker->text(10);
-            
-            $model->head_id = isset($item['head_id'])?$item['head_id']:1;
-            
-            $model->type_id = isset($item['type_id'])?$item['type_id']:0;
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
+            $model->month = isset($item['month']) ? $item['month'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->amount = isset($item['amount']) ? $item['amount'] : $faker->text(10);
+
+            $model->head_id = isset($item['head_id']) ? $item['head_id'] : 1;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
-            $model->employee_id = isset($item['employee_id'])?$item['employee_id']:1;
-            $model->save();
+
+            $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
         }
     }
+
+    public function getTotalSalary($employee_id, $month)
+    {
+        $amount = self::findActive([
+            'state_id' => self::STATE_CURRENT
+        ])->andWhere([
+            'employee_id' => $employee_id,
+            'month' => $month,
+            'type_id' => self::TYPE_EARNING
+        ])->sum('amount');
+
+        if (empty($amount))
+            $amount = 0;
+        return $amount;
+    }
+
+    public static function addBasic($user, $type)
+    {
+        $key = 'basic_percent';
+        $basic_percentage = Setting::getValueData($key);
+
+        if ($type == Item::IS_MONTHLY) {
+            $basic = $user->take_home * ($basic_percentage->value / 100);
+        } elseif ($type == Item::IS_YEARLY) {
+            $basic = ($user->take_home / 12) * ($basic_percentage->value / 100);
+        }
+        $basic_amount = round($basic);
+        $head_id = Head::findByTitle('Basic')->id;
+
+        $model = self::findActive()->andWhere([
+            'employee_id' => $user->employee_id,
+            'head_id' => $head_id
+        ])->one();
+
+        if (empty($model)) {
+            $model = new Item();
+            $model->title = Head::findByTitle('Basic')->title;
+            $model->month = date('Y-m-d');
+        }
+
+        $model->amount = $basic_amount;
+        $model->state_id = Item::STATE_CURRENT;
+        $model->head_id = $head_id;
+        $model->type_id = Item::TYPE_EARNING;
+        $model->employee_id = $user->employee_id;
+        if (! $model->save()) {
+            $model->getErrorsString();
+        }
+        $model->addEmployeePf($basic_amount, $user);
+    }
+
+    public function addEmployeePf($basic_amount, $user)
+    {
+        $key = 'employee_pf_contribution';
+        $employeePf = Setting::getValueData($key);
+
+        if (! empty($user->pf)) {
+            $pf_amount = $basic_amount * ($employeePf->value / 100);
+        } else {
+            return 0;
+        }
+        $amountPf = round($pf_amount);
+        $head_id = Head::findByTitle('Basic')->id;
+
+        $model = $model = self::findActive()->andWhere([
+            'employee_id' => $user->employee_id,
+            'head_id' => $head_id
+        ])->one();
+
+        if (empty($model)) {
+            $model = new Item();
+            $model->title = Head::findByTitle('Basic')->title;
+            $model->month = date('Y-m-d');
+        }
+        $model->amount = $amountPf;
+        $model->state_id = Item::STATE_CURRENT;
+        $model->head_id = $head_id;
+        $model->type_id = Item::TYPE_EARNING;
+        $model->employee_id = $user->employee_id;
+        if (! $model->save()) {
+            $model->getErrorsString();
+        }
+
+        $model->addEmployerPf($basic_amount, $user);
+    }
+
+    public function addEmployerPf($basic_amount, $user)
+    {
+        $head = 'employer_pf_contribution';
+        $employerpf = Setting::getValueData($head);
+
+        if (! empty($user->pf)) {
+            $pf_amount = $basic_amount * ($employerpf->value / 100);
+        } else {
+            return 0;
+        }
+        $amountpf = round($pf_amount);
+        $head_id = Head::findByTitle('Basic')->id;
+
+        $model = $model = self::findActive()->andWhere([
+            'employee_id' => $user->employee_id,
+            'head_id' => $head_id
+        ])->one();
+
+        if (empty($model)) {
+            $model = new Item();
+            $model->title = Head::findByTitle('Basic')->title;
+            $model->month = date('Y-m-d');
+        }
+        $model->amount = $amountpf;
+        $model->state_id = Item::STATE_CURRENT;
+        $model->head_id = $head_id;
+        $model->type_id = Item::TYPE_EARNING;
+        $model->employee_id = $user->employee_id;
+        if (! $model->save()) {
+            $model->getErrorsString();
+        }
+
+        //$gross = $model->getSumUser($user->id);
+        $gross = $user->gross;
+        $model->addEmployeeEsi($gross, $user);
+    }
+
+    public function getSumUser($user_id)
+    {
+        $amount = 0;
+        $model = self::findAll([
+            'type_id' => self::TYPE_EARNING,
+            'employee_id' => $user_id
+        ])->sum('amount');
+        
+        if(!empty($model)){
+            $amount = $model;
+        }
+        return $amount;
+    }
+    
+    public function addEmployeeEsi($gross, $user)
+    {
+        $head = 'employee_esi_contribution';
+        $deduct = 'esi_deduct';
+        $employee_esi = Setting::getValueData($head);
+        $esi_deduct = Setting::getValueData($deduct);
+        if(!empty($user->esi)){
+            if($gross <= $esi_deduct->value){
+                $esi_amount = $gross * ($employee_esi / 100);
+            }else{
+                $esi_amount = 0;
+            }
+        }else{
+            return 0;
+        }
+        $amount_esi = round($esi_amount);
+        $head = Head::findByTitle('employee_esi_contribution');
+        
+        $model = self::findActive()->andWhere([
+            'employee_id' => $user->employee_id,
+            'head_id' => $head->id
+        ])->one();
+        
+        if (empty($model)) {
+            $model = new Item();
+            $model->title = $head->title;
+            $model->month = date('Y-m-d');
+        }
+        $model->amount = $amount_esi;
+        $model->state_id = Item::STATE_CURRENT;
+        $model->head_id = $head->id;
+        $model->type_id = Item::TYPE_DEDUCTION;
+        $model->employee_id = $user->employee_id;
+        if (! $model->save()) {
+            $model->getErrorsString();
+        }
+        
+        $model->addEmployerEsi($gross, $user);
+    }
+    
+    public function addEmployerEsi($gross, $user)
+    {
+        $head = 'employer_esi_contribution';
+        $deduct = 'esi_deduct';
+        $employer_esi = Setting::getValueData($head);
+        $esi_deduct = Setting::getValueData($deduct);
+        
+        if (!empty($user->esi)) {
+            if ($gross <= $esi_deduct->value) {
+                $esi_amount = $gross * ($employer_esi->value / 100);
+            } else {
+                $esi_amount = 0;
+            }
+        } else {
+            return 0;
+        }
+        $amountesi = round($esi_amount);
+        $head = Head::findByTitle('employer_esi_contribution');
+        
+        $model = $model = self::findActive()->andWhere([
+            'employee_id' => $user->employee_id,
+            'head_id' => $head->id
+        ])->one();
+        
+        if (empty($model)) {
+            $model = new Item();
+            $model->title = $head->title;
+            $model->month = date('Y-m-d');
+        }
+        $model->amount = $amountesi;
+        $model->state_id = Item::STATE_CURRENT;
+        $model->head_id = $head->id;
+        $model->type_id = Item::TYPE_DEDUCTION;
+        $model->employee_id = $user->employee_id;
+        if (! $model->save()) {
+            $model->getErrorsString();
+        }
+    }
+    
 }

@@ -1,9 +1,9 @@
 
 <div data-waypoint="services"
-	class="vd_section clearfix slide-waypoint"
+	class="inner-section clearfix slide-waypoint"
 	id="front-1-services">
 	<div class="container">
-		<div class="vd_content clearfix">
+		<div class="content clearfix">
 			<div class="row">
 				<div class="col-md-12 text-center">
 					<h1 class="font-lg font-size-22 black-color"
@@ -19,8 +19,7 @@
 			<div class="row">
 				<div class="col-md-3 col-sm-4">
 
-					<div
-						class="list-wrapper  feature-2 animated fadeInRightBig">
+					<div class="list-wrapper  feature-2 animated fadeInRightBig">
 						<div class="content-list content-blog-small clearfix mt">
 							<div class="menu-icon  revse feature-icons">
 								<i class="fa fa-dashboard font-lg"></i>

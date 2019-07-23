@@ -7,7 +7,7 @@ use miloschuman\highcharts\Highcharts;
 
 /* $this->title = Yii::t('app', 'Index'); */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Qas'),
+    'label' => Yii::t('app', 'Qa'),
     'url' => [
         '/qa'
     ]

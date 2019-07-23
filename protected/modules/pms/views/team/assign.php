@@ -22,7 +22,7 @@ $project = $_GET['id']?>
 
   </div>
 		
-<?php if (User::isManager()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-plus','id'=>"bulk_delete_team-grid"])?>
+<?php if (User::hasRole('Manager')) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-plus','id'=>"bulk_delete_team-grid"])?>
 <?php Pjax::begin(['id'=>'team-pjax-grid']); ?>
 
 
@@ -41,7 +41,7 @@ $project = $_GET['id']?>
             [
                 'name' => 'check',
                 'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isManager()
+                'visible' => User::hasRole('Manager')
             ],
 
             'id',

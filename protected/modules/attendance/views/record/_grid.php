@@ -1,12 +1,12 @@
 <?php
+use app\components\TActiveForm;
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
+use yii\jui\DatePicker;
 use yii\widgets\Pjax;
+use app\components\MassAction;
 /**
  *
  * @var yii\web\View $this
@@ -15,10 +15,62 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_record-grid"])?>
+<?php
+if (User::isAdmin()) {
+    echo MassAction::widget([
+        'url' => Url::toRoute([
+            'record/mass'
+        ]),
+        'grid_id' => 'record-grid-view',
+        'pjax_grid_id' => 'record-pjax-grid'
+    ]);
+}
+?>
+<div class="row">
+				 <?php
+    $form = TActiveForm::begin([
+        'id' => 'my-submit-form',
+        'action' => [
+            'export',
+            'export' => 1
+        ],
+        'method' => "GET"
+    ]);
+    ?>
+		<div class="col-sm-9">
+		<div class="d-flex">
+
+			<label>Month&nbsp;&nbsp;</label>
+    <?php
+
+    echo DatePicker::widget([
+        'name' => 'date',
+        'attribute' => 'date',
+        'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
+        'dateFormat' => 'yyyy-MM',
+        'options' => [
+            'autoclose' => true,
+            'endDate' => date("Y-m"),
+            'minViewMode' => 'months'
+        ],
+        'clientOptions' => [
+            'maxDate' => 'yyyy-MM',
+            'changeYear' => true
+        ]
+    ]);
+
+    echo '&nbsp; &nbsp';
+    echo Html::submitButton(Yii::t('app', 'Export'), [
+        'id' => 'my-submit-form-submit',
+        'class' => 'btn btn-success'
+    ])?>
+</div>
+	</div>
+<?php TActiveForm::end(); ?>
+						</div>
 <?php Pjax::begin(['id'=>'record-pjax-grid']); ?>
     <?php
-    
+
     echo TGridView::widget([
         'id' => 'record-grid-view',
         'dataProvider' => $dataProvider,
@@ -33,7 +85,7 @@ use yii\widgets\Pjax;
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
             [
                 'attribute' => 'user_id',
@@ -45,7 +97,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'day',
                 'format' => 'raw',
-                'value' => function ($data){
+                'value' => function ($data) {
                     return date("Y-m-d l", strtotime($data->day));
                 }
             ],
@@ -64,18 +116,34 @@ use yii\widgets\Pjax;
                     return $data->getType();
                 }
             ],
-            
-            'in_time:time',
-            'out_time:time',
-            //'total_working_hours',
+            [
+                'attribute' => 'in_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getInTimeOptions();
+                }
+            ],
+            [
+                'attribute' => 'out_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getOutTimeOptions();
+                }
+            ],
             [
                 'attribute' => 'total_working_hours',
                 'format' => 'raw',
-                'value' => function ($data){
+                'value' => function ($data) {
                     return $data->getTotalTime();
                 }
             ],
             'is_verified:boolean',
+           [
+                'header' => '<a>User Status</a>',
+               'value' => function ($data) {
+               return $data->getStatus();
+               },
+            ],
             /* 'created_on:datetime', */
             /* [
 				'attribute' => 'created_by_id',
@@ -91,32 +159,5 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_record-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#record-grid-view').yiiGridView('getSelectedRows');
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['record/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#record-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

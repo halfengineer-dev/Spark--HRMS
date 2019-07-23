@@ -5,7 +5,7 @@ use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\TestCase */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qas'), 'url' => ['/qa']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qa'), 'url' => ['/qa']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Test Cases'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+          //  'title',
             /*'description:html',*/
             'expected_result:html',
             [
@@ -48,10 +48,10 @@ $this->params['breadcrumbs'][] = (string)$model;
                 'format' => 'raw',
                 'value' => $model->getPlatform()
             ],
-            [
+           /*  [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',

@@ -6,21 +6,13 @@ use yii\helpers\Url;
 <!-- ******PRICE PLAN****** -->
 <section id="price-plan" class="price-plan section">
 	<div class="container ">
-		<h2 class="title"></h2>
-		<h2 class="h1 font-size-44 bottomline">
-						<strong>Find a plan </strong> <span class="font-light">that’s right for you..</span>
-					</h2>
-					<br>
-		<!-- <p class="intro">Our platform combines a robust suit of email and SMS
-			messaging services within a single, user-friendly solution. Happy
-			Sending!</p> -->
+		<h2 class="h1 font-size-44 bottomline-center text-center">
+			<strong>Find a plan </strong> <span class="font-light">that’s right for you..</span>
+		</h2>
+		<br>
 		<div class="price-cols row">
 			<div class="item col-md-3 col-sm-3 col-xs-12">
-
-
-				<div
-					class="sh-column sh-column-dba591a45632b4b705cefa1dfb046398 fw-col-xs-12 fw-col-sm-4">
-
+				<div class="sh-column sh-column-dba591a45632b4b705cefa1dfb046398 fw-col-xs-12 fw-col-sm-4">
 
 					<div class="sh-column-wrapper">
 
@@ -29,7 +21,7 @@ use yii\helpers\Url;
 								class="sh-pricing sh-pricing-style2 sh-pricing-content-center  sh-pricing-with-icon"
 								id="pricing-f4c8fca8456d8e2f9b88bc64cf678f05">
 
-								<div class="sh-pricing-top  vd_bg-green">
+								<div class="sh-pricing-top  bg-green">
 									<div class="sh-table-full">
 										<div class="sh-table-cell">
 											<div class="sh-pricing-name">
@@ -69,7 +61,7 @@ use yii\helpers\Url;
 
 								<div class="sh-pricing-bottom">
 
-									<a href="contact-us" class="btn vd_btn vd_btn-bevel vd_bg-green btn-lg">
+									<a href="contact-us" class="btn btn-theme btn-theme-bevel bg-green btn-lg">
 										BUY NOW
 									</a>
 
@@ -97,7 +89,7 @@ use yii\helpers\Url;
 								class="sh-pricing sh-pricing-style2 sh-pricing-content-center  sh-pricing-with-icon"
 								id="pricing-f4c8fca8456d8e2f9b88bc64cf678f05">
 
-								<div class="sh-pricing-top vd_bg-yellow ">
+								<div class="sh-pricing-top bg-yellow">
 									<div class="sh-table-full">
 										<div class="sh-table-cell">
 											<div class="sh-pricing-name">
@@ -137,7 +129,7 @@ use yii\helpers\Url;
 
 								<div class="sh-pricing-bottom">
 
-									<a href="contact-us" class="btn vd_btn vd_btn-bevel vd_bg-yellow btn-lg">
+									<a href="contact-us" class="btn btn-theme btn-theme-bevel bg-yellow btn-lg">
 										BUY NOW
 									</a>
 
@@ -166,7 +158,7 @@ use yii\helpers\Url;
 								class="sh-pricing sh-pricing-style2 sh-pricing-content-center  sh-pricing-with-icon"
 								id="pricing-f4c8fca8456d8e2f9b88bc64cf678f05">
 
-								<div class="sh-pricing-top vd_bg-red ">
+								<div class="sh-pricing-top bg-red ">
 									<div class="sh-table-full">
 										<div class="sh-table-cell">
 											<div class="sh-pricing-name">
@@ -206,7 +198,7 @@ use yii\helpers\Url;
 
 								<div class="sh-pricing-bottom">
 
-									<a href="contact-us" class="btn vd_btn vd_btn-bevel vd_bg-red btn-lg">
+									<a href="contact-us" class="btn btn-theme btn-theme-bevel bg-red btn-lg">
 										BUY NOW
 									</a>
 
@@ -233,7 +225,7 @@ use yii\helpers\Url;
 								class="sh-pricing sh-pricing-style2 sh-pricing-content-center  sh-pricing-with-icon"
 								id="pricing-f4c8fca8456d8e2f9b88bc64cf678f05">
 
-								<div class="sh-pricing-top vd_bg-blue ">
+								<div class="sh-pricing-top bg-blue">
 									<div class="sh-table-full">
 										<div class="sh-table-cell">
 											<div class="sh-pricing-name">
@@ -273,7 +265,7 @@ use yii\helpers\Url;
 
 								<div class="sh-pricing-bottom">
 
-									<a href="contact-us" class="btn vd_btn vd_btn-bevel vd_bg-blue btn-lg">
+									<a href="contact-us" class="btn btn-theme btn-theme-bevel bg-blue btn-lg">
 										BUY NOW
 									</a>
 

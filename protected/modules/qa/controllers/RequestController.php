@@ -53,7 +53,8 @@ class RequestController extends TController
                             'clone', 
                             'ajax',
                             'mass',
-                            'update-result'
+                            'update-result',
+                            'reassign'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -290,6 +291,22 @@ class RequestController extends TController
         ]);
     }
 
+    public function actionReassign($id)
+    {
+        $model = $this->findModel($id);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems();
+        return $this->render('reassign', [
+            'model' => $model
+        ]);
+    }
     /**
      * Truncate an existing Request model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -406,7 +423,7 @@ class RequestController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
@@ -420,14 +437,11 @@ class RequestController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['add-issue'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus">Add Issue</span>',
-                            'title' => Yii::t('app', 'Add Issue'),
-                            'url' => [
-                                '/pms/task/add',
-                                'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                        $this->menu['reassign'] = [
+                            'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                            'title' => Yii::t('app', 'Reassign'),
+                            'url' => $model->getUrl('reassign'),
+                            'visible' => User::hasRole('Manager')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

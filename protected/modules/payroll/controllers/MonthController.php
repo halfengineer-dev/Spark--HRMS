@@ -1,7 +1,13 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\payroll\controllers;
 
@@ -48,14 +54,14 @@ class MonthController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole("Manager");
+                        }
                     ],
                     [
                         'actions' => [
@@ -156,6 +162,53 @@ class MonthController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing Month model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+
+        $model = new Month();
+        $model->loadDefaultValues();
+        $model->state_id = Month::STATE_ACTIVE;
+
+        $model->id = $old->id;
+
+        $model->title = $old->title;
+
+        $model->month = $old->month;
+
+        $model->amount = $old->amount;
+
+        $model->type_id = $old->type_id;
+        // $model->state_id = $old->state_id
+        $model->state_id = $old->state_id;
+
+        $model->company_id = $old->company_id;
+        // $model->created_by_id = $old->created_by_id
+        $model->created_by_id = $old->created_by_id;
+        // $model->created_on = $old->created_on
+        $model->created_on = $old->created_on;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -309,12 +362,9 @@ class MonthController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['update'] = [

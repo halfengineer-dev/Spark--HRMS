@@ -24,24 +24,20 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 <div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
-    $searchModel = new \app\modules\helpdesk\models\search\Ticket();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 
-     
-    // $dataProvider->pagination = false;
+    
     echo Tabs::widget([
         'items' => [
             [
-                'label' => 'Opened',
+                'label' => 'Ticket',
                 'content' => $this->render('@app/modules/helpdesk/views/ticket/_grid.php', [
-                    'dataProvider' => $dataProvider,
-                    'searchModel' => $searchModel
+                'dataProvider' => $dataProviderTicket,
+                    'searchModel' => $searchModelTicket
                 ])
             ],
              [
-                'label' => 'Closed',
-                 'content' => $this->render('@app/modules/helpdesk/views/ticket/_grid.php', [
-                 'dataProvider' => Ticket::getTicket(),
+                'label' => 'Permission',
+                 'content' => $this->render('@app/modules/helpdesk/views/permission/_grid.php', [
+                 'dataProvider' => $dataProvider,
                  'searchModel' => $searchModel,
                 ]) 
             ]  

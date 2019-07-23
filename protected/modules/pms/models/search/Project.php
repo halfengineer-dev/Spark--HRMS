@@ -90,7 +90,7 @@ class Project extends ProjectModel
             ->joinWith('company as c')
             ->joinWith('manager as m');
 
-        if (! User::isAdmin() && !User::isManager()) {
+        if (! User::isAdmin() && !User::hasRole('Manager')) {
             $query->andWhere([
                 'in',
                 't.id',

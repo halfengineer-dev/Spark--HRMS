@@ -51,24 +51,24 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelPage('Activities', $model, 'home');
 $this->context->addPanelPage('Details', $model, 'detail');
-$this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, true);
+$this->context->addPanelPage('Activities', $model, 'home');
+$this->context->addPanelUrl('Tasks',$model->getUrl('tasks'));
 $this->context->addPanelPage('Teams('.Team::getTeamUsers ( $model->id , $count = true).')',$model,'team-members');
 $this->context->addPanel('Files', 'files', 'File', $model, null, true);
-if(User::isManager()){
+if(User::hasRole('Manager')){
     $this->context->addPanel('Agreements', 'agreements', 'Agreement', $model, null, true);
 }
-if(User::isManager()){ 
+if(User::hasRole('Manager')){ 
     $this->context->addPanel('ClientFeedbacks', 'clientFeedbacks', 'ClientFeedback', $model, null, true);
 }
-if(User::isManager()){
+if(User::hasRole('Manager')){
    $this->context->addPanel('ClientStatuses', 'clientStatuses', 'ClientStatus', $model, null, true);
 }
-if(User::isManager()){
+if(User::hasRole('Manager')){
     $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model, null, true);
 }
-if(User::isManager()){
+if(User::hasRole('Manager')){
     $this->context->addPanel('Milestones', 'milestones', 'Milestone', $model, null, true);
 }
 $this->context->addPanel('Platforms', 'projectPlatforms', 'ProjectPlatform', $model, null, true);
@@ -77,7 +77,7 @@ $this->context->addPanel('TestRequests', 'testRequests', 'Request', $model, null
 $this->context->addPanel('Status', 'projectStatuses', 'ProjectStatus', $model, null, true);
 $this->context->addPanelPage('ReleaseSheets('.$model->getLastReleases().')',$model, '_release');
 
-if(User::isManager()){
+if(User::hasRole('Manager')){
     $this->context->addPanel('Skills', 'skillProjects', 'SkillProject', $model, null, true);
 }
 

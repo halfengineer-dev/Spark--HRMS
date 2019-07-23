@@ -9,7 +9,7 @@
 ?>
 
 
-<div class="vd_section vd_banner  clearfix slide-waypoint">
+<div class="inner-section background-banner  clearfix slide-waypoint">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-12">
@@ -21,9 +21,9 @@
 		</div>
 		<!-- row -->
 		<div class="row">
-			<div class="col-md-6 col-sm-6">
+			<div class="col-md-6">
 				<div class="panel">
-					<div class="vd_bg-white">
+					<div class="bg-white">
 						<div class="login-info animated fadeInLeftBig">
 							<div class="login-screen">
 								<img
@@ -34,7 +34,7 @@
 										<p class=" font-size-14">Sign up on ProMIS.ONE and get
 											yourself registered to know how our software works in real
 											time! Try our task management software for free.</p>
-										<a class="btn vd_btn vd_bg-red btn-demo" href="#"> View Demo</a>
+										<a class="btn btn-theme bg-red btn-demo" href="#"> View Demo</a>
 									</div>
 								</div>
 							</div>
@@ -44,7 +44,7 @@
 				</div>
 			</div>
 
-			<div class="col-md-6 col-sm-6">
+			<div class="col-md-6">
 				<div class="login-info animated fadeInRightBig">
 					<div class="login-screen">
 						<img
@@ -57,15 +57,15 @@
 									how the back end works. You must have the correct credentials
 									to login the account.</p>
 
-								<a class="btn vd_btn vd_bg-red btn-demo" href="#"> View Demo</a>
+								<a class="btn btn-theme bg-red btn-demo" href="#"> View Demo</a>
 								<br><br>
 								<div claass="row">
-									<div class="col-sm-6 text-left">
+									<div class="col-sm-6  col-xs-6 text-left">
 										<h5>
 											<b> User Name: </b> admin
 										</h5>
 									</div>
-									<div class="col-sm-6 text-right">
+									<div class="col-sm-6  col-xs-6 text-right">
 										<h5>
 											<b> Password:</b> admin
 										</h5>

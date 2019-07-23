@@ -4,7 +4,7 @@
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Module */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qas'), 'url' => ['/qa']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qa'), 'url' => ['/qa']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Modules'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->title, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');

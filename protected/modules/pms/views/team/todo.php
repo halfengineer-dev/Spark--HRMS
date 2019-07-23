@@ -4,6 +4,7 @@ use app\models\User;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 use app\models\Department;
+use yii\helpers\Html;
 /**
  *
  * @var yii\web\View $this
@@ -64,6 +65,13 @@ echo TGridView::widget([
          ]);
     ?>
 
+	<div class="col-12">
+	<?php 
+	if ( User::hasRole('Manager') && !User::isAdmin() ) {
+	    echo Html::a('Save', ['send'], ['class' => 'btn btn-success']);
+	}
+	?>
+	</div>
 <script> 
 $('#bulk_delete_team-grid').click(function(e) {
 	e.preventDefault();

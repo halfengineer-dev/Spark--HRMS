@@ -50,8 +50,7 @@ class TypeController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass',
-                            'category'
+                            'mass'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -83,27 +82,10 @@ class TypeController extends TController
     {
         $searchModel = new TypeSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $data = [];
-        $type = [];
-        $records = Type::findActive()->all();
-        if (! empty($records)) {
-
-            foreach ($records as $record) {
-                $data['url'] = Url::toRoute([
-                    'type/category',
-                    'id' => $record->id
-                ]);
-                $data['data'] = $record->id;
-                $data['header'] = $record->title;
-                $type[] = $data;
-            }
-        }
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'type' => $type
         ]);
     }
 
@@ -119,13 +101,6 @@ class TypeController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
-        ]);
-    }
-
-    public function actionCategory($id)
-    {
-        return $this->render('category', [
-            'id' => $id
         ]);
     }
 
@@ -377,7 +352,7 @@ class TypeController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()

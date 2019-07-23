@@ -219,6 +219,8 @@ class TimerController extends TController
 
     public function actionStart($id)
     {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
         $model = Task::find()->where([
             'id' => $id
         ])->one();
@@ -226,14 +228,24 @@ class TimerController extends TController
             if (! $model->isAllowed())
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-
+        
         Timer::start($model);
-
-        return true;
+        $timer = Timer::getCurrentTimer();
+        $response['html'] = '<div class="left-data">'.$timer->task->linkify().'</div>
+									 	
+									 	<input type="hidden" id="model-id"
+										value="' . $timer->task_id . '"><a
+										class="vd_menu-search-submit" id="stop-btn"> <i
+											class="fa fa-stop"></i>
+									</a>' ;
+        $response['status'] = 'OK';
+        return $response;
     }
 
     public function actionStop($id)
     {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
         $model = Task::find()->where([
             'id' => $id
         ])->one();
@@ -244,8 +256,10 @@ class TimerController extends TController
         }
 
         Timer::stop($model);
-
-        return true;
+        $response['html'] = '<div class="left-data  text-center"><a href="" class="font12">Timer not Running</a></div>'	;
+        $response['status'] = 'OK';
+        
+        return $response;
     }
 
     /**
@@ -339,7 +353,7 @@ class TimerController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',

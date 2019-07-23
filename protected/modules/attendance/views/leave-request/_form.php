@@ -47,13 +47,15 @@ use kartik\date\DatePicker;
     echo $form->field($model, 'start_date')->widget(DatePicker::class, [
         
         'options' => [
-            'class' => 'form-control'
+            'class' => 'form-control',
+            'hint' => 'Click inside! to select multiple dates.'
         ],
         'pluginOptions' => [
             'format' => 'yyyy-mm-dd',
             'todayHighlight' => true,
             'multidate' => true,
-            'startDate'=> date('d-m-Y H:i',time())
+            'startDate'=> date('d-m-Y H:i',time()),
+            
         ]
     ])?>
 
@@ -62,7 +64,7 @@ use kartik\date\DatePicker;
 	 		
 
 
-		 <?php echo $form->field($model, 'is_shortleave')->checkbox() ?>
+		 <?php //echo $form->field($model, 'is_shortleave')->checkbox() ?>
 	 		
 
 

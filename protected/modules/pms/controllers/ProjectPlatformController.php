@@ -53,7 +53,7 @@ class ProjectPlatformController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isManager();
+                        return User::hasRole('Manager');
                         }
                         ],
                     [
@@ -342,7 +342,7 @@ class ProjectPlatformController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',

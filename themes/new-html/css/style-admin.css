@@ -1006,7 +1006,7 @@ a.btn-view-all {
 -------------------*/
 .page-head {
 	background: #fff none repeat scroll 0 0;
-	padding: 8px 23px 8px 26px;
+	padding:8px 23px 8px 26px;
 	position: relative;
 }
 
@@ -1964,20 +1964,6 @@ body,
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*custom css*/
 
 
@@ -2185,6 +2171,41 @@ table tr.even {
 	display: flex;
 }
 
+
+#timer-run {
+    margin: 14px 0 14px 10px !important;
+    line-height: inherit !important;
+    max-width: 220px;
+    min-width: 180px;
+    position: relative;
+}
+.left-data{
+	width:100%;
+}
+.left-data a {
+    display: block;
+    height: 30px !important;
+    line-height: 30px !important;
+    padding: 0 10px !important;
+    font-size: 10px !important;
+    background: #eee;
+    color: #333 !important;
+    margin-right: 0px !important;
+    overflow: hidden;
+}
+.vd_menu-search-submit {
+    background: #000;
+    height: 30px !important;
+    line-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 10px;
+    color: #fff;
+    position: absolute;
+    right: 0;
+}
+.left-data a.font12 {
+    font-size: 13px !important;
+}
 @media screen and (max-width: 1440px) {
 .state-overview .symbol i{
 	font-size:20px !important;
@@ -2208,4 +2229,31 @@ table tr.even {
         padding-bottom:0 !important;
     }
 }
+.right-section.col-sm-10 {
+	background: #fff;
+	color: #000;
+	min-height: 80px;
 }
+.left-section.col-sm-2 {
+	height: 80px;
+}
+.row.mr0.green {
+    min-height: 80px;
+}
+.left-section h1 {
+	line-height: 80px;
+	text-align: center;
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+

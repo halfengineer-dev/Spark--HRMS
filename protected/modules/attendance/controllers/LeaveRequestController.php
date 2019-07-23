@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 namespace app\modules\attendance\controllers;
 
 use Yii;
@@ -34,7 +40,8 @@ class LeaveRequestController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -49,7 +56,6 @@ class LeaveRequestController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -114,6 +120,8 @@ class LeaveRequestController extends TController
         $model = new LeaveRequest();
         $model->loadDefaultValues();
         $model->state_id = LeaveRequest::STATE_PENDING;
+        $model->is_shortleave = false;
+        $current_date = date('Y-m-d');
         
         /*
          * if (is_numeric($id)) {
@@ -133,9 +141,37 @@ class LeaveRequestController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $new_date = $post['LeaveRequest']['start_date'];
+            $is_halfday = $post['LeaveRequest']['is_halfday'];
+            $short_leave = false;
+            $dates = explode(",", $new_date);
+            if (!($is_halfday) && !($short_leave)) {
+                foreach ($dates as $key => $value) {
+                    $havetoapplyon = date('Y-m-d', strtotime($value . ' - 3 day'));
+                    $model->start_date = $new_date;
+                    if ($model->save()) {
+                          if ($current_date <= $havetoapplyon)
+                            Yii::$app->session->setFlash('success', 'Your leave request has been applied successfully!');
+                            else
+                                Yii::$app->session->setFlash('success', 'You must apply 3 days before.');
+                     return $this->redirect($model->getUrl());              
+                    }
+                }
+            }elseif ($is_halfday) {
+                $havetoapplyon = date('Y-m-d', strtotime($new_date . ' -1 day'));
+
+                $model->start_date = $new_date;
+                if ($model->save()) {
+                    if ($current_date <= $havetoapplyon)
+                        Yii::$app->session->setFlash('success', 'Your leave request has been applied successfully!');
+                        else
+                            Yii::$app->session->setFlash('success', 'You must apply 1 day before.');
+                            return $this->redirect($model->getUrl());                       
+                }
+            }
         }
+
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
@@ -152,7 +188,7 @@ class LeaveRequestController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+        $model->scenario = 'update';
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -340,7 +376,7 @@ class LeaveRequestController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
@@ -363,5 +399,16 @@ class LeaveRequestController extends TController
                     }
                 }
         }
+    }
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = LeaveRequest::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

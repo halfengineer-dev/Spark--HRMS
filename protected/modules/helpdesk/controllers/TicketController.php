@@ -17,8 +17,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\data\ActiveDataProvider;
-use yii\base\Response;
+use yii\helpers\Url;
 
 /**
  * TicketController implements the CRUD actions for Ticket model.
@@ -56,7 +55,9 @@ class TicketController extends TController
                             'ajax',
                             'mass',
                             'reassign',
-                            'search'
+                            'search',
+                            'select',
+                            'category'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -90,12 +91,17 @@ class TicketController extends TController
      */
     public function actionIndex()
     {
-        $searchModel = new TicketSearch();
+        $searchModelTicket = new \app\modules\helpdesk\models\search\Ticket();
+        $dataProviderTicket = $searchModelTicket->search(Yii::$app->request->queryParams);
+        $searchModel = new \app\modules\helpdesk\models\search\Permission();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'searchModelTicket' => $searchModelTicket,
+            'dataProviderTicket' => $dataProviderTicket
         ]);
     }
 
@@ -130,7 +136,38 @@ class TicketController extends TController
             'model' => $model
         ]);
     }
+    
+    public function actionSelect()
+    {
+        $items = [];
+        $data = [];
+        $records = Type::findActive()->all();
+        if(!empty($records)){
+            foreach ($records as $record){
+                $data['url'] = Url::toRoute([
+                    'ticket/category',
+                    'id' => $record->id
+                ]);
+                $data['title'] = $record->title;
+                $data['description'] = $record->description;
+                $items[] = $data;
+            }
+        }
+        
+        $this->updateMenuItems();
+        return $this->render('select',[
+            'items' => $items
+        ]);
+    }
 
+    public function actionCategory($id)
+    {
+        $model = Type::findOne($id);
+        return $this->render('category',[
+            'model' => $model
+        ]);
+    }
+    
     /**
      * Creates a new Ticket model.
      * If creation is successful, the browser will be redirected to the 'view' page.
@@ -142,12 +179,16 @@ class TicketController extends TController
         $model = new Ticket();
         $model->loadDefaultValues();
         $model->state_id = Ticket::STATE_ASSIGNED;
+        $model->estimated_time = 0;
+        $model->actual_time = 0;
+        $model->start_date = date('Y-m-d H:i:s');
+        $model->end_date = date('Y-m-d H:i:s');
          if (is_numeric($id)) {
-            $ticket = Ticket::findOne($id);
+            $ticket = Type::findOne($id);
         }
-        if (!isset($ticket)){
-            throw new NotFoundHttpException('The requested ticket does not exist.');
-        } 
+          if (!isset($ticket)){
+            throw new NotFoundHttpException('The requested type does not exist.');
+        }   
         $model->helpdesk_id = $id;
         $request = Yii::$app->request;
         
@@ -373,7 +414,7 @@ class TicketController extends TController
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
-                            'type/index'
+                            'select'
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
@@ -410,6 +451,18 @@ class TicketController extends TController
                     ];
                 }
                 break;
+            case 'select':
+                {
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'type/add'
+                        ],
+                         'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
 
             default:
             case 'view':
@@ -424,7 +477,7 @@ class TicketController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()

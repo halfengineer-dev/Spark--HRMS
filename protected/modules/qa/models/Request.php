@@ -45,6 +45,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use Faker\Provider\DateTime;
+use app\models\UserRole;
 
 class Request extends \app\components\TActiveRecord
 {
@@ -236,14 +237,21 @@ class Request extends \app\components\TActiveRecord
     
     public static function getAssignToOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return ArrayHelper::Map(User::findActive()->andWhere([
+            'role_id' => UserRole::findByRank('1000')->id
+        ])->all(), 'id', 'full_name');
     }
-    
+
     public function getAssignTo()
     {
         return $this->hasOne(User::className(), [
             'id' => 'assign_to_id'
         ]);
+    }
+    
+    public static function getAssignedOptions()
+    {
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
     
     public function beforeValidate()
@@ -737,7 +745,7 @@ class Request extends \app\components\TActiveRecord
     
     public static function getLast12Months()
     {
-        $date = new DateTime(date('Y-m'));
+        $date = new \DateTime(date('Y-m'));
         $date->modify('-1 year');
         $months=[];
         for ($i = 0; $i < 12; $i ++) {
@@ -884,6 +892,18 @@ class Request extends \app\components\TActiveRecord
             'request_id' => $this->id,
             'state_id' => Timer::STATE_START
         ])->one();
+    }
+
+    public static function reassign($assign_user_id, $id)
+    {
+        $requests = Request::find()->where([
+            'assign_to_id' => $id,  
+        ]);
+     
+        foreach ($requests->each() as $request) {
+            $request->assign_to_id = $assign_user_id;
+            $request->save();
+        }
     }
 }
 

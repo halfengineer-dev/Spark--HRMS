@@ -74,7 +74,7 @@ class LeaveRequest extends LeaveRequestModel
         $query = LeaveRequestModel::find()->alias('l')
             ->joinWith('createdBy as u');
         
-            if(!User::isAdmin() && !User::isManager()){
+            if(!User::isAdmin() && !(\Yii::$app->user->identity->department->title=="HR")){
                 $query->where([
                     'l.created_by_id' => Yii::$app->user->id
                 ]);

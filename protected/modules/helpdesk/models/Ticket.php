@@ -38,6 +38,7 @@ use yii\helpers\ArrayHelper;
 use app\modules\notification\models\Notification;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 
+
 class Ticket extends \app\components\TActiveRecord
 {
 
@@ -728,7 +729,7 @@ class Ticket extends \app\components\TActiveRecord
                 Ticket::STATE_INPROGRESS
             ]
         ]);
-        if(!User::isAdmin() && !User::isManager()){
+        if(!User::isAdmin() && !User::hasRole('Manager')){
             $query->andWhere([
                 'created_by_id'=>\Yii::$app->user->id,
             ]);
@@ -736,4 +737,52 @@ class Ticket extends \app\components\TActiveRecord
         
         return $query;
     }
+    public function getTimers()
+    {
+        return $this->hasMany(Timer::className(), [
+            'helpdesk_id' => 'id'
+        ]);
+    }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveTimer()
+    {
+        return Timer::find()->where([
+            'helpdesk_id' => $this->id,
+            'state_id' => Timer::STATE_START
+        ])->one();
+    }
+
+    public static function reassign($assign_user_id, $id)
+    {
+        $tickets = Ticket::find()->where([
+            'assign_to_id' =>  $id
+        ])->andWhere([
+            'not in',
+            'state_id',
+            Ticket::STATE_FIXED
+        ]);
+    
+        foreach ($tickets->each() as $ticket) {
+            $ticket->assign_to_id = $assign_user_id;
+            $ticket->save();
+        
+       }
+    }
+    public static function getMy()
+    {
+        $query = self::find();
+        if ((!User::isAdmin() || \Yii::$app->user->identity->department->title= "HR"))
+            $query->andWhere(['assign_to_id' => Yii::$app->user->id]);
+            else
+                $query->andWhere(['created_by_id'=> Yii::$app->user->id]);
+                $dataProvider = new ActiveDataProvider( [
+                    'query' => $query,
+                ] );
+                return $dataProvider;
+    }
+    
 }

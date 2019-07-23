@@ -34,7 +34,10 @@ use yii\helpers\VarDumper;
 use app\modules\qa\models\Type;
 use app\modules\finance\models\Currency;
 use app\modules\skill\models\Skill;
-define('SERVER_URL', 'http://localhost/promis-one-api');
+use app\modules\skill\models\Type as SkillType;
+use app\modules\employee\models\Skill as EmployeeSkill;
+use app\modules\training\models\Feedback;
+define('SERVER_URL', 'http://localhost/promis-api');
 
 define('STATE_CHECK', true);
 
@@ -54,10 +57,12 @@ class MigrateDataController extends Controller
         $this->actionProfiles();
         $this->actionProjects();
         $this->actionTraining();
-
+        $this->actionSkills();
+        $this->actionSkillType();
+        $this->actionTrainingFeedback();
+     
         // TODO:
-        // $this->actionSkills();
-        // $this->actionTrainings();
+   
         // $this->actionAssets();
         // $this->actionPolls();
         // $this->actionTickets();
@@ -242,7 +247,7 @@ class MigrateDataController extends Controller
                 echo __FUNCTION__ . ":Loading  failed:" . $url . PHP_EOL;
                 continue;
             }
-            
+           
             $detail = $data['detail'];
             $trainingSession = Session::find()->where([
                 'id' => $detail['id']
@@ -263,8 +268,68 @@ class MigrateDataController extends Controller
                 VarDumper::dump($detail);
                 
                 continue;
-            }            
+            } 
+           
+        }
+    }
+    
+    public function actionTrainingFeedback()
+    {
+        $url = SERVER_URL . "/api/training/feedback";
+        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+        $data_json = @file_get_contents($url);
+        
+        $data = json_decode($data_json, true);
+      
+        if ($data == null || empty($data['list'])) {
+            echo __FUNCTION__ . ":failed :" . PHP_EOL;
+            return;
+        }
+        foreach ($data['list'] as $detail) {
+            $feedback = Feedback::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            if ($feedback != null) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
             
+            $feedback = new Feedback();
+            $feedback->loadDefaultValues();
+            $feedback->setAttributes($detail);
+            $feedback->id = $detail['id'];
+            $feedback->knowledge = $detail['knowledge'];
+            $feedback->content	 = $detail['content	'];
+            $feedback->communication = $detail['communication'];
+            $feedback->confidence = $detail['confidence'];
+            $feedback->comment = $detail['comment'];
+            $feedback->training_id = $detail['training_id'];
+            $feedback->created_on = $detail['create_time'];
+            $feedback->created_by_id = $detail['create_user_id'];
+            
+            try {
+                
+                echo __FUNCTION__ . ":Saving : " . $feedback . PHP_EOL;
+                if (! $feedback->save()) {
+                    VarDumper::dump($feedback->errors);
+                    continue;
+                }
+                echo __FUNCTION__ . ":Saved : " . $feedback . PHP_EOL;
+                
+                if (! empty($detail['files'])) {
+                    $this->saveFiles($detail['files'], $feedback);
+                }
+                if (! empty($detail['comments'])) {
+                    $this->saveComments($detail['comments'], $feedback);
+                }
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $feedback);
+                }
+            } catch (\Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+                // return false;
+            }
         }
     }
 
@@ -762,6 +827,7 @@ class MigrateDataController extends Controller
         
         $user->setAttributes($data);
         $user->id = $data['id'];
+      
 
         $user->type_id = $data['department_id'];
         $user->created_on = $data['create_time'];
@@ -868,6 +934,7 @@ class MigrateDataController extends Controller
             $model->company_id = $data['company_id'];
             $model->created_on = $profile['create_time'];
             $model->created_by_id = $profile['user_id'];
+            $model->resume_id = $profile['user_id'];
             if (! empty($profile['manager_id'])) {
                 $this->saveUserId($profile['manager_id']);
             }
@@ -900,11 +967,11 @@ class MigrateDataController extends Controller
             $model->title = $company['name'];
             $model->legal_name = $company['name'];
             $model->created_on = $company['create_time'];
-            $model->created_by_id = $company['create_user_id'];
-            $user = User::findOne($model->created_by_id);
-            if ($user == null) {
-                $model->created_by_id = 3;
-            }
+//             $model->created_by_id = $company['create_user_id'];
+//             $user = User::findOne($model->created_by_id);
+//             if ($user == null) {
+//                 $model->created_by_id = 3;
+//             }
             echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
             if (! $model->save()) {
                 VarDumper::dump($company);
@@ -1184,6 +1251,59 @@ class MigrateDataController extends Controller
             }
         }
     }
+    public function actionSkillType()
+    {
+        $url = SERVER_URL . "/api/project/skill-type";
+        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+        $data_json = @file_get_contents($url);
+        
+        $data = json_decode($data_json, true);
+        
+        if ($data == null || empty($data['list'])) {
+            echo __FUNCTION__ . ":failed :" . PHP_EOL;
+            return;
+        }
+        foreach ($data['list'] as $detail) {
+            $skill = SkillType::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            if ($skill != null) {
+                continue;
+            }
+            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+            
+            $skill = new SkillType();
+            $skill->loadDefaultValues();
+            $skill->setAttributes($detail);
+            $skill->id = $detail['id'];
+            $skill->created_on = $detail['create_time'];
+            //  $skill->created_by_id = $detail['create_user_id'];
+            
+            try {
+                
+                echo __FUNCTION__ . ":Saving : " . $skill . PHP_EOL;
+                if (! $skill->save()) {
+                    VarDumper::dump($skill->errors);
+                    continue;
+                }
+                echo __FUNCTION__ . ":Saved : " . $skill . PHP_EOL;
+                
+                if (! empty($detail['files'])) {
+                    $this->saveFiles($detail['files'], $skill);
+                }
+                if (! empty($detail['comments'])) {
+                    $this->saveComments($detail['comments'], $skill);
+                }
+                if (! empty($detail['feeds'])) {
+                    $this->saveFeeds($detail['feeds'], $skill);
+                }
+            } catch (\Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+                // return false;
+            }
+        }
+    }
     public function actionSkills()
     {
         $url = SERVER_URL . "/api/project/skills";
@@ -1195,11 +1315,12 @@ class MigrateDataController extends Controller
             echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
+
         foreach ($data['list'] as $detail) {
             $skill = Skill::find()->where([
                 'id' => $detail['id']
             ])->one();
-
+     
             if ($skill != null) {
                 continue;
             }
@@ -1209,9 +1330,10 @@ class MigrateDataController extends Controller
             $skill->loadDefaultValues();
             $skill->setAttributes($detail);
             $skill->id = $detail['id'];
+            $skill->type_id =  $detail['type_id'];
             $skill->created_on = $detail['create_time'];
-            $skill->created_by_id = $skill['create_user_id'];
-
+            $skill->created_by_id = $detail['create_user_id'];
+    
             try {
 
                 echo __FUNCTION__ . ":Saving : " . $skill . PHP_EOL;
@@ -1230,6 +1352,10 @@ class MigrateDataController extends Controller
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $skill);
                 }
+                if (! empty($detail['userSkills'])) {
+                    $this->saveUserSkills($detail['userSkills']);
+                }
+                echo __FUNCTION__ . ": user Skills saved: " . PHP_EOL;
             } catch (\Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
@@ -1237,6 +1363,40 @@ class MigrateDataController extends Controller
             }
         }
     }
+    
+    
+    private function saveUserSkills($skills)
+    {
+        foreach ($skills as $skill) {
+            
+            echo __FUNCTION__ . ":Reading  User Skill :" . $skill['user_id'] . PHP_EOL;
+            $model = EmployeeSkill::findOne([
+                'skill_id' => $skill['skill_id'],
+                'employee_id' => $skill['user_id']
+            ]);
+            if ($model != null) {
+                continue;
+            }
+            $model = new EmployeeSkill();
+            $model->loadDefaultValues();
+            $model->setAttributes($skill);
+            $model->skill_id = $skill['skill_id'];
+            $model->employee_id = $skill['user_id'];
+            $model->created_by_id = $skill['create_user_id'];
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+            echo __FUNCTION__ . ":Saving User Skill :" . $skill['user_id'] . PHP_EOL;
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                VarDumper::dump($skill);
+                // return false;
+            }
+        }
+    }
+    
+
 
     public function actionPolls()
     {

@@ -27,9 +27,8 @@ AppAsset::register($this);
 
 <!-- Fav and touch icons -->
 
-<link rel="shortcut icon" href="<?=$this->theme->getUrl ('img/favicon.png')?>" >
-
-
+<link rel="shortcut icon"
+	href="<?=$this->theme->getUrl ('img/favicon.png')?>">
 <!-- Plugin CSS -->
 
 <link
@@ -66,18 +65,13 @@ AppAsset::register($this);
 	href="<?php echo $this->theme->getUrl('plugins/colorpicker/css/colorpicker.css')?>"
 	rel="stylesheet" type="text/css">
 <link
-	href="<?php echo $this->theme->getUrl('plugins/layerslider/css/layerslider.css')?>"
-	rel="stylesheet" type="text/css">
-<link
 	href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css"
 	rel="stylesheet" type="text/css">
 <link rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
 <!-- Theme CSS -->
-<link href="<?php echo $this->theme->getUrl('css/theme.min.css')?>"
-	rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/style.css')?>" rel="stylesheet" type="text/css">
 <link href="<?php echo $this->theme->getUrl('css/chrome.css')?>"
-
 	rel="stylesheet" type="text/chrome">
 <!-- chrome only css -->
 
@@ -100,84 +94,83 @@ AppAsset::register($this);
 	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
 <script type="text/javascript"
 	src="<?php echo $this->theme->getUrl('js/jquery-migrate-3.0.0.min.js')?>"></script>
-<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-<!--[if lt IE 9]>
-      <script type="text/javascript" src="js/html5shiv.js"></script>
-      <script type="text/javascript" src="js/respond.min.js"></script>     
-    <![endif]-->
-
 </head>
 
 <body id="login-page"
 	class="middle-layout no-nav-left no-nav-right  nav-top-fixed background-login     responsive remove-navbar front-layout   clearfix"
 	data-active="login-page " data-smooth-scrolling="1">     
 <?php $this->beginBody()?>
-<div class="vd_body">
+<div class="body">
 
 		<!-- Header Start -->
 		<header class="header-2" id="header">
-			<div class="vd_top-menu-wrapper vd_bg-white light-top-menu">
-				<div class="container">
-					<div class="vd_top-nav vd_nav-width  no-padd col-sm-4  ">
-						<div class="vd_panel-header">
-							<div class="logo">
-								<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span>
-
-								</a>
-							</div>
-							<!-- logo -->
-							<div class="vd_panel-menu visible-sm visible-xs">
-								<span class="menu visible-xs" data-action="submenu"> <i
-									class="fa fa-bars"></i>
-								</span>
-							</div>
-							<!-- vd_panel-menu -->
-						</div>
-						<!-- vd_panel-header -->
-
-					</div>
-					<div class="vd_container">
+			<div class="top-menu-wrapper bg-white light-top-menu">
+				<div class="container custom">
+					<div class="header-container">
 						<div class="row">
-							<div class="col-sm-12 col-xs-12">
-								<div class="vd_mega-menu-wrapper horizontal-menu">
-									<div class="vd_mega-menu">
-										<ul class="mega-ul nav custom-nav">
-											<li class=""><a href="<?= Url::home();?>" class="mega-link">
-													<span class="menu-text">Home</span>
-											</a></li>
-											<li class=""><a href="<?= Url::toRoute('/features');?>"
-												class="mega-link"> <span class="menu-text">Features</span></a></li>
-											<li class=""><a href="<?= Url::toRoute('/site/pricing');?>"
-												class="mega-link"> <span class="menu-text"> Pricing</span></a></li>
-											<li class=""><a href="<?= Url::toRoute('/blog');?>"
-												class="mega-link"> <span class="menu-text"> Blog</span></a></li>
-											<li class=""><a href="<?= Url::toRoute('/site/demo');?>"
-												class="mega-link"> <span class="menu-text"> Demo</span></a></li>
-											<li class=""><a href="<?= Url::toRoute('/contact-us');?>"
-												class="mega-link"> <span class="menu-text">Contact Us</span></a></li>
-											<li class=""><a
-												href="<?= Url::toRoute(Yii::$app->user->loginUrl);?>"
-												class="mega-link"> <span class="menu-text">Login</span>
-											</a></li>
-										</ul>
-										<!-- Head menu search form ends -->
+							<div class="top-nav nav-width  no-padd col-sm-4  ">
+								<div class="panel-header">
+									<div class="logo">
+										<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span>
+
+										</a>
 									</div>
 								</div>
+								<!-- panel-header -->
+
 							</div>
 
+							<div class="mega-menu-wrapper horizontal-menu">
+
+								<!--Navbar-->
+								<nav class="navbar navbar-light light-blue lighten-4">
+
+									<!-- Navbar brand -->
+
+									<!-- Collapse button -->
+									<button class="navbar-toggler toggler-example" type="button"
+										data-toggle="collapse" data-target="#navbarSupportedContent1"
+										aria-controls="navbarSupportedContent1" aria-expanded="false"
+										aria-label="Toggle navigation">
+										<i class="fa fa-bars fa-1x"></i>
+									</button>
+
+									<!-- Collapsible content -->
+									<div class="collapse navbar-collapse"
+										id="navbarSupportedContent1">
 
 
+										<div class="mega-menu id=navbarSupportedContent1">
+											<ul class="mega-ul nav custom-nav">
+												<li class=""><a href="<?= Url::home();?>" class="mega-link">
+														<span class="menu-text">Home</span>
+												</a></li>
+												<li class=""><a href="<?= Url::toRoute('/features');?>"
+													class="mega-link"> <span class="menu-text">Features</span></a></li>
+												<li class=""><a href="<?= Url::toRoute('/site/pricing');?>"
+													class="mega-link"> <span class="menu-text"> Pricing</span></a></li>
+												<li class=""><a href="<?= Url::toRoute('/blog');?>"
+													class="mega-link"> <span class="menu-text"> Blog</span></a></li>
+												<li class=""><a href="<?= Url::toRoute('/contact-us');?>"
+													class="mega-link"> <span class="menu-text">Contact Us</span></a></li>
+												<li class=""><a
+													href="<?= Url::toRoute(Yii::$app->user->loginUrl);?>"
+													class="mega-link"> <span class="menu-text login">Login</span>
+												</a></li>
+											</ul>
+											<!-- Head menu search form ends -->
+										</div>
+									</div>
+								</nav>
+							</div>
 						</div>
 					</div>
+					<!-- container -->
 				</div>
-				<!-- container -->
+				<!-- primary-menu-wrapper -->
 			</div>
-			<!-- vd_primary-menu-wrapper -->
-
 		</header>
 		<!-- Header Ends -->
-
-
 		<!-- body content start-->
 		<div class="main_wrapper">
                  <?= $content?>
@@ -185,229 +178,306 @@ AppAsset::register($this);
         </div>
 		<!--body wrapper end-->
 
-			<!-- Footer Start -->
+		<!-- Footer Start -->
 		<footer class="footer-2" id="footer">
 			<div class="container">
 				<div class="row">
 					<div class=" col-sm-4 single-footer-widget">
 						<div class="single-footer-widget">
-							<div class="logo">
+							<div class="logo pd-0">
 								<a href="/promis-one-1066/" class=""> ProMIS.<span>ONE</span>
-
 								</a>
 							</div>
-							
 							<div class="hk_footer">
-<?php
-    $about = Page::findActive()->andWhere([
-        'type_id' => Page::TYPE_ABOUT_US
-    ])->orderBy('id desc')->one();
-    
-    ?>
+								<?php
+								$about = Page::findActive()->andWhere([
+								    'type_id' => Page::TYPE_ABOUT_US
+								])
+								    ->orderBy('id desc')
+								    ->one();
+
+								?>	
                            
 							<p class="logo-para">
 								<?php
-                        if ($about != null)
-                            echo strip_tags(StringHelper::truncate($about->description, 330, '...'));?><a class="read-more" href="<?php
-        echo Url::toRoute([
-            '/site/about'
-        ])?>"> Read more..</a>
-							</p>
-</div>
+						        if ($about != null)
+						            echo strip_tags(StringHelper::truncate($about->description, 330, '...'));
+						        ?>
+        					<a class="read-more" href="<?php echo Url::toRoute([ '/site/about'])?>"> 	Read more..</a>
+								</p>
+							</div>
 						</div>
 					</div>
-								<div class="col-md-2">
-				<div class="hk_footer_widgets">
+					<div class="col-md-2">
+						<div class="hk_footer_widgets">
 							<div class="hk_widget_title headline ">
 								<h4>Quick Links</h4>
 							</div>
 							<div class="hk_footer">
 								<ul>
-									<li><a href="<?php
-        echo Url::toRoute([
-            '/site/terms'
-        ])?>"> > Terms of services</a></li>
-									<li><a href="<?php
-        echo Url::toRoute([
-            '/site/about'
-        ])?>"> > About Us</a></li>
-									<li><a href="<?php
-        echo Url::toRoute([
-            '/site/privacy'
-        ])?>"> > Privacy Policy</a></li>
+									<li><a href="<?php echo Url::toRoute(['/site/terms'])?>">
+									 <i class="fa fa-angle-right"></i> Terms of services</a></li>
+									<li><a href="<?php echo Url::toRoute(['/site/about'])?>"> <i class="fa fa-angle-right"></i> About Us</a></li>
+									<li><a href="<?php echo Url::toRoute(['/site/privacy'])?>"> 
+										<i class="fa fa-angle-right"></i> Privacy Policy</a></li>
 
 								</ul>
 							</div>
 						</div>
-							
-</div>
-						<div class="col-md-3">
+
+					</div>
+					<div class="col-md-3">
 						<div class="hk_footer_widgets">
 							<div class="hk_widget_title headline ">
 								<h4>Recent Blog</h4>
 							</div>
 							<div class="hk_footer_links hk_footer">
 								<ul>
-		<?php
-        $recent = \app\modules\blog\models\Post::findActive()->orderBy('id desc')
-            ->limit(3)
-            ->all();
-        
-        if ($recent) {
-            foreach ($recent as $blog) {
-                ?>
+										<?php
+								$recent = \app\modules\blog\models\Post::findActive()->orderBy('id desc')
+								    ->limit(3)
+								    ->all();
+
+								if ($recent) {
+								    foreach ($recent as $blog) {
+								        ?>
 								
 									<li><a href="<?php echo $blog->url;?>">
 											<div class="row">
 												<div class="col-md-3 pr0">
 													<div class="post-img-1">
 														<?php
-                
-                                        echo Html::img($blog->imageUrl, [
-                                            'class' => 'media-object',
-                                            'alt' => $blog->title
-                                        ]);
-                                        ?>
+
+												        echo Html::img($blog->imageUrl, [
+												            'class' => 'media-object',
+												            'alt' => $blog->title
+												        ]);
+												        ?>
 
 
 													</div>
 												</div>
+
 												<div class="col-md-9">
-													<p class="para-sub"><?=
-													Html::encode($blog->title); ?> 
-</p>
+													<p class="para-sub"><?=Html::encode($blog->title);?> 
+													</p>
 												</div>
 											</div>
 									</a></li>
+									
+									
 						<?php
-            }
-        }
-        ?>
+  						  }
+							}
+							?>
+
 
 								</ul>
 							</div>
 						</div>
-							
-						</div>
-						<div class="col-md-3">
-							<div class="widget">
-								<h4>Subscribe to our newsletter</h4>
-								<p class="para-subscribe">You can trust us. we only send offers,
-									not a single spam.</p>
-							</div>
-							<div class="d-flex relativediv">
-								<input class="form-control" name="EMAIL"
-									placeholder="Email address" type="email">
-								<button class="genric-btn btn">Subscribe</button>
-							</div>
-						</div>
-						</div>
-						
-								<div class="row">
-									<div class="col-12">
-										<!-- Social -->
-										
-										<!-- End Social -->
-										<!-- Copyright -->
-										
-											<div class="copyright text-center">
-											<ul class="social">
-											<li><a href="<?= Yii::$app->params['twitter']?>"><i class="fa fa-twitter"></i></a></li>
-											<li><a href="<?= Yii::$app->params['facebook']?>"><i class="fa fa-facebook"></i></a></li>
-											<li><a href="<?= Yii::$app->params['youtube']?>"><i class="fa fa-youtube"></i></a></li>
-										</ul>
-											</div>
-											<div class="row text-center">
-                                					<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
-                                							href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All Rights
-                                						Reserved. Powered By <a target="_blank"
-                                							href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
-                                					</p>
-                                			</div>										
-										<!--/ End Copyright -->
-									</div>
-								</div>
-							</div>
-						</div>
-						
 
+					</div>
+					<div class="col-md-3">
+						<div class="footer-menu">
+							<h4 class="text-white">Contact Info</h4>
+							<ul id="footer-list">
+								<li><a href="mailto:admin@EmployeePast.com"> <i
+										class="fa fa-map-marker"></i> jiWeb Technologies Pvt. Ltd.
+										C-127,Phase 8, Industrial Area, Sector 72 Mohali,Punjab
+								</a></li>
+								<li><a href="tel:+91-9569227788"> <i class="fa fa-phone"></i>
+										+91-9569227788
+								</a></li>
+							</ul>
+
+						</div>
+					</div>
 				</div>
+				<div class="row">
+					<div class="col-sm-12">
+						<!-- Social -->
+
+						<!-- End Social -->
+						<!-- Copyright -->
+
+						<div class="copyright text-center">
+							<ul class="social">
+								<li><a href="<?= Yii::$app->params['twitter']?>"><i
+										class="fa fa-twitter"></i></a></li>
+								<li><a href="<?= Yii::$app->params['facebook']?>"><i
+										class="fa fa-facebook"></i></a></li>
+								<li><a href="<?= Yii::$app->params['youtube']?>"><i
+										class="fa fa-youtube"></i></a></li>
+							</ul>
+						</div>
+						<div class="row text-center">
+							<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
+									href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All
+								Rights Reserved. Powered By <a target="_blank"
+									href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
+							</p>
+						</div>
+						<!--/ End Copyright -->
+					</div>
+				</div>
+
 			</div>
-
-
-
-				
 		</footer>
 		<!-- Footer END -->
 
-	</div>
-	<!-- .vc_body END  -->
-	<a id="back-top" href="#" data-action="backtop"
-		class="vd_back-top visible"> <i class="fa  fa-angle-up"> </i>
-	</a>
 
-
-	<!--
-<a class="back-top" href="#" id="back-top"> <i class="icon-chevron-up icon-white"> </i> </a> -->
-
+		<!-- .vc_body END  -->
+		<a id="back-top" href="#" data-action="backtop"	class="back-top visible"> <i class="fa fa-angle-up"> </i>
+		</a>
+	
 	<!-- Javascript =============================================== -->
+ 
+		<script type="text/javascript"
+			src='<?php echo $this->theme->getUrl('plugins/jquery-ui/jquery-ui.custom.min.js')?>'></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js')?>"></script>
 
-	<script type="text/javascript"
-		src='<?php echo $this->theme->getUrl('plugins/jquery-ui/jquery-ui.custom.min.js')?>'></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('js/caroufredsel.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('js/plugins.js')?>"></script>
 
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('js/caroufredsel.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('js/plugins.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/breakpoints/breakpoints.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/dataTables/jquery.dataTables.min.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/js/jquery.prettyPhoto.js')?>"></script>
 
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/breakpoints/breakpoints.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/dataTables/jquery.dataTables.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/js/jquery.prettyPhoto.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/tagsInput/jquery.tagsinput.min.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/bootstrap-switch/bootstrap-switch.min.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/blockUI/jquery.blockUI.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/pnotify/js/jquery.pnotify.min.js')?>"></script>
 
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/tagsInput/jquery.tagsinput.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/bootstrap-switch/bootstrap-switch.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/blockUI/jquery.blockUI.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/pnotify/js/jquery.pnotify.min.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('js/theme.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
 
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('js/theme.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
+		<!-- Specific Page Scripts Put Here -->
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/stellar/jquery.stellar.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/waypoints/waypoints.min.js')?>"></script>
+		<script type="text/javascript"
+			src="<?php echo $this->theme->getUrl('plugins/jquery-easing/jquery.easing.1.3.js')?>"></script>
 
-	<!-- Specific Page Scripts Put Here -->
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/stellar/jquery.stellar.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/waypoints/waypoints.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('plugins/jquery-easing/jquery.easing.1.3.js')?>"></script>
+		<script
+			src="<?php echo $this->theme->getUrl('plugins/layerslider/js/greensock.js')?>"
+			type="text/javascript"></script>
+		
 
-	<script
-		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/greensock.js')?>"
-		type="text/javascript"></script>
-	<!-- LayerSlider script files -->
-	<script
-		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.transitions.js')?>"
-		type="text/javascript"></script>
-	<script
-		src="<?php echo $this->theme->getUrl('plugins/layerslider/js/layerslider.kreaturamedia.jquery.js')?>"
-		type="text/javascript"></script>
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"
+			type="text/javascript"></script>
 
-	<script
-		src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"
-		type="text/javascript"></script>
-	<script type="text/javascript">
+<script type="text/javascript">
+	$(document).ready(function() {
+  
+  var $slider = $(".slider"),
+      $slideBGs = $(".slide__bg"),
+      diff = 0,
+      curSlide = 0,
+      numOfSlides = $(".slide").length-1,
+      animating = false,
+      animTime = 500,
+      autoSlideTimeout,
+      autoSlideDelay = 6000,
+      $pagination = $(".slider-pagi");
+  
+  function createBullets() {
+    for (var i = 0; i < numOfSlides+1; i++) {
+      var $li = $("<li class='slider-pagi__elem'></li>");
+      $li.addClass("slider-pagi__elem-"+i).data("page", i);
+      if (!i) $li.addClass("active");
+      $pagination.append($li);
+    }
+  };
+  
+  createBullets();
+  
+  function manageControls() {
+    $(".slider-control").removeClass("inactive");
+    if (!curSlide) $(".slider-control.left").addClass("inactive");
+    if (curSlide === numOfSlides) $(".slider-control.right").addClass("inactive");
+  };
+  
+  function autoSlide() {
+    autoSlideTimeout = setTimeout(function() {
+      curSlide++;
+      if (curSlide > numOfSlides) curSlide = 0;
+      changeSlides();
+    }, autoSlideDelay);
+  };
+  
+  autoSlide();
+  
+  function changeSlides(instant) {
+    if (!instant) {
+      animating = true;
+      manageControls();
+      $slider.addClass("animating");
+      $slider.css("top");
+      $(".slide").removeClass("active");
+      $(".slide-"+curSlide).addClass("active");
+      setTimeout(function() {
+        $slider.removeClass("animating");
+        animating = false;
+      }, animTime);
+    }
+    window.clearTimeout(autoSlideTimeout);
+    $(".slider-pagi__elem").removeClass("active");
+    $(".slider-pagi__elem-"+curSlide).addClass("active");
+    $slider.css("transform", "translate3d("+ -curSlide*100 +"%,0,0)");
+    $slideBGs.css("transform", "translate3d("+ curSlide*50 +"%,0,0)");
+    diff = 0;
+    autoSlide();
+  }
+
+  function navigateLeft() {
+    if (animating) return;
+    if (curSlide > 0) curSlide--;
+    changeSlides();
+  }
+
+  function navigateRight() {
+    if (animating) return;
+    if (curSlide < numOfSlides) curSlide++;
+    changeSlides();
+  }
+
+  
+  $(document).on("click", ".slider-control", function() {
+    if ($(this).hasClass("left")) {
+      navigateLeft();
+    } else {
+      navigateRight();
+    }
+  });
+  
+  $(document).on("click", ".slider-pagi__elem", function() {
+    curSlide = $(this).data("page");
+    changeSlides();
+  });
+  
+});
+</script>
+
+
+
+
+		<script type="text/javascript">
 $(document).ready(function() {
 
 	$('a.btn-gallery').on('click', function(event) {
@@ -427,7 +497,7 @@ $(document).ready(function() {
 });
 </script>
 
-	<script type="text/javascript">
+		<script type="text/javascript">
 $(document).ready(function() {
 	
 	"use strict";
@@ -474,81 +544,6 @@ $(document).ready(function() {
 	});	
 	
 	
-	   $(".vd_testimonial .vd_carousel").carouFredSel({
-			prev:{
-				button : function()
-				{
-					return $(this).parent().parent().children('.vd_carousel-control').children('a:first-child')
-				}
-			},
-			next:{
-				button : function()
-				{
-					return $(this).parent().parent().children('.vd_carousel-control').children('a:last-child')
-				}
-			},		
-			scroll: {
-				fx: "crossfade",
-				onBefore: function(){
-						var target = "#front-1-clients";
-						$(target).css("transition","all .5s ease-in-out 0s");				
-					if ($(target).hasClass("vd_bg-soft-yellow")){						
-						$(target).removeClass("vd_bg-soft-yellow");
-						$(target).addClass("vd_bg-soft-red");		
-					} else
-					if ($(target).hasClass("vd_bg-soft-red")){						
-						$(target).removeClass("vd_bg-soft-red");
-						$(target).addClass("vd_bg-soft-blue");		
-					} else
-					if ($(target).hasClass("vd_bg-soft-blue")){						
-						$(target).removeClass("vd_bg-soft-blue");
-						$(target).addClass("vd_bg-soft-green");		
-					} else
-					if ($(target).hasClass("vd_bg-soft-green")){						
-						$(target).removeClass("vd_bg-soft-green");
-						$(target).addClass("vd_bg-soft-yellow");		
-					} 					
-				}
-			},
-			width: "auto",
-			height: "responsive",
-			responsive: true
-			
-		});
-		
-	    var slide = $('.slide-waypoint');		
-		slide.waypoint(function(direction) {
-
-			var dataslide = $(this).attr('data-waypoint');
-
-		},{offset:0});		
-		
-
-
-		$(".feature-item, .vd_gallery .gallery-item").css("opacity",0);	
-		
-		
-		$("#front-1-services").waypoint(function () {	
-			$(".feature-1").delay().queue(function () {
-				$('.feature-1').addClass("animated fadeInRightBig");				
-			});	
-			$(".feature-3").delay(200).queue(function () {
-				$('.feature-3').addClass("animated fadeInRightBig");				
-			});	
-			$(".feature-5").delay(400).queue(function () {
-				$('.feature-5').addClass("animated fadeInRightBig");				
-			});	
-			$(".feature-2").delay(600).queue(function () {
-				$('.feature-2').addClass("animated fadeInRightBig");				
-			});	
-			$(".feature-4").delay(800).queue(function () {
-				$('.feature-4').addClass("animated fadeInRightBig");				
-			});	
-			$(".feature-6").delay(1000).queue(function () {
-				$('.feature-6').addClass("animated fadeInRightBig");				
-			});																			
-		
-		}, 	{ offset: 600	});
 			
 		function goToByScroll(dataslide) {
 			if (dataslide=="home"){
@@ -560,28 +555,12 @@ $(document).ready(function() {
 			}
 		}	
 
-		
-		$('.vd_top-menu-wrapper .horizontal-menu .nav > li >  a[data-waypoint]').click(function (e) {		
-			e.preventDefault();
-			
-			var dataslide = $(this).attr('data-waypoint');
-			goToByScroll(dataslide);		
-		});		
-		
-		jQuery("#layerslider").layerSlider({
-			responsive: false,
-			responsiveUnder: 1280,
-			layersContainer: 1280,
-			skin: 'noskin',
-			hoverPrevNext: false,
-			skinsPath: 'plugins/layerslider/skins/'
-		});		
 });
 
 
 </script>
 
-
+	</div>
 <?php $this->endBody()?>
 </body>
 <?php $this->endPage()?>

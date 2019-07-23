@@ -17,17 +17,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 <div class="wrapper">
 	<div class="panel">
 <?=  \app\components\PageHeader::widget(); ?>
-		<div class="panel-body">
-<?php
-echo TDashBox::widget([
-    'items' => 
-            $type
-    
-]);
-?>
-
-
-  </div>
 			
 		</div>
 		<div class="panel panel-margin">

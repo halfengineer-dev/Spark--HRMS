@@ -60,7 +60,7 @@ class AgreementController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isManager();
+                        return User::hasRole('Manager');
                         }
                     ],
                     [

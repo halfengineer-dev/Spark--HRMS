@@ -8,7 +8,7 @@ use app\base\TPageHeader;
 /* @var $model app\models\UserStatus */
 
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', ''), 'url' => ['/']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Statuses'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Status'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
@@ -17,13 +17,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 		<div
 			class="user-status-create">
-	<?=  TPageHeader::widget(); ?>
+	<?=  TPageHeader::widget(['title' => "User Status"]); ?>
 </div>
 
 	</div>
 
 	<div class="content-section clearfix panel">
-
 		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
 </div>
 

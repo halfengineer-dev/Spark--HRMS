@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 				<div
 					class="project-status-index">
 
-<?=  \app\components\PageHeader::widget(); ?>
+<?=  \app\components\PageHeader::widget(["title"=> "Project Status"]); ?>
 
 
   </div>

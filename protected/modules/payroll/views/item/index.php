@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use yii\grid\GridView;
 
@@ -7,22 +6,32 @@ use yii\grid\GridView;
 /* @var $searchModel app\modules\payroll\models\search\Item */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Payrolls'), 'url' => ['/payroll']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Items'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Payrolls'),
+    'url' => [
+        '/payroll'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Items'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ?>
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-			
-				<div
-					class="item-index">
+
+			<div class="item-index">
 
 <?=  \app\components\PageHeader::widget(); ?>
 
 
   </div>
-			
+
 		</div>
 		<div class="panel panel-margin">
 			<div class="panel-body">

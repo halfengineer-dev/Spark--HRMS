@@ -43,7 +43,7 @@ class Client extends \app\components\TActiveRecord
     {
         $name = $this->name;
         if (! empty($this->name)) {
-            $name .= '[' . $this->company_name . ']';
+            $name .= '[' . $this->company . ']';
         }
         return (string) $name;
     }

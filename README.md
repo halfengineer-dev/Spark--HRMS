@@ -45,7 +45,18 @@ If you are using Yii 2 base as part of your project there are some important poi
 
 ### To Run TestCase
 
-> Run this command     ./vendor/bin/codecept run -g guest -v
+> 1st - copy .gitlab-ci.yml and paste in root
+
+> 2nd - upadte composer.json with
+	
+	"require-dev" : {
+	...
+	"phpunit/phpunit": "6.*"
+	
+	}
+	
+> 3rd - Run this command     ./vendor/bin/codecept run -g guest -v
+
 
 
 

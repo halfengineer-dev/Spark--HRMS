@@ -14,7 +14,7 @@ use app\models\User;
 
     <?php
     $form = TActiveForm::begin([
-         //'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'request-form'
     ]);
 
@@ -27,14 +27,21 @@ use app\models\User;
 
 <div class="col-md-6">
 
-	     <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+	     <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => true]) ?>
 	     
 	     
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		
 
 
-		 <?php echo  $form->field($model, 'description')->textarea(['rows' => 6]);  ?>
+		 <?php
+echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+    'options' => [
+        'rows' => 6
+    ],
+    'preset' => 'basic'
+]);
+?>
 	 		
 
 
@@ -44,25 +51,14 @@ use app\models\User;
 
 		 <?php echo  $form->field($model, 'build_access')->textarea(['rows' => 6]); ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '']) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'test_plan_id')->dropDownList($model->getTestPlanOptions(), ['prompt' => '']) ?>
-	 		
-
-
-		
-	 		
-
-
-		
 	 		
 
 	</div>
 	<div class="col-md-6">
+	
+	 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '']) ?>
+	
+	 <?php echo $form->field($model, 'test_plan_id')->dropDownList($model->getTestPlanOptions(), ['prompt' => '']) ?>
 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
@@ -121,8 +117,7 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 
 
 	<div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'request-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

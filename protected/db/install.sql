@@ -28,7 +28,12 @@ CREATE TABLE IF NOT EXISTS `tbl_email_queue` (
   `model_type` varchar(128) COLLATE utf8_unicode_ci DEFAULT NULL,
   `email_account_id` int(11) DEFAULT NULL,
   `message_id` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX(`from_email`),
+  INDEX(`to_email`),
+  INDEX(`state_id`),
+  INDEX(`model_type`),
+  INDEX(`model_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -46,6 +51,10 @@ CREATE TABLE IF NOT EXISTS `tbl_feed` (
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`model_type`),
+  INDEX(`model_id`),
+  INDEX(`state_id`),
+  INDEX(`created_on`),
   KEY `fk_feed_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_feed_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -66,7 +75,12 @@ CREATE TABLE IF NOT EXISTS `tbl_file` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX(`name`),
+  INDEX(`model_type`),
+  INDEX(`model_id`),
+  INDEX(`project_id`),
+  INDEX(`created_on`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -82,7 +96,9 @@ CREATE TABLE IF NOT EXISTS `tbl_log` (
   `link` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX(`error`),
+  INDEX(`created_on`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -99,7 +115,9 @@ CREATE TABLE IF NOT EXISTS `tbl_login_history` (
   `type_id` int(11) NOT NULL,
   `code` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `created_on` datetime NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX(`user_id`),
+  INDEX(`user_ip`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -117,6 +135,11 @@ CREATE TABLE IF NOT EXISTS `tbl_notice` (
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`title`),
+  INDEX(`model_type`),
+  INDEX(`model_id`),
+  INDEX(`state_id`),
+  INDEX(`created_on`),
   KEY `fk_notice_created_by` (`created_by_id`),
   CONSTRAINT `fk_notice_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -134,6 +157,9 @@ CREATE TABLE IF NOT EXISTS `tbl_page` (
   `updated_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`title`),
+  INDEX(`state_id`),
+  INDEX(`created_on`),
   KEY `fk_page_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_page_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -154,6 +180,10 @@ CREATE TABLE IF NOT EXISTS `tbl_calendar` (
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`event`),
+  INDEX(`model_type`),
+  INDEX(`model_id`),
+  INDEX(`state_id`),
   KEY `fk_calendar_created_by_id` (`created_by_id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
@@ -169,7 +199,9 @@ CREATE TABLE IF NOT EXISTS `tbl_setting` (
   `type_id` varchar(255) NOT NULL DEFAULT '0',
   `state_id` int(11) DEFAULT '0',
   `created_by_id` int(11) NOT NULL,
-   PRIMARY KEY (`id`)
+   PRIMARY KEY (`id`),
+   INDEX(`key`),
+   INDEX(`title`)
  ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -207,7 +239,12 @@ CREATE TABLE IF NOT EXISTS `tbl_user` (
   `created_on` datetime NOT NULL,
   `updated_on` datetime DEFAULT NULL,
   `created_by_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX(`full_name`),
+  INDEX(`email`),
+  INDEX(`role_id`),
+  INDEX(`state_id`),
+  INDEX(`created_on`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
@@ -223,6 +260,9 @@ CREATE TABLE IF NOT EXISTS `tbl_department` (
   `manager_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`title`),
+  INDEX(`email`),
+  INDEX(`manager_id`),
   KEY `fk_department_manager_id` (`manager_id`),
   CONSTRAINT `fk_department_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -237,7 +277,9 @@ CREATE TABLE IF NOT EXISTS `tbl_user_role` (
   `rank_id` int(11) DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '1',
   `created_on` datetime DEFAULT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  INDEX(`rank_id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
@@ -253,6 +295,11 @@ CREATE TABLE IF NOT EXISTS `tbl_favorite` (
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`project_id`),
+  INDEX(`model_type`),
+  INDEX(`model_id`),
+  INDEX(`state_id`),
+  INDEX(`created_by_id`),
   KEY `fk_favorite_create_user` (`created_by_id`),
   CONSTRAINT `fk_favorite_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
@@ -276,6 +323,8 @@ CREATE TABLE IF NOT EXISTS `tbl_user_status` (
   `created_by_id` int(11) NOT NULL,
     PRIMARY KEY (`id`),
   INDEX(`date`),
+  INDEX(`state_id`),
+  INDEX(`created_by_id`),
   KEY `fk_user_status_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_user_status_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;

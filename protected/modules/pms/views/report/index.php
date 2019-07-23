@@ -146,7 +146,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     return $data->getReleaseCount();
                 }
             ],
-            User::isManager() ? [
+            User::hasRole('Manager') ? [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
             ] : [

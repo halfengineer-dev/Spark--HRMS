@@ -37,7 +37,7 @@ echo \app\components\TDetailView::widget([
         ],
         'attributes' => [
             'id',
-           // 'day:date',
+            'day:date',
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
@@ -52,8 +52,8 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
             ], */
-            'in_time:time',
-            'out_time:time',
+//             'in_time:time',
+//             'out_time:time',
             'total_working_hours',
             'is_verified:boolean',
             'created_on:datetime',

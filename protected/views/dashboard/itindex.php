@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 use app\base\TBaseDashBox;
 use app\components\notice\Notices;
 use app\models\Feed;
@@ -11,11 +17,8 @@ use app\modules\attendance\models\LeaveRequest;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Task;
 use app\modules\workflow\widgets\Workflow;
-use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\Tabs;
-use yii\widgets\ListView;
-use yii\widgets\Pjax;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -33,7 +36,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/task/index'
             ]),
-            
+
             'data' => Task::getMy()->count(),
             'header' => "Pending Tasks"
         ],
@@ -41,7 +44,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/asset/device/index'
             ]),
-            
+
             'data' => Device::findActive()->count(),
             'header' => "Assets"
         ],
@@ -49,7 +52,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/helpdesk/ticket'
             ]),
-            
+
             'data' => Ticket::getOpenTickets()->count(),
             'header' => "Tickets"
         ],
@@ -57,7 +60,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/attendance/leave-request'
             ]),
-            
+
             'data' => LeaveRequest::getPendingRequests()->count(),
             'header' => "Leave Requests"
         ]
@@ -80,21 +83,21 @@ echo TBaseDashBox::widget([
 	<div class="clearfix"></div>
 
 	<div class="panel">
-			<div class="goal-index panel-heading">
-				<header><?php echo "Developer panel"?></header>
-			</div>
+		<div class="goal-index panel-heading">
+			<header><?php echo "Developer panel"?></header>
+		</div>
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
-    $searchModel = new \app\modules\helpdesk\models\search\Ticket();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-    
-    $searchModelAsset = new \app\modules\asset\models\search\Device();
-    $dataProviderAsset = $searchModelAsset->search(Yii::$app->request->queryParams, true);
-    
-    // $dataProvider->pagination = false;
+
     echo Tabs::widget([
         'items' => [
+            [
+                'label' => 'Recent Activities',
+                'content' => $this->render('feeds.php', [
+                    'dataProvider' => Feed::getRecentFeeds()
+                ])
+            ],
             [
                 'label' => 'Tickets',
                 'content' => $this->render('@app/modules/helpdesk/views/ticket/_grid.php', [
@@ -106,14 +109,8 @@ echo TBaseDashBox::widget([
                 'label' => 'Assets',
                 'content' => $this->render('@app/modules/asset/views/device/_grid.php', [
                     'dataProvider' => $dataProviderAsset,
-                    'searchModel' => $searchModelAsset,
+                    'searchModel' => $searchModelAsset
                 ])
-            ],
-            [
-            'label' => 'Recent Activities',
-            'content' => $this->render('feeds.php', [
-            'dataProvider' => Feed::getRecentFeeds( ),
-            ])
             ]
         ]
     ]);

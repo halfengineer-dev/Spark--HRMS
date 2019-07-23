@@ -7,7 +7,7 @@ use app\models\Page;
  * $this->params ['breadcrumbs'] [] = $this->title;
  */
 ?>
-<section class="vd_section vd_banner  clearfix slide-waypoint">
+<section class="inner-section background-banner  clearfix slide-waypoint">
 	<div id="heading">
 		<div class="container">
 			<div class="row">

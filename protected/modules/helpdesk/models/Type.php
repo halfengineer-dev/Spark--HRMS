@@ -146,6 +146,12 @@ class Type extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'type_id',
+                ],
+                'safe'
+            ],
+            [
+                [
                     'title'
                 ],
                 'string',
@@ -179,13 +185,13 @@ class Type extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            [
+          /*   [
                 [
                     'type_id'
                 ],
                 'in',
                 'range' => array_keys(self::getTypeOptions())
-            ],
+            ], */
             [
                 [
                     'state_id'

@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 
 /**
  * This is the model class for table "tbl_attendance_leave_request".
@@ -24,6 +30,8 @@ namespace app\modules\attendance\models;
 use app\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\db\Expression;
+use app\models\EmailQueue;
 
 class LeaveRequest extends \app\components\TActiveRecord
 {
@@ -155,10 +163,16 @@ class LeaveRequest extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'start_date',
+                  //  'start_date',
                     'description'
                 ],
                 'string'
+            ],
+            [
+                [
+                    'start_date'
+                ],
+                'validateLeave'
             ],
             [
                 [
@@ -170,7 +184,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             [
                 [
                     'is_halfday',
-                    'is_shortleave',
+                    //'is_shortleave',
                     'type_id',
                     'state_id',
                     'created_by_id'
@@ -210,6 +224,18 @@ class LeaveRequest extends \app\components\TActiveRecord
             ]
         ];
     }
+    
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        
+        $scenarios['update'] = [
+            'start_date'
+        ];
+      
+        return $scenarios;
+    }
+    
 
     /**
      *
@@ -449,6 +475,46 @@ class LeaveRequest extends \app\components\TActiveRecord
         
         return true;
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        $to = \Yii::$app->params['leaveRequestEmail'];
+        $from = $this->createdBy->email;
+        $view = "@app/modules/attendance/template/leave-request-reply.php";
+        switch ($this->state_id) {
+            case self::STATE_PENDING:
+                $view = "@app/modules/attendance/template/leave-request.php";
+                $subject = "Leave Requested : " . $this->start_date;
+                break;
+            case self::STATE_APPROVED:
+                {
+                    $to = $this->createdBy->email;
+                    $from =  \Yii::$app->params['leaveRequestEmail'];
+                    $subject = "Leave Approved: " . $this->start_date;
+                }
+                break;
+                
+            case self::STATE_REJECTED:
+                {
+                    if ($this->createdBy->isActive())
+                        $from = $this->createdBy->email;
+                        else
+                            $from = null;
+                            $subject = "Leave Rejected : " . $this->start_date;
+                }
+                break;
+            case self::STATE_CANCELLED:
+                {
+                    $subject = "Leave Cancelled : " . $this->start_date;
+                }
+                break;
+        }
+        
+        if ($to != null && $from != null)
+            $this->sendMail($to, $from, $subject, $view);
+            return parent::afterSave($insert, $changedAttributes);
+    }
+    
 
     public function asJson($with_relations = false)
     {
@@ -531,16 +597,15 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function isOnLeave($user_id, $date)
     {
         $leave = LeaveRequest::find()->where([
-            'state_id' => LeaveRequest::STATE_APPROVED
-        ])
-            ->andWhere([
-            'start_date' => $date,
+            'state_id' => LeaveRequest::STATE_APPROVED,
             'created_by_id' => $user_id
-        ])
-            ->one();
-
-        if ($leave != null) {
-            return $leave;
+        ]);
+        $expression = new Expression('CONCAT(",", `start_date`, ",") REGEXP "(' . $date . ')" ');
+        $leave->andWhere($expression);
+        $result = $leave->one();
+        
+        if ($result != null) {
+            return $result;
         }
         return null;
     }
@@ -548,13 +613,120 @@ class LeaveRequest extends \app\components\TActiveRecord
     public static function getPendingRequests()
     {
         $leave = new LeaveRequest();
-        $leave = LeaveRequest::find()->where(['state_id' => LeaveRequest::STATE_PENDING]);
-        if(!User::isAdmin() && !User::isManager()){
+        $leave = LeaveRequest::findActive(LeaveRequest::STATE_PENDING);
+        if(!User::isAdmin() && !User::hasRole('Manager')){
         $leave->andWhere([
             'created_by_id'=>\Yii::$app->user->id,
         ]);
         }
-        return $leave;
-        
+        return $leave;     
     }
+    public static function getFutureLeaves($past=false)
+    {
+        $future_ids = [];
+        
+        $leaves = self::find()->andWhere([
+            'state_id' => self::STATE_PENDING
+        ]);
+        if($past){
+            $leaves->andWhere([
+                '<',
+                'start_date',
+                date('Y-m-d')
+            ]);
+        }else{
+            $leaves->andWhere([
+                '>=',
+                'start_date',
+                date('Y-m-d')
+            ]);
+        }
+      
+        if(!User::isAdmin()  && !(\Yii::$app->user->identity->department->title=="HR"))
+            $leaves->andWhere([ 'created_by_id' => \Yii::$app->user->id]);
+        if(!empty($leaves)){
+            foreach ($leaves->each() as $leave) {
+                $future_ids[] = $leave->id;
+            }
+        }
+        return $future_ids;
+    }
+    public static function getMy()
+    {
+        $total_leave_ids =[];
+        $past_leave_ids = self::getFutureLeaves(true);
+        $future_leave_ids = self::getFutureLeaves();
+        $total_leave_ids = array_merge($past_leave_ids, $future_leave_ids);
+        $query = LeaveRequest::find()->andWhere([
+            'in',
+            'id',
+            $total_leave_ids
+        ]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
+    
+    public function validateLeave($attribute, $params)
+    {
+        $valid = true;
+        $new_date = $this->start_date;
+        $dates = explode(",", $new_date);
+        $count = count($dates);
+        $past_leaves_dates = [];
+        foreach ($dates as $key => $value) {
+            $leave = self::find()->where([
+                'created_by_id' => \Yii::$app->user->id
+            ])->andWhere([
+                '!=',
+                'state_id',
+                self::STATE_CANCELLED
+            ]);
+            
+            if($this->scenario == 'update'){
+                $leave->andWhere([
+                    '!=',
+                    'id',
+                    $this->id
+                ]);
+            }
+            
+            $expression = new Expression('CONCAT(",", `start_date`, ",") REGEXP "(' . $value . ')" ');
+            $leave->andWhere($expression);
+            $past_leaves_dates = $leave->all();
+          
+            if ($past_leaves_dates != null) {
+                
+                $this->addError($attribute, $this->getAttributeLabel( $value . " already applied"));
+                $valid = false;
+            }
+            if($count > 1){
+                if($this->is_halfday == 1 || $this->is_shortleave == 1){
+                    $this->addError($attribute, $this->getAttributeLabel(" Please apply separately for separate days in case of halfday."));
+                    $valid = false;
+                }
+            }
+    }
+    return $valid;
+    }
+    
+    public function sendMail($to, $from, $subject, $view)
+    {
+        $message = \yii::$app->view->renderFile($view, [
+            'model' => $this
+        ]);
+        EmailQueue::add([
+            'from' => $from,
+            'to' => $to,
+            'subject' => $subject,
+            'html' => $message
+        ], true);
+    }
+    
 }

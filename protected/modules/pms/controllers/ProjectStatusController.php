@@ -59,7 +59,7 @@ class ProjectStatusController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isManager();
+                            return User::hasRole('Manager');
                         }
                     ],
                     [
@@ -120,7 +120,9 @@ class ProjectStatusController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
-
+        if( !User::isAdmin() && ! ($model->created_by_id == Yii::$app->user->id))
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -190,8 +192,29 @@ class ProjectStatusController extends TController
             } else {
                 $model->work_time = $minute;
             }
-            $model->save();
-            return $this->redirect($model->getUrl());
+        
+            if ($model->project->is_archived == Project::IS_ARCHIVED || $model->project->state_id == Project::STATE_HOLD) {
+                $model->addError('project_id', "Project is in " . $model->project->getState() . " State");
+            }
+            if(! $model->hasErrors()){
+                $today_status = ProjectStatus::find()->where([
+                    'date' => $model->date,
+                    'project_id' => $model->project_id,
+                    'created_by_id' => Yii::$app->user->id
+                ])->one();
+                if ($today_status != null) {
+                    $today_status->work_done = $post['ProjectStatus']['work_done'];
+                    $today_status->work_pending = $post['ProjectStatus']['work_pending'];
+                    
+                    return $this->redirect([
+                        'update',
+                        'id' => $today_status->id
+                    ]);
+                }
+                $model->save();
+                return $this->redirect($model->getUrl());
+            }
+            
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -339,8 +362,7 @@ class ProjectStatusController extends TController
      */
     protected function findModel($id, $accessCheck = true)
     {
-        if (($model = ProjectStatus::findOne($id)) !== null) {            
-           
+        if (($model = ProjectStatus::findOne($id)) !== null) {   
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
@@ -432,7 +454,7 @@ class ProjectStatusController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',

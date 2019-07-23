@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -27,6 +33,9 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use app\modules\pms\models\Timer;
+use app\modules\attendance\models\Record;
+use app\modules\attendance\models\LeaveRequest;
+use yii\data\ActiveDataProvider;
 
 class UserStatus extends \app\components\TActiveRecord
 {
@@ -139,8 +148,7 @@ class UserStatus extends \app\components\TActiveRecord
             [
                 [
                     'date',
-                    'created_on',
-                    'final_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -158,7 +166,7 @@ class UserStatus extends \app\components\TActiveRecord
 
                     'state_id',
                     'type_id',
-                    'created_by_id'
+                   // 'created_by_id'
                 ],
                 'integer'
             ],
@@ -263,6 +271,34 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        
+        if ($old_state != $this->state_id) {
+            
+            switch ($this->state_id) {
+                case self::STATE_APPROVED:
+                    if($this->created_by_id == Yii::$app->user->id)
+                        return false;
+                        if (! Yii::$app->user->identity->hasRole('Manager') && !User::isAdmin())
+                            return false;
+                            if($this->createdBy->role->rank_id > Yii::$app->user->identity->hasRank("100")){
+                                return false;
+                            }
+                             break;
+                case self::STATE_DRAFT:
+                    return false;
+                case self::STATE_SUBMITTED:
+                    break;
+            }
+        }
+        
+        if ($this->isNewRecord) {
+            if ($this->work_time >= 28800) {
+                $this->state_id = UserStatus::STATE_APPROVED;
+            } else {
+                $this->state_id = UserStatus::STATE_REJECTED;
+            }
+        }
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -373,106 +409,194 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function validateExtraWork($attribute)
     {
-        // TODO:start here
-        $max_time = strtotime("08:30:00") - strtotime("TODAY");
+        $valid=true;
+        $max_time = 30600;
         $work_time = $this->work_time;
+        if (strstr($this->work_time, ':')) {
+            $work_time = $this->getMinutes($this->work_time);
+        }
+        $query = LeaveRequest::find()->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id'=> LeaveRequest::STATE_APPROVED,
+            'start_date' => date('Y-m-d')
+        ])->andWhere([
+            '!=',
+            'is_halfday',
+             '0'
+        ]); 
 
-        /*
-         * if ($this->extra_time != null) {
-         * $this->addError('extra_time', 'You have already completed your working hours. So, you cannot add extra time.');
-         * }
-         */
-
-        if ($this->extra_work != null) {
-            $this->addError('extra_work', 'You have already completed your working hours. So, you cannot add extra work.');
-        } else {
-
-            /*
-             * if ($this->final_time == 0) {
-             * $this->addError('final_time', 'Working hours ( Work Time + Extra Time ) should not be 0:00');
-             * }
-             */
-
-            if ($this->final_time > $max_time) {
-                $this->addError('final_time', ('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
+        $on_leave = $query->one();
+        if (! empty($on_leave))
+            $max_time = 19800;
+            if ($work_time >= $max_time) {  
+                if ($this->extra_work != null) {
+                    $this->addError('extra_work', 'You have already completed your working hours. So, you cannot add extra work.');
+                    $valid=false;
+                }
             } else {
-
-                if (($this->extra_time != null && $this->extra_time != 0) && $this->extra_work == null) {
-                    $this->addError('extra_work', 'Please mention extra work done for ' . $this->getMinutes($this->extra_time));
+        
+                if ($this->final_time == 0) {
+                    $this->addError('final_time', 'Working hours ( Work Time + Extra Time ) should not be 0:00');
+                    $valid=false;
                 }
 
-                if (($this->extra_time == null || $this->extra_time == 0) && $this->extra_work != null) {
-                    $this->addError('extra_time', 'Extra time cannot be 0:00 for extra work done');
+                if ($this->final_time > $max_time) {               
+                    $this->addError('final_time', $this->getAttributeLabel('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
+                    $valid=false;       
+                } else {
+                    
+                    if (($this->extra_time != null && $this->extra_time != 0) && ($this->extra_work == null ||  empty($this->extra_work)) ) {
+                        $this->addError('extra_work', 'Please mention extra work done for extra time');
+                        $valid=false;
+                    }     
+                    if (($this->extra_time == null || $this->extra_time == 0) && ($this->extra_work != null || empty($this->extra_work ))) {
+                        $this->addError('extra_time', 'Extra time cannot be 0:00 for extra work done');
+                        $valid=false;
+                    }
+                  
                 }
             }
-        }
-    }
 
+        return $valid;
+    }
+    
     public function getTasks()
     {
         $tasks = [];
+        $html = '';
         $ids = [];
-        $projects = Project::find()->andWhere([
-            'client_id' => '1'
-        ]);
-        $projects->andWhere([
+        $projects= Project::find()->where([
             'in',
             'state_id',
-            Project::STATE_DEV,
-            Project::STATE_MAINTANCE
+            [
+                Project::STATE_DEV,
+                Project::STATE_MAINTANCE
+            ]
         ]);
-       
-        if ($projects->count() > 0 ) {
+        if(!empty($projects)){
             foreach ($projects->each() as $project) {
                 $ids[] = $project->id;
             }
         }
-      
-        $query = Task::find();
-        $query->andWhere([
+        $task = Task::find()->where([
             'assign_to_id' => $this->created_by_id
-        ]);
-        $query->andWhere([
+        ])->andWhere([
             'in',
             'project_id',
             $ids
-        ]);
-        $query->andWhere([
+        ])->andWhere([
             'in',
             'state_id',
-            Task::STATE_ASSIGNED,
-            Task::STATE_INPROGRESS
-        ]);
-   
-        $tasks = $query;
-        $html = '';
-        if ($tasks->count() > 0) {
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
+            ]
+            
+        ])->orderBy('priority_id DESC');  
+        $data = $task->all();
+        if ($data) {
             $html .= '<h4> Tasks </h4>';
             $html .= '<ul>';
-            foreach ($tasks->each() as $task) {
+            foreach ($data as $task) {
                 $end_date = strtotime($task->end_date);
-                $badge = "Running";
                 $badge = $task->getTimerStatus();
                 if ($task->hasAttribute('project_id')) {
                     if ($end_date <= time()) {
-                        $html .= '<li>' . "&nbsp;<span class='label label-danger'> Delayed </span>" . $task->linkify() . ' [' . $task->type  . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title. ' ' . $badge . '</li>';
                     } else {
                         $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title. ' ' . $badge . '</li>';
                     }
-                    
                 } else {
                     if ($end_date <= time()) {
                         $html .= '<li>' . $task->linkify() . ' ' . $badge . "&nbsp;<span class='label label-danger'> Delayed </span>" . '</li>';
                     } else {
                         $html .= '<li>' . $task->linkify() . ' ' . $badge . '</li>';
                     }
-                   
                 }
             }
             $html .= '</ul>';
-        }
-
+        }  
         return $html;
     }
+    
+    public function getPendingWork()
+    {
+        $query  = Record::find()->where([
+            'user_id' => $this->created_by_id,
+            'DATE(`day`)' => date('Y-m-d')
+        ]);
+        
+        $model = $query->one();
+        
+        if ($model != null) {
+            $label_class = $model->getStateBadge();
+            return "&nbsp;<span class='label label-" . $label_class . "'>" . $model->getState() . "</span>";
+        }
+        return null;
+    }
+
+    public static function todo($models)
+    {
+        $date = date('Y-m-d');
+        $dept_name = Yii::$app->user->identity->department;
+        $from = Yii::$app->user->identity->email;
+        $view = 'todo';
+        $subject = '[To Do List] [' . $dept_name . ' Team] :' . " [ " . $date . " ]";
+        
+        if ($dept_name == 'HR') {
+            $to_mails = [
+                Yii::$app->user->identity->email
+            ];
+        } else {
+            $to_mails = [
+                Yii::$app->user->identity->email,
+                'pc@toxsltech.com'
+            ];
+        }
+        
+        foreach ($to_mails as $to) {
+            $response = UserStatus::sendMail($to, $from, $subject, $view, $models);
+        }
+        return $response;
+    }
+    
+    public static function sendMail($to, $from, $subject, $view, $data = null)
+    {
+        EmailQueue::add([
+            'from' => $from,
+            'to' => $to,
+            'subject' => $subject,
+            'view' => $view,
+            'viewArgs' => [
+                'model' => $data
+            ]
+        ], true);
+    }
+    
+    public static function getMy()
+    {
+        $dataProvider = null;
+        $query = self::find();
+
+            $query->andWhere([
+                '!=',
+                'state_id',
+                self::STATE_APPROVED
+            ])->andWhere([
+                '>=',
+                'date',
+                date('Y-m-d', strtotime('-7 days'))
+            ])->orderBy('date DESC');
+            
+            $mylist = $query;
+          
+            if (isset($mylist)) {
+                $dataProvider = new ActiveDataProvider( [
+                    'query' => $query,
+                ] );
+            }
+            return $dataProvider;
+    }
+
 }
 

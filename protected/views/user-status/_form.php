@@ -10,7 +10,7 @@ use kartik\time\TimePicker;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="panel-heading">
-                            <?php //echo strtoupper(Yii::$app->controller->action->id); ?>
+                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
 <div class="panel-body">
 
@@ -43,6 +43,7 @@ echo $form->errorSummary($model);
 	 		
          <?php 
 	   echo $form->field($model, 'work_time')->widget(TimePicker::className(), [
+	       'disabled' => true,
 	       'pluginOptions' => [
 	           'format' => 'yyyy-mm-dd',
 	           'todayHighlight' => true,
@@ -85,7 +86,7 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 			</div>
 
 	

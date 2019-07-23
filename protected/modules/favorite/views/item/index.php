@@ -85,7 +85,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 					];
 					    
 				
-					if (User::isManager()) {
+					if (User::hasRole('Manager')) {
 					    $item =     [
 					      [
 					          'label' => 'Users',

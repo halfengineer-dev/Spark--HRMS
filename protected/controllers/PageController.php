@@ -45,7 +45,7 @@ class PageController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isManager();
+                            return User::hasRole('Manager');
                         }
                     ],
                     [

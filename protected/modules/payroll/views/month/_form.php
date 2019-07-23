@@ -17,38 +17,31 @@ use app\models\User;
         'layout' => 'horizontal',
         'id' => 'month-form'
     ]);
-    
+
     echo $form->errorSummary($model);
     ?>
-
-
-
-
 
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		
 
-
 		 <?php
 
 echo $form->field($model, 'month')->widget(yii\jui\DatePicker::class, [
-    'dateFormat' => 'php:Y-m-d',
+    // 'dateFormat' => 'php:Y-m-d',
     'options' => [
         'class' => 'form-control'
     ],
     'clientOptions' => [
         'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('3 months')),
-        'yearRange'=> 'c-1:c+1',
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
         'changeMonth' => true,
-        'changeYear' => true,
-        'minViewMode'=>'months',
+        'changeYear' => true
     ]
 ])?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'amount')->textInput() */ ?>
+		 <?php echo $form->field($model, 'amount')->textInput() ?>
 	 		
 
 

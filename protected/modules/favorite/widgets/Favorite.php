@@ -16,8 +16,8 @@ class Favorite extends TBaseWidget
       
         	<span id="favorite-item">
         	&nbsp;<span
-        		class="<?php echo ($this->getIsFavorite()->getCount())?'glyphicon glyphicon-star gold-color':'glyphicon glyphicon-star-empty gold-color'?>">
-        	</span></span>
+        		class="<?php echo ($this->getIsFavorite()->getCount())?'label label-success':'label label-warning empty '?>">
+        	Favorite  <i class="fa fa-star"></i></span></span>
        
 
 <?php

@@ -1,21 +1,28 @@
 <?php
-
 use yii\helpers\Html;
-
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\payroll\models\Item */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Payrolls'), 'url' => ['/payroll']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Items'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Payrolls'),
+    'url' => [
+        '/payroll'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Items'),
+    'url' => [
+        'index'
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
 	<div class="panel">
 
-		<div
-			class="item-create">
+		<div class="item-create">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 

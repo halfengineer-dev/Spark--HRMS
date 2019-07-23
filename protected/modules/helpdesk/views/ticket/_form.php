@@ -52,7 +52,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
+		 <?php echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
@@ -60,11 +60,11 @@ echo $form->errorSummary($model);
 	 				[
 			'minDate' => date('Y-m-d'),
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+			'changeMonth' => true,'changeYear' => true ] ])  ?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
+		 <?php echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
@@ -72,11 +72,11 @@ echo $form->errorSummary($model);
 	 				[
 			'minDate' => date('Y-m-d'),
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+			'changeMonth' => true,'changeYear' => true ] ])  ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+		 <?php /* echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
     'options' => [
         'placeholder' => 'Enter estimated time...'
     ],
@@ -86,13 +86,13 @@ echo $form->errorSummary($model);
         'showMeridian' => false,
         'defaultTime' => '00:30'
     ]
-]);
+]); */
 		 ?>
 	 		
 
 
 		
-		 <?php echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
+		 <?php /* echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
     'options' => [
         'placeholder' => 'Enter actual time...'
     ],
@@ -102,7 +102,7 @@ echo $form->errorSummary($model);
         'showMeridian' => false,
       //  'defaultTime' => '00:30'
     ]
-]);
+]); */
 		 ?>
 	 		
 

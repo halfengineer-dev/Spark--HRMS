@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 use app\base\TBaseDashBox;
 use app\components\notice\Notices;
 use app\models\Feed;
@@ -32,7 +38,7 @@ echo TBaseDashBox::widget([
                 '/pms/task/index'
             ]),
 
-            'data' => Task::getMy()->count(),
+            'data' => Task::getMy()->getCount(),
             'header' => "Pending Tasks"
         ],
         [
@@ -48,7 +54,7 @@ echo TBaseDashBox::widget([
                 '/helpdesk/ticket'
             ]),
 
-            'data' => Ticket::getOpenTickets()->count(),
+            'data' => Ticket::getMy()->getCount(),
             'header' => "Tickets"
         ],
         [
@@ -56,7 +62,7 @@ echo TBaseDashBox::widget([
                 '/attendance/leave-request'
             ]),
 
-            'data' => LeaveRequest::getPendingRequests()->count(),
+            'data' => LeaveRequest::getMy()->getCount(),
             'header' => "Leave Requests"
         ]
     ]
@@ -83,37 +89,23 @@ echo TBaseDashBox::widget([
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
-    $searchModel = new \app\modules\pms\models\search\Project();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams, true);
 
-    $searchModelProject = new \app\modules\pms\models\search\ReleaseSheet();
-    $dataProviderProject = $searchModelProject->search(Yii::$app->request->queryParams, true);
-
-    // $dataProvider->pagination = false;
     echo Tabs::widget([
-        'items' => [
-            [
-                'label' => 'Projects',
-                'content' => $this->render('@app/modules/pms/views/project/_grid.php', [
-                    'dataProvider' => Project::getMy(),
-                    'searchModel' => $searchModel
-                ])
-            ],
-            [
-                'label' => 'Todays Release Sheet',
-                'content' => $this->render('@app/modules/pms/views/release-sheet/_grid.php', [
-                    'dataProvider' => ReleaseSheet::getToday(),
-                    'searchModel' => $searchModelProject
-                ])
-            ],
-            [
-                'label' => 'Recent Activities',
-                'content' => $this->render('feeds.php', [
-                    'dataProvider' => Feed::getRecentFeeds()
-                ])
-            ]
-        ]
+    'items' => $type,
+    'options' => [
+    'tag' => 'div'
+    ],
+    'itemOptions' => [
+    'tag' => 'div'
+    ],
+    'headerOptions' => [
+    'class' => 'my-class'
+    ],
+    'clientOptions' => [
+    'collapsible' => false
+    ]
     ]);
+
     ?>
 
 

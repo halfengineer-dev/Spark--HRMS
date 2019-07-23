@@ -31,3 +31,5 @@ cmd($application, 'clear/email-queue');
 cmd($application, 'pms/project/update-state');
 cmd($application, 'attendance/record/sync-attendence');
 cmd($application, 'attendance/record/time-report');
+cmd($application, 'attendance/record/break-report');
+cmd($application, 'helpdesk/ticket/check-ticket');

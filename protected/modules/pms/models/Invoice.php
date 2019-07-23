@@ -277,7 +277,11 @@ class Invoice extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'description' => Yii::t('app', 'Description'),
             'created_on' => Yii::t('app', 'Created On'),
-            'created_by_id' => Yii::t('app', 'Created By')
+            'created_by_id' => Yii::t('app', 'Created By'),
+            'milestone_id' => Yii::t('app', 'Milestone'),
+            'client_id' => Yii::t('app', 'Client'),
+            'company_id' => Yii::t('app', 'Company'),
+            'gst' => Yii::t('app', 'GST')
         ];
     }
 

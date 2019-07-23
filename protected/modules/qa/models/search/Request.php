@@ -48,7 +48,7 @@ class Request extends RequestModel
     public function search($params)
     {
         $query = RequestModel::find();
-        if (! User::isAdmin()) {
+        if (!User::hasRole('Manager')) {
             $query->andWhere([
                 'assign_to_id' =>  \Yii::$app->user->id     
             ]);

@@ -31,6 +31,11 @@ use yii\widgets\Pjax;
         'tableOptions'=>['class'=>'table table-bordered'],
         'columns' => [
             'id',
+            [
+                'attribute' => 'project_id',
+                'format'=>'raw',
+                'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
+                ],
             'date:date',
             /* 'release_info:html',*/
             /* 'work_done:html',*/
@@ -40,13 +45,9 @@ use yii\widgets\Pjax;
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
-            [
-				'attribute' => 'project_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
-				],
+           /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+			'value' => function ($data) { return $data->getType();  },],*/
+            
             /* 'created_on:datetime',*/
             [
 				'attribute' => 'created_by_id',

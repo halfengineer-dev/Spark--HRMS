@@ -46,15 +46,21 @@
  */
 namespace app\models;
 
+use app\modules\attendance\models\Record;
 use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
+use app\modules\pms\models\Team;
+use app\modules\pms\models\Timer;
 use Yii;
+use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use app\modules\employee\models\Profile;
-
+use app\modules\helpdesk\models\Ticket;
+use app\modules\qa\models\Request;
+use yii\data\ActiveDataProvider;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -84,7 +90,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public $newPassword;
 
     public $oldPassword;
-
+    
     public static function getGenderOptions($id = null)
     {
         $list = array(
@@ -153,6 +159,26 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->hasOne(Department::className(), [
             'id' => 'type_id'
         ]);
+    }
+
+    public static function getActiveUsers()
+    {
+        return self::getUsers();
+    }
+
+    public static function getUsers($role_id = 1)
+    {
+        if ($role_id > 0) {
+
+            return ArrayHelper::Map(User::find()->joinWith('role as r')
+                ->andWhere([
+                '>=',
+                'r.rank_id',
+                $role_id
+            ])
+                ->orderBy('full_name ASC')
+                ->all(), 'id', 'full_name');
+        }
     }
 
     public function beforeValidate()
@@ -256,6 +282,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Task::className(), [
             'assign_to_id' => 'id'
+        ]);
+    }
+
+    public function getProjectsManaged()
+    {
+        return $this->hasMany(Project::className(), [
+            'manager_id' => 'id'
         ]);
     }
 
@@ -941,9 +974,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'subject' => $sub,
             'view' => $view,
             'viewArgs' => [
-                'user' => $this,
-
-                'pass' => $this->password
+                'user' => $this
             ]
         ], true);
     }
@@ -1118,4 +1149,77 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
+    public function getTeam()
+    {
+        return $this->hasMany(Team::className(), [
+            'user_id' => 'id'
+        ]);
+    }
+
+    public function assignedTasks($id)
+    {
+        $tasks = Task::find()->where([
+            'assign_to_id' => $id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_HOLD
+            ]
+        ]);
+
+        return $tasks->count();
+    }
+
+    public function assignedTickets()
+    {
+        $tickets = Ticket::find()->where([
+            'assign_to_id' => $this->id
+        ])->andWhere([
+            'not in',
+            'state_id',
+            Ticket::STATE_FIXED
+        ]);
+
+        return $tickets->count();
+    }
+
+    public function assignedRequests()
+    {
+        $requests = Request::find()->where([
+            'assign_to_id' => $this->id
+        ])->andWhere([
+            'not in',
+            'state_id',
+            Request::STATE_CLOSED,
+            Request::STATE_COMPLETED
+        ]);
+
+        return $requests->count();
+    }
+
+    public function hasRank($rank_id)
+    {
+        if ($this->role->rank_id >= $rank_id)
+            return true;
+        return false;
+    }
+
+    public static function hasRole($name)
+    {
+        $user = Yii::$app->user->identity;
+        
+        $role = UserRole::findByTitle($name);
+
+        if ($role == null)
+            return false;
+
+            if ($user->role->rank_id >= $role->rank_id)
+            return true;
+        return false;
+    }
 }
+
+

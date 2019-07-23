@@ -59,19 +59,20 @@ body {
 						<td width="70%" colspan="3" align="left"></td>
 						<td align="right" width="30%" id="no-border">
 							<table border="1" width="100%" cellspacing="0" cellpadding="5">
-								<tr>
-									<th>Invoice no.</th>
-									<th>Date</th>
-									<th>Gst No.</th>
+								<tr align="center">
+									<th class="subheading centertxt" width="15%">Invoice no.</th>
+									<th class="subheading centertxt" width="15%">Date</th>
+									<th class="subheading centertxt" width="15%">Gst No.</th>
 								</tr>
-								<tr>
-									<td align="center"><?= strtotime($model->created_on)?></td>
-									<td align="center"><?= \Yii::$app->formatter->asDate($model->created_on, 'medium');?></td>
-									<td align="center"><?= $model->gst?></td>
+								<tr align="center">
+									<td class="centertxt"><?= strtotime($model->created_on)?></td>
+									<td class="centertxt"><?= \Yii::$app->formatter->asDate($model->created_on, 'medium');?></td>
+									<td class="centertxt"><?= $model->gst?></td>
 								</tr>
 
-							</table> <!-- rightside table end-->
-						</td>
+							</table>
+					<!-- rightside table end-->
+					</td>
 					</tr>
 					<tr>
 						<td height="45"></td>
@@ -85,7 +86,7 @@ body {
 
 								<tr bgcolor="#e8e3e3">
 
-									<th align="left" width="200px"><font color="#000">project_id</font></th>
+									<th align="left" width="200px"><font color="#000">Project</font></th>
 									<th align="center" width="200px"><font color="#000">Description</font></th>
 									<th align="right" width="120px" style="text-align: right;"><font
 										color="#000" style="text-align: right;">Amount</font></th>
@@ -107,8 +108,32 @@ body {
 										<?=  $model->getCurrencyType()?> <?= $model->amount?></th>
 								</tr>
 								<tr>
-									<th style="text-align: right;" align="right">GST</th>
-									<th style="text-align: right;" align="right"><?=  $model->getCurrencyType()?><?= $model->gst?></th>
+									<th style="text-align: right;" align="right">GST (<?= $model->gst . '%'?>)</th>
+									<th style="text-align: right;" align="right"><?php
+
+        if (! empty($model->gst)) {
+            $amount = $model->amount;
+            $tax = $model->gst;
+            $percent = ($amount / 100) * $tax;
+            echo $percent;
+        }
+        ?></th>
+
+								</tr>
+								<tr>
+									<th style="text-align: right;" align="right">Total Due</th>
+									<th style="text-align: right;" align="right">
+									<?php
+
+        if (! empty($model->amount)) {
+            $amount = $model->amount;
+            $tax = $model->gst;
+            $percent = ($amount / 100) * $tax;
+            $add = $amount + $percent;
+
+            echo "<b>" . $model->currency->name . ' ' . $add . "</b>";
+        }
+        ?></th>
 								</tr>
 
 							</table>
