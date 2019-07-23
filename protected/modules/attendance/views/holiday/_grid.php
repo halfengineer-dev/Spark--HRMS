@@ -8,6 +8,7 @@ use app\models\User;
 
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use app\components\MassAction;
 /**
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
@@ -15,7 +16,17 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_holiday-grid"])?>
+<?php
+if (User::isAdmin()) {
+    echo MassAction::widget([
+        'url' => Url::toRoute([
+            'holiday/mass'
+        ]),
+        'grid_id' => 'holiday-grid-view',
+        'pjax_grid_id' => 'holiday-pjax-grid'
+    ]);
+}
+?>
 <?php Pjax::begin(['id'=>'holiday-pjax-grid']); ?>
     <?php echo TGridView::widget([
     	'id' => 'holiday-grid-view',
@@ -23,7 +34,6 @@ use yii\widgets\Pjax;
         'filterModel' => $searchModel,
         'tableOptions'=>['class'=>'table table-bordered'],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
            [ 
 								'name' => 'check',
 								'class' => 'yii\grid\CheckboxColumn',
@@ -44,32 +54,5 @@ use yii\widgets\Pjax;
         ],
     ]); ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_holiday-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#holiday-grid-view').yiiGridView('getSelectedRows');
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['holiday/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#holiday-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

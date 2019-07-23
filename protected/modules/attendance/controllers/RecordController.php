@@ -1,29 +1,36 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 namespace app\modules\attendance\controllers;
 
-use Yii;
-use app\modules\attendance\models\Record;
-use app\modules\attendance\models\search\Record as RecordSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
-use app\models\User;
-use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\components\TPdfWriter;
-use app\modules\company\models\Company;
-use app\modules\attendance\models\LeaveRequest;
-use yii\helpers\Url;
 use Mpdf\Mpdf;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\components\TPdfWriter;
+use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\Event;
-use yii\helpers\VarDumper;
-use app\modules\employee\models\search\Profile as ProfileSearch;
+use app\modules\attendance\models\Holiday;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
+use app\modules\attendance\models\search\Record as RecordSearch;
+use app\modules\company\models\Company;
+use Yii;
+use yii\filters\AccessControl;
+use yii\filters\AccessRule;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
+use app\modules\employee\models\Profile;
+use function GuzzleHttp\json_encode;
+use app\models\EmailQueue;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -43,7 +50,8 @@ class RecordController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -52,25 +60,28 @@ class RecordController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'view',
                             'update',
-                            // 'delete',
                             'ajax',
-                            'mass',
                             'sheet',
                             'today',
                             'export',
                             'mark',
                             'download-pdf',
                             'sync-attendence',
-                            'event'
+                            'event',
+                            'index',
+                            'calendar',
+                            'report',
+                            'monthly-report',
+                            'calendar-events',
+                            'preview-report'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::hasRole("Manager");
+                        }
                     ],
                     [
                         'actions' => [
@@ -160,6 +171,138 @@ class RecordController extends TController
             'model' => $model
         ]);
     }
+    
+    public function actionCalendar()
+    {
+        $events = [];
+        $now = strtotime(date('Y-m', strtotime('last month')));
+        $month_end = date('Y-m-t', strtotime('+ 1 month'));
+        $month_start = date('Y-m-d', $now);
+        
+        // leave
+        $leaves = LeaveRequest::findActive(LeaveRequest::STATE_APPROVED)->orwhere([
+            'between',
+            'start_date',
+            $month_start,
+            $month_end
+        ]);
+    
+        if($leaves !=null){
+            foreach ($leaves->each() as $key => $day) {
+                $dates = explode(',', $day->start_date);
+                foreach ($dates as $date) {
+                    $date = trim($date);
+                    if ($day->createdBy != null && strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
+                        
+                        $dept = $day->createdBy->department;
+                        $full_name = $day->createdBy->full_name;
+                        
+                        if ($dept != null) {
+                            $name = $full_name . ' [' . $dept . ']';
+                        } else {
+                            $name = $full_name;
+                        }
+                        
+                        if ($day->is_halfday == 1) {
+                            $title = $name . ' (HD)';
+                        } elseif ($day->is_shortleave == 1) {
+                            $title = $name . ' (SL)';
+                        } else {
+                            $title = $name;
+                        }
+                        
+                        $events[] = [
+                            'title' => $title,
+                            'start' => $date,
+                            'url' => $day->getUrl(),
+                            'backgroundColor' => $this->getColor($day->state_id)
+                        ];
+                    }
+                }
+            }
+        }
+    
+        // holiday
+        $holidays = Holiday::find()->where([
+            'between',
+            'day',
+            $month_start,
+            $month_end
+        ]);
+        if($holidays){
+            foreach ($holidays->each() as $key => $day) {
+                $dates = explode(',', $day->day);
+                foreach ($dates as $date) {
+                    if (strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
+                        $events[] = array(
+                            'title' => 'Holiday : ' . $day->title,
+                            'start' => $date,
+                            'url' => $day->getUrl()
+                        );
+                    }
+                }
+            }
+        }
+      
+        // attendance
+        $attendances = Record::find()->where([
+            'day' => date('Y-m-d')
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_ABSENT,
+                Record::STATE_UNAPPROVED_HD
+            ]
+        ]);
+        
+        if($attendances != null){
+            foreach ($attendances->each() as $key => $day) {   
+                $user = $day->createdBy;
+                if ($user != null && $user->state_id == User::STATE_ACTIVE) {
+                    
+                    if (strtotime($day) >= strtotime($month_start) && strtotime($day) <= strtotime($month_end)) {
+                        
+                        if ($day->state_id == Record::STATE_UNAPPROVED_HD) {
+                            $events[] = array(
+                                'title' => $day->user->full_name . ' (H)' . "[" . $day->user->department . "]",
+                                'start' => $day->day,
+                                'url' => $day->getUrl(),
+                                'backgroundColor' => "#ff4c4c"
+                            );
+                        } else {
+                            $events[] = array(
+                                'title' => $day->user->full_name . " [" . $day->user->department . "]",
+                                'start' => $day->day,
+                                'url' => $day->getUrl(),
+                                'backgroundColor' => "#ff4c4c"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+     
+        $this->updateMenuItems();
+        return $this->render('calendar', [
+                'events' => $events
+        ]);
+    }
+    
+    public function getColor($id)
+    {
+       
+        $colors = array(
+            LeaveRequest::STATE_PENDING => "#33a2ff",
+            LeaveRequest::STATE_APPROVED => "#00C957",
+            LeaveRequest::STATE_CANCELLED => "#808080",
+            LeaveRequest::STATE_REJECTED => "#FF7F00"
+        );
+        
+        $values = array_values($colors);
+        return $values[$id % count($values)];
+    }
+    
 
     /**
      * Updates an existing Record model.
@@ -171,7 +314,6 @@ class RecordController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -185,7 +327,25 @@ class RecordController extends TController
             'model' => $model
         ]);
     }
+    
+    public function actionReport($id)
+    {
+        if(!empty($id)){
+            if(($model = User::findOne($id)) !== null){
+                $profile = Profile::find()->where([
+                    'resume_id' => $id
+                ])->one();
+            }else{
+                throw new NotFoundHttpException('The requested page does not exist.');
+            }
+        }
+        
 
+       return  $this->render('report', [
+            'model' => $model,
+            'profile' => $profile
+        ]);
+    }
     /**
      * Deletes an existing Record model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -311,6 +471,14 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['calendar'] = [
+                        'label' => '<span class="glyphicon glyphicon-calendar"></span>',
+                        'title' => Yii::t('app', 'Calendar'),
+                        'url' => [
+                            'calendar'
+                        ],
+                        'visible' => User::isAdmin ()
+                    ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -321,6 +489,19 @@ class RecordController extends TController
                             'data-confirm' => "Are you sure to delete all items?"
                         ],
                         'visible' => User::isAdmin()
+                    ];
+                
+                }
+                break;
+            case 'calendar':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ],
+                'visible' => User::hasRole('Manager')
                     ];
                 }
                 break;
@@ -373,14 +554,15 @@ class RecordController extends TController
                         'label' => '<span class="glyphicon glyphicon-file">Attendance Report</span>',
                         'title' => Yii::t('app', 'Attendance Report'),
                         'url' => [
-                            'report'
+                            'report',
+                            'id' => $model->user_id
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
                     
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
@@ -411,13 +593,11 @@ class RecordController extends TController
         
         $date = date('Y-m-d');
         
-        $users = User::findActive(
-            User::STATE_ACTIVE
-            )->orderBy([
+        $users = User::findActive()->orderBy([
                 'full_name' => SORT_ASC
             ])->all();
             
-            
+            $model->day = date('Y-m-d');
             $company = Company::findOne([
                 'state_id' => Company::STATE_ACTIVE
             ]);   
@@ -463,54 +643,170 @@ class RecordController extends TController
        
         $mpdf->Output('MyPDF.pdf', 'D');
     }
-    public function actionToday()
-    {
-        $date = date('Y-m-d h:i:s ');
-        if (isset($_GET['Attendance']['day'])) {
-            $date = $_GET['Attendance']['day'];
+    public function actionToday($id = null, $email = null)
+    { 
+       $model = new Record();
+        if ($id === null) {
+            $id = Company::findActive()->one();
         }
-     
-        $users = Record::findActive()
-            ->where(['day'=> date('Y-m-d')])
-            ->orderBy([
-                'id' => SORT_ASC
-            ]);
-            
-            $company = Company::findOne([
-                'state_id' => Company::STATE_ACTIVE
-            ]);
-           
-            $data = [
-                'date' => $date,
-                'users' => $users,
-                'company_name' => $company->title
-            ];
-            
-            $mpdf = new TPdfWriter();
-            $mpdf->WriteHTML($this->renderPartial('today', [
-                'date' => $date,
-                'users' => $users,
-                'company_name' => $company->title
-            ]));
-            
-            $fileName = 'Today Attendance';
-            return $mpdf->Output();
-            
-            return $this->render('today', [
-                'date' => $date,
-                'users' => $users,
-                'company_name' => $company->title
+        $model->day = date('Y-m-d');
+        if (isset($_GET['Attendance']['day'])) {
+            $model->day = $_GET['Attendance']['day'];
+        }
+        $output = $this->previewReport($model->day, $id, true, $email);
+       
+        return $this->render('today-report', [
+            'model' => $model,
+            'output' => $output,
+            'id' => $id
             ]);
     }
+    
+    public function previewReport($date = null, $company_id, $ret = false, $email = null)
+    {
+        $company_name = null;
+        $company = Company::findActive()->andWhere([
+            'id' => $company_id
+        ])->one();
+        
+        if ($company != null) {
+            $company_name = $company->title;
+        }
+        if ($date != null) {
+            $day = $date;
+        } else {
+            $day = date('Y-m-d');
+        }
+        $users = Record::find()->alias('r')->joinWith('user as u')
+        ->where(['r.day'=> $day])
+        ->andWhere([
+            'not in',
+            'r.state_id',
+            [Record::STATE_PRESENT]
+        ])
+        ->orderBy([
+            'u.full_name' => SORT_ASC
+        ]);
+   
+        $data = [
+            'date' => $day,
+            'users' => $users,
+            'company_name' => $company->title
+        ];
+        
+        $output = $this->renderPartial('today', [
+            'date' => $date,
+            'users' => $users,
+            'company_name' => $company->title
+        ]);
+        
+        if ($email) {
+            
+            $to = Yii::$app->user->identity->email;
+            $from =  Yii::$app->user->identity->email;
+            $subject = "Todays Absent Users";
+            $message = \yii::$app->view->renderFile('@app/modules/attendance/template/today-report.php', [
+                'data' => $data
+            ]);
+            EmailQueue::add([
+                'from' => $from,
+                'to' => $to,
+                'subject' => $subject,
+                'html' => $message
+            ], true);
+            Yii::$app->session->setFlash('success', 'Email Send Successfully');
+        }
+        if ($ret)
+            return $output;
+    }
+    
     
     public function actionExport()
     {
         $this->updateMenuItems('export');
-        $searchModel = new ProfileSearch();  
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-             return $this->render('export', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+        $month = date('m', strtotime("last month"));
+        $year = date('Y', strtotime("last month"));
+        
+        $get = Yii::$app->request->get();
+  
+        if (isset($get['date'])) {
+            $ndate = $get['date'] . '-01';
+            $month = date('m', strtotime($ndate));
+            $year = date('Y', strtotime($ndate));
+        }
+        
+        $users = User::findActive();
+        $result = [];
+        $data =[];
+       
+        foreach($users->each() as $user){    
+            $bank_account = '';
+            $result['emp_code'] = $user->profile != null ? $user->profile->emp_code : "";
+            $result['full_name']= $user->full_name;
+            $result['date_of_birth']= $user->profile != null ? $user->profile->date_of_birth : "";
+            $result['joining_date']= $user->profile != null ? $user->profile->joining_date : "";
+            $result['Department'] = $user->department != null ? $user->department : null;
+            $result['Designation'] =  $user->profile != null ? $user->profile->designation : "Trainee";
+            $result['Current Status'] = (!empty($user->getUserExit(true))) ? "Resigned" : $user->getState();
+            if ($user->isAfterJoinDate($year,$month)){
+                $result['Current Status'] = "New Joinee";
+            }
+            $number = cal_days_in_month(CAL_GREGORIAN, $month, $year);
+            for ($i = 1; $i <= $number; $i ++) {
+                
+                $mark = null;
+                $state = $user->getAttandanceState($i, $month, $year, $user->id);
+                if ($state == "P") {
+                    $attendance = $user->getAttendanceModel($i, $month, $year);
+                    if ($attendance != null && $attendance->isDelayed()) {
+                        
+                        $start = date_create($attendance->getTotalTime());
+                        $end = date_create("09:30:00");
+                        $diff = date_diff($end, $start);
+                        
+                        $hours = $diff->h !== 0 ? $diff->h . " hour(s) " : null;
+                        $mins = $diff->i !== 0 ? $diff->i . " mins" : null;
+                        
+                        $time = $hours . $mins;
+                        
+                        $mark = " ( " . $time . " less )";
+                    }
+                }
+                $result[$i] = $state . $mark;
+            }
+            
+            $result['Present'] = $user->getPresentDays($month, $year);
+            $result['WeeklyOff'] = $user->getWeeklyoff($month, $year);
+            $result['OfficialOff'] = $user->getOfficialoff($month, $year);
+            $result['Leaves'] = $user->getTotalLeaves($month, $year);
+            $result['ExtraPayable'] = $user->getExtraPayable($month, $year);
+            $result['ExtraNotPayable'] = $user->getExtraNotPayable($month, $year);
+            $result['Total Days Of Month'] = $user->getTotalDays($month, $year);
+            $salary = $user->lastSalary();
+            $result['Salary'] = $salary != null ? $salary->basic : "";
+            $result['Bank Account'] = "";
+            if($user->profile != null){  
+                $count = $user->profile->getBanks()->count();
+                if(!empty($user->profile->banks && $count > 1)){
+                    $i = 1;;
+                    foreach($user->profile->banks as $userBank){
+                        $bank_account .= $userBank->name;
+                        if ($count != $i) {
+                            $bank_account .= ', ';
+                        }
+                        ++ $i;
+                    }
+                }
+                $result['Bank Account'] = $bank_account;
+            }
+            $result['CTC'] = $salary != null ? $salary->ctc : "";
+            $data[] = $result;         
+        }
+        $searchModel = [];
+        
+        return $this->render('export', [
+             'items' => $data,
+             'searchModel' => $searchModel
         ]);          
     }
 
@@ -527,8 +823,8 @@ class RecordController extends TController
         $model = new Record();
         $searchModel = new RecordSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        $request = Yii::$app->request;
-        $get = $request->get();
+        $get = Yii::$app->request->get();
+     
         
         if (isset($get['sync'])) {
             return $this->redirect([
@@ -624,5 +920,78 @@ class RecordController extends TController
             $model->save();
         }
          return $response;
+    }
+    
+    public function actionMonthlyReport($date, $user_id)
+    {
+     
+        if($date != null)
+            $date = date('Y-m-d', $date);
+        
+            if(!empty($user_id)){
+                $user = User::findOne($user_id);
+                if ($user == null) {
+                    throw new NotFoundHttpException('The requested User does not exist.');
+                }
+            }
+  
+        return $this->render('monthly-report',[
+            'date' => $date,
+            'user_id' => $user_id
+        ]);
+    }
+    public function actionCalendarEvents($date, $user_id)
+    {
+        $start_date = date('Y-m-d', $date);
+        $end_date = date('Y-m-t', $date);
+        
+        $query = Record::find()->where([
+            'user_id' => $user_id
+        ])->andWhere([
+            '>=',
+            'day',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'day',
+            $end_date
+        ]);
+        $events =$query->all();
+        
+        foreach ($events as $event) {
+            $data[] = [
+                'title' => $event->getState() . ' ( ' . $event->getTotalWorkHours() . ' )',
+                'start' => $event->day,
+                'backgroundColor' => $this->getAttendenceColor($event->state_id)
+            ];
+        }
+        echo json_encode($data);
+    }
+    public function getAttendenceColor($event)
+    {
+        $colors = array(
+            Record::STATE_ABSENT => "red",
+            Record::STATE_PRESENT => "black",
+            Record::STATE_OFFICIAL_OFF => "",
+            Record::STATE_LEAVE => "green",
+            Record::STATE_HALFDAY => "blue",
+            Record::STATE_SHORTLEAVE => "brown",
+            Record::STATE_REVIEW => "orange"
+        );
+        
+        $values = array_values($colors);
+        return $values[$event % count($values)];
+    }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Record::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

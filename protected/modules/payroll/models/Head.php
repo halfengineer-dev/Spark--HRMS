@@ -2,6 +2,12 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
 /**
@@ -20,19 +26,33 @@ namespace app\modules\payroll\models;
 
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 class Head extends \app\components\TActiveRecord
 {
-
+    
+    const TYPE_INCOME = 0;
+    
+    const TYPE_DEDUCTION = 1;
+    
+    const STATE_INACTIVE = 0;
+    
+    const STATE_ACTIVE = 1;
+    
+    const STATE_DELETED = 2;
+    
     public function __toString()
     {
         return (string) $this->title;
     }
-
-    const TYPE_INCOME = 0;
-
-    const TYPE_DEDUCTION = 1;
-
+    
+    public static function findByTitle($title)
+    {
+        return static::findOne([
+            'title' => $title
+        ]);
+    }
+    
     public static function getTypeOptions()
     {
         return [
@@ -46,12 +66,6 @@ class Head extends \app\components\TActiveRecord
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
@@ -162,14 +176,13 @@ class Head extends \app\components\TActiveRecord
                 [
                     'title'
                 ],
-                'trim'
+                'unique'
             ],
-            
             [
                 [
                     'title'
                 ],
-                'unique'
+                'trim'
             ],
             [
                 [
@@ -229,7 +242,7 @@ class Head extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Items'] = [
             'items',
             'Item',
@@ -260,9 +273,8 @@ class Head extends \app\components\TActiveRecord
         if (! parent::beforeDelete()) {
             return false;
         }
-        Item::deleteRelatedAll([
-            'head_id' => $this->id
-        ]);
+        // TODO : start here
+        // Item::deleteRelatedAll(['head_id'=>$this->id]);
         return true;
     }
 
@@ -272,7 +284,7 @@ class Head extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -288,7 +300,7 @@ class Head extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -300,7 +312,7 @@ class Head extends \app\components\TActiveRecord
             }
             // items
             $list = $this->items;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -325,7 +337,7 @@ class Head extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states))];
@@ -340,11 +352,14 @@ class Head extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            $model->save();
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
         }
     }
 }

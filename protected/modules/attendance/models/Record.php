@@ -29,13 +29,14 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use yii\data\ActiveDataProvider;
 use yii\helpers\VarDumper;
+use app\models\UserStatus;
 
 class Record extends \app\components\TActiveRecord
 {
     
-    const TYPE_AUTO = 1;
+    const TYPE_AUTO = 0;
     
-    const TYPE_MANUAL = 2;
+    const TYPE_MANUAL = 1;
     
     const STATE_ABSENT = 0;
     
@@ -198,7 +199,7 @@ class Record extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'user_id',
+                    //'user_id',
                     'type_id',
                     'state_id',
                     'is_verified',
@@ -472,8 +473,10 @@ class Record extends \app\components\TActiveRecord
     public function getTotalTime()
     {
         $in_time = $this->getInTimeOptions();
-        $out_time = $this->out_time;
+        $out_time = $this->getOutTimeOptions();
+
         $work_time = strtotime($out_time) - strtotime($in_time);
+ 
         return date("H:i", $work_time);
     }
     
@@ -758,6 +761,28 @@ class Record extends \app\components\TActiveRecord
                     $attend_model->save();
                 }
             }       
+    }
+    public function isDelayed()
+    {
+        $time = $this->getTotalTime();
+        if (strtotime($time) < strtotime("09:30") && $this->state_id == self::STATE_PRESENT) {
+            return true;
+        } elseif (strtotime($time) >= strtotime("09:30")) {
+            return false;
+        }
+    }
+    public function getStatus()
+    {
+        $status = UserStatus::find()->where([
+            'date' =>  $this->day,
+            'created_by_id' => $this->user_id
+        ])->one();
+        
+        if ($status != null) {
+            return "Sent";
+        } else {
+            return "Not Sent";
+        }
     }
     
 }

@@ -76,8 +76,14 @@ class Goal extends GoalModel
      */
     public function search($params)
     {
-        $query = GoalModel::find();
-
+        $query = GoalModel::find()->alias('g')->joinWith('user as u');
+        
+        if(!User::isAdmin()){
+            $query->andWhere([
+                'g.manager_id' => \Yii::$app->user->id
+            ]); 
+        }
+       
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -86,68 +92,63 @@ class Goal extends GoalModel
                 ]
             ]
         ]);
-        if (!User::isAdmin()) {
-          
-            $query->where([
-                'user_id' => Yii::$app->user->id
-            ]);
-        }
+        
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'final_rating' => $this->final_rating,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'manager_id' => $this->manager_id,
-            'user_id' => $this->user_id,
-            'created_by_id' => $this->created_by_id
+            'g.final_rating' => $this->final_rating,
+            'g.state_id' => $this->state_id,
+            'g.type_id' => $this->type_id,
+            'g.manager_id' => $this->manager_id,
+            'g.user_id' => $this->user_id,
+            'g.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'g.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'g.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'start_date',
+            'g.start_date',
             $this->start_date
         ])
             ->andFilterWhere([
             'like',
-            'end_date',
+            'g.end_date',
             $this->end_date
         ])
             ->andFilterWhere([
             'like',
-            'primary_targets',
+            'g.primary_targets',
             $this->primary_targets
         ])
             ->andFilterWhere([
             'like',
-            'secondary_targets',
+            'g.secondary_targets',
             $this->secondary_targets
         ])
             ->andFilterWhere([
             'like',
-            'other_targets',
+            'g.other_targets',
             $this->other_targets
         ])
             ->andFilterWhere([
             'like',
-            'comments',
+            'g.comments',
             $this->comments
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'g.created_on',
             $this->created_on
         ]);
 
@@ -186,47 +187,47 @@ class Goal extends GoalModel
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'g.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'g.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'start_date',
+            'g.start_date',
             $this->start_date
         ])
             ->andFilterWhere([
             'like',
-            'end_date',
+            'g.end_date',
             $this->end_date
         ])
             ->andFilterWhere([
             'like',
-            'primary_targets',
+            'g.primary_targets',
             $this->primary_targets
         ])
             ->andFilterWhere([
             'like',
-            'secondary_targets',
+            'g.secondary_targets',
             $this->secondary_targets
         ])
             ->andFilterWhere([
             'like',
-            'other_targets',
+            'g.other_targets',
             $this->other_targets
         ])
             ->andFilterWhere([
             'like',
-            'comments',
+            'g.comments',
             $this->comments
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'g.created_on',
             $this->created_on
         ]);
 

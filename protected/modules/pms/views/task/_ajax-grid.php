@@ -28,10 +28,8 @@ use yii\widgets\Pjax;
             'id' => $id
         ]), $menu['htmlOptions']);
 
-    $searchModel = new \app\modules\pms\models\search\Task();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
     ?></li>
-					<li> <?php if (User::isManager()) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check btn btn-success']);?>
+					<li> <?php if (User::hasRole('Manager')) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check btn btn-success']);?>
 					</li>
 
 				</ul>

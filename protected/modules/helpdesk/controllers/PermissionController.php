@@ -108,10 +108,10 @@ class PermissionController extends TController
         $model->state_id = Permission::STATE_ASSIGNED;
         $model->expired_date = date('Y-m-d H:i:s', strtotime("+7 day"));
         if (is_numeric($id)) {
-            $permission = Permission::findOne($id);
+            $permission = Type::findOne($id);
         }
         if (!isset($permission)){
-            throw new NotFoundHttpException('The requested permission does not exist.');
+            throw new NotFoundHttpException('The requested type does not exist.');
         } 
         $model->helpdesk_id = $id;
        
@@ -367,7 +367,7 @@ class PermissionController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()

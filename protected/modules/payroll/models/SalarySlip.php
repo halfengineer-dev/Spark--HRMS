@@ -2,6 +2,12 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
 /**
@@ -32,12 +38,21 @@ namespace app\modules\payroll\models;
 
 use app\models\User;
 use app\modules\company\models\Company;
-use app\modules\employee\models\Profile as EmployeeProfile;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\modules\employee\models\Profile as EmployeeProfile;
+use app\modules\employee\models\Profile;
 
 class SalarySlip extends \app\components\TActiveRecord
 {
+
+    const TYPE_OFFERED = 0;
+
+    const TYPE_APPRAISAL = 1;
+
+    const STATE_OLD = 0;
+
+    const STATE_CURRENT = 1;
 
     public function __toString()
     {
@@ -47,9 +62,8 @@ class SalarySlip extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_APPRAISAL => "Appraisal",
+            self::TYPE_OFFERED => "Offered"
         ];
     }
 
@@ -59,18 +73,11 @@ class SalarySlip extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_PENDING = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
-
     public static function getStateOptions()
     {
         return [
-            self::STATE_PENDING => "Pending",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_OLD => "Old",
+            self::STATE_CURRENT => "Current"
         ];
     }
 
@@ -83,9 +90,8 @@ class SalarySlip extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_PENDING => "default",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_OLD => "default",
+            self::STATE_CURRENT => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -95,9 +101,8 @@ class SalarySlip extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_PENDING => "Pending",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_OLD => "Old",
+            self::STATE_CURRENT => "Current"
         ];
     }
 
@@ -113,9 +118,8 @@ class SalarySlip extends \app\components\TActiveRecord
 
     public function getEmployee()
     {
-        return $this->hasOne(EmployeeProfile::className(), [
-            'id' => 'employee_id'
-        ]);
+        $list = self::getEmployeeOptions();
+        return isset($list[$this->employee_id]) ? $list[$this->employee_id] : 'Not Defined';
     }
 
     public function beforeValidate()
@@ -284,6 +288,13 @@ class SalarySlip extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getEmployeeData()
+    {
+        return $this->hasOne(Profile::className(), [
+            'id' => 'employee_id'
+        ]);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -298,7 +309,7 @@ class SalarySlip extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -338,7 +349,7 @@ class SalarySlip extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -366,7 +377,7 @@ class SalarySlip extends \app\components\TActiveRecord
         if ($with_relations) {
             // company
             $list = $this->company;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -378,7 +389,7 @@ class SalarySlip extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -403,7 +414,7 @@ class SalarySlip extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->month = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->total_days = $faker->text(10);
@@ -430,36 +441,175 @@ class SalarySlip extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->month = isset($item['month']) ? $item['month'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->total_days = isset($item['total_days']) ? $item['total_days'] : $faker->text(10);
-            
+
             $model->working_days = isset($item['working_days']) ? $item['working_days'] : $faker->text(10);
-            
+
             $model->take_home = isset($item['take_home']) ? $item['take_home'] : $faker->text(10);
-            
+
             $model->gross = isset($item['gross']) ? $item['gross'] : $faker->text(10);
-            
+
             $model->pf = isset($item['pf']) ? $item['pf'] : $faker->text(10);
-            
+
             $model->esi = isset($item['esi']) ? $item['esi'] : $faker->text(10);
-            
+
             $model->tds = isset($item['tds']) ? $item['tds'] : $faker->text(10);
-            
+
             $model->extra = isset($item['extra']) ? $item['extra'] : $faker->text(10);
-            
+
             $model->deductions = isset($item['deductions']) ? $item['deductions'] : $faker->text(10);
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
-            
+
             $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
-            $model->save();
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
         }
+    }
+
+    public static function getCurrentSalaries()
+    {
+        return self::findAll([
+            'state_id' => self::STATE_CURRENT
+        ]);
+    }
+
+    public static function getBasicHeadAmount($ctc, $type)
+    {
+        $head = 'basic_percent';
+        $basic_percentage = Setting::getValueData($head);
+        if ($type == 1) {
+            $basic = $ctc * ($basic_percentage->value / 100);
+        } elseif ($type == 2) {
+            $basic = ($ctc / 12) * ($basic_percentage->value / 100);
+        }
+
+        return round($basic);
+    }
+
+    public function getGross($basic_amount, $hra, $conveyance, $medical, $others)
+    {
+        $head = 'gross';
+        $gross = Setting::getValueData($head);
+        $gross_amount = $basic_amount + $hra + $conveyance + $medical + $others;
+        return round($gross_amount);
+    }
+
+    public function getEmployeePf($basic_amount)
+    {
+        $head = 'employee_pf_contribution';
+        $employeepf = Setting::getValueData($head);
+        $pf_amount = $basic_amount * ($employeepf->value / 100);
+        return round($pf_amount);
+    }
+
+    public function getHra($basic_amount)
+    {
+        $head = 'hra';
+        $hra = Setting::getValueData($head);
+        if (! empty($hra)) {
+            $hra_amount = $basic_amount * ($hra->value / 100);
+        } else {
+            $hra_amount = '0';
+        }
+        return round($hra_amount);
+    }
+
+    public function getMedical($basic_amount)
+    {
+        $head = 'medical';
+        $medical = Setting::getValueData($head);
+        if (! empty($medical)) {
+            $medical_amount = $basic_amount * ($medical->value / 100);
+        } else {
+            $medical_amount = '0';
+        }
+        return round($medical_amount);
+    }
+
+    public function getConveyance($basic_amount)
+    {
+        $head = 'conveyance';
+        $conveyance = Setting::getValueData($head);
+        if (! empty($conveyance)) {
+            $conveyance_amount = $basic_amount * ($conveyance->value / 100);
+        } else {
+            $conveyance_amount = '0';
+        }
+        return round($conveyance_amount);
+    }
+
+    public function getOthers($basic_amount)
+    {
+        $head = 'others';
+        $others = Setting::getValueData($head);
+        if (! empty($others)) {
+            $others_amount = $basic_amount * ($others->value / 100);
+        } else {
+            $others_amount = '0';
+        }
+        return round($others_amount);
+    }
+
+    public function getEmployerPf($basic_amount)
+    {
+        $head = 'employer_pf_contribution';
+        $employerpf = Setting::getValueData($head);
+        $pf_amount = $basic_amount * ($employerpf->value / 100);
+        return round($pf_amount);
+    }
+
+    public function getEmployeeEsi($gross)
+    {
+        $head = 'employee_esi_contribution';
+        $deduct = 'esi_deduct';
+        $employeeesi = Setting::getValueData($head);
+        $esi_deduct = Setting::getValueData($deduct);
+        if ($gross <= $esi_deduct->value) {
+            $esi_amount = $gross * ($employeeesi->value / 100);
+        } else {
+            $esi_amount = '0';
+        }
+        return round($esi_amount);
+    }
+
+    public function getEmployerEsi($gross)
+    {
+        $head = 'employer_esi_contribution';
+        $deduct = 'esi_deduct';
+        $employeresi = Setting::getValueData($head);
+        $esi_deduct = Setting::getValueData($deduct);
+        if ($gross <= $esi_deduct->value) {
+            $esi_amount = $gross * ($employeresi->value / 100);
+        } else {
+            $esi_amount = '0';
+        }
+        return round($esi_amount);
+    }
+
+    public static function getUserSalary($head_id, $user_id)
+    {
+        $model = Setting::model()->findByAttributes(array(
+            'user_id' => $user_id,
+            'head_id' => $head_id
+        ));
+        return $model;
+    }
+
+    public static function getBasicSalary($user_id)
+    {
+        return self::model()->findByAttributes(array(
+            'user_id' => $user_id,
+            'head_id' => Setting::HEAD_BASIC
+        ));
     }
 }

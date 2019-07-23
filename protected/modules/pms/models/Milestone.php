@@ -270,6 +270,12 @@ class Milestone extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
     }
+    
+    public function getCurrencyType()
+    {
+        $list = self::getCurrencyOptions();
+        return isset($list[$this->currency_type]) ? $list[$this->currency_type] : 'Not Defined';
+    }
 
     /**
      *

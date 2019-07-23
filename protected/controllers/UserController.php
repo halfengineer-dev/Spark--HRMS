@@ -21,6 +21,13 @@ use yii\web\UploadedFile;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\UserRole;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\employee\models\Profile;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\pms\models\Task;
+use app\modules\review\models\Goal;
+use app\models\UserTransferForm;
+use app\modules\qa\models\Request;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -76,7 +83,7 @@ class UserController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isManager();
+                            return User::hasRole('Manager');
                         }
                     ],
                     
@@ -354,6 +361,7 @@ class UserController extends TController
      * @param integer $id
      * @return mixed
      */
+
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
@@ -364,11 +372,111 @@ class UserController extends TController
             return $this->goBack();
         }
         
-        $model->delete();
-        return $this->redirect([
-            'index'
+        $leaves = LeaveRequest::find()->andWhere([
+            'created_by_id' => $id,
+            'state_id' => LeaveRequest::STATE_PENDING
         ]);
-    }
+        if (! empty($leaves)) {
+            foreach ($leaves->each() as $leave) {
+                $leave->state_id = LeaveRequest::STATE_CANCELLED;
+                $leave->save();
+            }
+        }
+        
+        $goals = Goal::find()->andWhere([
+            'user_id' => $id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Goal::STATE_DEFINED,
+                Goal::STATE_INREVIEW
+            ]
+        ]);
+        
+        if (! empty($goals)) {
+            foreach ($goals->each() as $goal) {
+                $goal->final_rating = 0;
+                $goal->comments = 'User Deleted';
+                $goal->state_id = Goal::STATE_COMPLETED;
+                $goal->save();
+            }
+        }
+        $task = new UserTransferForm();
+        $task->task = UserTransferForm::IS_CHECKED;
+        $task->assign_to_id = Yii::$app->user->id;
+        
+        $projects = $model->getProjectsManaged();
+     
+
+       $post = Yii::$app->request->post();
+ 
+       if (isset($post['UserTransferForm'])) {
+           $assign_user_id = $post['UserTransferForm']['assign_to_id'];
+            
+           if ($assign_user_id != null && $post['UserTransferForm']['task'] == UserTransferForm::IS_CHECKED) {
+                
+                Task::reassign($assign_user_id, $id);
+
+                    if ($post['UserTransferForm']['ticket'] == UserTransferForm::IS_CHECKED) {
+                        Ticket::reassign($assign_user_id, $id);
+                       
+                 }
+                
+                 if ($post['UserTransferForm']['testrequest'] == UserTransferForm::IS_CHECKED) {
+                    Request::reassign($assign_user_id, $id);
+                }
+                
+                if ($post['UserTransferForm']['project']== UserTransferForm::IS_CHECKED) {  
+                    foreach ($projects->each() as $project) {
+                        $project->manager_id = $assign_user_id;
+                        $project->save();
+                   
+                    }
+                }
+               
+                $model->state_id = User::STATE_DELETED;
+                $profile = Profile::findActive()->andWhere([
+                    'created_by_id' => $model->id
+                ])->one();
+                
+                if ($profile != null) {
+                    $profile->exit_date = date('Y-m-d');
+
+                }
+                if ($model->save()) {
+                    
+                    Yii::$app->session->setFlash('success', 'User deleted successfully !');
+                  
+                    $this->redirect([
+                        'view',
+                        'id' => $model->id
+                    ]);
+                } 
+            }
+             else {
+                
+                if ($task->assign_to_id == null) {
+                    $task->addError('assign_to_id', 'Assign to cannot be blank.');
+                }
+                
+                if ($task->task == UserTransferForm::NOT_CHECKED) {
+                    $task->addError('task', 'Please check tasks.');
+                }
+            } 
+       }
+       $assigned_tasks = $model->assignedTasks($id);
+       $assigned_tickets = $model->assignedTickets();
+       $assigned_requests = $model->assignedRequests();
+       return $this->render('delete', [
+           'model' => $task,
+           'user' => $model,
+           'task_count' => $assigned_tasks,
+           'ticket_count' => $assigned_tickets,
+           'testrequest_count' => $assigned_requests,
+           'project_count' => is_null($projects) ? 0 : count([$projects])
+       ]);
+    } 
 
     public function actionMass($action = 'delete')
     {

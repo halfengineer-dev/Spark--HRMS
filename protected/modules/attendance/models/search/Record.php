@@ -69,13 +69,13 @@ class Record extends RecordModel
      */
     public function search($params, $state = null, $day = null)
     {
-        $query = RecordModel::find();
+        $query = RecordModel::find()->alias('a')->joinWith('user as u');
         
         if($state != null){
-            $query = $query->andWhere(['state_id' => $state]);
+            $query = $query->andWhere(['a.state_id' => $state]);
         }
         if($day != null){
-            $query = $query->andWhere(['day' => $day]);
+            $query = $query->andWhere(['a.day' => $day]);
         }
         
         $dataProvider = new ActiveDataProvider([
@@ -87,22 +87,28 @@ class Record extends RecordModel
             ]
         ]);
         
-        if (! ($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) )) {
             return $dataProvider;
         }
         
         $query->andFilterWhere([
-            'user_id' => $this->user_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'total_working_hours' => $this->total_working_hours,
-            'is_verified' => $this->is_verified,
-            'created_by_id' => $this->created_by_id
+           // 'user_id' => $this->user_id,
+            'a.type_id' => $this->type_id,
+            'a.state_id' => $this->state_id,
+            'a.total_working_hours' => $this->total_working_hours,
+            'a.is_verified' => $this->is_verified,
+            'a.created_by_id' => $this->created_by_id
         ]);
         
         $query->andFilterWhere([
             'like',
-            'id',
+            'u.full_name',
+            $this->user_id
+        ]);
+        
+        $query->andFilterWhere([
+            'like',
+            'a.id',
             $this->id
         ])
             ->andFilterWhere([
@@ -125,6 +131,7 @@ class Record extends RecordModel
             'created_on',
             $this->created_on
         ]);
+            
         
         return $dataProvider;
     }

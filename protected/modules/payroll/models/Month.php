@@ -2,6 +2,12 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
 /**
@@ -93,7 +99,7 @@ class Month extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
     }
 
     public function beforeValidate()
@@ -248,7 +254,7 @@ class Month extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -288,7 +294,7 @@ class Month extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -307,7 +313,7 @@ class Month extends \app\components\TActiveRecord
         if ($with_relations) {
             // company
             $list = $this->company;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -319,7 +325,7 @@ class Month extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -344,7 +350,7 @@ class Month extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->month = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->amount = $faker->text(10);
@@ -362,19 +368,20 @@ class Month extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
-            $model->title = isset($item['title'])?$item['title']:$faker->text(10);
-            
-            $model->month = isset($item['month'])?$item['month']:$faker->date($format = 'Y-m-d', $max = 'now');
-            
-            $model->amount = isset($item['amount'])?$item['amount']:$faker->text(10);
-            
-            $model->type_id = isset($item['type_id'])?$item['type_id']:0;
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
+            $model->month = isset($item['month']) ? $item['month'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->amount = isset($item['amount']) ? $item['amount'] : $faker->text(10);
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
-            $model->company_id = isset($item['company_id'])?$item['company_id']:1;
-            
-            $model->save();
+
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
         }
     }
 }

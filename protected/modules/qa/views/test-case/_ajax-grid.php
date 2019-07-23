@@ -32,7 +32,13 @@ if (! empty($menu))
             'title',
             /* 'description:html',*/
             /* 'expected_result:html',*/
-            'priority_id',
+            [
+                'attribute' => 'priority_id',
+                'format' => 'html',
+                'value' => function ($data) {
+                return $data->getPriority();
+                }
+                ],
             [
 				'attribute' => 'type_id',
 				'format'=>'raw',

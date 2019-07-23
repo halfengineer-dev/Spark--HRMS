@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
@@ -13,15 +12,14 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					 'layout' => 'horizontal',
-						'id'	=> 'transfer-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        'layout' => 'horizontal',
+        'id' => 'transfer-form'
+    ]);
+
+    echo $form->errorSummary($model);
+    ?>
 
 
 
@@ -31,31 +29,40 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'month')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
+		 <?php 
+/*
+     * echo $form->field($model, 'month')->widget(yii\jui\DatePicker::class,
+     * [
+     * //'dateFormat' => 'php:Y-m-d',
+     * 'options' => [ 'class' => 'form-control' ],
+     * 'clientOptions' =>
+     * [
+     * 'minDate' => date('Y-m-d'),
+     * 'maxDate' => date('Y-m-d',strtotime('+30 days')),
+     * 'changeMonth' => true,'changeYear' => true ] ])
+     */
+?>
 	 		
 
 
-		 <?php echo $form->field($model, 'date_of_payment')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
+		 <?php
+
+echo $form->field($model, 'date_of_payment')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php /* echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) */ ?>
 	 		
 
 

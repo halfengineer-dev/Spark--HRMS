@@ -1,8 +1,13 @@
 <?php
-
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\controllers;
 
@@ -26,7 +31,6 @@ class SiteController extends TController
                             'contact',
                             'about',
                             'error',
-                            'demo',
                             'pricing',
                             'privacy',
                             'terms',
@@ -48,14 +52,14 @@ class SiteController extends TController
     public function actions()
     {
         return [
-            
+
             'error' => [
                 'class' => 'yii\web\ErrorAction'
             ],
-            
+
             'captcha' => [
-                'class' => 'yii\captcha\CaptchaAction',
-            ],
+                'class' => 'yii\captcha\CaptchaAction'
+            ]
         ];
     }
 
@@ -82,7 +86,6 @@ class SiteController extends TController
 
     public function actionContact()
     {
-        
         return $this->render('contact');
     }
 
@@ -92,11 +95,6 @@ class SiteController extends TController
         return $this->render('about');
     }
 
-    public function actionDemo()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('demo');
-    }
     public function actionFeatures()
     {
         $this->layout = 'guest-main';
@@ -147,7 +145,7 @@ class SiteController extends TController
                         ),
                         'visible' => User::isAdmin()
                     );
-                    
+
                     if ($model != null)
                         $this->menu[] = array(
                             'label' => Yii::t('app', 'Update'),

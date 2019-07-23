@@ -1,0 +1,91 @@
+<?php
+
+use app\components\TGridView;
+use app\models\User;
+use yii\widgets\Pjax;
+/**
+ * @var yii\web\View $this
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var app\modules\review\models\search\Goal $searchModel
+ */
+
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Reviews'),
+    'url' => [
+        '/review'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Goals'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Team Review');
+?>
+<div class="wrapper">
+	<div class="user-index">
+		<div class=" panel ">
+
+			<div class="goal-index panel-body">
+<h3>
+<?php echo Yii::t('app','Reviews');?>
+</h3>
+
+  </div>
+		</div>
+		
+		<div class="panel panel-margin">
+			<div class="panel-body">
+				<div class="content-section clearfix">
+				
+<?php Pjax::begin(['id'=>'goal-pjax-grid']); ?>
+    <?php echo TGridView::widget([
+    	'id' => 'goal-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'tableOptions'=>['class'=>'table table-bordered'],
+        'columns' => [
+           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+           [ 
+								'name' => 'check',
+								'class' => 'yii\grid\CheckboxColumn',
+								'visible' => User::isAdmin () 
+						],
+
+            'id',
+            'title',
+            'start_date:date',
+            'end_date:date',
+            /* 'primary_targets:html',*/
+            /* 'secondary_targets:html',*/
+            /* 'other_targets:html',*/
+            'final_rating',
+            /* 'comments:html',*/
+            [
+			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
+			'value' => function ($data) { return $data->getStateBadge();  },],
+            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+			'value' => function ($data) { return $data->getType();  },],
+             [
+				'attribute' => 'user_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('user_id');  },
+				],
+             [
+				'attribute' => 'created_by_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
+				],
+             'created_on:datetime',
+
+            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
+        ],
+    ]); ?>
+<?php Pjax::end(); ?>
+</div>
+</div>
+</div>
+</div>
+</div>
+

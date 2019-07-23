@@ -81,7 +81,7 @@ class ProjectController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isManager();
+                            return User::hasRole('Manager');
                         }
                     ],
                     [
@@ -94,7 +94,7 @@ class ProjectController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isUser();
+                            return User::hasRole('Employee');
                         }
                     ],
                     [
@@ -248,6 +248,8 @@ class ProjectController extends TController
             'model' => $model
         ]);
     }
+    
+    
 
     /**
      * Clone an existing Project model.
@@ -588,6 +590,7 @@ class ProjectController extends TController
         $response['status'] = 'OK';
         return $response;
     }
+    
 
     /**
      * Updates an existing Project model.
@@ -704,8 +707,8 @@ class ProjectController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                      'visible' => User::hasRole("Manager")
                     ];
                     $this->menu['calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',
@@ -758,132 +761,6 @@ class ProjectController extends TController
                 }
                 break;
             case 'assign':
-                {
-                    $this->menu['manage'] = [
-                        'label' => '<span class="glyphicon glyphicon-list"></span>',
-                        'title' => Yii::t('app', 'Manage'),
-                        'url' => [
-                            'index'
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                    $this->menu['close-all'] = [
-                        'label' => '<span class="glyphicon glyphicon-remove">Close All</span>',
-                        'title' => Yii::t('app', 'CloseAll'),
-                        'url' => [
-                            'close-all',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                    $this->menu['release-sheet'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus">Release Sheet</span>',
-                        'title' => Yii::t('app', 'ReleaseSheet'),
-                        'url' => [
-                            'release-sheet/add',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isAdmin()
-                    ];
-                    $this->menu['view'] = [
-                        'label' => '<span class="glyphicon glyphicon-eye-open"></span>',
-                        'title' => Yii::t('app', 'View'),
-                        'url' => [
-                            'view',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                    $this->menu['delete'] = [
-                        'label' => '<span class="glyphicon glyphicon-trash">Delete</span>',
-                        'title' => Yii::t('app', 'delete'),
-                        'url' => [
-                            'delete',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isAdmin()
-                    ];
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                    $this->menu['skills'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus">Skills</span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'skill-project/add',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                    $this->menu['edit'] = [
-                        'label' => '<span class="glyphicon glyphicon-pencil"></span>',
-                        'title' => Yii::t('app', 'edit'),
-                        'url' => [
-                            'update',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isAdmin()
-                    ];
-                    $this->menu['clone'] = [
-                        'label' => '<span class="glyphicon glyphicon-file"></span>',
-                        'title' => Yii::t('app', 'clone'),
-                        'url' => [
-                            'clone',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                    $this->menu['mark-fixed'] = [
-                        'label' => '<span class="glyphicon glyphicon-ok">Mark Fixed</span>',
-                        'title' => Yii::t('app', 'Mark-Fixed'),
-                        'url' => [
-                            'mark-fixed',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                    $this->menu['platform'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus">Project-Platform</span>',
-                        'title' => Yii::t('app', 'Project-Platform'),
-                        'url' => [
-                            'platform/add',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                    $this->menu[] = [
-                        'label' => '<span class="glyphicon glyphicon-plus">Client-Status</span>',
-                        'title' => Yii::t('app', 'Client-Status'),
-                        'url' => [
-                            'client-status/add',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isAdmin()
-                    ];
-                    $this->menu['aggrement'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus">Agreement</span>',
-                        'title' => Yii::t('app', 'Project-Agreement'),
-                        'url' => [
-                            'agreement/add',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isAdmin()
-                    ];
-                    $this->menu['send'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus">Send Message</span>',
-                        'title' => Yii::t('app', 'send-message'),
-                        'url' => [
-                            'message',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isManager()
-                    ];
-                }
                 break;
             default:
             case 'view':
@@ -899,7 +776,7 @@ class ProjectController extends TController
                     if ($model != null) {
 
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',

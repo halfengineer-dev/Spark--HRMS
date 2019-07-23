@@ -1773,7 +1773,7 @@ class Project extends \app\components\TActiveRecord
                 self::STATE_DEV
             ]
         ]);
-        if (! User::isAdmin() && ! User::isManager()) {
+        if (! User::isAdmin() && ! User::hasRole('Manager')) {
             $projects->andWhere([
                 'in',
                 't.id',

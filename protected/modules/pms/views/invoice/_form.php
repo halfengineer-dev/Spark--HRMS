@@ -17,7 +17,7 @@ use app\models\User;
         // 'layout' => 'horizontal',
         'id' => 'invoice-form'
     ]);
-    
+
     echo $form->errorSummary($model);
     ?>
 
@@ -32,7 +32,7 @@ use app\models\User;
 	 		
 
 
-		 <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
+		
 	 		
 
 
@@ -41,7 +41,6 @@ use app\models\User;
 
 
 		 <?php
-
 echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
     'options' => [
@@ -53,39 +52,40 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
         'changeYear' => true
     ]
 ])?>
-	 		
+	 	
 
-
-		 <?php
-
-echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
-	 		
-
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+	 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); ?>
 	 		
 
 	</div>
 	<div class="col-md-6">
 
-		
+		 <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
+		 
+		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '---SELECT---']) ?>
+		 
+		  <?php
+
+    echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
+
+		  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		  
+		  	
+
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
 
-		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); ?>
-
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '---SELECT---']) ?>
 
 		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => '---SELECT---'])  ?>
 
@@ -93,7 +93,6 @@ echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
 
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '---SELECT---']) ?>
 	 			</div>
-
 
 
 

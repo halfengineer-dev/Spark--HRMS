@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'My');
 			<div class="goal-index panel-body">
 <h3>
 <?php echo Yii::t('app','Reviews');?>
-<h3>
+</h3>
 
   </div>
 
@@ -54,6 +54,28 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'My');
 
             'id',
             'title',
+            [
+                'attribute' => 'manager_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getRelatedDataLink('manager_id');
+                }
+                ],
+                [
+                    'attribute' => 'user_id',
+                    'format' => 'raw',
+                    'value' => function ($data) {
+                    return $data->getRelatedDataLink('user_id');
+                    }
+                    ],
+                    [
+                        'attribute' => 'state_id',
+                        'format' => 'raw',
+                        'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                        'value' => function ($data) {
+                        return $data->getStateBadge();
+                        }
+                        ],
             'start_date:date',
             'end_date:date',
             /* 'primary_targets:html',*/
@@ -61,42 +83,22 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'My');
             /* 'other_targets:html',*/
 //             'final_rating',
             /* 'comments:html',*/
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
-                'value' => function ($data) {
-                    return $data->getStateBadge();
-                }
-            ],
-            [
+           
+          /*   [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
             ],
-            [
-                'attribute' => 'manager_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('manager_id');
-                }
-            ],
-            [
-                'attribute' => 'user_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('user_id');
-                }
-            ],
+           
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
-            ],
+            ], */
             'created_on:datetime',
 
             [

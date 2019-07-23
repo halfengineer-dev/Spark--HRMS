@@ -53,7 +53,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'attribute' => 'full_name',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('user_id');
+                return ($data->user != null)? $data->getRelatedDataLink('user_id'):"";
                 }
             ],
             [
@@ -84,16 +84,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
                 'header' => '<a>Role Id</a>',
                 'format' => 'raw',
-                'value' => function ($data) {
-
-                    return $data->user->role->title;
+                'value' => function ($data) {  
+                     return isset($data->user->role)? $data->user->role->title :"";
                 }
             ],
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',
                 'template' => '{delete}',
-                'visible' => User::isManager(),
+                'visible' => User::hasRole('Manager'),
                 'buttons' => [
                     'delete' => function ($url, $model, $key) {
                         if ($model->getWorkTime() == null) {

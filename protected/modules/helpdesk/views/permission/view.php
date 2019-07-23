@@ -1,7 +1,8 @@
 <?php
 
-use app\components\useraction\UserAction;
+use app\modules\workflow\widgets\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use yii\helpers\HtmlPurifier;
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Permission */
 
@@ -79,14 +80,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 			],
         ],
     ]) ?>
-
-</div>
-<?php  echo $model->description;?>
-
-</div>
 </div>
 
-<div class="panel">
+<?php echo HtmlPurifier::process($model->description);?>
+
 		<?php				echo UserAction::widget ( [
 						'model' => $model,
 						'attribute' => 'state_id',
@@ -94,9 +91,9 @@ $this->params['breadcrumbs'][] = (string)$model;
 				] );
 				?>
 
-</div>
- 
 
+ </div>
+</div>
 
 	<div class=" panel ">
 				<div class=" panel-body ">
@@ -105,7 +102,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();
 ?>

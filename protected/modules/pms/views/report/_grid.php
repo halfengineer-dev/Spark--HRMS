@@ -50,7 +50,7 @@ use app\models\User;
                 }
             ],
             'planned_end_date:date',
-            User::isManager()?[
+            User::hasRole('Manager')?[
                 'header' => '<a>Action</a>',
                 'class' => 'app\components\TActionColumn'
             ]

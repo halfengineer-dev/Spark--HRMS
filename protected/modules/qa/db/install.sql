@@ -173,8 +173,48 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_result` (
   CONSTRAINT `fk_qa_result_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+-- -------------------------------------------
+-- TABLE `tbl_qa_timer`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_qa_timer`;
+CREATE TABLE IF NOT EXISTS `tbl_qa_timer` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `work_time` int(11) NOT NULL,
+  `request_id` int(11) NOT NULL,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime NOT NULL,
+  `stopped_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_qa_timer_request` (`request_id`),
+  CONSTRAINT `fk_qa_timer_request` FOREIGN KEY (`request_id`) REFERENCES `tbl_qa_request` (`id`),
+  KEY `fk_qa_timer_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_qa_timer_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+-- -------------------------------------------
+-- TABLE `tbl_qa_issue`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_qa_issue`;
+CREATE TABLE IF NOT EXISTS `tbl_qa_issue` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `description` text COLLATE utf8_unicode_ci,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL,
+  `test_request_id` int(11) NOT NULL,
+  `created_by_id` int(11) DEFAULT NULL,
+  `created_on` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_qa_issue_request` (`test_request_id`),
+  KEY `fk_qa_issue_user` (`created_by_id`),
+
+  CONSTRAINT `fk_qa_issue_request` FOREIGN KEY (`test_request_id`) REFERENCES `tbl_qa_request` (`id`),
+  CONSTRAINT `fk_qa_issue_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 COMMIT;
+

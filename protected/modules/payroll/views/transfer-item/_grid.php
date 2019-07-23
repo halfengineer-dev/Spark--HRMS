@@ -1,5 +1,4 @@
 <?php
-
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -9,6 +8,7 @@ use app\models\User;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\payroll\models\search\TransferItem $searchModel
@@ -17,18 +17,22 @@ use yii\widgets\Pjax;
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_transfer-item-grid"])?>
 <?php Pjax::begin(['id'=>'transfer-item-pjax-grid']); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'transfer-item-grid-view',
+    <?php
+
+echo TGridView::widget([
+        'id' => 'transfer-item-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-           [ 
-								'name' => 'check',
-								'class' => 'yii\grid\CheckboxColumn',
-								'visible' => User::isAdmin () 
-						],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
 
             'id',
             'title',
@@ -56,9 +60,13 @@ use yii\widgets\Pjax;
 				],*/
             /* 'created_on:datetime',*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 <script> 
 $('#bulk_delete_transfer-item-grid').click(function(e) {

@@ -23,6 +23,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class="col-md-6">
+		<?php  echo $model->description;?>
+		</div>
+		
+		<div class="col-md-6">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'milestone-detail-view',
         'model' => $model,
@@ -36,6 +41,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'value' => $model->getRelatedDataLink('project_id'),
 			],
             /*'description:html',*/
+            'amount',
+            [
+                'attribute' => 'currency_type',
+                'value' => $model->getCurrencyType(),
+            ],
             'planned_start_date:date',
             'planned_end_date:date',
             'actual_start_date:datetime',
@@ -49,7 +59,6 @@ $this->params['breadcrumbs'][] = (string)$model;
                 'format' => 'raw',
                 'value' => $model->getExchangedAmount()
             ], */
-            'amount',
             'created_on:datetime',
             [
 			'attribute' => 'created_by_id',
@@ -58,10 +67,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			],
         ],
     ]) ?>
-
-
-<?php  echo $model->description;?>
-
+</div>
 </div>
 </div>
 <div class="panel">

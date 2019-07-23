@@ -1,7 +1,9 @@
 <?php
 use app\base\TPageHeader;
-use yii\jui\Tabs;
-use app\models\User;
+use yii2fullcalendar\yii2fullcalendar;
+use yii\helpers\Url;
+use yii\web\JsExpression;
+use function GuzzleHttp\default_user_agent;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -15,9 +17,7 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
-
 ?>
-
 
 <div class="wrapper">
 	<div class="user-index">
@@ -28,21 +28,28 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <?=  TPageHeader::widget(); ?>
 <div class="panel-body">
 						<div class="content-section clearfix">
+						
+						 <?php
+    $JSEventClick = <<<EOF
+function(calEvent, jsEvent, view) {
+ window.location.href = calEvent.url;
+}
+EOF;
+    ?>
+    
+    
 	<?php
-
-  echo Tabs::widget([
-    'items' => [
-        [
-            'label' => 'Calender',
-            'content' => $this->render('/calendar/attendence')
-        ],
-        [
-            'label' => 'Birthdays & Anniversaries',
-            'content' => $this->render('/calendar/occasion')
-        ],
-    ]
-]);  
-  
+	
+	echo yii2fullcalendar::widget([
+	    'events' => $events,
+	    'options' => [
+	        'lang' => 'eng',
+	        'ajaxEvents' => Url::to([
+	            '/timetrack/default/jsoncalendar'
+	        ]),
+	        'eventClick' => new JsExpression($JSEventClick)
+	    ]
+	]);
 ?>
 
 </div>

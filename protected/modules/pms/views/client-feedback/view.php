@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\helpers\HtmlPurifier;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ClientFeedback */
 
@@ -23,6 +24,13 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+
+			<div class="col-sm-6">
+				<p>
+					<strong>CONTENT : </strong><?php  echo HtmlPurifier::process($model->content);?></p>
+			</div>
+
+			<div class="col-sm-6">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'client-feedback-detail-view',
         'model' => $model,
@@ -51,9 +59,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'created_on:datetime',
         ],
     ]) ?>
-
-
-<?php  echo $model->content;?>
+</div>
 
 
 		<?php				echo UserAction::widget ( [
@@ -64,8 +70,8 @@ $this->params['breadcrumbs'][] = (string)$model;
 				?>
 
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">

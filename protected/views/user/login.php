@@ -76,7 +76,7 @@ if (Yii::$app->session->hasFlash('success')) :
                   <?php echo $form->field($model, 'rememberMe')->checkbox();?>
             </div>
 				</div>
-				<div class="col-md-6">
+				<div class="col-md-6 text-right">
 					<a class="forgot-password"
 						href="<?php echo Url::toRoute(['user/recover'])?>">Forgot
 						Password? </a>

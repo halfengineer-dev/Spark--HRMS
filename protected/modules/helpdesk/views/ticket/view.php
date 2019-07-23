@@ -1,8 +1,10 @@
 <?php
 
-use app\components\useraction\UserAction;
+use app\modules\workflow\widgets\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\widgets\TimerWidget;
+use yii\helpers\HtmlPurifier;
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Ticket */
 
@@ -88,9 +90,17 @@ $this->params['breadcrumbs'][] = (string)$model;
     ]) ?>
 </div>
 
-<?php  echo $model->description;?>
+<?php
+ if (Yii::$app->user->id == $model->assign_to_id) {
+echo TimerWidget::widget([
+    'model' => $model,
+    'model_id' => $model->id
+]);
+ }
+?>
+<?php  echo HtmlPurifier::process($model->description);?>
 </div>
-</div>
+
 
 <div class="panel">
 
@@ -103,7 +113,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		
 </div>
-
+</div>
 
 	<div class=" panel ">
 				<div class=" panel-body ">
@@ -112,7 +122,8 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Timers', 'timers', 'Timer', $model);
+$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();
 ?>

@@ -2,6 +2,12 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
 /**
@@ -17,8 +23,10 @@
  */
 namespace app\modules\payroll\models;
 
-use app\models\User;
 use Yii;
+use app\models\Feed;
+use app\models\User;
+use yii\helpers\ArrayHelper;
 
 class Setting extends \app\components\TActiveRecord
 {
@@ -102,6 +110,13 @@ class Setting extends \app\components\TActiveRecord
             [
                 [
                     'title',
+                    'key'
+                ],
+                'unique'
+            ],
+            [
+                [
+                    'title',
                     'key',
                     'value'
                 ],
@@ -140,7 +155,7 @@ class Setting extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -175,8 +190,15 @@ class Setting extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
+    }
+    
+    public static function getValueData($key)
+    {
+        return self::findOne([
+            'key' => $key
+        ]);
     }
 
     public function asJson($with_relations = false)
@@ -191,7 +213,7 @@ class Setting extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -216,7 +238,7 @@ class Setting extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->key = $faker->text(10);
             $model->value = $faker->text(10);
@@ -231,13 +253,15 @@ class Setting extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->key = isset($item['key']) ? $item['key'] : $faker->text(10);
-            
+
             $model->value = isset($item['value']) ? $item['value'] : $faker->text(10);
-            $model->save();
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
         }
     }
 }

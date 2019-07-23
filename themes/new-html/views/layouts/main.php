@@ -9,6 +9,8 @@ use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
 use app\modules\notification\widgets\NotificationWidget;
 use app\modules\favorite\widgets\FavoriteNavbar;
+use app\modules\pms\models\Timer;
+use app\models\User;
 
 $user = Yii::$app->user->identity;
 
@@ -38,17 +40,13 @@ $this->beginPage()?>
     <?php
     
     $this->head()?>
-    <meta name="viewport"
-	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 
-<link rel="shortcut icon"
-	href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
+<link rel="shortcut icon" href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
 
 
 <!--common style-->
-<link href="<?php
-
-echo $this->theme->getUrl('css/style-admin.css')?>"
+<link href="<?php echo $this->theme->getUrl('css/style-admin.css')?>"
 	rel="stylesheet">
 
 <link
@@ -67,8 +65,7 @@ echo $this->theme->getUrl('css/font-awesome.css')?>"
 </head>
 
 
-<body
-	class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">
+<body class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">
 
 <?php
 
@@ -138,7 +135,33 @@ $this->beginBody()?>
 
 							     <?php   TActiveForm::end();  ?>
 							  </div>
-				</div>
+							 </div>
+							  <div class="pull-left">
+							  	<?php if(!User::isAdmin()){?>	
+							
+											<span id="timer-run" class="d-flex">
+						<?php
+							
+							$timer = Timer::getCurrentTimer ();
+							if ($timer != null) {
+								?>
+				
+									 	<div class="left-data"><?php echo $timer->task->linkify();?></div>
+									 	
+									 	<input type="hidden" id="model-id"
+										value="<?php echo $timer->task_id; ?>"><a
+										class="vd_menu-search-submit" id="stop-btn"> <i
+											class="fa fa-stop"></i>
+									</a> 
+										
+							<?php 	}else{ ?>
+									  <div class="left-data  text-center"><a href="" class="font12">Timer not Running</a></div>	
+						    <?php }?>							
+									</span>
+							
+							<?php }?>
+							  </div>
+				
 				<!--mega menu end-->
 				<div class="notification-wrap">
 
@@ -149,17 +172,7 @@ $this->beginBody()?>
 						<ul class="notification-menu">
 						<li><?php echo FavoriteNavbar::widget();?></li>
 							<li><?php echo NotificationWidget::widget();?></li>
-							<li><a href="" class="taskname">
-									<div class="input-group">
-										<input type="text" class="form-control"
-											value="98284 [2019-05-20] [Medium] Frontend deisgn also need to create new version of promis"
-											readonly=""> <span
-											class="input-group-addon last btn bg-green"><i
-											class="fa fa-stop"></i></span>
-									</div>
-							</a></li>
-							
-							
+						
 					<!-- Quick Apps -->
 					<li class=" dropdown"><a href="#"
 						data-toggle="dropdown"> <i class="zmdi zmdi-apps mainicon"></i>
@@ -361,6 +374,24 @@ $this->beginBody()?>
 
        // update();
         //setInterval(update, 10000);
+    	$(document).delegate('#stop-btn','click',function(){
+    		var id = $('#model-id').val();
+    		 $.ajax({
+    	         'url':  "<?php echo Url::toRoute(['pms/timer/stop'])?>/"+id,
+    	         'success':function(response) {
+    	        	 if ( response.status == "OK" ) {
+        	        	 
+    	        		 $("#timer-run").html(response.html);
+        				 location.reload();
+					}
+    				 
+    	             },
+    	         'error':function(data){
+    		         console.log('data'+data);
+    	            // alert(data);
+    	         }
+    	     });
+    	});
     });
   </script>
 	<script type="text/javascript">

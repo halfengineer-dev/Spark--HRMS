@@ -532,5 +532,16 @@ class Timer extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
+    
+    public static function getCurrentTimer()
+    {
+        $timer = self::find()->where([
+            'created_by_id' => Yii::$app->user->id,
+            'state_id' => self::STATE_START
+        ])->one();
+   
+        return $timer;
+    }
+    
 
 }

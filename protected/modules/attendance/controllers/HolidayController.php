@@ -34,7 +34,8 @@ class HolidayController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -48,8 +49,8 @@ class HolidayController extends TController
                             'view',
                             'update',
                             'clone', 
-                            'ajax',
-                            'mass'
+                            'ajax'
+                           
                         ],
                         'allow' => true,
                         'roles' => [
@@ -322,7 +323,7 @@ class HolidayController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
@@ -345,5 +346,16 @@ class HolidayController extends TController
                     }
                 }
         }
+    }
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Holiday::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

@@ -5,11 +5,12 @@ use app\modules\qa\widgets\TimerWidget;
 use app\modules\qa\models\Request;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\helpers\HtmlPurifier;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Qas'),
+    'label' => Yii::t('app', 'Qa'),
     'url' => [
         '/qa'
     ]
@@ -40,7 +41,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<p>
 					<strong>DESCRIPTION : </strong>
 				</p>
-			<?php  echo $model->description;?>
+			<?php  echo HtmlPurifier::process($model->description);?>
 			</div>
 			<div class="col-sm-6">
     <?php
@@ -55,18 +56,6 @@ echo \app\components\TDetailView::widget([
             'id',
             'title',
             /*'description:html',*/
-            'build_path',
-            'build_access:html',
-            [
-                'attribute' => 'platform_id',
-                'format' => 'raw',
-                'value' => $model->getPlatforms()
-            ],
-            [
-                'attribute' => 'test_plan_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('test_plan_id')
-            ],
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -78,36 +67,48 @@ echo \app\components\TDetailView::widget([
                 'value' => $model->getRelatedDataLink('type_id')
             ],
             [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ],
-            [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
                 'value' => $model->getPriority()
             ],
-            'progress_id',
-            'check_date:datetime',
-            'start_date:datetime',
-            'end_date:datetime',
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'value' => $model->getPlatforms()
+            ],
+            [
+                'attribute' => 'test_plan_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('test_plan_id')
+            ],
             [
                 'attribute' => 'result',
                 'format' => 'raw',
                 'value' => $model->getResultBadge()
             ],
+            'build_path',
+            'build_access:html',
+            'start_date:datetime',
+            'end_date:datetime',
+            'check_date:datetime',
             'created_on:datetime',
             'update_time:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ],
             [
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('assign_to_id')
             ],
-            [
-                'attribute' => 'created_by_id',
+            'progress_id',
+          /*   [
+                'attribute' => 'state_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
-            ]
+                'value' => $model->getStateBadge()
+            ], */
         ]
     ])?>
 

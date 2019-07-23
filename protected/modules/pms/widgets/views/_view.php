@@ -68,9 +68,9 @@ function start($bool)
 		 $.ajax({
 	            'url': '<?php echo Url::toRoute(['timer/start','id'=>$model->id])?>',
 	            'success':function(response) {
-					console.log(response);
-					//$("#timer-run").html(response.html);
-					//window.alert("Timer has started");
+	           	 if ( response.status == "OK" ) {
+		           	 $("#timer-run").html(response.html);
+	           	 }
 	                }
 	        });
 		}
@@ -87,9 +87,9 @@ function stop(){
 		 $.ajax({
 	            'url': '<?php echo Url::toRoute(['timer/stop','id'=>$model->id])?>',
 	            'success':function(response) {
-	            	//$("#timer-run").html(response.html);
-	            	//location.reload();
-					console.log(response);
+	            	 if ( response.status == "OK" ) {
+		            	 $("#timer-run").html(response.html);
+	 	           	 }
 	                }
 	        });
 		

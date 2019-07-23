@@ -32,10 +32,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             'id',
             'title',
             /*'description:html',*/
-            [
+           /*  [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             'created_on:datetime',
         ],
     ]) ?>

@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="project-status-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['title'=>"Project Status"]); ?>
+			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -39,8 +39,13 @@ $this->params['breadcrumbs'][] = (string) $model;
             'id',
             'date:date',
             'workTime',
-            'rate',
             [
+                'attribute' => 'project_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('project_id')
+            ],
+            'rate',
+           /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
@@ -48,12 +53,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
-            ],
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id')
-            ],
+            ], */
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

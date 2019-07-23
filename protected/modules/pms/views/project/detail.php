@@ -1,5 +1,6 @@
 <?php
 use app\modules\pms\models\search\SkillProject;
+use app\models\User;
 
 ?>
 
@@ -28,7 +29,15 @@ use app\modules\pms\models\search\SkillProject;
 		<?php }?>
 			
     <?php
-
+    if(User::hasRole('Manager')){
+        [
+            'attribute' => 'client_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('client_id')
+        ];
+    }
+        ?>
+        <?php
     echo \app\components\TDetailView::widget([
         'id' => 'project-detail-view',
         'model' => $model,
@@ -38,11 +47,7 @@ use app\modules\pms\models\search\SkillProject;
         'attributes' => [
             'id',
             'title',
-            [
-                'attribute' => 'client_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('client_id')
-            ],
+           
 
             [
                 'attribute' => 'type_id',
@@ -70,29 +75,29 @@ use app\modules\pms\models\search\SkillProject;
             
             
           
-           [
+         /*   [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
-            ],
+            ], */
 
-            'progress_id',
+            // 'progress_id',
             // 'avg_rate',
             // 'total_time:datetime',
-            'lead_id',
+            // 'lead_id',
             // 'old_project_id',
 
-            [
-                'attribute' => 'skills',
-                'format' => 'raw',
-                'value' => $model->getskills()
-            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id')
-            ]
+            ],
+            [
+                'attribute' => 'skills',
+                'format' => 'raw',
+                'value' => $model->getskills()
+            ],
         ]
     ])?>
     </div>

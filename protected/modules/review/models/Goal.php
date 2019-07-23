@@ -1162,15 +1162,15 @@ class Goal extends \app\components\TActiveRecord
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
         
-        $subQuery = Favorite::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
-            'model_type' => get_class($model)
+        $subQuery = Favorite::find()->alias('f')->select('model_id')->where([
+            'f.created_by_id' => \Yii::$app->user->id,
+            'f.state_id' => Favorite::STATE_ACTIVE,
+            'f.model_type' => get_class($model)
         ]);
         
         $dataProvider->query->andWhere([
             'in',
-            'id',
+            'g.id',
             $subQuery
             
         ]);

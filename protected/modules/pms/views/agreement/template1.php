@@ -1,25 +1,31 @@
 <?php
+
 use app\modules\pms\models\Milestone;
 ?>
 
 <font face="arial" size="">
 
-	<center align="center">SOFTWARE DEVELOPMENT AGREEMENT</center> <br /> <br />
-	<b>THIS AGREEMENT </b>is made on <b><?php echo date('M d,Y');?> BETWEEN</b>
-	<br /> <br /> 1. <b>[" <?php
+	<h4><center align="center">SOFTWARE DEVELOPMENT AGREEMENT</center></h4>
+	<p><b>THIS AGREEMENT </b>is made on <b><?php echo date('M d,Y');?> BETWEEN</b></p>
+	 <p>1. <b>[" <?php
 
 if (! empty($client->company_name)) {
     echo $client->company_name;
 }
-?>",<?php echo $client->address;?>], </b>(the " Client "); and <br /> <br />
-	2. <b>["<?php echo "ToXSL Technologies Pvt. Ltd, C-127,Sector -72, Mohali, India"; ?>"] </b>
-	<b>, </b>(the " Developer "), <br> <br> <br> WHEREAS, Developer is
+?>",<?php echo $client->address;?>], </b>(the " Client "); and </p>
+
+
+	<p>	2. <b>["<?php echo "ToXSL Technologies Pvt. Ltd, C-127,Sector -72, Mohali, India"; ?>"] </b>
+	<b>, </b>(the " Developer "), </p>
+	
+	<p> WHEREAS, Developer is
 	engaged in the business of Web and Android/iPhone Application
 	development, WHEREAS, Client wishes to utilize the services of
 	Developer in connection with the development of certain software
-	identified as <b><?php echo $project->title;?></b>(the "Software"). <br />
-	NOW, THEREFORE, Developer and Client agree as follows: <br>
-	<ul type="1">
+	identified as <b><?php echo $project->title;?></b>(the "Software").</p>
+	
+	<p>NOW, THEREFORE, Developer and Client agree as follows: </p>
+	<ol type="1">
 		<?php if($checks['is_scope']){?>
 			<li><b> Scope of Services</b> <br /> Developer will perform the
 			services described in requirement document, in order to develop and
@@ -27,8 +33,7 @@ if (! empty($client->company_name)) {
 			time set forth therein. Client will cooperate with Developer's
 			reasonable requests for information and data necessary for the
 			completion of the Work.</li>
-		<br />
-		<br>
+		
 			<?php }?>
 			<?php if($checks['is_terms']){?>
 			<li><b> Term and Termination</b> <br /> Unless terminated as provided
@@ -39,8 +44,7 @@ if (! empty($client->company_name)) {
 			material breach, provided, however, that the terminating party has
 			given the other party at least twenty-one (21) days written notice of
 			and the opportunity to cure the breach.</li>
-		<br />
-		<br>
+		
 			<?php }?>
 			<?php if($checks['is_confidential']){?>
 			<li><b> Ownership of Intellectual Property</b> <br> To the extent
@@ -48,8 +52,7 @@ if (! empty($client->company_name)) {
 			this Agreement, Developer hereby assigns to Client all rights, title,
 			and interest in any intellectual property created of developed by
 			Developer for Client under this Agreement.</li>
-		<br>
-		<br>
+		
 			<?php }?>
 			<?php if($checks['is_warranty']){?>
 			<li><b> Confidential Information</b> <br /> All information relating
@@ -68,8 +71,7 @@ if (! empty($client->company_name)) {
 			information that is independently developed by the parties, lawfully
 			becomes a part of the public domain, or of which the parties gained
 			knowledge or possession free of any confidentiality obligation.</li>
-		<br>
-		<br>
+		
 			<?php }?>
 			<?php if($checks['is_liability']){?>
 			<li><b>Warranty and Disclaimer</b> <br> Developer warrants the
@@ -92,14 +94,12 @@ if (! empty($client->company_name)) {
 			PERFORMANCE OF DEVELOPER'S WORK, WHETHER IN CONTRACT, TORT OR
 			OTHERWISE, EVEN IT HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH LOSS
 			OR DAMAGES.</li>
-		<br>
-		<br>
+		
 		<li><b>Relation of Parties</b><br /> The performance by Developer of
 			its duties and obligations under this Agreement will be that of an
 			independent contractor, and nothing in this agreement will create or
 			imply an agency relationship between Developer and Client.</li>
-		<br>
-		<br>
+		
 			<?php }?>
 			<?php if($checks['is_mediation']){?>
 			<li><b>Arbitration and Mediation</b><br /> Except as described in
@@ -112,8 +112,7 @@ if (! empty($client->company_name)) {
 			fees (other than attorneys fees) associated with the mediation or
 			arbitration shall be shared equally by the parties. Each party shall
 			be responsible for its attorneys' fees associated with arbitration.</li>
-		<br>
-		<br>
+		
 			<?php }?>
 			<?php if($checks['is_miscellaneous']){?>
 			<li><b> Miscellaneous</b> <br /> This Agreement shall be construed
@@ -125,8 +124,7 @@ if (! empty($client->company_name)) {
 			Agreement is held invalid or otherwise unenforceable, the
 			enforceability of the remaining provisions of this Agreement will not
 			be impaired thereby.</li>
-		<br />
-		<br />
+		
 			
 			<?php }?>
 			<?php if($checks['is_payment']){?>
@@ -141,11 +139,14 @@ if (! empty($client->company_name)) {
 			termination without cause, Client agrees to pay Developer for all of
 			Developer's Work performed up to the date of termination.</li>
 				<?php }?>
-		</ul> <br> <?php //if($data['milestones']){?> <b>Milestone Terms:</b>
-	<br /> <br /> <?php if($milestones){?>
-
+		</ol> <br>
+		
+		<h4> <?php //if($data['milestones']){?> Milestone Terms:</h4>
+	<?php if($milestones){?>
+		
+		<div class="table-responsive">
 		<table border="1" align="center" font-family="arial" class="table">
-
+		<tbody>
 		<tr bgcolor="#ccc">
 			<td class="subheading tbltd centertxt">S.No</td>
 			<td class="subheading tbltd centertxt">Deliverable</td>
@@ -193,8 +194,9 @@ if (! empty($client->company_name)) {
 			<td class="centertxt"><?php  echo Milestone::totalAmount($project->id);?>
 				</td>
 		</tr>
-
+		</tbody>
 	</table> <?php }?> 
+	</div>
 		<br /> <br /> 
 
 		

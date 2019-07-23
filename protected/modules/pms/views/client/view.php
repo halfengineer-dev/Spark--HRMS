@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'email:email',
             'phone',
             'alternate_email:email',
-            'company_name',
+            //'company_name',
             'skype_id',
             'address',
             'country',
@@ -41,7 +41,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],
-          //  'company_id',
+            [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('company_id')
+            ],
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',

@@ -52,6 +52,15 @@ class GoalController extends TController
                     ],
                     [
                         'actions' => [
+                            'team-review'
+                            ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                        return User::hasRole('Manager');
+                        }
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'add',
                             'view',
@@ -417,6 +426,20 @@ class GoalController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+    
+    public function actionTeamReview($id = null)
+    {
+        $model = new Goal();
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+     
+        $this->updateMenuItems($model);
+        
+        return $this->render('team-review', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
 
     public function actionReview($id = null)
     {
@@ -629,7 +652,7 @@ class GoalController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',

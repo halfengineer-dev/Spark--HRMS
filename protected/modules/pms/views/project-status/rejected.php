@@ -51,6 +51,13 @@ echo TGridView::widget([
             ],
             
             'id',
+            [
+                'attribute' => 'project_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getRelatedDataLink('project_id');
+                }
+                ],
             'date:date',
             /* 'release_info:html',*/
             /* 'work_done:html',*/
@@ -65,20 +72,13 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            [
+         /*    [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ],
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('project_id');
-                }
-            ],
+            ], */
             /* 'created_on:datetime',*/
             [
                 'attribute' => 'created_by_id',

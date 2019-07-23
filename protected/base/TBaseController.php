@@ -103,35 +103,29 @@ abstract class TBaseController extends Controller
     public function renderNav()
     {
         $nav_left = [
-            'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '#', 'dashboard', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Developer'), '//dashboard/index', 'tachometer', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'IT'), '//dashboard/it', 'tachometer', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'BDE'), '//dashboard/bde', 'tachometer', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'HR'), '//dashboard/hr', 'tachometer', User::isAdmin()),
-           ]),
-            'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', (! User::isGuest())),
+            'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'dashboard', true),
+            'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::hasRole('Employee'), [
+                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//user-status/rejected', 'ban', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status', 'check-square', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Daily Status'), '//user-status', 'check-square-o', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Daily Status'), '//user-status', 'check-square-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Team Goal'), '//review/default/teamReview', 'flag', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calender-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Team Goal'), '//review/goal/team-review', 'flag', User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Tickets'), '//support/ticket', 'ticket', (! User::isGuest())),
             ]),
-            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isManager(), [
-                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isManager()),
+            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasRole('Manager'), [
+                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'tasks', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Notices'), '//notice/index/', 'tasks', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isManager()),
-                self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'tasks', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'tasks', User::isManager()),
-                self::addMenu(Yii::t('app', 'Features'), '//feature/index/', 'tasks', User::isManager()),
+                self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'key', User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'key', User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Features'), '//feature/index/', 'tasks', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Settings'), '//setting/index/', 'cog', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Logger'), '//logger/log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
@@ -139,40 +133,39 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'retweet', (! User::isGuest()))
             ]),
-            'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'tasks', User::isManager(), [
-                self::addMenu(Yii::t('app', 'Users'), '//user-role', 'user', User::isManager()),
-                self::addMenu(Yii::t('app', 'Department'), '//department', 'user', User::isManager()),
+            'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'tasks', User::hasRole('Manager'), [
+                self::addMenu(Yii::t('app', 'Users'), '//user-role', 'user', User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Department'), '//department', 'user', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Companies'), '//company', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Skill'), '//skill/type/index', 'graduation-cap', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Project'), '//pms/project-type/index', 'database', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Task'), '//pms/task-type/index', 'tumblr-square', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'tumblr-square', User::hasRole('Manager'))),
                 self::addMenu(Yii::t('app', 'Poll'), '//poll/type/index', 'tumblr-square', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Feature'), '//feature/type/index', 'tumblr-square',User::isManager()),
+                self::addMenu(Yii::t('app', 'Feature'), '//feature/type/index', 'tumblr-square',User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Award'), '//employee/award-type/index', 'user', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Expense'), '//finance/expense-type', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income-type', 'briefcase', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'tasks', User::isManager()),
-                self::addMenu(\Yii::t('app', 'QA Types'), '//qa/type', 'lock', User::isUser())
+                self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'tasks', User::hasRole('Manager')),
+                self::addMenu(\Yii::t('app', 'QA'), '//qa/type', 'lock', User::hasRole('Employee'))
             ])
         ];
         if (yii::$app->hasModule('pms')) {
-            $nav_left['pms'] = self::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', User::isUser(), [
-                self::addMenu(\Yii::t('app', 'Home'), '//pms', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'th-list', User::isManager()),
-                self::addMenu(\Yii::t('app', 'Projects'), '//pms/project/my-projects', 'th-list', User::isUser()&& !User::isManager()),
-                self::addMenu(\Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::isUser()),
+            $nav_left['pms'] = self::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', User::hasRole('Employee'), [
+                self::addMenu(\Yii::t('app', 'Home'), '//pms', 'lock', User::hasRole('Employee')),
+                self::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'th-list', User::hasRole('Manager')),
+                self::addMenu(\Yii::t('app', 'Projects'), '//pms/project/my-projects', 'th-list', User::hasRole('Employee') && !User::hasRole('Manager')),
+                self::addMenu(\Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::hasRole('Employee')),
                 self::addMenu(\Yii::t('app', 'Clients'), '//pms/client', 'user', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::isManager())
+                self::addMenu(\Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRole('Manager'))
             ]);
         }
         if (yii::$app->hasModule('qa')) {
-            $nav_left['qa'] = self::addMenu(\Yii::t('app', 'QA'), '#', 'key ', User::isUser(), [
+            $nav_left['qa'] = self::addMenu(\Yii::t('app', 'QA'), '#', 'key ', User::hasRole('Employee'), [
                 self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', User::isUser()),
-
-                self::addMenu(\Yii::t('app', 'Types'), '//qa/type', 'lock', User::isAdmin())
+                self::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', User::hasRole('Employee')),
+                self::addMenu(\Yii::t('app', 'Issue'), '//qa/issue', 'lock', User::hasRole('Employee'))
             ]);
         }
         if (yii::$app->hasModule('gitlab')) {

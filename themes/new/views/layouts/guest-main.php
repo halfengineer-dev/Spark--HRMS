@@ -154,8 +154,8 @@ AppAsset::register($this);
 							</div>
 							<!-- logo -->
 							<div class="vd_panel-menu visible-sm visible-xs">
-								<span class="menu visible-xs" data-action="submenu"> <i
-									class="fa fa-bars"></i>
+								<span class="menu visible-xs"> <i
+									class="fa  fa-bars"></i>
 								</span>
 							</div>
 							<!-- vd_panel-menu -->
@@ -168,7 +168,7 @@ AppAsset::register($this);
 							<div class="col-sm-12 col-xs-12">
 								<div class="vd_mega-menu-wrapper horizontal-menu">
 									<div class="vd_mega-menu">
-										<ul class="mega-ul nav custom-nav">
+										<ul class="mega-ul nav custom-nav" id="data">
 											<li class=""><a href="<?= Url::home();?>" class="mega-link">
 													<span class="menu-text">Home</span>
 											</a></li>
@@ -187,9 +187,6 @@ AppAsset::register($this);
 									</div>
 								</div>
 							</div>
-
-
-
 						</div>
 					</div>
 				</div>
@@ -199,8 +196,6 @@ AppAsset::register($this);
 
 		</header>
 		<!-- Header Ends -->
-
-
 		<!-- body content start-->
 		<div class="main_wrapper">
                  <?= $content?>

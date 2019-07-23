@@ -2,6 +2,12 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
 /**
@@ -302,7 +308,7 @@ class TransferItem extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -342,7 +348,7 @@ class TransferItem extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -366,7 +372,7 @@ class TransferItem extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -378,7 +384,7 @@ class TransferItem extends \app\components\TActiveRecord
             }
             // transfer
             $list = $this->transfer;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -403,7 +409,7 @@ class TransferItem extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->amount = $faker->text(10);
             $model->month = $faker->date($format = 'Y-m-d', $max = 'now');
@@ -426,29 +432,30 @@ class TransferItem extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->amount = isset($item['amount']) ? $item['amount'] : $faker->text(10);
-            
+
             $model->month = isset($item['month']) ? $item['month'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->account_name = isset($item['account_name']) ? $item['account_name'] : $faker->name;
-            
+
             $model->account_number = isset($item['account_number']) ? $item['account_number'] : $faker->text(10);
-            
+
             $model->ifsc_code = isset($item['ifsc_code']) ? $item['ifsc_code'] : $faker->text(10);
-            
+
             $model->bank_name = isset($item['bank_name']) ? $item['bank_name'] : $faker->name;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
-            
+
             $model->transfer_id = isset($item['transfer_id']) ? $item['transfer_id'] : 1;
-         //   $model->save();
-            $model->save();
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
         }
     }
 }

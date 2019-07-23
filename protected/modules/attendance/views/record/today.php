@@ -14,7 +14,7 @@ use app\modules\attendance\models\LeaveRequest;
 				<td colspan="6" width="100%" style="text-align:center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('h:i:s',strtotime($date))." )";?></b></td>
 			</tr>
 			<tr align="center">
-				<td class="subheading centertxt" width="20%">Promis ID</td>
+				<td class="subheading centertxt" width="15%">Promis ID</td>
 				<td class="subheading centertxt" width="30%">Name</td>
 				<td class="subheading centertxt" width="15%">State</td>
 				<td class="subheading centertxt" width="25%">Department</td>
@@ -24,25 +24,22 @@ use app\modules\attendance\models\LeaveRequest;
 			    
 			    if($user->user->role_id != 0){
 			        $leave_request = LeaveRequest::isOnLeave($user->user->id, $date);
-				  	
-				  	if($leave_request != null){
-				  		if($leave_request->is_halfday == 0 && $leave_request->is_shortleave == 0){
-				  			$leave = '<small class="lesshour">On Leave</span>';
-				  		}
-				  		elseif($leave_request->is_halfday == 1){
-				  			$leave = '<small class="lesshour">On HalfDay</span>';
-				  		}
-				  		elseif($leave_request->is_shortleave == 1){
-				  			$leave = '<small class="lesshour">On ShortLeave</span>';
-				  		}
-				  	}else{
-				  		$leave = null;
-				  	}  
+			        if ($leave_request != null) {
+			            if ($leave_request->is_halfday == 0 && $leave_request->is_shortleave == 0) {
+			                $leave = '<small class="lesshour">On Leave</span>';
+			            } elseif ($leave_request->is_halfday == 1) {
+			                $leave = '<small class="lesshour">On HalfDay</span>';
+			            } elseif ($leave_request->is_shortleave == 1) {
+			                $leave = '<small class="lesshour">On ShortLeave</span>';
+			            }
+			        } else {
+			            $leave = null;
+			        }
 			?>
 			<tr align="center">
 				<td class="centertxt"><?php echo $user->user->id; ?></td>
 				<td class="centertxt"><?php echo $user->user->full_name; ?></td>
-				<td class="centertxt"><?php echo $user->user->getState(); ?></td>
+				<td class="centertxt"><?php echo $user->getState(); ?></td>
 				<td class="centertxt"><?php echo $user->user->department; ?></td>
 				<td class="centertxt"><?php echo $leave ?></td>
 			</tr>
