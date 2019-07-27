@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
@@ -84,11 +90,31 @@ class AgreementController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id=null)
     {
         $searchModel = new AgreementSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+        $params = Yii::$app->request->queryParams;
+        
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['Agreement']['project_id'] = $project->id;
+        }
+        
+        $dataProvider = $searchModel->search($params);
+        
+        $this->updateMenuItems($searchModel);
+        
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -320,6 +346,18 @@ class AgreementController extends TController
                 break;
             case 'index':
                 {
+                    
+                    if ( isset($model->project_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -380,5 +418,16 @@ class AgreementController extends TController
                     }
                 }
         }
+    }
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Agreement::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

@@ -51,7 +51,7 @@ if ($model->conclusion != null) {
 				<hr />
 						<?php }?>
 						
-<?php  echo HtmlPurifier::process($model->description);?>
+		<p><strong>DESCRIPTION : </strong> <?php  echo HtmlPurifier::process($model->description);?></p>
 
 						</div>
 

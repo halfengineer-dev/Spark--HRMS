@@ -8,7 +8,7 @@ use yii\widgets\Pjax;
 ?>
 <div class=" panel ">
 	<div class=" panel-body ">
-		<div class="col-md-6">
+		<div class="col-md-12">
 
 			<div class="activity-table">
 				<table class="table">

@@ -235,7 +235,7 @@ class TimerController extends TController
 									 	
 									 	<input type="hidden" id="model-id"
 										value="' . $timer->task_id . '"><a
-										class="vd_menu-search-submit" id="stop-btn"> <i
+										class="search-submit" id="stop-btn"> <i
 											class="fa fa-stop"></i>
 									</a>' ;
         $response['status'] = 'OK';

@@ -9,7 +9,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Todays Attendance Report');;
 ?>
 
 <div class="wrapper">
-	<div class="vd_content-section clearfix">
+	<div class="content-section clearfix">
 		<div class="row">
 			<div class="col-md-12">
 				<div class=" panel ">

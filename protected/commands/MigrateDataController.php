@@ -37,7 +37,7 @@ use app\modules\skill\models\Skill;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\employee\models\Skill as EmployeeSkill;
 use app\modules\training\models\Feedback;
-define('SERVER_URL', 'http://localhost/promis-api');
+define('SERVER_URL', 'http://192.168.10.33/');
 
 define('STATE_CHECK', true);
 
@@ -45,7 +45,7 @@ class MigrateDataController extends Controller
 {
 
     const MAX = 1200;
-    const MAX_TRAINING = 10;
+    const MAX_TRAINING = 1000;
 
     public function actionIndex()
     {

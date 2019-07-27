@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'name',
+           // 'name',
             'email:email',
             'phone',
             'alternate_email:email',
@@ -37,10 +37,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             'skype_id',
             'address',
             'country',
-            [
+           /*  [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',

@@ -281,7 +281,7 @@ AppAsset::register($this);
 						<div class="footer-menu">
 							<h4 class="text-white">Contact Info</h4>
 							<ul id="footer-list">
-								<li><a href="mailto:admin@EmployeePast.com"> <i
+								<li><a href="mailto:info@jiwebtech.com"> <i
 										class="fa fa-map-marker"></i> jiWeb Technologies Pvt. Ltd.
 										C-127,Phase 8, Industrial Area, Sector 72 Mohali,Punjab
 								</a></li>

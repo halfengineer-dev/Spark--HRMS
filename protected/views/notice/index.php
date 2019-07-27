@@ -16,7 +16,6 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
-<div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
 			<div class=" panel ">
@@ -39,5 +38,4 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		</div>
 	</div>
 
-</div>
 

@@ -133,10 +133,8 @@ class ClientFeedback extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'project_id',
                     'state_id',
-                    'type_id',
-                    'created_by_id'
+                    'type_id'
                 ],
                 'integer'
             ],

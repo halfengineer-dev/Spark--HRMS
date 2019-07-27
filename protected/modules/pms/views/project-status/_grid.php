@@ -8,6 +8,7 @@ use app\models\User;
 
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use app\components\MassAction;
 /**
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
@@ -15,7 +16,17 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_project-status-grid"])?>
+<?php 
+if (User::isAdmin()) {
+    echo MassAction::widget([
+        'url' => Url::toRoute([
+            'project-status/mass'
+        ]),
+        'grid_id' => 'project-status-grid-view',
+        'pjax_grid_id' => 'project-status-pjax-grid'
+    ]);
+}
+?>
 <?php Pjax::begin(['id'=>'project-status-pjax-grid']); ?>
     <?php echo TGridView::widget([
     	'id' => 'project-status-grid-view',
@@ -59,32 +70,5 @@ use yii\widgets\Pjax;
         ],
     ]); ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_project-status-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#project-status-grid-view').yiiGridView('getSelectedRows');
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['project-status/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#project-status-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

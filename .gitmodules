@@ -85,3 +85,6 @@
 [submodule "protected/modules/notification"]
 	path = protected/modules/notification
 	url = http://192.168.10.21/yii2/modules/notification.git
+[submodule "protected/modules/payroll"]
+	path = protected/modules/payroll
+	url = http://192.168.10.21/yii2/modules/payroll.git

@@ -69,7 +69,11 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id')
             ],
-            'client_id',
+            [
+                'attribute' => 'client_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('client_id')
+            ],
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

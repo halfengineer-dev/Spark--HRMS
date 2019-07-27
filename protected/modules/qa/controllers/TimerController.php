@@ -33,6 +33,7 @@ class TimerController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass',
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -47,7 +48,6 @@ class TimerController extends TController
 												'update',
 												'clone',
 												'ajax',
-												'mass',
 										        'start',
 										        'stop'
 										],
@@ -77,17 +77,34 @@ class TimerController extends TController
      * Lists all Timer models.
      * @return mixed
      */
-    public function actionIndex()
+	public function actionIndex($id=null)
     {
         $searchModel = new TimerSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $params = Yii::$app->request->queryParams;
+        
+        if (is_numeric($id)) {
+            $request = Request::findOne($id);
+            if (is_null($request)) {
+                throw new NotFoundHttpException('The requested request does not exist.');
+            }
+            $searchModel->request_id = $request->id;
+            $params['Timer']['request_id'] = $request->id;
+        }
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+               // 'menu' => $this->menu['add']
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
         ]);
     }
-
+    
     /**
      * Displays a single Timer model.
      * @param integer $id
@@ -110,7 +127,7 @@ class TimerController extends TController
     {
         $model = new Timer();
         $model->loadDefaultValues();
-        $model->state_id = Timer::STATE_ACTIVE;
+        $model->state_id = Timer::STATE_STOP;
         
        /* if (is_numeric($id)) {
             $post = Post::findOne($id);
@@ -225,6 +242,19 @@ class TimerController extends TController
                 'model' => $model,
             ]);
     }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Timer::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing Timer model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -315,14 +345,14 @@ class TimerController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
+                   /*  $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
                         ]
                         // 'visible' => User::isAdmin ()
-                    ];
+                    ]; */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

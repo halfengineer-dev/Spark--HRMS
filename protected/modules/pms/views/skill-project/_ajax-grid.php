@@ -15,7 +15,7 @@ use yii\widgets\Pjax;
 	<div class="panel-body pr0 text-right">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
 </div>
@@ -25,8 +25,8 @@ if (! empty($menu))
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'skill-project-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
-            
-            echo TGridView::widget([
+
+                echo TGridView::widget([
                     'id' => 'skill-project-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
@@ -35,7 +35,7 @@ if (! empty($menu))
                     ],
                     'columns' => [
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
                         'id',
                         [
                             'attribute' => 'project_id',
@@ -60,7 +60,7 @@ if (! empty($menu))
                                 return $data->getRelatedDataLink('created_by_id');
                             }
                         ],
-            
+
                         [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>',

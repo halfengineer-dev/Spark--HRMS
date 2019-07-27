@@ -76,7 +76,7 @@ class Result extends \app\components\TActiveRecord
 
     public static function getTestRequestOptions()
     {
-        return ArrayHelper::Map(Request::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map(Request::find()->all(), 'id', 'title');
     }
 
     public function getTestRequest()

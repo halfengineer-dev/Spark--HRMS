@@ -20,8 +20,9 @@ use app\modules\pms\models\Task;
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
     $dataProvider->query->andWhere([
         't.state_id' => Task::STATE_UNDERREVIEW,
-        't.project_id' => $model->id
+        't.project_id' => $model->project_id
     ]);
+   
     echo TGridView::widget([
         'id' => 'task-grid-view',
         'dataProvider' => $dataProvider,

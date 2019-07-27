@@ -1,10 +1,9 @@
 <?php
-
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\pms\models\search\Invoice $searchModel
@@ -16,7 +15,7 @@ use yii\widgets\Pjax;
 	<div class="panel-body pr0 text-right">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
 </div>
@@ -25,38 +24,61 @@ if (! empty($menu))
 	<div class="panel-body">
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'invoice-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-                <?php echo TGridView::widget([
-                	'id' => 'invoice-ajax-grid-view',
+                <?php
+
+echo TGridView::widget([
+                    'id' => 'invoice-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
-                    'tableOptions'=>['class'=>'table table-bordered'],
+                    'tableOptions' => [
+                        'class' => 'table table-bordered'
+                    ],
                     'columns' => [
-                       // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+                        // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+
                         'id',
                         'amount',
-                        ['attribute' => 'currency_type_id','filter'=>isset($searchModel)?$searchModel->getCurrencyOptions():null,
-            			'value' => function ($data) { return $data->getCurrencyType();  },],
+                        [
+                            'attribute' => 'currency_type_id',
+                            'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
+                            'value' => function ($data) {
+                                return $data->getCurrencyType();
+                            }
+                        ],
                         /* 'gst',*/
                         'invoiced_on:date',
                         /* 'paid_on:datetime',*/
-                        ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-            			'value' => function ($data) { return $data->getType();  },],
                         [
-            			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-            			'value' => function ($data) { return $data->getStateBadge();  },],
+                            'attribute' => 'type_id',
+                            'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                            'value' => function ($data) {
+                                return $data->getType();
+                            }
+                        ],
+                        [
+                            'attribute' => 'state_id',
+                            'format' => 'raw',
+                            'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                            'value' => function ($data) {
+                                return $data->getStateBadge();
+                            }
+                        ],
                         /* 'description:html',*/
                         [
-            				'attribute' => 'project_id',
-            				'format'=>'raw',
-            				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
-            				],
+                            'attribute' => 'project_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getRelatedDataLink('project_id');
+                            }
+                        ],
                         /* 'milestone_id',*/
                         [
-            				'attribute' => 'client_id',
-            				'format'=>'raw',
-            				'value' => function ($data) { return $data->getRelatedDataLink('client_id');  },
-            				],
+                            'attribute' => 'client_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getRelatedDataLink('client_id');
+                            }
+                        ],
                         /* 'company_id',*/
                         /* 'created_on:datetime',*/
                         /* [
@@ -65,9 +87,13 @@ if (! empty($menu))
             				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
             				],*/
             
-                        ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-                    ],
-                ]); ?>
+                        [
+                            'class' => 'app\components\TActionColumn',
+                            'header' => '<a>Actions</a>'
+                        ]
+                    ]
+                ]);
+                ?>
             <?php Pjax::end(); ?>
 		</div>
 	</div>

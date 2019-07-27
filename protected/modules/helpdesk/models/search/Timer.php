@@ -34,6 +34,13 @@ class Timer extends TimerModel
                 'integer'
             ],
             [
+                'helpdesk_id',
+                'integer',
+                'when' => function ($model) {
+                return is_numeric($model->helpdesk_id);
+                }
+                ],
+            [
                 [
                     'created_on',
                     'stopped_on'
@@ -67,8 +74,10 @@ class Timer extends TimerModel
      */
     public function search($params)
     {
-        $query = TimerModel::find();
-
+        $query = TimerModel::find()->alias("t")
+        ->joinWith('tasks as ts')
+        ->joinWith("createdBy as cb");
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -83,29 +92,41 @@ class Timer extends TimerModel
         }
 
         $query->andFilterWhere([
-            'work_time' => $this->work_time,
-            'helpdesk_id' => $this->helpdesk_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            't.work_time' => $this->work_time,
+            't.helpdesk_id' => $this->helpdesk_id,
+            't.type_id' => $this->type_id,
+            't.state_id' => $this->state_id,
+            't.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            't.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            't.created_on',
             $this->created_on
         ])
             ->andFilterWhere([
             'like',
-            'stopped_on',
+            't.stopped_on',
             $this->stopped_on
         ]);
 
+            if (is_numeric($this->helpdesk_id)) {
+                $query->andFilterWhere([
+                    't.id' => $this->helpdesk_id
+                ]);
+            } else {
+                $query->andFilterWhere([
+                    'like',
+                    't.title',
+                    $this->helpdesk_id
+                ]);
+            }
+            
         return $dataProvider;
     }
 }

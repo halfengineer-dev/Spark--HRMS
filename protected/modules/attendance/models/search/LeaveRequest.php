@@ -129,13 +129,20 @@ class LeaveRequest extends LeaveRequestModel
             'like',
             'l.created_on',
             $this->created_on
-        ])
-            ->andFilterWhere([
-            'like',
-            'u.full_name',
-            $this->created_by_id
         ]);
-
+            
+            if (is_numeric($this->created_by_id)) {
+                $query->andFilterWhere([
+                    'u.id' => $this->created_by_id
+                ]);
+            } else {
+                $query->andFilterWhere([
+                    'like',
+                    'u.full_name',
+                    $this->created_by_id
+                ]);
+            }
+            
         return $dataProvider;
     }
 }

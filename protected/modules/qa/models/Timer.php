@@ -21,6 +21,7 @@
 namespace app\modules\qa\models;
 
 use app\models\User;
+use app\modules\pms\models\Task;
 use Yii;
 use yii\helpers\ArrayHelper;
 
@@ -34,7 +35,7 @@ class Timer extends \app\components\TActiveRecord
 
     public static function getRequestOptions()
     {
-         return ArrayHelper::Map ( Request::findActive ()->all (), 'id', 'title' );
+         return ArrayHelper::Map ( Request::find()->all (), 'id', 'title' );
     }
 
     public static function getTypeOptions()
@@ -452,6 +453,13 @@ class Timer extends \app\components\TActiveRecord
         }
     }
 
+    public function getTasks()
+    {
+        return $this->hasMany(Task::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+    
     public static function getTotalWorkTime($model)
     {
         $work_time = 0;

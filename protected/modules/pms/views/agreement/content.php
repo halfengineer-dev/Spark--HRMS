@@ -1,6 +1,6 @@
 <?php
 use app\components\TActiveForm;
-use yii\bootstrap\Html;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Agreement */

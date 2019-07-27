@@ -25,13 +25,24 @@ class Milestone extends MilestoneModel
             [
                 [
                     'id',
-                    'project_id',
                     'state_id',
                     'currency_type',
-                    'amount',
-                    'created_by_id'
+                    'amount'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'string'
+            ],
+            [
+                'project_id',
+                'integer',
+                'when' => function ($model) {
+                    return is_numeric($model->project_id);
+                }
             ],
             [
                 [
@@ -72,7 +83,10 @@ class Milestone extends MilestoneModel
      */
     public function search($params)
     {
-        $query = MilestoneModel::find();
+        $query = MilestoneModel::find()->alias('m')
+            ->joinWith('project as p')
+            ->joinWith('currency as c')
+            ->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -87,58 +101,78 @@ class Milestone extends MilestoneModel
 
             $query->andFilterWhere([
                 'in',
-                'DATE(created_on)',
+                'm.DATE(created_on)',
                 $params
             ]);
-         
+
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'project_id' => $this->project_id,
-            'state_id' => $this->state_id,
-            'currency_type' => $this->currency_type,
-            'amount' => $this->amount,
-            'created_by_id' => $this->created_by_id
+            'm.state_id' => $this->state_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'm.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'm.title',
             $this->title
         ])
-         
             ->andFilterWhere([
             'like',
-            'planned_start_date',
+            'm.amount',
+            $this->amount
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.name',
+            $this->currency_type
+        ])
+            ->andFilterWhere([
+            'like',
+            'm.planned_start_date',
             $this->planned_start_date
         ])
             ->andFilterWhere([
             'like',
-            'planned_end_date',
+            'm.planned_end_date',
             $this->planned_end_date
         ])
             ->andFilterWhere([
             'like',
-            'actual_start_date',
+            'm.actual_start_date',
             $this->actual_start_date
         ])
             ->andFilterWhere([
             'like',
-            'actual_end_date',
+            'm.actual_end_date',
             $this->actual_end_date
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'm.created_on',
             $this->created_on
         ]);
-
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'p.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.title',
+                $this->project_id
+            ]);
+        }
         return $dataProvider;
     }
 }

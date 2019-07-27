@@ -1,8 +1,14 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
@@ -17,6 +23,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Url;
 
 /**
  * ProjectPlatformController implements the CRUD actions for ProjectPlatform model.
@@ -36,7 +43,8 @@ class ProjectPlatformController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -45,21 +53,20 @@ class ProjectPlatformController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'update',
-                            'clone',
-                            'mass'
+                            'clone'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::hasRole('Manager');
+                            return User::hasRole('Manager');
                         }
-                        ],
+                    ],
                     [
                         'actions' => [
+                            'index',
                             'view',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -87,11 +94,32 @@ class ProjectPlatformController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id = null)
     {
         $searchModel = new ProjectPlatformSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+  
+        $params = Yii::$app->request->queryParams;
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['ProjectPlatform']['project_id'] = $project->id;
+        }
+
+        $dataProvider = $searchModel->search($params);
+        
+        $this->updateMenuItems($searchModel);
+        
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -119,7 +147,7 @@ class ProjectPlatformController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id = null)
+    public function actionAdd($id)
     {
         $model = new ProjectPlatform();
         $model->loadDefaultValues();
@@ -180,33 +208,31 @@ class ProjectPlatformController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new ProjectPlatform();
         $model->loadDefaultValues();
         $model->state_id = ProjectPlatform::STATE_ACTIVE;
-        
-        $model->type_id  = $old->type_id;
-        
-        $model->project_id  = $old->project_id;
-        
-        $model->repo_url  = $old->repo_url;
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->type_id = $old->type_id;
+
+        $model->project_id = $old->project_id;
+
+        $model->repo_url = $old->repo_url;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
-    
+
     /**
      * Deletes an existing ProjectPlatform model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -290,14 +316,17 @@ class ProjectPlatformController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+                    if ( isset($model->project_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -365,5 +394,17 @@ class ProjectPlatformController extends TController
                     }
                 }
         }
+    }
+
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Platform::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

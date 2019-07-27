@@ -2,6 +2,7 @@
 
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use yii\helpers\HtmlPurifier;
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Type */
 
@@ -24,6 +25,14 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		
+		<div class="col-md-6">
+		
+				<p><strong>DESCRIPTION : </strong>	<?php  echo HtmlPurifier::process($model->description);?> </p> 
+	
+		</div>
+		
+		<div class="col-md-6">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'type-detail-view',
         'model' => $model,
@@ -52,9 +61,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			],
         ],
     ]) ?>
-
-
-<?php  echo $model->description;?>
+</div>
 
 
 		<?php				echo UserAction::widget ( [

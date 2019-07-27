@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = [
 	<div class="panel-body  table-responsive">
 		<a href="<?php echo $model->getUrl('pdf',$model->id)?>
 			class=" btn
-			vd_btn btn-xsvd_bg-greenpull-right"> <i
+			 btn-xs btn-success pull-right"> <i
 			class="fa fa-download append-icon"></i> PDF
 		</a>
 

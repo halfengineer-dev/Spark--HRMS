@@ -2,6 +2,7 @@
 use app\components\TGridView;
 use yii\widgets\Pjax;
 use yii\helpers\Html;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -62,7 +63,9 @@ use yii\helpers\Html;
 
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
+                'template' => '{view},{delete}',
+                'header' => '<a>Actions</a>',
+                'visible' => User::isManager(),
             ]
         ]
     ]);

@@ -1,34 +1,45 @@
 <?php
-
+use app\components\MassAction;
 use app\components\TGridView;
-use yii\helpers\Html;
-use yii\helpers\Url;
-
 use app\models\User;
-
-use yii\grid\GridView;
+use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\pms\models\search\Agreement $searchModel
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_agreement-grid"])?>
+    <?php
+    if (User::isAdmin()) {
+        echo MassAction::widget([
+            'url' => Url::toRoute([
+                'agreement/mass'
+            ]),
+            'grid_id' => 'agreement-grid-view',
+            'pjax_grid_id' => 'agreement-pjax-grid'
+        ]);
+    }
+    ?>
 <?php Pjax::begin(['id'=>'agreement-pjax-grid']); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'agreement-grid-view',
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'agreement-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-           [ 
-								'name' => 'check',
-								'class' => 'yii\grid\CheckboxColumn',
-								'visible' => User::isAdmin () 
-						],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
 
             'id',
             'title',
@@ -62,36 +73,13 @@ use yii\widgets\Pjax;
 				],*/
             /* 'created_on:datetime',*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_agreement-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#agreement-grid-view').yiiGridView('getSelectedRows');
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['agreement/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#agreement-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

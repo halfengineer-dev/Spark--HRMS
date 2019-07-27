@@ -5,10 +5,10 @@
  */
 namespace app\modules\pms\models\search;
 
+use app\models\User;
 use app\modules\pms\models\Task as TaskModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\models\User;
 
 /**
  * Task represents the model behind the search form about `app\modules\pms\models\Task`.
@@ -26,19 +26,30 @@ class Task extends TaskModel
             [
                 [
                     'id',
-                    'project_id',
-                    'type_id',
                     'state_id',
                     'platform_id',
                     'test_request_id',
                     'duplicate_id',
-                    'priority_id',
                     'estimated_time',
                     'actual_time',
-                    'assign_to_id',
-                    'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'created_by_id',
+                    'assign_to_id',
+                    'type_id',
+                    'priority_id',
+                ],
+                'string'
+            ],
+            [
+                'project_id',
+                'integer',
+                'when' => function ($model) {
+                    return is_numeric($model->project_id);
+                }
             ],
             [
                 [
@@ -83,7 +94,7 @@ class Task extends TaskModel
             ->joinWith('createdBy as u')
             ->joinWith('assignTo as a')
             ->joinWith('type as tp');
-        
+
         if (! User::isAdmin()) {
             $query->andWhere([
                 'in',
@@ -104,7 +115,7 @@ class Task extends TaskModel
                 ]
             ]);
         }
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -113,11 +124,11 @@ class Task extends TaskModel
                 ]
             ]
         ]);
-        
-        if (! ($this->load($params))) {
+        if (! ($this->load($params) && $this->validate())) {
+
             return $dataProvider;
         }
-        
+
         $query->andFilterWhere([
             't.state_id' => $this->state_id,
             't.platform_id' => $this->platform_id,
@@ -125,10 +136,9 @@ class Task extends TaskModel
             't.duplicate_id' => $this->duplicate_id,
             't.priority_id' => $this->priority_id,
             't.estimated_time' => $this->estimated_time,
-            't.actual_time' => $this->actual_time,
-            't.created_by_id' => $this->created_by_id
+            't.actual_time' => $this->actual_time
         ]);
-        
+
         $query->andFilterWhere([
             'like',
             't.id',
@@ -139,7 +149,7 @@ class Task extends TaskModel
             't.title',
             $this->title
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'tp.title',
             $this->type_id
@@ -154,12 +164,8 @@ class Task extends TaskModel
             't.conclusion',
             $this->conclusion
         ])
-            ->andFilterWhere([
-            'like',
-            'p.title',
-            $this->project_id
-        ])
-            ->andFilterWhere([
+            ->
+        andFilterWhere([
             'like',
             'u.full_name',
             $this->created_by_id
@@ -169,7 +175,18 @@ class Task extends TaskModel
             'a.full_name',
             $this->assign_to_id
         ]);
-        
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'p.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.title',
+                $this->project_id
+            ]);
+        }
+
         return $dataProvider;
     }
 }

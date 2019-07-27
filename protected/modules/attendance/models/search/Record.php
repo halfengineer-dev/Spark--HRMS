@@ -5,10 +5,9 @@
  */
 namespace app\modules\attendance\models\search;
 
-use Yii;
+use app\modules\attendance\models\Record as RecordModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\attendance\models\Record as RecordModel;
 
 /**
  * Record represents the model behind the search form about `app\modules\attendance\models\Record`.
@@ -17,6 +16,7 @@ class Record extends RecordModel
 {
 
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -47,6 +47,7 @@ class Record extends RecordModel
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -69,15 +70,21 @@ class Record extends RecordModel
      */
     public function search($params, $state = null, $day = null)
     {
-        $query = RecordModel::find()->alias('a')->joinWith('user as u');
-        
-        if($state != null){
-            $query = $query->andWhere(['a.state_id' => $state]);
+        $query = RecordModel::find()->alias('a')
+            ->joinWith('user as u')
+            ->joinWith('createdBy as cb');
+
+        if ($state != null) {
+            $query = $query->andWhere([
+                'a.state_id' => $state
+            ]);
         }
-        if($day != null){
-            $query = $query->andWhere(['a.day' => $day]);
+        if ($day != null) {
+            $query = $query->andWhere([
+                'a.day' => $day
+            ]);
         }
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -86,26 +93,18 @@ class Record extends RecordModel
                 ]
             ]
         ]);
-        
-        if (! ($this->load($params) )) {
+
+        if (! ($this->load($params))) {
             return $dataProvider;
         }
-        
+
         $query->andFilterWhere([
-           // 'user_id' => $this->user_id,
             'a.type_id' => $this->type_id,
             'a.state_id' => $this->state_id,
             'a.total_working_hours' => $this->total_working_hours,
-            'a.is_verified' => $this->is_verified,
-            'a.created_by_id' => $this->created_by_id
+            'a.is_verified' => $this->is_verified
         ]);
-        
-        $query->andFilterWhere([
-            'like',
-            'u.full_name',
-            $this->user_id
-        ]);
-        
+
         $query->andFilterWhere([
             'like',
             'a.id',
@@ -113,26 +112,36 @@ class Record extends RecordModel
         ])
             ->andFilterWhere([
             'like',
-            'day',
+            'a.day',
             $this->day
         ])
             ->andFilterWhere([
             'like',
-            'in_time',
+            'a.in_time',
             $this->in_time
         ])
             ->andFilterWhere([
             'like',
-            'out_time',
+            'a.out_time',
             $this->out_time
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
-            $this->created_on
+            'cb.full_name',
+            $this->created_by_id
         ]);
-            
-        
+        if (is_numeric($this->user_id)) {
+            $query->andFilterWhere([
+                'u.id' => $this->user_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'u.full_name',
+                $this->user_id
+            ]);
+        }
+
         return $dataProvider;
     }
 }

@@ -28,6 +28,7 @@ namespace app\modules\helpdesk\models;
 
 use Yii;
 use app\models\User;
+use app\modules\pms\models\Task;
 
 class Timer extends \app\components\TActiveRecord
 {
@@ -234,6 +235,13 @@ class Timer extends \app\components\TActiveRecord
     {
         return $this->hasOne(Ticket::className(), [
             'id' => 'helpdesk_id'
+        ]);
+    }
+    
+    public function getTasks()
+    {
+        return $this->hasMany(Task::className(), [
+            'project_id' => 'id'
         ]);
     }
 

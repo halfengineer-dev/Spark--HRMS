@@ -15,9 +15,9 @@ use yii\widgets\Pjax;
 	<div class="panel-body pr0 text-right">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
-</div> 
+</div>
 </div>
 
 <div class="panel">
@@ -25,8 +25,8 @@ if (! empty($menu))
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'project-status-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
-            
-            echo TGridView::widget([
+
+                echo TGridView::widget([
                     'id' => 'project-status-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
@@ -35,7 +35,7 @@ if (! empty($menu))
                     ],
                     'columns' => [
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
                         'id',
                         'date:date',
                         /* 'release_info:html',*/
@@ -52,13 +52,13 @@ if (! empty($menu))
                                 return $data->getStateBadge();
                             }
                         ],
-                        [
+/*                         [
                             'attribute' => 'type_id',
                             'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                             'value' => function ($data) {
                                 return $data->getType();
                             }
-                        ],
+                        ], */
                         [
                             'attribute' => 'project_id',
                             'format' => 'raw',
@@ -66,7 +66,6 @@ if (! empty($menu))
                                 return $data->getRelatedDataLink('project_id');
                             }
                         ],
-                        /* 'created_on:datetime',*/
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
@@ -74,7 +73,8 @@ if (! empty($menu))
                                 return $data->getRelatedDataLink('created_by_id');
                             }
                         ],
-            
+                        'created_on:datetime',
+
                         [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>'

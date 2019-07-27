@@ -5,10 +5,9 @@
  */
 namespace app\modules\pms\models\search;
 
-use Yii;
+use app\modules\pms\models\ClientStatus as ClientStatusModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\ClientStatus as ClientStatusModel;
 
 /**
  * ClientStatus represents the model behind the search form about `app\modules\pms\models\ClientStatus`.
@@ -26,12 +25,23 @@ class ClientStatus extends ClientStatusModel
             [
                 [
                     'id',
-                    'project_id',
                     'state_id',
-                    'type_id',
-                    'created_by_id'
+                    'type_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'string'
+            ],
+            [
+                'project_id',
+                'integer',
+                'when' => function ($model) {
+                    return is_numeric($model->project_id);
+                }
             ],
             [
                 [
@@ -68,8 +78,10 @@ class ClientStatus extends ClientStatusModel
      */
     public function search($params)
     {
-        $query = ClientStatusModel::find();
-        
+        $query = ClientStatusModel::find()->alias('c')
+            ->joinWith('project as p')
+            ->joinWith('createdBy as cb');
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -78,39 +90,53 @@ class ClientStatus extends ClientStatusModel
                 ]
             ]
         ]);
-        
+
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-        
+
         $query->andFilterWhere([
-            'project_id' => $this->project_id,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id
+            'c.state_id' => $this->state_id,
+            'c.type_id' => $this->type_id
         ]);
-        
+
         $query->andFilterWhere([
             'like',
-            'id',
+            'c.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'date',
+            'c.date',
             $this->date
         ])
             ->andFilterWhere([
             'like',
-            'content',
+            'c.content',
             $this->content
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.created_on',
             $this->created_on
         ]);
-        
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'p.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.title',
+                $this->project_id
+            ]);
+        }
+
         return $dataProvider;
     }
 }

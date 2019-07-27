@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'work_time:datetime',
+            'workTime',
             [
 			'attribute' => 'request_id',
 			'format'=>'raw',

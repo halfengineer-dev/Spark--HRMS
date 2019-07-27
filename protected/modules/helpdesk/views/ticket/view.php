@@ -5,6 +5,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\widgets\TimerWidget;
 use yii\helpers\HtmlPurifier;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Ticket */
 
@@ -34,6 +35,8 @@ $this->params['breadcrumbs'][] = (string)$model;
 		</p>
 			<p>
 					<strong>CONCLUSION : </strong> <?php echo $model->conclusion;?>  </p> 
+						<hr />
+						<?php  echo HtmlPurifier::process($model->description);?>
 		</div>
 		
 		<div class="col-sm-6">
@@ -98,7 +101,6 @@ echo TimerWidget::widget([
 ]);
  }
 ?>
-<?php  echo HtmlPurifier::process($model->description);?>
 </div>
 
 
@@ -122,7 +124,7 @@ echo TimerWidget::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Timers', 'timers', 'Timer', $model);
+$this->context->addPanelUrl('Timers',Url::toRoute(['timer/index','id'=>$model->id]));
 $this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();

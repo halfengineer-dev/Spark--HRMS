@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 	<div class="panel-body pr0 text-right">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions'])? $menu['htmlOptions']:null);
 ?>
 </div>
 </div>

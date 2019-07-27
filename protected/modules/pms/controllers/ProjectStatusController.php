@@ -42,7 +42,8 @@ class ProjectStatusController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -51,10 +52,6 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            'clone',
-                            'ajax',
-                            'mass',
-                            'update-state',
                             'rejected'
                         ],
                         'allow' => true,
@@ -70,9 +67,6 @@ class ProjectStatusController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass',
-                            'update-state',
-                            'rejected'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -85,11 +79,9 @@ class ProjectStatusController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isSelf();
+                            return User::isSelf();
                         }
-                    ],
-
-                  
+                    ]
                 ]
             ]
         ];
@@ -100,11 +92,31 @@ class ProjectStatusController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id = null)
     {
         $searchModel = new ProjectStatusSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+        $params = Yii::$app->request->queryParams;
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['ProjectStatus']['project_id'] = $project->id;
+        }
+
+        $dataProvider = $searchModel->search($params);
+  
+        $this->updateMenuItems($searchModel);
+
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -120,9 +132,9 @@ class ProjectStatusController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
-        if( !User::isAdmin() && ! ($model->created_by_id == Yii::$app->user->id))
+        if (! User::isAdmin() && ! ($model->created_by_id == Yii::$app->user->id))
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -192,11 +204,11 @@ class ProjectStatusController extends TController
             } else {
                 $model->work_time = $minute;
             }
-        
+
             if ($model->project->is_archived == Project::IS_ARCHIVED || $model->project->state_id == Project::STATE_HOLD) {
                 $model->addError('project_id', "Project is in " . $model->project->getState() . " State");
             }
-            if(! $model->hasErrors()){
+            if (! $model->hasErrors()) {
                 $today_status = ProjectStatus::find()->where([
                     'date' => $model->date,
                     'project_id' => $model->project_id,
@@ -205,16 +217,15 @@ class ProjectStatusController extends TController
                 if ($today_status != null) {
                     $today_status->work_done = $post['ProjectStatus']['work_done'];
                     $today_status->work_pending = $post['ProjectStatus']['work_pending'];
-                    
+
                     return $this->redirect([
                         'update',
                         'id' => $today_status->id
                     ]);
                 }
                 $model->save();
-                return $this->redirect($model->getUrl());
+                return $this->goBack($model->getUrl());
             }
-            
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -233,7 +244,7 @@ class ProjectStatusController extends TController
     {
         $model = $this->findModel($id);
         $model->work_time = $model->getWorkTime();
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -257,8 +268,6 @@ class ProjectStatusController extends TController
      * @param integer $id
      * @return mixed
      */
-
-
     public function actionClone($id)
     {
         $old = $this->findModel($id);
@@ -362,7 +371,7 @@ class ProjectStatusController extends TController
      */
     protected function findModel($id, $accessCheck = true)
     {
-        if (($model = ProjectStatus::findOne($id)) !== null) {   
+        if (($model = ProjectStatus::findOne($id)) !== null) {
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
@@ -390,24 +399,27 @@ class ProjectStatusController extends TController
                 break;
             case 'index':
                 {
-                    /*
-                     * $this->menu['add'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                     * 'title' => Yii::t('app', 'Add'),
-                     * 'url' => [
-                     * 'add'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     * $this->menu['clear'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-remove"></span>',
-                     * 'title' => Yii::t('app', 'Clear'),
-                     * 'url' => [
-                     * 'clear'
-                     * ],
-                     * 'visible' => User::isAdmin()
-                     * ];
-                     */
+
+                    if (isset($model->project_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
+
+                    $this->menu['clear'] = [
+                        'label' => '<span class="glyphicon glyphicon-remove"></span>',
+                        'title' => Yii::t('app', 'Clear'),
+                        'url' => [
+                            'clear'
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
                 }
                 break;
             case 'update':
@@ -477,5 +489,16 @@ class ProjectStatusController extends TController
                     }
                 }
         }
+    }
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = ProjectStatus::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

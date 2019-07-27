@@ -15,6 +15,7 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\modules\qa\models\TestCase;
 /**
  * TestCaseTypeController implements the CRUD actions for TestCaseType model.
  */
@@ -32,6 +33,7 @@ class TestCaseTypeController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -45,8 +47,7 @@ class TestCaseTypeController extends TController
 												'view',
 												'update',
 												//'delete',
-												'ajax',
-												'mass'
+												'ajax',	
 										],
 										'allow' => true,
 										'roles' => [
@@ -200,6 +201,19 @@ class TestCaseTypeController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = TestCaseType::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
+    
     /**
      * Finds the TestCaseType model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

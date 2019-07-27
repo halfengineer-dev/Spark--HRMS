@@ -13,7 +13,7 @@ use yii\widgets\Pjax;
 
 
 <div class=" panel ">
-	<div class=" panel-body ">
+	<div class=" panel-body pd0">
 		<div class="col-md-6 admin-comments">
 			<div class="activity-table">
 				<ul class="list-group">
@@ -32,7 +32,7 @@ use yii\widgets\Pjax;
     ?>	
 				</ul>
 			</div>
-			<br /> <span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
+			<span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
 
 		</div>
 

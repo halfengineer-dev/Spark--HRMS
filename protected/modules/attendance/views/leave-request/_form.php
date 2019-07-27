@@ -48,7 +48,7 @@ use kartik\date\DatePicker;
         
         'options' => [
             'class' => 'form-control',
-            'hint' => 'Click inside! to select multiple dates.'
+            'placeholder' => 'Click inside! to select multiple dates.'
         ],
         'pluginOptions' => [
             'format' => 'yyyy-mm-dd',

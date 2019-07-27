@@ -23,10 +23,10 @@ $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
 ];
 ?>
-<?=Notices::widget(); ?>
-
 
 <div class="wrapper">
+<?=Notices::widget(); ?>
+
 	<!--state overview start-->
 	<div class="panel">
 		<div class="panel-body">

@@ -1,7 +1,6 @@
 <?php
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -11,19 +10,28 @@ use yii\widgets\Pjax;
  */
 
 ?>
+<div class="panel">
+	<div class="panel-body">
 
-<?php
+		<div class="row mr0">
+			<div class="col-sm-12 ">
+				<br>
+				<ul class="pull-right btn-group list-inline">
+					<li>
+			<?php
+
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
-?>
-
-
-
-<?php Pjax::begin(['id'=>'leave-request-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+?>				</li>
+				</ul>
+			</div>
+		</div>
+		<div class="col-sm-12">
+<?php Pjax::begin(['id'=>'leave-request-pjax-ajax-grid-'.$month,'enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-    
+
     echo TGridView::widget([
-        'id' => 'leave-request-ajax-grid-view',
+        'id' => 'leave-request-ajax-grid-view-' . $month,
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
@@ -31,7 +39,7 @@ if (! empty($menu))
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
             'id',
             [
                 'attribute' => 'created_by_id',
@@ -66,4 +74,6 @@ if (! empty($menu))
     ]);
     ?>
 <?php Pjax::end(); ?>
-
+</div>
+	</div>
+</div>

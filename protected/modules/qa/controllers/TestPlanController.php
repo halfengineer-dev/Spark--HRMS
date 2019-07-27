@@ -32,6 +32,7 @@ class TestPlanController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -46,7 +47,6 @@ class TestPlanController extends TController
 												'update',
 										        'clone', 
 												'ajax',
-												'mass'
 										],
 										'allow' => true,
 										'roles' => [
@@ -213,6 +213,19 @@ class TestPlanController extends TController
                 'model' => $model,
             ]);
     }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = TestPlan::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing TestPlan model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
