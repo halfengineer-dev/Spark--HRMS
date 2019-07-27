@@ -553,6 +553,7 @@ class Request extends \app\components\TActiveRecord
         if (! parent::beforeDelete()) {
             return false;
         }
+        Timer::deleteRelatedAll(['request_id'=>$this->id]);
         // TODO : start here
         return true;
     }
@@ -882,6 +883,12 @@ class Request extends \app\components\TActiveRecord
         ]);
     }
     
+    public function getIssues()
+    {
+        return $this->hasMany(Issue::className(), [
+            'test_request_id' => 'id'
+        ]);
+    }
     /**
      *
      * @return \yii\db\ActiveQuery

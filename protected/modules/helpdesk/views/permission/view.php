@@ -33,6 +33,8 @@ $this->params['breadcrumbs'][] = (string)$model;
 			</p>
 			<p>
 					<strong>CONCLUSION : </strong> <?php echo $model->conclusion;?>  </p> 
+						<hr />
+					<?php  echo HtmlPurifier::process($model->description);?>
 		</div>
 		<div class="col-sm-6">
 		
@@ -82,7 +84,6 @@ $this->params['breadcrumbs'][] = (string)$model;
     ]) ?>
 </div>
 
-<?php echo HtmlPurifier::process($model->description);?>
 
 		<?php				echo UserAction::widget ( [
 						'model' => $model,

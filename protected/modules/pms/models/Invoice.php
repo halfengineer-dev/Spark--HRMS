@@ -50,7 +50,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->project_id;
+        return (string) 'Invoice-' . $this->project_id;
     }
 
     public static function getMilestoneOptions()
@@ -191,7 +191,6 @@ class Invoice extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'project_id',
                     'amount',
                     'currency_type_id',
                     // 'service_tax',

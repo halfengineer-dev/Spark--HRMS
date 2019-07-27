@@ -23,6 +23,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Url;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -42,7 +43,8 @@ class TaskController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -54,7 +56,6 @@ class TaskController extends TController
                             'add',
                             'update',
                             'clone',
-                            'mass',
                             'fix-underreview'
                         ],
                         'allow' => true,
@@ -68,7 +69,8 @@ class TaskController extends TController
                             'view',
                             'more',
                             'conclusion',
-                            'ajax'
+                            'ajax',
+                            'issue'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -96,17 +98,60 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id=null)
     {
         $searchModel = new TaskSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+        $params = Yii::$app->request->queryParams;
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['Task']['project_id'] = $project->id;
+        }
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu'=> $this->menu['add'],
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
+    
 
+    public function actionIssue($id)
+    {
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['Task']['project_id'] = $project->id;
+            $dataProvider->query->andWhere([
+                'tp.title' => 'issues'
+            ]);
+        }
+        $this->updateMenuItems();
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('issues', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                
+            ]);
+        }
+    }
+        
     /**
      * Displays a single Task model.
      *
@@ -305,6 +350,18 @@ class TaskController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Task::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing Task model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -366,16 +423,18 @@ class TaskController extends TController
                 break;
             case 'index':
                 {
-                    /*
-                     * $this->menu['add'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                     * 'title' => Yii::t('app', 'Add'),
-                     * 'url' => [
-                     * 'add'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     */
+                    if (isset($model->project_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        
+                    }
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

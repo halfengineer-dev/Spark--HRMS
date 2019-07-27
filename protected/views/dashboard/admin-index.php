@@ -19,10 +19,11 @@ $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
 ];
 ?>
+<div class="wrapper">
 <?=Notices::widget(); ?>
 <?=Workflow::widget(); ?>
 
-<div class="wrapper">
+
 
 <?php
 echo TBaseDashBox::widget([

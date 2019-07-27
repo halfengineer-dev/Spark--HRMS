@@ -151,9 +151,9 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelPage('Issues', $model, 'issues');
+$this->context->addPanelUrl('Issues',Url::toRoute(['/pms/task/issue','id'=>$model->project_id]));
 $this->context->addPanelPage('UnderReview Tasks', $model, 'under-review');
-$this->context->addPanel('Timers', 'timers', 'Timer', $model);
+$this->context->addPanelUrl('Timers',Url::toRoute(['timer/index','id'=>$model->id]));
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
 );
 $this->context->endPanel();

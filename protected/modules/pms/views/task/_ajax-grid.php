@@ -1,7 +1,6 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
-use app\modules\pms\models\Task;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
@@ -21,15 +20,13 @@ use yii\widgets\Pjax;
 			<div class="col-sm-12 ">
 				<br>
 				<ul class="pull-right btn-group list-inline">
-					<li><?php
-    if (! empty($menu))
-        echo Html::a($menu['label'], Url::toRoute([
-            'add',
-            'id' => $id
-        ]), $menu['htmlOptions']);
+					<li>
+			<?php
 
-    ?></li>
-					<li> <?php if (User::hasRole('Manager')) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => $id]),['class'=>'glyphicon glyphicon-check btn btn-success']);?>
+if (! empty($menu))
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+?>				</li>
+					<li> <?php if (User::isManager()) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => isset($searchModel)?$searchModel->project_id:""]),['class'=>'glyphicon glyphicon-check btn btn-success']);?>
 					</li>
 
 				</ul>

@@ -24,6 +24,7 @@ use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
+use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
 use yii2fullcalendar\models\Event;
 use yii\data\ActiveDataProvider;
@@ -32,7 +33,7 @@ use yii\filters\AccessRule;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-
+use yii\helpers\Url;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -220,8 +221,6 @@ class ProjectController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
-    
 
     public function actionMyProjects()
     {
@@ -248,8 +247,6 @@ class ProjectController extends TController
             'model' => $model
         ]);
     }
-    
-    
 
     /**
      * Clone an existing Project model.
@@ -316,7 +313,7 @@ class ProjectController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+            return $this->goBack($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -330,11 +327,11 @@ class ProjectController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionTasks($id, $title = null)
+    public function actionTasks($id)
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-
+        
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andFilterWhere([
@@ -345,12 +342,6 @@ class ProjectController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
-
-        /*
-         * return $this->render('tasks', [
-         * 'model' => $model
-         * ]);
-         */
     }
 
     /**
@@ -590,7 +581,6 @@ class ProjectController extends TController
         $response['status'] = 'OK';
         return $response;
     }
-    
 
     /**
      * Updates an existing Project model.
@@ -708,7 +698,7 @@ class ProjectController extends TController
                         'url' => [
                             'add'
                         ],
-                      'visible' => User::hasRole("Manager")
+                        'visible' => User::hasRole("Manager")
                     ];
                     $this->menu['calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',
@@ -784,7 +774,7 @@ class ProjectController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                          $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')

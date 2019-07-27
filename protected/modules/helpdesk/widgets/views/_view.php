@@ -12,11 +12,11 @@ use yii\helpers\Url;
 			value="<?php echo isset($work_time) ? $work_time : null; ?>">
 		<div class="input-group-btn">
 			<button id="event-add" type="button"
-				class="btn dropdown-toggle vd_bg-red vd_white start-timer-btn">
+				class="btn dropdown-toggle bg-danger text-white start-timer-btn">
 				<i class="fa fa-play fa-fw"></i>
 			</button>
 			<button id="event-add" type="button"
-				class="btn dropdown-toggle vd_bg-red vd_white remove-timer-btn hidden">
+				class="btn dropdown-toggle bg-danger text-white remove-timer-btn hidden">
 				<i class="fa fa-stop fa-fw"></i>
 			</button>
 

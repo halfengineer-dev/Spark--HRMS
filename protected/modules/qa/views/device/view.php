@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+            //'title',
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
@@ -38,10 +38,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             ],
             'version',
             /*'description:html',*/
-            [
+           /*  [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),

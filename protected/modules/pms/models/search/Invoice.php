@@ -5,28 +5,64 @@
  */
 namespace app\modules\pms\models\search;
 
-use Yii;
+use app\modules\pms\models\Invoice as InvoiceModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\Invoice as InvoiceModel;
 
 /**
  * Invoice represents the model behind the search form about `app\modules\pms\models\Invoice`.
  */
 class Invoice extends InvoiceModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'amount', 'currency_type_id', 'gst', 'type_id', 'state_id', 'project_id', 'milestone_id', 'client_id', 'company_id', 'created_by_id'], 'integer'],
-            [['invoiced_on', 'paid_on', 'description', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'amount',
+                    'currency_type_id',
+                    'gst',
+                    'type_id',
+                    'state_id',
+                    'milestone_id',
+                    'company_id',
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'client_id',
+                    'created_by_id',
+                ],
+                'string'
+            ],
+            [
+                'project_id',
+                'integer',
+                'when' => function ($model) {
+                return is_numeric($model->project_id);
+                }
+                ],
+            [
+                [
+                    'invoiced_on',
+                    'paid_on',
+                    'description',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +70,12 @@ class Invoice extends InvoiceModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -46,21 +85,24 @@ class Invoice extends InvoiceModel
      */
     public function search($params)
     {
-        $query = InvoiceModel::find();
+        $query = InvoiceModel::find()->alias("i")
+            ->joinWith("client as cl")
+            ->joinWith("project as p")
+            ->joinWith("createdBy as cb");
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             $query->andFilterWhere([
                 'in',
-                'DATE(invoiced_on)',
+                'i.DATE(invoiced_on)',
                 $params
             ]);
 
@@ -68,23 +110,61 @@ class Invoice extends InvoiceModel
         }
 
         $query->andFilterWhere([
-            'amount' => $this->amount,
-            'currency_type_id' => $this->currency_type_id,
-            'gst' => $this->gst,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'project_id' => $this->project_id,
-            'milestone_id' => $this->milestone_id,
-            'client_id' => $this->client_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id,
+            'i.amount' => $this->amount,
+            'i.currency_type_id' => $this->currency_type_id,
+            'i.gst' => $this->gst,
+            'i.type_id' => $this->type_id,
+            'i.state_id' => $this->state_id,
+            'i.milestone_id' => $this->milestone_id,
+            'i.company_id' => $this->company_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'invoiced_on', $this->invoiced_on])
-            ->andFilterWhere(['like', 'paid_on', $this->paid_on])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'i.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.invoiced_on',
+            $this->invoiced_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.paid_on',
+            $this->paid_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.description',
+            $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cl.name',
+            $this->client_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.created_on',
+            $this->created_on
+        ]);
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'p.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.title',
+                $this->project_id
+            ]);
+        }
 
         return $dataProvider;
     }

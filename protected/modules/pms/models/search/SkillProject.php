@@ -5,28 +5,49 @@
  */
 namespace app\modules\pms\models\search;
 
-use Yii;
+use app\modules\pms\models\SkillProject as SkillProjectModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\SkillProject as SkillProjectModel;
 
 /**
  * SkillProject represents the model behind the search form about `app\modules\pms\models\SkillProject`.
  */
 class SkillProject extends SkillProjectModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'project_id', 'skill_id', 'skill_level', 'created_by_id'], 'integer'],
-            [['created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'skill_id',
+                    'project_id',
+                    'skill_level'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +55,12 @@ class SkillProject extends SkillProjectModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -46,30 +70,55 @@ class SkillProject extends SkillProjectModel
      */
     public function search($params)
     {
-        $query = SkillProjectModel::find();
+        $query = SkillProjectModel::find()->alias('sp')
+            ->joinWith('project as p')
+            ->joinWith('createdBy as cb');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'project_id' => $this->project_id,
-            'skill_id' => $this->skill_id,
-            'skill_level' => $this->skill_level,
-            'created_by_id' => $this->created_by_id,
+            'sp.skill_id' => $this->skill_id,
+            'sp.skill_level' => $this->skill_level
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'sp.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'sp.created_on',
+            $this->created_on
+        ]);
+
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'p.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.title',
+                $this->project_id
+            ]);
+        }
 
         return $dataProvider;
     }

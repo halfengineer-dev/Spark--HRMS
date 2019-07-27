@@ -5,29 +5,63 @@
  */
 namespace app\modules\pms\models\search;
 
+use app\models\User;
+use app\modules\pms\models\ProjectStatus as ProjectStatusModel;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\ProjectStatus as ProjectStatusModel;
-use app\models\User;
 
 /**
  * ProjectStatus represents the model behind the search form about `app\modules\pms\models\ProjectStatus`.
  */
 class ProjectStatus extends ProjectStatusModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'work_time', 'state_id', 'type_id', 'project_id', 'created_by_id'], 'integer'],
-            [['date', 'release_info', 'work_done', 'work_pending', 'rate', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'work_time',
+                    'state_id',
+                    'type_id',
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'string'
+            ],
+            [
+                'project_id',
+                'integer',
+                'when' => function ($model) {
+                return is_numeric($model->project_id);
+                }
+                ],
+            [
+                [
+                    'date',
+                    'release_info',
+                    'work_done',
+                    'work_pending',
+                    'rate',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -35,9 +69,12 @@ class ProjectStatus extends ProjectStatusModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -47,26 +84,30 @@ class ProjectStatus extends ProjectStatusModel
      */
     public function search($params)
     {
-        $query = ProjectStatusModel::find()->alias('t')->joinWith('project as p')->joinWith('createdBy as c');
-        if( Yii::$app->controller->action->id == 'rejected'){
-            $query = $query->andWhere(['t.state_id' => ProjectStatusModel::STATE_REJECTED]);
+        $query = ProjectStatusModel::find()->alias('t')
+            ->joinWith('project as p')
+            ->joinWith('createdBy as c');
+        if (Yii::$app->controller->action->id == 'rejected') {
+            $query = $query->andWhere([
+                't.state_id' => ProjectStatusModel::STATE_REJECTED
+            ]);
         }
-        if(!User::isAdmin()){
+        if (! User::isAdmin()) {
             $query->andWhere([
                 't.created_by_id' => \Yii::$app->user->id
             ]);
         }
 
-		     $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) /* && $this->validate() */)) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
@@ -76,26 +117,58 @@ class ProjectStatus extends ProjectStatusModel
             't.type_id' => $this->type_id
         ]);
 
-        $query->andFilterWhere(['like', 't.id', $this->id])
-            ->andFilterWhere(['like', 't.date', $this->date])
-            ->andFilterWhere(['like', 't.release_info', $this->release_info])
-            ->andFilterWhere(['like', 't.work_done', $this->work_done])
-            ->andFilterWhere(['like', 't.work_pending', $this->work_pending])
-            ->andFilterWhere(['like', 't.rate', $this->rate])
-            ->andFilterWhere(['like', 't.created_on', $this->created_on]);
-        
+        $query->andFilterWhere([
+            'like',
+            't.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            't.date',
+            $this->date
+        ])
+            ->andFilterWhere([
+            'like',
+            't.release_info',
+            $this->release_info
+        ])
+            ->andFilterWhere([
+            'like',
+            't.work_done',
+            $this->work_done
+        ])
+            ->andFilterWhere([
+            'like',
+            't.work_pending',
+            $this->work_pending
+        ])
+            ->andFilterWhere([
+            'like',
+            't.rate',
+            $this->rate
+        ])
+            ->andFilterWhere([
+            'like',
+            't.created_on',
+            $this->created_on
+        ]);
+
+        if (is_numeric($this->project_id)) {
             $query->andFilterWhere([
-                'like', 
-                'p.title', 
-                $this->project_id
-                
+                'p.id' => $this->project_id
             ]);
+        } else {
             $query->andFilterWhere([
                 'like',
-                'c.full_name',
-                $this->created_by_id
-                
+                'p.title',
+                $this->project_id
             ]);
+        }
+        $query->andFilterWhere([
+            'like',
+            'c.full_name',
+            $this->created_by_id
+        ]);
 
         return $dataProvider;
     }

@@ -34,7 +34,7 @@ echo $form->errorSummary($model);
 		 <?php echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
+			    'options' => [ 'class' => 'form-control' , 'disabled' => true],
 	 				'clientOptions' =>
 	 				[
 			'minDate' => date('Y-m-d'),

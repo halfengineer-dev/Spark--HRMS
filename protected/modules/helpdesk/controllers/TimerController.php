@@ -77,16 +77,33 @@ class TimerController extends TController
      * Lists all Timer models.
      * @return mixed
      */
-    public function actionIndex()
-    {
-        $searchModel = new TimerSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
-        return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-        ]);
-    }
+	public function actionIndex($id=null)
+	{
+	    $searchModel = new TimerSearch();
+	    $params = Yii::$app->request->queryParams;
+	    
+	    if (is_numeric($id)) {
+	        $ticket = Ticket::findOne($id);
+	        if (is_null($ticket)) {
+	            throw new NotFoundHttpException('The requested request does not exist.');
+	        }
+	        $searchModel->helpdesk_id = $ticket->id;
+	        $params['Timer']['helpdesk_id'] = $ticket->id;
+	    }
+	    $dataProvider = $searchModel->search($params);
+	    $this->updateMenuItems($searchModel);
+	    if (\yii::$app->request->isAjax && $id != null) {
+	        return $this->renderAjax('_ajax-grid', [
+	            'searchModel' => $searchModel,
+	            'dataProvider' => $dataProvider,
+	            // 'menu' => $this->menu['add']
+	        ]);
+	    }
+	    return $this->render('index', [
+	        'searchModel' => $searchModel,
+	        'dataProvider' => $dataProvider,
+	    ]);
+	}
 
     /**
      * Displays a single Timer model.

@@ -1,26 +1,28 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\attendance\controllers;
 
-use Yii;
-use app\modules\attendance\models\LeaveRequest;
-use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\models\User;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
+use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
+use app\modules\attendance\models\search\Record as RecordSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
 
 /**
  * LeaveRequestController implements the CRUD actions for LeaveRequest model.
@@ -56,6 +58,8 @@ class LeaveRequestController extends TController
                             'update',
                             'clone',
                             'ajax',
+                            'monthwise-leave',
+                            'monthwise-attendance'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -64,7 +68,7 @@ class LeaveRequestController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -80,7 +84,7 @@ class LeaveRequestController extends TController
 
     /**
      * Lists all LeaveRequest models.
-     * 
+     *
      * @return mixed
      */
     public function actionIndex()
@@ -94,9 +98,114 @@ class LeaveRequestController extends TController
         ]);
     }
 
+    public function actionMonthwiseLeave($id, $month = 1)
+    {
+        $searchModel = new LeaveRequestSearch();
+        $params = Yii::$app->request->queryParams;
+        if (is_numeric($id)) {
+            $leave = LeaveRequest::findOne($id);
+            if (is_null($leave)) {
+                throw new NotFoundHttpException('The requested leave does not exist.');
+            }
+            $searchModel->created_by_id = $leave->created_by_id;
+            $params['LeaveRequest']['created_by_id'] = $leave->created_by_id;
+        }
+        $ids = [];
+        $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
+        $months[] = date('m');
+        for ($i = 1; $i < $month; $i ++) {
+            $months[] = date("m", strtotime(" -$i month"));
+        }
+        $leaves = LeaveRequest::find()->where([
+            'created_by_id' => $leave->created_by_id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                LeaveRequest::STATE_PENDING,
+                LeaveRequest::STATE_APPROVED
+            ]
+        ])
+            ->all();
+
+        if ($leaves != null) {
+            foreach ($leaves as $leave) {
+                $dates = explode(",", $leave->start_date);
+                foreach ($dates as $leave_date) {
+                    $leave_month = date('m', strtotime($leave_date));
+                    if (in_array($leave_month, $months)) {
+                        $ids[] = $leave->id;
+                    }
+                }
+            }
+        }
+        if (! empty($ids)) {
+            $ids = array_unique($ids);
+        }
+        $dataProvider = $searchModel->search($params);
+
+        $dataProvider->query->andWhere([
+            'in',
+            'l.id',
+            $ids
+        ]);
+        $this->updateMenuItems();
+        return $this->renderAjax('_ajax-grid', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'month' => $month
+        ]);
+    }
+
+    public function actionMonthwiseAttendance($id, $month = 1)
+    {
+        $searchModel = new RecordSearch();
+        $params = Yii::$app->request->queryParams;
+        if (is_numeric($id)) {
+            $user = User::findOne($id);
+            if (is_null($user)) {
+                throw new NotFoundHttpException('The requested user does not exist.');
+            }
+            $searchModel->user_id = $user->id;
+            $params['Record']['user_id'] = $user->id;
+        }
+        $present = date('Y-m');
+        $date = date("Y-m-01", strtotime("-{$month} month", strtotime($present)));
+        if ($month == '1') {
+            $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
+        }
+        $state = [
+            Record::STATE_ABSENT,
+            Record::STATE_LEAVE,
+            Record::STATE_HALFDAY,
+            Record::STATE_UNAPPROVED_HD,
+            Record::STATE_SHORTLEAVE
+        ];
+
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            '>=',
+            'a.day',
+            $date
+        ])
+            ->andWhere([
+            'in',
+            'a.state_id',
+            $state
+        ]);
+        $this->updateMenuItems($searchModel);
+        return $this->renderAjax('_attendance-list', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'month' => $month,
+            'menu' => $this->menu['add']
+        ]);
+    }
+
     /**
      * Displays a single LeaveRequest model.
-     * 
+     *
      * @param integer $id
      * @return mixed
      */
@@ -112,7 +221,7 @@ class LeaveRequestController extends TController
     /**
      * Creates a new LeaveRequest model.
      * If creation is successful, the browser will be redirected to the 'view' page.
-     * 
+     *
      * @return mixed
      */
     public function actionAdd(/* $id*/)
@@ -122,7 +231,7 @@ class LeaveRequestController extends TController
         $model->state_id = LeaveRequest::STATE_PENDING;
         $model->is_shortleave = false;
         $current_date = date('Y-m-d');
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -132,7 +241,7 @@ class LeaveRequestController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
@@ -146,28 +255,28 @@ class LeaveRequestController extends TController
             $is_halfday = $post['LeaveRequest']['is_halfday'];
             $short_leave = false;
             $dates = explode(",", $new_date);
-            if (!($is_halfday) && !($short_leave)) {
+            if (! ($is_halfday) && ! ($short_leave)) {
                 foreach ($dates as $key => $value) {
                     $havetoapplyon = date('Y-m-d', strtotime($value . ' - 3 day'));
                     $model->start_date = $new_date;
                     if ($model->save()) {
-                          if ($current_date <= $havetoapplyon)
+                        if ($current_date <= $havetoapplyon)
                             Yii::$app->session->setFlash('success', 'Your leave request has been applied successfully!');
-                            else
-                                Yii::$app->session->setFlash('success', 'You must apply 3 days before.');
-                     return $this->redirect($model->getUrl());              
+                        else
+                            Yii::$app->session->setFlash('success', 'You must apply 3 days before.');
+                        return $this->redirect($model->getUrl());
                     }
                 }
-            }elseif ($is_halfday) {
+            } elseif ($is_halfday) {
                 $havetoapplyon = date('Y-m-d', strtotime($new_date . ' -1 day'));
 
                 $model->start_date = $new_date;
                 if ($model->save()) {
                     if ($current_date <= $havetoapplyon)
                         Yii::$app->session->setFlash('success', 'Your leave request has been applied successfully!');
-                        else
-                            Yii::$app->session->setFlash('success', 'You must apply 1 day before.');
-                            return $this->redirect($model->getUrl());                       
+                    else
+                        Yii::$app->session->setFlash('success', 'You must apply 1 day before.');
+                    return $this->redirect($model->getUrl());
                 }
             }
         }
@@ -181,7 +290,7 @@ class LeaveRequestController extends TController
     /**
      * Updates an existing LeaveRequest model.
      * If update is successful, the browser will be redirected to the 'view' page.
-     * 
+     *
      * @param integer $id
      * @return mixed
      */
@@ -206,49 +315,48 @@ class LeaveRequestController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new LeaveRequest();
         $model->loadDefaultValues();
         $model->state_id = LeaveRequest::STATE_ACTIVE;
-        
-        $model->start_date  = $old->start_date;
-        
-        $model->end_date  = $old->end_date;
-        
-        $model->is_halfday  = $old->is_halfday;
-        
-        $model->is_shortleave  = $old->is_shortleave;
-        
-        $model->type_id  = $old->type_id;
-        
-        $model->description  = $old->description;
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->start_date = $old->start_date;
+
+        $model->end_date = $old->end_date;
+
+        $model->is_halfday = $old->is_halfday;
+
+        $model->is_shortleave = $old->is_shortleave;
+
+        $model->type_id = $old->type_id;
+
+        $model->description = $old->description;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing LeaveRequest model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
-     * 
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -263,7 +371,7 @@ class LeaveRequestController extends TController
     /**
      * Truncate an existing LeaveRequest model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
-     * 
+     *
      * @param integer $id
      * @return mixed
      */
@@ -285,7 +393,7 @@ class LeaveRequestController extends TController
     /**
      * Finds the LeaveRequest model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
-     * 
+     *
      * @param integer $id
      * @return LeaveRequest the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -293,10 +401,10 @@ class LeaveRequestController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = LeaveRequest::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -306,7 +414,7 @@ class LeaveRequestController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -362,7 +470,20 @@ class LeaveRequestController extends TController
                     ];
                 }
                 break;
-            
+            case 'monthwise-attendance':     
+                if ( isset($model->user_id)) {
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'add',
+                            'id' => $model->user_id
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
+
             default:
             case 'view':
                 {
@@ -400,6 +521,7 @@ class LeaveRequestController extends TController
                 }
         }
     }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';

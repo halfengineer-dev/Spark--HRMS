@@ -26,12 +26,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 
 		<div class="panel panel-margin">
 			<div class="panel-body">
-			<div class="panel vd_map-widget widget">
+			<div class="panel widget">
 						
 
 						<div class="panel-body-list" style="display: block;">
 							<div id="map1" style="height: 550px;"></div>
-							<div class="vd_info br">
+							<div class=" br">
 								<h5 class="text-right font-semibold">
 									<!-- <strong>TOTAL FILES</strong> -->
 								</h5>

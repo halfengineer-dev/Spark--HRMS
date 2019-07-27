@@ -1,10 +1,9 @@
 <?php
-
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\pms\models\search\Agreement $searchModel
@@ -16,7 +15,7 @@ use yii\widgets\Pjax;
 	<div class="panel-body pr0 text-right">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
 </div>
@@ -26,13 +25,17 @@ if (! empty($menu))
 		<div class="col-sm-12">
 
 <?php Pjax::begin(['id'=>'agreement-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'agreement-ajax-grid-view',
+    <?php
+
+echo TGridView::widget([
+        'id' => 'agreement-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
             'title',
@@ -66,9 +69,13 @@ if (! empty($menu))
 				],*/
             /* 'created_on:datetime',*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 		</div>
 	</div>

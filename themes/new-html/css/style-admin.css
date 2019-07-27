@@ -17,6 +17,83 @@ body {
 }
 
 
+/*custom css*/
+
+.panel-default {
+	background: #f2f2f2 !important;
+	box-shadow: 0px 0px 5px #ccc;
+}
+.panel.widget.notice-view {
+	margin:0 !important;
+}
+.list-wrapper .items {
+	border-bottom:1px solid #e6e6e6;
+	padding-bottom:10px;
+	margin:0 !important;
+}
+.panel-body .page-head {
+    padding: 0 !important;
+}
+.pd0{
+	padding:0;
+}
+.panel-body h1 ,.panel-body h2, .panel-body h3 , .panel-body h4 , .panel-body h5 , .panel-body h6 , .page-head h1{
+    margin: 0 !important;
+}
+.breadcrumb {
+	background-color: #fff !important;
+	margin-bottom: 0px !important;
+}
+.mt15 {
+	margin-top: 15px;
+}
+.mb10 {
+	margin-bottom: 10px;
+}
+td a.btn {
+	margin: 0 !important;
+}
+.comment-image {
+	width: 50px;
+	height: 50px;
+	overflow: hidden;
+	border-radius: 50%;
+	box-shadow: 0px 0px 5px #bbb;
+	margin-right:15px;
+}
+.comment-image img {
+	width: 100%;
+}
+.rightcoment {
+	margin-left: 65px;
+	padding-top: 5px;
+}
+.list-group-item:last-child {
+    margin-bottom: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+.list-group-item:first-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+.ui-tabs-panel .panel {
+    margin-bottom: 0 !important;
+}
+.panel {
+	margin-bottom: 15px;
+}
+.btn.btn-default.dropdown-toggle span {
+    color: #000;
+}
+ #favorite-item span {
+    cursor:pointer;
+}
+/*custom css*/
+
+
+
+
 /*---------------
     logo
 ---------------*/
@@ -88,7 +165,7 @@ body {
 -----------------------*/
 .sidebar-left {
 	width: 200px;
-	position: fixed;
+	position: absolute;
 	top: 50px;
 	left: 0;
 	height: calc(100vh - 60px) !important;
@@ -338,11 +415,9 @@ h5.left-nav-title {
 	.sidebar-collapsed .side-navigation li.nav-hover a span {
 	color: #fff;
 }
-
 .sidebar-collapsed .side-navigation li.nav-hover ul {
 	display: block;
-	position: absolute;
-	top: 50px;
+	position: fixed;
 	left: 52px;
 	margin: 0;
 	min-width: 175px;
@@ -1006,7 +1081,7 @@ a.btn-view-all {
 -------------------*/
 .page-head {
 	background: #fff none repeat scroll 0 0;
-	padding:8px 23px 8px 26px;
+	padding:8px 15px;
 	position: relative;
 }
 
@@ -1092,10 +1167,12 @@ a.btn-view-all {
 	background: #53d192;
 	color: #fff;
 }
-.state-overview .value.white h3{
-	font-size:30px;
-	margin-bottom:0;
+.state-overview .value.white h3 {
+    font-size: 30px;
+    margin-bottom: 0;
+    margin-top: 20px !important;
 }
+
 .state-overview .purple {
 	background: #4caf50;
 	color: #fff;
@@ -1119,7 +1196,7 @@ a.btn-view-all {
 	font-size:40px !important;
 }
 .state-overview section {
-	margin-bottom: 30px !important;
+	margin-bottom: 15px !important;
 	box-shadow: 0px 0px 5px #bbb;
 }
 .state-overview .yellow {
@@ -1525,7 +1602,7 @@ a {
 }
 
 .grid-view .summary {
-	padding: 0px 20px 10px 0px;
+	padding: 0px 0px 0px 0px;
 	float: right;
 }
 
@@ -1625,12 +1702,13 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .list-view {
-	padding-top: 20px;
+	padding-top: 0px;
 }
 
 .list-view .summary {
 	margin-bottom: 5px;
 	text-align: right;
+	margin-top: 5px;
 }
 
 .content-list .list-wrapper li {
@@ -1720,9 +1798,6 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 
-.panel-heading.vd_bg-yellow {
-	background: #4caf50;
-}
 
 .post-comment {
 	margin: 5px 7px;
@@ -1815,7 +1890,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .wrapper {
-	padding: 20px;
+	padding: 15px;
 }
 
 
@@ -2091,16 +2166,11 @@ body,
 .multiple-delete {
     border-radius: 0;
     margin-bottom: 10px;
-    margin-top: 10px;
+    margin-top: 0px;
 }
 .ui-widget-content .mic-info{
 	color: #222222;
 	word-break: break-word;
-}
-#feed-list-view-project .list-view {
-	padding-top: 20px;
-	max-height: 400px;
-	overflow: auto;
 }
 .gold-color {
     color: #C5B358;
@@ -2186,14 +2256,14 @@ table tr.even {
     display: block;
     height: 30px !important;
     line-height: 30px !important;
-    padding: 0 10px !important;
+    padding: 0 35px 0px 10px !important;
     font-size: 10px !important;
     background: #eee;
     color: #333 !important;
     margin-right: 0px !important;
     overflow: hidden;
 }
-.vd_menu-search-submit {
+.search-submit {
     background: #000;
     height: 30px !important;
     line-height: 30px !important;
@@ -2245,6 +2315,9 @@ table tr.even {
 	text-align: center;
 }
 }
+
+
+
 
 
 

@@ -13,11 +13,11 @@ This is the promis-one that will help you with pre-installed modules and many mo
 This setup already has bunch of inbuild modules that are going to help you with your project and some of those are :-
 
 * promis-one
-* [PMS Module](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
+* [PMS Module](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/pms/docs/documentation.md)
 * Comments Module
 * Installer Module
 * Sitemap Module
-* [Training Module](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
+* [Training Module](http://192.168.10.21/yii2/modules/training/docs/documentation.md)
 * Quote Module
 * Shadow Module
 * Backup Module
@@ -25,15 +25,15 @@ This setup already has bunch of inbuild modules that are going to help you with 
 * Media Module
 * Help Module
 * Gitlab Module
-* [Helpdesk](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
-* [QA](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
-* [Inventory](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
-* [Review](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
-* [Attendance](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
-* [Company](http:://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
-* [Poll](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
-* [Favorite](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
-* [Report](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/documentation.md)
+* [Helpdesk](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/helpdesk/docs/documentation.md)
+* [QA](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/qa/docs/documentation.md)
+* [Inventory](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/inventory/docs/documentation.md)
+* [Review](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/review/docs/documentation.md)
+* [Attendance](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/attendance/docs/documentation.md)
+* [Company](http:://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/company/docs/documentation.md)
+* [Poll](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/poll/docs/documentation.md)
+* [Favorite](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/favorite/docs/documentation.md)
+* [Report](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/report/docs/documentation.md)
 
 > NOTE: This git respository will provide you enough modules that are going to help you with your on going projects.
         Make sure you follow the steps to make them working for your projects.

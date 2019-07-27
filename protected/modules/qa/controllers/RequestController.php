@@ -37,7 +37,8 @@ class RequestController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -52,7 +53,6 @@ class RequestController extends TController
                             'update',
                             'clone', 
                             'ajax',
-                            'mass',
                             'update-result',
                             'reassign'
                         ],
@@ -82,16 +82,36 @@ class RequestController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id=null)
     {
         $searchModel = new RequestSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+        $params = Yii::$app->request->queryParams;
+        
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['Request']['project_id'] = $project->id;
+        }
+        
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
+    
 
      public function actionUpdateResult($id , $result=null) {
 
@@ -290,6 +310,19 @@ class RequestController extends TController
             'model' => $model
         ]);
     }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Request::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+
 
     public function actionReassign($id)
     {
@@ -368,14 +401,17 @@ class RequestController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
+                    if (isset($model->project_id)) {
+                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
-                            'add'
+                            'add',
+                            'id' => $model->project_id
                         ],
-                         'visible' => User::isAdmin ()
-                    ];
+                       //  'visible' => User::isAdmin ()
+                    ]; 
+                 }
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

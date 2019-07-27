@@ -15,18 +15,48 @@ use app\modules\qa\models\Timer as TimerModel;
  */
 class Timer extends TimerModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'work_time', 'request_id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['created_on', 'stopped_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'work_time',
+                    'type_id',
+                    'state_id',
+                ],
+                'integer'
+            ],
+            [
+                 [
+                    'created_by_id'
+                 ],
+               'string'  
+            ],
+            [
+                'request_id',
+                'integer',
+                'when' => function ($model) {
+                return is_numeric($model->request_id);
+                }
+                ],
+            [
+                [
+                    'created_on',
+                    'stopped_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +64,12 @@ class Timer extends TimerModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -46,33 +79,68 @@ class Timer extends TimerModel
      */
     public function search($params)
     {
-        $query = TimerModel::find();
+        $query = TimerModel::find()->alias("t")
+        ->joinWith('tasks as ts')
+        ->joinWith("createdBy as cb");
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'work_time' => $this->work_time,
-            'request_id' => $this->request_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            't.work_time' => $this->work_time,
+            't.request_id' => $this->request_id,
+            't.type_id' => $this->type_id,
+            't.state_id' => $this->state_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'created_on', $this->created_on])
-            ->andFilterWhere(['like', 'stopped_on', $this->stopped_on]);
+        $query->andFilterWhere([
+            'like',
+            't.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            't.created_on',
+            $this->created_on
+        ])
+        ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            't.stopped_on',
+            $this->stopped_on
+        ])
+            ->andFilterWhere([
+                'like',
+                'ts.title',
+                $this->task_id
+            ]);
 
+            if (is_numeric($this->request_id)) {
+                $query->andFilterWhere([
+                    't.id' => $this->request_id
+                ]);
+            } else {
+                $query->andFilterWhere([
+                    'like',
+                    't.title',
+                    $this->request_id
+                ]);
+            }
+            
         return $dataProvider;
     }
 }

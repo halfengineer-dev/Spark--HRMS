@@ -2,6 +2,7 @@
 
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\LeaveRequest */
 
@@ -90,10 +91,10 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
-$this->context->addPanel('Leaves - Last 30 days', 'oneMonthLeaves', 'LeaveRequest', $model /*,null,true*/);
-$this->context->addPanel('Leaves - Last 12 months', 'sixMonthsLeaves', 'LeaveRequest', $model /*,null,true*/);
-$this->context->addPanel('Attendance - Last 30 days', 'userAttendance', 'Record', $model /*,null,true*/);
-$this->context->addPanel('Attendance - Last 12 months', 'sixMonthsAttendance', 'Record', $model /*,null,true*/);
+$this->context->addPanelUrl('Leaves - Last 30 days',Url::toRoute(['leave-request/monthwise-leave','id'=>$model->id,"month"=>1]));
+$this->context->addPanelUrl('Leaves - Last 12 months',Url::toRoute(['leave-request/monthwise-leave','id'=>$model->id,"month"=>6]));
+$this->context->addPanelUrl('Attendance - Last 30 days',Url::toRoute(['leave-request/monthwise-attendance','id'=>$model->created_by_id,"month"=>1]));
+$this->context->addPanelUrl('Attendance - Last 12 months',Url::toRoute(['leave-request/monthwise-attendance','id'=>$model->created_by_id,"month"=>12]));
 $this->context->endPanel();
 ?>
 				</div>

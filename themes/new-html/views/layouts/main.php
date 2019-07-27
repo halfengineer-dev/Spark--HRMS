@@ -150,7 +150,7 @@ $this->beginBody()?>
 									 	
 									 	<input type="hidden" id="model-id"
 										value="<?php echo $timer->task_id; ?>"><a
-										class="vd_menu-search-submit" id="stop-btn"> <i
+										class="search-submit" id="stop-btn"> <i
 											class="fa fa-stop"></i>
 									</a> 
 										
@@ -225,7 +225,7 @@ $this->beginBody()?>
         ?>"> <span class="zmdi zmdi-calendar mainicon"></span> 
 							</a></li>
 							<li><a href="javascript:;"
-								class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+								class="btn btn-default dropdown-toggle bg-white" data-toggle="dropdown">
 					
 
 

@@ -5,11 +5,11 @@ use yii\helpers\Html;
 ?>
 
 <div class="wrapper">
-	<div class="vd_content-section clearfix">
+	<div class="content-section clearfix">
 		<div class="row">
 			<div class="col-md-12">
 				<div class="panel">
-					<div class="panel-heading vd_bg-yellow">
+					<div class="panel-heading bg-warning">
 						<h3 class="panel-title">
 							<span class="menu-icon"> <i class="fa fa-th-large"></i>
 							</span><?php echo "Mark attendance : ".$date; ?>

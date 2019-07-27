@@ -5,28 +5,57 @@
  */
 namespace app\modules\pms\models\search;
 
-use Yii;
+use app\modules\pms\models\ReleaseSheetItem as ReleaseSheetItemModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\ReleaseSheetItem as ReleaseSheetItemModel;
 
 /**
  * ReleaseSheetItem represents the model behind the search form about `app\modules\pms\models\ReleaseSheetItem`.
  */
 class ReleaseSheetItem extends ReleaseSheetItemModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'project_id', 'platform_id', 'type_id', 'state_id', 'release_sheet_id', 'created_by_id'], 'integer'],
-            [['comment'], 'safe'],
+            [
+                [
+                    'id',
+                    'platform_id',
+                    'type_id',
+                    'state_id',
+                    'release_sheet_id',
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'string'
+            ],
+            [
+                'project_id',
+                'integer',
+                'when' => function ($model) {
+                    return is_numeric($model->project_id);
+                }
+            ],
+            [
+                [
+                    'comment'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +63,12 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -46,32 +78,56 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
      */
     public function search($params)
     {
-        $query = ReleaseSheetItemModel::find();
+        $query = ReleaseSheetItemModel::find()->alias('r')
+            ->joinWith('createdBy as cb')
+            ->joinWith('project as p');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'project_id' => $this->project_id,
-            'platform_id' => $this->platform_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'release_sheet_id' => $this->release_sheet_id,
-            'created_by_id' => $this->created_by_id,
+            'r.type_id' => $this->type_id,
+            'r.state_id' => $this->state_id,
+            'r.release_sheet_id' => $this->release_sheet_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'comment', $this->comment]);
+        $query->andFilterWhere([
+            'like',
+            'r.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.created_by_id',
+            $this->created_by_id
+        ])
+            ->
+        andFilterWhere([
+            'like',
+            'r.comment',
+            $this->comment
+        ]);
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'p.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.title',
+                $this->project_id
+            ]);
+        }
 
         return $dataProvider;
     }

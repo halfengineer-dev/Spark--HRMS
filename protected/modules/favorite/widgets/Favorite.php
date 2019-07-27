@@ -13,13 +13,10 @@ class Favorite extends TBaseWidget
 
     public function renderHtml()
     { ?>
-      
-        	<span id="favorite-item">
-        	&nbsp;<span
-        		class="<?php echo ($this->getIsFavorite()->getCount())?'label label-success':'label label-warning empty '?>">
-        	Favorite  <i class="fa fa-star"></i></span></span>
+    
+      <span id="favorite-item">
+        	&nbsp;<?php echo ($this->getIsFavorite()->getCount())?'<span class="label label-warning"> Starred <i class="fa fa-star"></i></span>':'<span class="label label-default"> Not Starred <i class="fa fa-star"></i></span>' ?></span>
        
-
 <?php
 $url = Url::toRoute(['/favorite/item/add']);
 $id= $this->model->id;

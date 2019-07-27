@@ -304,5 +304,8 @@ $config['modules']['favorite'] = [
 $config['modules']['logger'] = [
     'class' => 'app\modules\logger\Module'
 ];
+$config['modules']['payroll'] = [
+    'class' => 'app\modules\payroll\Module'
+];
 
 return $config;

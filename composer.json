@@ -39,7 +39,7 @@
 		"miloschuman/yii2-highcharts-widget" : "*",
 		"alexeevdv/yii2-adldap" : "*",
 		"m4tthumphrey/php-gitlab-api" : "*",
-		"philippfrenzel/yii2fullcalendar" : "*",
+		"philippfrenzel/yii2fullcalendar" : "3.9.0",
 		"ruskid/yii2-csv-importer" : "dev-master",
 		"alexantr/yii2-elfinder" : "^1.5",
 		"alexantr/yii2-ckeditor" : "^2.2",

@@ -31,7 +31,7 @@ use yii\widgets\Pjax;
 						],
 
             'id',
-            'work_time:datetime',
+            'workTime',
             [
 				'attribute' => 'request_id',
 				'format'=>'raw',

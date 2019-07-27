@@ -163,6 +163,13 @@ class Team extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
+    
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
 
     /**
      *
@@ -197,6 +204,11 @@ class Team extends \app\components\TActiveRecord
         ];
         $relations['user_id'] = [
             'user',
+            'User',
+            'id'
+        ];
+        $relations['created_by_id'] = [
+            'createdBy',
             'User',
             'id'
         ];

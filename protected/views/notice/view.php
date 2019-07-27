@@ -2,6 +2,7 @@
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use app\base\TPageHeader;
+use yii\helpers\HtmlPurifier;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Notice */
@@ -16,7 +17,6 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
-<div class="wrapper">
 	<div class=" panel ">
 
 		<div class="notice-view panel-body">
@@ -29,6 +29,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		
+			<div class="col-md-6">
+		<?php  echo HtmlPurifier::process($model->content);?>
+		</div>
+		
+		<div class="col-md-6">
     <?php
     
     echo \app\components\TDetailView::widget([
@@ -61,9 +67,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-
-
-<?php  echo $model->content;?>
+</div>
 
 
 		<?php
@@ -93,4 +97,4 @@ $this->context->endPanel();
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
 	</div>
-</div>
+

@@ -299,7 +299,7 @@ class TestPlan extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Request::deleteRelatedAll(['test_plan_id'=>$this->id]);
+         Request::deleteRelatedAll(['test_plan_id'=>$this->id]);
         return true;
     }
 

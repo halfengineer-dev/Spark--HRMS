@@ -145,7 +145,7 @@ if (! empty($client->company_name)) {
 	<?php if($milestones){?>
 		
 		<div class="table-responsive">
-		<table border="1" align="center" font-family="arial" class="table">
+		<table border="1" align="center" font-family="arial" class="table" width="100%">
 		<tbody>
 		<tr bgcolor="#ccc">
 			<td class="subheading tbltd centertxt">S.No</td>
@@ -201,7 +201,7 @@ if (! empty($client->company_name)) {
 
 		
 		<?php if($checks['is_deliverable']){ ?>
-		<table border="1" align="center" font-family="arial" class="table">
+		<table border="1" align="center" font-family="arial" class="table" width="100%">
 		<tr bgcolor="#ccc">
 			<td class="subheading tbltd centertxt" colspan="2"><center>
 					<b>Deliverables</b>
@@ -225,7 +225,7 @@ if (! empty($client->company_name)) {
 		<br /> <br />
 		
 		<?php if($checks['is_task']){ ?>
-		<table border="1" align="center" font-family="arial" class="table">
+		<table border="1" align="center" font-family="arial" class="table" width="100%">
 		<tr bgcolor="#ccc">
 			<td class="subheading tbltd centertxt" colspan="2"><center>
 					<b>Project Tasks</b>
@@ -252,7 +252,7 @@ if (! empty($client->company_name)) {
 
 
 
-	<table border="0" align="left" class="table">
+	<table border="0" align="left" class="table" width="100%">
 		<tr>
 			<td class="lefttxt" align="left">By:</td>
 			<td class="lefttxt"><?php

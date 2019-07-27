@@ -5311,30 +5311,30 @@ svg {
   list-style-type: none;
 }
 .slider-pagi__elem {
-  position: relative;
-  display: inline-block;
-  vertical-align: top;
-  width: 2rem;
-  height: 2rem;
-  margin: 0 0.5rem;
-  border-radius: 50%;
-  border:2px solid #c1c1c1;
-  cursor: pointer;
+	position: relative;
+	display: inline-block;
+	vertical-align: top;
+	width: 2rem;
+	height: 2rem;
+	margin: 0 0.5rem;
+	border-radius: 50%;
+	border: 2px solid #1fae66;
+	cursor: pointer;
 }
-.slider-pagi__elem:before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1.2rem;
-  height: 1.2rem;
-  background: #c1c1c1;
-  border-radius: 50%;
-  transition: -webkit-transform 0.3s;
-  transition: transform 0.3s;
-  transition: transform 0.3s, -webkit-transform 0.3s;
-  -webkit-transform: translate(-50%, -50%) scale(0);
-          transform: translate(-50%, -50%) scale(0);
+.slider-pagi__elem::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 1.2rem;
+	height: 1.2rem;
+	background: #1fae66;
+	border-radius: 50%;
+	/* transition: -webkit-transform 0.3s; */
+	/* transition: transform 0.3s; */
+	transition: transform 0.3s, -webkit-transform 0.3s;
+	-webkit-transform: translate(-50%, -50%) scale(0);
+	transform: translate(-50%, -50%) scale(0);
 }
 .slider-pagi__elem.active:before, .slider-pagi__elem:hover:before {
   -webkit-transform: translate(-50%, -50%) scale(1);
