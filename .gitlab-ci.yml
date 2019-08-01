@@ -12,7 +12,7 @@ test:
         - chmod -R 777 $CI_PROJECT_DIR/assets
         - chmod -R 777 $CI_PROJECT_DIR/protected/config/
         - chown -R gitlab-runner:gitlab-runner $CI_PROJECT_DIR/protected/config
-        - rm /var/www/html/$CI_PROJECT_NAME $$ ln -s $CI_PROJECT_DIR /var/www/html/$CI_PROJECT_NAME
+        - rm /var/www/html/$CI_PROJECT_NAME && ln -s $CI_PROJECT_DIR /var/www/html/$CI_PROJECT_NAME
         - /home/gitlab-runner/scripts/clone-submodules.sh -l
         - composer install --prefer-dist 
         - php console.php installer/remove  -du=admin -dp=admin@123
