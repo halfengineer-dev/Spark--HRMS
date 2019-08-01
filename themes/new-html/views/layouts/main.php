@@ -11,6 +11,8 @@ use app\modules\notification\widgets\NotificationWidget;
 use app\modules\favorite\widgets\FavoriteNavbar;
 use app\modules\pms\models\Timer;
 use app\models\User;
+use app\modules\workflow\widgets\Workflow;
+use app\components\notice\Notices;
 
 $user = Yii::$app->user->identity;
 
@@ -38,11 +40,13 @@ $this->beginPage()?>
     
     
     <?php
-    
-    $this->head()?>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 
-<link rel="shortcut icon" href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
+    $this->head()?>
+<meta name="viewport"
+	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<link rel="shortcut icon"
+	href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
 
 
 <!--common style-->
@@ -65,7 +69,8 @@ echo $this->theme->getUrl('css/font-awesome.css')?>"
 </head>
 
 
-<body class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">
+<body
+	class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">
 
 <?php
 
@@ -73,7 +78,7 @@ $this->beginBody()?>
 
     <section>
 		<!-- sidebar left start-->
-		<div class="sidebar-left" id="scrollbar">
+		<div class="sidebar-left" id="">
 			<!--responsive view logo start-->
 			<div class="logo theme-logo-bg visible-xs-* visible-sm-*">
 				<a href="<?= Url::home();?>"> <img
@@ -125,7 +130,7 @@ $this->beginBody()?>
         $form = TActiveForm::begin([
             'layout' => 'inline',
             'id' => 'search-form',
-            
+
             'action' => Url::toRoute('/site/search'),
             'method' => 'get'
         ]);
@@ -135,33 +140,34 @@ $this->beginBody()?>
 
 							     <?php   TActiveForm::end();  ?>
 							  </div>
-							 </div>
-							  <div class="pull-left">
+				</div>
+				<div class="pull-left">
 							  	<?php if(!User::isAdmin()){?>	
 							
 											<span id="timer-run" class="d-flex">
 						<?php
-							
-							$timer = Timer::getCurrentTimer ();
-							if ($timer != null) {
-								?>
+
+            $timer = Timer::getCurrentTimer();
+            if ($timer != null) {
+                ?>
 				
 									 	<div class="left-data"><?php echo $timer->task->linkify();?></div>
-									 	
-									 	<input type="hidden" id="model-id"
-										value="<?php echo $timer->task_id; ?>"><a
-										class="search-submit" id="stop-btn"> <i
-											class="fa fa-stop"></i>
-									</a> 
+
+						<input type="hidden" id="model-id"
+						value="<?php echo $timer->task_id; ?>"><a class="search-submit"
+						id="stop-btn"> <i class="fa fa-stop"></i>
+					</a> 
 										
 							<?php 	}else{ ?>
-									  <div class="left-data  text-center"><a href="" class="font12">Timer not Running</a></div>	
+									  <div class="left-data  text-center">
+							<a href="" class="font12">Timer not Running</a>
+						</div>	
 						    <?php }?>							
 									</span>
 							
 							<?php }?>
 							  </div>
-				
+
 				<!--mega menu end-->
 				<div class="notification-wrap">
 
@@ -170,62 +176,61 @@ $this->beginBody()?>
 					<!--right notification start-->
 					<div class="right-notification">
 						<ul class="notification-menu">
-						<li><?php echo FavoriteNavbar::widget();?></li>
+							<li><?php echo FavoriteNavbar::widget();?></li>
 							<li><?php echo NotificationWidget::widget();?></li>
-						
-					<!-- Quick Apps -->
-					<li class=" dropdown"><a href="#"
-						data-toggle="dropdown"> <i class="zmdi zmdi-apps mainicon"></i>
-					</a>
-						<div class="dropdown-menu pull-right" id="launch-apps">
-							<div class="dropdown-header bg-teal">Quick Links</div>
-							<div class="la-body">
-								<div class="lab-item">
-									<a href="#" class="green"> <i
-										class="zmdi zmdi-calendar"></i>
-									</a> <small>Webmail</small>
-								</div>
-								<div class="lab-item">
-									<a href="#" class=" bg-info"> <i
-										class="zmdi zmdi-file-text"></i>
-									</a> <small>TMS</small>
-								</div>
-								<div class="lab-item">
-									<a href="#" class="bg-primary"> <i class="zmdi zmdi-email"></i>
-									</a> <small>It Work</small>
-								</div>
-								<div class="lab-item">
-									<a href="#" class="bg-warning"> <i
-										class="zmdi zmdi-trending-up"></i>
-									</a> <small>Git</small>
-								</div>
-								<div class="lab-item">
-									<a href="#" class="bg-dark"> <i
-										class="zmdi zmdi-view-headline"></i>
-									</a> <small>Admin Work</small>
-								</div>
-								<div class="lab-item">
-									<a href="#" class="bg-danger"> <i class="zmdi zmdi-image"></i>
-									</a> <small>Hr Projects 2018</small>
-								</div>
-								<div class="lab-item">
-									<a href="#" class="bg-primary"> <i class="zmdi zmdi-image"></i>
-									</a> <small>Business Project</small>
-								</div>
-							</div>
-						</div></li>
-						
-						
+
+							<!-- Quick Apps -->
+							<li class=" dropdown"><a href="#" data-toggle="dropdown"> <i
+									class="zmdi zmdi-apps mainicon"></i>
+							</a>
+								<div class="dropdown-menu pull-right" id="launch-apps">
+									<div class="dropdown-header bg-teal">Quick Links</div>
+									<div class="la-body">
+										<div class="lab-item">
+											<a href="#" class="green"> <i class="zmdi zmdi-calendar"></i>
+											</a> <small>Webmail</small>
+										</div>
+										<div class="lab-item">
+											<a href="#" class=" bg-info"> <i class="zmdi zmdi-file-text"></i>
+											</a> <small>TMS</small>
+										</div>
+										<div class="lab-item">
+											<a href="#" class="bg-primary"> <i class="zmdi zmdi-email"></i>
+											</a> <small>It Work</small>
+										</div>
+										<div class="lab-item">
+											<a href="#" class="bg-warning"> <i
+												class="zmdi zmdi-trending-up"></i>
+											</a> <small>Git</small>
+										</div>
+										<div class="lab-item">
+											<a href="#" class="bg-dark"> <i
+												class="zmdi zmdi-view-headline"></i>
+											</a> <small>Admin Work</small>
+										</div>
+										<div class="lab-item">
+											<a href="#" class="bg-danger"> <i class="zmdi zmdi-image"></i>
+											</a> <small>Hr Projects 2018</small>
+										</div>
+										<div class="lab-item">
+											<a href="#" class="bg-primary"> <i class="zmdi zmdi-image"></i>
+											</a> <small>Business Project</small>
+										</div>
+									</div>
+								</div></li>
+
+
 							<li><a
 								href="<?php
-        
+
         echo Url::toRoute([
             '/calendar/index'
         ]);
-        ?>"> <span class="zmdi zmdi-calendar mainicon"></span> 
+        ?>"> <span class="zmdi zmdi-calendar mainicon"></span>
 							</a></li>
 							<li><a href="javascript:;"
-								class="btn btn-default dropdown-toggle bg-white" data-toggle="dropdown">
+								class="btn btn-default dropdown-toggle bg-white"
+								data-toggle="dropdown">
 					
 
 
@@ -244,7 +249,7 @@ $this->beginBody()?>
 									</a></li>
 									<li><a
 										href="<?php
-        
+
         echo Url::toRoute([
             '/user/logout'
         ]);
@@ -272,8 +277,12 @@ $this->beginBody()?>
 			 <?=Breadcrumbs::widget ( [ 'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] ] )?>
 			<!--body wrapper start-->
 			<section class="main_wrapper">
-			<?= FlashMessage::widget()?> 	
 			<?= ShadowWidget::widget ()?>
+			<?= Workflow::widget()?>
+			<?= Notices::widget() ?>
+			
+			<?= FlashMessage::widget()?> 
+			
                 <?=$content;?>
 
 			</section>
@@ -288,9 +297,9 @@ $this->beginBody()?>
 				</div>
 			</footer>
 			<!--footer section end-->
-			
-			
-			
+
+
+
 			<!--body wrapper end-->
 		</div>
 		<!-- body content end-->
@@ -298,7 +307,7 @@ $this->beginBody()?>
 	<!--common scripts for all pages-->
 	<script src="<?php echo $this->theme->getUrl ('js/scripts.js')?>"></script>
 	<script src="<?php echo $this->theme->getUrl ('js/notify.js')?>"></script>
-	<script src="<?php echo $this->theme->getUrl ('js/custom-modal.js')?>"></script>	
+	<script src="<?php echo $this->theme->getUrl ('js/custom-modal.js')?>"></script>
 
 	<script>
     $(document).ready(function() {

@@ -23,10 +23,10 @@ use yii\widgets\Pjax;
 					<li>
 					<?php
     if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+        echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
     ?>
 </li>
-					
+
 
 				</ul>
 			</div>
@@ -112,3 +112,4 @@ use yii\widgets\Pjax;
 <?php Pjax::end(); ?>
 </div>
 	</div>
+</div>

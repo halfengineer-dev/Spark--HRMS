@@ -87,10 +87,10 @@ function stop(){
 		 $.ajax({
 	            'url': '<?php echo Url::toRoute(['timer/stop','id'=>$model->id])?>',
 	            'success':function(response) {
-	            	//$("#timer-run").html(response.html);
-	            	//location.reload();
-					console.log(response);
-	                }
+	            	 if ( response.status == "OK" ) {
+		            	 $("#timer-run").html(response.html);
+	 	           	 }
+	            }
 	        });
 		
 

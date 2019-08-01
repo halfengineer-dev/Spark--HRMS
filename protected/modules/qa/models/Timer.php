@@ -22,6 +22,7 @@ namespace app\modules\qa\models;
 
 use app\models\User;
 use app\modules\pms\models\Task;
+use app\modules\qa\models\request;
 use Yii;
 use yii\helpers\ArrayHelper;
 
@@ -438,18 +439,6 @@ class Timer extends \app\components\TActiveRecord
             } else {
                 $this->save();
             }
-
-            $model = Request::find()->where([
-                'id' => $this->request_id
-            ])->one();
-
-            $time = self::getTotalWorkTime($model);
-            if ($model) {
-
-                $model->updateAttributes([
-                    'actual_time' => $time
-                ]);
-            }
         }
     }
 
@@ -480,5 +469,15 @@ class Timer extends \app\components\TActiveRecord
     public function getWorkTime()
     {
         return gmdate("H:i:s", $this->work_time);
+    }
+    
+    public static function getCurrentTimer()
+    {
+        $timer = self::find()->where([
+            'created_by_id' => Yii::$app->user->id,
+            'state_id' => self::STATE_START
+        ])->one();
+        
+        return $timer;
     }
 }

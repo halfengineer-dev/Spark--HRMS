@@ -515,7 +515,7 @@ class Goal extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     { 
-        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : '0';
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {

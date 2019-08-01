@@ -327,6 +327,9 @@ class CurrencyController extends TController
                         'url' => [
                             'clear'
                         ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete all items?"
+                        ],
                         'visible' => User::isAdmin()
                     ];
                 }

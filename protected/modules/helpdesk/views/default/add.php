@@ -5,7 +5,7 @@ use yii\helpers\Html;
 /* @var $model app\modules\helpdesk\models\Type */
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Helpdesks'),
+    'label' => Yii::t('app', 'Helpdesk'),
     'url' => [
         '/helpdesk'
     ]

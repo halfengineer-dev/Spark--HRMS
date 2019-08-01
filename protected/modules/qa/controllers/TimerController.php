@@ -279,6 +279,8 @@ class TimerController extends TController
     
     public function actionStart($id)
     {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
         $model = Request::find()->where([
             'id' => $id
         ])->one();
@@ -288,12 +290,22 @@ class TimerController extends TController
         }
         
         Timer::start($model);
-        
-        return true;
+        $timer = Timer::getCurrentTimer();
+        $response['html'] = '<div class="left-data">'.$timer->task->linkify().'</div>
+            
+									 	<input type="hidden" id="model-id"
+										value="' . $timer->request_id . '"><a
+										class="search-submit" id="stop-btn"> <i
+											class="fa fa-stop"></i>
+									</a>' ;
+        $response['status'] = 'OK';
+        return $response;
     }
     
     public function actionStop($id)
     {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
         $model = Request::find()->where([
             'id' => $id
         ])->one();
@@ -304,8 +316,10 @@ class TimerController extends TController
         }
         
         Timer::stop($model);
+        $response['html'] = '<div class="left-data  text-center"><a href="" class="font12">Timer not Running</a></div>'	;
+        $response['status'] = 'OK';
         
-        return true;
+        return $response;
     }
     
     /**

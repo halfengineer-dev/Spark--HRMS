@@ -27,11 +27,6 @@ $this->params['breadcrumbs'][] = [
 ?>
 
 <div class="wrapper">
-<?=Notices::widget(); ?>
-<?=Workflow::widget(); ?>
-
-
-
 <?php
 echo TBaseDashBox::widget([
     'items' => [

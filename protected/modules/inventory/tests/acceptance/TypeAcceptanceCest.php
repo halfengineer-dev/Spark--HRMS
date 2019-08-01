@@ -14,7 +14,7 @@ class TypeAcceptanceCest
     public function _data()
     {
         $this->data['title'] = \Helper::faker()->text(10);
-        $this->data['state_id'] = 0;
+        $this->data['state_id'] = 1;
     }
 
     public function _before(AcceptanceTester $I)
@@ -51,10 +51,14 @@ class TypeAcceptanceCest
         $I->canSeeResponseCodeIs(200);
         $I->expectTo('see validations errors');
         $req = $I->grabMultiple('.required');
-        $count = count($req);
+        $count = count($req) - 1;
         $I->seeNumberOfElements('.has-error', $count);
     }
 
+    /**
+     *
+     * @group admin
+     */
     public function AddWorksWithData(AcceptanceTester $I)
     {
         $I->amOnPage('/inventory/type/add');
@@ -71,15 +75,23 @@ class TypeAcceptanceCest
         $this->id = $I->grabFromCurrentUrl('/[=\/](\d+)/');
     }
 
+    /**
+     *
+     * @group admin
+     */
     public function ViewWorks(AcceptanceTester $I)
     {
-        $I->amOnPage('/inventory/type/' . $this->id);
+        $I->amOnPage('/inventory/type/view/' . $this->id);
         $I->amGoingTo('View type details');
         $I->canSeeResponseCodeIs(200);
         $I->see(array_key_exists('title', $this->data) ? $this->data['title'] : '', 'h1');
         $I->seeElement('.table-bordered');
     }
 
+    /**
+     *
+     * @group admin
+     */
     public function UpdateWorks(AcceptanceTester $I)
     {
         $I->amOnPage('/inventory/type/update/' . $this->id);
@@ -94,26 +106,38 @@ class TypeAcceptanceCest
         $I->see(array_key_exists('title', $this->data) ? $this->data['title'] : '', 'h1');
         $I->seeElement('.table-bordered');
     }
-
-    public function DeleteWorks(AcceptanceTester $I)
-    {
-        $I->sendAjaxPostRequest('/inventory/type/delete/' . $this->id);
-        $I->expectTo('delete type works');
-        $I->amOnPage('/inventory/type/' . $this->id);
-        $I->canSeeResponseCodeIs(404);
-    }
-
+    
+    /**
+     *
+     * @group admin
+     */
     public function CloneWorks(AcceptanceTester $I)
     {
-        $I->amOnPage('/inventory/type/clone' . $this->id);
+        $I->amOnPage('/inventory/type/clone/' . $this->id);
         $I->amGoingTo('check  Clone works ');
         $I->canSeeResponseCodeIs(200);
         // $I->see ( 'title', 'h1' );
     }
+    
+    /**
+     *
+     * @group admin
+     */
+    public function DeleteWorks(AcceptanceTester $I)
+    {
+        $I->sendAjaxPostRequest('/inventory/type/delete/' . $this->id);
+        $I->expectTo('delete type works');
+        $I->amOnPage('/inventory/type/view/' . $this->id);
+        $I->canSeeResponseCodeIs(404);
+    }
 
+    /**
+     *
+     * @group admin
+     */
     public function ClearWorks(AcceptanceTester $I)
     {
-        $I->amOnPage('/inventory/type/clear' . $this->id);
+        $I->amOnPage('/inventory/type/clear');
         $I->amGoingTo('check  Clear works ');
         $I->canSeeResponseCodeIs(200);
         // $I->see ( 'title', 'h1' );

@@ -102,7 +102,7 @@ class Invoice extends InvoiceModel
         if (! ($this->load($params) && $this->validate())) {
             $query->andFilterWhere([
                 'in',
-                'i.DATE(invoiced_on)',
+                'DATE(i.invoiced_on)',
                 $params
             ]);
 

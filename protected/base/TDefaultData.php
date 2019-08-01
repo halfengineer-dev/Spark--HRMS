@@ -17,7 +17,9 @@ use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
 use app\modules\feature\models\Feature;
 use app\modules\feature\models\Type as FeatureType;
-
+use app\modules\inventory\models\Type as InventoryType;
+use app\modules\helpdesk\models\TicketType;
+use app\modules\helpdesk\models\Type as HelpDeskType;
 class TDefaultData
 {
 
@@ -262,6 +264,65 @@ class TDefaultData
                 'type_id' => 1
             ]
         ]);
+        HelpDeskType::addData([
+            [
+                'title' => 'HR'
+            ],
+            [
+                'title' => 'IT'
+            ]
+        ]);  
+        TicketType::addData([
+            [
+                'title' => 'PC Hardware',
+                'type_id' => 6
+            ],
+            [
+                'title' => 'Software Problems',
+                'type_id' => 6
+            ],
+            [
+                'title' => 'Internet Related Problems',
+                'type_id' => 6
+            ],
+            [
+                'title' => 'Server maintenance',
+                'type_id' => 6
+            ],
+            [
+                'title' => 'Webhosting',
+                'type_id' => 6
+            ],
+            [
+                'title' => 'App Store  Management',
+                'type_id' => 6
+            ],
+            [
+                'title' => 'HR / Admin',
+                'type_id' => 5
+            ],
+            [
+                'title' => 'Email Problem',
+                'type_id' => 6
+            ],
+            [
+                'title' => 'GIT WorkFlow',
+                'type_id' => 6
+            ]
+        ]);
+        InventoryType::addData([
+            [
+                'title' => 'Packet'
+            ],
+            [
+                'title' => 'Kilogram'
+            ],
+            [
+                'title' => 'Other'
+            ]
+        ]);
+      
+        
         if(\Yii::$app->hasModule('feature')){
             if(class_exists(\Yii::$app->modules['feature']['class'])){
                 FeatureType::addData([

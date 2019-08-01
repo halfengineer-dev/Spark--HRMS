@@ -326,7 +326,7 @@ class Type extends \app\components\TActiveRecord
                 $model = new self();
                 $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
                 $model->state_id = self::STATE_ACTIVE;
-                
+                $model->created_by_id = User::getCurrentUser();
                 $model->save();
             }
     }

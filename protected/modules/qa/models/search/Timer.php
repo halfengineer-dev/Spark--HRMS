@@ -122,12 +122,7 @@ class Timer extends TimerModel
             'like',
             't.stopped_on',
             $this->stopped_on
-        ])
-            ->andFilterWhere([
-                'like',
-                'ts.title',
-                $this->task_id
-            ]);
+        ]);
 
             if (is_numeric($this->request_id)) {
                 $query->andFilterWhere([

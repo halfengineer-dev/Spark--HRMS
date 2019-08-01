@@ -3,13 +3,14 @@ include:
    - protected/modules/pms
    - protected/modules/company
    - protected/modules/poll
-   - protected/modules/qa
    - protected/modules/training
    - protected/modules/comment
    - protected/modules/emailreader
    - protected/modules/massemailer
    - protected/modules/contact
    - protected/modules/blog
+   - protected/modules/inventory
+
 paths:
     tests: tests
     log: tests/_output

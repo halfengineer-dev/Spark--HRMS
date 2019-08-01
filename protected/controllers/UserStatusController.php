@@ -197,23 +197,20 @@ class UserStatusController extends TController
             
             if ($model->load($post)) {
             
-                $query = LeaveRequest::findOne([
+                $query = LeaveRequest::find()->andWhere([
                     'created_by_id' => Yii::$app->user->id,
                     'state_id' => LeaveRequest::STATE_APPROVED,
                     'start_date' => date('Y-m-d')
-                ]);
-   
-                $query->andWhere([
+                ])->andWhere([
                     '!=',
                     'is_halfday',
                     '0'
-                ]);
-                $on_leave = $query;
+                ])->one();
                 $leave_id = null;
                 $max_time = $model->getMinutes("08:30:00");
-                if (! empty($on_leave)) {
+                if (! empty($query)) {
                     $max_time = $model->getMinutes("05:30:00");
-                    $leave_id = $on_leave->id;
+                    $leave_id = $query->id;
                 }
                
                 $model->work_time =  $model->getMinutes($model->work_time);
