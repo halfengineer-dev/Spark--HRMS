@@ -418,6 +418,9 @@ class GoalController extends TController
         $model = new Goal();
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'g.user_id' => \Yii::$app->user->id
+        ]);
 
         $this->updateMenuItems($model);
 

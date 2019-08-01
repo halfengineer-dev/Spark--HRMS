@@ -113,3 +113,4 @@ if (! empty($menu))
 <?php Pjax::end(); ?>
 </div>
 	</div>
+</div>

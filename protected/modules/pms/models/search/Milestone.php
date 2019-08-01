@@ -101,7 +101,7 @@ class Milestone extends MilestoneModel
 
             $query->andFilterWhere([
                 'in',
-                'm.DATE(created_on)',
+                'DATE(m.created_on)',
                 $params
             ]);
 

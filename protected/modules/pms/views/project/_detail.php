@@ -21,14 +21,14 @@ use yii\jui\ProgressBar;
 				<p> <strong>DESCRIPTION : </strong> <?php echo $model->description; ?> </p>
 					
 			</div>
-				<div class="col-md-6">
-			
+				
+			<div class="col-md-6">
 		<?php }else{?>	
 		
-		
+				<div class="col-md-12">
 			
 		<?php }?>
-
+	
         <?php
     echo \app\components\TDetailView::widget([
         'id' => 'project-detail-view',

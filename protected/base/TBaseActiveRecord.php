@@ -112,7 +112,7 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        $this->processFeed($insert, $changedAttributes);
+       // $this->processFeed($insert, $changedAttributes);
         WorkflowType::afterModelSave($this, $insert, $changedAttributes);
         return parent::afterSave($insert, $changedAttributes);
     }

@@ -188,8 +188,8 @@ class Request extends \app\components\TActiveRecord
         public function getResultBadge()
         {
             $list = [
-                self::RESULT_PASS => "default",
-                self::RESULT_FAIL => "info",
+                self::RESULT_PASS => "success",
+                self::RESULT_FAIL => "danger",
                ];
             return isset($list[$this->result]) ? \yii\helpers\Html::tag('span', $this->getResult(), [
                 'class' => 'label label-' . $list[$this->result]

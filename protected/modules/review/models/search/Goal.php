@@ -78,7 +78,7 @@ class Goal extends GoalModel
     {
         $query = GoalModel::find()->alias('g')->joinWith('user as u');
         
-        if(!User::isAdmin()){
+        if(!User::isAdmin() && User::hasRole("Manager")){
             $query->andWhere([
                 'g.manager_id' => \Yii::$app->user->id
             ]); 

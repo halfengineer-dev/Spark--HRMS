@@ -200,6 +200,7 @@ class FeedbackController extends TController
             $model->goal_id = $id;
             $model->month_year = $goal->start_date;
             $model->manager_id = $goal->manager_id;
+            $model->type_id = $goal->type_id;
             $model->department_id = $goal->user->type_id;
             $model->data = $goal->getUpdateData();
         }

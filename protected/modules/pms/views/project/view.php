@@ -28,6 +28,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 	</div>
 	<div class="row">
+	<div class="col-sm-12"></div>
 		       <?php if($model->state_id == Project::STATE_HOLD){?>
 		       <div class="alert alert-danger"
 			style="text-align: center; color: red;">

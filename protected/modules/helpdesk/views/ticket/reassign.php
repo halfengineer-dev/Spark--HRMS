@@ -11,7 +11,7 @@ use yii\helpers\Html;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Helpdesks'),
+    'label' => Yii::t('app', 'Helpdesk'),
     'url' => [
         '/helpdesk'
     ]

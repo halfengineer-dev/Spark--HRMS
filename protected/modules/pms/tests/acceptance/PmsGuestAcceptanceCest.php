@@ -21,7 +21,6 @@ class PmsGuestAcceptanceCest
      *
      * @group admin
      * @group manager
-     * @group guest
      */
     public function AccessWorks(AcceptanceTester $I)
     {

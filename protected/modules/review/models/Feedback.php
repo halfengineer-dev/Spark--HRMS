@@ -43,6 +43,14 @@ use yii\helpers\ArrayHelper;
 class Feedback extends \app\components\TActiveRecord
 {
 
+    const TYPE_MONTHLY = 0;
+    
+    const TYPE_QUARTERLY = 1;
+    
+    const TYPE_HALFYEARLY = 2;
+    
+    const TYPE_YEARLY = 3;
+    
     public function __toString()
     {
         return (string) $this->month_year;
@@ -51,9 +59,10 @@ class Feedback extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "TYPE_MONTHLY",
+            "TYPE_QUARTERLY",
+            "TYPE_HALFYEARLY",
+            "TYPE_YEARLY"
         ];
     }
 

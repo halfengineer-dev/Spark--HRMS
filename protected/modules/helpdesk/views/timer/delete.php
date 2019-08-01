@@ -7,7 +7,7 @@ use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Timer */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Helpdesks'), 'url' => ['/helpdesk']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Helpdesk'), 'url' => ['/helpdesk']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Timers'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>

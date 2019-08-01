@@ -1,7 +1,7 @@
 <?php
 $fp = fopen(__DIR__.'/timer.lock', 'w+');
 if (! flock($fp, LOCK_EX | LOCK_NB)) {
-    exit();
+    die("Timer lock pending");
 }
 
 require 'common.php';

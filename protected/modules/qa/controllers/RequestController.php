@@ -121,7 +121,7 @@ class RequestController extends TController
       
          $model->result = $result;
          $model->state_id = Request::STATE_COMPLETED;
-       
+
          if ($model->save( array (
              'result',
              'state_id'
@@ -168,6 +168,7 @@ class RequestController extends TController
         $model->end_date = date('Y-m-d', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = 1;
+        $model->result = '-';
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -327,6 +328,7 @@ class RequestController extends TController
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

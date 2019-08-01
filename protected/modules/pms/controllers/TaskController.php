@@ -130,7 +130,7 @@ class TaskController extends TController
     {
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
-        $dataProvider = $searchModel->search($params);
+ 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -138,10 +138,11 @@ class TaskController extends TController
             }
             $searchModel->project_id = $project->id;
             $params['Task']['project_id'] = $project->id;
-            $dataProvider->query->andWhere([
-                'tp.title' => 'issues'
-            ]);
         }
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'tp.title' => 'Issues'
+        ]);
         $this->updateMenuItems();
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('issues', [
@@ -440,6 +441,9 @@ class TaskController extends TController
                         'title' => Yii::t('app', 'Clear'),
                         'url' => [
                             'clear'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete all items?"
                         ],
                         'visible' => User::isAdmin()
                     ];

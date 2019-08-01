@@ -20,7 +20,7 @@ use app\modules\inventory\models\Item;
 	<div class="row state-overview">
 		<?php if(User::isAdmin()){?>
 		<a href="<?php echo Url::toRoute(['/inventory']);?>">
-			<div class="col-md-2">
+			<div class="col-md-3">
 				<section class="panel red ">
 					<div class="symbol">
 						<i class="fa fa-users"></i>

@@ -657,7 +657,7 @@ class Invoice extends \app\components\TActiveRecord
         
         $dataProvider->query->andWhere([
             'in',
-            'id',
+            'i.id',
             $subQuery
             
         ]);
