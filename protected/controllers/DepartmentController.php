@@ -198,8 +198,6 @@ class DepartmentController extends TController
         $model->state_id = Department::STATE_ACTIVE;
         
         
-        $model->id  = $old->id;
-        
         $model->title  = $old->title;
         
         $model->email  = $old->email;

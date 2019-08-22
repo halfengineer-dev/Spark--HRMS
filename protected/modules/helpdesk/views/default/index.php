@@ -18,7 +18,15 @@ echo TBaseDashBox::widget([
                 'ticket/index'
             ]),
 
-            'data' => Ticket::find()->where(['state_id' => Ticket::STATE_HOLD])->count(),  
+            'data' => Ticket::find()->where([
+                'in',
+                'state_id',
+                [
+                    Ticket::STATE_NEW,
+                    Ticket::STATE_ASSIGNED,
+                    Ticket::STATE_INPROGRESS
+               ]
+            ])->count(),  
             'header' => 'Pending Tickets'
         ],
         [
@@ -26,7 +34,7 @@ echo TBaseDashBox::widget([
                 'ticket/index'
             ]),
             
-            'data' => Ticket::findActive()->count(),
+            'data' => Ticket::find()->count(),
             'header' => 'Tickets'
         ],
         [
@@ -34,7 +42,16 @@ echo TBaseDashBox::widget([
                 'permission/index'
             ]),
 
-            'data' => Permission::find()->where(['state_id' => Permission::STATE_HOLD])->count(),
+            'data' => Permission::find()->where([
+                'in',
+                'state_id',
+                [
+                    Permission::STATE_NEW,
+                    Permission::STATE_ASSIGNED,
+                    Permission::STATE_INPROGRESS
+                ]
+                
+            ])->count(),
             'header' => 'Pending Permissions'
         ],
         [
@@ -42,7 +59,7 @@ echo TBaseDashBox::widget([
                 'permission/index'
             ]),
             
-            'data' => Permission::findActive()->count(),
+            'data' => Permission::find()->count(),
             'header' => 'Permissions'
         ],
        

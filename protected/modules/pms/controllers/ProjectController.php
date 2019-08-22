@@ -55,7 +55,8 @@ class ProjectController extends TController
                             'clear',
                             'delete',
                             'archived',
-                            'delete'
+                            'delete',
+                            'mass',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -70,7 +71,6 @@ class ProjectController extends TController
                             'update',
                             'assign',
                             'ajax',
-                            'mass',
                             'calendar',
                             'tasks',
                             'delete-user',
@@ -412,6 +412,9 @@ class ProjectController extends TController
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
+            'state_id'=> User::STATE_ACTIVE
+           ]);
+        $dataProvider->query->andWhere([
             'not',
             [
                 'id' => $subQuery
@@ -631,6 +634,18 @@ class ProjectController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Project::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing Project model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

@@ -43,7 +43,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'address')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255])  ?>
 	 		
 
 

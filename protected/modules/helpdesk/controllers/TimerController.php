@@ -190,24 +190,13 @@ class TimerController extends TController
         
         $model = new Timer();
         $model->loadDefaultValues();
-        $model->state_id = Timer::STATE_ACTIVE;
-        
-        		
-		  $model->id  = $old->id;
 				
 		  $model->work_time  = $old->work_time;
 				
 		  $model->helpdesk_id  = $old->helpdesk_id;
 				
 		  $model->type_id  = $old->type_id;
-		//$model->state_id  = $old->state_id		
 		  $model->state_id  = $old->state_id;
-		//$model->created_on  = $old->created_on		
-		  $model->created_on  = $old->created_on;
-				
-		  $model->stopped_on  = $old->stopped_on;
-		//$model->created_by_id  = $old->created_by_id		
-		  $model->created_by_id  = $old->created_by_id;
 				
  		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {

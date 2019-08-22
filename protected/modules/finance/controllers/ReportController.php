@@ -50,6 +50,7 @@ class ReportController extends TController
      */
     public function actionIndex($duration = "yearly")
     {
+        $model = new Expense();
         $searchModel = new ExpenseSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $types = Expense::getTypeOptions();
@@ -83,7 +84,8 @@ class ReportController extends TController
             'year' => $year,
             'data' => $record,
             'duration' => $duration,
-            'title' => $title
+            'title' => $title,
+            'model' => $model
         ]);
     }
 }

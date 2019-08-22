@@ -9,6 +9,7 @@
 * the property of ToXSL Technologies Pvt. Ltd. and its partners.
 * Unauthorized copying of this file, via any medium is strictly prohibited.
 */
+
 namespace app\modules\attendance\controllers;
 
 use Mpdf\Mpdf;
@@ -31,6 +32,7 @@ use yii\web\NotFoundHttpException;
 use app\modules\employee\models\Profile;
 use function GuzzleHttp\json_encode;
 use app\models\EmailQueue;
+use app\modules\attendance\models\Machine;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -70,7 +72,6 @@ class RecordController extends TController
                             'mark',
                             'download-pdf',
                             'sync-attendence',
-                            'event',
                             'index',
                             'calendar',
                             'report',
@@ -104,17 +105,36 @@ class RecordController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($state = null, $day = null)
+ 
+    
+    public function actionIndex($cid = null)
     {
-     
+        $model = new Record();
         $searchModel = new RecordSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $state, $day);
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);   
+        $companies = Company::findActive()->all();
         $this->updateMenuItems();
-        return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
-        ]);
-    }
+        if (! empty($companies)) {
+            $get = Yii::$app->request->get('id');
+            $model->company_id = $get;
+     
+            if (empty($get)) {
+                $model->company_id=1;
+            }
+            return $this->render('companies', [
+                'model' => $model,
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider        
+            ]);
+        } else {
+            return $this->render('index', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                
+            ]);
+        }
+  
+    } 
 
     /**
      * Displays a single Record model.
@@ -437,7 +457,7 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['attendance'] = [
+                 /*    $this->menu['attendance'] = [
                         'label' => '<span class="glyphicon glyphicon-download"> Attendance Sheet</span>',
                         'title' => Yii::t('app', 'Attendance'),
                         'url' => [
@@ -470,7 +490,7 @@ class RecordController extends TController
                             'today'
                         ]
                         // 'visible' => User::isAdmin ()
-                    ];
+                    ]; 
                     $this->menu['calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',
                         'title' => Yii::t('app', 'Calendar'),
@@ -478,7 +498,7 @@ class RecordController extends TController
                             'calendar'
                         ],
                         'visible' => User::isAdmin ()
-                    ];
+                    ]; */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -587,12 +607,12 @@ class RecordController extends TController
         }
     }
 
-    public function actionSheet()
+    public function actionSheet($id = null)
     {
         $model = new Record();
         
         $date = date('Y-m-d');
-        
+        $user_ids=[];
         $users = User::findActive()->orderBy([
                 'full_name' => SORT_ASC
             ])->all();
@@ -600,10 +620,29 @@ class RecordController extends TController
             $model->day = date('Y-m-d');
             $company = Company::findOne([
                 'state_id' => Company::STATE_ACTIVE
-            ]);   
-            
-            $fileName = 'Attendance Sheet';
+            ]);
             $get = \yii::$app->request->get();
+            if ($id) {
+                $company = Company::findOne($id);
+                $profile = Profile::findActive()->andWhere([
+                    'company_id' => $id
+                ]);
+                
+                if(!empty($profile)){
+                    foreach($profile->each() as $user){
+                        $user_ids[] = $user->resume_id;
+                    }
+                }
+                $users = User::findActive()->andWhere([
+                    'in',
+                    'id',
+                    $user_ids
+                ])->orderBy([
+                    'full_name' => SORT_ASC
+                ])->all();
+            }
+            
+            $fileName = 'Attendance Sheet';          
             if (\yii::$app->request->isAjax && $model->load($get)) {
                  \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
                  return TActiveForm::validate($model);
@@ -611,7 +650,7 @@ class RecordController extends TController
             if( $model->load($get)){
                 $date = $get['Record']['day'];
             }
-            
+       
             return $this->render('template', [
                 'date' => $date,
                 'users' => $users,
@@ -721,7 +760,7 @@ class RecordController extends TController
     }
     
     
-    public function actionExport()
+    public function actionExport($id = null)
     {
         $this->updateMenuItems('export');
         $month = date('m', strtotime("last month"));
@@ -738,6 +777,26 @@ class RecordController extends TController
         $users = User::findActive();
         $result = [];
         $data =[];
+        $user_ids =[];
+        if ($id) {
+            $company = Company::findOne($id);
+            $profile = Profile::findActive()->andWhere([
+                'company_id' => $id
+            ]);
+            
+            if(!empty($profile)){
+                foreach($profile->each() as $user){
+                    $user_ids[] = $user->resume_id;
+                }
+            }
+            $users = $users->andWhere([
+                'in',
+                'id',
+                $user_ids
+            ])->orderBy([
+                'full_name' => SORT_ASC
+            ]);
+        }
        
         foreach($users->each() as $user){    
             $bank_account = '';
@@ -776,8 +835,8 @@ class RecordController extends TController
             }
             
             $result['Present'] = $user->getPresentDays($month, $year);
-            $result['WeeklyOff'] = $user->getWeeklyoff($month, $year);
-            $result['OfficialOff'] = $user->getOfficialoff($month, $year);
+            $result['WeeklyOff'] = $user->getWeeklyOff($month, $year);
+            $result['OfficialOff'] = $user->getOfficialOff($month, $year);
             $result['Leaves'] = $user->getTotalLeaves($month, $year);
             $result['ExtraPayable'] = $user->getExtraPayable($month, $year);
             $result['ExtraNotPayable'] = $user->getExtraNotPayable($month, $year);
@@ -824,26 +883,43 @@ class RecordController extends TController
         $searchModel = new RecordSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         $get = Yii::$app->request->get();
-     
-        
         if (isset($get['sync'])) {
             return $this->redirect([
                 'sync-attendence',
                 'date' => strtotime($get['Record']['day'])
             ]);
         }
-        
+        if (\yii::$app->request->isAjax && $model->load($get)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+  
+        if (!empty($get)) {
+            $model->company_id = $get['id'];
+        }else{
+            $model->company_id = 1;
+        }
         if (isset($get['Record']['day'])) {
             $date = $get['Record']['day'];
+            $model->day = $date;
+            $model->setAttribute('day', $date);
         }
-        
-        if ($date != null) {
-            $users = User::findActive();
-            
-            foreach ($users->each() as $user) {
-                Record::mark($date, $user);
-            }
-        }
+       if ($date != null) {
+           $profile = Profile::findActive()->andWhere([
+               'company_id' => $model->company_id
+           ]);          
+           if(!empty($profile)){
+               foreach($profile->each() as $user){
+                   $user = User::findOne([
+                       'id' => $user->resume_id,
+                       'state_id' =>User::STATE_ACTIVE
+                   ]);
+                   if(!empty($user)){
+                       Record::mark($date, $user);
+                   }             
+               }
+           }
+        } 
         
         return $this->render('mark', [
             'model' => $model,
@@ -853,74 +929,7 @@ class RecordController extends TController
         ]);
     }
     
-    public function actionEvent($cid, $tid, $gid)
-    {
-        //TODO:start here
-        \Yii::$app->response->format = 'json';
-        $response = [
-            'controller' => $this->id,
-            'action' => $this->action->id,
-            'status' => '400',
-            'count' => 0
-        ];
-        $card = AccessCard::find()->where([
-            'card_id' => $cid,
-            'state_id' => AccessCard::STATE_ACTIVE
-        ])->one();
-        if (empty($card)){
-            $response['error'] = 'Not Allowed, AccessCard is not active';
-            $response['status'] = '400';
-            return $response;
-        }
-        $model = new Event();
-        $model->user_id = $card->user_id;
-        $model->created_by_id = $card->user_id;
-        if (strcmp($tid, "/dev/input/event0") == 0) {
-            $model->type_id = Event::TYPE_IN;
-        } else {
-            $model->type_id = Event::TYPE_OUT;
-        }
-        
-        if($gid == 0){
-            $model->machine_event_id = Event::GATE_ONE;
-        }else{
-            $model->machine_event_id = Event::GATE_TWO;
-        }
-        
-        if ($card && $card->state_id == AccessCard::STATE_ACTIVE) {
-            $model->state_id = Event::STATE_ALLOWED;
-            $response['status'] = '200';
-            $response['card'] = $card->toArray();
-            
-            $user=$card->user;
-            if(!empty($user))
-            {
-                $response['card']['user']=$user->toArray();
-            }
-        } else {
-            $model->state_id = Event::STATE_NOT_ALLOWED;
-            $response['error'] = 'This operation is not allowed';
-            $response['status'] = '400';
-        }
-        
-        $query = Event::find()->where([
-            'user_id' => $model->user_id,
-            'type_id'=> $model->type_id,
-        ])->andWhere([
-            '>=',
-            'created_on',
-            date("Y-m-d H:i:s", strtotime("-60 seconds"))
-        ]);
-        $prev = $query->one();
-        if (!empty($prev)){
-            $response['prev'] = $prev;
-        }else{
-            $model->time = date('H:i:s');
-            $model->date = date("Y-m-d");
-            $model->save();
-        }
-         return $response;
-    }
+  
     
     public function actionMonthlyReport($date, $user_id)
     {

@@ -30,7 +30,7 @@ use yii\helpers\Html;
 <div class="col-md-9">
 
 	
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
+		 <?php echo $form->field($model, 'title',['errorOptions' => ['encode' => false]])->textInput(['maxlength' => 256]) ?>
 	 		
 
 
@@ -108,7 +108,7 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
 
 		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
 		 
-		  <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
+		  <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => (!empty($model->project_id))? true : false]) ?>
 	 		
 		 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
@@ -123,7 +123,7 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
 	
 
 	 
-		 <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id), ['prompt' => '']) ?>
+		 <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
 	 			</div>
 
 

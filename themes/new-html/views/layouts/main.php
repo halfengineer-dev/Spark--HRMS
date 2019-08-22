@@ -13,6 +13,9 @@ use app\modules\pms\models\Timer;
 use app\models\User;
 use app\modules\workflow\widgets\Workflow;
 use app\components\notice\Notices;
+use app\widgets\TopNavbar;
+use app\modules\announcement\widgets\Announcements;
+
 
 $user = Yii::$app->user->identity;
 
@@ -141,32 +144,7 @@ $this->beginBody()?>
 							     <?php   TActiveForm::end();  ?>
 							  </div>
 				</div>
-				<div class="pull-left">
-							  	<?php if(!User::isAdmin()){?>	
-							
-											<span id="timer-run" class="d-flex">
-						<?php
-
-            $timer = Timer::getCurrentTimer();
-            if ($timer != null) {
-                ?>
-				
-									 	<div class="left-data"><?php echo $timer->task->linkify();?></div>
-
-						<input type="hidden" id="model-id"
-						value="<?php echo $timer->task_id; ?>"><a class="search-submit"
-						id="stop-btn"> <i class="fa fa-stop"></i>
-					</a> 
-										
-							<?php 	}else{ ?>
-									  <div class="left-data  text-center">
-							<a href="" class="font12">Timer not Running</a>
-						</div>	
-						    <?php }?>							
-									</span>
-							
-							<?php }?>
-							  </div>
+				<?php echo TopNavbar::widget()?>
 
 				<!--mega menu end-->
 				<div class="notification-wrap">
@@ -277,11 +255,10 @@ $this->beginBody()?>
 			 <?=Breadcrumbs::widget ( [ 'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] ] )?>
 			<!--body wrapper start-->
 			<section class="main_wrapper">
-			<?= ShadowWidget::widget ()?>
+			<div class="wrapper pb0"><?= ShadowWidget::widget ()?></div>
 			<?= Workflow::widget()?>
-			<?= Notices::widget() ?>
-			
-			<?= FlashMessage::widget()?> 
+			<?= Announcements::widget() ?>			
+			<?= FlashMessage::widget(['type'=>'toster','position'=>'bottom-right'])?> 
 			
                 <?=$content;?>
 

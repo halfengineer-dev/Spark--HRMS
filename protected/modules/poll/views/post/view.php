@@ -4,6 +4,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\poll\models\Response;
 use app\modules\workflow\widgets\UserAction;
 use miloschuman\highcharts\Highcharts;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\poll\models\Post */
 
@@ -21,7 +22,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="post-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
 
 
 

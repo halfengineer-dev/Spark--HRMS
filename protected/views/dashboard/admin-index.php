@@ -14,6 +14,8 @@ use app\modules\pms\models\Task;
 use app\modules\workflow\widgets\Workflow;
 use yii\helpers\Url;
 use yii\jui\Tabs;
+use app\modules\pms\models\ProjectStatus;
+use app\models\UserStatus;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -74,19 +76,13 @@ echo TBaseDashBox::widget([
 
 	<div class="panel">
 		<div class="goal-index panel-heading">
-			<header><?php echo "Developer panel"?></header>
+			<header><?php echo "Panel"?></header>
 		</div>
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
     echo Tabs::widget([
         'items' => [
-        [
-        'label' => 'Recent Activities',
-        'content' => $this->render('feeds.php', [
-        'dataProvider' => Feed::getRecentFeeds()
-        ])
-        ],
             [
                 'label' => 'Projects',
                 'content' => $this->render('@app/modules/pms/views/project/_grid.php', [
@@ -95,17 +91,37 @@ echo TBaseDashBox::widget([
                 ])
             ],
             [
+                'label' => 'Leave Applications',
+                'content' => $this->render('@app/modules/attendance/views/leave-request/_grid.php', [
+                    'dataProvider' => LeaveRequest::getMy(),
+                    'searchModel' => $searchModelLeave
+                ])
+            ],
+            [
+                'label' => 'Project Status',
+                'content' => $this->render('@app/modules/pms/views/project-status/_grid.php', [
+                    'dataProvider' => ProjectStatus::getMy(),
+                    'searchModel' => $searchModelProjectStatus
+                ])
+            ],
+            [
+                'label' => 'User Status',
+                'content' => $this->render('@app/views/user-status/_grid.php', [
+                    'dataProvider' => UserStatus::getMy(),
+                    'searchModel' => $searchModelUserStatus
+                ])
+            ],
+            [
                 'label' => 'Todays Release Sheet',
                 'content' => $this->render('@app/modules/pms/views/release-sheet/_grid.php', [
                     'dataProvider' => ReleaseSheet::getToday(),
                     'searchModel' => $searchModelProject
                 ])
-            ],
+            ], 
             [
-                'label' => 'Leave Applications',
-                'content' => $this->render('@app/modules/attendance/views/leave-request/_grid.php', [
-                    'dataProvider' => LeaveRequest::getMy(),
-                    'searchModel' => $searchModelLeave
+                'label' => 'Recent Activities',
+                'content' => $this->render('feeds.php', [
+                    'dataProvider' => Feed::getRecentFeeds()
                 ])
             ]
         ]

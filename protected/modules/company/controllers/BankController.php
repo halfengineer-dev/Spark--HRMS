@@ -170,9 +170,6 @@ class BankController extends TController
         $model->loadDefaultValues();
         $model->state_id = Bank::STATE_ACTIVE;
         
-        
-        $model->id  = $old->id;
-        
         $model->title  = $old->title;
         
         $model->debit_account_no  = $old->debit_account_no;

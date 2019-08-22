@@ -110,8 +110,8 @@ $config = [
         'sitemap' => [
             'class' => 'app\modules\sitemap\Module',
             'models' => [
-                'app\modules\pms\models\Project',
-                'app\modules\pms\models\Task'
+                'app\modules\feature\models\Feature',
+                'app\modules\blog\models\Post'
             ],
             
             'urls' => [
@@ -119,7 +119,6 @@ $config = [
                 [
                     'loc' => '/site/about'
                 ],
-                
                 [
                     'loc' => '/site/privacy'
                 ],
@@ -127,17 +126,11 @@ $config = [
                     'loc' => '/site/terms'
                 ],
                 [
-                    'loc' => '/blog'
-                ],
-                [
                     'loc' => '/site/pricing'
                 ],
                 [
-                    'loc' => '/site/demo'
-                ],
-                [
                     'loc' => '/contact-us'
-                ]            
+                ]
             ],
             'enableGzip' => true
         ]
@@ -307,5 +300,10 @@ $config['modules']['logger'] = [
 $config['modules']['payroll'] = [
     'class' => 'app\modules\payroll\Module'
 ];
-
+$config['modules']['announcement'] = [
+    'class' => 'app\modules\announcement\Module'
+];
+$config['modules']['api'] = [
+    'class' => 'app\modules\api2\Module'
+];
 return $config;

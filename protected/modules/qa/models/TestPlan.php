@@ -390,9 +390,9 @@ class TestPlan extends \app\components\TActiveRecord
             
             $model->platform_id = isset($item['platform_id']) ? $item['platform_id'] : 1;
             
-            $model->test_case_type_id = isset($item['test_case_type_id']) ? $item['test_case_type_id'] : "test";
+            $model->test_case_type_id = isset($item['test_case_type_id']) ? $item['test_case_type_id'] : "1";
             
-            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }

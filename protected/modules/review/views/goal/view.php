@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Goal */
 
@@ -23,7 +24,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class=" panel ">
 		<div class="goal-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
 

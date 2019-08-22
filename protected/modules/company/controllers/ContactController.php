@@ -172,9 +172,6 @@ class ContactController extends TController
         $model->loadDefaultValues();
         $model->state_id = Contact::STATE_ACTIVE;
         
-        
-        $model->id  = $old->id;
-        
         $model->name  = $old->name;
         
         $model->landline_no  = $old->landline_no;

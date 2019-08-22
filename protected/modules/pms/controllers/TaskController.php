@@ -24,6 +24,8 @@ use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\helpers\Url;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\models\Permission;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -174,16 +176,17 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id =null,$ticket_id=null,$permission_id=null)
     {
         $model = new Task();
         $model->loadDefaultValues();
+        $model->scenario = "add";
         $model->state_id = Task::STATE_ASSIGNED;
         $model->start_date = date('Y-m-d H:i:s');
         $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
-        $model->type_id = 1;
-
+        $model->type_id = 2;
+        
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if ($project == null) {
@@ -191,9 +194,23 @@ class TaskController extends TController
             }
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
-            $model->test_request_id = $project->id;
         }
-
+        if($ticket_id !=null){
+            $ticket= Ticket::findOne($ticket_id);
+            if ($ticket == null) {
+                throw new NotFoundHttpException('The requested Ticket does not exist.');
+            }
+            $model->title= $ticket->title;
+            $model->description= $ticket->description;     
+        }
+        if($permission_id !=null){
+            $permission = Permission::findOne($ticket_id);
+            if ($permission == null) {
+                throw new NotFoundHttpException('The requested Ticket does not exist.');
+            }
+            $model->title= $permission->title;
+            $model->description= $permission->description;
+        }
         $model->checkRelatedData([
             'assign_to_id' => User::class,
             'created_by_id' => User::class,
@@ -209,7 +226,10 @@ class TaskController extends TController
         if ($model->load($post)) {
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
-            $model->save();
+            if(!$model->save()){
+                print_r($model->getErrors());
+               die();
+            }
 
             return $this->redirect($model->getUrl());
         }

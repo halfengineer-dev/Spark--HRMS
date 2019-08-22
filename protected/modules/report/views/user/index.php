@@ -1,8 +1,15 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 use app\base\TBaseDashBox;
 use app\components\notice\Notices;
 use app\modules\pms\models\Client;
@@ -44,21 +51,21 @@ echo TBaseDashBox::widget([
     echo Tabs::widget([
         'items' => [
             [
-                'label' => 'Active Users(' . $countactive . ')',
+                'label' => 'Active Users',
                 'content' => $this->render('_grid.php', [
                     'dataProvider' => $active,
                    // 'searchModel' => $searchModel
                 ])
             ],
             [
-                'label' => 'Users Having Tasks(' . $count_assigned  . ')',
+                'label' => 'Users Having Tasks',
                 'content' => $this->render('_grid.php', [
                     'dataProvider' => $assignedDataProvider,
                   //  'searchModel' => $searchModel
                 ])
             ],
             [
-                'label' => 'Users Having No Task(' .  $count_unassigned . ')',
+                'label' => 'Users Having No Task',
                 'content' => $this->render('_grid.php', [
                     'dataProvider' => $unAssignedDataProvider,
                   //  'searchModel' => $searchModel

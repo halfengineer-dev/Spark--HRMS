@@ -2,6 +2,7 @@
 
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\Holiday */
 
@@ -15,7 +16,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="holiday-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 

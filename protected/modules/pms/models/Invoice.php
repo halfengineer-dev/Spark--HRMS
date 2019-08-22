@@ -26,13 +26,13 @@
 namespace app\modules\pms\models;
 
 use app\models\User;
+use app\models\search\Favorite;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
+use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
-use app\models\search\Favorite;
-use app\modules\pms\models\search\Invoice as InvoiceSearch;
 
 class Invoice extends \app\components\TActiveRecord
 {
@@ -556,6 +556,9 @@ class Invoice extends \app\components\TActiveRecord
     public static function getDailyAmount($date, $company_id = null)
     {
         $total = 0;
+        if($date == null){
+            $date = date('Y-m-d');
+        }
         $query = self::find()->alias('i');
         $query->andWhere([
             'DATE(`i`.`paid_on`)' => $date
@@ -654,15 +657,94 @@ class Invoice extends \app\components\TActiveRecord
             'state_id' => Favorite::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
-        
+
         $dataProvider->query->andWhere([
             'in',
             'i.id',
             $subQuery
-            
         ]);
-        
-       
+
         return $dataProvider;
     }
+
+    public static function getWeeklyNew($start_date, $end_date, $state = null)
+    {
+        $total = 0;
+        if($start_date == null || $end_date == null){
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        $models = self::find()->select([
+            'SUM(amount) as sum'
+        ]);
+        if($state != null){
+            $models->andWhere([
+                '>=',
+                'DATE(`paid_on`)',
+                $start_date
+            ])->andWhere([
+                '<=',
+                'DATE(`paid_on`)',
+                $end_date
+            ])->andWhere([
+                'state_id' => $state
+            ]);
+        }else{
+            $models->andWhere([
+                '>=',
+                'DATE(`created_on`)',
+                $start_date
+            ])->andWhere([
+                '<=',
+                'DATE(`created_on`)',
+                $end_date
+            ]);
+        }
+         
+        if ($models != null) {
+            foreach ($models->each() as $model) {
+                $total += $model->sum;
+            }
+        }
+        return round($total); 
+    }
+
+    
+    public static function getInvoiceSummary($date, $state = null,$company_id = null)
+    {
+        $total = 0;
+ 
+        $models = self::find()->alias('i')->select([
+            'SUM(i.amount) as sum'
+        ]);
+        if ($state != null) {
+            $models->where([
+                'like',
+                'i.paid_on',
+                $date,
+            ])->andWhere([
+                'i.state_id' => $state
+            ]);
+        }else{
+            $models->where([
+                'like',
+                'i.created_on',
+                $date,
+                ]);
+        }
+        if ($company_id != null) {
+            $models->joinWith('project as p');
+            $models->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        
+        if ($models != null) {
+            foreach ($models->each() as $model) {
+                $total += $model->sum;
+            }
+        }
+        return round($total);
+    }
+  
 }

@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\IncomeType */
 
@@ -14,7 +15,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="income-type-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -30,10 +31,10 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             'title',
-            [
+            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             'created_on:datetime',
             [
 			'attribute' => 'created_by_id',

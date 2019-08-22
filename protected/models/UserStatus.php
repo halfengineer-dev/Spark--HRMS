@@ -36,9 +36,13 @@ use app\modules\pms\models\Timer;
 use app\modules\attendance\models\Record;
 use app\modules\attendance\models\LeaveRequest;
 use yii\data\ActiveDataProvider;
+use app\modules\employee\models\Profile;
+
 
 class UserStatus extends \app\components\TActiveRecord
 {
+    
+    public $totalTime;
 
     public function __toString()
     {
@@ -148,7 +152,8 @@ class UserStatus extends \app\components\TActiveRecord
             [
                 [
                     'date',
-                    'created_on'
+                    'created_on',
+                    'totalTime'
                 ],
                 'safe'
             ],
@@ -170,12 +175,12 @@ class UserStatus extends \app\components\TActiveRecord
                 ],
                 'integer'
             ],
-            [
+          /*   [
                 [
                     'final_time'
                 ],
                 'validateExtraWork'
-            ],
+            ], */
             [
                 [
                     'created_by_id'
@@ -279,9 +284,10 @@ class UserStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if($this->created_by_id == Yii::$app->user->id)
                         return false;
-                        if (! Yii::$app->user->identity->hasRole('Manager') && !User::isAdmin())
+                        if (! Yii::$app->user->identity->hasRole('Manager') && !User::isAdmin()){    
                             return false;
-                            if($this->createdBy->role->rank_id > Yii::$app->user->identity->hasRank("100")){
+                        }
+                            if($this->createdBy->role->rank_id > Yii::$app->user->identity->hasRank("100") && Yii::$app->user->identity->hasRank("10000") ){
                                 return false;
                             }
                              break;
@@ -412,50 +418,53 @@ class UserStatus extends \app\components\TActiveRecord
         $valid=true;
         $max_time = 30600;
         $work_time = $this->work_time;
-        if (strstr($this->work_time, ':')) {
-            $work_time = $this->getMinutes($this->work_time);
-        }
-        $query = LeaveRequest::find()->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id'=> LeaveRequest::STATE_APPROVED,
-            'start_date' => date('Y-m-d')
-        ])->andWhere([
-            '!=',
-            'is_halfday',
-             '0'
-        ]); 
-
-        $on_leave = $query->one();
-        if (! empty($on_leave))
-            $max_time = 19800;
-            if ($work_time >= $max_time) {  
-                if ($this->extra_work != null) {
-                    $this->addError('extra_work', 'You have already completed your working hours. So, you cannot add extra work.');
-                    $valid=false;
-                }
-            } else {
-        
-                if ($this->final_time == 0) {
-                    $this->addError('final_time', 'Working hours ( Work Time + Extra Time ) should not be 0:00');
-                    $valid=false;
-                }
-
-                if ($this->final_time > $max_time) {               
-                    $this->addError('final_time', $this->getAttributeLabel('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
-                    $valid=false;       
-                } else {
-                    
-                    if (($this->extra_time != null && $this->extra_time != 0) && ($this->extra_work == null ||  empty($this->extra_work)) ) {
-                        $this->addError('extra_work', 'Please mention extra work done for extra time');
-                        $valid=false;
-                    }     
-                    if (($this->extra_time == null || $this->extra_time == 0) && ($this->extra_work != null || empty($this->extra_work ))) {
-                        $this->addError('extra_time', 'Extra time cannot be 0:00 for extra work done');
+        if($work_time !=null){
+            if (strstr($this->work_time, ':')) {
+                $work_time = $this->getMinutes($this->work_time);
+            }
+            $query = LeaveRequest::find()->where([
+                'created_by_id' => \Yii::$app->user->id,
+                'state_id'=> LeaveRequest::STATE_APPROVED,
+                'start_date' => date('Y-m-d')
+            ])->andWhere([
+                '!=',
+                'is_halfday',
+                '0'
+            ]);
+            
+            $on_leave = $query->one();
+            if (! empty($on_leave))
+                $max_time = 19800;
+                if ($work_time >= $max_time) {
+                    if ($this->extra_work != null) {
+                        $this->addError('extra_work', 'You have already completed your working hours. So, you cannot add extra work.');
                         $valid=false;
                     }
-                  
+                } else {
+                    
+                    if ($this->final_time == 0) {
+                        $this->addError('final_time', 'Working hours ( Work Time + Extra Time ) should not be 0:00');
+                        $valid=false;
+                    }
+                    
+                    if ($this->final_time > $max_time) {
+                        $this->addError('final_time', $this->getAttributeLabel('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
+                        $valid=false;
+                    } else {
+                        
+                        if (($this->extra_time != null && $this->extra_time != 0) && ($this->extra_work == null ||  empty($this->extra_work)) ) {
+                            $this->addError('extra_work', 'Please mention extra work done for extra time');
+                            $valid=false;
+                        }
+                        if (($this->extra_time == null || $this->extra_time == 0) && ($this->extra_work != null || empty($this->extra_work ))) {
+                            $this->addError('extra_time', 'Extra time cannot be 0:00 for extra work done');
+                            $valid=false;
+                        }
+                        
+                    }
                 }
-            }
+        }
+        
 
         return $valid;
     }
@@ -588,6 +597,12 @@ class UserStatus extends \app\components\TActiveRecord
                 date('Y-m-d', strtotime('-7 days'))
             ])->orderBy('date DESC');
             
+            if(!User::isAdmin()){
+                $query->andWhere([
+                    'created_by_id'=>\Yii::$app->user->id,
+                ]);
+            }
+            
             $mylist = $query;
           
             if (isset($mylist)) {
@@ -597,6 +612,146 @@ class UserStatus extends \app\components\TActiveRecord
             }
             return $dataProvider;
     }
+    
 
+    public static function getDailyWorkTime($date)
+    {
+        if($date == null){
+            $date = date('Y-m-d');
+        }
+        $results = self::find()->select('SUM(final_time) as totalTime')
+        ->where([
+            'date' => $date
+        ]);
+
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;      
+    }
+    
+    public static function getWeeklyWorkTime($start_date, $end_date)
+    {
+        if($start_date == null || $end_date == null){
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        $results = self::find()->select('SUM(final_time) as totalTime')
+        ->where([
+            '>=',
+            'DATE(`date`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`date`)',
+            $end_date
+        ]);
+        
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+    }
+    
+    public static function getMonthlyWorkTime($month)
+    {
+        if($month == null){
+            $month = date('Y-m');
+        }
+        $results = self::find()->select('SUM(final_time) as totalTime')
+        ->where([
+            'date' => $month
+        ]);
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+    }
+    
+    
+    public static function getYearlyWorkTime($year)
+    {
+        if($year == null){
+            $year = date('Y');
+        }
+        $results = self::find()->select('SUM(final_time) as totalTime')
+        ->where([
+            'like',
+            'date',
+            $year
+        ]);
+        
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+    }
+    
+    
+    public static function getNotSent($date)
+    {
+        $ids = [];
+        $user_ids =[];
+        $profiles = Profile::findActive()->select('resume_id')->andWhere([
+            '<=',
+            'joining_date', 
+            $date
+        ])->andWhere([
+            '>=',
+            'exit_date',
+            $date
+        ])->orWhere([
+            'exit_date' => null
+        ]);
+        if ($profiles != null) {
+            foreach ( $profiles->each() as $profile ) {
+                $user_ids [] = $profile->resume_id;
+            }
+        }
+        $models = self::find()->alias('s')->joinWith('createdBy as cb')->where([
+            's.date' => $date
+        ])->andWhere([
+            'in',
+            's.created_by_id',
+            $user_ids
+        ]);
+            
+        foreach ($models->each() as $model) {
+            $ids[] = $model->created_by_id;
+        }
+        $ids = array_diff($user_ids, $ids);
+        $user = User::findActive()->alias('u')->joinWith('role as r')->andWhere([
+            'in',
+            'u.id', 
+            $ids
+        ])->andWhere([
+            '!=',
+            'r.rank_id', 
+            '100000'
+        ]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $user,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
+    
 }
 

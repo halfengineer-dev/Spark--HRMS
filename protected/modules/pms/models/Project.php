@@ -54,9 +54,9 @@ use app\models\User;
 use app\models\UserRole;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
-use app\modules\qa\models\Request;
 use app\modules\favorite\models\Favorite;
 use app\modules\pms\models\search\Project as ProjectSearch;
+use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
@@ -1790,5 +1790,70 @@ class Project extends \app\components\TActiveRecord
             ]
         ]);
         return $dataProvider;
+    }
+
+    
+    public static function getWeeklyProjects($start_date, $end_date, $state_id=null)
+    {
+        $project = self::find();
+        if($start_date == null || $end_date == null){
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        if($state_id != null){
+            $project->andWhere([
+                '>=',
+                'DATE(`actual_end_date`)',
+                $start_date
+            ]);
+            $project->andWhere([
+                '<=',
+                'DATE(`actual_end_date`)',
+                $end_date
+            ]);
+            $project->andWhere([
+                'state_id' =>  $state_id
+            ]);
+        }else{
+            $project->andWhere([
+                '>=',
+                'DATE(`created_on`)',
+                $start_date
+            ]);
+            $project->andWhere([
+                '<=',
+                'DATE(`created_on`)',
+                $end_date
+            ]);
+            
+        }
+        return isset($project) ? (int) $project->count() : 0;
+    }
+    
+    public static function getProjectSummary($date,$state_id=null,$company_id = null)
+    {
+        $project = self::find();
+       
+        if($state_id != null){
+            $project->where([
+                'like',
+                'actual_end_date',
+                $date
+            ])->andWhere([
+                'state_id' => $state_id
+            ]);
+        }else{
+            $project->where([
+                'like',
+                'created_on',
+                $date
+            ]);
+        }
+        if ($company_id != null) {
+            $project->andWhere([
+                'company_id' => $company_id
+            ]);
+        }
+        return isset($project) ? (int) $project->count() : 0;
     }
 }

@@ -54,7 +54,7 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php /*echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) */ ?>
+		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>
 	 		
 
 

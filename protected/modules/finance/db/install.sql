@@ -208,6 +208,109 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_bank_summary` (
   CONSTRAINT `fk_finance_bank_summary_currency_id` FOREIGN KEY (`currency_id`) REFERENCES `tbl_finance_currency` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+
+-- -------------------------------------------
+
+-- TABLE `tbl_finance_cheque`
+
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_finance_cheque`;
+CREATE TABLE IF NOT EXISTS `tbl_finance_cheque` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `issued_to` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `amount` int(32) NOT NULL,
+  `is_payee` int(11) NOT NULL DEFAULT '0',
+  `image_file` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `expense_id` int(11) DEFAULT NULL,
+  `date` date NOT NULL,
+  `content` text COLLATE utf8_unicode_ci,
+  `check_no` int(11) NOT NULL DEFAULT '0',
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `company_id` int(11) NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `date` (`date`),
+  KEY `fk_finance_cheque_expense_id` (`expense_id`),
+  KEY `fk_finance_cheque_created_by_id` (`created_by_id`),
+  KEY `fk_finance_cheque_company_id` (`company_id`),
+  CONSTRAINT `fk_finance_cheque_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
+  CONSTRAINT `fk_finance_cheque_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_finance_cheque_expense_id` FOREIGN KEY (`expense_id`) REFERENCES `tbl_finance_expense` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+
+-- -------------------------------------------
+
+-- TABLE `tbl_finance_cheque_template`
+
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_finance_cheque_template`;
+CREATE TABLE IF NOT EXISTS `tbl_finance_cheque_template` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `content_file` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `content` text COLLATE utf8_unicode_ci,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  INDEX(`state_id`),
+  INDEX(`created_on`),
+  INDEX(`created_by_id`),
+  KEY `fk_finance_cheque_template_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_finance_cheque_template_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- -------------------------------------------
+
+-- TABLE `tbl_finance_vendor_type`
+
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_finance_vendor_type`;
+CREATE TABLE IF NOT EXISTS `tbl_finance_vendor_type` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `state_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  KEY `fk_finance_vendor_type_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_finance_vendor_type_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+-- -------------------------------------------
+
+-- TABLE `tbl_finance_vendor`
+
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_finance_vendor`;
+CREATE TABLE `tbl_finance_vendor` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `full_name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `contact_no` varchar(20) COLLATE utf8_unicode_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `description` text COLLATE utf8_unicode_ci,
+  `type_id` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  INDEX(`full_name`),
+  INDEX(`state_id`),
+  INDEX(`email`),
+  INDEX(`created_by_id`),
+  KEY `fk_finance_vendor_type_id` (`type_id`),
+  KEY `fk_finance_vendor_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_finance_vendor_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_finance_vendor_type` (`id`),
+  CONSTRAINT `fk_finance_vendor_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
 COMMIT;
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

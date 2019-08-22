@@ -31,12 +31,13 @@ use yii\widgets\Pjax;
 						],
 
             'id',
+            ['attribute' => 'logo_file','format'=>'image',
+             'value' => function ($data) { return $data->getImageUrl($data->logo_file);  },],
             'title',
             'legal_name',
-            /* ['attribute' => 'logo_file','filter'=>$searchModel->getFileOptions(),
-			'value' => function ($data) { return $data->getFileOptions($data->logo_file);  },],*/
             /* 'address',*/
             /* 'country',*/
+           // 'clientCount',
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],

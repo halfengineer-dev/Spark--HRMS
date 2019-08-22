@@ -29,6 +29,7 @@ use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\models\search\UserStatus as UserStatusSearch;
 use app\modules\asset\models\search\Device as DeviceSearch;
+use app\modules\pms\models\search\ProjectStatus;
 
 class DashboardController extends TController
 {
@@ -99,22 +100,15 @@ class DashboardController extends TController
         
         $searchModelLeave = new LeaveRequestSearch();
         $searchModelUserSatus= new UserStatusSearch();
+        $searchModelProjectStatus = new ProjectStatus();
         $searchModelTask = new TaskSearch();
-        
+      
         
         $searchModelAsset = new DeviceSearch();
         $dataProviderAsset = $searchModelAsset->search(\Yii::$app->request->queryParams);
         
         $item=[];
-        $items = [
-            [
-                'label' => 'Recent Activities',
-                'content' => $this->renderPartial('feeds.php', [
-                    'dataProvider' => Feed::getRecentFeeds()
-                ])
-                
-            ]
-        ];
+     
         if (\Yii::$app->user->identity->department->title=="IT") {
             $item =     [
                 [
@@ -133,7 +127,7 @@ class DashboardController extends TController
                         'dataProvider' => ReleaseSheet::getToday(),
                         'searchModel' => $searchModelProject
                     ])
-                ]
+                ],
             ];
         }elseif(\Yii::$app->user->identity->department->title=="HR") {
             $item =     [
@@ -164,10 +158,17 @@ class DashboardController extends TController
                         'dataProvider' => UserStatus::getMy(),
                         'searchModel' => $searchModelUserSatus
                     ])
-                ]
+                ],
             ];
         }else{
             $item =     [
+                [
+                    'label' => 'Tasks',
+                    'content' => $this->renderPartial('@app/modules/pms/views/task/_grid.php', [
+                        'dataProvider' => Task::getMy(),
+                        'searchModel' => $searchModelTask
+                    ])
+                ],
                 [
                     'label' => 'Projects',
                     'content' => $this->renderPartial('@app/modules/pms/views/project/_grid.php', [
@@ -176,17 +177,39 @@ class DashboardController extends TController
                     ])
                 ],
                 [
-                    'label' => 'Tasks',
-                    'content' => $this->renderPartial('@app/modules/pms/views/task/_grid.php', [
-                        'dataProvider' => Task::getMy(),
-                        'searchModel' => $searchModelTask
+                    'label' => 'Project Status',
+                    'content' => $this->renderPartial('@app/modules/pms/views/project-status/_grid.php', [
+                        'dataProvider' => ProjectStatus::getMy(),
+                        'searchModel' => $searchModelProjectStatus
                     ])
-                ]
+                ],
+                [
+                    'label' => 'User Status',
+                    'content' => $this->renderPartial('@app/views/user-status/_grid.php', [
+                        'dataProvider' => UserStatus::getMy(),
+                        'searchModel' => $searchModelUserSatus
+                    ])
+                ],
+                [
+                    'label' => 'Todays Release Sheet',
+                    'content' => $this->renderPartial('@app/modules/pms/views/release-sheet/_grid.php', [
+                        'dataProvider' => ReleaseSheet::getToday(),
+                        'searchModel' => $searchModelProject
+                    ])
+                ],
             ];
-
-            
         }  
-        $type = $this->mergeArrays($items, $item);
+        
+        $items =     [
+            [
+                'label' => 'Recent Activities',
+                'content' => $this->renderPartial('feeds.php', [
+                    'dataProvider' => Feed::getRecentFeeds()
+                ])
+                
+            ]
+        ];  
+        $type = $this->mergeArrays( $item,$items);
 
         return $this->render ('index',[
             'type' => $type
@@ -205,7 +228,10 @@ class DashboardController extends TController
     public function actionAdmin() {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, true);
-        
+        $searchModelProjectStatus = new ProjectStatus();
+        $dataProviderProjectStatus = $searchModelProjectStatus->search(\Yii::$app->request->queryParams, true);
+        $searchModelUserStatus = new UserStatusSearch();
+        $dataProviderUserStatus = $searchModelUserStatus->search(\Yii::$app->request->queryParams, true); 
         $searchModelProject = new ReleaseSheetSearch();
         $dataProviderProject = $searchModelProject->search(\Yii::$app->request->queryParams, true);
         $searchModelLeave = new LeaveRequestSearch();
@@ -214,8 +240,11 @@ class DashboardController extends TController
             'searchModel' => $searchModel,
             'searchModelProject' => $searchModelProject,
             'dataProviderProject' => $dataProviderProject,
-            'searchModelLeave' => $searchModelLeave
-            
+            'searchModelLeave' => $searchModelLeave,
+            'searchModelProjectStatus' => $searchModelProjectStatus,
+            'dataProviderProjectStatus' => $dataProviderProjectStatus,
+            'searchModelUserStatus' => $searchModelUserStatus,
+            'dataProviderUserStatus' => $dataProviderUserStatus
         ]);
     }
 }

@@ -1,8 +1,13 @@
 <?php
-
 /**
- * Company: ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- * Author : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 
 /**
@@ -46,21 +51,24 @@
  */
 namespace app\models;
 
+use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Record;
 use app\modules\emailreader\helpers\RuleActionHelper;
+use app\modules\employee\models\Package;
+use app\modules\employee\models\Profile;
+use app\modules\employee\models\Relieve;
+use app\modules\helpdesk\models\Ticket;
 use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\Timer;
-use Yii;
-use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
-use yii\web\NotFoundHttpException;
-use app\modules\employee\models\Profile;
-use app\modules\helpdesk\models\Ticket;
 use app\modules\qa\models\Request;
+use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
+use function yii\helpers\BaseStringHelper\explode;
+use yii\web\NotFoundHttpException;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -90,7 +98,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public $newPassword;
 
     public $oldPassword;
-    
+
     public static function getGenderOptions($id = null)
     {
         $list = array(
@@ -515,7 +523,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'email',
                 'email'
             ],
-
+            [
+                [
+                    'full_name'
+                ],
+                'filter',
+                'filter' => function ($data) {
+                    return ucwords($data);
+                }
+            ],
             [
                 [
                     'search',
@@ -1210,16 +1226,735 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function hasRole($name)
     {
         $user = Yii::$app->user->identity;
-        
         $role = UserRole::findByTitle($name);
+
+        if ($user == null)
+            return false;
 
         if ($role == null)
             return false;
 
-            if ($user->role->rank_id >= $role->rank_id)
+        if ($user->role->rank_id >= $role->rank_id)
             return true;
         return false;
     }
+
+    public function sendTimerReminder()
+    {
+        $view = "timer";
+        $sub = "Timer not running reminder";
+        EmailQueue::add([
+            'to' => $this->email,
+            'subject' => $sub,
+            'view' => $view,
+            'viewArgs' => [
+                'model' => $this
+            ]
+        ], true);
+    }
+
+    public function getIsFavorite()
+    {
+        return Favorite::findOne([
+            'model_type' => get_class($this),
+            'model_id' => $this->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'created_by_id' => \Yii::$app->user->id
+        ]);
+    }
+
+    public function getCountMyTasks()
+    {
+        return $this->hasMany(Task::className(), [
+            'assign_to_id' => 'id'
+        ])
+            ->andOnCondition([
+            '>',
+            'state_id',
+            Task::STATE_NEW
+        ])
+            ->andOnCondition([
+            '<',
+            'state_id',
+            Task::STATE_UNDERREVIEW
+        ])
+            ->count();
+    }
+
+    public function getCountMyTests()
+    {
+        return $this->hasMany(Request::className(), [
+            'assign_to_id' => 'id'
+        ])
+            ->andOnCondition([
+            '>',
+            'state_id',
+            Request::STATE_CLOSED
+        ])
+            ->count();
+    }
+
+    public function getTimer()
+    {
+        $timer = Timer::findOne([
+            'created_by_id' => $this->id,
+            'state_id' => Timer::STATE_START
+        ]);
+        if ($timer != null) {
+            return $timer->linkify();
+        } else {
+            return null;
+        }
+    }
+
+    public static function favoriteUser()
+    {
+        $model = new User();
+        $query = self::find();
+        $subQuery = Favorite::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Favorite::STATE_ACTIVE,
+            'model_type' => get_class($model)
+        ]);
+
+        $query->andWhere([
+            'in',
+            'id',
+            $subQuery
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
+
+    public function getTodayTimer()
+    {
+        return $this->hasOne(Timer::className(), [
+            'created_by_id' => 'id'
+        ])->andOnCondition([
+            'state_id' => Timer::STATE_START,
+            'DATE(`created_on`)' => date('Y-m-d')
+        ]);
+    }
+
+    public function isPresentToday()
+    {
+        $model = Record::find()->where([
+            'user_id' => $this->id,
+            'DATE(`day`)' => date('Y-m-d')
+        ])->one();
+        if ($model != null) {
+            return $model->getState();
+        } else {
+            return "";
+        }
+    }
+
+    public function getPrevAttendance($date)
+    {
+        $attenance = Record::findOne([
+            'day' => $date,
+            'user_id' => $this->id
+        ]);
+
+        return $attenance;
+    }
+
+    public function getPrevEvents($date)
+    {
+        $start_date = $date;
+        $end_date = date("Y-m-d", strtotime($date . ' +1 day'));
+
+        $query = Event::find()->where([
+            'user_id' => $this->id
+        ])
+            ->andWhere([
+            'and',
+            [
+                'date' => $start_date
+            ],
+            [
+                '>=',
+                'time',
+                "08:00:00"
+            ]
+        ])
+            ->orWhere([
+            'and',
+            [
+                'date' => $end_date
+            ],
+            [
+                '<=',
+                'time',
+                "08:00:00"
+            ]
+        ])
+            ->orderBy('date ASC,time ASC');
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'date' => SORT_ASC,
+                    'time' => SORT_ASC
+                ]
+            ]
+        ]);
+
+        return $dataProvider->getModels();
+    }
+
+    public function getUserAttendance($date)
+    {
+        return Record::findOne([
+            'user_id' => $this->id,
+            'day' => $date
+        ]);
+    }
+
+    public function getUserWorkTime($date)
+    {
+        $attendance = $this->getUserAttendance($date);
+        if ($attendance != null) {
+            return $attendance->getTotalTime();
+        }
+        return "00:00";
+    }
+
+    public function hasJoinedBeforeDate($date)
+    {
+        if ($this->profile != null && strtotime($this->profile->joining_date) <= strtotime($date)) {
+            return true;
+        }
+        return false;
+    }
+
+    public function isAfterJoinDate($year, $month, $date = '20')
+    {
+        if (isset($this->profile->joining_date) && ! empty($this->profile->joining_date)) {
+            $join_date = $this->profile->joining_date;
+            $valid_date = date("$year-$month-$date");
+            return (strtotime($join_date) > strtotime($valid_date));
+        }
+    }
+
+    public function getUserExit($isAccepted = false)
+    {
+        if ($isAccepted === true) {
+            return Relieve::findOne([
+                'employee_id' => $this->id,
+                'state_id' => Relieve::STATE_DELETED
+            ]);
+        }
+        return Relieve::findOne([
+            'employee_id' => $this->id
+        ]);
+    }
+
+    public function getAttandanceState($day, $month, $year, $user_id)
+    {
+        $date = date('Y-m-d', strtotime($year . '-' . $month . '-' . $day));
+        $weekday = date('w', strtotime($year . '-' . $month . '-' . $day));
+
+        $profile = $this->profile;
+        $month_year = date('Y-m', strtotime($date));
+        if ($profile != null) {
+
+            if ($profile->joining_date != null) {
+                $join_month_year = date('Y-m', strtotime($profile->joining_date));
+                if ($join_month_year == $month_year && $date < $profile->joining_date)
+                    return "J";
+            }
+
+            if ($profile->exit_date != "0000-00-00") {
+                $exit_month_year = date('Y-m', strtotime($profile->exit_date));
+                if ($exit_month_year == $month_year && $date > $profile->exit_date)
+                    return "E";
+            }
+        }
+
+        $attendance = Record::findOne([
+            'user_id' => $user_id,
+            'day' => $date
+        ]);
+
+        if ($attendance != null) {
+            $acronym = '';
+            $state = $attendance->getState();
+            $words = explode(' ', $state);
+            foreach ($words as $word) {
+                $acronym .= $word[0];
+            }
+            return $acronym;
+        } else {
+            return null;
+        }
+    }
+
+    public function getAttendanceModel($day, $month, $year)
+    {
+        $date = date('Y-m-d', strtotime($year . '-' . $month . '-' . $day));
+        $model = Record::findOne([
+            'user_id' => $this->id,
+            'day' => $date
+        ]);
+        return $model;
+    }
+
+    public function getPresentDays($month, $year)
+    {
+        $present_count = 0;
+        $presentdays = Record::find()->andWhere([
+            'user_id' => $this->id,
+            'MONTH(`day`)' => $month,
+            'YEAR(`day`)' => $year
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_PRESENT,
+                Record::STATE_HALFDAY,
+                Record::STATE_UNAPPROVED_HD,
+                Record::STATE_SHORTLEAVE
+            ]
+        ]);
+        if (! empty($presentdays)) {
+            foreach ($presentdays->each() as $presentday) {
+                if ($presentday->state_id == Record::STATE_PRESENT) {
+                    $present_count += 1;
+                } else if ($presentday->state_id == Record::STATE_HALFDAY || $presentday->state_id == Record::STATE_UNAPPROVED_HD) {
+                    $present_count += 0.5;
+                } elseif ($presentday->state_id == Record::STATE_SHORTLEAVE) {
+                    $present_count += 0.75;
+                }
+            }
+        }
+        return $present_count;
+    }
+
+    public function getWeeklyOff($month, $year)
+    {
+        $weekoff_count = Record::find()->andWhere([
+            'MONTH(`day`)' => $month,
+            'YEAR(`day`)' => $year,
+            'state_id' => Record::STATE_WEEKLY_OFF,
+            'user_id' => $this->id
+        ])->count();
+        return $weekoff_count;
+    }
+
+    public function getOfficialOff($month, $year)
+    {
+        $officialoff_count = Record::find()->andWhere([
+            'MONTH(`day`)' => $month,
+            'YEAR(`day`)' => $year,
+            'user_id' => $this->id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_OFFICIAL_OFF,
+                Record::STATE_EXTRA_PAYABLE,
+                Record::STATE_EPH,
+                Record::STATE_EPSL,
+                Record::STATE_NOT_EXTRA_PAYABLE
+            ]
+        ])
+            ->count();
+
+        return $officialoff_count;
+    }
+
+    public function getAbsentDays($month, $year, $range = false)
+    {
+        $absent_count = 0;
+        $absentees = Record::find()->where([
+            'user_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_ABSENT,
+                Record::STATE_UNAPPROVED_HD
+            ]
+        ]);
+
+        if ($range) {
+            $absentees->andFilterWhere([
+                'between',
+                'day',
+                $month,
+                $year
+            ]);
+        } else {
+            $absentees->andWhere([
+                'MONTH(`day`)' => $month,
+                'YEAR(`day`)' => $year
+            ]);
+        }
+        foreach ($absentees->each() as $absent) {
+            if ($absent->state_id == Record::STATE_ABSENT) {
+                $absent_count += 1;
+            } else {
+                $absent_count += 0.5;
+            }
+        }
+        return $absent_count;
+    }
+
+    public function getTotalLeaves($month, $year)
+    {
+        $absent = $this->getAbsentDays($month, $year);
+        $leaves = $this->getLeaveDays($month, $year);
+        return $absent + $leaves;
+    }
+
+    public function getLeaveDays($month, $year, $range = false)
+    {
+        $leaves_count = 0;
+        $absentees = Record::find()->where([
+            'user_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_LEAVE,
+                Record::STATE_HALFDAY,
+                Record::STATE_SHORTLEAVE
+            ]
+        ]);
+
+        if ($range) {
+            $absentees->andFilterWhere([
+                'between',
+                'day',
+                $month,
+                $year
+            ]);
+        } else {
+            $absentees->andWhere([
+                'MONTH(`day`)' => $month,
+                'YEAR(`day`)' => $year
+            ]);
+        }
+        foreach ($absentees->each() as $absent) {
+            if ($absent->state_id == Record::STATE_LEAVE) {
+                $leaves_count += 1;
+            } elseif ($absent->state_id == Record::STATE_HALFDAY) {
+                $leaves_count += 0.5;
+            } else {
+                $leaves_count += 0.25;
+            }
+        }
+        return $leaves_count;
+    }
+
+    public function getExtraPayable($month, $year)
+    {
+        $extrapay_count = 0;
+        $extradays = Record::find()->where([
+            'user_id' => $this->id,
+            'MONTH(`day`)' => $month,
+            'YEAR(`day`)' => $year
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_EXTRA_PAYABLE,
+                Record::STATE_EPH,
+                Record::STATE_EPSL
+            ]
+        ]);
+
+        foreach ($extradays->each() as $extraday) {
+            if ($extraday->state_id == Record::STATE_EXTRA_PAYABLE) {
+                $extrapay_count += 1;
+            } elseif ($extraday->state_id == Record::STATE_EPH) {
+                $extrapay_count += 0.5;
+            } else {
+                $extrapay_count += 0.75;
+            }
+        }
+        return $extrapay_count;
+    }
+
+    public function getExtraNotPayable($month, $year)
+    {
+        $extradays = Record::find()->where([
+            'user_id' => $this->id,
+            'MONTH(`day`)' => $month,
+            'YEAR(`day`)' => $year
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_NOT_EXTRA_PAYABLE
+            ]
+        ]);
+
+        return $extradays->count();
+    }
+
+    public function getTotalDays($month, $year)
+    {
+        $present = $this->getPresentDays($month, $year);
+        $weekly_off = $this->getWeeklyOff($month, $year);
+        $official_off = $this->getOfficialOff($month, $year);
+        $leaves = $this->getTotalLeaves($month, $year);
+
+        return $present + $weekly_off + $official_off + $leaves;
+    }
+
+    public function lastSalary()
+    {
+       $result = null; 
+       $profile= Profile::findOne([
+           'resume_id' => $this->id,
+           'state_id' => Profile::STATE_ACTIVE
+       ]);
+       if(! empty($profile)){
+           $salary = Package::find()->where([
+               'employee_id' => $this->id
+           ])
+           ->orderBy([
+               'id' => SORT_DESC
+           ])
+           ->one();
+           if ($salary != null) {
+               $result = $salary;
+           }
+       }
+        return $result;
+    }
+
+    public static function userReport($state = null, $dateAttribute = 'created_on', $year = null)
+    {
+        $request = Yii::$app->request->get();
+        $query = self::find();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        if ($state !== null) {
+            $query->andWhere([
+                'state_id' => $state
+            ]);
+        }
+
+        if ($year !== null) {
+            $query->andWhere([
+                'Year(' . $dateAttribute . ')' => $year
+            ]);
+        }
+        if (! empty($request)) {
+            if ($request['duration'] == 'monthly') {
+                $date = new \DateTime($year);
+                $query->andWhere([
+                    'DATE_FORMAT(' . $dateAttribute . ',"%Y-%m")' => $date->format('Y-m')
+                ]);
+            }
+        }
+        return $dataProvider;
+    }
+
+    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on', $date = null)
+    {
+        if ($date !== null) {
+            $date = new \DateTime($date);
+            $date->modify('-30 days');
+        } else {
+            $date = new \DateTime();
+            $date->modify('-30 days');
+        }
+
+        $count = [];
+        $query = self::find();
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $month = $date->format('Y-m');
+
+            $query->where([
+                'like',
+                $dateAttribute,
+                $month
+            ]);
+
+            if ($created_by_id !== null) {
+                $query->andWhere([
+                    'created_by_id' => $created_by_id
+                ]);
+            }
+
+            if ($state !== null) {
+                $state = is_array($state) ? $state : [
+                    $state
+                ];
+                $query->andWhere([
+                    'in',
+                    'state_id',
+                    $state
+                ]);
+            }
+            $count[$month] = (int) $query->count();
+        }
+        return $count;
+    }
+
+    public static function daily($state = null, $created_by_id = null, $dateAttribute = 'created_on', $date = null)
+    {
+        if ($date !== null) {
+            $date = new \DateTime($date);
+            $date->modify('-30 days');
+        } else {
+            $date = new \DateTime();
+            $date->modify('-30 days');
+        }
+
+        $count = [];
+        $query = self::find();
+        for ($i = 1; $i <= 30; $i ++) {
+            $date->modify('+1 days');
+            $day = $date->format('m-d');
+
+            $query->where([
+                'like',
+                $dateAttribute,
+                $day
+            ]);
+
+            if ($created_by_id !== null) {
+                $query->andWhere([
+                    'created_by_id' => $created_by_id
+                ]);
+            }
+
+            if ($state !== null) {
+                $state = is_array($state) ? $state : [
+                    $state
+                ];
+                $query->andWhere([
+                    'in',
+                    'state_id',
+                    $state
+                ]);
+            }
+            $count[$day] = (int) $query->count();
+        }
+        return $count;
+    }
+    
+    public static function getWeeklyUserSummary($start_date, $end_date,$rank_id = null)
+    {
+        $count = 0;
+        if($start_date == null || $end_date == null){
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        $user = self::find()->where([
+            '>=',
+            'DATE(`created_on`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`created_on`)',
+            $end_date
+        ]);
+        
+        if ($rank_id != null) {
+            $role_id = UserRole::findOne([
+                'rank_id' => $rank_id
+            ]);
+            if (!empty($role_id)) {
+                $user->andWhere([
+                    'role_id' => $role_id->id
+                ]);
+                $count = $user->count();
+            }
+            return $count;
+        }
+        $count = $user->count();
+        
+        return $count;
+    }
+    
+    
+    public static function getWeeklyRemoved($start_date, $end_date)
+    {
+        if($start_date == null || $end_date == null){
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        $user = Profile::find()->where([
+            '>=',
+            'DATE(`exit_date`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`exit_date`)',
+            $end_date
+        ]);
+        return isset($user) ? (int) $user->count() : 0;
+    }
+      
+    public static function getUserReport($month,$rank_id=null,$company_id = null)
+    {
+        $count= 0;
+        $user= User:: findActive()->andWhere([
+            'like',
+            'created_on',
+            $month
+        ]);
+        if ($company_id != null) {
+            $user->joinWith('profile');
+            $user->andWhere([
+                'profile.company_id' => $company_id]);
+        }
+        if ($rank_id != null) {
+            $role_id = UserRole::findOne([
+                'rank_id' => $rank_id
+            ]);
+            if(!empty($role_id)){
+                $user->andWhere([
+                    'role_id' => $role_id->id
+                ]);
+            }
+            $count = $user->count();
+            return $count;
+        }
+      
+        $count = $user->count();
+        
+        
+        return $count;
+    }
+    
+    public static function getRemovedUserSummary($date, $company_id = null)
+    {   
+        $user = Profile::findActive()->andWhere([
+            'like',
+            'exit_date',
+            $date
+        ]);
+        
+        if ($company_id != null) {
+            $user->andWhere([
+                'company_id' => $company_id]);
+           
+        }
+        return isset($user) ? (int) $user->count() : 0;
+    }
 }
-
-

@@ -58,7 +58,7 @@ use app\modules\helpdesk\models\Ticket;
                 ],
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
-            [
+            /* [
                 'attribute' => 'estimated_time',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -71,13 +71,13 @@ use app\modules\helpdesk\models\Ticket;
                     'value' => function ($data) {
                     return Ticket::convert_seconds($data->actual_time);
                     }
-                    ],
-            /* 'created_on:datetime',*/
-            /* [
+                    ], */
+             [
 				'attribute' => 'assign_to_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('assign_to_id');  },
-				],*/
+				],
+				 'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

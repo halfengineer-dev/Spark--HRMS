@@ -459,7 +459,6 @@ class LeaveRequest extends \app\components\TActiveRecord
                     break;
                 case self::STATE_PENDING:
                     if ($old_state != self::STATE_PENDING) {
-                        $this->addError('state_id', 'You are not allowed to perform this operation.');
                         return false;
                     }
                     break;

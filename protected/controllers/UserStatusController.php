@@ -110,8 +110,8 @@ class UserStatusController extends TController
         if (! empty($on_leave))
             $max_time = "05:30";
         $model = $this->findModel($id);
-            if ($model->final_time < $model->getMinutes($max_time)) {
-                Yii::$app->session->setFlash('fail', '<i class="fa fa-exclamation-triangle vd_red"></i> Your working hours ( Work Time + Extra Time ) are less than ' . $max_time . ' hours !');
+        if (!yii::$app->user->identity->hasRank('100000') && $model->final_time < $model->getMinutes($max_time)) {
+               Yii::$app->session->setFlash('fail', '<i class="fa fa-exclamation-triangle vd_red"></i> Your working hours ( Work Time + Extra Time ) are less than ' . $max_time . ' hours !');
             }
        
         $this->updateMenuItems($model);

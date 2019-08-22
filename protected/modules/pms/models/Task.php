@@ -43,20 +43,22 @@
 namespace app\modules\pms\models;
 
 
+use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
+use app\modules\favorite\models\Favorite;
+use app\modules\gitlab\models\Commit;
+use app\modules\notification\models\Notification;
+use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\db\ActiveQuery;
+use yii\db\ActiveQuery;;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
-use app\modules\notification\models\Notification;
-use app\models\EmailQueue;
-use app\modules\favorite\models\Favorite;
-use app\modules\pms\models\search\Task as TaskSearch;
-use app\modules\gitlab\models\Commit;
+use yii\helpers\Html;
+use yii\helpers\Url;
 
 
 
@@ -321,6 +323,13 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'validateTime'
             ],
+           [
+               [
+                   'title', 						 		
+               ],
+               'titleUniqueCheck',
+               'on' => "add"
+           ],
             [
                 'end_date',
                 'compare',
@@ -457,6 +466,10 @@ class Task extends \app\components\TActiveRecord
         
         $scenarios['conclusion'] = [
             'conclusion'
+        ];
+        
+        $scenarios['title'] = [
+            'add'
         ];
         
         return $scenarios;
@@ -1125,6 +1138,21 @@ class Task extends \app\components\TActiveRecord
         }
         return $valid;
     }
+    
+    public function titleUniqueCheck($attribute)
+    {
+        $valid = true;
+        $task = self::find()->where([
+            'title' => $this->title
+        ])->one();
+        
+        if(!empty($task)){
+            $resendActivationLink = Html::a($task->id,Url::toRoute(['/pms/task/view','id'=> $task->id]));
+            $this->addError('title', 'This title has already been taken in '. $resendActivationLink);
+            $valid = false;
+        }
+        return $valid;
+    }
 
     
     public function getEstimatedTime()
@@ -1249,4 +1277,88 @@ class Task extends \app\components\TActiveRecord
         }
     }
     
+    public static function getWeeklyTask($start_date, $end_date, $state = null)
+    {
+        $task = self::find();
+        if($start_date == null || $end_date == null){
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        if ($state == null) {
+            $task->andWhere([
+                'state_id' =>  self::STATE_ASSIGNED
+            ])->andWhere([
+                '>=',
+                'DATE(`created_on`)',
+                $start_date
+            ])->andWhere([
+                '<=',
+                'DATE(`created_on`)',
+                $end_date
+            ]);
+        } elseif ($state == self::STATE_INPROGRESS) {
+            $task->andWhere([
+                'state_id' =>  self::STATE_INPROGRESS
+            ])->andWhere([
+                '>=',
+                'DATE(`start_date`)',
+                $start_date
+            ])->andWhere([
+                '<=',
+                'DATE(`start_date`)',
+                $end_date
+            ]);
+        } elseif ($state == self::STATE_UNDERREVIEW) {
+            $task->andWhere([
+                'state_id' =>  self::STATE_UNDERREVIEW
+            ])->andWhere([
+                '>=',
+                'DATE(`end_date`)',
+                $start_date
+            ])->andWhere([
+                '<=',
+                'DATE(`end_date`)',
+                $end_date
+            ]);
+        }
+        return isset($task) ? (int) $task->count() : 0;
+    }
+    
+    public static function getTaskSummary($date, $state = null,$company_id=null)
+    {
+        $task = self::find()->alias('t');
+        if ($state == null) {
+            $task->where([
+                't.state_id' =>  self::STATE_ASSIGNED,
+            ])->andWhere([
+                'like',
+                't.created_on',
+                $date
+            ]);
+        } elseif ($state == self::STATE_INPROGRESS) {
+            $task->andWhere([
+                't.state_id' =>  self::STATE_INPROGRESS
+            ])->andWhere([
+                'like',
+                't.start_date',
+                $date
+            ]);;
+        } elseif ($state == self::STATE_UNDERREVIEW) {
+            $task->andWhere([
+                't.state_id' =>  self::STATE_UNDERREVIEW
+            ])->andWhere([
+                'like',
+                't.end_date',
+                $date
+            ]);
+        }
+        if ($company_id != null) {
+            $task->joinWith('project as p');
+            $task->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        return isset($task) ? (int) $task->count() : 0;
+    }
+   
 }

@@ -1,8 +1,8 @@
 <?php
 
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
-use app\base\TPageHeader;
+use app\base\BasePageHeader;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\models\Department */
 
@@ -16,7 +16,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="department-view panel-body">
-			<?php echo  TPageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -69,7 +69,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('TrainingSessions', 'trainingSessions', 'TrainingSession',$model /*,null,true*/);
+	$this->context->addPanel('TrainingSessions', 'trainingSessions', 'Session',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();

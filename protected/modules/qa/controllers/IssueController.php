@@ -176,24 +176,16 @@ class IssueController extends TController
         
         $model = new Issue();
         $model->loadDefaultValues();
-        $model->state_id = Issue::STATE_ACTIVE;
-        
-        		
-		  $model->id  = $old->id;
 				
 		  $model->title  = $old->title;
 				
 		  $model->description  = $old->description;
 				
 		  $model->type_id  = $old->type_id;
-		//$model->state_id  = $old->state_id		
+		
 		  $model->state_id  = $old->state_id;
 				
 		  $model->test_request_id  = $old->test_request_id;
-		//$model->created_by_id  = $old->created_by_id		
-		  $model->created_by_id  = $old->created_by_id;
-		//$model->created_on  = $old->created_on		
-		  $model->created_on  = $old->created_on;
 				
  		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {

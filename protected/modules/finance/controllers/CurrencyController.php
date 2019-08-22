@@ -35,7 +35,8 @@ class CurrencyController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'sync'
+                            'sync',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -48,9 +49,7 @@ class CurrencyController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -192,6 +191,18 @@ class CurrencyController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Currency::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing Currency model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -227,21 +238,16 @@ class CurrencyController extends TController
 
         $model = new Currency();
         $model->loadDefaultValues();
-        $model->state_id = Currency::STATE_ACTIVE;
-
-        $model->id = $old->id;
 
         $model->name = $old->name;
 
         $model->symbol = $old->symbol;
 
         $model->ex_rate = $old->ex_rate;
-        // $model->state_id = $old->state_id
+
         $model->state_id = $old->state_id;
 
         $model->type_id = $old->type_id;
-        // $model->created_on = $old->created_on
-        $model->created_on = $old->created_on;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

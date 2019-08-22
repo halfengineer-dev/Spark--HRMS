@@ -35,6 +35,7 @@ use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
 use app\modules\gitlab\models\Commit;
+use yii\data\ActiveDataProvider;
 
 class ProjectStatus extends \app\components\TActiveRecord
 {
@@ -182,12 +183,12 @@ class ProjectStatus extends \app\components\TActiveRecord
                 ],
                 'integer'
             ],
-            [
+           /*  [
                 [
                     'project_id'
                 ],
                 'validateProject'
-            ],
+            ], */
             [
                 [
                     'work_time'
@@ -338,11 +339,31 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        
+        if ($old_state != $this->state_id) {
+            
+            switch ($this->state_id) {
+                case self::STATE_APPROVED:
+                    if($this->created_by_id == Yii::$app->user->id)
+                        return false;
+                        if (! Yii::$app->user->identity->hasRole('Manager'))
+                            return false;
+                            if($this->createdBy->role->rank_id > Yii::$app->user->identity->hasRank("100")){
+                                return false;
+                            }
+                            break;
+                case self::STATE_DRAFT:
+                    return false;
+                case self::STATE_SUBMITTED:
+                    break;
+            }
+        }
+        
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
-
+    
         return true;
     }
 
@@ -627,4 +648,127 @@ class ProjectStatus extends \app\components\TActiveRecord
         }
         return $work_time;
     }
+    
+    public static function getDailyTime($date)
+    {
+        if($date == null){
+            $date = date('Y-m-d');
+        }
+        $results = self::find()->select('SUM(work_time) as totalTime')
+        ->where([
+            'date' => $date
+        ]);
+        
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+        
+    }
+    
+    public static function getWeeklyTime($start_date, $end_date)
+    {
+        if($start_date == null || $end_date == null){
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        
+        $results = self::find()->select('SUM(work_time) as totalTime')
+        ->where([
+            '>=',
+            'DATE(`date`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`date`)',
+            $end_date
+        ]);
+        
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+        
+    }
+    
+    public static function getMonthlyWorkTime($month)
+    {
+        if($month == null){
+            $month = date('Y-m');
+        }
+        $results = self::find()->select('SUM(work_time) as totalTime')
+        ->where([
+            'like',
+            'date',
+            $month
+        ]);
+        
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+}
+
+public static function getYearlyWorkTime($year)
+{
+    if($year == null){
+        $year = date('Y');
+    }
+    $results = self::find()->select('SUM(work_time) as totalTime')
+    ->where([
+        'like',
+        'date',
+        $year
+    ]);
+    
+    if (! empty($results))
+        foreach ($results->each() as $data) {
+            if (isset($data->totalTime)) {
+                return round($data->totalTime / 3600);
+            }
+        }
+    return 0;
+    
+}
+
+public static function getMy()
+{
+    $dataProvider = null;
+    $query = self::find();
+    
+    $query->andWhere([
+        '!=',
+        'state_id',
+        self::STATE_APPROVED
+    ])->andWhere([
+        '>=',
+        'date',
+        date('Y-m-d', strtotime('-7 days'))
+    ])->orderBy('date DESC');
+    
+    if(!User::isAdmin()){
+        $query->andWhere([
+            'created_by_id'=>\Yii::$app->user->id,
+        ]);
+    }
+    
+    $mylist = $query;
+    
+    if (isset($mylist)) {
+        $dataProvider = new ActiveDataProvider( [
+            'query' => $query,
+        ] );
+    }
+    return $dataProvider;
+}
+
 }

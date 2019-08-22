@@ -13,11 +13,12 @@ use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 use app\modules\helpdesk\models\search\TicketType;
 use Yii;
+use function yii\db\SchemaBuilderTrait\date;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 
 /**
  * TicketController implements the CRUD actions for Ticket model.
@@ -38,7 +39,7 @@ class TicketController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'update',
+                            'update'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -68,6 +69,7 @@ class TicketController extends TController
             ]
         ];
     }
+
     /**
      * Lists my Ticket models.
      *
@@ -83,7 +85,7 @@ class TicketController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     /**
      * Lists all Ticket models.
      *
@@ -95,7 +97,7 @@ class TicketController extends TController
         $dataProviderTicket = $searchModelTicket->search(Yii::$app->request->queryParams);
         $searchModel = new \app\modules\helpdesk\models\search\Permission();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -121,7 +123,7 @@ class TicketController extends TController
             'model' => $model
         ]);
     }
-    
+
     /**
      * Displays a single Ticket model.
      *
@@ -136,14 +138,14 @@ class TicketController extends TController
             'model' => $model
         ]);
     }
-    
+
     public function actionSelect()
     {
         $items = [];
         $data = [];
         $records = Type::findActive()->all();
-        if(!empty($records)){
-            foreach ($records as $record){
+        if (! empty($records)) {
+            foreach ($records as $record) {
                 $data['url'] = Url::toRoute([
                     'ticket/category',
                     'id' => $record->id
@@ -153,9 +155,9 @@ class TicketController extends TController
                 $items[] = $data;
             }
         }
-        
+
         $this->updateMenuItems();
-        return $this->render('select',[
+        return $this->render('select', [
             'items' => $items
         ]);
     }
@@ -163,11 +165,11 @@ class TicketController extends TController
     public function actionCategory($id)
     {
         $model = Type::findOne($id);
-        return $this->render('category',[
+        return $this->render('category', [
             'model' => $model
         ]);
     }
-    
+
     /**
      * Creates a new Ticket model.
      * If creation is successful, the browser will be redirected to the 'view' page.
@@ -183,15 +185,15 @@ class TicketController extends TController
         $model->actual_time = 0;
         $model->start_date = date('Y-m-d H:i:s');
         $model->end_date = date('Y-m-d H:i:s');
-         if (is_numeric($id)) {
+        if (is_numeric($id)) {
             $ticket = Type::findOne($id);
         }
-          if (!isset($ticket)){
+        if (! isset($ticket)) {
             throw new NotFoundHttpException('The requested type does not exist.');
-        }   
+        }
         $model->helpdesk_id = $id;
         $request = Yii::$app->request;
-        
+
         $get = $request->get();
 
         /*
@@ -205,14 +207,14 @@ class TicketController extends TController
          *
          * }
          */
-       
+
         $model->checkRelatedData([
             'assign_to_id' => User::class,
             'created_by_id' => User::class,
             'helpdesk_id' => Type::class,
             'type_id' => TicketType::class
         ]);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -226,12 +228,13 @@ class TicketController extends TController
             'model' => $model
         ]);
     }
-    
-    public function actionSearch(){
+
+    public function actionSearch()
+    {
         $request = Yii::$app->request;
-        
+
         $get = $request->get();
-        
+
         $query = Ticket::find()->where([
             '!=',
             'state_id',
@@ -240,11 +243,9 @@ class TicketController extends TController
         $query->andFilterWhere([
             'like',
             'title',
-             $get
+            $get
         ])->all();
-        
-     
-      
+
         return $query->title;
     }
 
@@ -286,9 +287,6 @@ class TicketController extends TController
 
         $model = new Ticket();
         $model->loadDefaultValues();
-        $model->state_id = Ticket::STATE_NEW;
-
-        $model->id = $old->id;
 
         $model->title = $old->title;
 
@@ -309,9 +307,9 @@ class TicketController extends TController
         $model->estimated_time = $old->estimated_time;
 
         $model->actual_time = $old->actual_time;
- 
+
         $model->assign_to_id = $old->assign_to_id;
-  
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -347,7 +345,7 @@ class TicketController extends TController
             'model' => $model
         ]);
     }
-    
+
     /**
      * Truncate an existing Ticket model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -459,7 +457,7 @@ class TicketController extends TController
                         'url' => [
                             'type/add'
                         ],
-                         'visible' => User::isAdmin ()
+                        'visible' => User::isAdmin()
                     ];
                 }
                 break;
@@ -476,23 +474,29 @@ class TicketController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus">Add to Task</span>',
+                            'title' => Yii::t('app', 'Add to Task'),
+                            'url' => Url::toRoute(['/pms/task/add','id'=>null,'ticket_id'=>$model->id]),
+                            'visible' => User::hasRole('Manager')
+                        ];
                         $this->menu['reassign'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
                             'title' => Yii::t('app', 'Reassign'),
-                            'url' => $model->getUrl('reassign')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('reassign'),
+                            'visible' => User::hasRole('Manager')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

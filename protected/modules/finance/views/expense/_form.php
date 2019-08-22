@@ -21,97 +21,73 @@ use app\models\User;
     echo $form->errorSummary($model);
     ?>
 
-
-
-
-
 <div class="col-md-6">
 
+	<?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+	 		
+	<?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
 	
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		
+	<?php
 
-
-		 <?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'amount')->textInput() ?>
-	 		
-
-
-		 <?php
-
-echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        // 'minDate' => 0,
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
+	echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
+	    // 'dateFormat' => 'php:Y-m-d',
+	    'options' => [
+	        'class' => 'form-control'
+	    ],
+	    'clientOptions' => [
+	        // 'minDate' => 0,
+	        'changeMonth' => true,
+	        'changeYear' => true
+	    ]
+	])?>
 	 		
 
 
 		 <?php
 
-echo $form->field($model, 'due_date')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        // 'minDate' => 0,
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
+		echo $form->field($model, 'due_date')->widget(yii\jui\DatePicker::class, [
+		    // 'dateFormat' => 'php:Y-m-d',
+		    'options' => [
+		        'class' => 'form-control'
+		    ],
+		    'clientOptions' => [
+		        // 'minDate' => 0,
+		        'changeMonth' => true,
+		        'changeYear' => true
+		    ]
+		])?>
 	 		
 
 
 		 <?php //echo $form->field($model, 'check_id')->dropDownList($model->getCheckOptions(), ['prompt' => '']) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'bill_file')->fileInput() ?>
-	 		
+		<?php echo $form->field($model, 'bill_file')->fileInput() ?>
+	 	 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>	
 
 	</div>
 	<div class="col-md-6">
 
 		
 		 <?php echo $form->field($model, 'check_file')->fileInput()  ?>
-	 		
-
+	 	<?php echo $form->field($model, 'amount')->textInput() ?>	
+	 	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 
 		 <?php echo $form->field($model, 'check_no')->textInput(['maxlength' => 255])  ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-	 		
-
-
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+		<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
 
 		 <?php echo  $form->field($model, 'description')->textarea(['rows' => 6]);  ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>
-	 			</div>
+</div>
 
 
 
 
 	<div class="form-group">
 		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'expense-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

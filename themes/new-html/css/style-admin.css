@@ -1246,7 +1246,7 @@ a.btn-view-all {
     text color
 --------------------------------*/
 .green-color, .text-success {
-	color: #53d192;
+	color: #4caf50;
 }
 
 .purple-color, .text-primary {
@@ -1256,7 +1256,9 @@ a.btn-view-all {
 .blue-color, .text-info {
 	color: #6bd3f3;
 }
-
+.pb0{
+	padding-bottom: 0 !important;
+}
 .yellow-color, .text-warning {
 	color: #ffd200;
 }
@@ -1277,13 +1279,17 @@ footer {
 	width: 100%;
 	bottom: 0;
 }
-
+.pt0{
+	padding-top: 0 !important;
+}
 footer.sticky-footer {
 	position: fixed;
 	bottom: 0;
 	width: 100%;
 }
-
+.alert-wrapper .alert{
+	margin: 0;
+}
 
 /***************
     form layout
@@ -1992,7 +1998,7 @@ body,
 }
 
 .logo.theme-logo-bg a {
-	color: #fff;
+	color: #1fae66;
 }
 
 #fee-record-pjax-ajax-grid a { margin-top:15px !important; margin-bottom:15px !important; }
@@ -2305,6 +2311,40 @@ table tr.even {
 .left-data a.font12 {
     font-size: 13px !important;
 }
+
+.head-content
+{
+	position: absolute;
+	bottom: 0;
+}
+.mt-5
+{
+	margin-top:5px;
+
+}
+.announcement-list .items
+{
+	background: #d7ede2;
+    padding: 8px;
+}
+.announcement-list .items i
+{
+	color:#4caf50;
+}
+
+.my-0
+{
+	margin-top: 0;
+	margin-bottom: 0;
+}
+.bg-grey-clr
+{
+ background: #f1f1f1 !important;
+}
+.attendance-record a.btn-info
+{
+	border-color:inherit;
+}
 @media screen and (max-width: 1440px) {
 .state-overview .symbol i{
 	font-size:20px !important;
@@ -2343,7 +2383,24 @@ table tr.even {
 	line-height: 80px;
 	text-align: center;
 }
+.bg-orange {
+    background-color: #f85d2c !important;
+
+
 }
+
+}
+
+@media screen and (max-width: 400px) and (min-width: 320px)
+{
+	.head-content
+	{
+		position: relative;
+}		
+
+}
+
+
 
 
 

@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Expense */
 
@@ -14,7 +15,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="expense-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -23,13 +24,19 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class="col-md-6">
+		<p> <strong>DESCRIPTION: </strong>
+		<?php  echo $model->description;?> </p>
+		</div>
+		
+		<div class="col-md-6">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'expense-detail-view',
         'model' => $model,
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+           // 'title',
             [
 			'attribute' => 'currency_id',
 			'format'=>'raw',
@@ -47,10 +54,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('type_id'),
 			],
-            [
+           /*  [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             /*'description:html',*/
             [
 			'attribute' => 'company_id',
@@ -66,8 +73,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 
-
-<?php  echo $model->description;?>
+</div>
 
 
 		<?php				echo UserAction::widget ( [

@@ -39,13 +39,13 @@ echo TGridView::widget([
             /* 'extra_work:html',*/
             'extraTime',
             'finalTime',
-            [
+             [
                 'attribute' => 'User',
                 'format' => 'raw',
                 'value' => function ($data) {
                 return $data->getRelatedDataLink('created_by_id');
                 }
-                ],
+                ], 
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

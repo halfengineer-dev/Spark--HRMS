@@ -183,9 +183,6 @@ class ProjectTypeController extends TController
         $model->loadDefaultValues();
         $model->state_id = ProjectType::STATE_ACTIVE;
         
-        
-        $model->id  = $old->id;
-        
         $model->title  = $old->title;
         
         $model->description  = $old->description;

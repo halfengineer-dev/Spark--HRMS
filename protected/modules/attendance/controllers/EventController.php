@@ -182,11 +182,6 @@ class EventController extends TController
         
         $model = new Event();
         $model->loadDefaultValues();
-        $model->state_id = Event::STATE_ALLOWED;
-        
-        		
-		//  $model->id  = $old->id;
-				
 		  $model->type_id  = $old->type_id;
 				
 		  $model->date  = $old->date;
@@ -194,15 +189,8 @@ class EventController extends TController
 		  $model->time  = $old->time;
 				
 		  $model->machine_event_id  = $old->machine_event_id;
-		//$model->state_id  = $old->state_id		
 		  $model->state_id  = $old->state_id;
-		//$model->user_id  = $old->user_id		
 		  $model->user_id  = $old->user_id;
-		//$model->created_on  = $old->created_on		
-		  $model->created_on  = $old->created_on;
-		//$model->created_by_id  = $old->created_by_id		
-		  $model->created_by_id  = $old->created_by_id;
-				
  		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {
 			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

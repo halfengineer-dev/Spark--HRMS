@@ -343,7 +343,7 @@ class TestCaseType extends \app\components\TActiveRecord
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
             $model->state_id = self::STATE_ACTIVE;
             
-            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
             $model->save();
         }
     }

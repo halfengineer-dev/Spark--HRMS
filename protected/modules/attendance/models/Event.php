@@ -69,11 +69,7 @@ class Event extends \app\components\TActiveRecord
 
     public static function getMachineEventOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Machine::findActive()->all(), 'id', 'title');
     }
 
     public function getMachineEvent()

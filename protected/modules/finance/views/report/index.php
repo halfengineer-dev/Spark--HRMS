@@ -129,7 +129,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
 
     echo TGridView::widget([
         'id' => 'expense-grid-view',
-        'dataProvider' => $dataProvider,
+        'dataProvider' => isset ($model ) ? $model->searchAmountYear($year) : $dataProvider,
         'filterModel' => $searchModel,
         'showFooter' => true,
         'tableOptions' => [
@@ -146,7 +146,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
                 },
                 'footer' => '<b>Total Amount<b>'
             ],
-
             [
                 'header' => '<a>Amount (USD)</a>',
                 'attribute' => 'amount',

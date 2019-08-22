@@ -1,8 +1,13 @@
 <?php
 
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+
 use yii\helpers\HtmlPurifier;
+
+use app\base\BasePageHeader;
+
+use app\modules\workflow\widgets\UserAction;
+
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Issue */
 
@@ -16,7 +21,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="issue-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 

@@ -17,6 +17,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Url;
 
 /**
  * PermissionController implements the CRUD actions for Permission model.
@@ -185,9 +186,6 @@ class PermissionController extends TController
 
         $model = new Permission();
         $model->loadDefaultValues();
-        $model->state_id = Permission::STATE_ASSIGNED;
-
-        $model->id = $old->id;
 
         $model->title = $old->title;
 
@@ -196,7 +194,7 @@ class PermissionController extends TController
         $model->helpdesk_id = $old->helpdesk_id;
 
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
+        
         $model->state_id = $old->state_id;
 
         $model->conclusion = $old->conclusion;
@@ -208,12 +206,8 @@ class PermissionController extends TController
         $model->end_date = $old->end_date;
 
         $model->expired_date = $old->expired_date;
-        // $model->created_on = $old->created_on
-        $model->created_on = $old->created_on;
 
         $model->assign_to_id = $old->assign_to_id;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -372,6 +366,12 @@ class PermissionController extends TController
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus">Add to Task</span>',
+                            'title' => Yii::t('app', 'Add to Task'),
+                            'url' => Url::toRoute(['/pms/task/add','id'=>null,'ticket_id'=>$model->id])
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

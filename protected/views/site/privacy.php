@@ -1,5 +1,6 @@
 <?php
 use app\models\Page;
+use yii\helpers\HtmlPurifier;
 
 /* @var $this yii\web\View */
 /*

@@ -175,20 +175,13 @@ class CurrencyLogController extends TController
         
         $model = new CurrencyLog();
         $model->loadDefaultValues();
-        $model->state_id = CurrencyLog::STATE_ACTIVE;
-        
-        		
-		  $model->id  = $old->id;
 				
 		  $model->ex_rate  = $old->ex_rate;
 				
 		  $model->currency_id  = $old->currency_id;
-		//$model->state_id  = $old->state_id		
 		  $model->state_id  = $old->state_id;
 				
 		  $model->type_id  = $old->type_id;
-		//$model->created_on  = $old->created_on		
-		  $model->created_on  = $old->created_on;
 				
  		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {

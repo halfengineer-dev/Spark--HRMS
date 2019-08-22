@@ -1,7 +1,7 @@
 <?php
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
-use app\base\TPageHeader;
+use app\modules\workflow\widgets\UserAction;
+use app\base\BasePageHeader;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Page */
@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="page-view panel-body">
-			<?php echo  TPageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -29,6 +29,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class="col-md-6">
+						<p><strong>DESCRIPTION: </strong><?php echo $model->description; ?></p>
+						</div>
+						<div class="col-md-6">
     <?php
     
     echo \app\components\TDetailView::widget([
@@ -61,7 +65,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-
+</div>
 				<?php
     
     /*
@@ -71,10 +75,6 @@ $this->params['breadcrumbs'][] = (string) $model;
      * 'saveUrl' => $model->getUrl ( 'save' )
      * ] );
      */
-    ?>
-				<?php
-    
-    echo $model->description;
     ?>
 				
 				<?php

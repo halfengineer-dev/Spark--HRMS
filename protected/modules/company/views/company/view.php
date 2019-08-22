@@ -1,6 +1,8 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\base\BasePageHeader;
+use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\company\models\Company */
 
@@ -14,7 +16,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="company-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -23,6 +25,17 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class="col-md-2">
+		<?php
+    echo Html::img($model->getImageUrl(), [
+        'class' => 'img-responsive',
+        'alt' => $model,
+        'width' => '200',
+        'height' => '200'
+    ])?><br /> <br />
+    </div>
+				<div class="col-md-10">
+   			
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'company-detail-view',
         'model' => $model,
@@ -31,9 +44,9 @@ $this->params['breadcrumbs'][] = (string)$model;
             'id',
             /*'title',*/
             'legal_name',
-            'logo_file',
+           // 'logo_file',
             'address',
-            'country',
+           // 'country',
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
@@ -51,10 +64,9 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 
-<?php  ?>
 </div>
 </div>
-
+</div>	
 <div class=" panel ">
 
 
@@ -76,17 +88,17 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('AssetDevices', 'assetDevices', 'AssetDevice',$model /*,null,true*/);
+	$this->context->addPanel('AssetDevices', 'assetDevices', 'Device',$model /*,null,true*/);
 	$this->context->addPanel('Banks', 'banks', 'Bank',$model /*,null,true*/);
 	$this->context->addPanel('Branches', 'branches', 'Branch',$model /*,null,true*/);
 	$this->context->addPanel('Contacts', 'contacts', 'Contact',$model /*,null,true*/);
 	$this->context->addPanel('Entities', 'entities', 'Identity',$model /*,null,true*/);
-	$this->context->addPanel('EmployeeProfiles', 'employeeProfiles', 'EmployeeProfile',$model /*,null,true*/);
-	$this->context->addPanel('FinanceExpenses', 'financeExpenses', 'FinanceExpense',$model /*,null,true*/);
-	$this->context->addPanel('FinanceIncomes', 'financeIncomes', 'FinanceIncome',$model /*,null,true*/);
-	$this->context->addPanel('FinanceProjections', 'financeProjections', 'FinanceProjection',$model /*,null,true*/);
-	$this->context->addPanel('PmsClients', 'pmsClients', 'PmsClient',$model /*,null,true*/);
-	$this->context->addPanel('PmsProjects', 'pmsProjects', 'PmsProject',$model /*,null,true*/);
+	$this->context->addPanel('EmployeeProfiles', 'employeeProfiles', 'Profile',$model /*,null,true*/);
+	$this->context->addPanel('FinanceExpenses', 'financeExpenses', 'Expense',$model /*,null,true*/);
+	$this->context->addPanel('FinanceIncomes', 'financeIncomes', 'Income',$model /*,null,true*/);
+	$this->context->addPanel('FinanceProjections', 'financeProjections', 'Projection',$model /*,null,true*/);
+	$this->context->addPanel('PmsClients', 'pmsClients', 'Client',$model /*,null,true*/);
+	$this->context->addPanel('PmsProjects', 'pmsProjects', 'Project',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();

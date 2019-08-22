@@ -6,15 +6,18 @@
 namespace app\modules\company\controllers;
 
 use Yii;
+use Imagine\Image\ManipulatorInterface;
 use app\modules\company\models\Company;
 use app\modules\company\models\search\Company as CompanySearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
+use yii\web\UploadedFile;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use yii\imagine\Image;
 /**
  * CompanyController implements the CRUD actions for Company model.
  */
@@ -46,7 +49,9 @@ class CompanyController extends TController
 												'update',
 										        'clone', 
 												'ajax',
-												'mass'
+												'mass',
+										        'image',
+										        'move'
 										],
 										'allow' => true,
 										'roles' => [
@@ -127,9 +132,15 @@ class CompanyController extends TController
 			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 			return TActiveForm::validate ( $model );
 		}
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
+		if ($model->load($post)) {
+		    $image = UploadedFile::getInstance($model, 'logo_file');
+		    if (! empty($image)) {
+		        $image->saveAs(UPLOAD_PATH . $image->baseName . '.' . $image->extension);
+		        $model->logo_file = $image->baseName . '.' . $image->extension;
+		        if( $model->save())
+		            return $this->redirect($model->getUrl());
+		    }
+		}
         $this->updateMenuItems();
         return $this->render('add', [
                 'model' => $model,
@@ -146,15 +157,18 @@ class CompanyController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        $old_image = $model->logo_file;
  		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {
 			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 			return TActiveForm::validate ( $model );
 		}
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
+		if ($model->load($post)) {
+		    $model->logo_file = $old_image;
+		    $model->saveUploadedFile($model, 'logo_file');
+		    if( $model->save())
+		        return $this->redirect($model->getUrl());
+		}
         $this->updateMenuItems($model);
         return $this->render('update', [
                 'model' => $model,
@@ -169,9 +183,6 @@ class CompanyController extends TController
         $model = new Company();
         $model->loadDefaultValues();
         $model->state_id = Company::STATE_ACTIVE;
-        
-        
-        $model->id  = $old->id;
         
         $model->title  = $old->title;
         
@@ -198,6 +209,45 @@ class CompanyController extends TController
             'model' => $model,
         ]);
         
+    }
+    
+    public function actionImage($id, $file = null, $thumbnail = false)
+    {
+        $model = Company::findOne($id);
+        if (empty($model))
+            throw new NotFoundHttpException('The requested page does not exist.');
+            $file = UPLOAD_PATH . $model->logo_file;
+            
+            if (! is_file($file)) {
+                
+                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+                
+            }
+            if ($thumbnail) {
+                $h = is_numeric($thumbnail) ? $thumbnail : 100;
+                
+                $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->logo_file;
+                $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+                $img->save($thumb_path);
+                $file = $thumb_path;
+            }
+            return Yii::$app->response->sendFile($file);
+    }
+    
+    public function actionMove($id) {
+        $model = $this->findModel($id);
+        $model->user_id = $model->employeeProfiles;
+        $ids = [];
+        if( !empty($model->employeeProfiles)){
+            foreach( $model->employeeProfiles as $id){
+                $ids [] = $id->resume_id;
+            }
+        }
+        $model->user_id = $ids;
+        
+        return  $this->render ( 'move', [
+            'model' => $model
+        ]);
     }
     
     /**
@@ -346,6 +396,12 @@ class CompanyController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
+                      $this->menu['move-user'] = [
+                          'label' => '<span class="glyphicon glyphicon-move">Move Users</span>',
+                          'title' => Yii::t('app', 'Move Users'),
+                          'url' => $model->getUrl('move')
+                          // 'visible' => User::isAdmin ()
+                      ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
