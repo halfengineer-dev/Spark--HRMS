@@ -172,9 +172,6 @@ class IdentityController extends TController
         $model->loadDefaultValues();
         $model->state_id = Identity::STATE_ACTIVE;
         
-        
-        $model->id  = $old->id;
-        
         $model->registration_no  = $old->registration_no;
         
         $model->registration_date  = $old->registration_date;

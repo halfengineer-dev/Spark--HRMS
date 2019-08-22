@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectType */
 
@@ -14,7 +15,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="project-type-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -23,6 +24,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class="col-md-6">
+		<p> <strong>DESCRIPTION : </strong> <?php  echo $model->description;?></p>
+		</div>
+		<div class="col-md-6">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'project-type-detail-view',
         'model' => $model,
@@ -47,9 +52,8 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 </div>
-<?php  echo $model->description;?>
 </div>
-
+</div>
 <div class=" panel ">
 
 

@@ -186,9 +186,6 @@ class BankSummaryController extends TController
 
         $model = new BankSummary();
         $model->loadDefaultValues();
-        $model->state_id = BankSummary::STATE_ACTIVE;
-
-        $model->id = $old->id;
 
         $model->title = $old->title;
 
@@ -199,14 +196,10 @@ class BankSummaryController extends TController
         $model->day = $old->day;
 
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
+
         $model->state_id = $old->state_id;
 
         $model->bank_account_id = $old->bank_account_id;
-        // $model->created_on = $old->created_on
-        $model->created_on = $old->created_on;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

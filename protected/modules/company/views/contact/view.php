@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'name',
+           // 'name',
             'landline_no',
             'mobile_no',
             'email:email',

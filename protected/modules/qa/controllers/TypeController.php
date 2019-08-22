@@ -171,10 +171,6 @@ class TypeController extends TController
         
         $model = new Type();
         $model->loadDefaultValues();
-        $model->state_id = Type::STATE_ACTIVE;
-        
-        
-        $model->id  = $old->id;
         
         $model->title  = $old->title;
         

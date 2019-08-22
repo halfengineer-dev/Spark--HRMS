@@ -1,0 +1,44 @@
+<?php
+
+namespace app\modules\announcement\commands;
+
+use yii\base\Controller;
+use app\models\EmailQueue;
+use app\modules\announcement\models\Post;
+
+class PostController extends Controller
+{
+    // TODO : start here
+public function actionCheckEmails()
+{
+    $mail = EmailQueue::find()->where([
+        'in',
+        'state_id',
+        EmailQueue::STATE_PENDING
+    ])->all();
+    
+    $count = count($mail);
+    
+    if ($count >= 100) { 
+        
+        $post = Post::find()->where([
+            'state_id' => Post::STATE_PUBLISHED
+        ])->andwhere([
+            'title' => "Emails are pending"
+        ])->all();
+        
+        if (empty($post)) {
+            $announcement = new Post();
+            $announcement->title = "Emails are pending";
+            $announcement->company_id = 1;
+            $announcement->type_id = 1;
+            $announcement->state_id = Post::STATE_PUBLISHED;
+            $announcement->is_sticky = 0;
+            $announcement->end_time = date('Y-m-d', strtotime('+2 day'));
+            $announcement->content = "In your email queue " . $count . " emails are pending.";
+            $announcement->save();
+        }
+     }
+   }
+}
+?>

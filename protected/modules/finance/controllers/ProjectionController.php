@@ -162,6 +162,18 @@ class ProjectionController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Projection::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Deletes an existing Projection model.
      * If deletion is successful, the browser will be redirected to the 'index' page.

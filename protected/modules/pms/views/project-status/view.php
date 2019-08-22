@@ -1,6 +1,7 @@
 <?php
-use app\components\useraction\UserAction;
+use app\modules\workflow\widgets\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectStatus */
 
@@ -18,7 +19,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="project-status-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -44,7 +45,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id')
             ],
-            'rate',
+           // 'rate',
            /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -62,37 +63,55 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-
+</div>
+</div>
+<div class="panel">
+    <div class="panel-body">
 <div class="row">
-				<div class="col-md-6">
-					<h4>Work Done</h4>
-					<p>
-				<?php
-    echo $model->work_done;
-    ?>
-				</p>
-				</div>
-				<div class="col-md-6">
-					<h4>Work Pending</h4>
-					<p>
-				<?php
+    <div class="col-md-6">
+        <div class="panel">
+            <div class="panel-heading">
+                <h4 class="my-0">Work Done</h4>
+            </div>
+            <div class="panel-body bg-grey-clr">
+                <p>
+                        <?php
+                        echo $model->work_done;
+                        ?>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel">
+            <div class="panel-heading">
+                <h4 class="my-0">Work Pending</h4>
+            </div>
+            <div class="panel-body bg-grey-clr">
+                <p>
+                    <?php
 
-    echo $model->work_pending;
-    ?>
-				</p>
-				</div>
-			</div>
+                    echo $model->work_pending;
+                    ?>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+            
 <?php
 
 echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
+    'states' => $model->getStateOptions(),
+    'visible' => Yii::$app->user->identity->hasRole('Manager')
 ]);
 ?>
 
-		</div>
-	</div>
+		
 
 
 

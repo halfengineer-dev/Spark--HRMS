@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Projection */
 
@@ -14,7 +15,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 		<div
 			class="projection-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -37,10 +38,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('currency_id'),
 			],
-            [
+            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             [
 			'attribute' => 'company_id',
 			'format'=>'raw',

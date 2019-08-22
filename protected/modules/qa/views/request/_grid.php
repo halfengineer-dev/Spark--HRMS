@@ -1,4 +1,4 @@
-<?php
+ <?php
 
 use app\components\TGridView;
 use yii\helpers\Html;
@@ -22,6 +22,18 @@ use yii\widgets\Pjax;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions'=>['class'=>'table table-bordered'],
+        'rowOptions' => function ($model, $index, $widget, $grid){
+        if(($model->isDelayed()))
+            return [
+                'class'=>'lesshour',
+                'data-url' => $model->getUrl()
+            ];
+            else
+                return [
+                    'class'=>'normal',
+                    'data-url' => $model->getUrl()
+                ];
+        },
         'columns' => [
            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
            [ 
@@ -33,7 +45,7 @@ use yii\widgets\Pjax;
             'id',
             'title',
             /* 'description:html',*/
-            'build_path',
+            //'build_path',
             /* 'build_access:html',*/
             [
                 'attribute' => 'platform_id',
@@ -43,11 +55,11 @@ use yii\widgets\Pjax;
                 return $data->platform;
                 }
                 ],
-            [
+            /* [
 				'attribute' => 'test_plan_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('test_plan_id');  },
-				],
+				], */
 				[
 				    'attribute' => 'project_id',
 				    'format' => 'raw',
@@ -68,15 +80,23 @@ use yii\widgets\Pjax;
             /* 'check_date:datetime',*/
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
-            /* 'result:html',*/
+             [
+                'attribute' => 'result','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getResultOptions():null,
+                'value' => function ($data) { return $data->getResultBadge();  },],
             /* 'created_on:datetime',*/
             /* 'update_time:datetime',*/
-            /* 'assign_to_id',*/
-            /* [
+             [
+                 'attribute' => 'assign_to_id',
+                 'format' => 'raw',
+                 'value' => function ($data) {
+                 return $data->getRelatedDataLink('assign_to_id');
+                 }
+                 ],
+             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+				],
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],

@@ -22,7 +22,7 @@ namespace app\modules\qa\models;
 
 use app\models\User;
 use app\modules\pms\models\Task;
-use app\modules\qa\models\request;
+use app\modules\qa\models\Request;
 use Yii;
 use yii\helpers\ArrayHelper;
 

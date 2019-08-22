@@ -74,6 +74,8 @@ class ProjectController extends Controller
 
     public function actionUpdateState()
     {
+        $date = date("Y-m-d", strtotime("-3 day"));
+  
         $users = User::findActive();
         foreach ($users->each() as $user) {
             User::log("Updating user status " . $user);
@@ -81,9 +83,14 @@ class ProjectController extends Controller
                 $query = ProjectStatus::find()->where([
                     'state_id' => ProjectStatus::STATE_SUBMITTED,
                     'created_by_id' => $user->id
+                ])->andWhere([
+                    '<=',
+                    'date',
+                    $date
                 ])
                     ->orderBy('id asc')
                     ->count();
+
                 if ($query >= 2) {
                     ProjectStatus::updateAll([
                         'state_id' => ProjectStatus::STATE_REJECTED

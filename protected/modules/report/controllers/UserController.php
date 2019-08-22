@@ -1,8 +1,13 @@
 <?php
-
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\report\controllers;
 
@@ -14,6 +19,10 @@ use app\models\search\User as UserSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
+use app\models\UserStatus;
+use app\models\search\UserStatus as UserStatusModel;
+use app\components\TActiveForm;
+
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -32,7 +41,9 @@ class UserController extends TController
                 'rules' => [
                     [
                         'actions' => [
-                            'assignment'
+                            'assignment',
+                            'report',
+                            'status'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -67,19 +78,21 @@ class UserController extends TController
         ]);
 
         $countactive = $activeProvider->getCount();
+
         if (! empty($active_arr)) {
             foreach ($active_arr as $user) {
-
                 $countMyTasks = $user->countMyTasks;
                 $countMyTestRequests = $user->countMyTests;
                 if ($countMyTasks == 0 && $countMyTestRequests == 0) {
                     $count_unassigned ++;
                     $notassignProvider[] = $user;
+                }else{
+                    $count_assigned ++;
                 }
             }
         }
 
-        $count_assigned = $countactive - $count_unassigned;
+        
         $assignedProvider = array_diff($active_arr, $notassignProvider);
 
         $unAssignedDataProvider = new ArrayDataProvider([
@@ -113,11 +126,65 @@ class UserController extends TController
         return $this->render('index', [
             'active' => $activeProvider,
             'searchModel' => $searchModel,
-            'countactive' => $countactive,
             'count_unassigned' => $count_unassigned,
             'count_assigned' => $count_assigned,
             'unAssignedDataProvider' => $unAssignedDataProvider,
             'assignedDataProvider' => $assignedDataProvider
         ]);
+    }
+
+    public function actionReport($duration='yearly')
+    {
+        $searchModel = new UserSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        $year = Yii::$app->request->get('year');
+        
+        if ($duration != "yearly") {
+            $year = isset($year) ? $year . '-01' : date('Y-m-d');
+            $data = User::daily(null,null,'created_on',$year);
+            $deletedUser = User::daily(User::STATE_DELETED,null,'updated_on',$year);    
+        } else {
+            $year = isset($year) ? $year . '-01-01' : date('Y-m-d');
+            $data = User::monthly(null,null,'created_on',$year);
+            $deletedUser = User::monthly(User::STATE_DELETED,null,'updated_on',$year);
+        }
+        
+       
+        return $this->render('report', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'data' => $data,
+            'deletedUser' => $deletedUser,
+            'duration' =>$duration,
+            'year' =>$year
+        ]);
+    }
+    public function actionStatus()
+    {
+        $model = new UserStatus();
+        $searchModel = new UserStatusModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);    
+        $model->date = date('Y-m-d');
+        $get = Yii::$app->request->get();
+        if (\yii::$app->request->isAjax && $model->load($get)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if (isset($get['UserStatus']))
+            $model->setAttributes($get['UserStatus']);
+            if (isset($get['UserStatus']['date'])) {
+                return  $this->render('detail-report',[
+                    'date' => $get['UserStatus']['date'],
+                    'dataProvider' => $dataProvider,
+                    'searchModel' => $searchModel,
+                ]);
+            } else {
+               return $this->render('user-status',[
+                   'model' => $model
+               ]);
+            }
     }
 }

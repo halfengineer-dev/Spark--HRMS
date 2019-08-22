@@ -912,5 +912,105 @@ class Request extends \app\components\TActiveRecord
             $request->save();
         }
     }
+    
+    public function isDelayed()
+    {
+        $start_date = $this->start_date;
+        $end_date = $this->end_date;
+        $begin = strtotime($start_date);
+        $now = time() - (1 * 24 * 60 * 60);
+        $end = strtotime($end_date);
+        if ($now > $end && $this->state_id < self::STATE_INREVIEW)
+            return true;
+            
+            return false;
+    }
+    
+    
+    public static function getWeeklyTestRequest($start_date, $end_date, $state = null)
+    {
+        $test = self::find();
+        if ($start_date == null || $end_date == null) {
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        
+        if ($state == null) {
+            $test->andWhere([
+                '>=',
+                'DATE(`created_on`)',
+                $start_date
+            ])->andWhere([
+                '<=',
+                'DATE(`created_on`)',
+                $end_date
+            ]);
+        } elseif ($state == self::STATE_INPROGRESS) {
+            $test->andWhere([
+                '>=',
+                'DATE(`start_date`)',
+                $start_date
+            ])->andWhere([
+                '<=',
+                'DATE(`start_date`)',
+                $end_date
+            ])->andWhere([
+                'state_id' => $state
+            ]);
+        } elseif ($state == self::STATE_COMPLETED) {
+            $test->andWhere([
+                '>=',
+                'DATE(`end_date`)',
+                $start_date
+            ])->andWhere([
+                '<=',
+                'DATE(`end_date`)',
+                $end_date
+            ])->andWhere([
+                'state_id' => $state
+            ]);
+        }
+        
+        return isset($test) ? (int) $test->count() : 0;
+    }
+    
+    public static function  getTestRequestSummary($date,$state=null,$company_id = null){
+        $test = self::find()->alias("r");
+
+        if ($state == null) {
+            $test->where([
+                'r.state_id' => self::STATE_REJECTED,
+            ])->andWhere([
+                'like',
+                'r.created_on',
+                $date
+            ]);
+        } elseif ($state == self::STATE_INPROGRESS) {
+            $test->where([
+                'r.state_id' => self::STATE_INPROGRESS,
+            ])->andWhere([
+                'like',
+                'r.start_date',
+                $date
+            ]);
+        } elseif ($state == self::STATE_COMPLETED){
+            $test->where([
+                'r.state_id' => self::STATE_COMPLETED,
+            ])->andWhere([
+                'like',
+                'r.end_date',
+                $date
+            ]);
+        }
+     
+        if ($company_id != null) {
+            $test->joinWith('project as p');
+            $test->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        
+        return isset($test) ? (int) $test->count() : 0;
+    }
 }
 

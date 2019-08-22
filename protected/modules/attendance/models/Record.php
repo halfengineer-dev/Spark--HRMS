@@ -2,6 +2,12 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
 /**
@@ -30,9 +36,13 @@ use yii\helpers\ArrayHelper;
 use yii\data\ActiveDataProvider;
 use yii\helpers\VarDumper;
 use app\models\UserStatus;
+use app\modules\company\models\Company;
+use app\modules\employee\models\Profile;
+
 
 class Record extends \app\components\TActiveRecord
 {
+    public $company_id;
     
     const TYPE_AUTO = 0;
     
@@ -193,7 +203,8 @@ class Record extends \app\components\TActiveRecord
                     'total_working_hours',
                     'in_time',
                     'out_time',
-                    'created_on'
+                    'created_on',
+                    'company_id'
                 ],
                 'safe'
             ],
@@ -783,6 +794,92 @@ class Record extends \app\components\TActiveRecord
         } else {
             return "Not Sent";
         }
+    }
+    
+    
+    public function searchAttendance($company_id = 0)
+    {
+        $query = Record::find()->alias('a')
+        ->joinWith('user as u')
+        ->joinWith('createdBy as cb');
+        
+       
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        
+        $company = Company::findOne($company_id);
+        $user_ids =[];
+        
+        if ($company != null) {
+            $users = Profile::findActive()->andWhere([
+                'company_id' => $company_id
+            ]);
+            
+            if(!empty($users)){
+                foreach($users->each() as $user){
+                    $user_ids[] = $user->resume_id;
+                }
+            }
+            
+            $query->andWhere([
+                'in',
+                'a.user_id',
+                $user_ids
+            ]);      
+        }
+       
+        $query->andFilterWhere([
+            'a.type_id' => $this->type_id,
+            'a.state_id' => $this->state_id,
+            'a.total_working_hours' => $this->total_working_hours,
+            'a.is_verified' => $this->is_verified
+        ]);
+        
+        $query->andFilterWhere([
+            'like',
+            'a.id',
+            $this->id
+        ])
+        ->andFilterWhere([
+            'like',
+            'a.day',
+            $this->day
+        ])
+        ->andFilterWhere([
+            'like',
+            'a.in_time',
+            $this->in_time
+        ])
+        ->andFilterWhere([
+            'like',
+            'a.out_time',
+            $this->out_time
+        ])
+        ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ]);
+        if (is_numeric($this->user_id)) {
+            $query->andFilterWhere([
+                'u.id' => $this->user_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'u.full_name',
+                $this->user_id
+            ]);
+        }
+        
+        return $dataProvider;
     }
     
 }

@@ -15,7 +15,7 @@ use app\models\User;
 
     <?php 
 $form = TActiveForm::begin([
-					 'layout' => 'horizontal',
+					 //'layout' => 'horizontal',
 						'id'	=> 'item-form',
 						]);
 						
@@ -23,41 +23,33 @@ $form = TActiveForm::begin([
 echo $form->errorSummary($model);	
 ?>
 
+<div class="col-md-6">
+	<?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+	<div class="row">
+		<div class="col-md-6">
+			<?php echo $form->field($model, 'min_threshold')->textInput() ?>
+		</div>
+		<div class="col-md-6">
+			<?php echo $form->field($model, 'max_threshold')->textInput() ?>
+		</div>
+	</div>
+	
+	<?php echo $form->field($model, 'current_stock')->textInput()  ?>
+</div>
+<div class="col-md-6">
+	<?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>
+	
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	 <?php }?>	
+	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>	
 
 
+</div>
 
 
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'min_threshold')->textInput() ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'max_threshold')->textInput() ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-	 		
-
-
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php }?>		
-
-
-		 <?php echo $form->field($model, 'current_stock')->textInput()  ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>
-	 		
-
-
-	   <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+ <div class="form-group">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'item-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

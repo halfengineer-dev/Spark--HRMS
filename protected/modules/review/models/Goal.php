@@ -860,7 +860,7 @@ class Goal extends \app\components\TActiveRecord
         $dataProvider->query->andWhere([
             'not',
             [
-                'state_id' => $subQuery
+                'g.state_id' => $subQuery
             ]
         
         ]);

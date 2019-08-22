@@ -1,0 +1,472 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
+ */
+
+/**
+ * This is the model class for table "tbl_announcement_post".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property string $content
+ * @property integer $is_sticky
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property string $end_time
+ * @property integer $company_id
+ * @property string $created_on
+ * @property integer $created_by_id === Related data ===
+ * @property User $createdBy
+ * @property Category $type
+ * @property PostUser[] $postUsers
+ */
+namespace app\modules\announcement\models;
+
+use function Imagine\Gd\Layers\count;
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use app\modules\company\models\Company;
+use app\models\EmailQueue;
+
+class Post extends \app\components\TActiveRecord
+{
+
+    public function __toString()
+    {
+        return (string) $this->title;
+    }
+
+    public static function getTypeOptions()
+    {
+        return ArrayHelper::Map(Category::findActive()->all(), 'id', 'title');
+    }
+
+    const STATE_DRAFT = 0;
+
+    const STATE_PUBLISHED = 1;
+
+    const STATE_PUBLISHING = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_DRAFT => "Draft",
+            self::STATE_PUBLISHED => "Published",
+            self::STATE_PUBLISHING => "Publishing"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_DRAFT => "default",
+            self::STATE_PUBLISHED => "success",
+            self::STATE_PUBLISHING => "primary"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_DRAFT => "Draft",
+            self::STATE_PUBLISHED => "Published",
+            self::STATE_PUBLISHING => "Publishing"
+        ];
+    }
+
+    public static function getCompanyOptions()
+    {
+        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+    }
+
+    public function getCompany()
+    {
+        $list = self::getCompanyOptions();
+        return isset($list[$this->company_id]) ? $list[$this->company_id] : 'Not Defined';
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = self::getCurrentUser();
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%announcement_post}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'title',
+                    'content',
+                    'is_sticky',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'content'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'is_sticky',
+                    'type_id',
+                    'state_id',
+                    'company_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'end_time',
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'title'
+                ],
+                'string',
+                'max' => 256
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Category::className(),
+                'targetAttribute' => [
+                    'type_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'title',
+                    'is_sticky'
+                ],
+                'trim'
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'title' => Yii::t('app', 'Title'),
+            'content' => Yii::t('app', 'Content'),
+            'is_sticky' => Yii::t('app', 'Is Sticky'),
+            'type_id' => Yii::t('app', 'Type'),
+            'state_id' => Yii::t('app', 'State'),
+            'end_time' => Yii::t('app', 'End Time'),
+            'company_id' => Yii::t('app', 'Company'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getType()
+    {
+        return $this->hasOne(Category::className(), [
+            'id' => 'type_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPostUsers()
+    {
+        return $this->hasMany(PostUser::className(), [
+            'announcement_id' => 'id'
+        ]);
+    }
+
+    public static function getHasManyRelations()
+    {
+        $relations = [];
+
+        $relations['PostUsers'] = [
+            'postUsers',
+            'PostUser',
+            'id',
+            'announcement_id'
+        ];
+        $relations['feeds'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+        return $relations;
+    }
+
+    public static function getHasOneRelations()
+    {
+        $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['type_id'] = [
+            'type',
+            'Category',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        // PostUser::deleteRelatedAll(['announcement_id'=>$this->id]);
+        return true;
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+
+        return true;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        if ($this->state_id == self::STATE_PUBLISHING) {
+
+            $subject = $this->id . ' - ' . Html::encode($this->title);
+            if ($this->postUsers != null) {
+                foreach ($this->postUsers as $post) {
+                    $user = User::findOne([
+                        'id' => $post->user_id
+                    ]);
+
+                    if (! empty($user)) {
+                        $to_mail = $user->email;
+                        $message = \yii::$app->view->renderFile('@app/modules/announcement/template/announcementList.php', [
+                            'model' => $this,
+                            'user' => $user
+                        ]);
+                        EmailQueue::add([
+                            'to' => $to_mail,
+                            'subject' => $subject,
+                            'html' => $message
+                        ], true);
+                    }
+                }
+            }
+        }
+    }
+
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['title'] = $this->title;
+        $json['content'] = $this->content;
+        $json['is_sticky'] = $this->is_sticky;
+        $json['type_id'] = $this->type_id;
+        $json['state_id'] = $this->state_id;
+        $json['end_time'] = $this->end_time;
+        $json['company_id'] = $this->company_id;
+        $json['created_on'] = $this->created_on;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // createdBy
+            $list = $this->createdBy;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['createdBy'] = $list;
+            }
+            // type
+            $list = $this->type;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['type'] = $relationData;
+            } else {
+                $json['type'] = $list;
+            }
+            // postUsers
+            $list = $this->postUsers;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['postUsers'] = $relationData;
+            } else {
+                $json['postUsers'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public function getControllerID()
+    {
+        return '/announcement/' . parent::getControllerID();
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+
+            $model->title = $faker->text(10);
+            $model->content = $faker->text;
+            $model->is_sticky = $faker->boolean;
+            $model->type_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
+            $model->end_time = $faker->dateTime($max = 'now', $timezone = null);
+            $model->company_id = 1;
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
+            $model->content = isset($item['content']) ? $item['content'] : $faker->text;
+
+            $model->is_sticky = isset($item['is_sticky']) ? $item['is_sticky'] : $faker->boolean;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->end_time = isset($item['end_time']) ? $item['end_time'] : $faker->dateTime($max = 'now', $timezone = null);
+
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
+        }
+    }
+
+    public function isVisible()
+    {
+        $aanounc = PostUser::find()->where([
+            'state_id' => PostUser::STATE_ACTIVE,
+            'user_id' => \Yii::$app->user->identity->id
+        ])->all();
+
+        if (! empty($aanounc)) {
+
+            return true;
+        }
+
+        return false;
+    }
+}

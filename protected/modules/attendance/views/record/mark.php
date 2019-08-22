@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\components\TGridView;
 use yii\helpers\Html;
+use yii\helpers\Url;
 ?>
 
 <div class="wrapper">
@@ -21,12 +22,10 @@ use yii\helpers\Html;
 
 <?php
 $form = TActiveForm::begin([
-    // 'layout' => 'horizontal',
-    'id' => 'record-form',
+    'id' => 'mark-record-form',
     'method' => 'get'
 ]);
 ?>
-
 
 <div class="row">
 							<div class="col-sm-9">
@@ -48,26 +47,19 @@ $form = TActiveForm::begin([
         ->label(false);
 
     echo '&nbsp; &nbsp';
-
-    echo Html::button('Mark', [
-        'class' => 'btn-success btn btn-sm',
-        'id' => 'mark-btn',
-        'name' => 'submit',
-        'type' => 'submit'
-    ]);
-
+    echo  Html::submitButton(Yii::t('app', 'Mark'), ['id'=> 'mark-record-form-submit','class' => 'btn btn-success']);
     echo '&nbsp';
 
     echo Html::button('Sync', [
         'class' => 'btn-success btn btn-sm',
-        'id' => 'mark-btn',
+        'id' => 'mark-record-form-submit',
         'name' => 'sync',
         'type' => 'submit'
     ]);
     echo '&nbsp';
     echo Html::button('Mark Holiday', [
         'class' => 'btn-success btn btn-sm',
-        'id' => 'mark-btn',
+        'id' => 'mark-record-form-submit',
         'name' => 'mark_holiday ',
         'type' => 'submit'
     ]);
@@ -83,7 +75,7 @@ $form = TActiveForm::begin([
 
 echo TGridView::widget([
     'id' => 'mark-grid-view',
-    'dataProvider' => $dataProvider,
+    'dataProvider' =>  $model->searchAttendance ($model->company_id ),
     'filterModel' => $searchModel,
     'layout' => '{summary}{items}{pager}',
     'tableOptions' => [

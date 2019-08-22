@@ -33,11 +33,11 @@ class Module extends TModule
     public static function subNav()
     {
         return TController::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::hasRole('Employee'), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock',  User::hasRole('Employee')),
+            TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock',  User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock',   User::hasRole('Employee')),
             TController::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock',  User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::hasRole('Employee'))
+            TController::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isAdmin())
         ]);
     }
 

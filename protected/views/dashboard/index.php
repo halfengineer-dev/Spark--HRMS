@@ -81,7 +81,7 @@ echo TBaseDashBox::widget([
 
 	<div class="panel">
 		<div class="goal-index panel-heading">
-			<header><?php echo "Developer panel"?></header>
+			<header><?php echo "Panel"?></header>
 		</div>
 		<div class="panel-body">
 			<div class="content-section clearfix">

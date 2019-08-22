@@ -35,10 +35,11 @@ use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\helpers\ArrayHelper;
+use yii\data\ActiveDataProvider;
 
 class Expense extends \app\components\TActiveRecord
 {
-
+    public $sum;
     public function __toString()
     {
         return (string) $this->title;
@@ -179,7 +180,8 @@ class Expense extends \app\components\TActiveRecord
                 [
                     'day',
                     'due_date',
-                    'created_on'
+                    'created_on',
+                    'sum'
                 ],
                 'safe'
             ],
@@ -638,7 +640,6 @@ class Expense extends \app\components\TActiveRecord
                 $searchAttribute
             ]);
         }
-
         $count = self::getTotal($query);
 
         return $count;
@@ -646,6 +647,7 @@ class Expense extends \app\components\TActiveRecord
 
     public static function getTotalAmount($provider, $fieldName)
     {
+        
         $total = 0;
         foreach ($provider as $item) {
             $total += $item[$fieldName];
@@ -716,4 +718,146 @@ class Expense extends \app\components\TActiveRecord
         }
         return $total;
     }
+    
+    public function searchAmountYear($year)
+    {
+        $request= \Yii::$app->request->get();
+        $query = self::find();
+       
+        $query->andFilterWhere([
+            'currency_id' => $this->currency_id,
+            'check_id' => $this->check_id,
+            'type_id' => $this->type_id,
+            'state_id' => $this->state_id,
+            'company_id' => $this->company_id,
+            'created_by_id' => $this->created_by_id
+        ]);
+        
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+        ->andFilterWhere([
+            'like',
+            'title',
+            $this->title
+        ])
+        ->andFilterWhere([
+            'like',
+            'due_date',
+            $this->due_date
+        ])
+        ->andFilterWhere([
+            'like',
+            'bill_file',
+            $this->bill_file
+        ])
+        ->andFilterWhere([
+            'like',
+            'check_file',
+            $this->check_file
+        ])
+        ->andFilterWhere([
+            'like',
+            'check_no',
+            $this->check_no
+        ])
+        ->andFilterWhere([
+            'like',
+            'description',
+            $this->description
+        ])
+        ->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ]);
+        if(! empty($request)){
+            if($request['duration'] == 'monthly'){
+                $date = new \DateTime($year);
+                $query->andWhere([
+                    'DATE_FORMAT(`day`,"%Y-%m")' => $date->format('Y-m')
+                ]);
+            }else{
+                $query->andFilterWhere([
+                    'YEAR(`day`)'=> $year
+                ]);
+            }
+           
+        }
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        return $dataProvider;
+    }
+    
+    public static function getWeeklyNew($start_date, $end_date,$state = null)
+    {
+        $total = 0;
+        if($start_date == null || $end_date == null){
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        $models = self::find()->select(['SUM(amount) as sum'])->andWhere([
+            '>=',
+            'DATE(`day`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`day`)',
+            $end_date
+        ]);
+        if($state != null){
+            $models->andWhere([
+                'state_id' =>$state             
+            ]);
+        }else{
+            $models->andWhere([
+                '!=',
+                'state_id',
+                self::STATE_CANCELLED
+            ]);
+        }   
+         if ($models != null) {
+            foreach ($models->each() as $model) {
+                $total += $model->sum;
+            }
+        }
+        return round($total);
+    }
+    
+    public static function getExpensesSummary($date,$state = null)
+    {
+        $total = 0;
+        $models = self::find()->select(['SUM(amount) as sum']);
+        if($state != null){
+            $models->andWhere([
+                'state_id' => $state
+            ]);
+        }else{
+            $models->andWhere([
+                'like',
+                'day',
+                $date
+            ])->andWhere([
+                '!=',
+                'state_id',
+                self::STATE_CANCELLED
+            ]);
+        }
+        if ($models != null) {
+            foreach ($models->each() as $model) {
+                $total += $model->sum;
+            }
+        }
+        return round($total);     
+    }
+
 }

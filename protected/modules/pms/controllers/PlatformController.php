@@ -38,6 +38,7 @@ class PlatformController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -52,7 +53,6 @@ class PlatformController extends TController
 												'update',
 												//'delete',
 												'ajax',
-												'mass'
 										],
 										'allow' => true,
 										'roles' => [
@@ -185,6 +185,19 @@ class PlatformController extends TController
                 'model' => $model,
             ]);
     }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Platform::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing Platform model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

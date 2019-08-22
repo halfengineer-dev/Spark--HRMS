@@ -52,10 +52,6 @@ use yii\helpers\Url;
 									<div class="sh-pricing-content-item">
 										<i class=""></i> <span class="sh-pricing-amount">Lifetime </span> <span>updates</span>
 									</div>
-									<div class="sh-pricing-content-item">
-										<i class=""></i> <span class="sh-pricing-amount">Free</span>
-										<span>Hosting</span>
-									</div>
 									
 								</div>
 
@@ -99,7 +95,7 @@ use yii\helpers\Url;
 												<div class="sh-pricing-price">
 													<span class="sh-pricing-currency">$</span> 49  
 												</div>
-											
+											    <div class="sh-pricing-description">Per Month</div>
 											</div>
 										</div>
 									</div>
@@ -120,11 +116,7 @@ use yii\helpers\Url;
 									<div class="sh-pricing-content-item">
 										<i class=""></i> <span class="sh-pricing-amount">Lifetime </span> <span>updates</span>
 									</div>
-									<div class="sh-pricing-content-item">
-										<i class=""></i> <span class="sh-pricing-amount">Free</span>
-										<span>Hosting</span>
-									</div>
-									
+								
 								</div>
 
 								<div class="sh-pricing-bottom">
@@ -168,7 +160,7 @@ use yii\helpers\Url;
 												<div class="sh-pricing-price">
 													<span class="sh-pricing-currency">$</span> 198 
 												</div>
-											
+											    <div class="sh-pricing-description">Per Month</div>
 											</div>
 										</div>
 									</div>
@@ -188,10 +180,6 @@ use yii\helpers\Url;
 									</div>
 									<div class="sh-pricing-content-item">
 										<i class=""></i> <span class="sh-pricing-amount">Lifetime </span> <span>updates</span>
-									</div>
-									<div class="sh-pricing-content-item">
-										<i class=""></i> <span class="sh-pricing-amount">Free</span>
-										<span>Hosting</span>
 									</div>
 									
 								</div>
@@ -235,7 +223,7 @@ use yii\helpers\Url;
 												<div class="sh-pricing-price">
 													<span class="sh-pricing-currency">$</span> 9998  
 												</div>
-												
+												<div class="sh-pricing-description">Per Month</div>
 											</div>
 										</div>
 									</div>
@@ -255,10 +243,6 @@ use yii\helpers\Url;
 									</div>
 									<div class="sh-pricing-content-item">
 										<i class=""></i> <span class="sh-pricing-amount">Lifetime </span> <span>updates</span>
-									</div>
-									<div class="sh-pricing-content-item">
-										<i class=""></i> <span class="sh-pricing-amount">Free</span>
-										<span>Hosting</span>
 									</div>
 									
 								</div>

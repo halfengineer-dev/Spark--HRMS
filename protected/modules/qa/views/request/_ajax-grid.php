@@ -70,7 +70,9 @@ if (! empty($menu))
             /* 'check_date:datetime',*/
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
-            /* 'result:html',*/
+            [
+                'attribute' => 'result','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getResultOptions():null,
+                'value' => function ($data) { return $data->getResultBadge();  },],
             /* 'created_on:datetime',*/
             /* 'update_time:datetime',*/
             /* 'assign_to_id',*/

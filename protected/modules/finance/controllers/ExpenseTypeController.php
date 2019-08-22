@@ -32,6 +32,7 @@ class ExpenseTypeController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -44,9 +45,7 @@ class ExpenseTypeController extends TController
 												'add',
 												'view',
 												'update',
-												//'delete',
 												'ajax',
-												'mass'
 										],
 										'allow' => true,
 										'roles' => [
@@ -179,6 +178,19 @@ class ExpenseTypeController extends TController
                 'model' => $model,
             ]);
     }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = ExpenseType::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing ExpenseType model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

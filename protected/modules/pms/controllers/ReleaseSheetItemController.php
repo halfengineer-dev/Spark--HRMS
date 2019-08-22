@@ -42,7 +42,8 @@ class ReleaseSheetItemController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -57,7 +58,6 @@ class ReleaseSheetItemController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -250,6 +250,18 @@ class ReleaseSheetItemController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = ReleaseSheetItem::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing ReleaseSheetItem model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

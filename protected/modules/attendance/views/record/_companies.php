@@ -1,0 +1,216 @@
+<?php
+use app\components\MassAction;
+use app\components\TActiveForm;
+use app\components\TGridView;
+use app\models\User;
+use app\modules\company\models\Company;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use yii\helpers\Url;
+use yii\jui\DatePicker;
+use yii\widgets\Pjax;
+/**
+ *
+ * @var yii\web\View $this
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var app\modules\attendance\models\search\Record $searchModel
+ */
+
+?>
+<?php
+if (User::isAdmin()) {
+    echo MassAction::widget([
+        'url' => Url::toRoute([
+            'record/mass'
+        ]),
+        'grid_id' => 'record-grid-view',
+        'pjax_grid_id' => 'record-pjax-grid'
+    ]);
+}
+?>
+<div class="row">
+	<div class="col-sm-6">
+		<?php
+    $form = TActiveForm::begin([
+        'id' => 'my-submit-form',
+        'action' => [
+            'index',
+            'id' =>  $model->company_id
+        ],
+        'method' => "GET"
+    ]);
+    ?>
+            <?php
+            echo $form->field($model, 'company_id')->dropDownList(ArrayHelper::map(Company::findActive()->all(), 'id', 'title'))->label("Company") ?>
+          
+           
+            <?php TActiveForm::end(); ?>
+                      
+     </div>
+            	 <?php
+                $form = TActiveForm::begin([
+                    'id' => 'my-submit-form',
+                    'action' => [
+                        'export',
+                        'export' => 1
+                    ],
+                    'method' => "GET"
+                ]);
+                ?>
+    
+	<div class="col-sm-6">
+
+		<label>Month&nbsp;&nbsp;</label> <br>
+        <div class="row">
+            <div class="col-sm-9">
+                 <?php
+
+            echo DatePicker::widget([
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
+                'dateFormat' => 'yyyy-MM',
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m"),
+                    'minViewMode' => 'months'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
+            </div>
+            <div class="col-sm-3">
+                 <?php
+
+            echo '&nbsp; &nbsp';
+            echo Html::submitButton(Yii::t('app', 'Export'), [
+                'id' => 'my-submit-form-submit',
+                'class' => 'btn btn-success'
+            ]);
+            ?>  
+            </div>
+        </div>
+            
+    </div>
+<?php TActiveForm::end(); ?>
+        
+</div>
+<div class="state-information">
+
+	<ul class="btn-group list-inline">
+					<li> <?php echo Html::a('Attendance Sheet',Url::toRoute(['sheet','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning attendance'])?>
+					</li>
+					<li><?php echo Html::a('Export Monthly',Url::toRoute(['export','export'=>1,'id' => $model->company_id]),['class'=>'glyphicon glyphicon-file btn btn-warning export'])?>
+					</li>
+						<li><?php echo Html::a(' Mark Attendance',Url::toRoute(['mark','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning mark'])?>
+					</li>
+						<li><?php echo Html::a('Today Attendance',Url::toRoute(['today','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning today'])?>
+					</li>
+				</ul>
+	
+	
+	
+</div>
+<?php Pjax::begin(['id'=>'record-pjax-grid']); ?>
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'record-grid-view',
+        'dataProvider' =>isset ($model ) ? $model->searchAttendance ( $model->company_id ) : $dataProvider,
+        'filterModel' => $searchModel,
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
+        'columns' => [
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
+
+            'id',
+            [
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('user_id');
+                }
+            ],
+            [
+                'attribute' => 'day',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return date("Y-m-d l", strtotime($data->day));
+                }
+            ],
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
+            [
+                'attribute' => 'in_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getInTimeOptions();
+                }
+            ],
+            [
+                'attribute' => 'out_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getOutTimeOptions();
+                }
+            ],
+            [
+                'attribute' => 'total_working_hours',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getTotalTime();
+                }
+            ],
+            'is_verified:boolean',
+            [
+                'header' => '<a>User Status</a>',
+                'value' => function ($data) {
+                    return $data->getStatus();
+                }
+            ],
+            /* 'created_on:datetime', */
+            /* [
+				'attribute' => 'created_by_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
+				],*/
+
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
+<?php Pjax::end(); ?>
+<script>
+$('select').on('change', function (e) { 
+    var optionSelected = $("option:selected", this);
+    var valueSelected = this.value;
+    var newUrl = "<?php echo Url::toRoute(['record/index?id='])?>"+valueSelected;
+    window.location.href = newUrl;
+});
+</script>
+

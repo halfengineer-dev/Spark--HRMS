@@ -44,10 +44,12 @@ use Yii;
 use app\modules\favorite\models\Favorite;
 use yii\data\ActiveDataProvider;
 use app\modules\company\models\search\Company as CompanySearch;
+use app\modules\employee\models\Profile;
 
 class Company extends \app\components\TActiveRecord
 {
 
+    public $user_id;
     public function __toString()
     {
         return (string) $this->title;
@@ -157,7 +159,8 @@ class Company extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'user_id'
                 ],
                 'safe'
             ],
@@ -763,5 +766,18 @@ class Company extends \app\components\TActiveRecord
         ]);
         
         return $dataProvider;
+    }
+    
+    public function getImageUrl($thumbnail = false)
+    {
+        $params = [
+            $this->getControllerID() . '/image'
+        ];
+        $params['id'] = $this->id;
+        
+        if ($thumbnail)
+            $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 100;
+            
+            return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
 }

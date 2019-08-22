@@ -184,7 +184,6 @@ class TicketTypeController extends TController
 
         $model = new TicketType();
         $model->loadDefaultValues();
-        $model->state_id = TicketType::STATE_ACTIVE;
 
         $model->id = $old->id;
 
@@ -193,10 +192,7 @@ class TicketTypeController extends TController
         $model->description = $old->description;
 
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
         $model->state_id = $old->state_id;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

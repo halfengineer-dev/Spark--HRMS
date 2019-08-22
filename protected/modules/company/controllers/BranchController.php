@@ -172,9 +172,6 @@ class BranchController extends TController
         $model->loadDefaultValues();
         $model->state_id = Branch::STATE_ACTIVE;
         
-        
-        $model->id  = $old->id;
-        
         $model->title  = $old->title;
         
         $model->open_date  = $old->open_date;

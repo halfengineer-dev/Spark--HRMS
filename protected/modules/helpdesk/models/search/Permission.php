@@ -9,6 +9,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\modules\helpdesk\models\Permission as PermissionModel;
+use app\models\User;
 
 /**
  * Permission represents the model behind the search form about `app\modules\helpdesk\models\Permission`.
@@ -48,6 +49,12 @@ class Permission extends PermissionModel
     {
         $query = PermissionModel::find();
 
+        if(!User::isAdmin()){
+            $query->andWhere([
+                'assign_to_id'=>\Yii::$app->user->id,
+            ]);
+        }
+        
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [

@@ -107,7 +107,6 @@ class Project extends ProjectModel
                 ]
             ]
         ]);
-
         if (! ($this->load($params) /* && $this->validate() */
         )) {
             return $dataProvider;
@@ -118,12 +117,11 @@ class Project extends ProjectModel
             't.is_public' => $this->is_public,
             't.lead_id' => $this->lead_id,
             't.old_project_id' => $this->old_project_id,
-            't.state_id' => $this->state_id
+            't.state_id' => $this->state_id,
+            't.progress_id' => $this->progress_id
         ]);
 
-        $query->andWhere([
-            'progress_id' => $this->progress_id
-        ]);
+      
 
         $query->andFilterWhere([
             'like',
@@ -171,7 +169,7 @@ class Project extends ProjectModel
             't.created_on',
             $this->created_on
         ]);
-
+        
         return $dataProvider;
     }
 }

@@ -1,9 +1,15 @@
 <?php
-
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\base;
 
 use app\models\User;
@@ -20,12 +26,18 @@ use app\modules\feature\models\Type as FeatureType;
 use app\modules\inventory\models\Type as InventoryType;
 use app\modules\helpdesk\models\TicketType;
 use app\modules\helpdesk\models\Type as HelpDeskType;
+use app\modules\wiki\models\DocumentType;
+use app\modules\qa\models\Type;
+use app\modules\qa\models\TestCaseType;
+use app\modules\finance\models\Currency;
 class TDefaultData
 {
 
     public static function data()
     {
         User::log(__FUNCTION__);
+        
+        Currency::sync();
         
         UserRole::addData([
             [
@@ -67,12 +79,34 @@ class TDefaultData
                 'password' => 'admin@123'
             ]
         ]);
+        Type::addData([
+            [
+                'title' => 'Regression',
+            ],
+            [
+                'title' => 'Sanity',
+            ],
+            [
+                'title' => 'Bugs Resolved'
+            ]
+        ]);
+        TestCaseType::addData([
+            [
+                'title' => 'Functionality Test Cases',
+                'description' => 'Functionality Test Cases'
+            ],
+            [
+                'title' => 'Database Test Cases',
+                'description' => 'Database Test Cases'
+            ],
+        ]); 
         TestPlan::addData([
             [
                 'title' => 'All',
                 'description' => 'All'
             ]
         ]);
+        
         Platform::addData([
             [
                 'title' => 'Designing',
@@ -91,16 +125,12 @@ class TDefaultData
                 'description' => 'IOS'
             ],
             [
-                'title' => 'Angular/Node',
-                'description' => 'Angular/Node'
-            ],
-            [
-                'title' => 'Hyprid',
-                'description' => 'Hyprid'
-            ],
-            [
                 'title' => '.net',
                 'description' => '.net'
+            ],
+            [
+                'title' => 'Hybrid',
+                'description' => 'Hybrid'
             ],
             [
                 'title' => 'Java',
@@ -109,6 +139,10 @@ class TDefaultData
             [
                 'title' => 'Scripts/Shell/Python',
                 'description' => 'Scripts/Shell/Python'
+            ],
+            [
+                'title' => 'Angular/Node',
+                'description' => 'Angular/Node'
             ]
         ]);
         
@@ -166,7 +200,16 @@ class TDefaultData
         ]);
         TaskType::addData([
             [
-                'title' => 'Issues'
+                'title' => 'Issue'
+            ],
+            [
+                'title' => 'Functionality'
+            ],
+            [
+                'title' => 'Change Request'
+            ],
+            [
+                'title' => 'Test'
             ],
             [
                 'title' => 'Features'
@@ -192,78 +235,7 @@ class TDefaultData
                 'title' => 'Any other Problems'
             ]
         ]);
-        Head::addData([
-            [
-                'title' => 'Basic'
-            ],
-            [
-                'title' => 'HRA'
-            ],
-            [
-                'title' => 'Convenience'
-            ],
-            
-            [
-                'title' => 'Medical'
-            ],
-            [
-                'title' => 'Special Allowance'
-            ],
-            [
-                'title' => 'LTA'
-            ],
-            
-            [
-                'title' => 'Bonus'
-            ],
-            [
-                'title' => 'Gift'
-            ],
-            
-            [
-                'title' => 'Award'
-            ],
-            [
-                'title' => 'TDS( Income Tax)',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'PF Contribution',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'ESI Contribution',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'Professional Tax',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'Employer PF Contribution',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'Employer ESI Contribution',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'Training Cost',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'Loan',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'Fine',
-                'type_id' => 1
-            ],
-            [
-                'title' => 'Recovery',
-                'type_id' => 1
-            ]
-        ]);
+
         HelpDeskType::addData([
             [
                 'title' => 'HR'
@@ -310,6 +282,7 @@ class TDefaultData
                 'type_id' => 6
             ]
         ]);
+        
         InventoryType::addData([
             [
                 'title' => 'Packet'
@@ -321,8 +294,7 @@ class TDefaultData
                 'title' => 'Other'
             ]
         ]);
-      
-        
+               
         if(\Yii::$app->hasModule('feature')){
             if(class_exists(\Yii::$app->modules['feature']['class'])){
                 FeatureType::addData([

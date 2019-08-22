@@ -4,6 +4,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Team;
 use app\models\User;
 use yii\helpers\Url;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -21,7 +22,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="project-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 

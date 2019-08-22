@@ -63,18 +63,55 @@ echo DatePicker::widget([
 ?>
 </div>
 
-						<div class="col-md-6">
+						<div class="col-md-3">
         <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success' ]) ?>
     </div>
- <?php TActiveForm::end(); ?>
-</div>
-					<div class="well pull-right extended-summary" style="width: 300px">
+    					<div class="col-md-3 well pull-right extended-summary">
 <?php if (isset ( $company_id )){ ?>
 	Total Milestone Amount : <?php echo $model->getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
 	<?php } else {?>
 	Total Milestone Amount : <?php echo  $model->getNewMilestones($dates); ?> (USD) <br>
 	<?php } ?>
 	</div>
+ <?php TActiveForm::end(); ?>
+</div>
+<?php
+
+echo Highcharts::widget([
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
+
+        'title' => [
+            'text' => 'Milestone Report'
+        ],
+        'chart' => [
+            'type' => 'spline'
+        ],
+        'xAxis' => [
+            'categories' => array_values($dates)
+        ],
+        'yAxis' => [
+            'title' => [
+                'text' => 'Amount (USD)'
+            ]
+        ],
+        'series' => [
+            [
+                'name' => 'New',
+                'data' => array_values($data['new'])
+            ],
+            [
+                'name' => 'Completed',
+                'data' => array_values($data['completed'])
+            ]
+        ]
+    ]
+]);
+
+?>
+
 					<ul class="nav nav-tabs">
 						<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
 							href="<?=Url::to(['milestone', 'duration' => 'weekly'])?>">Weekly</a></li>
@@ -136,42 +173,7 @@ echo DatePicker::widget([
     ?>
 <?php Pjax::end(); ?>
 </div>
-<?php
 
-echo Highcharts::widget([
-    'options' => [
-        'credits' => array(
-            'enabled' => false
-        ),
-
-        'title' => [
-            'text' => 'Milestone Report'
-        ],
-        'chart' => [
-            'type' => 'spline'
-        ],
-        'xAxis' => [
-            'categories' => array_values($dates)
-        ],
-        'yAxis' => [
-            'title' => [
-                'text' => 'Amount (USD)'
-            ]
-        ],
-        'series' => [
-            [
-                'name' => 'New',
-                'data' => array_values($data['new'])
-            ],
-            [
-                'name' => 'Completed',
-                'data' => array_values($data['completed'])
-            ]
-        ]
-    ]
-]);
-
-?>
 	
 			</div>
 		</div>

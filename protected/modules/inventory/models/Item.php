@@ -27,11 +27,11 @@ namespace app\modules\inventory\models;
 use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
+use app\models\search\Favorite;
 use app\modules\company\models\Company;
 use Yii;
-use yii\helpers\ArrayHelper;
-use app\models\search\Favorite;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 class Item extends \app\components\TActiveRecord
 {
@@ -43,7 +43,7 @@ class Item extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-         return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
     }
 
     const STATE_INACTIVE = 0;
@@ -51,7 +51,7 @@ class Item extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
+
     const STATE_LOW = 3;
 
     public static function getStateOptions()
@@ -76,7 +76,7 @@ class Item extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "default",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger",
-            self::STATE_LOW => "warning"          
+            self::STATE_LOW => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -89,7 +89,7 @@ class Item extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
             self::STATE_DELETED => "Delete",
-            self::STATE_LOW => "Low" 
+            self::STATE_LOW => "Low"
         ];
     }
 
@@ -283,7 +283,7 @@ class Item extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Consumes'] = [
             'consumes',
             'Consume',
@@ -335,17 +335,21 @@ class Item extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Consume::deleteRelatedAll(['inventory_item_id'=>$this->id]);
-         Order::deleteRelatedAll(['inventory_item_id'=>$this->id]);
+        Consume::deleteRelatedAll([
+            'inventory_item_id' => $this->id
+        ]);
+        Order::deleteRelatedAll([
+            'inventory_item_id' => $this->id
+        ]);
         return true;
     }
 
     public function beforeSave($insert)
-    {  
-        if(isset($this->current_stock)){
-            if($this->current_stock < $this->min_threshold){
+    {
+        if (isset($this->current_stock)) {
+            if ($this->current_stock < $this->min_threshold) {
                 $this->state_id = Item::STATE_LOW;
-            }elseif ($this->current_stock >= $this->min_threshold){
+            } elseif ($this->current_stock >= $this->min_threshold) {
                 $this->state_id = Item::STATE_ACTIVE;
             }
         }
@@ -355,27 +359,28 @@ class Item extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-  
+
     public function afterSave($insert, $changedAttributes)
     {
-        if($this->state_id == Item::STATE_LOW) {
-        $sub = 'Low Inventory Report';
-        $message = \yii::$app->view->renderFile('@app/modules/inventory/template/items.php', [
-            'model' => $this
-        ]);
-        $email = User::find()->where([
-            'id' => $this->created_by_id
-        ])->one();
-        $to_mail = $email->email;
-        EmailQueue::add([
-            'to' => $to_mail,
-            'subject' => $sub,
-            'html' => $message,
-            'model' => $this
-        ], true);
-        $this->processFeed($insert, $changedAttributes);
-     }
+        if ($this->state_id == Item::STATE_LOW) {
+            $sub = 'Low Inventory Report';
+            $message = \yii::$app->view->renderFile('@app/modules/inventory/template/items.php', [
+                'model' => $this
+            ]);
+            $email = User::find()->where([
+                'id' => $this->created_by_id
+            ])->one();
+            $to_mail = $email->email;
+            EmailQueue::add([
+                'to' => $to_mail,
+                'subject' => $sub,
+                'html' => $message,
+                'model' => $this
+            ], true);
+            $this->processFeed($insert, $changedAttributes);
+        }
     }
+
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -392,7 +397,7 @@ class Item extends \app\components\TActiveRecord
         if ($with_relations) {
             // consumes
             $list = $this->consumes;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -404,7 +409,7 @@ class Item extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -416,7 +421,7 @@ class Item extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -428,7 +433,7 @@ class Item extends \app\components\TActiveRecord
             }
             // orders
             $list = $this->orders;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -465,7 +470,7 @@ class Item extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->min_threshold = $faker->text(10);
             $model->max_threshold = $faker->text(10);
@@ -476,42 +481,42 @@ class Item extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-                $model->min_threshold = isset($item['min_threshold']) ? $item['min_threshold'] : $faker->text(10);
-                $model->max_threshold = isset($item['max_threshold']) ? $item['max_threshold'] :  $faker->text(10);
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->state_id = self::STATE_ACTIVE;
-                $model->current_stock = isset($item['current_stock']) ? $item['current_stock'] :  $faker->text(10);
-                $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+            $model->min_threshold = isset($item['min_threshold']) ? $item['min_threshold'] : $faker->text(10);
+            $model->max_threshold = isset($item['max_threshold']) ? $item['max_threshold'] : $faker->text(10);
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+            $model->current_stock = isset($item['current_stock']) ? $item['current_stock'] : $faker->text(10);
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+            $model->save();
+        }
     }
+
     public static function favoriteItems()
     {
-        $model= new Item();
+        $model = new Item();
         $query = self::find();
-        
-        
+
         $subQuery = Favorite::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
             'state_id' => Favorite::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
-        
+
         $query->andWhere([
             'in',
             'id',
             $subQuery
-            
         ]);
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -521,5 +526,34 @@ class Item extends \app\components\TActiveRecord
             ]
         ]);
         return $dataProvider;
+    }
+
+    public static function getWeeklyInventory($start_date, $end_date)
+    {
+        if ($start_date == null || $end_date == null) {
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        $inventory = self::find()->where([
+            '>=',
+            'DATE(`created_on`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`created_on`)',
+            $end_date
+        ]);
+
+        return isset($inventory) ? (int) $inventory->count() : 0;
+    }
+    
+    public static function getInventorySummary($date)
+    {     
+        $inventory = self::find()->where([
+            'like',
+            'created_on',
+            $date
+        ]);       
+        return isset($inventory) ? (int) $inventory->count() : 0;
     }
 }

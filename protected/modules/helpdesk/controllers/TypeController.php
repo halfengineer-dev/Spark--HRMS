@@ -184,7 +184,6 @@ class TypeController extends TController
 
         $model = new Type();
         $model->loadDefaultValues();
-        $model->state_id = Type::STATE_ACTIVE;
 
         $model->id = $old->id;
 
@@ -195,10 +194,8 @@ class TypeController extends TController
         $model->manager_id = $old->manager_id;
 
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
+
         $model->state_id = $old->state_id;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

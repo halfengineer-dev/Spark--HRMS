@@ -35,7 +35,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'mobile_no')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'mobile_no')->textInput(['maxlength' => 255])  ?>
 	 		
 
 

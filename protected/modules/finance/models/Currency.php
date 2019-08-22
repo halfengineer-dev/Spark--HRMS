@@ -470,16 +470,16 @@ class Currency extends \app\components\TActiveRecord
     public static function sync()
     {
         $all = Currency::getActiveCurrencies();
-
-        foreach ($all as $c) {
+        /*   foreach ($all as $c) {
             $name = $c->name;
-            $url = 'http://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
+         $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
 
-            $response = file_get_contents($url);
+           $response = file_get_contents($url);
             $data = json_decode($response, true);
 
             if (isset($data['USD_' . $name])) {
-
+                print_r($data);
+                die();
                 $new_model = new CurrencyLog();
                 $new_model->currency_id = $c->id;
 
@@ -488,7 +488,7 @@ class Currency extends \app\components\TActiveRecord
 
                 $new_model->save();
             }
-        }
+        } */
     }
 
     public static function getCurrencySymbol($currencyCode, $locale = 'en_US')

@@ -48,7 +48,7 @@ echo Html::button('OK', [
              <?php TActiveForm::end(); ?>
         <a
 							href="<?php echo Url::toRoute(['download-pdf','date'=>$date])?>"
-							class="btn vd_btn btn-xs text-success vd_bg-green pull-right"> <i
+							class="btn btn-success vd_btn btn-xs text-success vd_bg-green pull-right"> <i
 							class="fa fa-download append-icon text-success"></i> PDF
 						</a>
 					</div>

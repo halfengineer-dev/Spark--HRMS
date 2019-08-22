@@ -15,7 +15,7 @@ use app\models\User;
 
     <?php 
 $form = TActiveForm::begin([
-					 'layout' => 'horizontal',
+					// 'layout' => 'horizontal',
 						'id'	=> 'company-form',
 						]);
 						
@@ -24,7 +24,7 @@ echo $form->errorSummary($model);
 ?>
 
 
-
+<div class="col-md-6">
 
 
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
@@ -35,26 +35,24 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php /*echo $form->field($model, 'logo_file')->fileInput() */ ?>
+		 <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255])  ?>
 	 		
-
-
-		 <?php /*echo $form->field($model, 'address')->textInput(['maxlength' => 255]) */ ?>
-	 		
-
+</div>
 
 		 <?php /*echo $form->field($model, 'country')->textInput(['maxlength' => 255]) */ ?>
 	 		
 
-
+<div class="col-md-6">
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+	 	
 	 		
+	     <?php echo $form->field($model, 'logo_file')->fileInput()  ?>
 
-
+</div>
 	   <div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">

@@ -1,8 +1,8 @@
 <?php
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
-use app\base\TPageHeader;
 use yii\helpers\HtmlPurifier;
+use app\base\BasePageHeader;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Notice */
@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="notice-view panel-body">
-			<?php echo  TPageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 

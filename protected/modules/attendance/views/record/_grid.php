@@ -7,6 +7,8 @@ use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
 use app\components\MassAction;
+use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
 /**
  *
  * @var yii\web\View $this
@@ -27,6 +29,11 @@ if (User::isAdmin()) {
 }
 ?>
 <div class="row">
+<div class="col-sm-6">
+        <label>Company&nbsp;&nbsp;</label>
+            <?php echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
+            ?>
+        </div>
 				 <?php
     $form = TActiveForm::begin([
         'id' => 'my-submit-form',
@@ -37,37 +44,41 @@ if (User::isAdmin()) {
         'method' => "GET"
     ]);
     ?>
-		<div class="col-sm-9">
-		<div class="d-flex">
+		<div class="col-sm-6">
+        		<div class="">
 
-			<label>Month&nbsp;&nbsp;</label>
-    <?php
+        			<label>Month&nbsp;&nbsp;</label>
+                    <br>
+            <?php
 
-    echo DatePicker::widget([
-        'name' => 'date',
-        'attribute' => 'date',
-        'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
-        'dateFormat' => 'yyyy-MM',
-        'options' => [
-            'autoclose' => true,
-            'endDate' => date("Y-m"),
-            'minViewMode' => 'months'
-        ],
-        'clientOptions' => [
-            'maxDate' => 'yyyy-MM',
-            'changeYear' => true
-        ]
-    ]);
+            echo DatePicker::widget([
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
+                'dateFormat' => 'yyyy-MM',
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m"),
+                    'minViewMode' => 'months'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
 
-    echo '&nbsp; &nbsp';
-    echo Html::submitButton(Yii::t('app', 'Export'), [
-        'id' => 'my-submit-form-submit',
-        'class' => 'btn btn-success'
-    ])?>
-</div>
+            echo '&nbsp; &nbsp';
+            echo Html::submitButton(Yii::t('app', 'Export'), [
+                'id' => 'my-submit-form-submit',
+                'class' => 'btn btn-success'
+            ]);
+            ?>   
+        </div>
+
 	</div>
 <?php TActiveForm::end(); ?>
-						</div>
+        
+</div>
 <?php Pjax::begin(['id'=>'record-pjax-grid']); ?>
     <?php
 

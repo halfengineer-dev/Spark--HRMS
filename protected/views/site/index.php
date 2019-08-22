@@ -28,7 +28,7 @@ AppAsset::register($this);
         	<ul class="slide_ul">
         		<li><i class="fa fa-check"></i>Project and Dashboard</li>
         		<li><i class="fa fa-check"></i>Wiki Documents</li>
-        		<li><i class="fa fa-check"></i>Test Management System</li>
+        		<li><i class="fa fa-check"></i>Task Management System</li>
         		<li><i class="fa fa-check"></i>Status Report</li>
         	</ul>
          
@@ -49,7 +49,7 @@ AppAsset::register($this);
         	<ul class="slide_ul">
         		<li><i class="fa fa-check"></i>Project and Dashboard</li>
         		<li><i class="fa fa-check"></i>Wiki Documents</li>
-        		<li><i class="fa fa-check"></i>Test Management System</li>
+        		<li><i class="fa fa-check"></i>Task Management System</li>
         		<li><i class="fa fa-check"></i>Status Report</li>
         	</ul>
           

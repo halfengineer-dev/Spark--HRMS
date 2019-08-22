@@ -20,7 +20,7 @@ class User extends UserModel {
 		return [ 
 				[ 
 						[ 
-								'id',
+							
 								'gender',
 								'tos',
 								'role_id',
@@ -33,6 +33,7 @@ class User extends UserModel {
 				],
 				[ 
 						[ 
+						         'id',
 								'full_name',
 								'email',
 								'password',

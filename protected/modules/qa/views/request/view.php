@@ -6,6 +6,7 @@ use app\modules\qa\models\Request;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\helpers\HtmlPurifier;
+use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
 
@@ -28,7 +29,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 
 		<div class="request-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
 
@@ -153,7 +154,8 @@ echo UserAction::widget([
 $this->context->startPanel();
 $this->context->addPanelUrl('Issues',Url::toRoute(['/pms/task/issue','id'=>$model->project_id]));
 $this->context->addPanelPage('UnderReview Tasks', $model, 'under-review');
-$this->context->addPanelUrl('Timers',Url::toRoute(['timer/index','id'=>$model->id]));
+$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */
+);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
 );
 $this->context->endPanel();

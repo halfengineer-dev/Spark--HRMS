@@ -25,16 +25,17 @@ use yii\helpers\Html;
 
 
 
-<div class="col-md-offset-3 col-md-6 ">
+<div class="col-md-9 ">
 		 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
 		 
 		  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-
 		 <?php echo $form->field($model, 'manager_id')->dropDownList($model->getManagerOptions(), ['prompt' => '']) ?>
-            <div class="row">
-            <div class="col-md-6">
+          </div>
+            <div class="col-md-3">
+            
+            <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+            
             	 <?php
             
             echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
@@ -50,8 +51,7 @@ use yii\helpers\Html;
                 ]
             ])?>
             	 	
-            </div>
-            <div class="col-md-6">
+          
             	 				 <?php
                 
                 echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
@@ -67,8 +67,8 @@ use yii\helpers\Html;
                     ]
                 ])?>
             </div>
-            </div>
-           </div>
+       
+         
 	<div class="form-group row">
 		<div
 			class="col-md-offset-3 col-md-6 bottom-admin-button btn-space-bottom text-right">

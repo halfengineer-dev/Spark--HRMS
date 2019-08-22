@@ -44,7 +44,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) 'Ticket-' . $this->id . ':' .  $this->title;
     }
 
     public static function getHelpdeskOptions()

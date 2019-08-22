@@ -443,9 +443,10 @@ class Type extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
+        $i=5;
         foreach ($data as $item) {
             $model = new self();
-
+            $model->id = $i;
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
 
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
@@ -457,6 +458,7 @@ class Type extends \app\components\TActiveRecord
             if (! $model->save()) {
                 self::log($model->getErrorsString());
             }
+            $i++;
         }
     }
 }

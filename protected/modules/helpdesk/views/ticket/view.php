@@ -124,7 +124,7 @@ echo TimerWidget::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelUrl('Timers',Url::toRoute(['timer/index','id'=>$model->id]));
+$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
 $this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();

@@ -16,8 +16,11 @@ use yii\helpers\ArrayHelper;
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
-        'id' => 'user-form'
+        //'layout' => 'horizontal',
+        'id' => 'user-form',
+         'options' => [
+        'class' => 'row'
+    ],
     ]);
     ?>
 	
@@ -35,7 +38,7 @@ use yii\helpers\ArrayHelper;
 		
 		 <?php echo $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
 
-	 	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getDepartmentOptions(), ['prompt' => ''])->label('Department') ?>	
+	 	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getDepartmentOptions())->label('Department') ?>	
  	
 		
 		 <?php //echo $form->field($model, 'password')->passwordInput(['maxlength' => 128]) ?>
@@ -210,7 +213,7 @@ use yii\helpers\ArrayHelper;
 
 	<div class="form-group">
 		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'user-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
