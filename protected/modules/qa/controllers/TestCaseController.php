@@ -1,8 +1,15 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\modules\qa\controllers;
 
 use app\components\TActiveForm;
@@ -47,19 +54,27 @@ class TestCaseController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
-                            'clone', 
-                            'ajax',
+                            'clone'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
                     ],
                     [
                         'actions' => [
-                            
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
+                    ],
+                    [
+                        'actions' => [
+
                             'view'
                         ],
                         'allow' => true,
@@ -115,7 +130,7 @@ class TestCaseController extends TController
         $model = new TestCase();
         $model->loadDefaultValues();
         $model->state_id = TestCase::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -125,7 +140,7 @@ class TestCaseController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'type_id' => TestCaseType::class
@@ -154,7 +169,7 @@ class TestCaseController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -172,38 +187,37 @@ class TestCaseController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new TestCase();
         $model->loadDefaultValues();
         $model->state_id = TestCase::STATE_ACTIVE;
-       
-        $model->title  = $old->title;
-        
-        $model->description  = $old->description;
-        
-        $model->expected_result  = $old->expected_result;
-        
-        $model->priority_id  = $old->priority_id;
-        
-        $model->type_id  = $old->type_id;
-        
-        $model->platform_id  = $old->platform_id;
-   
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->title = $old->title;
+
+        $model->description = $old->description;
+
+        $model->expected_result = $old->expected_result;
+
+        $model->priority_id = $old->priority_id;
+
+        $model->type_id = $old->type_id;
+
+        $model->platform_id = $old->platform_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing TestCase model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -214,7 +228,7 @@ class TestCaseController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -225,7 +239,7 @@ class TestCaseController extends TController
             'model' => $model
         ]);
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
@@ -271,10 +285,10 @@ class TestCaseController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = TestCase::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -284,7 +298,7 @@ class TestCaseController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -337,7 +351,7 @@ class TestCaseController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

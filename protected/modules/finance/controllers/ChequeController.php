@@ -16,15 +16,18 @@ use app\modules\finance\models\Cheque;
 use app\modules\finance\models\search\Cheque as ChequeSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
+use yii\web\UploadedFile;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
+use yii\imagine\Image;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\modules\finance\models\Expense;
 use app\modules\company\models\Company;
-use app\modules\pms\models\Invoice;
+use Imagine\Image\ManipulatorInterface;
 use Mpdf\Mpdf;
+use app\components\TPdfWriter;
 
 /**
  * ChequeController implements the CRUD actions for Cheque model.
@@ -60,7 +63,8 @@ class ChequeController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'pdf'
+                            'pdf',
+                            'image'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -150,8 +154,13 @@ class ChequeController extends TController
         }
         if ($model->load($post)) {
             $model->updateContent();
+            $image = UploadedFile::getInstance($model, 'image_file');
+            if (! empty($image)) {
+                $image->saveAs(UPLOAD_PATH . $image->baseName . '.' . $image->extension);
+                $model->image_file = $image->baseName . '.' . $image->extension;
             $model->save();
             return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -169,7 +178,7 @@ class ChequeController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        $old_image = $model->image_file;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -177,6 +186,8 @@ class ChequeController extends TController
         }
         if ($model->load($post)) {
             $model->updateContent();
+            $model->image_file = $old_image;
+            $model->saveUploadedFile($model, 'image_file');
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
@@ -235,6 +246,29 @@ class ChequeController extends TController
         ]);
     }
 
+    public function actionImage($id, $file = null, $thumbnail = false)
+    {
+        $model = Cheque::findOne($id);
+        if (empty($model))
+            throw new NotFoundHttpException('The requested page does not exist.');
+            $file = UPLOAD_PATH . $model->image_file;
+            
+            if (! is_file($file)) {
+                
+                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+                
+            }
+            if ($thumbnail) {
+                $h = is_numeric($thumbnail) ? $thumbnail : 100;
+                
+                $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
+                $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+                $img->save($thumb_path);
+                $file = $thumb_path;
+            }
+            return Yii::$app->response->sendFile($file);
+    }
+    
     /**
      * Deletes an existing Cheque model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -293,13 +327,14 @@ class ChequeController extends TController
 
     public function actionPdf($id)
     {
-        $model = $this->findModel($id, 'Cheque');
-        $mpdf = new Mpdf();
-        $mpdf->WriteHTML($this->renderPartial('_cheque', [
+        $model = $this->findModel($id);
+        $tpdf = new TPdfWriter();
+        $filename = Cheque::convertToFilename($model->issued_to) . '.pdf';
+        $tpdf->WriteHTML($this->renderPartial('_cheque', [
             'model' => $model
         ]));
 
-        $mpdf->Output('MyPDF.pdf', 'I');
+        $tpdf->Output($filename, 'I');
     }
 
     /**

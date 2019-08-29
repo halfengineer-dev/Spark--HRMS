@@ -18,7 +18,7 @@ use yii\helpers\Html;
         'id' => 'project-form'
     ]);
 
-    echo $form->errorSummary($model);
+ //   echo $form->errorSummary($model);
     ?>
 
 

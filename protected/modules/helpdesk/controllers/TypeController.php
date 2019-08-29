@@ -35,7 +35,8 @@ class TypeController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -46,11 +47,18 @@ class TypeController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
-                            'clone',
-                            'ajax',
-                            'mass'
+                            'clone'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -85,7 +93,7 @@ class TypeController extends TController
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -253,6 +261,18 @@ class TypeController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Type::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 
     /**

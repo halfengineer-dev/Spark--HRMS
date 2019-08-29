@@ -59,13 +59,6 @@ if (! empty($menu))
                 }
             ],
             [
-                'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ],
-            [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {

@@ -9,9 +9,6 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
-use app\modules\helpdesk\models\Permission;
-use app\modules\helpdesk\models\search\Permission as PermissionSearch;
-use Yii;
 
 /**
  * Default controller for the `helpdesk` module
@@ -34,9 +31,9 @@ class DefaultController extends TController
                             'add'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ]
                 ]
             ]

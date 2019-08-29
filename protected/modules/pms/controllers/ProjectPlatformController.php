@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
@@ -23,7 +23,6 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 
 /**
  * ProjectPlatformController implements the CRUD actions for ProjectPlatform model.
@@ -55,6 +54,7 @@ class ProjectPlatformController extends TController
                         'actions' => [
                             'add',
                             'update',
+                            'view',
                             'clone'
                         ],
                         'allow' => true,
@@ -65,13 +65,12 @@ class ProjectPlatformController extends TController
                     [
                         'actions' => [
                             'index',
-                            'view',
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
                     ],
                     [
                         'actions' => [
@@ -97,7 +96,7 @@ class ProjectPlatformController extends TController
     public function actionIndex($id = null)
     {
         $searchModel = new ProjectPlatformSearch();
-  
+
         $params = Yii::$app->request->queryParams;
 
         if (is_numeric($id)) {
@@ -110,9 +109,9 @@ class ProjectPlatformController extends TController
         }
 
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -316,7 +315,7 @@ class ProjectPlatformController extends TController
                 break;
             case 'index':
                 {
-                    if ( isset($model->project_id)) {
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),

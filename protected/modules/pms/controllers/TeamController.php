@@ -53,11 +53,19 @@ class TeamController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
-                            'view',
                             'update',
                             'clone',
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                        return User::hasRole('Manager');
+                        }
+                        ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
                             'ajax',
                             'project-status',
                             'user-status',
@@ -65,9 +73,9 @@ class TeamController extends TController
                             'send'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::hasRole('Employee');
+                        }
                     ],
                     [
                         'actions' => [

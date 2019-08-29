@@ -1,28 +1,28 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\User;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\search\ReleaseSheetItem as ReleaseSheetItemSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\pms\models\ReleaseSheet;
-use app\modules\pms\models\Project;
+use yii\web\NotFoundHttpException;
 
 /**
  * ReleaseSheetItemController implements the CRUD actions for ReleaseSheetItem model.
@@ -52,21 +52,29 @@ class ReleaseSheetItemController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
-                            'view',
                             'update',
-                            'clone',
-                            'ajax',
+                            'clone'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
                     ],
                     [
                         'actions' => [
-                            
+                            'index',
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
+                    ],
+                    [
+                        'actions' => [
+
                             'view'
                         ],
                         'allow' => true,
@@ -85,11 +93,11 @@ class ReleaseSheetItemController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new ReleaseSheetItemSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -98,11 +106,11 @@ class ReleaseSheetItemController extends TController
             $searchModel->project_id = $project->id;
             $params['ReleaseSheetItem']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_release', [
                 'searchModel' => $searchModel,
@@ -137,12 +145,12 @@ class ReleaseSheetItemController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id)
+    public function actionAdd($id)
     {
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
         $model->state_id = ReleaseSheetItem::STATE_RELEASED;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if ($project == null) {
@@ -150,7 +158,7 @@ class ReleaseSheetItemController extends TController
             }
             $model->project_id = $project->id;
         }
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class,
@@ -198,36 +206,35 @@ class ReleaseSheetItemController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
         $model->state_id = ReleaseSheetItem::STATE_RELEASED;
-        
-        $model->project_id  = $old->project_id;
-        
-        $model->platform_id  = $old->platform_id;
-        
-        $model->type_id  = $old->type_id;
-       
-        $model->comment  = $old->comment;
-        
-        $model->release_sheet_id  = $old->release_sheet_id;
-      
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->project_id = $old->project_id;
+
+        $model->platform_id = $old->platform_id;
+
+        $model->type_id = $old->type_id;
+
+        $model->comment = $old->comment;
+
+        $model->release_sheet_id = $old->release_sheet_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing ReleaseSheetItem model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -238,7 +245,7 @@ class ReleaseSheetItemController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -261,7 +268,7 @@ class ReleaseSheetItemController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing ReleaseSheetItem model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -295,10 +302,10 @@ class ReleaseSheetItemController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = ReleaseSheetItem::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -308,7 +315,7 @@ class ReleaseSheetItemController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -323,7 +330,7 @@ class ReleaseSheetItemController extends TController
                 break;
             case 'index':
                 {
-                    if ( isset($model->project_id)) {
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
@@ -349,14 +356,14 @@ class ReleaseSheetItemController extends TController
                 break;
             case 'update':
                 {
-//                     $this->menu['add'] = [
-//                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
-//                         'title' => Yii::t('app', 'add'),
-//                         'url' => [
-//                             'add'
-//                         ],
-//                         'visible' => User::isAdmin ()
-//                     ];
+                    // $this->menu['add'] = [
+                    // 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                    // 'title' => Yii::t('app', 'add'),
+                    // 'url' => [
+                    // 'add'
+                    // ],
+                    // 'visible' => User::isAdmin ()
+                    // ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -367,7 +374,7 @@ class ReleaseSheetItemController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

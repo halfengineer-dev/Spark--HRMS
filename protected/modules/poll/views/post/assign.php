@@ -21,8 +21,10 @@ $session = $_GET['id']?>
 
 
   </div>
-		
-<?php if (User::isManager()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-plus','id'=>"bulk_delete_session-grid"])?>
+  </div>
+  <div class="panel">
+  <div class="panel-body">
+  <?php if (User::isManager()) echo Html::a('','#',['class'=>'fa fa-plus btn-success btn','id'=>"bulk_delete_session-grid"])?>
 <?php Pjax::begin(['id'=>'session-pjax-grid']); ?>
 
 
@@ -84,7 +86,10 @@ $session = $_GET['id']?>
     ]);
     ?>
 <?php Pjax::end(); ?>
-</div>
+  </div></div>
+		
+
+
 	</div>
 </div>
 <script> 

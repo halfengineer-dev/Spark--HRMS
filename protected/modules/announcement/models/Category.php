@@ -326,4 +326,10 @@ class Category extends \app\components\TActiveRecord
             }
         }
     }
+    public static function findByTitle($title)
+    {
+        return static::findOne([
+            'title' => $title
+        ]);
+    }
 }

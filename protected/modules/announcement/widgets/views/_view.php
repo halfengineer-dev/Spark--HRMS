@@ -4,10 +4,12 @@ use yii\helpers\Url;
 ?>
 <?php if ( $model->isVisible() ){ ?>
 <li><div class="items">
+<?php if($model->type_id != 2) {?>
 	<button type="button" class="close announcement-btn" data-dismiss="alert" id="<?php echo $model->id?>"
 		aria-hidden="true">
 		<i class="fa fa-close"></i>
 	</button>
+		<?php } ?>
 		<div class="menu-text">
 		<i class="fa fa-check-circle append-icon text-success"></i>&nbsp;
 			<?php echo $model->linkify()?>

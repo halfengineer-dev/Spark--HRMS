@@ -40,6 +40,7 @@ class PostUserController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -47,14 +48,21 @@ class PostUserController extends TController
                                         }
 								],
 								[
+								    'actions' => [
+								        'index',
+								        'add',
+								        'update',
+								        'clone',
+								        'view',
+								    ],
+								    'allow' => true,
+								    'matchCallback' => function () {
+								    return User::isManager();
+								    }
+								],
+								[
 										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												'clone',
-												'ajax',
-												'mass'
+										    'ajax'
 										],
 										'allow' => true,
 										'roles' => [
@@ -250,6 +258,18 @@ class PostUserController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = PostUser::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the PostUser model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

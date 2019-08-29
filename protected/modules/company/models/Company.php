@@ -34,31 +34,31 @@ namespace app\modules\company\models;
 
 use app\models\User;
 use app\modules\asset\models\Device as AssetDevice;
+use app\modules\company\models\search\Company as CompanySearch;
 use app\modules\employee\models\Profile as EmployeeProfile;
+use app\modules\favorite\models\Favorite;
 use app\modules\finance\models\Expense as FinanceExpense;
 use app\modules\finance\models\Income as FinanceIncome;
 use app\modules\finance\models\Projection as FinanceProjection;
 use app\modules\pms\models\Client as PmsClient;
 use app\modules\pms\models\Project as PmsProject;
 use Yii;
-use app\modules\favorite\models\Favorite;
-use yii\data\ActiveDataProvider;
-use app\modules\company\models\search\Company as CompanySearch;
-use app\modules\employee\models\Profile;
+
 
 class Company extends \app\components\TActiveRecord
 {
 
     public $user_id;
+
     public function __toString()
     {
         return (string) $this->title;
     }
-    
+
     const STATE_INACTIVE = 0;
-    
+
     const STATE_ACTIVE = 1;
-    
+
     const STATE_DELETED = 2;
 
     public static function getStateOptions()
@@ -201,12 +201,13 @@ class Company extends \app\components\TActiveRecord
                     'legal_name'
                 ],
                 'trim'
-            ],
+            ],           
             [
-                [
-                    'legal_name'
-                ],
-                'app\components\TNameValidator'
+                
+                'legal_name',
+                'match',
+                'pattern' => "/^(?:[\d,\/().]*[a-zA-Z][a-zA-Z\d,\/()\s&_.]*)?$/",
+                'message' => 'Company name is invalid'
             ],
             [
                 [
@@ -745,39 +746,38 @@ class Company extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function favoriteCompany()
     {
-        $model= new Company();
+        $model = new Company();
         $searchModel = new CompanySearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
-        
+
         $subQuery = Favorite::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
             'state_id' => Favorite::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
-        
+
         $dataProvider->query->andWhere([
             'in',
             'id',
             $subQuery
-            
         ]);
-        
+
         return $dataProvider;
     }
-    
+
     public function getImageUrl($thumbnail = false)
     {
         $params = [
             $this->getControllerID() . '/image'
         ];
         $params['id'] = $this->id;
-        
+
         if ($thumbnail)
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 100;
-            
-            return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
 }

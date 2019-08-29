@@ -21,6 +21,7 @@ namespace app\models;
 use app\modules\training\models\Session as TrainingSession;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\modules\employee\models\Profile;
 
 class Department extends \app\components\TActiveRecord
 {
@@ -218,6 +219,13 @@ class Department extends \app\components\TActiveRecord
     {
         return $this->hasMany(TrainingSession::className(), [
             'department_id' => 'id'
+        ]);
+    }
+    
+    public function getUsers()
+    {
+        return $this->hasMany(User::className(), [
+            'type_id' => 'id'
         ]);
     }
 

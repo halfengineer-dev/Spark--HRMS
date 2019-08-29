@@ -69,6 +69,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
+    $this->context->addPanel('Users', 'users', 'User',$model);
 	$this->context->addPanel('TrainingSessions', 'trainingSessions', 'Session',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 

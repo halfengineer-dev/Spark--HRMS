@@ -7,11 +7,14 @@
 namespace app\commands;
 
 use app\components\Settings;
+use app\models\User;
 use app\modules\backup\helpers\MysqlBackup;
 use app\modules\massemailer\models\EmailQueue;
 use Yii;
 use yii\console\Controller;
 use app\modules\pms\models\Task;
+use app\modules\employee\models\Profile;
+use app\modules\announcement\models\Post;
 
 class TimerController extends Controller
 {
@@ -58,6 +61,37 @@ class TimerController extends Controller
             $sqlFile = $sql->endBackup();
             $this->log(__FUNCTION__ . ":Finished : " . $sqlFile);
             return $sqlFile;
+        }
+    }
+    
+    public function actionBirthdayPost() {
+        
+        $today_bday = [];
+        $date = date('Y-m-d');
+        $cur_mnth_date = date('m-d');
+        
+        $users = User::findAll(['state_id' => User::STATE_ACTIVE]);
+     
+        foreach ($users as $user) {
+      
+            if(isset($user->profile)){
+                if($user->profile->state_id == Profile::STATE_ACTIVE){
+                    
+                    $birth_date = $user->profile->date_of_birth;
+                    $bday = date('m-d',strtotime($birth_date));
+                    
+                    if($bday == $cur_mnth_date) {
+                        $today_bday[] = $user->profile;
+                    }
+                }
+            }
+           
+        }
+       
+        if(!empty($today_bday)){
+            $title   = "Happy Birthday ".implode(',',$today_bday).' !';
+            $content = "Today is the Birthday of ".implode(',',$today_bday);
+            Post::addAnnouncement($title, $content);
         }
     }
 }

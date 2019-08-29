@@ -1,8 +1,15 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
+
 namespace app\modules\poll\controllers;
 
 use app\components\TActiveForm;
@@ -35,7 +42,8 @@ class PollUserController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -45,17 +53,15 @@ class PollUserController extends TController
                     [
                         'actions' => [
                             'index',
-                            //'add',
                             'view',
-                            //'update',
                             'clone',
                             'ajax',
-                            'mass'
+                  
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::hasRole("Manager");
+                        }
                     ],
                     [
                         'actions' => [

@@ -1,15 +1,25 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\poll\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
+use app\modules\announcement\models\Category;
+use app\modules\announcement\models\Post as Announcement;
+use app\modules\announcement\models\PostUser;
 use app\modules\poll\models\PollUser;
 use app\modules\poll\models\Post;
+use app\modules\poll\models\Response;
 use app\modules\poll\models\Type;
 use app\modules\poll\models\search\Post as PostSearch;
 use Yii;
@@ -38,9 +48,7 @@ class PostController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'assign',
-                            'clone',
-                            'export'
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -53,18 +61,29 @@ class PostController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
                             'ajax',
-                            'mass'
+                            'assign',
+                            'clone',
+                            'export',
+
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole("Manager");
+                        }
                     ],
                     [
                         'actions' => [
-                            
+                            'response'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole("Employee");
+                        }
+                    ],
+                    [
+                        'actions' => [
+
                             'view'
                         ],
                         'allow' => true,
@@ -120,7 +139,7 @@ class PostController extends TController
         $model = new Post();
         $model->loadDefaultValues();
         $model->state_id = Post::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -130,7 +149,7 @@ class PostController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'type_id' => Type::class
@@ -141,7 +160,7 @@ class PostController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl('view',$model->id));
+            return $this->redirect($model->getUrl('view', $model->id));
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -153,7 +172,7 @@ class PostController extends TController
     {
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $subQuery = PollUser::find()->select('user_id')->where([
             'poll_id' => $id
         ]);
@@ -163,11 +182,11 @@ class PostController extends TController
                 'id' => $subQuery
             ]
         ]);
-        
+
         $model = new PollUser();
         $model->loadDefaultValues();
         $model->state_id = PollUser::STATE_ACTIVE;
-        
+
         if (is_numeric($id)) {
             $poll = Post::findOne($id);
             if ($poll == null) {
@@ -175,33 +194,63 @@ class PostController extends TController
             }
             $model->poll_id = $id;
         }
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'question_id' => Post::class,
             'user_id' => User::class
-        
         ]);
-        
+
         $post = \yii::$app->request->post();
-        
+
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        $model = new Post();
+        $announcemnt = new Announcement();
+        $announcemnt->loadDefaultValues();
+        $announcemnt->checkRelatedData([
+            'created_by_id' => User::class,
+            'type_id' => Category::class
+        ]);
+        $postUser = new PostUser();
+        $announcementCategory = Category::findByTitle('Critical');
         if (isset($post['Session']) && isset($post['Session']['ids'])) {
             $sessionIds = ($post['Session']['ids']);
             if (! empty($sessionIds)) {
+                if (! empty($announcementCategory)) {
+                    $announcemnt->title = $poll->question;
+                    $announcemnt->content = "<a href='" . $poll->getUrl('response') . "'>" . $poll->getUrl('response') . "</a>";
+                    $announcemnt->state_id = Announcement::STATE_DRAFT;
+                    $announcemnt->type_id = $announcementCategory->id;
+                    $announcemnt->is_sticky = 1;
+                    $announcemnt->save();
+                }
+
                 foreach ($sessionIds as $sessionId) {
+                    $user = User::findOne([
+                        'id' => $sessionId,
+                        'state_id' => User::STATE_ACTIVE
+                    ]);
                     $new = new PollUser();
                     $new->loadDefaultValues();
+                    $postUser = new PostUser();
+                    $postUser->loadDefaultValues();
                     $new->state_id = PollUser::STATE_ACTIVE;
                     $new->poll_id = $id;
                     $new->user_id = $sessionId;
-                    
                     if (! $new->save()) {
                         print_r($new->getErrors());
+                    }
+                    if (! empty($announcementCategory && $user != null)) {
+                        $postUser->user_id = $sessionId;
+                        $postUser->announcement_id = $announcemnt->id;
+                        $postUser->state_id = PostUser::STATE_ACTIVE;
+                        $postUser->department_id = $user->type_id;
+                        if (! $postUser->save()) {
+                            print_r($new->getErrors());
+                            die();
+                        }
                     }
                 }
                 return $this->redirect([
@@ -227,7 +276,7 @@ class PostController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -267,11 +316,11 @@ class PostController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Post();
         $model->loadDefaultValues();
         $model->state_id = Post::STATE_ACTIVE;
-        
+
         // $model->id = $old->id;
         $model->question = $old->question;
         $model->option_1 = $old->option_1;
@@ -304,7 +353,7 @@ class PostController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -337,7 +386,7 @@ class PostController extends TController
             'index'
         ]);
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
@@ -361,10 +410,10 @@ class PostController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Post::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -374,7 +423,7 @@ class PostController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -410,6 +459,8 @@ class PostController extends TController
                     ];
                 }
                 break;
+            case 'response':
+                break;
             case 'update':
                 {
                     $this->menu['add'] = [
@@ -442,7 +493,7 @@ class PostController extends TController
                     ];
                 }
                 break;
- 
+
             case 'clone':
                 {
                     $this->menu['manage'] = [
@@ -458,14 +509,13 @@ class PostController extends TController
             default:
             case 'view':
                 {
-                    
+
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ]
-                    
                     ];
                     if ($model != null) {
                         $this->menu['export'] = array(
@@ -478,29 +528,68 @@ class PostController extends TController
                             )
                         );
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-file"">Clone</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
                                 'id' => $model->id
                             ]
-                        
                         );
-                        
+
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
-                        
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete')
-                        
                         ];
                     }
                 }
         }
+    }
+
+    public function actionResponse($id)
+    {
+        $response = Response::findOne([
+            'question_id' => $id,
+            'created_by_id' => \Yii::$app->user->id
+        ]);
+
+        if ($response != null) {
+            $model = $response;
+        } else {
+            $model = new Response();
+            $model->state_id = Response::STATE_ACTIVE;
+        }
+
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'question_id' => Post::class
+        ]);
+        $poll = $this->findModel($id);
+        $model->question_id = $id;
+        $post = \yii::$app->request->post();
+
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+
+        if ($model->load($post)) {
+            $model->answer = $post['Response']['answer'];
+            if ($model->save()) {
+                Yii::$app->session->setFlash('success', 'Your answer is saved successfully.Thank you !');
+                return $this->redirect(Yii::$app->request->referrer);
+            }
+        }
+
+        $this->updateMenuItems($model);
+        return $this->render('/response/add', [
+            'model' => $model,
+            'question' => $poll
+        ]);
     }
 }

@@ -469,4 +469,16 @@ class Post extends \app\components\TActiveRecord
 
         return false;
     }
+    
+    public static function addAnnouncement($title, $content)
+    {
+        $model = new Post();
+        $model->title = $title;
+        $model->content = $content;
+        $model->is_sticky = 1;
+        $model->type_id = 2;
+        $model->state_id = self::STATE_PUBLISHED;
+        $model->end_time = date('Y-m-d 23:55:00');
+        $model->save();
+    }
 }

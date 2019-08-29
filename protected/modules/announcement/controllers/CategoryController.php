@@ -55,9 +55,9 @@ class CategoryController extends TController
 												'mass'
 										],
 										'allow' => true,
-										'roles' => [
-												'@'
-										]
+								    'matchCallback' => function () {
+								    return User::isManager();
+								    }
 								],
 								[
 										'actions' => [
@@ -239,6 +239,18 @@ class CategoryController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Category::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the Category model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

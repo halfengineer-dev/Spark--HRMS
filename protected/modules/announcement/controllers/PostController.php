@@ -40,6 +40,7 @@ class PostController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -47,14 +48,21 @@ class PostController extends TController
                                         }
 								],
 								[
+								    'actions' => [
+								        'index',
+								        'add',
+								        'update',
+								        'clone',
+								    ],
+								    'allow' => true,
+								    'matchCallback' => function () {
+								    return User::isManager();
+								    }
+								],
+								[
 										'actions' => [
-												'index',
-												'add',
 												'view',
-												'update',
-												'clone',
 												'ajax',
-												'mass',
 										        'close'
 										],
 										'allow' => true,
@@ -334,6 +342,18 @@ class PostController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Post::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the Post model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

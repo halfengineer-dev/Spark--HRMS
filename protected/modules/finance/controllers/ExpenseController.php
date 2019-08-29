@@ -52,11 +52,12 @@ class ExpenseController extends TController
                             'view',
                             'update',
                             'ajax',
+                            'clone',
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [
@@ -204,6 +205,54 @@ class ExpenseController extends TController
             $response['status'] = 'OK';
         }
         return $response;
+    }
+    
+    
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Expense();
+        $model->loadDefaultValues();
+        $model->state_id = Expense::STATE_UNPAID;
+        
+        $model->title  = $old->title;
+        
+        $model->currency_id  = $old->currency_id;
+        
+        $model->amount  = $old->amount;
+        
+        $model->day  = $old->day;
+        
+        $model->due_date  = $old->due_date;
+        
+        $model->check_id  = $old->check_id;
+        
+        $model->bill_file  = $old->bill_file;
+        
+        $model->check_file  = $old->check_file;
+        
+        $model->check_no  = $old->check_no;
+        
+        $model->type_id  = $old->type_id;
+
+        $model->description  = $old->description;
+        
+        $model->company_id  = $old->company_id;
+     
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
     }
     
     /**

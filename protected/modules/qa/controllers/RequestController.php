@@ -38,7 +38,7 @@ class RequestController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -47,23 +47,30 @@ class RequestController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
-                            'add',
-                            'view',
-                            'update',
-                            'clone', 
-                            'ajax',
+                            'clone',
                             'update-result',
                             'reassign'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
                     ],
                     [
                         'actions' => [
-
+                            'index',
+                            'add',
+                            'update',
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
+                    ],
+                    [
+                        'actions' => [
                             'view'
                         ],
                         'allow' => true,
@@ -82,11 +89,11 @@ class RequestController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new RequestSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -95,10 +102,10 @@ class RequestController extends TController
             $searchModel->project_id = $project->id;
             $params['Request']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -111,33 +118,30 @@ class RequestController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
 
-     public function actionUpdateResult($id , $result=null) {
+    public function actionUpdateResult($id, $result = null)
+    {
+        $model = $this->findModel($id);
 
-         $model = $this->findModel($id);
-        
-         $old_result = is_numeric ( $model->result ) ? $model->getResult() : null;
-      
-         $model->result = $result;
-         $model->state_id = Request::STATE_COMPLETED;
+        $old_result = is_numeric($model->result) ? $model->getResult() : null;
 
-         if ($model->save( array (
-             'result',
-             'state_id'
-         ) )) {
-             if ($old_result == null) {
-                 $msg = 'Result Updated : To ' . $model->result;
-             } else {
-                 $msg = 'Result Updated : From ' . $old_result . ' to ' . $model->result;
-             }
-            
-            
-         }
-        
-        return $this->redirect ($model->getUrl());
-    } 
-    
+        $model->result = $result;
+        $model->state_id = Request::STATE_COMPLETED;
+
+        if ($model->save(array(
+            'result',
+            'state_id'
+        ))) {
+            if ($old_result == null) {
+                $msg = 'Result Updated : To ' . $model->result;
+            } else {
+                $msg = 'Result Updated : From ' . $old_result . ' to ' . $model->result;
+            }
+        }
+
+        return $this->redirect($model->getUrl());
+    }
+
     /**
      * Displays a single Request model.
      *
@@ -159,7 +163,7 @@ class RequestController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id = null)
+    public function actionAdd($id = null)
     {
         $model = new Request();
         $model->loadDefaultValues();
@@ -176,24 +180,23 @@ class RequestController extends TController
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             $model->project_id = $project->id;
-             if ($test = $model->checkRequest ( $id )) {  
-                 $model->addError ( 'project_id', "Test request on this project already exist." );
-            } 
-        }
-        $tasks = $model->getUnderReviewTasks ( true );
-        if ($tasks != null) {
-            foreach ( $tasks as $task ) {
-                $model->description .=  $task->linkify ();
+            if ($test = $model->checkRequest($id)) {
+                $model->addError('project_id', "Test request on this project already exist.");
             }
         }
-      
+        $tasks = $model->getUnderReviewTasks(true);
+        if ($tasks != null) {
+            foreach ($tasks as $task) {
+                $model->description .= $task->linkify();
+            }
+        }
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'test_plan_id' => TestPlan::class,
             'type_id' => Type::class
         ]);
-        
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -202,7 +205,7 @@ class RequestController extends TController
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
-       
+
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
@@ -237,59 +240,57 @@ class RequestController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Request();
         $model->loadDefaultValues();
         $model->state_id = Request::STATE_ASSIGNED;
- 
-        $model->title  = $old->title;
-        
-        $model->description  = $old->description;
-        
-        $model->build_path  = $old->build_path;
-        
-        $model->build_access  = $old->build_access;
-        
-        $model->platform_id  = $old->platform_id;
-        
-        $model->test_plan_id  = $old->test_plan_id;
-        
-        $model->project_id  = $old->project_id;
-        
-        $model->type_id  = $old->type_id;
-  
-        $model->priority_id  = $old->priority_id;
-        
-        $model->progress_id  = $old->progress_id;
-        
-        $model->check_date  = $old->check_date;
-        
-        $model->start_date  = $old->start_date;
-        
-        $model->end_date  = $old->end_date;
-        
-        $model->result  = $old->result;
 
-        $model->update_time  = $old->update_time;
-        
-        $model->assign_to_id  = $old->assign_to_id;
-     
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+        $model->title = $old->title;
+
+        $model->description = $old->description;
+
+        $model->build_path = $old->build_path;
+
+        $model->build_access = $old->build_access;
+
+        $model->platform_id = $old->platform_id;
+
+        $model->test_plan_id = $old->test_plan_id;
+
+        $model->project_id = $old->project_id;
+
+        $model->type_id = $old->type_id;
+
+        $model->priority_id = $old->priority_id;
+
+        $model->progress_id = $old->progress_id;
+
+        $model->check_date = $old->check_date;
+
+        $model->start_date = $old->start_date;
+
+        $model->end_date = $old->end_date;
+
+        $model->result = $old->result;
+
+        $model->update_time = $old->update_time;
+
+        $model->assign_to_id = $old->assign_to_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing Request model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -311,7 +312,7 @@ class RequestController extends TController
             'model' => $model
         ]);
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
@@ -324,11 +325,10 @@ class RequestController extends TController
         return $response;
     }
 
-
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -342,6 +342,7 @@ class RequestController extends TController
             'model' => $model
         ]);
     }
+
     /**
      * Truncate an existing Request model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -404,16 +405,16 @@ class RequestController extends TController
             case 'index':
                 {
                     if (isset($model->project_id)) {
-                     $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add',
-                            'id' => $model->project_id
-                        ],
-                       //  'visible' => User::isAdmin ()
-                    ]; 
-                 }
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

@@ -37,7 +37,8 @@ class PermissionController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -53,7 +54,6 @@ class PermissionController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -265,6 +265,18 @@ class PermissionController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Permission::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 
     /**

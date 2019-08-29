@@ -507,4 +507,17 @@ class Cheque extends \app\components\TActiveRecord
         $params['title'] = (string) $this;
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
+    
+    public function getImageUrl($thumbnail = false)
+    {
+        $params = [
+            "finance/". $this->getControllerID() . '/image'
+        ];
+        $params['id'] = $this->id;
+        
+        if ($thumbnail)
+            $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 100;
+            
+            return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+    }
 }

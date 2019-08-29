@@ -3,6 +3,7 @@
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\jui\ProgressBar;
 
 use app\models\User;
 
@@ -76,7 +77,6 @@ use yii\widgets\Pjax;
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
             /* 'priority_id',*/
-            /* 'progress_id',*/
             /* 'check_date:datetime',*/
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
@@ -97,7 +97,17 @@ use yii\widgets\Pjax;
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],
-
+				[
+				    'attribute' => 'progress_id',
+				    'format' => 'raw',
+				    'value' => function ($model) {
+				    return ProgressBar::widget([
+				        'clientOptions' => [
+				            'value' => $model->progress_id
+				        ]
+				    ]);
+				    }
+				    ],
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],
     ]); ?>

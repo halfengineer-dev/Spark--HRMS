@@ -22,8 +22,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 	</div>
 
 	<div class="content-section clearfix panel">
-
-		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
+	 <div class="panel-body">
+	<?php if( isset($question) && $question->closed() ){?>
+ 				
+ 					<div class="alert alert-success">
+						<div class="flash-success">
+							<?php echo Yii::t('app','Sorry, poll is closed. You cannot change your answer now.')?>
+						</div>
+					</div>
+				
+ 				<?php }?>
+				
+				</div>
+		<?= $this->render ( '_form', [ 'model' => $model,'question' => $question ] )?></div>
 </div>
 
 

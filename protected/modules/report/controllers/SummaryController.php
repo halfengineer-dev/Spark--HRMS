@@ -25,6 +25,9 @@ use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use app\modules\qa\models\Request;
 use Yii;
+use app\modules\pms\models\Milestone;
+use app\modules\finance\models\Projection;
+use yii\data\ArrayDataProvider;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -47,7 +50,8 @@ class SummaryController extends TController
                             'weekly',
                             'monthly',
                             'yearly',
-                            'daily'
+                            'daily',
+                            'balance-sheet'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -383,6 +387,69 @@ class SummaryController extends TController
             'items' => $dataArray,
             'year' => $year,
             'date' =>$date
+        ]);
+    }
+    
+    public function actionBalanceSheet()
+    {
+        $total_array = [];
+        $total_expense = 0;
+        $total_gross = 0;
+        $total_income = 0;
+        $total_project_amount = 0;
+        $asc_months = Project::getLast12Months();
+        $dataArray = [];
+        $columns = [];
+        $new_project=[];
+        $gross_income =[];
+        $income =[];
+        $expense = [];
+        $projected_projects =[];
+        $projected_income =[];
+        $projected_expenses = [];
+        foreach ($asc_months as $key) {        
+            $columns['time'] = $key;
+            $columns['expense'] = Expense::getExpensesSummary($key);
+            $columns['gross_income'] = Invoice::getInvoiceSummary($key,Invoice::STATE_PAID);
+            $columns['income'] = $columns['gross_income'] * 0.9;
+            $columns['new_project'] = Milestone::getNewMilestones($key);       
+            $columns['projected_projects'] = Projection::getProjectionAmount($key, "project");
+            $columns['projected_income'] = Projection::getProjectionAmount($key, "income");
+            $columns['projected_expenses'] = Projection::getProjectionAmount($key, "expense");   
+            
+            $dataArray[] = $columns;
+            
+            $new_project[$key]= $columns['new_project'];
+            $gross_income[$key] = $columns['gross_income'];
+            $income[$key] = $columns['income'];
+            $expense[$key] = $columns['expense'];
+            $projected_projects[$key] = $columns['projected_projects'];
+            $projected_income[$key] = $columns['projected_income'];
+            $projected_expenses[$key] = $columns['projected_expenses'];
+            
+            $total_expense += $columns['expense'];
+            $total_gross += $columns['gross_income'];
+            $total_income += $columns['income'];
+            $total_project_amount += $columns['new_project'];
+        }
+        $dataProvider =   new ArrayDataProvider([
+            'allModels' => $dataArray
+        ]);
+        $total_array['expense'] = $total_expense;
+        $total_array['gross'] = $total_gross;
+        $total_array['income'] = $total_income;
+        $total_array['project'] = $total_project_amount;
+ 
+        return $this->render('balance-sheet', [
+            'items' => $dataProvider,
+            'new_project' => $new_project,
+            'gross_income' => $gross_income,
+            'income' =>$income,
+            'expense' => $expense,
+            'projected_projects' =>$projected_projects,
+            'projected_income' =>$projected_income,
+            'projected_expenses' => $projected_expenses,          
+           'total' => $total_array
         ]);
     }
 }

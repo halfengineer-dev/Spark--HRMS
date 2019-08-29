@@ -20,7 +20,7 @@ use yii\helpers\Html;
         'id' => 'task-form'
     ]);
 
-    echo $form->errorSummary($model);
+    //echo $form->errorSummary($model);
     ?>
 
 

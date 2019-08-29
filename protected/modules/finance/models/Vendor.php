@@ -195,12 +195,6 @@ class Vendor extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'full_name'
-                ],
-                'app\components\TNameValidator'
-            ],
-            [
-                [
                     'email'
                 ],
                 'email'

@@ -51,18 +51,26 @@ class TimerController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
-                            'view',
-                            'update',
-                            'start',
-                            'stop',
-                            'ajax',
+                            'update'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
+                            'start',
+                            'stop',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
                     ],
                     [
                         'actions' => [
@@ -158,14 +166,13 @@ class TimerController extends TController
      * @param integer $id
      * @return mixed
      */
-    
     public function actionUpdate($id)
     {
         $timer = Timer::find()->where([
             'task_id' => $id,
             'state_id' => Timer::STATE_START
-            ])->one();
-            
+        ])->one();
+
         if ($timer != null) {
             $timer->stopped_on = date('Y-m-d H:i:s');
             $timer->save();
@@ -205,7 +212,7 @@ class TimerController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Timer model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -239,16 +246,16 @@ class TimerController extends TController
             if (! $model->isAllowed())
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-        
+
         Timer::start($model);
         $timer = Timer::getCurrentTimer();
-        $response['html'] = '<div class="left-data">'.$timer->task->linkify().'</div>
+        $response['html'] = '<div class="left-data">' . $timer->task->linkify() . '</div>
 									 	
 									 	<input type="hidden" id="model-id"
 										value="' . $timer->task_id . '"><a
 										class="search-submit" id="stop-btn"> <i
 											class="fa fa-stop"></i>
-									</a>' ;
+									</a>';
         $response['status'] = 'OK';
         return $response;
     }
@@ -267,9 +274,9 @@ class TimerController extends TController
         }
 
         Timer::stop($model);
-        $response['html'] = '<div class="left-data  text-center"><a href="" class="font12">Timer not Running</a></div>'	;
+        $response['html'] = '<div class="left-data  text-center"><a href="" class="font12">Timer not Running</a></div>';
         $response['status'] = 'OK';
-        
+
         return $response;
     }
 

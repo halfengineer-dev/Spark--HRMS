@@ -56,16 +56,23 @@ class MilestoneController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
                             'clone',
-                            'ajax',
-                 
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::hasRole('Manager');
+                        }
+                        ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax',
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                        return User::hasRole('Employee');
+                        }
                     ],
                     [
                         'actions' => [

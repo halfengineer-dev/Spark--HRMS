@@ -283,7 +283,7 @@ AppAsset::register($this);
 							<ul id="footer-list">
 								<li><a href="mailto:info@jiwebtech.com"> <i
 										class="fa fa-map-marker"></i> jiWeb Technologies Pvt. Ltd.
-										C-127,Phase 8, Industrial Area, Sector 72 Mohali,Punjab
+										C-127, 2nd Floor, Phase 8, Industrial Area, Sector 72 Mohali, Punjab
 								</a></li>
 								<li><a href="tel:+91-9569227788"> <i class="fa fa-phone"></i>
 										+91-9569227788

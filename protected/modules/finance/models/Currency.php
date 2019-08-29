@@ -439,18 +439,20 @@ class Currency extends \app\components\TActiveRecord
 
     public static function getByType($type)
     {
+       
         if (is_numeric($type)) {
             $modelold = self::find()->where([
                 'id' => $type
                 // 'state_id' => self::STATE_PUBLISHED
-            ]);
+            ])
+            ->one();
             $type = $modelold->name;
         }
 
         $model = self::find()->cache(1)->where([
             'name' => $type,
-            'state_id' => self::STATE_PUBLISHED
-        ]);
+            'state_id' => self::STATE_ACTIVE
+        ])->one();
 
         return $model;
     }

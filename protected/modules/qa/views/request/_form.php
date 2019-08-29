@@ -70,7 +70,7 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
 	 		
 
 
-		 <?php echo $form->field($model, 'progress_id')->dropDownList($model->getProgressOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'progress_id')->dropDownList($model->getProgressOptions(), ['prompt' => '']) ?>
 	 		
 
 		 <?php

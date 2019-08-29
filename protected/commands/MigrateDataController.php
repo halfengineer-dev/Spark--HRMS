@@ -84,7 +84,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionAttendance();
         $this->actionHolidays();
         $this->actionLeaveRequest();
-        $this->actionAnnoucements();   
+        //$this->actionAnnoucements();   
         $this->actionProjectStatus();
         $this->actionUserStatus();
     
@@ -92,7 +92,6 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionDepartment()
     {
-        echo __FUNCTION__ . ":Loading :" . __FUNCTION__ . PHP_EOL;
         $data_json = @file_get_contents(SERVER_URL . "/api/project/departments");
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -108,7 +107,7 @@ class MigrateDataController extends TMigrateDataController
             if ($department != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+      
 
             $department = new Department();
             $department->loadDefaultValues();
@@ -126,12 +125,11 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['manager_id'])) {
                     $this->saveUserId($detail['manager_id']);
                 }
-                echo __FUNCTION__ . ":Saving : " . $department . PHP_EOL;
+               
                 if (! $department->save(false)) {
                     VarDumper::dump($department->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved Project: " . $department . PHP_EOL;
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $department);
                 }
@@ -152,7 +150,6 @@ class MigrateDataController extends TMigrateDataController
     public function actionCompany()
     {
         $url = SERVER_URL . "/api/project/company";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -166,7 +163,7 @@ class MigrateDataController extends TMigrateDataController
             if ($company != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['name'] . PHP_EOL;
+     
 
             $company = new Company();
             $company->loadDefaultValues();
@@ -183,13 +180,11 @@ class MigrateDataController extends TMigrateDataController
 
             try {
 
-                echo __FUNCTION__ . ":Saving : " . $company . PHP_EOL;
                 if (! $company->save(false)) {
                     VarDumper::dump($company->errors);
                     VarDumper::dump($detail);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $company . PHP_EOL;
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $company);
                 }
@@ -210,7 +205,6 @@ class MigrateDataController extends TMigrateDataController
     public function actionDesignation()
     {
         $url = SERVER_URL . "/api/project/designations";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
         $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
@@ -226,7 +220,7 @@ class MigrateDataController extends TMigrateDataController
             if ($designation != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+         
 
             $designation = new Designation();
             $designation->loadDefaultValues();
@@ -238,12 +232,11 @@ class MigrateDataController extends TMigrateDataController
 
             try {
 
-                echo __FUNCTION__ . ":Saving : " . $designation . PHP_EOL;
                 if (! $designation->save(true)) {
                     VarDumper::dump($designation->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved Project: " . $designation . PHP_EOL;
+            
 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $designation);
@@ -265,7 +258,6 @@ class MigrateDataController extends TMigrateDataController
     public function actionTrainings()
     {
         $url = SERVER_URL . "/api/project/trainings";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch,CURLOPT_URL,$url);
@@ -273,11 +265,9 @@ class MigrateDataController extends TMigrateDataController
         curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
         $data_json = curl_exec($ch);
         curl_close($ch);
-        
-        //$data_json = @file_get_contents($url);
+       
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
         Session::truncate();
@@ -289,7 +279,7 @@ class MigrateDataController extends TMigrateDataController
             if ($trainingSession != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
+ 
             
             $trainingSession = new Session();
             $trainingSession->loadDefaultValues();
@@ -309,7 +299,7 @@ class MigrateDataController extends TMigrateDataController
             
             try {
                 
-                //echo __FUNCTION__ . ":Saving : " . $trainingSession . PHP_EOL;
+           
                 if (! $trainingSession->save()) {
                     VarDumper::dump($trainingSession->errors);
                     continue;
@@ -335,7 +325,6 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saved : training" . PHP_EOL;
     }
     
 
@@ -495,12 +484,11 @@ class MigrateDataController extends TMigrateDataController
     public function actionClients()
     {
         $url = SERVER_URL . "/api/project/clients";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+   
         $data_json = @file_get_contents($url);
         
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-           // echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
         foreach ($data['list'] as $detail) {
@@ -511,7 +499,7 @@ class MigrateDataController extends TMigrateDataController
             if ($client != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['name'] . PHP_EOL;
+            
             
             $client = new Client();
             $client->loadDefaultValues();
@@ -526,14 +514,13 @@ class MigrateDataController extends TMigrateDataController
                 $client->created_by_id = 3;
             }
             try {
-                
-                echo __FUNCTION__ . ":Saving : " . $client . PHP_EOL;
+              
                 if (! $client->save(false)) {
                     VarDumper::dump($client->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $client . PHP_EOL;
-                
+         
+    
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $client);
                 }
@@ -554,12 +541,12 @@ class MigrateDataController extends TMigrateDataController
     public function actionSkills()
     {
         $url = SERVER_URL . "/api/project/skills";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+    
         $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
+        
             return;
         }
 
@@ -571,7 +558,6 @@ class MigrateDataController extends TMigrateDataController
             if ($skill != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['id'].':'.$detail['title'] . PHP_EOL;
             if (! empty($detail['type'])) {
                 $this->saveSkillType($detail['type']);
             }
@@ -589,12 +575,11 @@ class MigrateDataController extends TMigrateDataController
     
             try {
 
-                echo __FUNCTION__ . ":Saving : " . $skill . PHP_EOL;
+               
                 if (! $skill->save()) {
                     VarDumper::dump($skill->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $skill . PHP_EOL;
 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $skill);
@@ -608,7 +593,6 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['userSkills'])) {
                     $this->saveUserSkills($detail['userSkills']);
                 }
-                echo __FUNCTION__ . ": user Skills saved: " . PHP_EOL;
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
@@ -621,7 +605,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionPolls()
     {
         $url = SERVER_URL . "/api/project/polls";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+     
         $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
@@ -638,7 +622,7 @@ class MigrateDataController extends TMigrateDataController
             if ($poll != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['question'] . PHP_EOL;
+
             if ($detail['type_id'] != null){
                 $this->savePollTypes($detail['type_id']+1);
             }
@@ -655,12 +639,11 @@ class MigrateDataController extends TMigrateDataController
             $poll->type_id =  $detail['type_id']+1;
             try {
 
-                echo __FUNCTION__ . ":Saving : " . $poll . PHP_EOL;
                 if (! $poll->save()) {
                     VarDumper::dump($poll->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $poll . PHP_EOL;
+               
                 
                 if (! empty($detail['pollResponses'])) {
                     $this->savepollResponses($detail['pollResponses']);
@@ -686,14 +669,14 @@ class MigrateDataController extends TMigrateDataController
     {
 
         $url = SERVER_URL . "/api/project/reviews";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+ 
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
         }
         Goal::truncate();
-        echo __FUNCTION__ . ":Deleting" . PHP_EOL;
+     
         
         foreach ($data['list'] as $detail) {
             $goal = Goal::findOne([
@@ -717,7 +700,7 @@ class MigrateDataController extends TMigrateDataController
                     continue;
                 }
             }
-            echo __FUNCTION__ . ":Loaded :" .$detail['id'] ."  ". $detail['title'] . PHP_EOL;
+           
             $goal = new Goal();
             $goal->loadDefaultValues();
             $goal->setAttributes($detail);
@@ -736,12 +719,12 @@ class MigrateDataController extends TMigrateDataController
             }
             
             try {
-                echo __FUNCTION__ . ":Saving : " . $goal . PHP_EOL;
+              
                 if (! $goal->save()) {
                     VarDumper::dump($goal->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $goal . PHP_EOL;
+                
                 
                 if (! empty($detail['reviewFeedbacks'])) {
                     $this->saveReviewFeedbacks($detail['reviewFeedbacks']);
@@ -768,7 +751,6 @@ class MigrateDataController extends TMigrateDataController
     public function actionTestCase()
     {
         $url = SERVER_URL . "/api/project/test-case";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
         $data_json = @file_get_contents($url);
         
         $data = json_decode($data_json, true);
@@ -784,7 +766,7 @@ class MigrateDataController extends TMigrateDataController
             if ($case != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+           
             if (!empty($detail['type'])) {
                 $this->saveTestCaseType($detail['type']);
             }
@@ -805,13 +787,11 @@ class MigrateDataController extends TMigrateDataController
                 $case->created_by_id = 3;
             }
             try {
-                
-                echo __FUNCTION__ . ":Saving : " . $case . PHP_EOL;
+            
                 if (! $case->save()) {
                     VarDumper::dump($case->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $case . PHP_EOL;
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $case);
@@ -834,7 +814,6 @@ class MigrateDataController extends TMigrateDataController
     public function actionAttendance()
     {
         $url = SERVER_URL . "/api/project/attendance";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
        
@@ -850,7 +829,7 @@ class MigrateDataController extends TMigrateDataController
             if ($attendance != null) {
                 continue;
             }
-            //echo __FUNCTION__ . ":Loaded :" . $detail['user_id'] . PHP_EOL;
+            
             $userExist = User::findOne([
                 'id' => $detail['user_id']
             ]);
@@ -871,13 +850,11 @@ class MigrateDataController extends TMigrateDataController
         
             
             try {
-                
-               // echo __FUNCTION__ . ":Saving : " . $attendance . PHP_EOL;
+               
                 if (! $attendance->save()) {
                     VarDumper::dump($attendance->errors);
                     continue;
                 }
-//echo __FUNCTION__ . ":Saved : " . $attendance . PHP_EOL;
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $attendance);
@@ -894,13 +871,11 @@ class MigrateDataController extends TMigrateDataController
                 echo $e->getTraceAsString();
                 // return false;
             } 
-            echo __FUNCTION__ . ":Saved : Attendance"  . PHP_EOL;
         }
     }
     public function actionAttendanceEvent()
     {
         $url = SERVER_URL . "/api/project/attendance-event";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -915,8 +890,12 @@ class MigrateDataController extends TMigrateDataController
             if ($event != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['user_id'] . PHP_EOL;
-            
+            $userExist = User::findOne($detail['user_id']);
+            if ($userExist == null) {
+                continue;
+            }
+          
+          
             $event = new Event();
             $event->loadDefaultValues();
             $event->setAttributes($detail);
@@ -932,12 +911,11 @@ class MigrateDataController extends TMigrateDataController
             
             try {
                 
-                echo __FUNCTION__ . ":Saving : " . $event . PHP_EOL;
                 if (! $event->save()) {
                     VarDumper::dump($event->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $event . PHP_EOL;
+            
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $event);
@@ -955,15 +933,16 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
+       
     }
     public function actionHolidays()
     {
         $url = SERVER_URL . "/api/project/holidays";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+       
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
+         
             return;
         }
         Holiday::truncate();
@@ -974,7 +953,6 @@ class MigrateDataController extends TMigrateDataController
             if ($holiday != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $holiday['title'] . PHP_EOL;
             
             $holiday = new Holiday();
             $holiday->loadDefaultValues();
@@ -987,13 +965,12 @@ class MigrateDataController extends TMigrateDataController
             }
             
             try {
-                
-                echo __FUNCTION__ . ":Saving : " . $holiday . PHP_EOL;
+               
                 if (! $holiday->save()) {
                     VarDumper::dump($holiday->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $holiday . PHP_EOL;
+              
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $holiday);
@@ -1015,11 +992,16 @@ class MigrateDataController extends TMigrateDataController
     public function actionLeaveRequest()
     {
         $url = SERVER_URL . "/api/project/leave-requests";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
-        $data_json = @file_get_contents($url);
+        
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch,CURLOPT_URL,$url);
+        curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
+        curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
+        $data_json = curl_exec($ch);
+        curl_close($ch);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
         LeaveRequest::truncate();
@@ -1030,7 +1012,7 @@ class MigrateDataController extends TMigrateDataController
             if ($leaveRequest != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
+         
             $user = User::findOne($detail['create_user_id']);
             if ($user == null) {
                 continue;
@@ -1047,18 +1029,19 @@ class MigrateDataController extends TMigrateDataController
             {
                 $leaveRequest->created_on = null;
             }
+            
             if(isset($leaveRequest->end_date) && $leaveRequest->end_date == "0000-00-00 00:00:00")
             {
                 $leaveRequest->end_date = null;
             }
             try {
                 
-                echo __FUNCTION__ . ":Saving : " . $leaveRequest . PHP_EOL;
+               
                 if (! $leaveRequest->save()) {
                     VarDumper::dump($leaveRequest->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $leaveRequest . PHP_EOL;
+        
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $leaveRequest);
@@ -1076,12 +1059,12 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
+    
     }
     
     public function actionInventory()
     {
         $url = SERVER_URL . "/api/project/inventory";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1098,8 +1081,7 @@ class MigrateDataController extends TMigrateDataController
             if ($item != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
-            
+         
             $item = new Item();
             $item->loadDefaultValues();
             $item->setAttributes($detail);
@@ -1112,13 +1094,12 @@ class MigrateDataController extends TMigrateDataController
             }
             
             try {
-                
-                echo __FUNCTION__ . ":Saving : " . $item . PHP_EOL;
+               
                 if (! $item->save()) {
                     VarDumper::dump($item->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $item . PHP_EOL;
+              
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $item);
@@ -1146,11 +1127,11 @@ class MigrateDataController extends TMigrateDataController
     public function actionWikis()
     {
         $url = SERVER_URL . "/api/project/wikis";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+       
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-           // echo __FUNCTION__ . ":failed :" . PHP_EOL;
+        
             return;
         }
         Document::truncate();
@@ -1161,14 +1142,13 @@ class MigrateDataController extends TMigrateDataController
             if ($document != null) {
                 continue;
             }
-          //  echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
-           
+        
             if(array_key_exists('type',$detail)){
                  if (!empty($detail['type'])) {
                     $this->saveDocumentTypes($detail['type']);
                 } 
             }
-           
+   
             $document = new Document();
             $document->loadDefaultValues();
             $document->setAttributes($detail);
@@ -1181,19 +1161,16 @@ class MigrateDataController extends TMigrateDataController
                 $document->created_by_id = 3;
             }
             $document->type_id = (array_key_exists('type',$detail))?$detail['type']['id']:"1";
-            if($document->type_id == 0){
-                $document->type_id = 1;
-            }
+            
             if(isset($document->content) && strlen($document->content) > 64000 ){
                 $document->content = strip_tags(StringHelper::truncate($document->content, 64000, '.'));
             }
             try {
-                //echo __FUNCTION__ . ":Saving : " . $document . PHP_EOL;
+                
                 if (! $document->save()) {
                     VarDumper::dump($document->errors);
                     continue;
                 }
-               // echo __FUNCTION__ . ":Saved : " . $document . PHP_EOL;
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $document);
@@ -1211,18 +1188,18 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saved :document " . PHP_EOL;
+        
     }
  
     
     public function actionExpenses()
     {
         $url = SERVER_URL . "/api/project/expenses";
-       // echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+      
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-           // echo __FUNCTION__ . ":failed :" . PHP_EOL;
+        
             return;
         }    
         Expense::truncate();
@@ -1233,7 +1210,7 @@ class MigrateDataController extends TMigrateDataController
             if ($expense != null) {
                 continue;
             }
-            //echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
+           
             if (! empty($detail['type'])) {
                 $this->saveExpenseTypes($detail['type']);               
             }
@@ -1252,12 +1229,12 @@ class MigrateDataController extends TMigrateDataController
             $expense->type_id = $detail['type_id'];
            
             try {
-              //  echo __FUNCTION__ . ":Saving : " . $expense . PHP_EOL;
+             
                 if (! $expense->save()) {
                     VarDumper::dump($expense->errors);
                     continue;
                 }
-              //  echo __FUNCTION__ . ":Saved : " . $expense . PHP_EOL;
+              
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $expense);
@@ -1275,13 +1252,13 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saved : Expenses" . PHP_EOL;
+       
     }
 
     public function actionAssets()
     {
         $url = SERVER_URL . "/api/project/assets";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+      
          $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch,CURLOPT_URL,$url);
@@ -1289,10 +1266,9 @@ class MigrateDataController extends TMigrateDataController
         curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
         $data_json = curl_exec($ch);
         curl_close($ch);
-       // $data_json = @file_get_contents($url); 
+      
         $data = json_decode($data_json, true);
        if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
         Device::truncate();
@@ -1303,7 +1279,7 @@ class MigrateDataController extends TMigrateDataController
             if ($device != null) {
                 continue;
             }
-            //echo __FUNCTION__ . ":Loaded :" . $device['id'] . PHP_EOL;
+       
             if (! empty($detail['type'])) {
                 $this->saveAssetTypes($detail['type']);
                 
@@ -1326,12 +1302,11 @@ class MigrateDataController extends TMigrateDataController
             $device->type_id = $detail['type_id'];
          
             try {
-             //   echo __FUNCTION__ . ":Saving : " . $device . PHP_EOL;
+
                 if (! $device->save()) {
                     VarDumper::dump($device->errors);
                     continue;
                 }
-               // echo __FUNCTION__ . ":Saved : " . $device . PHP_EOL;
                 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $device);
@@ -1349,17 +1324,17 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saved : Devices " . PHP_EOL;
+      
     }
  
     public function actionAnnoucements()
     {
         $url = SERVER_URL . "/api/project/annoucements";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+      
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
+        
             return;
         }
         AnnouncementPost::truncate();
@@ -1370,7 +1345,7 @@ class MigrateDataController extends TMigrateDataController
             if ($post != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
+            
             if (isset($detail['type_id']) && $detail['type_id'] != null){
                 $this->saveAnnouncementCategory($detail['type_id']+1);
             }
@@ -1390,13 +1365,12 @@ class MigrateDataController extends TMigrateDataController
                 $post->created_on = null;
             }
             try {
-                echo __FUNCTION__ . ":Saving : " . $post . PHP_EOL;
+             
                 if (! $post->save()) {
                     VarDumper::dump($post->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $post . PHP_EOL;
-                
+                     
                 if (isset($detail['department_id']) && $detail['department_id'] !=null) {
                     $this->saveAnnouncementPostUser($detail['department_id'],$post);
                 }
@@ -1417,16 +1391,16 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
+       
     }
     
     public function actionVendors()
     {
         $url = SERVER_URL . "/api/project/vendors";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+     
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
         Vendor::truncate();
@@ -1437,8 +1411,6 @@ class MigrateDataController extends TMigrateDataController
             if ($vendor != null) {
                 continue;
             }
-            echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
-            
             if ($detail['type_id'] != null){
                 $this->saveVendorTypes($detail['type_id']+1);
             }
@@ -1449,20 +1421,26 @@ class MigrateDataController extends TMigrateDataController
             $vendor->full_name = ($detail['full_name'] != null)?$detail['full_name'] :"o";
             $vendor->state_id =  ($detail['state_id'] == 0)? Vendor::STATE_ACTIVE:Vendor::STATE_INACTIVE;
             $vendor->created_on = $detail['create_time'];
+            if (!filter_var($vendor->email, FILTER_VALIDATE_EMAIL)) {
+                $vendor->email = null;
+            }
             $vendor->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
             $user = User::findOne($vendor->created_by_id);
             if ($user == null) {
                 $vendor->created_by_id = 3;
             }
+            if(isset($vendor->created_on) && $vendor->created_on == "0000-00-00 00:00:00")
+            {
+                $vendor->created_on = null;
+            }
             $vendor->type_id= $detail['type_id']+1;
             try {
-                echo __FUNCTION__ . ":Saving : " . $vendor . PHP_EOL;
+               
                 if (! $vendor->save()) {
                     VarDumper::dump($vendor->errors);
                     continue;
                 }
-                echo __FUNCTION__ . ":Saved : " . $vendor . PHP_EOL;
-                
+                           
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $vendor);
                 }
@@ -1485,7 +1463,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionProjectStatus()
     {
         $url = SERVER_URL . "/api/project/project-status";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+      
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1500,19 +1478,19 @@ class MigrateDataController extends TMigrateDataController
             if ($projectStatus != null) {
                 continue;
             }
-            //echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
+            
             
             $user = User::find()->where([
                 'id' => $detail['create_user_id']
             ])->one();
             if($user == null ){
-               // echo __FUNCTION__ . ":deleted  :" . $detail['create_user_id'] . PHP_EOL;
+               
                 continue;
             }
             if($user){
                 if (defined('STATE_CHECK')) {
                     if ($user['state_id'] != User::STATE_ACTIVE) {
-                        echo __FUNCTION__ . ":deleted  :" . $detail['create_user_id'] . PHP_EOL;
+                       
                         continue;
                     }
                 }
@@ -1526,7 +1504,7 @@ class MigrateDataController extends TMigrateDataController
              if( !empty ($detail['project'])){
                 if (defined('STATE_CHECK')) {
                     if ($detail['project']['state_id'] >= Project::STATE_CLOSED) {
-                        echo __FUNCTION__ . ":closed  :" . $detail['project_id'] . PHP_EOL;
+                        
                         continue;
                     }
                 }
@@ -1546,7 +1524,7 @@ class MigrateDataController extends TMigrateDataController
                 $projectStatus->created_on = null;
             }
             try {
-              //  echo __FUNCTION__ . ":Saving : " . $projectStatus . PHP_EOL;
+             
                 if (! $projectStatus->save()) {
                     VarDumper::dump($projectStatus->errors);
                     continue;
@@ -1568,13 +1546,13 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saved : Project Status". PHP_EOL;
+       
     }
     
     public function actionUserStatus()
     {
         $url = SERVER_URL . "/api/project/user-status";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+      
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1589,7 +1567,6 @@ class MigrateDataController extends TMigrateDataController
             if ($userStatus != null) {
                 continue;
             }
-           // echo __FUNCTION__ . ":Loaded :" . $detail['id'] . PHP_EOL;
             
             $user = User::find()->where([
                 'id' => $detail['create_user_id']
@@ -1600,7 +1577,7 @@ class MigrateDataController extends TMigrateDataController
             if($user){
                 if (defined('STATE_CHECK')) {
                     if ($user['state_id'] != User::STATE_ACTIVE) {
-                        echo __FUNCTION__ . ":deleted  :" . $detail['create_user_id'] . PHP_EOL;
+                     
                         continue;
                     }
                 }
@@ -1624,13 +1601,12 @@ class MigrateDataController extends TMigrateDataController
                 $userStatus->created_on = null;
             }
             try {
-              //  echo __FUNCTION__ . ":Saving : " . $userStatus . PHP_EOL;
+              
                 if (! $userStatus->save()) {
                     VarDumper::dump($userStatus->errors);
                     continue;
                 }
-                //echo __FUNCTION__ . ":Saved : " . $userStatus . PHP_EOL;
-                
+            
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $userStatus);
                 }
@@ -1647,7 +1623,7 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }    
-        echo __FUNCTION__ . ":Saved : user-status". PHP_EOL;
+       
     }
 
 }

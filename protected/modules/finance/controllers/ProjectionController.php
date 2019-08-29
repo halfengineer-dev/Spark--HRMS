@@ -36,7 +36,8 @@ class ProjectionController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -49,14 +50,13 @@ class ProjectionController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
+                            'clone',
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [
@@ -116,7 +116,7 @@ class ProjectionController extends TController
         $model = new Projection();
         $model->loadDefaultValues();
         $model->state_id = Projection::STATE_ACTIVE;
-
+        $model->setPrevProjection();
         
         $model->checkRelatedData([
             'company_id' => Company::class,
@@ -172,6 +172,39 @@ class ProjectionController extends TController
             $response['status'] = 'OK';
         }
         return $response;
+    }
+    
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new Projection();
+        $model->loadDefaultValues();
+        $model->state_id = Projection::STATE_ACTIVE;
+        
+        $model->date  = $old->date;
+        
+        $model->income  = $old->income;
+        
+        $model->expense  = $old->expense;
+        
+        $model->currency_id  = $old->currency_id;
+
+        $model->company_id  = $old->company_id;
+
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
     }
     
     /**
