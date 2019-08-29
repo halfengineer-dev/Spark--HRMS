@@ -98,6 +98,17 @@ class Project extends ProjectModel
             ]);
             
         }
+
+        if (! \Yii::$app->user->identity->hasRank("100000")) {
+            $query->andWhere([
+                'is_archived' => self::IS_NOT_ARCHIVED
+            ]);
+            $query->andWhere([
+                '!=',
+                't.state_id',
+                self::STATE_FAILED
+            ]);
+        }
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

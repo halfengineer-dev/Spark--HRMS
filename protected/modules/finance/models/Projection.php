@@ -135,6 +135,12 @@ class Projection extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'date'
+                ],
+                'validateDate'
+            ],
+            [
+                [
                     'income',
                     'expense',
                     'currency_id',
@@ -440,7 +446,7 @@ class Projection extends \app\components\TActiveRecord
                     $state
                 ]);
             }
-            $query->select('SUM(' . $created_by_id . ') as subtotal');
+            $query->select('SUM(' . $created_by_id.  ') as subtotal');
             $query->groupBy('currency_id');
             $total = 0;
             foreach ($query->each() as $group) {
@@ -453,5 +459,97 @@ class Projection extends \app\components\TActiveRecord
     
     public $subtotal;
     
-   
+    public function setPrevProjection()
+    {
+        $model = self::find()->orderBy(['id' => SORT_DESC ])->one();
+        if( $model != null ){
+            $this->date = $model->date;
+            $this->income  = $model->income;
+            $this->expense = $model->expense;
+            $this->currency_id = $model->currency_id;
+            $this->company_id = $model->company_id;
+        }
+        return $this;
+    }
+    
+    public function validateDate(){
+        
+        $month = date('Y-m', strtotime($this->date));
+     
+        $date = new Projection();
+        $date = Projection::find()->where([
+            'like',
+            'date',
+            $month,
+        ]);
+        
+        if( !$this->isNewRecord ){
+            $date = Projection::find()->where([
+            '!=',
+            'id',
+            $this->id
+        ]);
+        }
+        if( $date->one() != null ){
+            $this->addError('date','Project Projection is already added for this month and year.');
+        }else{
+            return true;
+        }
+    }
+    public static function getProjectionAmount($date, $attribute ){
+        $amount = 0;
+        $model =  self::find()->where([
+            'like',
+            'date',
+            $date,
+        ])->one();
+        if( $model != null ){
+            if( $attribute == "project" ){
+                $amount = $model->getExchangedAmount("project");
+            }
+            elseif( $attribute == "income" ){
+                $amount = $model->getExchangedAmount("income");
+            }
+            elseif( $attribute == "expense" ){
+                $amount = $model->getExchangedAmount("expense");
+            }
+        }
+        
+        return $amount;
+    }
+    public function getExchangedAmount($attribute = null, $auto = true)
+    {
+        $currency = 'USD';
+        $amount = 0;
+        if ($attribute == null) {
+            if ($this->hasAttribute('amount'))
+                $attribute = 'amount';
+                if ($this->hasAttribute('ammount'))
+                    $attribute = 'ammount';
+        }
+        
+        $currency_model = null;
+        if ($this->hasAttribute('currency_type') && isset($this->currency_type))
+            $currency_model = Currency::getByType($this->currency_type);
+            
+            if ($this->hasAttribute('currency') && isset($this->currency))
+                $currency_model = Currency::getByType($this->currency);
+                
+                if ($this->hasAttribute('currency_id') && isset($this->currency_id))
+                    $currency_model = Currency::getByType($this->currency_id);
+                    
+                    if ($currency_model == null) {
+                        $currency_model = Currency::getByName($currency);
+                    }
+                    $currency = $currency_model->name;
+                    
+                    $amount = isset($this->$attribute) ? $this->$attribute : 0;
+                    
+                    if ($auto && $currency !== 'USD') {
+                        $amount = $amount / $currency_model->ex_rate;
+                        $currency = 'USD';
+                    }
+                    
+                    return round($amount);
+    }
 }

@@ -54,9 +54,9 @@ class IncomeController extends TController
                             'ajax',
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [

@@ -40,7 +40,8 @@ class MachineController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -377,5 +378,17 @@ class MachineController extends TController
                     }
                 }
         }
+    }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Machine::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

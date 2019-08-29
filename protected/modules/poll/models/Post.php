@@ -435,7 +435,13 @@ class Post extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
+    public function closed() {
+        if ($this->state_id == self::STATE_DELETED) {
+            return true;
+        } else {
+            return false;
+        }
+    }
     public function getResponse()
     {
         return $this->hasMany(Response::className(), [

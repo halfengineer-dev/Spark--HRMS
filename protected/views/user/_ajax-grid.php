@@ -41,7 +41,7 @@ use yii\widgets\Pjax;
             /* 'tos',*/
             [
                 'attribute' => 'role_id',
-                'filter' => $searchModel->getRoleOptions(),
+                'filter' => isset($searchModel) ? $searchModel->getRoleOptions() : null,
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('role_id');

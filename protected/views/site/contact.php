@@ -34,8 +34,8 @@ use app\modules\contact\widgets\ContactWidget;
 					<div class="single-contact-option text-center">
 						<span class="pe-icon pe-7s-map-2"></span>
 						<h4>Find Us at:</h4>
-						<span>jiWeb Technologies Pvt. Ltd. C-127,Phase 8,
-							Industrial Area, Sector 72 Mohali,Punjab</span>
+						<span>jiWeb Technologies Pvt. Ltd. C-127, 2nd Floor, Phase 8,
+							Industrial Area, Sector 72 Mohali, Punjab</span>
 					</div>
 				</div>
 				<div class="col-sm-4">

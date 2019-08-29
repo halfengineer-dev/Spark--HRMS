@@ -168,13 +168,13 @@ class LeaveRequest extends \app\components\TActiveRecord
                 ],
                 'string'
             ],
-            [
+/*             [
                 [
                     'start_date'
                 ],
                 'validateLeave'
             ],
-            [
+ */            [
                 [
                     'end_date',
                     'created_on'
@@ -446,22 +446,36 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : '0';
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
-                
-                case self::STATE_CANCELLED:
-                   return true;
-                    break;
-                case self::STATE_REJECTED:
-                    return true;
-                    break;
                 case self::STATE_PENDING:
-                    if ($old_state != self::STATE_PENDING) {
+                    if ($old_state == self::STATE_APPROVED)
                         return false;
-                    }
-                    break;
+                        if (($old_state == self::STATE_REJECTED))
+                            return false;
+                            break;
+                case self::STATE_CANCELLED:
+                    if (Yii::$app->user->identity->hasRank("100000"))
+                        return true;
+                        
+                        if (in_array($old_state, [
+                            self::STATE_APPROVED,
+                            self::STATE_REJECTED
+                        ]))
+                            return false;
+                            
+                            if ($this->created_by_id == Yii::$app->user->id)
+                                return true;
+                                
+                                break;
+                                
+                case self::STATE_APPROVED:
+                case self::STATE_REJECTED:
+                    if (! Yii::$app->user->identity->hasrole("HR"))
+                        return false;
+                        break;
             }
         }
         

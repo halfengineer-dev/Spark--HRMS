@@ -75,9 +75,9 @@ class TaskController extends TController
                             'issue'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::hasRole('Employee');
+                        }
                     ],
                     [
                         'actions' => [

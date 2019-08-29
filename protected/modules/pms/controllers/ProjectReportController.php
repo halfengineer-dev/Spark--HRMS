@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
@@ -52,16 +52,23 @@ class ProjectReportController extends TController
                         'actions' => [
                             'index',
                             'add',
+                            'update'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
+                    ],
+                    [
+                        'actions' => [
                             'view',
-                            'update',
-                            // 'delete',
                             'ajax',
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
                     ],
                     [
                         'actions' => [

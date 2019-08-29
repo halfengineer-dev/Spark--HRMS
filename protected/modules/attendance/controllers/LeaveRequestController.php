@@ -62,9 +62,9 @@ class LeaveRequestController extends TController
                             'monthwise-attendance'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::hasRole("Employee");
+                        }
                     ],
                     [
                         'actions' => [

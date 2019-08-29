@@ -1,93 +1,111 @@
 <?php
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
- */
+*
+*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+*
+* All Rights Reserved.
+* Proprietary and confidential :  All information contained herein is, and remains
+* the property of ToXSL Technologies Pvt. Ltd. and its partners.
+* Unauthorized copying of this file, via any medium is strictly prohibited.
+*/
+
 namespace app\modules\qa\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\User;
 use app\modules\qa\models\Issue;
 use app\modules\qa\models\Request;
 use app\modules\qa\models\search\Issue as IssueSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
+
 /**
  * IssueController implements the CRUD actions for Issue model.
  */
 class IssueController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										        'mass'
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												'clone',
-												'ajax',
-										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
-
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'update',
+                            'clone'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all Issue models.
+     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new IssueSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single Issue model.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -95,13 +113,15 @@ class IssueController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new Issue model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
     public function actionAdd(/* $id*/)
@@ -109,39 +129,41 @@ class IssueController extends TController
         $model = new Issue();
         $model->loadDefaultValues();
         $model->state_id = Issue::STATE_ACTIVE;
-        
-       /* if (is_numeric($id)) {
-            $post = Post::findOne($id);
-            if ($post == null)
-            {
-              throw new NotFoundHttpException('The requested post does not exist.');
-            }
-            $model->id = $id;
-                
-        }*/
-        
+
+        /*
+         * if (is_numeric($id)) {
+         * $post = Post::findOne($id);
+         * if ($post == null)
+         * {
+         * throw new NotFoundHttpException('The requested post does not exist.');
+         * }
+         * $model->id = $id;
+         *
+         * }
+         */
+
         $model->checkRelatedData([
-       	'test_request_id' => Request::class,
-	'created_by_id' => User::class,
+            'test_request_id' => Request::class,
+            'created_by_id' => User::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Updates an existing Issue model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -149,62 +171,62 @@ class IssueController extends TController
     {
         $model = $this->findModel($id);
 
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-    
+
     /**
      * Clone an existing Issue model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Issue();
         $model->loadDefaultValues();
-				
-		  $model->title  = $old->title;
-				
-		  $model->description  = $old->description;
-				
-		  $model->type_id  = $old->type_id;
-		
-		  $model->state_id  = $old->state_id;
-				
-		  $model->test_request_id  = $old->test_request_id;
-				
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+
+        $model->title = $old->title;
+
+        $model->description = $old->description;
+
+        $model->type_id = $old->type_id;
+
+        $model->state_id = $old->state_id;
+
+        $model->test_request_id = $old->test_request_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-    
+
     /**
      * Deletes an existing Issue model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -212,16 +234,17 @@ class IssueController extends TController
     {
         $model = $this->findModel($id);
 
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
@@ -233,10 +256,11 @@ class IssueController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Issue model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -258,6 +282,7 @@ class IssueController extends TController
     /**
      * Finds the Issue model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return Issue the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -266,18 +291,19 @@ class IssueController extends TController
     {
         if (($model = Issue::findOne($id)) !== null) {
 
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -333,7 +359,7 @@ class IssueController extends TController
                     ];
                 }
                 break;
- 
+
             default:
             case 'view':
                 {
@@ -349,24 +375,24 @@ class IssueController extends TController
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone'),
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
-                      $this->menu['task'] = [
-                          'label' => '<span class="glyphicon glyphicon-plus">Convert to Task</span>',
-                          'title' => Yii::t('app', 'Convert to task'),
-                          'url' => [
-                              '/pms/task/add',
-                              'id' => $model->testRequest->project->id
-                          ]
-                          // 'visible' => User::isAdmin ()
-                      ];
+                        $this->menu['task'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus">Convert to Task</span>',
+                            'title' => Yii::t('app', 'Convert to task'),
+                            'url' => [
+                                '/pms/task/add',
+                                'id' => $model->testRequest->project->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),

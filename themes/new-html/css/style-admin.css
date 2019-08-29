@@ -2345,6 +2345,11 @@ table tr.even {
 {
 	border-color:inherit;
 }
+.right-notification sup .bg-danger
+{
+	background-color: #f85d2c !important;
+}
+
 @media screen and (max-width: 1440px) {
 .state-overview .symbol i{
 	font-size:20px !important;
@@ -2399,6 +2404,7 @@ table tr.even {
 }		
 
 }
+
 
 
 

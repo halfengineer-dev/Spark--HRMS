@@ -35,7 +35,8 @@ class TicketTypeController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -46,11 +47,18 @@ class TicketTypeController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
-                            'clone',
+                            'clone'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'view',
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -252,6 +260,18 @@ class TicketTypeController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = TicketType::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the TicketType model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

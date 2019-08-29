@@ -4,6 +4,7 @@ use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
+use app\components\MassAction;
 /**
  *
  * @var yii\web\View $this
@@ -12,7 +13,17 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_machine-grid"])?>
+<?php
+if (User::isAdmin()) {
+    echo MassAction::widget([
+        'url' => Url::toRoute([
+            'machine/mass'
+        ]),
+        'grid_id' => 'machine-grid-view',
+        'pjax_grid_id' => 'machine-pjax-grid'
+    ]);
+}
+?>
 <?php Pjax::begin(['id'=>'machine-pjax-grid']); ?>
     <?php
 
@@ -69,32 +80,5 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_machine-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#machine-grid-view').yiiGridView('getSelectedRows');
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['machine/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#machine-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

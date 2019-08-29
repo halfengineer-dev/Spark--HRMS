@@ -67,7 +67,6 @@ use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
-use function yii\helpers\BaseStringHelper\explode;
 use yii\web\NotFoundHttpException;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper

@@ -33,6 +33,7 @@ class ContactController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -47,12 +48,11 @@ class ContactController extends TController
 												'update',
 										        'clone', 
 												'ajax',
-												'mass'
 										],
 										'allow' => true,
-										'roles' => [
-												'@'
-										]
+								    'matchCallback' => function () {
+								    return User::isManager();
+								    }
 								],
 								[
 										'actions' => [
@@ -238,6 +238,18 @@ class ContactController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Contact::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the Contact model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

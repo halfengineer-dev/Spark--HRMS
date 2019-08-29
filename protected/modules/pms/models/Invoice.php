@@ -738,13 +738,49 @@ class Invoice extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        
+        $models->distinct('currency_type');
         if ($models != null) {
             foreach ($models->each() as $model) {
-                $total += $model->sum;
+                $total += $model->getExchangedAmount('sum');
             }
         }
         return round($total);
+    }
+    
+    public function getExchangedAmount($attribute = null, $auto = true)
+    {
+        $currency = 'USD';
+        $amount = 0;
+        if ($attribute == null) {
+            if ($this->hasAttribute('amount'))
+                $attribute = 'amount';
+                if ($this->hasAttribute('ammount'))
+                    $attribute = 'ammount';
+        }
+        
+        $currency_model = null;
+        if ($this->hasAttribute('currency_type') && isset($this->currency_type))
+            $currency_model = Currency::getByType($this->currency_type);
+            
+            if ($this->hasAttribute('currency') && isset($this->currency))
+                $currency_model = Currency::getByType($this->currency);
+                
+                if ($this->hasAttribute('currency_id') && isset($this->currency_id))
+                    $currency_model = Currency::getByType($this->currency_id);
+                    
+                    if ($currency_model == null) {
+                        $currency_model = Currency::getByName($currency);
+                    }
+                    $currency = $currency_model->name;
+                    
+                    $amount = isset($this->$attribute) ? $this->$attribute : 0;
+                    
+                    if ($auto && $currency !== 'USD') {
+                        $amount = $amount / $currency_model->ex_rate;
+                        $currency = 'USD';
+                    }
+                    
+                    return round($amount);
     }
   
 }

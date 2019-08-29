@@ -6,6 +6,7 @@ use app\modules\qa\models\Request;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\helpers\HtmlPurifier;
+use yii\jui\ProgressBar;
 use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
@@ -104,7 +105,6 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('assign_to_id')
             ],
-            'progress_id',
           /*   [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -113,6 +113,15 @@ echo \app\components\TDetailView::widget([
         ]
     ])?>
 
+					<label>Progress (<?php echo $model->progress_id; ?>)</label>
+                	 <?php
+                echo ProgressBar::widget([
+                    'clientOptions' => [
+                        'value' => $model->progress_id + 1
+                    ]
+                ]);
+                ?>
+    			
 </div>
 
     

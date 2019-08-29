@@ -18,7 +18,7 @@ use app\models\User;
         'id' => 'machine-form'
     ]);
 
-    echo $form->errorSummary($model);
+ //   echo $form->errorSummary($model);
     ?>
 
 

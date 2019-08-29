@@ -52,6 +52,7 @@ if (User::isAdmin()) {
                     'id' => 'my-submit-form',
                     'action' => [
                         'export',
+                        'id' =>  $model->company_id,
                         'export' => 1
                     ],
                     'method' => "GET"

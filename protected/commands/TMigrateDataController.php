@@ -59,7 +59,6 @@ class TMigrateDataController extends Controller
     protected function saveTrainingFeedbacks($feedbacks)
     {
         foreach ($feedbacks as $feedback) {
-           // echo __FUNCTION__ . ":Reading  :" . $feedback['id'] . PHP_EOL;
             $model = Feedback::findOne($feedback['id']);
             if ($model != null) {
                 continue;
@@ -87,7 +86,7 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saved  : Training Feedback". PHP_EOL;
+    
     }
 
     /**
@@ -99,7 +98,7 @@ class TMigrateDataController extends Controller
      */
     protected function saveClient($client)
     {
-       // echo __FUNCTION__ . ":Loading Client: " . $client['name'] . PHP_EOL;
+       
         $c = Client::findOne($client['id']);
         if ($c == null) {
             $model = new Client();
@@ -115,13 +114,13 @@ class TMigrateDataController extends Controller
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-            //echo __FUNCTION__ . ":Saving Client: " . $model . PHP_EOL;
+           
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
                 VarDumper::dump($client);
             }
         }
-        echo __FUNCTION__ . ":Saving Client: Clients". PHP_EOL;
+        
     }
 
     protected function saveTasks($tasks)
@@ -132,7 +131,7 @@ class TMigrateDataController extends Controller
                     continue;
                 }
             }
-            //echo __FUNCTION__ . ":Reading  :" . $task['id'] . PHP_EOL;
+           
             $model = Task::findOne($task['id']);
             if ($model != null) {
                 continue;
@@ -183,14 +182,14 @@ class TMigrateDataController extends Controller
                 echo $e->getTraceAsString();
             }   
         }
-        echo __FUNCTION__ . ":Saving Task : Task". PHP_EOL;
+       
     }
 
     protected function saveProjectMilestones($projectMilestones)
     {
         foreach ($projectMilestones as $milestone) {
 
-          //  echo __FUNCTION__ . ":Reading  :" . $milestone['title'] . PHP_EOL;
+          
             $model = Milestone::findOne($milestone['id']);
             if ($model != null) {
                 continue;
@@ -229,13 +228,13 @@ class TMigrateDataController extends Controller
                 $this->saveCurrency($milestone['currency']);
                 $model->currency_type = Currency::getByName($milestone['currency']['name'])->id;
             }
-            echo __FUNCTION__ . ":Saving  :" . $milestone['title'] . PHP_EOL;
+            
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saving  : MileStones". PHP_EOL;
+       
     }
 
     protected function saveProjectInvoices($projectInvoices,$project)
@@ -243,7 +242,6 @@ class TMigrateDataController extends Controller
     {
         foreach ($projectInvoices as $invoice) {
 
-            //echo __FUNCTION__ . ":Reading  :" . $invoice['ammount'] . PHP_EOL;
             $model = Invoice::findOne($invoice['id']);
             if ($model != null) {
                 continue;
@@ -280,12 +278,12 @@ class TMigrateDataController extends Controller
                 echo $e->getTraceAsString();
             } 
         }
-        echo __FUNCTION__ . ":Saving  : Invoices". PHP_EOL;
+       
     }
 
     protected function saveCurrency($type)
     {
-        echo __FUNCTION__ . ":Reading  :" . $type['name'] . PHP_EOL;
+      
         $model = Currency::findOne([
             'name' => $type['name']
         ]);
@@ -297,7 +295,7 @@ class TMigrateDataController extends Controller
         $model->setAttributes($type);
         // $model->id = $type['id'];
         $model->state_id = Type::STATE_ACTIVE;
-        echo __FUNCTION__ . ":Saving  :" . $type['name'] . PHP_EOL;
+      
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
@@ -313,7 +311,6 @@ class TMigrateDataController extends Controller
     {
         foreach ($teams as $team) {
 
-            echo __FUNCTION__ . ":Reading  :" . $team['user_id'] . PHP_EOL;
             $user = User::findOne($team['user_id']);
             if ($user == null) {
                 continue;
@@ -339,7 +336,7 @@ class TMigrateDataController extends Controller
             {
                 $model->created_on = null;
             }
-            echo __FUNCTION__ . ":Saving  :" . $team['user_id'] . PHP_EOL;
+            
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
                 VarDumper::dump($team);
@@ -352,7 +349,6 @@ class TMigrateDataController extends Controller
     {
         foreach ($testRequests as $request) {
 
-            echo __FUNCTION__ . ":Reading  :" . $request['title'] . PHP_EOL;
             $model = Request::findOne($request['id']);
             if ($model != null) {
                 continue;
@@ -399,7 +395,7 @@ class TMigrateDataController extends Controller
             {
                 $model->end_date = null;
             }
-            echo __FUNCTION__ . ":Saving  :" . $request['title'] . PHP_EOL;
+
             try {
 
                 if (! $model->save(false)) {
@@ -415,7 +411,6 @@ class TMigrateDataController extends Controller
 
     protected function saveTestPlan($plan)
     {
-        echo __FUNCTION__ . ":Reading  :" . $plan['title'] . PHP_EOL;
         $model = TestPlan::findOne($plan['id']);
         if ($model != null) {
             return;
@@ -439,7 +434,7 @@ class TMigrateDataController extends Controller
         if ($user == null) {
             $model->created_by_id = 3;
         }
-        echo __FUNCTION__ . ":Saving  :" . $plan['title'] . PHP_EOL;
+        
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
@@ -453,7 +448,7 @@ class TMigrateDataController extends Controller
     
     protected function saveTestType($type)
     {
-        echo __FUNCTION__ . ":Reading  :" . $type['title'] . PHP_EOL;
+        
         $model = Type::findOne($type['id']);
         if ($model != null) {
             return;
@@ -463,7 +458,7 @@ class TMigrateDataController extends Controller
         $model->setAttributes($type);
         $model->id = $type['id'];
         $model->state_id = Type::STATE_ACTIVE;
-        echo __FUNCTION__ . ":Saving  :" . $type['title'] . PHP_EOL;
+       
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
@@ -480,7 +475,6 @@ class TMigrateDataController extends Controller
     {
         foreach ($platforms as $platform) {
 
-            echo __FUNCTION__ . ":Reading  :" . $platform['repo_url'] . PHP_EOL;
             $model = ProjectPlatform::findOne($platform['id']);
             if ($model != null) {
                 continue;
@@ -502,7 +496,7 @@ class TMigrateDataController extends Controller
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-            echo __FUNCTION__ . ":Saving  :" . $platform['repo_url'] . PHP_EOL;
+           
             try {
                 
                 
@@ -590,18 +584,18 @@ class TMigrateDataController extends Controller
         if (! empty($data['department'])) {
             $this->saveDepartment($data['department']);
         } 
-        /*
-         * if (! empty($data['files'])) {
-         * $this->saveFiles($data['files'], $user);
-         * }
-         * if (! empty($data['feeds'])) {
-         * $this->saveFeeds($data['feeds'], $user);
-         * }
-         *
-         * if (! empty($data['comments'])) {
-         * $this->saveComments($data['comments'], $user);
-         * }
-         */
+        
+           if (! empty($data['files'])) {
+          $this->saveFiles($data['files'], $user);
+          }
+          if (! empty($data['feeds'])) {
+          $this->saveFeeds($data['feeds'], $user);
+          }
+         
+         if (! empty($data['comments'])) {
+          $this->saveComments($data['comments'], $user);
+          }
+   
         if ($loadProfile && ! empty($data['profiles'])) {
             $this->saveEmployee($data);
         }
@@ -626,7 +620,7 @@ class TMigrateDataController extends Controller
             $model->setAttributes($role);
             $model->created_on = ! empty($role['create_time']) ? $role['create_time'] : "";
             // $model->created_by_id = $role['create_user_id'];
-            echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
+           
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
             }
@@ -638,7 +632,7 @@ class TMigrateDataController extends Controller
     {
         $profile = $data['profiles'];
        
-        $c = Profile::findOne($profile['id']);
+        $c = Profile::findOne($profile['user_id']);
         if ($c == null) {
             $model = new Profile();
 
@@ -681,7 +675,7 @@ class TMigrateDataController extends Controller
                if (isset($data['accessCards'])) {
                 $this->saveAccesscard($data['accessCards']);
             } 
-            echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
+          
         }
         
     }
@@ -702,7 +696,7 @@ class TMigrateDataController extends Controller
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-            echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
+           
             if (! $model->save()) {
                 VarDumper::dump($company);
                 VarDumper::dump($model->errors);
@@ -732,7 +726,7 @@ class TMigrateDataController extends Controller
             if ($user == null) {
                 $model->manager_id = 3;
             }
-            echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
+          
             try {
                 if (! $model->save()) {
                     VarDumper::dump($model->errors);
@@ -740,14 +734,14 @@ class TMigrateDataController extends Controller
             } catch (Exception $e) {
                 echo $e->getTraceAsString();
             }
-            echo __FUNCTION__ . ":Saved : " . $model . PHP_EOL;
+            
         }
     }
 
     protected function saveFeeds($feeds, $user)
     {
         foreach ($feeds as $feed) {
-           // echo __FUNCTION__ . ":Loading : " . $feed['content'] . PHP_EOL;
+
             $model = Feed::findOne($feed['id']);
             if ($model != null) {
                 continue;
@@ -771,16 +765,15 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saving  : Feed". PHP_EOL;
+        
     }
 
     protected function saveComments($comments, $user)
     {
         foreach ($comments as $comment) {
-           // echo __FUNCTION__ . ":Reading  :" . $comment['id'] . PHP_EOL;
+         
             $model = Comment::findOne($comment['id']);
             if ($model != null || $user == null) {
-                echo __FUNCTION__ . ":exists  :" . $model . PHP_EOL;
                 continue;
             }
             $model = new Comment();
@@ -796,12 +789,11 @@ class TMigrateDataController extends Controller
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-           // echo __FUNCTION__ . ":Saving  :" . $model->comment . PHP_EOL;
+           
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
                 // return false;
-            }
-            echo __FUNCTION__ . ":Saving  : comment". PHP_EOL;
+            }        
         }
     }
 
@@ -809,7 +801,7 @@ class TMigrateDataController extends Controller
     {
         foreach ($profileWorkHistories as $work) {
 
-           echo __FUNCTION__ . ":Reading  :" . $work['company_name'] . PHP_EOL;
+         
             $model = Package::findOne($work['id']);
             if ($model != null) {
                 continue;
@@ -832,14 +824,12 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saving  : Work Compnay name". PHP_EOL;
+        
     }
 
     protected function saveSalary($salaries)
     {
         foreach ($salaries as $salary) {
-
-            //echo __FUNCTION__ . ":Reading  :" . $salary['salary_package'] . PHP_EOL;
 
             $model = Package::findOne($salary['id']);
             if ($model != null) {
@@ -859,20 +849,20 @@ class TMigrateDataController extends Controller
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-          // echo __FUNCTION__ . ":Saving  :" . $salary['salary_package'] . PHP_EOL;
+         
             if (! $model->save()) {
                 var_dump($salary);
                 VarDumper::dump($model->errors);
                 // return false;
             }
         }
-       echo __FUNCTION__ . ":Saving  : salary". PHP_EOL;
+      
     }
 
     protected function saveFiles($files, $user)
     {
         foreach ($files as $file) {
-           // echo __FUNCTION__ . ":Loading : " . $file['name'] . PHP_EOL;
+          
             $attachment = File::findOne($file['id']);
             if ($attachment != null) {
                 continue;
@@ -882,7 +872,7 @@ class TMigrateDataController extends Controller
             $attachment->setAttributes($file);
             $attachment->id = $file['id'];
             // $attachment->model_type = $file['model_type'];
-            $attachment->project_id = $file['project_id'];
+            $attachment->project_id = isset($file['project_id'])? $file['project_id']:NULL;
             $attachment->model_id = $user->id;
             $attachment->model_type = get_class($user);
             $attachment->type_id = 0;
@@ -899,13 +889,13 @@ class TMigrateDataController extends Controller
             @file_put_contents($filename, file_get_contents($file['key']));
             $attachment->size = @filesize($filename);
             $attachment->key = basename($filename);
-           // echo __FUNCTION__ . ":Saving : " . $attachment->name . PHP_EOL;
+         
             if (! $attachment->save()) {
                 VarDumper::dump($attachment->errors);
                 // return null;
             }
         }
-        echo __FUNCTION__ . ":Saving : Files". PHP_EOL;
+     
     }
 
     protected function saveAccesscard($accessCard)
@@ -931,7 +921,7 @@ class TMigrateDataController extends Controller
             if ($user == null) {
                 $model->create_user_id 	 = 3;
             }
-            echo __FUNCTION__ . ":Saving : " . $model . PHP_EOL;
+         
            try {
                 if (! $model->save()) {
                     VarDumper::dump($model->errors);
@@ -939,15 +929,14 @@ class TMigrateDataController extends Controller
            } catch (Exception $e) {
                echo $e->getTraceAsString();
            }
-            echo __FUNCTION__ . ":Saved : " . $model . PHP_EOL;
+            
         }
        
     }
     
     protected  function saveSkillType($type)
     {
-           // echo __FUNCTION__ . ":Loaded :" . $type['id'] . PHP_EOL;
-            
+          
             $skill = SkillType::find()->where([
                 'id' => $type['id']
             ])->one();
@@ -962,13 +951,12 @@ class TMigrateDataController extends Controller
             $skill->created_on = $type['create_time'];     
             
             try {
-                
-                //echo __FUNCTION__ . ":Saving : " . $skill . PHP_EOL;
+              
                 if (! $skill->save()) {
                     VarDumper::dump($skill->errors);
                     return;
                 }
-                echo __FUNCTION__ . ":Saved : " . $skill . PHP_EOL;
+              
  
             } catch (Exception $e) {
                 echo $e->getMessage();
@@ -983,12 +971,11 @@ class TMigrateDataController extends Controller
     {
         foreach ($skills as $skill) {
 
-          //  echo __FUNCTION__ . ":Reading  User Skill :" . $skill['user_id'] . PHP_EOL;
             $user = Profile::findOne([
                 'id' => $skill['user_id']
             ]);
             if ($user == null) {
-              //  echo __FUNCTION__ . ":User Does Not Exist :" . $skill['user_id'] . PHP_EOL;
+      
                 continue;
             }
             $model = EmployeeSkill::findOne([
@@ -1008,21 +995,20 @@ class TMigrateDataController extends Controller
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-            //echo __FUNCTION__ . ":Saving User Skill :" . $skill['user_id'] . PHP_EOL;
+            
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
                 VarDumper::dump($skill);
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saving User Skill :" . PHP_EOL;
+        
     }
 
     protected function savepollResponses($savepollResponses)
     {
         foreach ($savepollResponses as $savepollResponse) {
 
-           // echo __FUNCTION__ . ":Reading  :" . $savepollResponse['question_id'] . PHP_EOL;
             $user = User::findOne([
                 'id' => $savepollResponse['create_user_id']
             ]);
@@ -1052,14 +1038,13 @@ class TMigrateDataController extends Controller
                 echo $e->getTraceAsString();
             }
         }
-        echo __FUNCTION__ . ":Saving  : Poll Response" . PHP_EOL;
+      
     }
 
     protected function saveReviewFeedbacks($reviewFeedbacks)
     {
         foreach ($reviewFeedbacks as $reviewFeedback) {
 
-           // echo __FUNCTION__ . ":Reading  :" .$reviewFeedback['id']."  ". $reviewFeedback['month_year'] . PHP_EOL;
             $model = ReviewFeedback::findOne($reviewFeedback['id']);
             if ($model != null) {
                 continue;
@@ -1075,7 +1060,7 @@ class TMigrateDataController extends Controller
                 $model->created_by_id = 3;
             }
 
-           // echo __FUNCTION__ . ":Saving  :" . $reviewFeedback['month_year'] . PHP_EOL;
+        
             try {
 
                 if (! $model->save()) {
@@ -1088,14 +1073,12 @@ class TMigrateDataController extends Controller
             }
            
         }
-        echo __FUNCTION__ . ":Saved Feedback: Reviews". PHP_EOL;
     }
 
     protected function saveReviewSelves($reviewSelves)
     {
         foreach ($reviewSelves as $reviewSelf) {
 
-            echo __FUNCTION__ . ":Reading  :" . $reviewSelf['month_year'] . PHP_EOL;
             $model = MyFeedback::findOne($reviewSelf['id']);
             if ($model != null) {
                 continue;
@@ -1109,7 +1092,6 @@ class TMigrateDataController extends Controller
             $model->created_on = $reviewSelf['create_time'];
             $model->created_by_id = $reviewSelf['create_user_id'];
 
-            echo __FUNCTION__ . ":Saving  :" . $reviewSelf['month_year'] . PHP_EOL;
             try {
 
                 if (! $model->save()) {
@@ -1126,7 +1108,7 @@ class TMigrateDataController extends Controller
     protected function actionTestCase()
     {
         $url = SERVER_URL . "/api/project/test-case";
-        echo __FUNCTION__ . ":Loading : $url" . PHP_EOL;
+       
         $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
@@ -1142,7 +1124,7 @@ class TMigrateDataController extends Controller
             if ($case != null) {
                 continue;
             }
-           // echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
+         
             if (! empty($detail['type'])) {
                 $this->saveTestCaseType($detail['type']);
             }
@@ -1161,7 +1143,7 @@ class TMigrateDataController extends Controller
 
             try {
 
-                //echo __FUNCTION__ . ":Saving : " . $case . PHP_EOL;
+             
                 if (! $case->save()) {
                     VarDumper::dump($case->errors);
                     continue;
@@ -1182,13 +1164,13 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saved : Test Case" . PHP_EOL;
+   
         
     }
 
     protected function saveTestCaseType($type)
     {
-        echo __FUNCTION__ . ":Reading  :" . $type['title'] . PHP_EOL;
+      
         $model = TestCaseType::findOne($type['id']);
 
         if ($model != null) {
@@ -1200,7 +1182,7 @@ class TMigrateDataController extends Controller
         $model->id = $type['id'];
         $model->state_id = TestCaseType::STATE_ACTIVE;
         $model->type_id = empty($type['type_id']) ? 1 : $type['type_id'];
-        echo __FUNCTION__ . ":Saving  :" . $type['title'] . PHP_EOL;
+       
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
@@ -1215,7 +1197,7 @@ class TMigrateDataController extends Controller
     protected function saveInventoryHistories($inventoryHistories)
     {
         foreach ($inventoryHistories as $inventoryHistory) {
-           // echo __FUNCTION__ . ":Reading  :" . $inventoryHistory['id'] . PHP_EOL;
+          
             $model = Consume::findOne($inventoryHistory['id']);
             if ($model != null) {
                 continue;
@@ -1237,13 +1219,13 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saving  : Inventory History " . PHP_EOL;
+       
     }
 
     protected function saveInventoryOrders($inventoryOrders)
     {
         foreach ($inventoryOrders as $inventoryOrder) {
-            //echo __FUNCTION__ . ":Reading  :" . $inventoryOrder['id'] . PHP_EOL;
+            
             $model = Order::findOne($inventoryOrder['id']);
             if ($model != null) {
                 continue;
@@ -1265,12 +1247,12 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         }
-        echo __FUNCTION__ . ":Saving  : Inventory Order " . PHP_EOL;
+        
     }
 
     protected function saveDocumentTypes($type)
     {
-       // echo __FUNCTION__ . ":Reading  :" . $type['title'] . PHP_EOL;
+      
         $model = DocumentType::findOne($type['id']);
         if ($model != null) {
             return;
@@ -1290,7 +1272,7 @@ class TMigrateDataController extends Controller
         {
             $model->created_on = null;
         }
-       // echo __FUNCTION__ . ":Saving  :" . $type['title'] . PHP_EOL;
+       
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
@@ -1304,7 +1286,7 @@ class TMigrateDataController extends Controller
 
     protected function saveAssetTypes($type)
     {
-       // echo __FUNCTION__ . ":Reading  :" . $type['title'] . PHP_EOL;
+       
         $model = AssetType::findOne($type['id']);
         if ($model != null) {
             return;
@@ -1330,12 +1312,12 @@ class TMigrateDataController extends Controller
         } catch (Exception $e) {
             echo $e->getTraceAsString();
         }
-        echo __FUNCTION__ . ":Saving  :" . PHP_EOL;
+      
     }
 
     protected function saveExpenseTypes($type)
     {
-       // echo __FUNCTION__ . ":Reading  :" . $type['title'] . PHP_EOL;
+       
         $model = ExpenseType::findOne($type['id']);
         if ($model != null) {
             return;
@@ -1351,7 +1333,7 @@ class TMigrateDataController extends Controller
         if ($user == null) {
             $model->created_by_id = 3;
         }
-       // echo __FUNCTION__ . ":Saving  :" . $type['title'] . PHP_EOL;
+     
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
@@ -1364,7 +1346,7 @@ class TMigrateDataController extends Controller
     }
     protected function saveVendorTypes($type)
     {
-        echo __FUNCTION__ . ":Reading  :" . $type . PHP_EOL;
+        
         $model = VendorType::findOne($type);
         if ($model != null) {
             return;
@@ -1377,7 +1359,6 @@ class TMigrateDataController extends Controller
         $model->state_id = VendorType::STATE_ACTIVE;
         $model->created_by_id = 3;
         
-        echo __FUNCTION__ . ":Saving  :" . $type . PHP_EOL;
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
@@ -1391,7 +1372,7 @@ class TMigrateDataController extends Controller
     
     protected function saveAnnouncementCategory($type)
     {
-        echo __FUNCTION__ . ":Reading  :" . $type . PHP_EOL;
+        
         $model = AnnouncementCategory::findOne($type);
         if ($model != null) {
             return;
@@ -1403,8 +1384,7 @@ class TMigrateDataController extends Controller
         $model->title = $this->getAnnouncementCategory($type);
         $model->state_id = AnnouncementCategory::STATE_ACTIVE;
         $model->created_by_id = 3;
-        
-        echo __FUNCTION__ . ":Saving  :" . $type . PHP_EOL;
+       
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
@@ -1418,7 +1398,7 @@ class TMigrateDataController extends Controller
     
     protected function saveAnnouncementPostUser($departments,$post)
     {
-        echo __FUNCTION__ . ":Reading  :" . $post . PHP_EOL;
+        
 
         $dept_ids = explode(',', $departments);
         foreach ($dept_ids as $id) {
@@ -1440,7 +1420,6 @@ class TMigrateDataController extends Controller
                 {
                     $model->created_on = null;
                 }
-                echo __FUNCTION__ . ":Saving  :" . $post . PHP_EOL;
                 try {
                     if (! $model->save()) {
                         VarDumper::dump($model->errors);
@@ -1452,12 +1431,13 @@ class TMigrateDataController extends Controller
                 } 
             }
        
-        }   
+        }  
+        
     }
     
     protected function savePollTypes($type)
     {
-        echo __FUNCTION__ . ":Reading  :" . $type . PHP_EOL;
+        
         $model = PollType::findOne($type);
         if ($model != null) {
             return;
@@ -1470,7 +1450,6 @@ class TMigrateDataController extends Controller
         $model->state_id = PollType::STATE_ACTIVE;
         $model->created_by_id = 3;
         
-        echo __FUNCTION__ . ":Saving  :" . $type . PHP_EOL;
         try {
             if (! $model->save()) {
                 VarDumper::dump($model->errors);

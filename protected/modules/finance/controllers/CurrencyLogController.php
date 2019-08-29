@@ -33,6 +33,7 @@ class CurrencyLogController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -47,12 +48,11 @@ class CurrencyLogController extends TController
 												'update',
 												'clone',
 												'ajax',
-												'mass'
 										],
 										'allow' => true,
-										'roles' => [
-												'@'
-										]
+								    'matchCallback' => function () {
+								    return User::isManager();
+								    }
 								],
 								[
 										'actions' => [
@@ -238,6 +238,18 @@ class CurrencyLogController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = CurrencyLog::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the CurrencyLog model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

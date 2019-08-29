@@ -51,18 +51,26 @@ class ReleaseSheetController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
-                            'view',
                             'update',
                             'clone',
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                        return User::hasRole('Manager');
+                        }
+                        ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
                             'ajax',
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::hasRole('Employee');
+                        }
                     ],
                     [
                         'actions' => [

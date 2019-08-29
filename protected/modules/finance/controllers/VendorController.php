@@ -39,6 +39,7 @@ class VendorController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -53,12 +54,11 @@ class VendorController extends TController
 												'update',
 												'clone',
 												'ajax',
-												'mass'
 										],
 										'allow' => true,
-										'roles' => [
-												'@'
-										]
+								    'matchCallback' => function () {
+								    return User::isManager();
+								    }
 								],
 								[
 										'actions' => [
@@ -252,6 +252,19 @@ class VendorController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Vendor::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
+    
     /**
      * Finds the Vendor model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

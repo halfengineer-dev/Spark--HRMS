@@ -1,8 +1,15 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\modules\qa\controllers;
 
 use app\components\TActiveForm;
@@ -46,19 +53,27 @@ class TypeController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
-                            'clone',
-                            'ajax',
+                            'clone'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole('Manager');
+                        }
                     ],
                     [
                         'actions' => [
-                            
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
+                    ],
+                    [
+                        'actions' => [
+
                             'view'
                         ],
                         'allow' => true,
@@ -114,7 +129,7 @@ class TypeController extends TController
         $model = new Type();
         $model->loadDefaultValues();
         $model->state_id = Type::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -124,7 +139,7 @@ class TypeController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([]);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -150,7 +165,7 @@ class TypeController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -168,29 +183,28 @@ class TypeController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Type();
         $model->loadDefaultValues();
-        
-        $model->title  = $old->title;
-        
-        $model->description  = $old->description;
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->title = $old->title;
+
+        $model->description = $old->description;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing Type model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -201,7 +215,7 @@ class TypeController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -246,7 +260,7 @@ class TypeController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the Type model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -258,10 +272,10 @@ class TypeController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Type::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -271,7 +285,7 @@ class TypeController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -327,7 +341,7 @@ class TypeController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

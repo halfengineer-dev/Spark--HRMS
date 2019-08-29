@@ -19,7 +19,7 @@ use kartik\date\DatePicker;
         'id' => 'leave-request-form'
     ]);
     
-    echo $form->errorSummary($model);
+   // echo $form->errorSummary($model);
     ?>
 
 

@@ -1,6 +1,7 @@
 <?php
 use app\modules\workflow\widgets\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Cheque */
 
@@ -32,12 +33,19 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-
-			<div class="col-md-6">
+	<div class="col-md-4">
+		<?php
+    echo Html::img($model->getImageUrl(), [
+        'class' => 'img-responsive',
+        'alt' => $model,
+        'width' => '200',
+        'height' => '200'
+    ])?><br /> <br />
+  
+					<hr />
 		<?php  echo $model->content;?>
-		</div>
-
-			<div class="col-md-6">
+		  </div>
+			<div class="col-md-8">
     <?php
 
 echo \app\components\TDetailView::widget([
@@ -51,7 +59,6 @@ echo \app\components\TDetailView::widget([
             'issued_to',
             'amount',
             'is_payee:boolean',
-            'image_file',
             [
                 'attribute' => 'expense_id',
                 'format' => 'raw',

@@ -18,7 +18,6 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 use Yii;
-use yii\console\Exception;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
@@ -66,12 +65,12 @@ class ProjectStatusController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole('Employee');
+                        }
                     ],
                     [
                         'actions' => [
@@ -107,7 +106,7 @@ class ProjectStatusController extends TController
         }
 
         $dataProvider = $searchModel->search($params);
-  
+
         $this->updateMenuItems($searchModel);
 
         if (\yii::$app->request->isAjax && $id != null) {
@@ -493,6 +492,7 @@ class ProjectStatusController extends TController
                 }
         }
     }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';

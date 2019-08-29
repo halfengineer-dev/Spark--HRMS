@@ -8,6 +8,7 @@ namespace app\modules\company\controllers;
 use Yii;
 use Imagine\Image\ManipulatorInterface;
 use app\modules\company\models\Company;
+use app\modules\employee\models\Profile;
 use app\modules\company\models\search\Company as CompanySearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
@@ -35,6 +36,7 @@ class CompanyController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass',
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -49,14 +51,13 @@ class CompanyController extends TController
 												'update',
 										        'clone', 
 												'ajax',
-												'mass',
 										        'image',
 										        'move'
 										],
 										'allow' => true,
-										'roles' => [
-												'@'
-										]
+								    'matchCallback' => function () {
+								    return User::isManager();
+								    }
 								],
 								[
 										'actions' => [
@@ -245,6 +246,34 @@ class CompanyController extends TController
         }
         $model->user_id = $ids;
         
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+      
+        if (isset($post['Company']) && isset($post['Company']['user_id'])) {
+            
+            $companyIds = ($post['Company']['user_id']);
+            if (! empty($companyIds)) {
+                foreach ($companyIds as $cmpnyId) {
+                    $companyIds = Profile::findActive()->where([
+                       'resume_id' => $cmpnyId
+                       ])->one();
+                             if (! empty($companyIds)){
+                                $companyIds->company_id = $model->id;                                 
+                                $companyIds->save();               
+                        } 
+                    }
+            }
+            Yii::$app->session->setFlash('success', 'User successfully updated');
+            return  $this->redirect ([
+                'view',
+                'id' => $model->id
+            ] );
+        }
+      
+        $this->updateMenuItems($model);
         return  $this->render ( 'move', [
             'model' => $model
         ]);
@@ -290,6 +319,18 @@ class CompanyController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Company::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the Company model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

@@ -87,6 +87,12 @@ class Project extends \app\components\TActiveRecord
     const STATE_ARCHIVED = 7;
 
     const IS_ARCHIVED = 1;
+     
+    const IS_NOT_ARCHIVED = 0;
+    
+    const IS_PUBLIC = 0;
+    
+    const IS_PRIVATE = 1;
 
     public function __toString()
     {
@@ -1855,5 +1861,17 @@ class Project extends \app\components\TActiveRecord
             ]);
         }
         return isset($project) ? (int) $project->count() : 0;
+    }
+    
+    public static function getLast12Months()
+    {
+        $date = new \DateTime(date('Y-m'));
+        $date->modify('-1 year');
+        $months=[];
+        for ($i = 0; $i < 12; $i ++) {
+            $date->modify('+1 months');
+            $months[] = $date->format('Y-m');
+        }
+        return $months;
     }
 }

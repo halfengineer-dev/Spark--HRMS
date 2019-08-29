@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\poll\controllers;
 
@@ -35,7 +41,8 @@ class ResponseController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -45,17 +52,24 @@ class ResponseController extends TController
                     [
                         'actions' => [
                             'index',
-                            'add',
                             'view',
                             'update',
-                            // 'delete',
-                            'ajax',
-                            'mass'
+                            'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRole("Manager");
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'add',
+                            'update'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasRole("Employee");
+                        }
                     ],
                     [
                         'actions' => [
@@ -97,7 +111,6 @@ class ResponseController extends TController
      */
     public function actionView($id)
     {
-       
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         return $this->render('view', [
@@ -127,8 +140,8 @@ class ResponseController extends TController
         }
 
         if (is_numeric($id)) {
-            $resume = Post::findOne($id);
-            if ($resume)
+            $poll = Post::findOne($id);
+            if ($poll)
                 $model->question_id = $id;
             else
                 throw new NotFoundHttpException('The requested post does not exist.');
@@ -149,7 +162,8 @@ class ResponseController extends TController
         }
         $this->updateMenuItems();
         return $this->render('add', [
-            'model' => $model
+            'model' => $model,
+            'question' => $poll
         ]);
     }
 
@@ -273,7 +287,6 @@ class ResponseController extends TController
                 break;
             case 'index':
                 {
-                 
 
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

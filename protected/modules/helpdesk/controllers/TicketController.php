@@ -13,7 +13,6 @@ use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 use app\modules\helpdesk\models\search\TicketType;
 use Yii;
-use function yii\db\SchemaBuilderTrait\date;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\helpers\Url;
@@ -39,7 +38,8 @@ class TicketController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'update'
+                            'update',
+                            'mass',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -54,7 +54,6 @@ class TicketController extends TController
                             'view',
                             'clone',
                             'ajax',
-                            'mass',
                             'reassign',
                             'search',
                             'select',
@@ -368,6 +367,18 @@ class TicketController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Ticket::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the Ticket model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

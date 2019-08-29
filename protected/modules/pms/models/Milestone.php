@@ -531,7 +531,9 @@ class Milestone extends \app\components\TActiveRecord
         $total = 0;
         $query = self::find()->alias('t');
         $query->andWhere([
-            'DATE(`t`.`created_on`)' => $date
+            'like',      
+            '(`t`.`created_on`)',
+            $date
         ]);
 
         if ($company_id != null) {
@@ -540,7 +542,6 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-
         $query->sum('amount');
         if ($query != null) {
             foreach ($query->each() as $model) {
