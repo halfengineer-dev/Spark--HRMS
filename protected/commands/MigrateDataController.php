@@ -431,7 +431,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionUsers()
     {
         $i = 0;
-        while ($i < MAX_USERS) {
+        while ($i < self::MAX_USERS) {
             $i ++;
             $this->saveUserId($i, true);
         }
