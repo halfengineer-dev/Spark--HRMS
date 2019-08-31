@@ -27,6 +27,10 @@ class Announcements extends TBaseWidget
         
         $query = Post::find()->alias('p')->andWhere([
             'p.state_id' => Post::STATE_PUBLISHED
+        ])->andWhere([
+            '>=',
+            'p.end_time',
+           date('Y-m-d')
         ])->joinWith('postUsers as ps');
         
         $query->andWhere([

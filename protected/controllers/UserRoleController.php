@@ -32,6 +32,7 @@ class UserRoleController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -46,7 +47,6 @@ class UserRoleController extends TController
 												'update',
 												//'delete',
 												'ajax',
-												'mass'
 										],
 										'allow' => true,
 										'roles' => [
@@ -201,6 +201,18 @@ class UserRoleController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = UserRole::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the UserRole model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

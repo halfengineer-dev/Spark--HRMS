@@ -53,7 +53,9 @@ use app\modules\poll\models\Type as PollType;
 use app\modules\qa\models\TestPlan;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\inventory\models\Consume;
-class TMigrateDataController extends Controller
+use app\components\TConsoleController;
+
+class TMigrateDataController extends TConsoleController
 {
 
     protected function saveTrainingFeedbacks($feedbacks)
@@ -526,7 +528,6 @@ class TMigrateDataController extends Controller
         if ($user != null) {
             return false;
         }
-        
         if($id == '3'){
             $loadProfile= false;
         }
@@ -538,28 +539,37 @@ class TMigrateDataController extends Controller
         }
         $data = $data['detail'];
         
-        if (defined('STATE_CHECK')) {
-        if ($data['state_id'] != User::STATE_ACTIVE) {
+        if (defined('STATE_CHECK') && $data['state_id'] != User::STATE_ACTIVE) {
             return false;
         }
-         }
         
-         echo __FUNCTION__ . ":Loading User: " .$id."data-id". $data['id'] . PHP_EOL;
+         self::log( __FUNCTION__ . ":Loading User: ".$data['id'] . PHP_EOL);
         
         $user = new User();
         $user->loadDefaultValues();
         $user->setAttributes($data);
         $user->id = $data['id'];
-        
+        $user->full_name=  preg_replace('/s+/', '',$data["full_name"]); 
         $user->type_id = $data['department_id'];
         $user->created_on = $data['create_time'];
         if(isset($user->created_on) && $user->created_on == "0000-00-00 00:00:00")
         {
             $user->created_on = null;
         }
+        if(isset($user->last_action_time) && $user->last_action_time == "0000-00-00 00:00:00")
+        {
+            $user->last_action_time = null;
+        }
+        if(isset($user->last_visit_time) && $user->last_visit_time == "0000-00-00 00:00:00")
+        {
+            $user->last_visit_time = null;
+        }
+        if(isset($user->last_password_change) && $user->last_password_change == "0000-00-00 00:00:00")
+        {
+            $user->last_password_change = null;
+        }
         $user->created_by_id = $data['create_user_id'];
         
-        echo __FUNCTION__ . ":Saving User: " . $user->email . PHP_EOL;
         if (! empty($data['role'])) {        
             $role = $this->saveRole($data['role']);
             $user->role_id = $role->id;
@@ -575,7 +585,7 @@ class TMigrateDataController extends Controller
             echo $e->getTraceAsString();
             // return false;
         }
-        echo __FUNCTION__ . ":Saved User: " . $user->email . PHP_EOL;
+        self::log( __FUNCTION__ . ":Saved User: " . $user->email . PHP_EOL);
         
       
         if (! empty($data['company'])) {
@@ -585,16 +595,36 @@ class TMigrateDataController extends Controller
             $this->saveDepartment($data['department']);
         } 
         
-           if (! empty($data['files'])) {
+        if (! empty($data['files'])) {
           $this->saveFiles($data['files'], $user);
-          }
-          if (! empty($data['feeds'])) {
-          $this->saveFeeds($data['feeds'], $user);
-          }
-         
-         if (! empty($data['comments'])) {
-          $this->saveComments($data['comments'], $user);
-          }
+        }
+ 
+        
+        /* Get all feeds of the user */
+      /*   $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/id/".$user->id);
+        $feeds_data = json_decode($feeds_data_json, true);
+      
+        if ($feeds_data == null || empty($feeds_data['list'])) {
+            return false;
+        }
+        $feeds_data = $feeds_data['list'];
+        if (! empty($feeds_data)) {
+            $this->saveFeeds($feeds_data, $user);
+        } */
+        /* End of Feed data of the user */
+        
+        /* Get all commments of the user */
+      /*   $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/id/" . $user->id);
+        $comments_data = json_decode($comments_data_json, true);
+        if ($comments_data == null || empty($comments_data['list'])) {
+            return false;
+        }
+        $comments_data = $comments_data['list'];
+        if (! empty($feeds_data)) {
+            $this->saveComments($comments_data, $user);
+        } */
+        /* End of Comment data of the user */
+            
    
         if ($loadProfile && ! empty($data['profiles'])) {
             $this->saveEmployee($data);
@@ -639,7 +669,7 @@ class TMigrateDataController extends Controller
             $model->loadDefaultValues();
             $model->setAttributes($profile);
             $model->id = $profile['user_id'];
-            $model->full_name = $data['full_name'];
+            $model->full_name = preg_replace('/s+/', '',$data["full_name"]);
             $model->emp_code = isset($profile['emp_id'])? $profile['emp_id']:'null';
             $model->designation_id = empty($profile['offered_designation']) ? 4 : $profile['offered_designation'];
             $model->job_description = empty($profile['job_description']) ? "Yet to be defined" : $profile['job_description'];
@@ -741,7 +771,6 @@ class TMigrateDataController extends Controller
     protected function saveFeeds($feeds, $user)
     {
         foreach ($feeds as $feed) {
-
             $model = Feed::findOne($feed['id']);
             if ($model != null) {
                 continue;
@@ -927,7 +956,7 @@ class TMigrateDataController extends Controller
                     VarDumper::dump($model->errors);
                 }
            } catch (Exception $e) {
-               echo $e->getTraceAsString();
+               self::log(__FUNCTION__ . $e->getTraceAsString());
            }
             
         }
@@ -959,8 +988,8 @@ class TMigrateDataController extends Controller
               
  
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
       }
@@ -1035,7 +1064,7 @@ class TMigrateDataController extends Controller
                     // return false;
                 }
             } catch (Exception $e) {
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getTraceAsString());
             }
         }
       
@@ -1069,7 +1098,7 @@ class TMigrateDataController extends Controller
                     // return false;
                 }
             } catch (Exception $e) {
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getTraceAsString());
             }
            
         }
@@ -1100,7 +1129,7 @@ class TMigrateDataController extends Controller
                     // return false;
                 }
             } catch (Exception $e) {
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getTraceAsString());
             }
         }
     }
@@ -1113,7 +1142,6 @@ class TMigrateDataController extends Controller
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
 
@@ -1159,8 +1187,8 @@ class TMigrateDataController extends Controller
                     $this->saveFeeds($detail['feeds'], $case);
                 }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
@@ -1190,7 +1218,7 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
     }
 
@@ -1280,7 +1308,7 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
     }
 
@@ -1310,7 +1338,7 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
       
     }
@@ -1341,7 +1369,7 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
     }
     protected function saveVendorTypes($type)
@@ -1366,7 +1394,7 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
     }
     
@@ -1392,7 +1420,7 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+              self::log(__FUNCTION__ . $e->getTraceAsString());
         }
     }
     
@@ -1427,7 +1455,7 @@ class TMigrateDataController extends Controller
                         // return false;
                     }
                 } catch (Exception $e) {
-                    echo $e->getTraceAsString();
+                    self::log(__FUNCTION__ . $e->getTraceAsString());
                 } 
             }
        
@@ -1457,7 +1485,8 @@ class TMigrateDataController extends Controller
                 // return false;
             }
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+     
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
     }
     

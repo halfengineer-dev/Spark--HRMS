@@ -38,11 +38,7 @@ echo TBaseDashBox::widget([
                 '/pms/project/index'
             ]),
 
-            'data' => Project::find()->andWhere([
-                'in',
-                'id',
-                Team::myProjects()
-            ])->count(),
+            'data' => Project::find()->count(),
             'header' => Project::label(2)
         ],
         [
@@ -50,21 +46,7 @@ echo TBaseDashBox::widget([
                 '/pms/task/index'
             ]),
 
-            'data' => Task::find()->andWhere([
-                'assign_to_id' => Yii::$app->user->id
-            ])
-                ->andFilterWhere([
-                'in',
-                'state_id',
-                [
-                    Task::STATE_ASSIGNED,
-                    Task::STATE_INPROGRESS,
-                    Task::STATE_NEW,
-                    Task::STATE_UNDERREVIEW,
-                    Task::STATE_HOLD
-                ]
-            ])
-                ->count(),
+            'data' => Task::find()->count(),
             'header' => Task::label(2)
         ]
     ]

@@ -263,6 +263,18 @@ class FileController extends TController
             'index'
         ]);
     }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = File::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
 
     /**
      * Finds the File model based on its primary key value.

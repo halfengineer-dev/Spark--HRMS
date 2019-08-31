@@ -43,7 +43,8 @@ class GoalController extends TController
                             'edit',
                             'target',
                             'final-review',
-                            'manage'
+                            'manage',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -52,7 +53,11 @@ class GoalController extends TController
                     ],
                     [
                         'actions' => [
-                            'team-review'
+                            'index',
+                            'add',
+                            'update',
+                            'team-review',
+                            'clone'
                             ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -61,13 +66,8 @@ class GoalController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
-                            'add',
                             'view',
-                            'update',
-                            'clone',
                             'ajax',
-                            'mass',
                             'my'
                         ],
                         'allow' => true,
@@ -370,6 +370,18 @@ class GoalController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Goal::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing Goal model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

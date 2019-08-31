@@ -282,27 +282,6 @@ CREATE TABLE IF NOT EXISTS `tbl_user_role` (
   INDEX(`rank_id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
--- -------------------------------------------
--- TABLE `tbl_favorite`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_favorite`;
-CREATE TABLE IF NOT EXISTS `tbl_favorite` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `project_id` int(11) DEFAULT NULL,
-  `model_type` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `model_id` int(11) NOT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `created_on` datetime DEFAULT NULL,
-  `created_by_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  INDEX(`project_id`),
-  INDEX(`model_type`),
-  INDEX(`model_id`),
-  INDEX(`state_id`),
-  INDEX(`created_by_id`),
-  KEY `fk_favorite_create_user` (`created_by_id`),
-  CONSTRAINT `fk_favorite_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_user_status`

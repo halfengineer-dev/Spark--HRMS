@@ -6,14 +6,42 @@
 namespace app\modules\inventory\controllers;
 
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\User;
 
 /**
  * Default controller for the `inventory` module
  */
 class DefaultController extends TController
 {
+
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'index'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ]
+                ]
+            ]
+        ];
+    }
+
     /**
      * Renders the index view for the module
+     *
      * @return string
      */
     public function actionIndex()

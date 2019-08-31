@@ -34,7 +34,8 @@ class DepartmentController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -49,7 +50,6 @@ class DepartmentController extends TController
                             'update',
                             'clone', 
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -241,6 +241,18 @@ class DepartmentController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Department::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the Department model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

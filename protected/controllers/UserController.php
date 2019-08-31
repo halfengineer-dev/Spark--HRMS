@@ -28,7 +28,7 @@ use app\modules\pms\models\Task;
 use app\modules\review\models\Goal;
 use app\models\UserTransferForm;
 use app\modules\qa\models\Request;
-
+use app\models\EmailQueue;
 /**
  * UserController implements the CRUD actions for User model.
  */
@@ -254,25 +254,22 @@ class UserController extends TController
                     'email' => $email
                 ]);
                 if ($user) {
-                    
                     $user->generatePasswordResetToken();
                     if (! $user->save()) {
                         throw new HttpException("Cant Generate Authentication Key");
                     }
+                    
                     $email = $user->email;
-                    $view = "passwordResetToken";
                     $sub = "Recover Your Account at: " . \Yii::$app->params['company'];
-                    
-                    Yii::$app->mailer->compose([
-                        'html' => 'passwordResetToken'
-                    ], [
-                        'user' => $user
-                    ])
-                        ->setTo($email)
-                        ->setFrom(\Yii::$app->params['adminEmail'])
-                        ->setSubject($sub)
-                        ->send();
-                    
+                        EmailQueue::add([
+                            'from' => \Yii::$app->params['adminEmail'],
+                            'to' => $email,
+                            'subject' => $sub,
+                            'html' => \yii::$app->view->renderFile('@app/mail/passwordResetToken.php', [
+                                'user' => $user
+                            ])
+                        ]);
+                        
                     \Yii::$app->session->setFlash('success', 'Please check your email to reset your password.');
                 } else {
                     
@@ -294,6 +291,9 @@ class UserController extends TController
         $model = User::findByPasswordResetToken($token);
         if (! ($model)) {
             \Yii::$app->session->setFlash('error', 'This URL is expired.');
+            return $this->redirect([
+                'user/recover'
+            ]);          
         }
         $newModel = new User([
             'scenario' => 'resetpassword'
@@ -719,7 +719,7 @@ class UserController extends TController
 					/* 'htmlOptions'=>[], */
 					'visible' => User::isManager()
                     );
-                
+                 if ($model != null)
                 $this->menu['add-profile'] = array(
                     'label' => '<span class="glyphicon glyphicon-plus">Profile</span>',
                     'title' => Yii::t('app', 'Add Profile'),
