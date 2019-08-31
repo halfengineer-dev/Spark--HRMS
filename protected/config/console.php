@@ -132,13 +132,7 @@ $config['modules']['payroll'] = [
 $config['modules']['helpdesk'] = [
     'class' => 'app\modules\helpdesk\Module'
 ];
-$config['modules']['feature'] = [
-    'class' => 'app\modules\feature\Module'
-];
 $config['modules']['announcement'] = [
     'class' => 'app\modules\announcement\Module'
-];
-$config['modules']['api'] = [
-    'class' => 'app\modules\api2\Module'
 ];
 return $config;
