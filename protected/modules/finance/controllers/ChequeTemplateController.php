@@ -52,9 +52,9 @@ class ChequeTemplateController extends TController
                             'ajax',
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [

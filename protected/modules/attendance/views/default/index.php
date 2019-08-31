@@ -3,6 +3,7 @@ use app\modules\attendance\models\Record;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
 use app\base\TBaseDashBox;
+use app\modules\attendance\models\LeaveRequest;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Events'),
@@ -73,7 +74,7 @@ echo TBaseDashBox::widget([
 <?php
 $present = Record::monthly(Record::STATE_PRESENT, null, 'day');
 $absent = Record::monthly(Record::STATE_ABSENT, null, 'day');
-$leave = Record::monthly(Record::STATE_LEAVE, null, 'day');
+$leave = LeaveRequest::monthly(LeaveRequest::STATE_APPROVED, null, 'start_date');
 echo Highcharts::widget([
     'options' => [
         'credits' => array(
@@ -140,8 +141,8 @@ $record['y'] = Record::findActive(Record::STATE_ABSENT)->andWhere([
 $final[] = $record;
 
 $record['name'] = "Leave";
-$record['y'] = Record::findActive(Record::STATE_LEAVE)->andWhere([
-    'day' => $today
+$record['y'] = LeaveRequest::findActive(LeaveRequest::STATE_APPROVED)->andWhere([
+    'start_date' => $today
 ])->count();
 
 $final[] = $record;

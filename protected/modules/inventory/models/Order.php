@@ -26,6 +26,7 @@ use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\modules\finance\models\Vendor;
 
 class Order extends \app\components\TActiveRecord
 {
@@ -42,11 +43,7 @@ class Order extends \app\components\TActiveRecord
 
     public static function getVendorOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map ( Vendor::find ()->all (), 'id', 'title' );
     }
 
     public function getVendor()

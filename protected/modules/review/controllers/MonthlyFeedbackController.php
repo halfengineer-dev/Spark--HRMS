@@ -35,7 +35,8 @@ class MonthlyFeedbackController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -50,12 +51,11 @@ class MonthlyFeedbackController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isManager();
+                        }
                     ],
                     [
                         'actions' => [
@@ -228,6 +228,18 @@ class MonthlyFeedbackController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = MonthlyFeedback::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Truncate an existing MonthlyFeedback model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

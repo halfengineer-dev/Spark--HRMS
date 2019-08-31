@@ -42,7 +42,8 @@ class UserStatusController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -57,7 +58,6 @@ class UserStatusController extends TController
                             'update',
                             // 'delete',
                             'ajax',
-                            'mass',
                             'rejected'
                         ],
                         'allow' => true,
@@ -332,6 +332,18 @@ class UserStatusController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = UserStatus::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the UserStatus model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

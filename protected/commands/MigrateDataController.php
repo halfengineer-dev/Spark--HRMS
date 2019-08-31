@@ -9,61 +9,52 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\commands;
 
 use app\models\Department;
+use app\models\Feed;
 use app\models\User;
-use app\modules\company\models\Company;
-use app\modules\employee\models\Designation;
-use app\modules\pms\models\Client;
-use app\modules\training\models\Session;
-use yii\console\Controller;
-use yii\helpers\VarDumper;
-use app\modules\skill\models\Skill;
-use app\modules\training\models\Feedback;
-use app\modules\review\models\Goal;
-use app\modules\poll\models\Post;
-use yii\base\Exception;
-use app\modules\qa\models\TestCase;
-use app\modules\attendance\models\Record;
+use app\models\UserStatus;
+use app\modules\announcement\models\Post as AnnouncementPost;
+use app\modules\asset\models\Device;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Holiday;
 use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
+use app\modules\company\models\Company;
+use app\modules\employee\models\Designation;
+use app\modules\finance\models\Expense;
+use app\modules\finance\models\Vendor;
+use app\modules\inventory\models\Consume;
 use app\modules\inventory\models\Item;
 use app\modules\inventory\models\Order;
-use app\modules\inventory\models\Consume;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\wiki\models\Document;
-use app\modules\finance\models\Expense;
-use app\modules\asset\models\Device;
+use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
-use app\modules\finance\models\Vendor;
-use app\modules\pms\models\ProjectStatus;
-use app\models\UserStatus;
-use app\modules\announcement\models\Post as AnnouncementPost;
-use app\modules\qa\models\Request;
-use app\modules\qa\models\TestPlan;
+use app\modules\poll\models\Post;
+use app\modules\qa\models\TestCase;
+use app\modules\review\models\Goal;
+use app\modules\skill\models\Skill;
+use app\modules\training\models\Feedback;
+use app\modules\training\models\Session;
+use app\modules\wiki\models\Document;
+use yii\base\Exception;
 use yii\helpers\StringHelper;
-use app\modules\employee\models\Profile;
-use app\modules\employee\models\Package;
-use app\modules\employee\models\WorkHistory;
-
+use yii\helpers\VarDumper;
 
 
 define('SERVER_URL', 'http://192.168.10.33/');
 //define('SERVER_URL', 'http://localhost/promis-api/');
 define('STATE_CHECK', true);
-
+define('MIGRATION_IN_PROGRESS', 1 );
 class MigrateDataController extends TMigrateDataController
 {
 
     const MAX = 1200;
-    const MAX_TRAINING = 1000;
 
     public function actionIndex()
     {
-         $this->actionDesignation();
+
+        $this->actionDesignation();
         $this->actionUsers();
         $this->actionDepartment();
         $this->actionCompany();
@@ -74,7 +65,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionPolls();
         $this->actionSkills();
         $this->actionReviews();
-        $this->actionTestCase(); 
+        $this->actionTestCase();
         $this->actionVendors();
         $this->actionInventory();
         $this->actionWikis();
@@ -84,10 +75,8 @@ class MigrateDataController extends TMigrateDataController
         $this->actionAttendance();
         $this->actionHolidays();
         $this->actionLeaveRequest();
-        //$this->actionAnnoucements();   
-        $this->actionProjectStatus();
+        // $this->actionAnnoucements();
         $this->actionUserStatus();
-    
     }
 
     public function actionDepartment()
@@ -107,7 +96,6 @@ class MigrateDataController extends TMigrateDataController
             if ($department != null) {
                 continue;
             }
-      
 
             $department = new Department();
             $department->loadDefaultValues();
@@ -119,13 +107,13 @@ class MigrateDataController extends TMigrateDataController
                 $department->manager_id = 3;
             }
             $department->created_on = $detail['create_time'];
-            //$department->created_by_id = $detail['create_user_id'];
+            // $department->created_by_id = $detail['create_user_id'];
 
             try {
                 if (! empty($detail['manager_id'])) {
                     $this->saveUserId($detail['manager_id']);
                 }
-               
+
                 if (! $department->save(false)) {
                     VarDumper::dump($department->errors);
                     continue;
@@ -140,8 +128,8 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveFeeds($detail['feeds'], $department);
                 }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
@@ -163,7 +151,6 @@ class MigrateDataController extends TMigrateDataController
             if ($company != null) {
                 continue;
             }
-     
 
             $company = new Company();
             $company->loadDefaultValues();
@@ -195,8 +182,8 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveFeeds($detail['feeds'], $company);
                 }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
@@ -220,7 +207,6 @@ class MigrateDataController extends TMigrateDataController
             if ($designation != null) {
                 continue;
             }
-         
 
             $designation = new Designation();
             $designation->loadDefaultValues();
@@ -236,7 +222,6 @@ class MigrateDataController extends TMigrateDataController
                     VarDumper::dump($designation->errors);
                     continue;
                 }
-            
 
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $designation);
@@ -248,24 +233,24 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveFeeds($detail['feeds'], $designation);
                 }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
-    
+
     public function actionTrainings()
     {
         $url = SERVER_URL . "/api/project/trainings";
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch,CURLOPT_URL,$url);
-        curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
         $data_json = curl_exec($ch);
         curl_close($ch);
-       
+
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -273,39 +258,36 @@ class MigrateDataController extends TMigrateDataController
         Session::truncate();
         Feedback::truncate();
         foreach ($data['list'] as $detail) {
-            $trainingSession= Session::findOne([
+            $trainingSession = Session::findOne([
                 'id' => $detail['id']
             ]);
             if ($trainingSession != null) {
                 continue;
             }
- 
-            
+
             $trainingSession = new Session();
             $trainingSession->loadDefaultValues();
             $trainingSession->setAttributes($detail);
             $trainingSession->id = $detail['id'];
             $trainingSession->room_id = 0;
-            $trainingSession->trainer_id = isset($detail['trainer_id'])? $detail['trainer_id']:"";
+            $trainingSession->trainer_id = isset($detail['trainer_id']) ? $detail['trainer_id'] : "";
             $trainer = User::findOne($trainingSession->trainer_id);
             if ($trainer == null) {
                 $trainingSession->trainer_id = 3;
             }
-            $trainingSession->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $trainingSession->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($trainingSession->created_by_id);
             if ($user == null) {
                 $trainingSession->created_by_id = 3;
             }
-            
+
             try {
-                
-           
+
                 if (! $trainingSession->save()) {
                     VarDumper::dump($trainingSession->errors);
                     continue;
                 }
-               
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $trainingSession);
                 }
@@ -318,28 +300,25 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feedbacks'])) {
                     $this->saveTrainingFeedbacks($detail['feedbacks']);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
-    
 
     public function actionProjects()
     {
         $i = 0;
-        
+
         while ($i < self::MAX) {
             $i ++;
             $url = SERVER_URL . "/api/project/view/id/" . $i;
-            echo __FUNCTION__ . ":Loading :" . $url . PHP_EOL;
+            self::log( __FUNCTION__ . ":Loading :" . $url . PHP_EOL);
             $data_json = @file_get_contents($url);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['detail'])) {
-                echo __FUNCTION__ . ":Loading  failed:" . $url . PHP_EOL;
                 continue;
             }
             $detail = $data['detail'];
@@ -350,41 +329,33 @@ class MigrateDataController extends TMigrateDataController
             if ($project == null) {
                 $project = new Project();
             }
-
-            echo __FUNCTION__ . ":Loaded :" . $detail['title'] . PHP_EOL;
             if (defined('STATE_CHECK')) {
                 if ($detail['state_id'] >= Project::STATE_CLOSED) {
-                    echo __FUNCTION__ . ":closed  :" . $i . PHP_EOL;
                     continue;
                 }
             }
-            
+
             $project->loadDefaultValues();
             $project->setAttributes($detail);
-            
-            //VarDumper::dump($detail);
-            if(isset($project->actual_end_date) && $project->actual_end_date == "0000-00-00 00:00:00")
-            {
+
+            // VarDumper::dump($detail);
+            if (isset($project->actual_end_date) && $project->actual_end_date == "0000-00-00 00:00:00") {
                 $project->actual_end_date = null;
             }
-            if(isset($project->actual_start_date) && $project->actual_start_date == "0000-00-00 00:00:00")
-            {
+            if (isset($project->actual_start_date) && $project->actual_start_date == "0000-00-00 00:00:00") {
                 $project->actual_start_date = null;
             }
-            if(isset($project->planned_start_date) && $project->planned_start_date == "0000-00-00")
-            {
+            if (isset($project->planned_start_date) && $project->planned_start_date == "0000-00-00") {
                 $project->planned_start_date = null;
             }
-            if(isset($project->planned_end_date) && $project->planned_end_date == "0000-00-00")
-            {
+            if (isset($project->planned_end_date) && $project->planned_end_date == "0000-00-00") {
                 $project->planned_end_date = null;
             }
-            if($project->planned_start_date == null &&  $project->planned_end_date != null){
+            if ($project->planned_start_date == null && $project->planned_end_date != null) {
                 $project->planned_start_date = $project->planned_end_date;
             }
-            //return FALSE;
-            if(isset($project->planned_end_date) && $project->planned_end_date != null)
-            {
+            // return FALSE;
+            if (isset($project->planned_end_date) && $project->planned_end_date != null) {
                 if (strtotime($project->planned_start_date) > strtotime($project->planned_end_date)) {
                     $project->planned_end_date = $project->planned_start_date;
                 }
@@ -413,15 +384,14 @@ class MigrateDataController extends TMigrateDataController
             if (! empty($detail['client'])) {
                 $this->saveClient($detail['client']);
             }
-            echo __FUNCTION__ . ":Saving Project: " . $project . PHP_EOL;
             if (! $project->save()) {
-                
+
                 VarDumper::dump($project->errors);
                 VarDumper::dump($detail);
                 continue;
             }
 
-            echo __FUNCTION__ . ":Saved Project: " . $project . PHP_EOL;
+            self::log( __FUNCTION__ . ":Saved Project: " . $project . PHP_EOL);
 
             if (! empty($detail['tasks'])) {
                 $this->saveTasks($detail['tasks']);
@@ -430,7 +400,7 @@ class MigrateDataController extends TMigrateDataController
                 $this->saveProjectMilestones($detail['projectMilestones']);
             }
             if (! empty($detail['projectInvoices'])) {
-                $this->saveProjectInvoices($detail['projectInvoices'],$project);
+                $this->saveProjectInvoices($detail['projectInvoices'], $project);
             }
 
             if (! empty($detail['team'])) {
@@ -439,34 +409,31 @@ class MigrateDataController extends TMigrateDataController
             if (! empty($detail['testRequests'])) {
                 $this->saveTestRequests($detail['testRequests']);
             }
-            echo __FUNCTION__ . ": testRequests saved: " . PHP_EOL;
+            self::log(__FUNCTION__ . ": testRequests saved: " . PHP_EOL);
             if (! empty($detail['platforms'])) {
                 $this->savePlatforms($detail['platforms']);
             }
-            echo __FUNCTION__ . ": platforms saved: " . PHP_EOL;
+            self::log( __FUNCTION__ . ": platforms saved: " . PHP_EOL);
 
             if (! empty($detail['comments'])) {
                 $this->saveComments($detail['comments'], $project);
             }
-            echo __FUNCTION__ . ": comments saved: " . PHP_EOL;
+            
             if (! empty($detail['feeds'])) {
                 $this->saveFeeds($detail['feeds'], $project);
             }
-            echo __FUNCTION__ . ": feeds saved: " . PHP_EOL;
             if (! empty($detail['files'])) {
                 $this->saveFiles($detail['files'], $project);
             }
         }
     }
 
-
-
     public function actionUsers()
     {
         $i = 0;
         while ($i < 720) {
             $i ++;
-            $this->saveUserId($i,true);
+            $this->saveUserId($i, true);
         }
     }
 
@@ -480,13 +447,12 @@ class MigrateDataController extends TMigrateDataController
         }
     }
 
-   
     public function actionClients()
     {
         $url = SERVER_URL . "/api/project/clients";
-   
+
         $data_json = @file_get_contents($url);
-        
+
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -495,18 +461,17 @@ class MigrateDataController extends TMigrateDataController
             $client = Client::find()->where([
                 'id' => $detail['id']
             ])->one();
-            
+
             if ($client != null) {
                 continue;
             }
-            
-            
+
             $client = new Client();
             $client->loadDefaultValues();
             $client->setAttributes($detail);
             $client->id = $detail['id'];
-            $client->email = isset($detail['contact_email'])?$detail['contact_email']:"none";
-            $client->phone = isset($detail['contact_phone'])?$detail['contact_phone']:"none";
+            $client->email = isset($detail['contact_email']) ? $detail['contact_email'] : "none";
+            $client->phone = isset($detail['contact_phone']) ? $detail['contact_phone'] : "none";
             $client->created_on = $detail['create_time'];
             $client->created_by_id = $detail['create_user_id'];
             $user = User::findOne($client->created_by_id);
@@ -514,13 +479,12 @@ class MigrateDataController extends TMigrateDataController
                 $client->created_by_id = 3;
             }
             try {
-              
+
                 if (! $client->save(false)) {
                     VarDumper::dump($client->errors);
                     continue;
                 }
-         
-    
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $client);
                 }
@@ -531,22 +495,22 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveFeeds($detail['feeds'], $client);
                 }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
-    
+
     public function actionSkills()
     {
         $url = SERVER_URL . "/api/project/skills";
-    
+
         $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-        
+
             return;
         }
 
@@ -554,7 +518,7 @@ class MigrateDataController extends TMigrateDataController
             $skill = Skill::find()->where([
                 'id' => $detail['id']
             ])->one();
-     
+
             if ($skill != null) {
                 continue;
             }
@@ -565,17 +529,16 @@ class MigrateDataController extends TMigrateDataController
             $skill->loadDefaultValues();
             $skill->setAttributes($detail);
             $skill->id = $detail['id'];
-            $skill->type_id =  $detail['type_id'];
+            $skill->type_id = $detail['type_id'];
             $skill->created_on = $detail['create_time'];
             $skill->created_by_id = $detail['create_user_id'];
             $user = User::findOne($skill->created_by_id);
             if ($user == null) {
                 $skill->created_by_id = 3;
             }
-    
+
             try {
 
-               
                 if (! $skill->save()) {
                     VarDumper::dump($skill->errors);
                     continue;
@@ -594,23 +557,21 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveUserSkills($detail['userSkills']);
                 }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
-    
 
     public function actionPolls()
     {
         $url = SERVER_URL . "/api/project/polls";
-     
+
         $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
 
@@ -623,28 +584,27 @@ class MigrateDataController extends TMigrateDataController
                 continue;
             }
 
-            if ($detail['type_id'] != null){
-                $this->savePollTypes($detail['type_id']+1);
+            if ($detail['type_id'] != null) {
+                $this->savePollTypes($detail['type_id'] + 1);
             }
             $poll = new Post();
             $poll->loadDefaultValues();
             $poll->setAttributes($detail);
             $poll->id = $detail['id'];
-            $poll->created_on = $detail['create_time'];      
+            $poll->created_on = $detail['create_time'];
             $poll->created_by_id = $detail['create_user_id'];
             $user = User::findOne($poll->created_by_id);
             if ($user == null) {
                 $poll->created_by_id = 3;
             }
-            $poll->type_id =  $detail['type_id']+1;
+            $poll->type_id = $detail['type_id'] + 1;
             try {
 
                 if (! $poll->save()) {
                     VarDumper::dump($poll->errors);
                     continue;
                 }
-               
-                
+
                 if (! empty($detail['pollResponses'])) {
                     $this->savepollResponses($detail['pollResponses']);
                 }
@@ -658,31 +618,29 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveFeeds($detail['feeds'], $poll);
                 }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
-    
+
     public function actionReviews()
     {
-
         $url = SERVER_URL . "/api/project/reviews";
- 
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
         }
         Goal::truncate();
-     
-        
+
         foreach ($data['list'] as $detail) {
             $goal = Goal::findOne([
                 'id' => $detail['id']
             ]);
-            
+
             if ($goal != null) {
                 continue;
             }
@@ -693,14 +651,14 @@ class MigrateDataController extends TMigrateDataController
             }
             if ($detail['user_id']) {
                 $user = User::findOne([
-                    'id'=>$detail['user_id'],
-                    'state_id'=>User::STATE_ACTIVE         
+                    'id' => $detail['user_id'],
+                    'state_id' => User::STATE_ACTIVE
                 ]);
                 if (empty($user)) {
                     continue;
                 }
             }
-           
+
             $goal = new Goal();
             $goal->loadDefaultValues();
             $goal->setAttributes($detail);
@@ -708,7 +666,7 @@ class MigrateDataController extends TMigrateDataController
             $goal->manager_id = $detail['manager_id'];
             $manager = User::findOne($goal->manager_id);
             if ($manager == null) {
-                $goal->manager_id  = 3;
+                $goal->manager_id = 3;
             }
             $goal->user_id = $detail['user_id'];
             $goal->created_on = $detail['create_time'];
@@ -717,15 +675,14 @@ class MigrateDataController extends TMigrateDataController
             if ($user == null) {
                 $goal->created_by_id = 3;
             }
-            
+
             try {
-              
+
                 if (! $goal->save()) {
                     VarDumper::dump($goal->errors);
                     continue;
                 }
-                
-                
+
                 if (! empty($detail['reviewFeedbacks'])) {
                     $this->saveReviewFeedbacks($detail['reviewFeedbacks']);
                 }
@@ -738,27 +695,24 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $goal);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
-      
-  
+
     public function actionTestCase()
     {
         $url = SERVER_URL . "/api/project/test-case";
         $data_json = @file_get_contents($url);
-        
+
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
-       TestCase::truncate();
+        TestCase::truncate();
         foreach ($data['list'] as $detail) {
             $case = TestCase::findOne([
                 'id' => $detail['id']
@@ -766,18 +720,18 @@ class MigrateDataController extends TMigrateDataController
             if ($case != null) {
                 continue;
             }
-           
-            if (!empty($detail['type'])) {
+
+            if (! empty($detail['type'])) {
                 $this->saveTestCaseType($detail['type']);
             }
             $case = new TestCase();
             $case->loadDefaultValues();
-            $case->setAttributes($detail); 
+            $case->setAttributes($detail);
             $case->id = $detail['id'];
-            if (!empty($detail['type'])) {
+            if (! empty($detail['type'])) {
                 $case->type_id = $detail['type']['id'];
             }
-            $case->expected_result = empty($detail['expected_result']) ? "-" : $detail['expected_result']; 
+            $case->expected_result = empty($detail['expected_result']) ? "-" : $detail['expected_result'];
             $case->priority_id = empty($detail['priority_id']) ? "1" : $detail['priority_id'];
             $case->platform_id = empty($detail['platform_id']) ? "1" : $detail['platform_id'];
             $case->created_on = $detail['create_time'];
@@ -787,12 +741,12 @@ class MigrateDataController extends TMigrateDataController
                 $case->created_by_id = 3;
             }
             try {
-            
+
                 if (! $case->save()) {
                     VarDumper::dump($case->errors);
                     continue;
                 }
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $case);
                 }
@@ -802,7 +756,6 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $case);
                 }
-             
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
@@ -816,11 +769,10 @@ class MigrateDataController extends TMigrateDataController
         $url = SERVER_URL . "/api/project/attendance";
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
-       
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
+        
         Record::truncate();
         foreach ($data['list'] as $detail) {
             $attendance = Record::findOne([
@@ -829,7 +781,7 @@ class MigrateDataController extends TMigrateDataController
             if ($attendance != null) {
                 continue;
             }
-            
+
             $userExist = User::findOne([
                 'id' => $detail['user_id']
             ]);
@@ -842,20 +794,19 @@ class MigrateDataController extends TMigrateDataController
             $attendance->id = $detail['id'];
             $attendance->created_on = $detail['create_time'];
             $attendance->created_by_id = $detail['create_user_id'];
-            $attendance->total_working_hours = isset($detail['total_working_hours'])?$detail['total_working_hours']:"00:00:00";
+            $attendance->total_working_hours = isset($detail['total_working_hours']) ? $detail['total_working_hours'] : "00:00:00";
             $user = User::findOne($attendance->created_by_id);
             if ($user == null) {
                 $attendance->created_by_id = 3;
             }
-        
-            
+
             try {
-               
+
                 if (! $attendance->save()) {
                     VarDumper::dump($attendance->errors);
                     continue;
                 }
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $attendance);
                 }
@@ -864,27 +815,26 @@ class MigrateDataController extends TMigrateDataController
                 }
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $attendance);
-                } 
-                
-             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                }
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
-            } 
+            }
         }
     }
+
     public function actionAttendanceEvent()
     {
         $url = SERVER_URL . "/api/project/attendance-event";
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
         Event::truncate();
         foreach ($data['list'] as $detail) {
-            $event= Event::findOne([
+            $event = Event::findOne([
                 'id' => $detail['id']
             ]);
             if ($event != null) {
@@ -894,29 +844,27 @@ class MigrateDataController extends TMigrateDataController
             if ($userExist == null) {
                 continue;
             }
-          
-          
+
             $event = new Event();
             $event->loadDefaultValues();
             $event->setAttributes($detail);
             $event->id = $detail['id'];
             $event->type_id = $detail['event_type_id'];
             $event->created_on = $detail['create_time'];
-            $event->machine_event_id = isset($detail['machine_event_id'])? $detail['machine_event_id']:0;
-            $event->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $event->machine_event_id = isset($detail['machine_event_id']) ? $detail['machine_event_id'] : 0;
+            $event->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($event->created_by_id);
             if ($user == null) {
                 $event->created_by_id = 3;
             }
-            
+
             try {
-                
+
                 if (! $event->save()) {
                     VarDumper::dump($event->errors);
                     continue;
                 }
-            
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $event);
                 }
@@ -926,52 +874,49 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $event);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
-       
     }
+
     public function actionHolidays()
     {
         $url = SERVER_URL . "/api/project/holidays";
-       
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-         
             return;
         }
         Holiday::truncate();
         foreach ($data['list'] as $detail) {
-            $holiday= Holiday::findOne([
+            $holiday = Holiday::findOne([
                 'id' => $detail['id']
             ]);
             if ($holiday != null) {
                 continue;
             }
-            
+
             $holiday = new Holiday();
             $holiday->loadDefaultValues();
             $holiday->setAttributes($detail);
             $holiday->id = $detail['id'];
-            $holiday->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $holiday->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($holiday->created_by_id);
             if ($user == null) {
                 $holiday->created_by_id = 3;
             }
-            
+
             try {
-               
+
                 if (! $holiday->save()) {
                     VarDumper::dump($holiday->errors);
                     continue;
                 }
-              
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $holiday);
                 }
@@ -981,22 +926,22 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $holiday);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
+
     public function actionLeaveRequest()
     {
         $url = SERVER_URL . "/api/project/leave-requests";
-        
+
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch,CURLOPT_URL,$url);
-        curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
         $data_json = curl_exec($ch);
         curl_close($ch);
@@ -1006,43 +951,39 @@ class MigrateDataController extends TMigrateDataController
         }
         LeaveRequest::truncate();
         foreach ($data['list'] as $detail) {
-            $leaveRequest= LeaveRequest::findOne([
+            $leaveRequest = LeaveRequest::findOne([
                 'id' => $detail['id']
             ]);
             if ($leaveRequest != null) {
                 continue;
             }
-         
+
             $user = User::findOne($detail['create_user_id']);
             if ($user == null) {
                 continue;
-            } 
+            }
             $leaveRequest = new LeaveRequest();
             $leaveRequest->loadDefaultValues();
             $leaveRequest->setAttributes($detail);
             $leaveRequest->id = $detail['id'];
-            $leaveRequest->start_date = isset($detail['start_date'])?$detail['start_date']:"" ;
-            $leaveRequest->end_date = isset($detail['end_date'])?$detail['end_date']: "0000-00-00 00:00:00";
-            $leaveRequest->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
-            
-            if(isset($leaveRequest->created_on) && $leaveRequest->created_on == "0000-00-00 00:00:00")
-            {
+            $leaveRequest->start_date = isset($detail['start_date']) ? $detail['start_date'] : "";
+            $leaveRequest->end_date = isset($detail['end_date']) ? $detail['end_date'] : "0000-00-00 00:00:00";
+            $leaveRequest->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+
+            if (isset($leaveRequest->created_on) && $leaveRequest->created_on == "0000-00-00 00:00:00") {
                 $leaveRequest->created_on = null;
             }
-            
-            if(isset($leaveRequest->end_date) && $leaveRequest->end_date == "0000-00-00 00:00:00")
-            {
+
+            if (isset($leaveRequest->end_date) && $leaveRequest->end_date == "0000-00-00 00:00:00") {
                 $leaveRequest->end_date = null;
             }
             try {
-                
-               
+
                 if (! $leaveRequest->save()) {
                     VarDumper::dump($leaveRequest->errors);
                     continue;
                 }
-        
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $leaveRequest);
                 }
@@ -1051,56 +992,52 @@ class MigrateDataController extends TMigrateDataController
                 }
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $leaveRequest);
-                } 
-                
+                }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
-    
     }
-    
+
     public function actionInventory()
     {
         $url = SERVER_URL . "/api/project/inventory";
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
         Item::truncate();
         Order::truncate();
         Consume::truncate();
         foreach ($data['list'] as $detail) {
-            $item= Item::findOne([
+            $item = Item::findOne([
                 'id' => $detail['id']
             ]);
             if ($item != null) {
                 continue;
             }
-         
+
             $item = new Item();
             $item->loadDefaultValues();
             $item->setAttributes($detail);
             $item->id = $detail['id'];
-            $item->type_id = $detail['type_id']+1;
-            $item->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $item->type_id = $detail['type_id'] + 1;
+            $item->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($item->created_by_id);
             if ($user == null) {
                 $item->created_by_id = 3;
             }
-            
+
             try {
-               
+
                 if (! $item->save()) {
                     VarDumper::dump($item->errors);
                     continue;
                 }
-              
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $item);
                 }
@@ -1117,61 +1054,61 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveInventoryHistories($detail['inventoryHistories']);
                 }
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
-      
+
     public function actionWikis()
     {
         $url = SERVER_URL . "/api/project/wikis";
-       
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-        
+
             return;
         }
         Document::truncate();
         foreach ($data['list'] as $detail) {
-            $document= Document::findOne([
+            $document = Document::findOne([
                 'id' => $detail['id']
             ]);
             if ($document != null) {
                 continue;
             }
-        
-            if(array_key_exists('type',$detail)){
-                 if (!empty($detail['type'])) {
+
+            if (array_key_exists('type', $detail)) {
+                if (! empty($detail['type'])) {
                     $this->saveDocumentTypes($detail['type']);
-                } 
+                }
             }
-   
+
             $document = new Document();
             $document->loadDefaultValues();
             $document->setAttributes($detail);
             $document->id = $detail['id'];
-            $document->security_type_id = ($detail['security_type_id'] == 2)? 1:0;
+            $document->security_type_id = ($detail['security_type_id'] == 2) ? 1 : 0;
             $document->created_on = $detail['create_time'];
-            $document->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $document->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($document->created_by_id);
             if ($user == null) {
                 $document->created_by_id = 3;
             }
-            $document->type_id = (array_key_exists('type',$detail))?$detail['type']['id']:"1";
-            
-            if(isset($document->content) && strlen($document->content) > 64000 ){
+            $document->type_id = (array_key_exists('type', $detail)) ? $detail['type']['id'] : "1";
+
+            if (isset($document->content) && strlen($document->content) > 64000) {
                 $document->content = strip_tags(StringHelper::truncate($document->content, 64000, '.'));
             }
             try {
-                
+
                 if (! $document->save()) {
                     VarDumper::dump($document->errors);
                     continue;
                 }
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $document);
                 }
@@ -1181,38 +1118,35 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $document);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
-        
     }
- 
-    
+
     public function actionExpenses()
     {
         $url = SERVER_URL . "/api/project/expenses";
-      
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-        
+
             return;
-        }    
+        }
         Expense::truncate();
         foreach ($data['list'] as $detail) {
-            $expense= Expense::findOne([
+            $expense = Expense::findOne([
                 'id' => $detail['id']
             ]);
             if ($expense != null) {
                 continue;
             }
-           
+
             if (! empty($detail['type'])) {
-                $this->saveExpenseTypes($detail['type']);               
+                $this->saveExpenseTypes($detail['type']);
             }
             $expense = new Expense();
             $expense->loadDefaultValues();
@@ -1220,22 +1154,21 @@ class MigrateDataController extends TMigrateDataController
             $expense->id = $detail['id'];
             $expense->created_on = $detail['create_time'];
             $expense->currency_id = 1;
-            $expense->company_id = isset($detail['company'])?$detail['company']['id']:1;
-            $expense->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $expense->company_id = isset($detail['company']) ? $detail['company']['id'] : 1;
+            $expense->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($expense->created_by_id);
             if ($user == null) {
                 $expense->created_by_id = 3;
             }
             $expense->type_id = $detail['type_id'];
-           
+
             try {
-             
+
                 if (! $expense->save()) {
                     VarDumper::dump($expense->errors);
                     continue;
                 }
-              
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $expense);
                 }
@@ -1245,69 +1178,65 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $expense);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
-       
     }
 
     public function actionAssets()
     {
         $url = SERVER_URL . "/api/project/assets";
-      
-         $ch = curl_init();
+
+        $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch,CURLOPT_URL,$url);
-        curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
         $data_json = curl_exec($ch);
         curl_close($ch);
-      
+
         $data = json_decode($data_json, true);
-       if ($data == null || empty($data['list'])) {
+        if ($data == null || empty($data['list'])) {
             return;
         }
         Device::truncate();
         foreach ($data['list'] as $detail) {
-            $device= Device::findOne([
+            $device = Device::findOne([
                 'id' => $detail['id']
             ]);
             if ($device != null) {
                 continue;
             }
-       
+
             if (! empty($detail['type'])) {
                 $this->saveAssetTypes($detail['type']);
-                
             }
             $device = new Device();
             $device->loadDefaultValues();
             $device->setAttributes($detail);
             $device->id = $detail['id'];
             $device->created_on = $detail['create_time'];
-            $device->company_id = isset($detail['company'])?$detail['company']['id']:1;
-            $device->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $device->company_id = isset($detail['company']) ? $detail['company']['id'] : 1;
+            $device->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($device->created_by_id);
             if ($user == null) {
                 $device->created_by_id = 3;
             }
-            if(isset($device->updated_on) && $device->updated_on == "0000-00-00 00:00:00")
-            {
+            if (isset($device->updated_on) && $device->updated_on == "0000-00-00 00:00:00") {
                 $device->updated_on = null;
             }
             $device->type_id = $detail['type_id'];
-         
+
             try {
 
                 if (! $device->save()) {
                     VarDumper::dump($device->errors);
                     continue;
                 }
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $device);
                 }
@@ -1317,24 +1246,22 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $device);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
-      
     }
- 
+
     public function actionAnnoucements()
     {
         $url = SERVER_URL . "/api/project/annoucements";
-      
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-        
+
             return;
         }
         AnnouncementPost::truncate();
@@ -1345,36 +1272,35 @@ class MigrateDataController extends TMigrateDataController
             if ($post != null) {
                 continue;
             }
-            
-            if (isset($detail['type_id']) && $detail['type_id'] != null){
-                $this->saveAnnouncementCategory($detail['type_id']+1);
+
+            if (isset($detail['type_id']) && $detail['type_id'] != null) {
+                $this->saveAnnouncementCategory($detail['type_id'] + 1);
             }
             $post = new AnnouncementPost();
             $post->loadDefaultValues();
             $post->setAttributes($detail);
             $post->id = $detail['id'];
             $post->created_on = $detail['create_time'];
-            $post->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
-            $post->type_id= isset($detail['type_id'])?$detail['type_id']+1:"";
+            $post->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+            $post->type_id = isset($detail['type_id']) ? $detail['type_id'] + 1 : "";
             $user = User::findOne($post->created_by_id);
             if ($user == null) {
                 $post->created_by_id = 3;
             }
-            if(isset($post->created_on) && $post->created_on == "0000-00-00 00:00:00")
-            {
+            if (isset($post->created_on) && $post->created_on == "0000-00-00 00:00:00") {
                 $post->created_on = null;
             }
             try {
-             
+
                 if (! $post->save()) {
                     VarDumper::dump($post->errors);
                     continue;
                 }
-                     
-                if (isset($detail['department_id']) && $detail['department_id'] !=null) {
-                    $this->saveAnnouncementPostUser($detail['department_id'],$post);
+
+                if (isset($detail['department_id']) && $detail['department_id'] != null) {
+                    $this->saveAnnouncementPostUser($detail['department_id'], $post);
                 }
-                
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $post);
                 }
@@ -1384,20 +1310,18 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $post);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
-       
     }
-    
+
     public function actionVendors()
     {
         $url = SERVER_URL . "/api/project/vendors";
-     
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1411,36 +1335,35 @@ class MigrateDataController extends TMigrateDataController
             if ($vendor != null) {
                 continue;
             }
-            if ($detail['type_id'] != null){
-                $this->saveVendorTypes($detail['type_id']+1);
+            if ($detail['type_id'] != null) {
+                $this->saveVendorTypes($detail['type_id'] + 1);
             }
             $vendor = new Vendor();
             $vendor->loadDefaultValues();
             $vendor->setAttributes($detail);
             $vendor->id = $detail['id'];
-            $vendor->full_name = ($detail['full_name'] != null)?$detail['full_name'] :"o";
-            $vendor->state_id =  ($detail['state_id'] == 0)? Vendor::STATE_ACTIVE:Vendor::STATE_INACTIVE;
+            $vendor->full_name = ($detail['full_name'] != null) ? $detail['full_name'] : "o";
+            $vendor->state_id = ($detail['state_id'] == 0) ? Vendor::STATE_ACTIVE : Vendor::STATE_INACTIVE;
             $vendor->created_on = $detail['create_time'];
-            if (!filter_var($vendor->email, FILTER_VALIDATE_EMAIL)) {
+            if (! filter_var($vendor->email, FILTER_VALIDATE_EMAIL)) {
                 $vendor->email = null;
             }
-            $vendor->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $vendor->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($vendor->created_by_id);
             if ($user == null) {
                 $vendor->created_by_id = 3;
             }
-            if(isset($vendor->created_on) && $vendor->created_on == "0000-00-00 00:00:00")
-            {
+            if (isset($vendor->created_on) && $vendor->created_on == "0000-00-00 00:00:00") {
                 $vendor->created_on = null;
             }
-            $vendor->type_id= $detail['type_id']+1;
+            $vendor->type_id = $detail['type_id'] + 1;
             try {
-               
+
                 if (! $vendor->save()) {
                     VarDumper::dump($vendor->errors);
                     continue;
                 }
-                           
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $vendor);
                 }
@@ -1450,116 +1373,24 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $vendor);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
     }
-    
-    
-    public function actionProjectStatus()
-    {
-        $url = SERVER_URL . "/api/project/project-status";
-      
-        $data_json = @file_get_contents($url);
-        $data = json_decode($data_json, true);
-        if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
-            return;
-        }
-        ProjectStatus::truncate();
-        foreach ($data['list'] as $detail) {
-            $projectStatus = ProjectStatus::findOne([
-                'id' => $detail['id']
-            ]);
-            if ($projectStatus != null) {
-                continue;
-            }
-            
-            
-            $user = User::find()->where([
-                'id' => $detail['create_user_id']
-            ])->one();
-            if($user == null ){
-               
-                continue;
-            }
-            if($user){
-                if (defined('STATE_CHECK')) {
-                    if ($user['state_id'] != User::STATE_ACTIVE) {
-                       
-                        continue;
-                    }
-                }
-            }
-            $project = Project::findOne([
-                'id' => $detail['project_id']
-            ]);
-            if($project  == null ){
-                continue;
-            }
-             if( !empty ($detail['project'])){
-                if (defined('STATE_CHECK')) {
-                    if ($detail['project']['state_id'] >= Project::STATE_CLOSED) {
-                        
-                        continue;
-                    }
-                }
-            }  
-            $projectStatus = new ProjectStatus();
-            $projectStatus->loadDefaultValues();
-            $projectStatus->setAttributes($detail);
-            $projectStatus->id = $detail['id'];
-            $projectStatus->created_on = $detail['create_time'];
-            $projectStatus->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
-            $user = User::findOne($projectStatus->created_by_id);
-            if ($user == null) {
-                $projectStatus->created_by_id = 3;
-            }
-            if(isset($projectStatus->created_on) && $projectStatus->created_on == "0000-00-00 00:00:00")
-            {
-                $projectStatus->created_on = null;
-            }
-            try {
-             
-                if (! $projectStatus->save()) {
-                    VarDumper::dump($projectStatus->errors);
-                    continue;
-                }
-                
-                if (! empty($detail['files'])) {
-                    $this->saveFiles($detail['files'], $projectStatus);
-                }
-                if (! empty($detail['comments'])) {
-                    $this->saveComments($detail['comments'], $projectStatus);
-                }
-                if (! empty($detail['feeds'])) {
-                    $this->saveFeeds($detail['feeds'], $projectStatus);
-                }
-                
-            } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
-                // return false;
-            }
-        }
-       
-    }
-    
+
     public function actionUserStatus()
     {
         $url = SERVER_URL . "/api/project/user-status";
-      
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
-            echo __FUNCTION__ . ":failed :" . PHP_EOL;
             return;
         }
-       UserStatus::truncate();
+        UserStatus::truncate();
         foreach ($data['list'] as $detail) {
             $userStatus = UserStatus::findOne([
                 'id' => $detail['id']
@@ -1567,46 +1398,45 @@ class MigrateDataController extends TMigrateDataController
             if ($userStatus != null) {
                 continue;
             }
-            
+
             $user = User::find()->where([
                 'id' => $detail['create_user_id']
             ])->one();
-            if($user == null ){
+            if ($user == null) {
                 continue;
             }
-            if($user){
+            if ($user) {
                 if (defined('STATE_CHECK')) {
                     if ($user['state_id'] != User::STATE_ACTIVE) {
-                     
+
                         continue;
                     }
                 }
             }
-           
+
             $userStatus = new UserStatus();
             $userStatus->loadDefaultValues();
             $userStatus->setAttributes($detail);
             $userStatus->id = $detail['id'];
-            $userStatus->extra_time = isset($detail['extra_time'])? $detail['extra_time']:'0';
-            $userStatus->final_time = isset($detail['final_time'])? $detail['final_time']:'0';
-            $userStatus->work_time = isset($detail['work_time'])? $detail['work_time']:'0';
+            $userStatus->extra_time = isset($detail['extra_time']) ? $detail['extra_time'] : '0';
+            $userStatus->final_time = isset($detail['final_time']) ? $detail['final_time'] : '0';
+            $userStatus->work_time = isset($detail['work_time']) ? $detail['work_time'] : '0';
             $userStatus->created_on = $detail['create_time'];
-            $userStatus->created_by_id = isset($detail['create_user_id'])? $detail['create_user_id']:"";
+            $userStatus->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($userStatus->created_by_id);
             if ($user == null) {
                 $userStatus->created_by_id = 3;
             }
-            if(isset($userStatus->created_on) && $userStatus->created_on == "0000-00-00 00:00:00")
-            {
+            if (isset($userStatus->created_on) && $userStatus->created_on == "0000-00-00 00:00:00") {
                 $userStatus->created_on = null;
             }
             try {
-              
+
                 if (! $userStatus->save()) {
                     VarDumper::dump($userStatus->errors);
                     continue;
                 }
-            
+
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $userStatus);
                 }
@@ -1616,14 +1446,12 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $userStatus);
                 }
-                
             } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
-        }    
-       
+        }
     }
 
 }
