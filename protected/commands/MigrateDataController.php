@@ -49,8 +49,8 @@ define('MIGRATION_IN_PROGRESS', 1 );
 class MigrateDataController extends TMigrateDataController
 {
 
-    const MAX = 1200;
-
+    const MAX_PROJECTS = 1300;
+	const MAX_USERS = 750;
     public function actionIndex()
     {
 
@@ -312,7 +312,7 @@ class MigrateDataController extends TMigrateDataController
     {
         $i = 0;
 
-        while ($i < self::MAX) {
+        while ($i < self::MAX_PROJECTS) {
             $i ++;
             $url = SERVER_URL . "/api/project/view/id/" . $i;
             self::log( __FUNCTION__ . ":Loading :" . $url . PHP_EOL);
@@ -431,7 +431,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionUsers()
     {
         $i = 0;
-        while ($i < 720) {
+        while ($i < MAX_USERS) {
             $i ++;
             $this->saveUserId($i, true);
         }
