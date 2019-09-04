@@ -15,7 +15,11 @@ body {
 .m-t-30 {
 	margin-top: 30px;
 }
+.mt-20
+{
+	margin-top:20px;
 
+}
 
 /*custom css*/
 
@@ -992,10 +996,14 @@ a.btn-view-all {
 }
 
 #launch-apps i {
-    font-size: 23px;
+    font-size: 12px;
     margin-top: 19px;
 }
-
+.launch-apps .la-body
+{
+	overflow-y: scroll;
+	max-height: 40vh;
+}
 .dropdown .zmdi-apps, .mainicon {
 	font-size: 24px !important;
 	margin-top: 18px;
@@ -2079,8 +2087,7 @@ body,
 
 #launch-apps {
     padding: 0;
-    text-align: center;
-    width: 300px;
+     width: 300px;
 }
 .la-body {
     padding: 20px 10px;
@@ -2120,7 +2127,7 @@ body,
     text-transform: uppercase;
     font-weight: 400;
     line-height: 100%;
-    background:#222;
+    background:#4caf50;
     border-radius: 2px 2px 0 0;
 }
 #scrollbar{
@@ -2347,9 +2354,71 @@ table tr.even {
 }
 .right-notification sup .bg-danger
 {
+}
+.launch-apps a
+{
+	color:#5e656b !important;
+	display:block;
+	border-bottom: 1px solid #eee;
+	height:40px !important;
+	line-height:40px  !important;
+	font-size: 12px;
+	padding:0 20px !important;
+}
+.launch-apps a span
+{
+	color: #f79b2c;
+	margin-right: 15px;
+	font-size: 14px;
+}
+.bg-teal
+{
+	text-transform:capitalize;
+}
+.closing a i
+{
+	margin-top:0 !important;
+}
+.la-body a:hover
+{
+	background:#f5f5f5 !important;
+}
+.closing a
+{
+	background:#f5f5f5 !important;
+	font-size:12px;
+}
+.closing a:hover
+{
+	color:#4caf50 !important;
+}
+.badge.notiCount-quickLink-container
+{
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.pd-0
+{
+	padding:0 !important
+}
+.bg-danger.notiCount-notification-container
+{
 	background-color: #f85d2c !important;
 }
-
+.ui-progressbar .ui-progressbar-value
+{
+	background: #f85d2c;
+}
+.project-card .col-md-3
+{
+	width:33.33% !important;
+}
+.project-card .state-overview .symbol i
+{
+	font-size:25px !important;
+}
+.project-card .state-overview .value p {
+    font-size: 14px !important;
+}
 @media screen and (max-width: 1440px) {
 .state-overview .symbol i{
 	font-size:20px !important;

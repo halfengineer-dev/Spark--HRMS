@@ -234,7 +234,7 @@ class VendorType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Vendor::deleteRelatedAll(['type_id'=>$this->id]);
+         Vendor::deleteRelatedAll(['type_id'=>$this->id]);
         return true;
     }
 

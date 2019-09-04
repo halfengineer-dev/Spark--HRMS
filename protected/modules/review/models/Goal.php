@@ -44,7 +44,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
-use app\modules\favorite\models\Favorite;
+use app\modules\favorite\models\Item;
 use app\modules\review\models\search\Goal as GoalSearch;
 
 class Goal extends \app\components\TActiveRecord
@@ -1162,9 +1162,9 @@ class Goal extends \app\components\TActiveRecord
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
         
-        $subQuery = Favorite::find()->alias('f')->select('model_id')->where([
+        $subQuery = Item::find()->alias('f')->select('model_id')->where([
             'f.created_by_id' => \Yii::$app->user->id,
-            'f.state_id' => Favorite::STATE_ACTIVE,
+            'f.state_id' => Item::STATE_ACTIVE,
             'f.model_type' => get_class($model)
         ]);
         

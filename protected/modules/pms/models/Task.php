@@ -47,7 +47,6 @@ use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
-use app\modules\favorite\models\Favorite;
 use app\modules\gitlab\models\Commit;
 use app\modules\notification\models\Notification;
 use app\modules\pms\models\search\Task as TaskSearch;
@@ -59,6 +58,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use app\modules\favorite\models\Item;
 
 
 
@@ -1197,9 +1197,9 @@ class Task extends \app\components\TActiveRecord
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
-        $subQuery = Favorite::find()->select('model_id')->where([
+        $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
+            'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
        

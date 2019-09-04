@@ -15,6 +15,7 @@ use app\modules\workflow\widgets\Workflow;
 use app\components\notice\Notices;
 use app\widgets\TopNavbar;
 use app\modules\announcement\widgets\Announcements;
+use app\modules\favorite\widgets\QuickLinks;
 
 
 $user = Yii::$app->user->identity;
@@ -144,7 +145,7 @@ $this->beginBody()?>
 							     <?php   TActiveForm::end();  ?>
 							  </div>
 				</div>
-				<?php echo TopNavbar::widget()?>
+				<?php echo TopNavbar::widget(['visible'=>true])?>
 
 				<!--mega menu end-->
 				<div class="notification-wrap">
@@ -154,50 +155,10 @@ $this->beginBody()?>
 					<!--right notification start-->
 					<div class="right-notification">
 						<ul class="notification-menu">
-							<li><?php echo FavoriteNavbar::widget();?></li>
+							<li><?php echo FavoriteNavbar::widget(['visible'=>true]);?></li>
 							<li><?php echo NotificationWidget::widget();?></li>
-
-							<!-- Quick Apps -->
-							<li class=" dropdown"><a href="#" data-toggle="dropdown"> <i
-									class="zmdi zmdi-apps mainicon"></i>
-							</a>
-								<div class="dropdown-menu pull-right" id="launch-apps">
-									<div class="dropdown-header bg-teal">Quick Links</div>
-									<div class="la-body">
-										<div class="lab-item">
-											<a href="#" class="green"> <i class="zmdi zmdi-calendar"></i>
-											</a> <small>Webmail</small>
-										</div>
-										<div class="lab-item">
-											<a href="#" class=" bg-info"> <i class="zmdi zmdi-file-text"></i>
-											</a> <small>TMS</small>
-										</div>
-										<div class="lab-item">
-											<a href="#" class="bg-primary"> <i class="zmdi zmdi-email"></i>
-											</a> <small>It Work</small>
-										</div>
-										<div class="lab-item">
-											<a href="#" class="bg-warning"> <i
-												class="zmdi zmdi-trending-up"></i>
-											</a> <small>Git</small>
-										</div>
-										<div class="lab-item">
-											<a href="#" class="bg-dark"> <i
-												class="zmdi zmdi-view-headline"></i>
-											</a> <small>Admin Work</small>
-										</div>
-										<div class="lab-item">
-											<a href="#" class="bg-danger"> <i class="zmdi zmdi-image"></i>
-											</a> <small>Hr Projects 2018</small>
-										</div>
-										<div class="lab-item">
-											<a href="#" class="bg-primary"> <i class="zmdi zmdi-image"></i>
-											</a> <small>Business Project</small>
-										</div>
-									</div>
-								</div></li>
-
-
+                            <li><?php echo QuickLinks::widget(['visible'=>true]);?></li>
+						
 							<li><a
 								href="<?php
 
@@ -255,11 +216,11 @@ $this->beginBody()?>
 			 <?=Breadcrumbs::widget ( [ 'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] ] )?>
 			<!--body wrapper start-->
 			<section class="main_wrapper">
-			<div class="wrapper pb0"><?= ShadowWidget::widget ()?></div>
+			<div class="wrapper pb0"><?= ShadowWidget::widget ()?>
 			<?= Workflow::widget()?>
 			<?= Announcements::widget() ?>			
 			<?= FlashMessage::widget(['type'=>'toster','position'=>'bottom-right'])?> 
-			
+			</div>
                 <?=$content;?>
 
 			</section>

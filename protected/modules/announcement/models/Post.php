@@ -310,7 +310,7 @@ class Post extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // PostUser::deleteRelatedAll(['announcement_id'=>$this->id]);
+         PostUser::deleteRelatedAll(['announcement_id'=>$this->id]);
         return true;
     }
 

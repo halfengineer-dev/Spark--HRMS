@@ -306,11 +306,11 @@ class Currency extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // BankSummary::deleteRelatedAll(['currency_id'=>$this->id]);
-        // CurrencyLog::deleteRelatedAll(['currency_id'=>$this->id]);
-        // Expense::deleteRelatedAll(['currency_id'=>$this->id]);
-        // Income::deleteRelatedAll(['currency_id'=>$this->id]);
-        // Projection::deleteRelatedAll(['currency_id'=>$this->id]);
+         BankSummary::deleteRelatedAll(['currency_id'=>$this->id]);
+         CurrencyLog::deleteRelatedAll(['currency_id'=>$this->id]);
+         Expense::deleteRelatedAll(['currency_id'=>$this->id]);
+         Income::deleteRelatedAll(['currency_id'=>$this->id]);
+         Projection::deleteRelatedAll(['currency_id'=>$this->id]);
         return true;
     }
 

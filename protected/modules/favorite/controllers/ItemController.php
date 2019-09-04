@@ -16,8 +16,8 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
-use app\modules\favorite\models\Favorite;
-use app\modules\favorite\models\search\Favorite as FavoriteSearch;
+use app\modules\favorite\models\Item;
+use app\modules\favorite\models\search\Item as FavoriteItemSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
@@ -34,7 +34,7 @@ use app\modules\company\models\search\Company as CompanySearch;
 use app\modules\wiki\models\search\Document as DocumentSearch;
 
 /**
- * FavoriteController implements the CRUD actions for Favorite model.
+ * FavoriteController implements the CRUD actions for Item model.
  */
 class ItemController extends TController
 {
@@ -51,7 +51,8 @@ class ItemController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -64,9 +65,7 @@ class ItemController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
                             'ajax',
-                            'mass',
                             'count-favorite'
                         ],
                         'allow' => true,
@@ -91,13 +90,13 @@ class ItemController extends TController
     }
 
     /**
-     * Lists all Favorite models.
+     * Lists all Item models.
      *
      * @return mixed
      */
     public function actionIndex()
     {
-        $searchModel = new FavoriteSearch();
+        $searchModel = new FavoriteItemSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $projectModel = new ProjectSearch();
         $taskModel = new TaskSearch();
@@ -129,7 +128,7 @@ class ItemController extends TController
     }
 
     /**
-     * Displays a single Favorite model.
+     * Displays a single Item model.
      *
      * @param integer $id
      * @return mixed
@@ -144,7 +143,7 @@ class ItemController extends TController
     }
 
     /**
-     * Creates a new Favorite model.
+     * Creates a new Item model.
      * If creation is successful, the browser will be redirected to the 'view' page.
      *
      * @return mixed
@@ -162,7 +161,7 @@ class ItemController extends TController
             $modelClass = trim($type, '"');
             $id = $post['id'];
             $model = $modelClass::findOne($id);
-            Favorite::add($model);
+            Item::add($model);
             $response['status'] = 200;
             return $this->redirect($model->getUrl());
         }
@@ -170,7 +169,7 @@ class ItemController extends TController
     }
 
     /**
-     * Updates an existing Favorite model.
+     * Updates an existing Item model.
      * If update is successful, the browser will be redirected to the 'view' page.
      *
      * @param integer $id
@@ -201,14 +200,14 @@ class ItemController extends TController
             'status' => '400',
             'count' => 0
         ];
-        $count = Favorite::find()->where([
-            'state_id' => Favorite::STATE_ACTIVE,
+        $count = Item::find()->where([
+            'state_id' => Item::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
         ])->count();
 
         if (! empty($count)) {
-            $favorites = Favorite::find()->where([
-                'state_id' => Favorite::STATE_ACTIVE,
+            $favorites = Item::find()->where([
+                'state_id' => Item::STATE_ACTIVE,
                 'created_by_id' => \Yii::$app->user->id
             ])
                 ->limit('5')
@@ -271,12 +270,12 @@ class ItemController extends TController
      */
     public function actionClear($truncate = true)
     {
-        $query = Favorite::find();
+        $query = Item::find();
         foreach ($query->each() as $model) {
             $model->delete();
         }
         if ($truncate) {
-            Favorite::truncate();
+            Item::truncate();
         }
         \Yii::$app->session->setFlash('success', 'Favorite Cleared !!!');
         return $this->redirect([
@@ -284,17 +283,29 @@ class ItemController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Item::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
-     * Finds the Favorite model based on its primary key value.
+     * Finds the Item model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
      *
      * @param integer $id
-     * @return Favorite the loaded model
+     * @return Item the loaded model
      * @throws NotFoundHttpException if the model cannot be found
      */
     protected function findModel($id, $accessCheck = true)
     {
-        if (($model = Favorite::findOne($id)) !== null) {
+        if (($model = Item::findOne($id)) !== null) {
 
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));

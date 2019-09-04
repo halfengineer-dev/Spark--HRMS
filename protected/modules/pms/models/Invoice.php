@@ -26,8 +26,8 @@
 namespace app\modules\pms\models;
 
 use app\models\User;
-use app\models\search\Favorite;
 use app\modules\company\models\Company;
+use app\modules\favorite\models\Item;
 use app\modules\finance\models\Currency;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
@@ -652,9 +652,9 @@ class Invoice extends \app\components\TActiveRecord
         $searchModel = new InvoiceSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
-        $subQuery = Favorite::find()->select('model_id')->where([
+        $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
+            'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
 

@@ -284,8 +284,8 @@ class TicketType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Permission::deleteRelatedAll(['type_id'=>$this->id]);
-        // Ticket::deleteRelatedAll(['type_id'=>$this->id]);
+         Permission::deleteRelatedAll(['type_id'=>$this->id]);
+         Ticket::deleteRelatedAll(['type_id'=>$this->id]);
         return true;
     }
 

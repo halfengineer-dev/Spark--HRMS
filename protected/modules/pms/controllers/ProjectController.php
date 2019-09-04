@@ -263,8 +263,6 @@ class ProjectController extends TController
         $model->loadDefaultValues();
         $model->state_id = Project::STATE_NSY;
 
-        // $model->id = $old->id;
-
         $model->title = $old->title;
 
         $model->description = $old->description;
@@ -286,8 +284,6 @@ class ProjectController extends TController
         $model->conclusion = $old->conclusion;
 
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
-        $model->state_id = $old->state_id;
 
         $model->company_id = $old->company_id;
 
@@ -302,10 +298,6 @@ class ProjectController extends TController
         $model->old_project_id = $old->old_project_id;
 
         $model->manager_id = $old->manager_id;
-        // $model->created_on = $old->created_on
-        $model->created_on = $old->created_on;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

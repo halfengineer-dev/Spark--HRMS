@@ -2,14 +2,13 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-use app\base\TPageHeader;
 
 /* @var $this yii\web\View */
-/* @var $searchModel app\models\search\Favorite */
+/* @var $searchModel app\modules\favorite\models\search\QuickLink */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', ''), 'url' => ['/']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Favorites'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Favorites'), 'url' => ['/favorite']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Quick Links'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
 <div class="wrapper">
@@ -17,9 +16,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 		<div class=" panel ">
 			
 				<div
-					class="favorite-index">
+					class="quick-link-index">
 
-<?=  TPageHeader::widget(); ?>
+<?=  \app\components\PageHeader::widget(); ?>
 
 
   </div>

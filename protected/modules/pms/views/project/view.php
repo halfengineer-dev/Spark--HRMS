@@ -20,7 +20,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class=" panel ">
-
 		<div class="project-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
@@ -29,7 +28,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 	</div>
 	<div class="row">
-	<div class="col-sm-12"></div>
+		<div class="col-sm-12"></div>
 		       <?php if($model->state_id == Project::STATE_HOLD){?>
 		       <div class="alert alert-danger"
 			style="text-align: center; color: red;">
@@ -52,39 +51,39 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
 			<div class="project-panel">
 
-<?php
-$this->context->startPanel();
-$this->context->addPanelPage('Details', $model, '_detail');
-$this->context->addPanelPage('Activities', $model, '_home');
-$this->context->addPanelUrl('Tasks',Url::toRoute(['task/index','id'=>$model->id]));
-$this->context->addPanelUrl('Issues',Url::toRoute(['task/issue','id'=>$model->id]));
-$this->context->addPanelUrl('Teams',Url::toRoute(['team/index','id'=>$model->id]));
-$this->context->addPanel('Files', 'files', 'File', $model, null, true);
-if(User::hasRole('Manager')){
-    $this->context->addPanelUrl('Agreements',Url::toRoute(['agreement/index','id'=>$model->id]));
-}
-if(User::hasRole('Manager')){ 
-    $this->context->addPanelUrl('Client Feedback',Url::toRoute(['client-feedback/index','id'=>$model->id]));
-}
-if(User::hasRole('Manager')){
-    $this->context->addPanelUrl('Client Status',Url::toRoute(['client-status/index','id'=>$model->id]));
-}
-if(User::hasRole('Manager')){
-    $this->context->addPanelUrl('Invoices',Url::toRoute(['invoice/index','id'=>$model->id]));
-}
-if(User::hasRole('Manager')){
-    $this->context->addPanelUrl('Milestones',Url::toRoute(['milestone/index','id'=>$model->id]));
-}
-$this->context->addPanelUrl('Platforms',Url::toRoute(['project-platform/index','id'=>$model->id]));
-$this->context->addPanelUrl('TestRequests',Url::toRoute(['/qa/request/index','id'=>$model->id]));
-$this->context->addPanelUrl('Project Status',Url::toRoute(['project-status/index','id'=>$model->id]));
-$this->context->addPanelUrl('ReleaseSheets',Url::toRoute(['release-sheet-item/index','id'=>$model->id]));
-$this->context->addPanelUrl('GIT',Url::toRoute(['/gitlab/event/index','id'=>$model->id]));
-if(User::hasRole('Manager')){
-    $this->context->addPanelUrl('Skills',Url::toRoute(['skill-project/index','id'=>$model->id]));
-}
-
-$this->context->endPanel();
+                        <?php
+                        $this->context->startPanel();
+                        $this->context->addPanelPage('Activities', $model, '_home');
+                        $this->context->addPanelPage('Details', $model, '_detail');
+                        $this->context->addPanelUrl('Tasks',Url::toRoute(['task/index','id'=>$model->id]));
+                        $this->context->addPanelUrl('Issues',Url::toRoute(['task/issue','id'=>$model->id]));
+                        $this->context->addPanelUrl('Teams',Url::toRoute(['team/index','id'=>$model->id]));
+                        $this->context->addPanel('Files', 'files', 'File', $model, null, true);
+                        if(User::hasRole('Manager')){
+                            $this->context->addPanelUrl('Agreements',Url::toRoute(['agreement/index','id'=>$model->id]));
+                        }
+                        if(User::hasRole('Manager')){ 
+                            $this->context->addPanelUrl('Client Feedback',Url::toRoute(['client-feedback/index','id'=>$model->id]));
+                        }
+                        if(User::hasRole('Manager')){
+                            $this->context->addPanelUrl('Client Status',Url::toRoute(['client-status/index','id'=>$model->id]));
+                        }
+                        if(User::hasRole('Manager')){
+                            $this->context->addPanelUrl('Invoices',Url::toRoute(['invoice/index','id'=>$model->id]));
+                        }
+                        if(User::hasRole('Manager')){
+                            $this->context->addPanelUrl('Milestones',Url::toRoute(['milestone/index','id'=>$model->id]));
+                        }
+                        $this->context->addPanelUrl('Platforms',Url::toRoute(['project-platform/index','id'=>$model->id]));
+                        $this->context->addPanelUrl('TestRequests',Url::toRoute(['/qa/request/index','id'=>$model->id]));
+                        $this->context->addPanelUrl('Project Status',Url::toRoute(['project-status/index','id'=>$model->id]));
+                        $this->context->addPanelUrl('ReleaseSheets',Url::toRoute(['release-sheet-item/index','id'=>$model->id]));
+                        $this->context->addPanelUrl('GIT',Url::toRoute(['/gitlab/event/index','id'=>$model->id]));
+                        if(User::hasRole('Manager')){
+                            $this->context->addPanelUrl('Skills',Url::toRoute(['skill-project/index','id'=>$model->id]));
+                        }
+                        
+                        $this->context->endPanel();
 ?>
 				</div>
 		</div>
@@ -96,4 +95,3 @@ $this->context->endPanel();
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
 	</div>
-</div>

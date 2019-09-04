@@ -6,8 +6,8 @@ use app\base\TPageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\models\Favorite */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', ''), 'url' => ['/']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Favorites'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Favorites'), 'url' => ['/favorite']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Item'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>
 

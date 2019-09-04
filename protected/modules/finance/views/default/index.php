@@ -20,7 +20,8 @@ $this->params['breadcrumbs'][] = [
 
 
 <div class="wrapper">
-
+	<div class="panel">
+		<div class="panel-body">
 <?php
 echo TBaseDashBox::widget([
     'items' => [
@@ -52,8 +53,18 @@ echo TBaseDashBox::widget([
 ]);
 ?>
 
+</div>
+	</div>
+
+	<div class="panel">
+		<div class="panel-body">
+			Welcome <strong>
+                    <?php echo Yii::$app->user->identity->full_name; ?>
+							</strong>
 
 
+		</div>
+	</div>
 
 	<div class="panel">
 

@@ -209,6 +209,7 @@ class Type extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+        Post::deleteRelatedAll(['type_id' => $this->id]);
         return true;
     }
 

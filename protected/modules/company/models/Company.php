@@ -36,7 +36,7 @@ use app\models\User;
 use app\modules\asset\models\Device as AssetDevice;
 use app\modules\company\models\search\Company as CompanySearch;
 use app\modules\employee\models\Profile as EmployeeProfile;
-use app\modules\favorite\models\Favorite;
+use app\modules\favorite\models\Item;
 use app\modules\finance\models\Expense as FinanceExpense;
 use app\modules\finance\models\Income as FinanceIncome;
 use app\modules\finance\models\Projection as FinanceProjection;
@@ -753,9 +753,9 @@ class Company extends \app\components\TActiveRecord
         $searchModel = new CompanySearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-        $subQuery = Favorite::find()->select('model_id')->where([
+        $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
+            'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
 

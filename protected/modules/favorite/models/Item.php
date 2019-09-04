@@ -12,7 +12,7 @@
  
 
 /**
-* This is the model class for table "tbl_favorite".
+* This is the model class for table "tbl_favorite_item".
 *
     * @property integer $id
     * @property integer $project_id
@@ -36,7 +36,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
 use app\modules\pms\models\Project;
 
-class Favorite extends \app\components\TActiveRecord
+class Item extends \app\components\TActiveRecord
 {
 	public  function __toString()
 	{
@@ -118,7 +118,7 @@ public static function getProjectOptions()
 	*/
 	public static function tableName()
 	{
-		return '{{%favorite}}';
+		return '{{%favorite_item}}';
 	}
 
 	/**
@@ -273,17 +273,17 @@ public static function getProjectOptions()
 	}	
 	public static function add($obj)
 	{
-	   $old = Favorite::find()->where([
+	   $old = Item::find()->where([
 	        'model_type' => get_class($obj),
 	        'model_id' => $obj->id,
 	        'created_by_id' => \Yii::$app->user->id
 	    ])->one();
 	    
 	    if ($old) {
-	        if ($old->state_id == Favorite::STATE_ACTIVE) {
-	            $old->state_id = Favorite::STATE_INACTIVE;
+	        if ($old->state_id == Item::STATE_ACTIVE) {
+	            $old->state_id = Item::STATE_INACTIVE;
 	        } else {
-	            $old->state_id = Favorite::STATE_ACTIVE;
+	            $old->state_id = Item::STATE_ACTIVE;
 	        }
 	        $old->created_on= date("Y-m-d H:i:s");
 	        if (! $old->save()) {
@@ -297,7 +297,7 @@ public static function getProjectOptions()
 	        $class = get_class($obj);
 	        $model->model_type = $class;
 	        $model->model_id = $obj->id;
-	        $model->state_id = Favorite::STATE_ACTIVE;
+	        $model->state_id = Item::STATE_ACTIVE;
 	        
 	        if ($obj->hasAttribute('project_id')) {
 	            $model->project_id = $obj->project_id;

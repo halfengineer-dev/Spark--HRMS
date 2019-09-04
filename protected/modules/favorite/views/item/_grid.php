@@ -58,7 +58,7 @@ $('#bulk_delete_favorite-grid').click(function(e) {
 
 		if( ok ) {
 			$.ajax({
-				url  : '<?php echo Url::toRoute(['favorite/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
+				url  : '<?php echo Url::toRoute(['item/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
 				type : "POST",
 				data : {
 					ids : keys,

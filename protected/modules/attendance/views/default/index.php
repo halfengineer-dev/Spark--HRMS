@@ -17,7 +17,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 
 <div class="wrapper">
-
+<div class="panel">
+		<div class="panel-body">
 <?php
 $today = date('Y-m-d');
 
@@ -63,7 +64,18 @@ echo TBaseDashBox::widget([
     ]
 ]);
 ?>
+</div>
+</div>
 
+<div class="panel">
+		<div class="panel-body">
+			Welcome <strong>
+                    <?php echo Yii::$app->user->identity->full_name; ?>
+							</strong>
+
+
+		</div>
+	</div>
 
 
 	<div class="panel">

@@ -2,7 +2,7 @@
 namespace app\modules\favorite\widgets;
 use yii\helpers\Url;
 use app\components\TBaseWidget;
-use app\modules\favorite\models\Favorite;
+use app\modules\favorite\models\Item;
 
 class FavoriteNavbar extends TBaseWidget
 {
@@ -20,8 +20,8 @@ class FavoriteNavbar extends TBaseWidget
             '/favorite/item/count-favorite'
         ]);
      
-        $count = Favorite::find()->where([
-            'state_id' => Favorite::STATE_ACTIVE,
+        $count = Item::find()->where([
+            'state_id' => Item::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
         ])->count();
         

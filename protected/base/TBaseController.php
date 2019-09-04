@@ -147,7 +147,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Expense'), '//finance/expense-type', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income-type', 'money', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'bars', User::hasRole('Manager')),
-                self::addMenu(\Yii::t('app', 'QA'), '//qa/type', 'question', User::hasRole('Employee'))
+                self::addMenu(\Yii::t('app', 'QA'), '//qa/type', 'question', User::hasRole('Employee')),
+                self::addMenu(\Yii::t('app', 'Vendor'), '//finance/vendor-type', 'question', User::hasRole('Manager'))
             ])
         ];
         if (yii::$app->hasModule('pms')) {
@@ -179,6 +180,7 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'In-house Project Summary'), '//pms/report/1', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
@@ -212,6 +214,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Income'), '//finance/income', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Expense'), '//finance/expense', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Currencies'), '//finance/currency', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Vendors'), '//finance/vendor', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Inventory'), '//inventory', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())

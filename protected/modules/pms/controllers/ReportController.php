@@ -66,10 +66,19 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionIndex()
+    public function actionIndex($client_id = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $get= \Yii::$app->request->get();
+        if($get){
+            $client_id = $get['id'];
+        }
+        if($client_id){
+            $dataProvider->query->andWhere([
+                'client_id' => $client_id
+            ]);
+        } 
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

@@ -33,7 +33,7 @@ use app\modules\company\models\Company;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
-use app\modules\favorite\models\Favorite;
+use app\modules\favorite\models\Item;
 use app\modules\pms\models\search\Client as ClientSearch;
 
 class Client extends \app\components\TActiveRecord
@@ -359,9 +359,9 @@ class Client extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Agreement::deleteRelatedAll(['client_id'=>$this->id]);
-        // Invoice::deleteRelatedAll(['client_id'=>$this->id]);
-        // Project::deleteRelatedAll(['client_id'=>$this->id]);
+         Agreement::deleteRelatedAll(['client_id'=>$this->id]);
+         Invoice::deleteRelatedAll(['client_id'=>$this->id]);
+         Project::deleteRelatedAll(['client_id'=>$this->id]);
         return true;
     }
 
@@ -584,9 +584,9 @@ class Client extends \app\components\TActiveRecord
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         
         
-        $subQuery = Favorite::find()->select('model_id')->where([
+        $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
+            'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
         
