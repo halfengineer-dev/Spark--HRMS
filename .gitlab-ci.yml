@@ -1,31 +1,29 @@
-variables:
-  GIT_STRATEGY: clone
-#  GIT_SUBMODULE_STRATEGY: recursive
+#!/bin/bash
+IP=$(ifconfig eth0 2>/dev/null|awk '/inet / {print $2}')
 
-test:
-    stage: test
-    script:
-        - mkdir -p $CI_PROJECT_DIR/protected/runtime
-        - chmod -R 777 $CI_PROJECT_DIR/protected/runtime
-        - chown -R gitlab-runner:gitlab-runner $CI_PROJECT_DIR/protected/runtime
-        - mkdir -p $CI_PROJECT_DIR/assets
-        - chmod -R 777 $CI_PROJECT_DIR/assets
-        - chmod -R 777 $CI_PROJECT_DIR/protected/config/
-        - chown -R gitlab-runner:gitlab-runner $CI_PROJECT_DIR/protected/config
-        - rm /var/www/html/$CI_PROJECT_NAME && ln -s $CI_PROJECT_DIR /var/www/html/$CI_PROJECT_NAME
-        - /home/gitlab-runner/scripts/clone-submodules.sh -l
-        - composer install --prefer-dist 
-        - php console.php installer/remove  -du=admin -dp=admin@123
-        - php console.php installer/install  -du=admin -dp=admin@123
-        - php console.php clear/default
-#       - php console.php migrate-data
-        - bash /home/gitlab-runner/scripts/gitlab-runner-tests.sh
-    artifacts:
-        paths:
-            - ./tests/_output
-deploy:
-    stage: deploy
-    script:
-        - chown -R gitlab-runner:gitlab-runner $CI_PROJECT_DIR/
-        - rm /var/www/html/promis3
-        - mv $CI_PROJECT_DIR /var/www/html/promis3
+# Try running test cases
+if [ -d "$CI_PROJECT_DIR/tests" ]; then
+        php $CI_PROJECT_DIR/vendor/bin/codecept run --html
+        #php console.php install/install/remove
+        #rm -rf $CI_PROJECT_DIR/protected/runtime/
+        zip -r artifacts.zip ./tests/_output
+        echo "Download the test case result from the following link: http://$IP/$CI_PROJECT_NAME/tests/_output/report.html"
+        echo "Download Artifacts from here: http://$IP/$CI_PROJECT_NAME/artifacts.zip"
+        ht="$CI_PROJECT_DIR/tests/.htaccess"
+        if [ -e $ht ]
+        then
+                sed -i 's/deny/allow/g' $CI_PROJECT_DIR/tests/.htaccess
+				rm $CI_PROJECT_DIR/tests/.htaccess
+        fi
+        output="$CI_PROJECT_DIR/tests/_output/*.fail.html"
+        if [ "$(ls -A $output)" ];  then
+                if [ -f $CI_PROJECT_DIR/tests/_output/failed  ] ; then
+                        check=$(wc -l < $CI_PROJECT_DIR/tests/_output/failed)
+                        exit "$check"
+                fi
+                exit 0
+        fi
+        exit 0
+else
+exit 1
+fi
