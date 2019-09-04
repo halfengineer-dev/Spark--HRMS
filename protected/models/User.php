@@ -68,6 +68,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\favorite\models\Item;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -1254,10 +1255,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getIsFavorite()
     {
-        return Favorite::findOne([
+        return Item::findOne([
             'model_type' => get_class($this),
             'model_id' => $this->id,
-            'state_id' => Favorite::STATE_ACTIVE,
+            'state_id' => Item::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
         ]);
     }
@@ -1310,9 +1311,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $model = new User();
         $query = self::find();
-        $subQuery = Favorite::find()->select('model_id')->where([
+        $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
+            'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
 

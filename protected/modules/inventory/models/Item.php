@@ -27,11 +27,11 @@ namespace app\modules\inventory\models;
 use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
-use app\models\search\Favorite;
 use app\modules\company\models\Company;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\modules\favorite\models\Item as FavoriteItem;
 
 class Item extends \app\components\TActiveRecord
 {
@@ -502,12 +502,12 @@ class Item extends \app\components\TActiveRecord
 
     public static function favoriteItems()
     {
-        $model = new Item();
+        $model = new FavoriteItem();
         $query = self::find();
 
-        $subQuery = Favorite::find()->select('model_id')->where([
+        $subQuery = FavoriteItem::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
+            'state_id' => FavoriteItem::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
 

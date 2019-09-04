@@ -54,6 +54,17 @@ use app\modules\qa\models\TestPlan;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\inventory\models\Consume;
 use app\components\TConsoleController;
+use app\modules\employee\models\Award;
+use app\modules\employee\models\Address;
+use app\modules\employee\models\Reference;
+use app\modules\employee\models\Family;
+use app\modules\employee\models\Education;
+use app\modules\employee\models\Bank;
+use app\modules\pms\models\ClientFeedback;
+use app\modules\pms\models\ClientStatus;
+use app\modules\pms\models\ReleaseSheet;
+use app\modules\pms\models\SkillProject;
+use app\modules\pms\models\Project;
 
 class TMigrateDataController extends TConsoleController
 {
@@ -282,7 +293,84 @@ class TMigrateDataController extends TConsoleController
         }
        
     }
-
+    protected function saveProjectFeedbacks($projectFeedbacks,$project)  
+    {
+        foreach ($projectFeedbacks as $feedbacks) {         
+            $model = ClientFeedback::findOne($feedbacks['id']);
+            if ($model != null) {
+                continue;
+            }
+            
+            $model = new ClientFeedback();
+            $model->loadDefaultValues();
+            $model->setAttributes($feedbacks);
+            $model->id = $feedbacks['id'];     
+            $model->created_on = $feedbacks['create_time'];
+            $model->created_by_id = $feedbacks['create_user_id'];
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+            if(isset($model->content) && $model->content == null)
+            {
+                $model->content = $feedbacks->getType();
+            }
+            if(isset($model->created_on) && $model->created_on == "0000-00-00 00:00:00")
+            {
+                $model->created_on = null;
+            }
+            
+            try {
+                if (! $model->save()) {
+                    VarDumper::dump($model);
+                    // return false;
+                }
+                if (! empty($feedbacks['files'])) {
+                    $this->saveFiles($feedbacks['files'], $project);
+                }
+            } catch (Exception $e) {
+                echo $e->getTraceAsString();
+            }
+            }
+           
+        }
+        
+        protected function saveClientStatuses($clientStatuses,$project)
+        {
+            foreach ($clientStatuses as $clientStatus) {
+                
+                $model = ClientStatus::findOne($clientStatus['id']);
+                if ($model != null) {
+                    continue;
+                }
+                
+                $model = new ClientStatus();
+                $model->loadDefaultValues();
+                $model->setAttributes($clientStatus);
+                $model->id = $clientStatus['id'];
+                $model->created_on = $clientStatus['create_time'];
+                $model->created_by_id = $clientStatus['create_user_id'];
+                $user = User::findOne($model->created_by_id);
+                if ($user == null) {
+                    $model->created_by_id = 3;
+                }
+                if(isset($model->created_on) && $model->created_on == "0000-00-00 00:00:00")
+                {
+                    $model->created_on = null;
+                }
+                
+                try {
+                    if (! $model->save()) {
+                        VarDumper::dump($model);
+                        // return false;
+                    }
+                } catch (Exception $e) {
+                    echo $e->getTraceAsString();
+                }
+            }
+            
+        }
+    
     protected function saveCurrency($type)
     {
       
@@ -528,9 +616,6 @@ class TMigrateDataController extends TConsoleController
         if ($user != null) {
             return false;
         }
-        if($id == '3'){
-            $loadProfile= false;
-        }
         
         $data_json = @file_get_contents(SERVER_URL . "/api/user/view/id/" . $id . '?full=' . $loadProfile);
         $data = json_decode($data_json, true);
@@ -601,7 +686,7 @@ class TMigrateDataController extends TConsoleController
  
         
         /* Get all feeds of the user */
-      /*   $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/id/".$user->id);
+     /*  $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/id/".$user->id);
         $feeds_data = json_decode($feeds_data_json, true);
       
         if ($feeds_data == null || empty($feeds_data['list'])) {
@@ -610,11 +695,11 @@ class TMigrateDataController extends TConsoleController
         $feeds_data = $feeds_data['list'];
         if (! empty($feeds_data)) {
             $this->saveFeeds($feeds_data, $user);
-        } */
+        }  */
         /* End of Feed data of the user */
         
         /* Get all commments of the user */
-      /*   $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/id/" . $user->id);
+     /*    $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/id/" . $user->id);
         $comments_data = json_decode($comments_data_json, true);
         if ($comments_data == null || empty($comments_data['list'])) {
             return false;
@@ -686,7 +771,7 @@ class TMigrateDataController extends TConsoleController
             {
                 $model->exit_date = null;
             }
-            
+     
             if (! empty($profile['manager_id'])) {
                 $this->saveUserId($profile['manager_id']);
             }
@@ -696,7 +781,7 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($model->errors);
                 return false;
             }
-            if (! empty($data['salaries'])) {
+           if (! empty($data['salaries'])) {
                 $this->saveSalary($data['salaries']);
             }
              if (! empty($data['profileWorkHistories'])) {
@@ -704,8 +789,23 @@ class TMigrateDataController extends TConsoleController
             }
                if (isset($data['accessCards'])) {
                 $this->saveAccesscard($data['accessCards']);
+            }  
+            if (isset($data['profileAddresses'])) {
+                $this->saveProfileAddresses($data['profileAddresses']);
             } 
-          
+            if (isset($data['profileReferences'])) {
+                $this->saveProfileReferences($data['profileReferences']);
+            } 
+            if (isset($data['profileFamilies'])) {
+                $this->saveProfileFamilies($data['profileFamilies']);
+            } 
+            if (isset($data['profileEducations'])) {
+                $this->saveProfileEducations($data['profileEducations']);
+            } 
+            if (isset($data['profileBankDetails'])) {
+                $this->saveProfileBankDetails($data['profileBankDetails']);
+            }
+              
         }
         
     }
@@ -884,9 +984,219 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($model->errors);
                 // return false;
             }
+         
         }
       
     }
+    
+ 
+    protected function saveProfileAddresses($address)
+    {
+        $c = Address::findOne($address['id']);
+        if ($c == null) {
+            $model = new Address();
+            $model->loadDefaultValues();
+            $model->setAttributes($address);
+            $model->id = $address['id'];
+            $model->state_id = Address::STATE_ACTIVE;
+            $model->created_on = $address['create_time'];
+            $model->created_by_id = $address['user_id'];
+            $model->employee_id = $address['user_id'];
+            $model->pin_code = isset($address['pin_code'])?$address['pin_code']:0;
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+            
+            try {
+                if (! $model->save()) {
+                    VarDumper::dump($model->errors);
+                }
+             } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+            } 
+            
+        }  
+    }
+    
+    protected function saveProfileReferences($profileReferences)
+    {
+        foreach ($profileReferences as $refrence) {
+            
+            
+            $model = Reference::findOne($refrence['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Reference();
+            $model->loadDefaultValues();
+            $model->setAttributes($refrence);
+            $model->id = $refrence['id'];
+            $model->created_on = $refrence['create_time'];
+            $model->created_by_id = $refrence['user_id'];
+            $model->employee_id = $refrence['user_id'];
+            $model->state_id = Reference::STATE_ACTIVE;
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+            if(isset($model->company ) && $model->company  == null)
+            {
+                $model->company = null;
+            }
+            if(isset($model->designation ) && $model->designation  == null)
+            {
+                $model->designation = null;
+            }
+            if(isset($model->relation ) && $model->relation  == null)
+            {
+                $model->relation = null;
+            }
+            if(isset($model->created_on ) && $model->created_on  == "0000-00-00 00:00:00")
+            {
+                $model->created_on = null;
+            }
+            
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                // return false;
+            }
+        }
+        
+    }
+    
+    protected function saveProfileEducations($profileEducations)
+    {
+        foreach ($profileEducations as $education) {
+            
+            
+            $model = Education::findOne($education['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Education();
+            $model->loadDefaultValues();
+            $model->setAttributes($education);
+            $model->id = $education['id'];
+            $model->created_on = $education['create_time'];
+            $model->created_by_id = $education['user_id'];
+            $model->employee_id = $education['user_id'];
+            $model->state_id = Education::STATE_ACTIVE;
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+         
+            if(isset($model->marks ) && $model->marks  == null)
+            {
+                $model->marks = null;
+            }
+            
+            if(isset($model->start_date ) && $model->start_date  == "0000-00-00")
+            {
+                $model->start_date = null;
+            }
+            
+            if(isset($model->end_date ) && $model->end_date  == "0000-00-00")
+            {
+                $model->end_date = null;
+            }
+            
+            if(isset($model->created_on ) && $model->created_on  == "0000-00-00 00:00:00")
+            {
+                $model->created_on = null;
+            }
+            
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                // return false;
+            }
+
+        }
+        
+    }
+    protected function saveProfileFamilies($profileFamilies)
+    {
+        foreach ($profileFamilies as $families) {
+            
+            
+            $model = Family::findOne($families['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Family();
+            $model->loadDefaultValues();
+            $model->setAttributes($families);
+            $model->id = $families['id'];
+            $model->full_name = preg_replace('/s+|@|&|`|\(|\)|<|>|#/', '',$families["full_name"]);
+            $model->created_on = $families['create_time'];
+            $model->created_by_id = $families['user_id'];
+            $model->employee_id = $families['user_id'];
+            $model->address = ($families['address'] != null)?$families['address']:$model->full_name;
+            $model->state_id = Family::STATE_ACTIVE;
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+            if(isset($model->contact ) && empty($model->contact))
+            {
+                $model->contact = null;
+            }
+            if(isset($model->created_on ) && $model->created_on  == "0000-00-00 00:00:00")
+            {
+                $model->created_on = null;
+            }
+            
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                // return false;
+            }
+  
+        }
+        
+    }
+    protected function saveprofileBankDetails($profileBankDetails)
+    {
+        foreach ($profileBankDetails as $bank) {
+            
+            
+            $model = Bank::findOne($bank['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Bank();
+            $model->loadDefaultValues();
+            $model->setAttributes($bank);
+            $model->id = $bank['id'];
+            $model->name= $bank['bank'];
+            $model->account= $bank['bank_account'];
+            $model->created_by_id = $bank['user_id'];
+            $model->employee_id = $bank['user_id'];
+            $model->state_id = Bank::STATE_ACTIVE;
+            $model->created_on = $bank['create_time'];
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+            if(isset($model->contact ) && empty($model->contact))
+            {
+                $model->contact = null;
+            }
+            if(isset($model->created_on ) && $model->created_on  == "0000-00-00 00:00:00")
+            {
+                $model->created_on = null;
+            }
+            
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                // return false;
+            }
+         
+        }
+        
+    }
+    
+    
 
     protected function saveFiles($files, $user)
     {
@@ -942,7 +1252,7 @@ class TMigrateDataController extends TConsoleController
                 $model->valid_till = date('Y-m-d', strtotime('+1 years'));
             }
             $model->create_user_id 	 = $accessCard['user_id'];
-            if(isset($model->create_time ) && $model->create_time  == "0000-00-00")
+            if(isset($model->create_time ) && $model->create_time  == "0000-00-00 00:00:00")
             {
                 $model->created_on = null;
             }
@@ -958,7 +1268,6 @@ class TMigrateDataController extends TConsoleController
            } catch (Exception $e) {
                self::log(__FUNCTION__ . $e->getTraceAsString());
            }
-            
         }
        
     }
@@ -1020,6 +1329,45 @@ class TMigrateDataController extends TConsoleController
             $model->skill_id = $skill['skill_id'];
             $model->employee_id = $skill['user_id'];
             $model->created_by_id = $skill['create_user_id'];
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+            
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                VarDumper::dump($skill);
+                // return false;
+            }
+        }
+        
+    }
+    
+    protected function saveProjectSkills($skills)
+    {
+        foreach ($skills as $skill) {
+            
+            $project = Project::findOne([
+                'id' => $skill['project_id']
+            ]);
+            if ($project == null) {
+                
+                continue;
+            }
+            
+            $model = SkillProject::findOne([
+                'skill_id' => $skill['skill_id'],
+                'project_id' => $skill['project_id']
+            ]);
+            if ($model != null) {
+                continue;
+            }
+            $model = new SkillProject();
+            $model->loadDefaultValues();
+            $model->setAttributes($skill);
+            $model->skill_id = $skill['skill_id'];
+            $model->project_id = $skill['project_id'];
+            $model->created_by_id = isset($skill['create_user_id'])?$skill['create_user_id']:null;
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
                 $model->created_by_id = 3;
@@ -1489,6 +1837,77 @@ class TMigrateDataController extends TConsoleController
             self::log(__FUNCTION__ . $e->getTraceAsString());
         }
     }
+    
+    protected function saveAchievements($achievements)
+    {
+        foreach ($achievements as $achievement) {
+            
+            $user = User::findOne([
+                'id' => $achievement['user_id'],
+                'state_id' => User::STATE_ACTIVE
+            ]);
+            
+            if ($user == null) {   
+                continue;
+            }
+            
+            $model = Award::findOne($achievement['id']);
+            if ($model != null) {
+                continue;
+            }
+            $model = new Award();
+            $model->loadDefaultValues();
+            $model->setAttributes($achievement);
+            $model->employee_id = $achievement['user_id'];
+            $model->content = $model->title;
+            $model->created_on = $achievement['create_time'];
+            $model->created_by_id = $achievement['create_user_id'];
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+            
+            if (! $model->save()) {
+                VarDumper::dump($model->errors);
+                VarDumper::dump($achievement);
+                // return false;
+            }
+        }
+        
+    }
+    protected function saveReleaseSheet($releaseSheet)
+    {
+            
+        $model = ReleaseSheet::findOne($releaseSheet['id']);
+            if ($model == null) {
+                $model = new ReleaseSheet();
+                $model->loadDefaultValues();
+                $model->setAttributes($releaseSheet);
+                $model->id = $releaseSheet['id'];
+                $user = User::findOne($model->created_by_id);
+                if ($user == null) {
+                    $model->created_by_id = 3;
+                }
+                if(isset($model->contact ) && empty($model->contact))
+                {
+                    $model->contact = null;
+                }
+                if(isset($model->created_on ) && $model->created_on  == "0000-00-00 00:00:00")
+                {
+                    $model->created_on = null;
+                }
+                
+                if (! $model->save()) {
+                    VarDumper::dump($model->errors);
+                    // return false;
+                }
+            }
+            
+    }
+    
+    
+    
+    
     
     protected function getPollTitle($id=null){
         $list = [

@@ -2,7 +2,7 @@
 namespace app\modules\favorite\widgets;
 
 use app\components\TBaseWidget;
-use app\modules\favorite\models\Favorite as FavoriteModel;
+use app\modules\favorite\models\Item as ItemModel;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Url;
 
@@ -10,6 +10,8 @@ class Favorite extends TBaseWidget
 {
 
     public $model;
+    
+    public $visible = true;
 
     public function renderHtml()
     { ?>
@@ -47,10 +49,10 @@ $('#favorite-item').click(function() {
 
     public function getIsFavorite()
     {
-        $query = FavoriteModel::find()->where([
+        $query = ItemModel::find()->where([
             'model_type' => get_class($this->model),
             'model_id' => $this->model->id,
-            'state_id' => FavoriteModel::STATE_ACTIVE,
+            'state_id' => ItemModel::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
         ]);
 

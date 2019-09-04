@@ -12,7 +12,9 @@ class TBaseDashBox extends TDashBox
 {
 
     public $items = [];
-
+ 
+    public $visible = true; 
+    
     public $color = [
         "red",
         "bg-primary",

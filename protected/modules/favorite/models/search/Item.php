@@ -5,15 +5,14 @@
  */
 namespace app\modules\favorite\models\search;
 
-use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\models\Favorite as FavoriteModel;
+use app\modules\favorite\models\Item as ItemModel;
 
 /**
  * Favorite represents the model behind the search form about `app\models\Favorite`.
  */
-class Favorite extends FavoriteModel
+class Item extends ItemModel
 {
     /**
      * @inheritdoc
@@ -46,7 +45,7 @@ class Favorite extends FavoriteModel
      */
     public function search($params)
     {
-        $query = FavoriteModel::find();
+        $query = ItemModel::find();
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,

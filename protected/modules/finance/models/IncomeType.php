@@ -237,7 +237,7 @@ class IncomeType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // Income::deleteRelatedAll(['type_id'=>$this->id]);
+         Income::deleteRelatedAll(['type_id'=>$this->id]);
         return true;
     }
 

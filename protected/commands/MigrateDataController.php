@@ -12,7 +12,6 @@
 namespace app\commands;
 
 use app\models\Department;
-use app\models\Feed;
 use app\models\User;
 use app\models\UserStatus;
 use app\modules\announcement\models\Post as AnnouncementPost;
@@ -40,6 +39,15 @@ use app\modules\wiki\models\Document;
 use yii\base\Exception;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
+use app\modules\employee\models\Warning;
+use app\modules\employee\models\AwardType;
+use app\modules\employee\models\Relieve;
+use app\modules\employee\models\Profile;
+use app\modules\pms\models\ReleaseSheetItem;
+use app\modules\pms\models\Agreement;
+use app\modules\qa\models\Device as QaDevice;
+use app\modules\employee\models\Document as EmployeeDocument;
+use app\modules\employee\models\Template;
 
 
 define('SERVER_URL', 'http://192.168.10.33/');
@@ -77,6 +85,14 @@ class MigrateDataController extends TMigrateDataController
         $this->actionLeaveRequest();
         // $this->actionAnnoucements();
         $this->actionUserStatus();
+        $this->actionWarnings();
+        $this->actionAwardType();
+        $this->actionUserRelieve();
+        $this->actionReleaseSheetItems();
+        $this->actionProjectAgreements();
+        $this->actionQaDevices();
+        $this->actionTemplate();
+        $this->actionEmployeeDocuments(); 
     }
 
     public function actionDepartment()
@@ -314,7 +330,7 @@ class MigrateDataController extends TMigrateDataController
 
         while ($i < self::MAX_PROJECTS) {
             $i ++;
-            $url = SERVER_URL . "/api/project/view/id/" . $i;
+            $url = SERVER_URL . "/api/project/view/id/".$i;
             self::log( __FUNCTION__ . ":Loading :" . $url . PHP_EOL);
             $data_json = @file_get_contents($url);
             $data = json_decode($data_json, true);
@@ -414,7 +430,15 @@ class MigrateDataController extends TMigrateDataController
                 $this->savePlatforms($detail['platforms']);
             }
             self::log( __FUNCTION__ . ": platforms saved: " . PHP_EOL);
-
+            if (! empty($detail['projectFeedbacks'])) {
+                $this->saveprojectFeedbacks($detail['projectFeedbacks'],$project);
+            }
+            self::log( __FUNCTION__ . ": projectFeedbacks saved: " . PHP_EOL);
+            
+            if (! empty($detail['clientStatuses'])) {
+                $this->saveClientStatuses($detail['clientStatuses'],$project);
+            }
+            self::log( __FUNCTION__ . ": clientStatuses saved: " . PHP_EOL);
             if (! empty($detail['comments'])) {
                 $this->saveComments($detail['comments'], $project);
             }
@@ -474,6 +498,11 @@ class MigrateDataController extends TMigrateDataController
             $client->phone = isset($detail['contact_phone']) ? $detail['contact_phone'] : "none";
             $client->created_on = $detail['create_time'];
             $client->created_by_id = $detail['create_user_id'];
+            if(isset($client->created_on) && $client->$client == "0000-00-00 00:00:00")
+            {
+                $client->created_on = null;
+            }
+            $client->state_id = ($detail['state_id'] == 0)? Client::STATE_ACTIVE:Client::STATE_INACTIVE;
             $user = User::findOne($client->created_by_id);
             if ($user == null) {
                 $client->created_by_id = 3;
@@ -513,7 +542,8 @@ class MigrateDataController extends TMigrateDataController
 
             return;
         }
-
+        Skill::truncate();
+        
         foreach ($data['list'] as $detail) {
             $skill = Skill::find()->where([
                 'id' => $detail['id']
@@ -555,6 +585,9 @@ class MigrateDataController extends TMigrateDataController
                 }
                 if (! empty($detail['userSkills'])) {
                     $this->saveUserSkills($detail['userSkills']);
+                }
+                if (! empty($detail['projectSkills'])) {
+                    $this->saveProjectSkills($detail['projectSkills']);
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
@@ -766,7 +799,8 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAttendance()
     {
-        $url = SERVER_URL . "/api/project/attendance";
+        $year = "2019";
+        $url = SERVER_URL . "/api/project/attendance/".$year;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -826,7 +860,8 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAttendanceEvent()
     {
-        $url = SERVER_URL . "/api/project/attendance-event";
+        $year = "2019";
+        $url = SERVER_URL . "/api/project/attendance-event/year".$year;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1453,5 +1488,396 @@ class MigrateDataController extends TMigrateDataController
             }
         }
     }
+    
+    public function actionWarnings()
+    {
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/warnings");
+        $data = json_decode($data_json, true);
+     
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        Warning::truncate();
+        foreach ($data['list'] as $detail) {
+          
+            $warning = Warning::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            if ($warning != null) {
+                continue;
+            }
+            $user = User::findOne($detail['user_id']);
+            if ($user == null) {
+                continue;
+            }
+         
+            $warning = new Warning();
+            $warning->loadDefaultValues();
+            $warning->setAttributes($detail);
+            $warning->id = $detail['id'];
+            $warning->title = $warning->getType();
+            $warning->content = $warning->getType();
+            $warning->employee_id =  $detail['user_id'];
+            $warning->created_on = $detail['create_time'];
+            $warning->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+            $userCreated = User::findOne($warning->created_by_id);
+            if ($userCreated == null) {
+                $warning->created_by_id = 3;
+            }
+            try {
+                if (! $warning->save()) {
+                    VarDumper::dump($warning->errors);
+                    continue;
+                }
+                
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+                // return false;
+            }
+        }
+    }
+    
+    public function actionAwardType()
+    {
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/award-type");
+        $data = json_decode($data_json, true);
+        
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        AwardType::truncate();
+        foreach ($data['list'] as $detail) {
+            
+            $awardType = AwardType::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            if ($awardType != null) {
+                continue;
+            }
+               
+            $awardType = new AwardType();
+            $awardType->loadDefaultValues();
+            $awardType->setAttributes($detail);
+            $awardType->id = $detail['id'];
+            $awardType->state_id = ($detail['state_id'] == AwardType::STATE_INACTIVE)?AwardType::STATE_ACTIVE:AwardType::STATE_INACTIVE;
+            $awardType->created_on = $detail['create_time'];
+            $awardType->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+            $userCreated = User::findOne($awardType->created_by_id);
+            if ($userCreated == null) {
+                $awardType->created_by_id = 3;
+            }
+            try {
+                if (! $awardType->save()) {
+                    VarDumper::dump($awardType->errors);
+                    continue;
+                }
+                
+                if (! empty($detail['achievements']) && is_array($detail['achievements'])) {
+                    $this->saveAchievements($detail['achievements']);
+                }
+                
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+                // return false;
+            }
+        }
+    }
 
+    public function actionUserRelieve()
+    {
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/user-exit");
+        $data = json_decode($data_json, true);
+        
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        Relieve::truncate();
+        foreach ($data['list'] as $detail) {
+            
+            $relieve = Relieve::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            if ($relieve != null) {
+                continue;
+            }
+            $profile= Profile::findOne([
+                'id' =>$detail['user_id'],
+                'state_id' => Profile::STATE_ACTIVE
+            ]);
+            if ($profile == null) {
+                continue;
+            }
+            $relieve = new Relieve();
+            $relieve->loadDefaultValues();
+            $relieve->setAttributes($detail);
+            $relieve->id = $detail['id'];
+            $relieve->employee_id = $detail['user_id'];
+            $relieve->title = $relieve->employee->full_name;
+            $relieve->created_on = $detail['create_time'];
+            $relieve->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+            $userCreated = User::findOne($relieve->created_by_id);
+            if ($userCreated == null) {
+                $relieve->created_by_id = 3;
+            }
+            try {
+                if (! $relieve->save()) {
+                    VarDumper::dump($relieve->errors);
+                    continue;
+                } 
+              
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+                // return false;
+            }
+        }
+    }
+    public function actionReleaseSheetItems()
+    {
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/release-sheet-items");
+        $data = json_decode($data_json, true);
+        
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        ReleaseSheetItem::truncate();
+        
+        foreach ($data['list'] as $detail) {
+            
+            $relieve = ReleaseSheetItem::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            if ($relieve != null) {
+                continue;
+            }
+            $project= Project::findOne([
+                'id' =>$detail['project_id']
+            ]);
+            if ($project == null) {
+                continue;
+            }
+            if (! empty($detail['releaseSheet']) && is_array($detail['releaseSheet'])) {
+                $this->saveReleaseSheet($detail['releaseSheet']);
+            }
+            
+            $releaseSheetItem = new ReleaseSheetItem();
+            $releaseSheetItem->loadDefaultValues();
+            $releaseSheetItem->setAttributes($detail);
+            $releaseSheetItem->id = $detail['id'];
+            $releaseSheetItem->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+            $userCreated = User::findOne($releaseSheetItem->created_by_id);
+            if ($userCreated == null) {
+                $releaseSheetItem->created_by_id = 3;
+            }
+            try {
+                if (! $releaseSheetItem->save()) {
+                    VarDumper::dump($releaseSheetItem->errors);
+                    continue;
+                }
+              
+                
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+                // return false;
+            }
+        }
+    }
+    
+    public function actionProjectAgreements()
+    {
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/project-agreements");
+        $data = json_decode($data_json, true);
+        
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        Agreement::truncate();
+        
+        foreach ($data['list'] as $detail) {
+            
+            $projectAgreement = Agreement::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            if ($projectAgreement != null) {
+                continue;
+            }
+            $project= Project::findOne([
+                'id' =>$detail['project_id']
+            ]);
+            if ($project == null) {
+                continue;
+            }
+            
+            $projectAgreement= new Agreement();
+            $projectAgreement->loadDefaultValues();
+            $projectAgreement->setAttributes($detail);
+            $projectAgreement->id = $detail['id'];
+            $projectAgreement->client_id = isset($detail['project'])?$detail['project']['client_id']:1;
+            $projectAgreement->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+            $userCreated = User::findOne($projectAgreement->created_by_id);
+            if ($userCreated == null) {
+                $projectAgreement->created_by_id = 3;
+            }
+            try {
+                if (! $projectAgreement->save()) {
+                    VarDumper::dump($projectAgreement->errors);
+                    continue;
+                }           
+                
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+                // return false;
+            }
+        }
+    }
+    
+    public function actionQaDevices()
+    {
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/test-devices");
+        $data = json_decode($data_json, true);
+        
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        QaDevice::truncate();
+        
+        foreach ($data['list'] as $detail) {
+            $device = QaDevice::find()->where([
+                'id' => $detail['id']
+            ])->one();
+         
+            if ($device != null) {
+                continue;
+            }
+            $device= new QaDevice();
+            $device->loadDefaultValues();
+            $device->setAttributes($detail);
+            $device->id = $detail['id'];
+            $device->type_id = ($detail['type_id'] !=0)?$detail['type_id']:1;
+            $device->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+            $userCreated = User::findOne($device->created_by_id);
+
+            if ($userCreated == null) {
+                $device->created_by_id = 3;
+            }
+            try {
+                if (! $device->save()) {
+                    VarDumper::dump($device->errors);
+                    continue;
+                }
+                
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+                // return false;
+            }
+        }
+    }
+    
+    public function actionEmployeeDocuments()
+    {
+        $url = SERVER_URL . "/api/project/hr-letter";
+        $data_json = @file_get_contents($url);
+        $data = json_decode($data_json, true);
+      
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+
+        foreach ($data['list'] as $detail) {
+            $userExit= User::findActive()->andWhere([
+                'id' => $detail['user_id']
+            ])->one();
+            
+            if ($userExit == null) {
+                continue;
+            }
+            $employeeDocument = EmployeeDocument::find()->where([
+                'id' => $detail['id']
+            ])->one();
+            
+            if ($employeeDocument != null) {
+                continue;
+            }
+            
+            $employeeDocument = new EmployeeDocument();
+            $employeeDocument->loadDefaultValues();
+            $employeeDocument->setAttributes($detail);
+            $employeeDocument->id = $detail['id'];
+            $employeeDocument->employee_id = $detail['user_id'];
+            $employeeDocument->created_on = $detail['create_time'];
+            $employeeDocument->created_by_id = $detail['create_user_id'];
+            $user = User::findOne($employeeDocument->created_by_id);
+            if ($user == null) {
+                $employeeDocument->created_by_id = 3;
+            }
+            if(isset($employeeDocument->created_on) && $employeeDocument->created_on == "0000-00-00 00:00:00")
+            {
+                $employeeDocument->created_on = null;
+            }
+            
+            try {
+                
+                if (! $employeeDocument->save(false)) {
+                    VarDumper::dump($employeeDocument->errors);
+                    VarDumper::dump($detail);
+                    continue;
+                }
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+                // return false;
+            }
+        }
+    }
+    
+    public function actionTemplate()
+    {
+        $url = SERVER_URL . "/api/project/template";
+        $data_json = @file_get_contents($url);
+        $data = json_decode($data_json, true);
+        
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        Template::truncate();
+        foreach ($data['list'] as $detail) {
+            $template = Template::findOne($detail['id']);       
+            if ($template != null) {
+                continue;
+            }
+            
+            $template = new Template();
+            $template->loadDefaultValues();
+            $template->setAttributes($detail);
+            $template->id = $detail['id'];
+            $template->created_on = $detail['create_time'];
+            $template->created_by_id = $detail['create_user_id'];
+            $user = User::findOne($template->created_by_id);
+            if ($user == null) {
+                $template->created_by_id = 3;
+            }
+            if(isset($template->created_on) && $template->created_on == "0000-00-00 00:00:00")
+            {
+                $template->created_on = null;
+            }
+            
+            try {
+                
+                if (! $template->save(false)) {
+                    VarDumper::dump($template->errors);
+                    VarDumper::dump($detail);
+                    continue;
+                }
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+                // return false;
+            }
+        }
+    }
 }

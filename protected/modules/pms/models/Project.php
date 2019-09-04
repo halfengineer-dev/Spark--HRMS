@@ -54,7 +54,7 @@ use app\models\User;
 use app\models\UserRole;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
-use app\modules\favorite\models\Favorite;
+use app\modules\favorite\models\Item;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\qa\models\Request;
 use Yii;
@@ -647,7 +647,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getFavorite()
     {
-        return $this->hasMany(Favorite::className(), [
+        return $this->hasMany(Item::className(), [
             'project_id' => 'id'
         ]);
     }
@@ -1435,9 +1435,9 @@ class Project extends \app\components\TActiveRecord
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-        $subQuery = Favorite::find()->select('project_id')->where([
+        $subQuery = Item::find()->select('project_id')->where([
             'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Favorite::STATE_ACTIVE,
+            'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
 

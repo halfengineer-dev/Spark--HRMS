@@ -9,9 +9,9 @@ use app\modules\pms\models\Client;
 use app\modules\pms\models\Invoice;
 use app\modules\review\models\Goal;
 use app\modules\pms\models\Agreement;
-use app\modules\inventory\models\Item;
+use app\modules\inventory\models\Item as InventoryItem;
 use app\modules\company\models\Company;
-use app\modules\favorite\models\Favorite;
+use app\modules\favorite\models\Item;
 use app\modules\wiki\models\Document;
 
 /* @var $this yii\web\View */
@@ -19,13 +19,13 @@ use app\modules\wiki\models\Document;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', ''),
+    'label' => Yii::t('app', 'Favorites'),
     'url' => [
-        '/'
+        '/favorite'
     ]
 ];
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Favorites'),
+    'label' => Yii::t('app', 'Item'),
     'url' => [
         'index'
     ]
@@ -118,7 +118,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 					        [
 					            'label' => 'Inventory Items',
 					            'content' => $this->render('@app/modules/inventory/views/item/_grid.php', [
-					                'dataProvider' => Item::favoriteItems(),
+					                'dataProvider' => InventoryItem::favoriteItems(),
 					                'searchModel' => $itemModel
 					            ])
 					        ],
@@ -143,7 +143,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 					
 
 echo Tabs::widget([
-    'items' => Favorite::glueArrays($items, $item),
+    'items' => Item::glueArrays($items, $item),
         'options' => [
             'tag' => 'div'
         ],
