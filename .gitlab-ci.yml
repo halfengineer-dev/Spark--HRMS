@@ -13,7 +13,7 @@ if [ -d "$CI_PROJECT_DIR/tests" ]; then
         if [ -e $ht ]
         then
                 sed -i 's/deny/allow/g' $CI_PROJECT_DIR/tests/.htaccess
-				rm $CI_PROJECT_DIR/tests/.htaccess
+		rm $CI_PROJECT_DIR/tests/.htaccess
         fi
         output="$CI_PROJECT_DIR/tests/_output/*.fail.html"
         if [ "$(ls -A $output)" ];  then
