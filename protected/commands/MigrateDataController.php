@@ -498,7 +498,7 @@ class MigrateDataController extends TMigrateDataController
             $client->phone = isset($detail['contact_phone']) ? $detail['contact_phone'] : "none";
             $client->created_on = $detail['create_time'];
             $client->created_by_id = $detail['create_user_id'];
-            if(isset($client->created_on) && $client->$client == "0000-00-00 00:00:00")
+            if(isset($client->created_on) && $client->created_on == "0000-00-00 00:00:00")
             {
                 $client->created_on = null;
             }

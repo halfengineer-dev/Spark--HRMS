@@ -60,6 +60,7 @@ $config = [
         ],
         'authManager' => [
             'class' => 'app\modules\rbac\components\AuthManager',
+            'groupModel' => 'app\models\Department',
             'roleModel' => 'app\models\UserRole',
             'userModel' => 'app\models\User'
         ],

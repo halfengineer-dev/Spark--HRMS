@@ -44,9 +44,10 @@ class LoginHistoryController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+
+                        'groups' => [
+                            'Directors'
+                        ]
                     ]
                 ]
             ],
@@ -127,16 +128,16 @@ class LoginHistoryController extends TController
         $Ids = Yii::$app->request->post('ids');
         foreach ($Ids as $Id) {
             $model = $this->findModel($Id);
-            
+
             if ($action == 'delete') {
                 if (! $model->delete()) {
                     return $response['status'] = 'NOK';
                 }
             }
         }
-        
+
         $response['status'] = 'OK';
-        
+
         return $response;
     }
 
@@ -150,7 +151,7 @@ class LoginHistoryController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -178,7 +179,7 @@ class LoginHistoryController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         $model->delete();
         return $this->redirect([
             'index'
@@ -191,7 +192,7 @@ class LoginHistoryController extends TController
             LoginHistory::truncate();
         } else {
             $query = LoginHistory::find();
-            
+
             foreach ($query->batch() as $models) {
                 foreach ($models as $model) {
                     $model->delete();
@@ -214,10 +215,10 @@ class LoginHistoryController extends TController
     protected function findModel($id)
     {
         if (($model = LoginHistory::findOne($id)) !== null) {
-            
+
             if (! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -227,7 +228,7 @@ class LoginHistoryController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'index':
                 {
                     $this->menu['clear'] = array(
