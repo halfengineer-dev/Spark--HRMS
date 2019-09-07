@@ -1009,7 +1009,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {}
 
     public static function getTypeOptions()
-    {}
+    {
+        return ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
+    }
 
     public static function handleAction($rule, $data)
     {}
