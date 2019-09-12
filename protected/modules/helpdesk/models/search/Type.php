@@ -21,7 +21,8 @@ class Type extends TypeModel
     public function rules()
     {
         return [
-            [['id', 'manager_id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
+            [['id', 'type_id', 'state_id'], 'integer'],
+            [['manager_id', 'created_by_id'], 'string'],
             [['title', 'description'], 'safe'],
         ];
     }
@@ -46,7 +47,9 @@ class Type extends TypeModel
      */
     public function search($params)
     {
-        $query = TypeModel::find();
+        $query = TypeModel::find()->alias('h')
+        ->joinWith('manager as m')
+        ->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,15 +65,15 @@ class Type extends TypeModel
         }
 
         $query->andFilterWhere([
-            'manager_id' => $this->manager_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'h.type_id' => $this->type_id,
+            'h.state_id' => $this->state_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'description', $this->description]);
+        $query->andFilterWhere(['like', 'h.id', $this->id])
+            ->andFilterWhere(['like', 'h.title', $this->title])
+            ->andFilterWhere(['like', 'h.description', $this->description])
+            ->andFilterWhere(['like', 'm.full_name', $this->manager_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

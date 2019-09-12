@@ -82,11 +82,11 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
     ]
 ])?>
 	 		
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions()) ?>
 	 	
 		
 	 			</div>

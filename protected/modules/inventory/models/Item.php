@@ -346,6 +346,10 @@ class Item extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
         if (isset($this->current_stock)) {
             if ($this->current_stock < $this->min_threshold) {
                 $this->state_id = Item::STATE_LOW;
@@ -353,10 +357,6 @@ class Item extends \app\components\TActiveRecord
                 $this->state_id = Item::STATE_ACTIVE;
             }
         }
-        if (! parent::beforeSave($insert)) {
-            return false;
-        }
-        // TODO : start here
         return true;
     }
 

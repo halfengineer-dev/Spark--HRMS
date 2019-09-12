@@ -271,11 +271,16 @@ class UserStatus extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        return parent::beforeDelete();
+        return true;
     }
 
     public function beforeSave($insert)
     {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+        
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         
         if ($old_state != $this->state_id) {
@@ -305,11 +310,6 @@ class UserStatus extends \app\components\TActiveRecord
                 $this->state_id = UserStatus::STATE_REJECTED;
             }
         }
-        if (! parent::beforeSave($insert)) {
-            return false;
-        }
-        // TODO : start here
-
         return true;
     }
 
@@ -704,17 +704,19 @@ class UserStatus extends \app\components\TActiveRecord
     {
         $ids = [];
         $user_ids =[];
-        $profiles = Profile::findActive()->select('resume_id')->andWhere([
+        $profiles = Profile::find()->alias('p')->select('p.resume_id')->andWhere([
             '<=',
-            'joining_date', 
+            'p.joining_date', 
             $date
         ])->andWhere([
             '>=',
-            'exit_date',
+            'p.exit_date',
             $date
         ])->orWhere([
-            'exit_date' => null
-        ]);
+            'p.exit_date' => null
+        ])->andWhere([
+            'p.state_id' => Profile::STATE_ACTIVE
+        ]); 
         if ($profiles != null) {
             foreach ( $profiles->each() as $profile ) {
                 $user_ids [] = $profile->resume_id;
@@ -732,7 +734,7 @@ class UserStatus extends \app\components\TActiveRecord
             $ids[] = $model->created_by_id;
         }
         $ids = array_diff($user_ids, $ids);
-        $user = User::findActive()->alias('u')->joinWith('role as r')->andWhere([
+        $user = User::find()->alias('u')->joinWith('role as r')->andWhere([
             'in',
             'u.id', 
             $ids
@@ -740,6 +742,8 @@ class UserStatus extends \app\components\TActiveRecord
             '!=',
             'r.rank_id', 
             '100000'
+        ])->andWhere([
+            'u.state_id' =>User::STATE_ACTIVE
         ]);
         
         $dataProvider = new ActiveDataProvider([

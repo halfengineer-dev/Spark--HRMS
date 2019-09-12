@@ -7,9 +7,10 @@ use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectType */
 /* @var $form yii\widgets\ActiveForm */
+$this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 <header class="panel-heading">
-         <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+         <?php echo strtoupper(Yii::$app->controller->action->id= 'add'); ?>
  </header>
 <div class="panel-body">
 
@@ -17,10 +18,11 @@ use app\models\User;
 $form = TActiveForm::begin([
 					 //'layout' => 'horizontal',
 						'id'	=> 'project-type-form',
+                        'enableClientValidation' => false
 						]);
 						
 						
-echo $form->errorSummary($model);	
+//echo $form->errorSummary($model);	
 ?>
 <div class="col-md-3">
 	<?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>

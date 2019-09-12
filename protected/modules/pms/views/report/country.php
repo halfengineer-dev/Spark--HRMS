@@ -10,18 +10,18 @@ use app\models\User;
  */
 
 ?>
-<?php Pjax::begin(['id'=>'client-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'client-pjax-grid-'.$tab]); ?>
     <?php
 
     echo TGridView::widget([
-        'id' => 'client-grid-view',
+        'id' => 'client-grid-view-'.$tab,
         'dataProvider' => $dataProvider,
        // 'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
         'columns' => [
-          'countryName',
+          'country',
             [
                 'attribute' => 'Count',
                 'format' => 'raw',

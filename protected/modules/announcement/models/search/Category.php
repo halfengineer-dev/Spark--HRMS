@@ -33,9 +33,14 @@ class Category extends CategoryModel
                 [
                     'id',
                     'state_id',
-                    'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [  
+                    'created_by_id'
+                ],
+                'string'
             ],
             [
                 [
@@ -72,7 +77,7 @@ class Category extends CategoryModel
      */
     public function search($params)
     {
-        $query = CategoryModel::find();
+        $query = CategoryModel::find()->alias('a')->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -88,29 +93,33 @@ class Category extends CategoryModel
         }
 
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            'a.state_id' => $this->state_id,
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'a.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'a.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'a.created_on',
             $this->created_on
         ])
             ->andFilterWhere([
             'like',
-            'updated_on',
+            'a.updated_on',
             $this->updated_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
 
         return $dataProvider;

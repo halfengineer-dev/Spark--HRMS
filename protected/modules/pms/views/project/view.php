@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');
                         $this->context->addPanelUrl('Tasks',Url::toRoute(['task/index','id'=>$model->id]));
-                        $this->context->addPanelUrl('Issues',Url::toRoute(['task/issue','id'=>$model->id]));
+                        $this->context->addPanelUrl('Bugs',Url::toRoute(['task/issue','id'=>$model->id]));
                         $this->context->addPanelUrl('Teams',Url::toRoute(['team/index','id'=>$model->id]));
                         $this->context->addPanel('Files', 'files', 'File', $model, null, true);
                         if(User::hasRole('Manager')){

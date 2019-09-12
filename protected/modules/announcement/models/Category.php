@@ -40,6 +40,8 @@ class Category extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+    
+    const TYPE_CRITICAL = 4;
 
     public static function getStateOptions()
     {

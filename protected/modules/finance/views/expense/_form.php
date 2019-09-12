@@ -62,7 +62,7 @@ use app\models\User;
 
 		 <?php //echo $form->field($model, 'check_id')->dropDownList($model->getCheckOptions(), ['prompt' => '']) ?>
 		<?php echo $form->field($model, 'bill_file')->fileInput() ?>
-	 	 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>	
+	 	 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())  ?>	
 
 	</div>
 	<div class="col-md-6">
@@ -70,11 +70,11 @@ use app\models\User;
 		
 		 <?php echo $form->field($model, 'check_file')->fileInput()  ?>
 	 	<?php echo $form->field($model, 'amount')->textInput() ?>	
-	 	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+	 	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 
 		 <?php echo $form->field($model, 'check_no')->textInput(['maxlength' => 255])  ?>
 	 		
-		<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+		<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 

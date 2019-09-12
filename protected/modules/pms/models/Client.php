@@ -53,7 +53,9 @@ class Client extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-
+    
+    const INHOUSE = 1;
+    
     public static function getStateOptions()
     {
         return [
@@ -511,13 +513,6 @@ class Client extends \app\components\TActiveRecord
         }
     }
 
-    public function getCountryName()
-    {
-        $id = $this->country;
-        $countries = World::countries();
-
-        return isset($countries[$id]) ? $countries[$id] : "";
-    }
 
     public function getTotalClients($country)
     {
@@ -529,10 +524,14 @@ class Client extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function countryCount()
+    public static function countryCount($company_id=null)
     {
         $query = self::find()->select('country');
-
+        if($company_id != null){
+            $query->andWhere([
+                'company_id' => $company_id
+            ]);          
+        }
         $query->andWhere([
             'not',
             [
@@ -548,6 +547,7 @@ class Client extends \app\components\TActiveRecord
                 ]
             ]
         ]);
+        
         return $dataProvider;
     }
 

@@ -9,11 +9,11 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(['id'=>'client-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'client-pjax-grid-'.$tab]); ?>
     <?php
 
     echo TGridView::widget([
-        'id' => 'client-grid-view',
+        'id' => 'client-grid-view-'.$tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
         'tableOptions' => [
@@ -24,7 +24,7 @@ use yii\widgets\Pjax;
             'name',
             'email',
             'phone',
-            'countryName',
+            'country',
             [
                 'attribute' => 'Spend amount ($)',
                 'format' => 'raw',

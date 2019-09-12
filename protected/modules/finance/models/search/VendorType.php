@@ -27,7 +27,8 @@ class VendorType extends VendorTypeModel
     public function rules()
     {
         return [
-            [['id', 'state_id', 'created_by_id'], 'integer'],
+            [['id', 'state_id'], 'integer'],
+            [['created_by_id'], 'string'],
             [['title', 'created_on'], 'safe'],
         ];
     }
@@ -52,7 +53,7 @@ class VendorType extends VendorTypeModel
      */
     public function search($params)
     {
-        $query = VendorTypeModel::find();
+        $query = VendorTypeModel::find()->alias('v')->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -68,13 +69,13 @@ class VendorType extends VendorTypeModel
         }
 
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'v.state_id' => $this->state_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'v.id', $this->id])
+            ->andFilterWhere(['like', 'v.title', $this->title])
+            ->andFilterWhere(['like', 'v.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

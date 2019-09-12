@@ -239,6 +239,13 @@ class Ticket extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'conclusion'
+                ],
+                'required',
+                'on' => "conclusion"
+            ],
+            [
+                [
                     'assign_to_id'
                 ],
                 'exist',
@@ -445,7 +452,16 @@ class Ticket extends \app\components\TActiveRecord
                     return true;
                     break;
                 case self::STATE_UNDERREVIEW:
-                    return true;
+                    $this->stopTimer();
+                    if (!$this->conclusion)
+                    {
+                        Yii::$app->response->redirect([
+                            'helpdesk/ticket/conclusion',
+                            'id' => $this->id
+                        ])->send();
+                    }
+                    
+                    $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_HOLD:
                     return true;
@@ -457,7 +473,7 @@ class Ticket extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        return parent::beforeSave($insert);
+        return true;
         
     }
 
@@ -704,6 +720,21 @@ class Ticket extends \app\components\TActiveRecord
         return gmdate("H:i:s", $time);
     }
 
+    public function getActualTime()
+    {
+        return gmdate("H:i:s", $this->actual_time);
+    }
+    
+    public function stopTimer()
+    {
+        $timers = $this->timers;
+        foreach ($timers as $timer) {
+            if ($timer->state_id == Timer::STATE_START) {
+                $timer->stopTimer();
+            }
+        }
+    }
+    
     public static function getTicket()
     {
         

@@ -46,26 +46,30 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionIndex()
+    public function actionIndex($company_id=null)
     {
         $closed = [];
         $pass = [];
         $fail = [];
         $months = Request::getLast12Months();
-
+        $get = \Yii::$app->request->get();
+        if(!empty($get)){
+            $company_id= isset($get['company_id'])?$get['company_id']:null;
+        }    
         foreach ($months as $m) {
             $i = date('m', strtotime($m));
             $year = date('Y', strtotime($m));
-            $closed[$m] = Request::getMonthlyClosed($i, $year);
-            $pass[$m] = Request::getMonthlyResult($i, $year, Request::RESULT_PASS);
-            $fail[$m] = Request::getMonthlyResult($i, $year, Request::RESULT_FAIL);
+            $closed[$m] = Request::getMonthlyClosed($i, $year,$company_id);
+            $pass[$m] = Request::getMonthlyResult($i, $year, Request::RESULT_PASS,$company_id);
+            $fail[$m] = Request::getMonthlyResult($i, $year, Request::RESULT_FAIL,$company_id);
         }
-
+        
         return $this->render('index', [
             'months' => $months,
             'closed' => $closed,
             'pass' => $pass,
-            'fail' => $fail
+            'fail' => $fail,
+            'company_id'=> $company_id
         ]);
     }
 }

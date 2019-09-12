@@ -355,7 +355,7 @@ class ProjectController extends TController
         if (is_numeric($id)) {
             $user = Client::findOne($id);
             if ($user == null) {
-                throw new NotFoundHttpException('The requested client does not exist.');
+                throw new NotFoundHttpException('The requested project does not exist.');
             }
 
             $model->client_id = $id;
@@ -630,7 +630,6 @@ class ProjectController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
         $status = Project::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

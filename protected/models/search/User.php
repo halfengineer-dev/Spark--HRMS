@@ -20,7 +20,7 @@ class User extends UserModel {
 		return [ 
 				[ 
 						[ 
-							
+						        'id',
 								'gender',
 								'tos',
 								'role_id',
@@ -33,7 +33,6 @@ class User extends UserModel {
 				],
 				[ 
 						[ 
-						         'id',
 								'full_name',
 								'email',
 								'password',
@@ -106,7 +105,6 @@ class User extends UserModel {
 				'last_action_time' => $this->last_action_time,
 				'last_password_change' => $this->last_password_change,
 				'login_error_count' => $this->login_error_count,
-				'created_on' => $this->created_on,
 				'updated_on' => $this->updated_on,
 				'created_by_id' => $this->created_by_id 
 		] );
@@ -171,8 +169,11 @@ class User extends UserModel {
 				'like',
 				'timezone',
 				$this->timezone 
-		] );
-		
+		] )->andFilterWhere([
+		    'like',
+		    'created_on',
+		    $this->created_on
+		]);
 		return $dataProvider;
 	}
 }

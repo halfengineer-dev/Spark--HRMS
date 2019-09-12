@@ -554,6 +554,7 @@ class Request extends \app\components\TActiveRecord
             return false;
         }
         Timer::deleteRelatedAll(['request_id'=>$this->id]);
+        Issue::deleteRelatedAll(['test_request_id'=>$this->id]);
         // TODO : start here
         return true;
     }
@@ -756,7 +757,7 @@ class Request extends \app\components\TActiveRecord
         return $months;
     }
     
-    public static function getMonthlyClosed($month, $year)
+    public static function getMonthlyClosed($month, $year,$company_id = null)
     {
         $query = self::find()->alias('r');
         $query->where([
@@ -768,7 +769,11 @@ class Request extends \app\components\TActiveRecord
         $query->andWhere([
             'r.state_id' => self::STATE_CLOSED
         ]);
-        
+        if ($company_id != null) {
+            $query->joinWith('project as p')->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
         $dataProvider = new ActiveDataProvider([
             'query' => $query
         ]);
@@ -776,9 +781,9 @@ class Request extends \app\components\TActiveRecord
         return isset($dataProvider->count) ? (int) $dataProvider->count : 0;
     }
     
-    public static function getMonthlyResult($month, $year, $result)
+    public static function getMonthlyResult($month, $year, $result,$company_id = null)
     {
-        $query = self::find()->alias('r');
+        $query = self::find()->alias('r')->joinWith('project as p');
         $query->where([
             'MONTH(r.`end_date`)' => $month
         ]);
@@ -788,7 +793,11 @@ class Request extends \app\components\TActiveRecord
         $query->andWhere([
             'r.result' => $result
         ]);
-        
+        if ($company_id != null) {
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
         $dataProvider = new ActiveDataProvider([
             'query' => $query
         ]);
@@ -1011,6 +1020,19 @@ class Request extends \app\components\TActiveRecord
         }
         
         return isset($test) ? (int) $test->count() : 0;
+    }
+    
+    public function getProgressContext()
+    {
+        $per = $this->progress_id;
+        if ($per >= 100) {
+            $context = 'progress-bar-success';
+        } elseif ($per >= 40 && $per < 100) {
+            $context = 'progress-bar-warning';
+        } else {
+            $context = 'progress-bar-danger';
+        }
+        return $context;
     }
 }
 

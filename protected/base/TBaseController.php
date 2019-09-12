@@ -17,6 +17,8 @@ use yii\web\Controller;
 use yii\web\HttpException;
 use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
+use app\modules\pms\models\Client;
+use app\modules\company\models\Company;
 
 abstract class TBaseController extends Controller
 {
@@ -180,7 +182,6 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'In-house Project Summary'), '//pms/report/1', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
@@ -199,6 +200,13 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'lock', User::isAdmin())
             ]);
         }
+
+        $nav_left['InhouseReport'] = self::addMenu(Yii::t('app', 'Inhouse Report'), '#', 'user', User::isAdmin(), [
+            self::addMenu(\Yii::t('app', 'Project Summary'), '//pms/report/'.Client::
+                INHOUSE, 'lock', User::isAdmin()),
+            
+        ]);
+  
         if (yii::$app->hasModule('hris')) {
             $nav_left['hris'] = self::addMenu(\Yii::t('app', 'HRIS'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Cheque'), '//finance/cheque', 'lock', User::isAdmin()),
@@ -225,8 +233,8 @@ abstract class TBaseController extends Controller
             $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
         if (yii::$app->hasModule('review'))
             $nav_left['review'] = \app\modules\review\Module::subNav();
-       /*  if (yii::$app->hasModule('payroll'))
-            $nav_left['payroll'] = \app\modules\payroll\Module::subNav(); */
+        /*  if (yii::$app->hasModule('payroll'))
+            $nav_left['payroll'] = \app\modules\payroll\Module::subNav();  */
         if (yii::$app->hasModule('training'))
             $nav_left['training'] = \app\modules\training\Module::subNav();
         if (yii::$app->hasModule('employee'))

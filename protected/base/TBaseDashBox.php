@@ -58,15 +58,16 @@ class TBaseDashBox extends TDashBox
 	
 	<a href="<?php echo $item['url']?>">
 		<div class="col-md-3">
-			<section class=<?php echo $item['color']?>>
-				<div class="symbol">
-					<i class="fa fa-<?php echo $item['icon']?>"></i>
-				</div>
-				<div class="value white">
-					<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php echo $item['data']?></h3>
-					<p><?php echo $item['header']?></p>
-				</div>
-			</section>
+            <div class="<?php echo $item['color']?> widget-overview">
+                <div class="value-view">
+                    <h3><?php echo $item['data']?></h3>
+                </div>
+                <div class="content-view">
+                    <p><?php echo $item['header']?></p>
+                </div>
+					
+			</div>
+	
 		</div>
 
 	</a>
@@ -76,3 +77,4 @@ class TBaseDashBox extends TDashBox
 <?php
     }
 }
+

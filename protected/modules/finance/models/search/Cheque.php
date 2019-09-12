@@ -27,7 +27,8 @@ class Cheque extends ChequeModel
     public function rules()
     {
         return [
-            [['id', 'amount', 'is_payee', 'expense_id', 'check_no', 'type_id', 'state_id', 'company_id', 'created_by_id'], 'integer'],
+            [['id', 'amount', 'is_payee', 'expense_id', 'check_no', 'type_id', 'state_id'], 'integer'],
+            [['company_id', 'created_by_id'], 'string'],
             [['issued_to', 'image_file', 'date', 'content', 'created_on'], 'safe'],
         ];
     }
@@ -52,7 +53,10 @@ class Cheque extends ChequeModel
      */
     public function search($params)
     {
-        $query = ChequeModel::find();
+        $query = ChequeModel::find()->alias('h')
+        ->joinWith('company as c')
+        ->joinWith('createdBy as cb');
+        
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -68,22 +72,22 @@ class Cheque extends ChequeModel
         }
 
         $query->andFilterWhere([
-            'amount' => $this->amount,
-            'is_payee' => $this->is_payee,
-            'expense_id' => $this->expense_id,
-            'check_no' => $this->check_no,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id,
+            'h.amount' => $this->amount,
+            'h.is_payee' => $this->is_payee,
+            'h.expense_id' => $this->expense_id,
+            'h.check_no' => $this->check_no,
+            'h.type_id' => $this->type_id,
+            'h.state_id' => $this->state_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'issued_to', $this->issued_to])
-            ->andFilterWhere(['like', 'image_file', $this->image_file])
-            ->andFilterWhere(['like', 'date', $this->date])
-            ->andFilterWhere(['like', 'content', $this->content])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'h.id', $this->id])
+            ->andFilterWhere(['like', 'h.issued_to', $this->issued_to])
+            ->andFilterWhere(['like', 'h.image_file', $this->image_file])
+            ->andFilterWhere(['like', 'h.date', $this->date])
+            ->andFilterWhere(['like', 'h.content', $this->content])
+            ->andFilterWhere(['like', 'h.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'c.title', $this->company_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

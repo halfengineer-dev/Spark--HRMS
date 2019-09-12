@@ -60,6 +60,12 @@ class Company extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+    
+    const ALL_COMPANY  = 0;
+    
+    const MAIN_COMPANY  = 1;
+    
+    const OZVID_COMPANY = 3;
 
     public static function getStateOptions()
     {

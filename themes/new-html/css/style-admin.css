@@ -20,7 +20,22 @@ body {
 	margin-top:20px;
 
 }
-
+.mb-20
+{
+	margin-bottom:20px;
+}
+.border-0
+{
+	border:0 !important;
+}
+.table.border-0.table-striped tr:first-child th,.table.border-0.table-striped tr:first-child td
+{
+	border:0 !important
+}
+.mb-10
+{
+	margin-bottom:10px;
+}
 /*custom css*/
 
 .side-navigation li{
@@ -1170,8 +1185,43 @@ a.btn-view-all {
 	font-weight: 300;
 }
 
-
-
+.state-overview  .widget-overview
+{
+	padding:30px 20px 25px 20px;
+	display: flex;
+	text-align: center;
+	margin-bottom: 20px;
+ 
+}
+.widget-overview p {
+    font-size: 16px;
+    margin-bottom: 0;
+  	margin-top: 5px;
+    font-weight: 500;
+}
+.project-card .widget-overview p
+{
+	font-size: 14px;
+}
+.widget-overview h3 {
+    font-size: 30px;
+    margin-top: 0;
+   margin-bottom: 10px !important;
+}
+.widget-overview .value-view
+    {
+        width: 30%;
+        border-right: 1px solid #f0f0f0a6;
+    }
+.widget-overview .content-view
+    {
+        width: 68%;
+        text-align: center;
+    }
+.state-overview .panel
+{
+	padding: 14px 20px 20px 20px;
+}
 .value.gray .purple-color.timer {
 	color: #0B72BA;
 }
@@ -1185,11 +1235,15 @@ a.btn-view-all {
 	padding: 30px 15px;
 	background: #fff;
 	color: red;
+	visibility: hidden;
 }
 .state-overview .value {
-	width: 68%;
-	margin-top: 0;
-	padding-left: 10%;
+	    width: 100%;
+    margin-top: 0;
+    position: absolute;
+    padding-left: 10%;
+    left: 0;
+    align-items: center;
 }
 .state-overview .value.gray {
 	border-color: #eaeaeb;
@@ -1204,10 +1258,15 @@ a.btn-view-all {
 	background: #53d192;
 	color: #fff;
 }
-.state-overview .value.white h3 {
-    font-size: 30px;
+.state-overview .value h3 {
+       font-size: 30px;
     margin-bottom: 0;
+    width: 30%;
     margin-top: 20px !important;
+    float: left;
+    border-right:1px solid #f0f0f0a6;
+    text-align: center;
+    font-weight: 500;
 }
 
 .state-overview .purple {
@@ -1215,7 +1274,11 @@ a.btn-view-all {
 	color: #fff;
 }
 .state-overview .value p {
-	font-size: 16px;
+	font-size: 17px;
+    padding-left: 10px;
+    width: 90%;
+    text-align: center;
+    margin-top: 20px;
 }
 .state-overview .red {
 	background: #f25022;
@@ -1231,6 +1294,7 @@ a.btn-view-all {
 }
 .state-overview .symbol i{
 	font-size:40px !important;
+	display: none;
 }
 .state-overview section {
 	margin-bottom: 15px !important;
@@ -1248,6 +1312,7 @@ a.btn-view-all {
 
 .panel.purple .symbol i {
 	color: #fff;
+	
 }
 
 /*-------------------------------
@@ -2087,7 +2152,9 @@ body,
 
 #launch-apps {
     padding: 0;
-     width: 300px;
+     width: 350px;
+     right:0px;
+     left:0px;
 }
 .la-body {
     padding: 20px 10px;
@@ -2352,18 +2419,17 @@ table tr.even {
 {
 	border-color:inherit;
 }
-.right-notification sup .bg-danger
-{
-}
+
 .launch-apps a
 {
-	color:#5e656b !important;
+	color:#222 !important;
 	display:block;
 	border-bottom: 1px solid #eee;
-	height:40px !important;
-	line-height:40px  !important;
+	height:auto !important;
+	line-height:inherit !important;
 	font-size: 12px;
-	padding:0 20px !important;
+	padding:15px  !important;
+	font-weight: bold;
 }
 .launch-apps a span
 {
@@ -2374,6 +2440,8 @@ table tr.even {
 .bg-teal
 {
 	text-transform:capitalize;
+	background:#222;
+	padding:15px;
 }
 .closing a i
 {
@@ -2406,7 +2474,16 @@ table tr.even {
 }
 .ui-progressbar .ui-progressbar-value
 {
-	background: #f85d2c;
+	background: #ccc;
+}
+.ui-progressbar .ui-progressbar-value
+{
+	margin: 0px;
+}
+.notification-menu .dropdown-menu li:last-child
+{
+	color: #222;
+	padding: 0px 15px;
 }
 .project-card .col-md-3
 {
@@ -2418,6 +2495,37 @@ table tr.even {
 }
 .project-card .state-overview .value p {
     font-size: 14px !important;
+}
+#package-form .mb-20
+{
+	margin-bottom:20px !important;
+}
+.about-body h3
+{
+	margin-bottom:20px !important;
+	font-weight:600;
+	color:#222222;
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size:24px;
+	text-transform:uppercase
+}
+.about-body h3 i
+{
+	margin-right:10px;
+}
+.pt-15
+{
+	padding-top:15px;
+}
+.position-relative
+{
+	position: relative;
+}
+.row.position-relative.summary
+{
+	position: absolute;
+    right: 0;
+    top: -36px;
 }
 @media screen and (max-width: 1440px) {
 .state-overview .symbol i{

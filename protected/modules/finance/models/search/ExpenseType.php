@@ -21,7 +21,8 @@ class ExpenseType extends ExpenseTypeModel
     public function rules()
     {
         return [
-            [['id', 'state_id', 'created_by_id'], 'integer'],
+            [['id', 'state_id'], 'integer'],
+            [['created_by_id'], 'string'],
             [['title', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,7 @@ class ExpenseType extends ExpenseTypeModel
      */
     public function search($params)
     {
-        $query = ExpenseTypeModel::find();
+        $query = ExpenseTypeModel::find()->alias('e')->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,13 +63,13 @@ class ExpenseType extends ExpenseTypeModel
         }
 
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'e.state_id' => $this->state_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'e.id', $this->id])
+            ->andFilterWhere(['like', 'e.title', $this->title])
+            ->andFilterWhere(['like', 'e.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

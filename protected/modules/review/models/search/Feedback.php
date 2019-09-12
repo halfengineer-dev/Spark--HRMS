@@ -36,22 +36,27 @@ class Feedback extends FeedbackModel
                     'manegerial_ability',
                     'type_id',
                     'state_id',
-                    'manager_id',
                     'department_id',
                     'rating',
-                    'created_by_id'
                 ],
                 'integer'
             ],
             [
                 [
-                    'month_year',
+                    'manager_id',
+                    'created_by_id',
                     'goal_id',
+                ],
+                   'string'
+            ],
+            [
+                [
+                    'month_year',
                     'comment',
                     'others',
                     'training_required',
                     'data',
-                    'created_on'
+                    'created_on',
                 ],
                 'safe'
             ]
@@ -82,7 +87,11 @@ class Feedback extends FeedbackModel
      */
     public function search($params)
     {
-        $query = FeedbackModel::find();
+        $query = FeedbackModel::find()->alias('f')
+        ->joinWith('managers as m')
+        ->joinWith('createdBy as cb')
+        ->joinWith('goal as g');
+        
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -98,58 +107,70 @@ class Feedback extends FeedbackModel
         }
 
         $query->andFilterWhere([
-            'performance' => $this->performance,
-            'skill' => $this->skill,
-            'hardwork' => $this->hardwork,
-            'workload' => $this->workload,
-            'training_ability' => $this->training_ability,
-            'attitude' => $this->attitude,
-            'communication' => $this->communication,
-            'punctuality' => $this->punctuality,
-            'manegerial_ability' => $this->manegerial_ability,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'goal_id' => $this->goal_id,
-            'manager_id' => $this->manager_id,
-            'department_id' => $this->department_id,
-            'rating' => $this->rating,
-            'created_by_id' => $this->created_by_id
+            'f.performance' => $this->performance,
+            'f.skill' => $this->skill,
+            'f.hardwork' => $this->hardwork,
+            'f.workload' => $this->workload,
+            'f.training_ability' => $this->training_ability,
+            'f.attitude' => $this->attitude,
+            'f.communication' => $this->communication,
+            'f.punctuality' => $this->punctuality,
+            'f.manegerial_ability' => $this->manegerial_ability,
+            'f.type_id' => $this->type_id,
+            'f.state_id' => $this->state_id,
+            'f.department_id' => $this->department_id,
+            'f.rating' => $this->rating,
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'f.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'month_year',
+            'f.month_year',
             $this->month_year
         ])
             ->andFilterWhere([
             'like',
-            'comment',
+            'f.comment',
             $this->comment
         ])
             ->andFilterWhere([
             'like',
-            'others',
+            'f.others',
             $this->others
         ])
             ->andFilterWhere([
             'like',
-            'training_required',
+            'f.training_required',
             $this->training_required
         ])
             ->andFilterWhere([
             'like',
-            'data',
+            'f.data',
             $this->data
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'f.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'm.full_name',
+            $this->manager_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'g.title',
+            $this->goal_id
         ]);
 
         return $dataProvider;

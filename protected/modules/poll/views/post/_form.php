@@ -20,7 +20,7 @@ $form = TActiveForm::begin([
 						]);
 						
 						
-echo $form->errorSummary($model);	
+//echo $form->errorSummary($model);	
 ?>
 
 
@@ -51,7 +51,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 

@@ -31,10 +31,10 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             'title',
-            [
+          /*   [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             'created_on:datetime',
             [
 			'attribute' => 'created_by_id',

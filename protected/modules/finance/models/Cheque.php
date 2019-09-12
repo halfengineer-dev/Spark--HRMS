@@ -163,7 +163,8 @@ class Cheque extends \app\components\TActiveRecord
                     'amount',
                     'date',
                     'company_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'image_file'
                 ],
                 'required'
             ],

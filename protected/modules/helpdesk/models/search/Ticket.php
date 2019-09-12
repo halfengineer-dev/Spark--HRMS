@@ -28,16 +28,21 @@ class Ticket extends TicketModel
             [
                 [
                     'id',
-                    'helpdesk_id',
-                    'type_id',
                     'state_id',
                     'priority_id',
                     'estimated_time',
                     'actual_time',
-                    'assign_to_id',
                     'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+            [
+                'helpdesk_id',
+                'type_id',
+                'assign_to_id',
+            ],
+            'string'
             ],
             [
                 [
@@ -77,20 +82,24 @@ class Ticket extends TicketModel
      */
     public function search($params, $user_id = null)
     {
-        $query = TicketModel::find()->where([
+        $query = TicketModel::find()->alias('r') 
+        ->joinWith('helpdesk as h')
+        ->joinWith('type as t')
+        ->joinWith('assignTo as at')
+        ->where([
              '!=', 
-             'state_id',
+             'r.state_id',
               Ticket::STATE_FIXED 
-           ]);
+        ]);
 
         if ($user_id != null) {
             $query->andWhere([
-                'created_by_id' => $user_id 
+                'r.created_by_id' => $user_id 
             ]);
         }
         if(!User::isAdmin()){
             $query->andWhere([
-                'assign_to_id'=>\Yii::$app->user->id,
+                'r.assign_to_id'=>\Yii::$app->user->id,
             ]);
         }
         
@@ -109,49 +118,61 @@ class Ticket extends TicketModel
         }
 
         $query->andFilterWhere([
-            'helpdesk_id' => $this->helpdesk_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'priority_id' => $this->priority_id,
-            'estimated_time' => $this->estimated_time,
-            'actual_time' => $this->actual_time,
-            'assign_to_id' => $this->assign_to_id,
-            'created_by_id' => $this->created_by_id
+            'r.state_id' => $this->state_id,
+            'r.priority_id' => $this->priority_id,
+            'r.estimated_time' => $this->estimated_time,
+            'r.actual_time' => $this->actual_time,
+            'r.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'r.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'h.title',
+                $this->helpdesk_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'description',
+            'r.description',
             $this->description
         ])
             ->andFilterWhere([
             'like',
-            'conclusion',
+            't.title',
+            $this->type_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.conclusion',
             $this->conclusion
         ])
             ->andFilterWhere([
             'like',
-            'start_date',
+            'r.start_date',
             $this->start_date
         ])
             ->andFilterWhere([
             'like',
-            'end_date',
+            'r.end_date',
             $this->end_date
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'at.full_name',
+             $this->assign_to_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.created_on',
             $this->created_on
         ]);
 

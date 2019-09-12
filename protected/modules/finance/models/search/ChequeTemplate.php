@@ -28,9 +28,14 @@ class ChequeTemplate extends ChequeTemplateModel
                     'id',
                     'type_id',
                     'state_id',
-                    'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [     
+                   'created_by_id',
+                ],
+                'string'
             ],
             [
                 [
@@ -68,7 +73,7 @@ class ChequeTemplate extends ChequeTemplateModel
      */
     public function search($params)
     {
-        $query = ChequeTemplateModel::find();
+        $query = ChequeTemplateModel::find()->alias('v')->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -84,35 +89,39 @@ class ChequeTemplate extends ChequeTemplateModel
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            'v.type_id' => $this->type_id,
+            'v.state_id' => $this->state_id,
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'v.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'v.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'content_file',
+            'v.content_file',
             $this->content_file
         ])
             ->andFilterWhere([
             'like',
-            'content',
+            'v.content',
             $this->content
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'v.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
 
         return $dataProvider;

@@ -151,7 +151,7 @@ public static function getTypeOptions()
             return false;
         }
         //TODO : start here
-		return parent::beforeDelete ();
+		return true;
 	}
 	
   	public function beforeSave($insert)

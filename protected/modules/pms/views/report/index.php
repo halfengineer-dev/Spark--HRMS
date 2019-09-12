@@ -1,7 +1,11 @@
 <?php
+use app\components\TActiveForm;
 use app\components\TGridView;
 use app\models\User;
+use app\modules\company\models\Company;
 use app\modules\pms\models\Invoice;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
 use yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
@@ -22,22 +26,43 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 	<div class="user-index">
 		<div class=" panel ">
 
-			<div class="project-index panel-body">
-				<h3><?php echo Yii::t('app','Projects');?></h3>
-			</div>
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Projects');?> </header>
 
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-heading">
-				Total Amount
-			</div>
-			<div class="panel-body">
-				<div class="">
-					
-					 <?php // TODO : start here ?>
-					Projected Invoices ( USD ): <?php echo Invoice::getProjectedTotal();?><br>
-					Expected Invoices ( USD ):<?php echo Invoice::getExpextedTotal();?><br>
-				</div>
+			<div class="project-index panel-body">
+
+				<div class=" row mb-20">
+							 <?php
+        $form = TActiveForm::begin([
+            'method' => "GET"
+        ]);
+        ?>
+     	
+			<div class="col-sm-6">
+						<label>Company</label>
+            <?php
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+		
+<?php TActiveForm::end(); ?>
+<?php if($client_id == null){?>
+<div class="col-sm-6">
+    <div class="well pull-right extended-summary">
+
+                    <h4>Total Amount</h4>     
+                    
+                    Projected Invoices ( USD ): <?php echo Invoice::getProjectedTotal($company_id);?><br>
+                    Expected Invoices ( USD ):<?php echo Invoice::getExpextedTotal($company_id);?><br>
+
+                </div>
+</div>
+    <?php }?>    
+</div>
+				
 				<div class="content-section clearfix">
 		<?php Pjax::begin(['id'=>'project-pjax-grid']); ?>
     <?php

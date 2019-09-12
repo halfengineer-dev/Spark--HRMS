@@ -390,8 +390,9 @@ class SummaryController extends TController
         ]);
     }
     
-    public function actionBalanceSheet()
+    public function actionBalanceSheet($company_id=null)
     {
+ 
         $total_array = [];
         $total_expense = 0;
         $total_gross = 0;
@@ -407,12 +408,18 @@ class SummaryController extends TController
         $projected_projects =[];
         $projected_income =[];
         $projected_expenses = [];
+        
+        $get= \Yii::$app->request->get();
+        if($get){
+            $company_id = isset($get['company_id'])?$get['company_id']:null;
+        }
+        
         foreach ($asc_months as $key) {        
             $columns['time'] = $key;
-            $columns['expense'] = Expense::getExpensesSummary($key);
-            $columns['gross_income'] = Invoice::getInvoiceSummary($key,Invoice::STATE_PAID);
+            $columns['expense'] = Expense::getExpensesSummary($key,null,$company_id);
+            $columns['gross_income'] = Invoice::getInvoiceSummary($key,Invoice::STATE_PAID,$company_id);
             $columns['income'] = $columns['gross_income'] * 0.9;
-            $columns['new_project'] = Milestone::getNewMilestones($key);       
+            $columns['new_project'] = Milestone::getNewMilestones($key,$company_id);       
             $columns['projected_projects'] = Projection::getProjectionAmount($key, "project");
             $columns['projected_income'] = Projection::getProjectionAmount($key, "income");
             $columns['projected_expenses'] = Projection::getProjectionAmount($key, "expense");   
@@ -449,7 +456,8 @@ class SummaryController extends TController
             'projected_projects' =>$projected_projects,
             'projected_income' =>$projected_income,
             'projected_expenses' => $projected_expenses,          
-           'total' => $total_array
+           'total' => $total_array,
+            'company_id' => $company_id
         ]);
     }
 }

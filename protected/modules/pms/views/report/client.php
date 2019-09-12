@@ -2,6 +2,10 @@
 use yii\jui\Tabs;
 use yii\widgets\Pjax;
 use app\modules\pms\models\Client;
+use app\components\TActiveForm;
+use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -19,50 +23,54 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ?>
 <div class="wrapper">
 	<div class=" panel ">
+	<header class="panel-heading head-border"> <?php echo Yii::t('app','Client');?> </header>
 	<div class="panel-body">
-		<?=  \app\components\PageHeader::widget(['title'=>'Client']); ?>
-		</div>
-	</div>
+			<div class=" row mb-20">
+		 <?php
+        $form = TActiveForm::begin([
+            'method' => "GET"
+        ]);
+        ?>
+     	
+			<div class="col-sm-6">
+					<label>Company</label>
+            <?php
 
-		<div class="panel panel-margin">
-			<div class="panel-body">
-			<div class="panel widget">
-						
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',              
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+		
+<?php TActiveForm::end(); ?>
+        
+</div>
 
-						<div class="panel-body-list" style="display: block;">
-							<div id="map1" style="height: 550px;"></div>
-							<div class=" br">
-								<h5 class="text-right font-semibold">
-									<!-- <strong>TOTAL FILES</strong> -->
-								</h5>
-								<!-- 12 -->
-								
-							</div>
-						</div>
-					</div>
-
-				<div class="content-section clearfix">
-		<?php Pjax::begin(['id'=>'timer-pjax-grid']); ?>
-    <?php
+<?php
   
     echo Tabs::widget([
         'items' => [
             [
                 'label' => 'Active Clients',
                 'content' => $this->render('active-client', [
-                    'dataProvider' => Client::activeClients(),
+                    'tab' =>1,
+                    'dataProvider' => isset($company_id)?Client::activeClients(false,$company_id):Client::activeClients(),
                     'searchModel' => $searchModel
                 ])
             ],
-            [
+             [
                 'label' => 'Country-wise Client\'s Count',
                 'content' => $this->render('country', [
-                    'dataProvider' => Client::countryCount(),
+                    'tab' =>2,
+                    'dataProvider' =>  isset($company_id)? Client::countryCount($company_id):Client::countryCount(),
                 ])
-            ],
+            ], 
             [
                 'label' => 'Amount Spent Wise',
                 'content' => $this->render('amount', [
+                    'tab' =>3,
                     'dataProvider' => $dataProvider,
                     'searchModel' => $searchModel
                 ])
@@ -83,7 +91,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
         ]
     ]);
     ?>
-</div>
-			</div>
+
 		</div>
 	</div>
+		</div>
+	

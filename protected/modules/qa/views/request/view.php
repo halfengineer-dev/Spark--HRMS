@@ -3,6 +3,7 @@ use app\modules\workflow\widgets\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\qa\widgets\TimerWidget;
 use app\modules\qa\models\Request;
+use yii\bootstrap\Progress;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\helpers\HtmlPurifier;
@@ -115,11 +116,12 @@ echo \app\components\TDetailView::widget([
 
 					<label>Progress (<?php echo $model->progress_id; ?>)</label>
                 	 <?php
-                echo ProgressBar::widget([
-                    'clientOptions' => [
-                        'value' => $model->progress_id + 1
-                    ]
-                ]);
+                	 echo Progress::widget([
+                	     'percent' => $model->progress_id,
+                	     'barOptions' => [
+                	         'class' => $model->getProgressContext()
+                	     ]
+                	 ]);
                 ?>
     			
 </div>
@@ -161,7 +163,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelUrl('Issues',Url::toRoute(['/pms/task/issue','id'=>$model->project_id]));
+$this->context->addPanelUrl('Bugs',Url::toRoute(['/pms/task/issue','id' => $model->project_id]));
 $this->context->addPanelPage('UnderReview Tasks', $model, 'under-review');
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */
 );

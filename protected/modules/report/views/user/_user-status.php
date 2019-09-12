@@ -10,11 +10,11 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(['id'=>'user-status-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'user-status-pjax-grid-'.$tab]); ?>
     <?php
 
     echo TGridView::widget([
-        'id' => 'user-status-grid-view',
+        'id' => 'user-status-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
         'tableOptions' => [
             'class' => 'table table-bordered'

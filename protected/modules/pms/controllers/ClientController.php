@@ -22,6 +22,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\World;
 
 /**
  * ClientController implements the CRUD actions for Client model.
@@ -142,8 +143,11 @@ class ClientController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)){
+            $countries = World::countries();
+            $model->country = $countries[$post['Client']['country']];
+            $model->save();
+           return $this->redirect($model->getUrl());     
         }
         $this->updateMenuItems();
         return $this->render('add', [

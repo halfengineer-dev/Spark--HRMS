@@ -24,17 +24,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Ticket');
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Tickets');?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app','Ticket');?>
-</h3>
-
-			</div>
-
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
 
 <?php
 
@@ -45,7 +36,7 @@ echo Highcharts::widget([
         ),
 
         'title' => [
-            'text' => 'Ticket'
+            'text' => 'Tickets'
         ],
         'chart' => [
             'type' => 'spline'
@@ -77,8 +68,8 @@ echo Highcharts::widget([
 ]);
 
 ?>
-	
 			</div>
+
 		</div>
 	</div>
 

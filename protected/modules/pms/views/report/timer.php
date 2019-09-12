@@ -18,7 +18,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ?>
 <div class="wrapper">
 	<div class=" panel ">
-
 		<div class="panel-body">
 		<?=  \app\components\PageHeader::widget(['title'=>'Timers']); ?>			
 		
@@ -29,7 +28,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 			<div class="panel-body">
 
 				<div class="content-section clearfix">
-		<?php Pjax::begin(['id'=>'timer-pjax-grid']); ?>
     <?php
 
     echo Tabs::widget([
@@ -38,12 +36,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                 'label' => 'Running',
            
                 'content' => $this->render('_timer-report', [
+                    'tab' => 1,
                     'dataProvider' => $model->teamTimers()
                 ])
             ],
             [
                 'label' => 'Not Running',
                 'content' => $this->render('_list-report', [
+                    'tab' =>2,
                     'dataProvider' => $model->teamNoTimers()
                 ])
             ]
@@ -66,5 +66,3 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 			</div>
 		</div>
 	</div>
-
-</div>

@@ -304,8 +304,6 @@ class TaskController extends TController
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_ASSIGNED;
 
-        // $model->id = $old->id;
-
         $model->title = $old->title;
 
         $model->description = $old->description;
@@ -322,8 +320,6 @@ class TaskController extends TController
         $model->milestone_id = $old->milestone_id;
 
         $model->duplicate_id = $old->duplicate_id;
-
-        // $model->conclusion = $old->conclusion;
 
         $model->priority_id = $old->priority_id;
 

@@ -12,9 +12,11 @@ use yii\widgets\Pjax;
  */
 
 ?>
+<?php Pjax::begin(['id'=>'user-nstatus-pjax-ajax-grid-'.$tab]); ?>
  <?php
 
     echo TGridView::widget([
+        'id' => 'user-nstatus-pjax-ajax-grid-'.$tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
         'tableOptions' => [
@@ -89,5 +91,5 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-
+<?php Pjax::end(); ?>
 

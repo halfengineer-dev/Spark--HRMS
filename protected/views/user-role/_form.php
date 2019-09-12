@@ -18,7 +18,7 @@ use app\models\User;
         'id' => 'user-role-form'
     ]);
     
-    echo $form->errorSummary($model);
+    //echo $form->errorSummary($model);
     ?>
 
 
@@ -33,7 +33,7 @@ use app\models\User;
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 

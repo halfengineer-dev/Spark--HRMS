@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\helpers\HtmlPurifier;
 /* @var $this yii\web\View */
 /* @var $model app\modules\inventory\models\Consume */
 
@@ -23,6 +24,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+		<div class= "col-md-6">
+		<p> <strong> DESCRIPTION: </strong> <?php echo HtmlPurifier::process($model->description);?></p>
+		</div>
+		<div class= "col-md-6">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'consume-detail-view',
         'model' => $model,
@@ -36,14 +41,14 @@ $this->params['breadcrumbs'][] = (string)$model;
 			],
             'quantity',
             /*'description:html',*/
-            [
+            /* [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
             [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             [
 			'attribute' => 'created_by_id',
 			'format'=>'raw',
@@ -52,10 +57,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'created_on:datetime',
         ],
     ]) ?>
-
-
-<?php  echo $model->description;?>
-
+</div>
 
 		<?php				echo UserAction::widget ( [
 						'model' => $model,

@@ -1,10 +1,11 @@
 <?php
 use yii\helpers\Url;
+use app\modules\announcement\models\Category;
 
 ?>
 <?php if ( $model->isVisible() ){ ?>
 <li><div class="items">
-<?php if($model->type_id != 2) {?>
+<?php if($model->type_id != Category::TYPE_CRITICAL) {?>
 	<button type="button" class="close announcement-btn" data-dismiss="alert" id="<?php echo $model->id?>"
 		aria-hidden="true">
 		<i class="fa fa-close"></i>

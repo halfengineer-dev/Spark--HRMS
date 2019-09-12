@@ -21,7 +21,8 @@ class TicketType extends TicketTypeModel
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
+            [['id', 'state_id'], 'integer'],
+            [['type_id', 'created_by_id'], 'string'],
             [['title', 'description'], 'safe'],
         ];
     }
@@ -46,7 +47,9 @@ class TicketType extends TicketTypeModel
      */
     public function search($params)
     {
-        $query = TicketTypeModel::find();
+        $query = TicketTypeModel::find()->alias('h')
+        ->joinWith('type as t')
+        ->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,14 +65,14 @@ class TicketType extends TicketTypeModel
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'h.state_id' => $this->state_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'description', $this->description]);
+        $query->andFilterWhere(['like', 'h.id', $this->id])
+            ->andFilterWhere(['like', 'h.title', $this->title])
+            ->andFilterWhere(['like', 't.title', $this->type_id])
+            ->andFilterWhere(['like', 'h.description', $this->description])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }
