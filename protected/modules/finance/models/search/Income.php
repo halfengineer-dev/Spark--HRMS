@@ -21,7 +21,8 @@ class Income extends IncomeModel
     public function rules()
     {
         return [
-            [['id', 'currency_id', 'amount', 'type_id', 'state_id', 'company_id', 'created_by_id'], 'integer'],
+            [['id', 'amount', 'state_id', 'company_id'], 'integer'],
+            [['currency_id', 'type_id', 'created_by_id'], 'string'],
             [['title', 'day', 'description', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,10 @@ class Income extends IncomeModel
      */
     public function search($params)
     {
-        $query = IncomeModel::find();
+        $query = IncomeModel::find()->alias('i')
+        ->joinWith('currency as c')
+        ->joinWith('type as t')
+        ->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,19 +66,19 @@ class Income extends IncomeModel
         }
 
         $query->andFilterWhere([
-            'currency_id' => $this->currency_id,
-            'amount' => $this->amount,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id,
+            'i.amount' => $this->amount,
+            'i.state_id' => $this->state_id,
+            'i.company_id' => $this->company_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'day', $this->day])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'i.id', $this->id])
+            ->andFilterWhere(['like', 'i.title', $this->title])
+            ->andFilterWhere(['like', 'i.day', $this->day])
+            ->andFilterWhere(['like', 'i.description', $this->description])
+            ->andFilterWhere(['like', 'i.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'c.name', $this->currency_id])
+            ->andFilterWhere(['like', 't.title', $this->type_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

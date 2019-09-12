@@ -34,10 +34,15 @@ class Post extends PostModel
                     'id',
                     'type_id',
                     'state_id',
-                    'company_id',
-                    'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'created_by_id',
+                    'company_id'
+                ],
+                'string'
             ],
             [
                 [
@@ -76,7 +81,9 @@ class Post extends PostModel
      */
     public function search($params)
     {
-        $query = PostModel::find();
+        $query = PostModel::find()->alias('a')
+        ->joinWith('createdBy as cb')
+        ->joinWith('companies as c');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -92,41 +99,49 @@ class Post extends PostModel
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id
+            'a.type_id' => $this->type_id,
+            'a.state_id' => $this->state_id,
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'a.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'a.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'content',
+            'a.content',
             $this->content
         ])
             ->andFilterWhere([
             'like',
-            'is_sticky',
+            'a.is_sticky',
             $this->is_sticky
         ])
             ->andFilterWhere([
             'like',
-            'end_time',
+            'a.end_time',
             $this->end_time
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'a.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.title',
+            $this->company_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
 
         return $dataProvider;

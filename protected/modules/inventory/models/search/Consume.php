@@ -21,7 +21,8 @@ class Consume extends ConsumeModel
     public function rules()
     {
         return [
-            [['id', 'inventory_item_id', 'quantity', 'type_id', 'state_id', 'created_by_id'], 'integer'],
+            [['id', 'quantity', 'type_id', 'state_id'], 'integer'],
+            [['inventory_item_id', 'created_by_id'], 'string'],
             [['description', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,9 @@ class Consume extends ConsumeModel
      */
     public function search($params)
     {
-        $query = ConsumeModel::find();
+        $query = ConsumeModel::find()->alias('c')
+        ->joinWith('inventoryItem as i')
+        ->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,16 +65,16 @@ class Consume extends ConsumeModel
         }
 
         $query->andFilterWhere([
-            'inventory_item_id' => $this->inventory_item_id,
-            'quantity' => $this->quantity,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'c.quantity' => $this->quantity,
+            'c.type_id' => $this->type_id,
+            'c.state_id' => $this->state_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'c.id', $this->id])
+            ->andFilterWhere(['like', 'c.description', $this->description])
+            ->andFilterWhere(['like', 'c.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'i.title', $this->inventory_item_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

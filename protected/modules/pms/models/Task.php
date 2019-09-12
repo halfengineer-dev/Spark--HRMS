@@ -1000,25 +1000,25 @@ class Task extends \app\components\TActiveRecord
         return $task;
     }
 
-    public static function assignedTasks($state_id = self::STATE_NEW)
+    public static function assignedTasks($state_id = self::STATE_NEW,$company_id = null)
     {
-        $projectid = Team::find()->select([
-            'project_id'
-        ])->where([
-            'user_id' => \Yii::$app->user->id
-        ]);
-        $task = self::find()->Where([
-            'state_id' => $state_id
-        ])->andWhere([
-            'in',
-            'project_id',
-            $projectid
-        ]);
+        $task = self::find()->alias('t');
 
+        if ($company_id != null) {
+            $task->where([
+                't.state_id' => $state_id
+            ])->joinWith('project as p')->andWhere([
+                'p.company_id'=> $company_id
+            ]);
+        } else {
+            $task->where([
+                't.state_id' => $state_id
+            ]);
+        }
         return $task;
     }
 
-    public static function timerReport()
+    public static function timerReport($company_id = null)
     {
         $query = self::find()->alias('t');
         $query->andWhere([
@@ -1033,7 +1033,7 @@ class Task extends \app\components\TActiveRecord
         ]);
         $query->andWhere([
             '!=',
-            'actual_time',
+            't.actual_time',
             '0'
         ]);
         $query->andWhere([
@@ -1050,7 +1050,11 @@ class Task extends \app\components\TActiveRecord
             't.actual_time',
             't.estimated_time'
         ]);
-
+        if ($company_id != null) {
+            $query->joinWith("project as p")->andWhere([
+                'p.company_id'=> $company_id 
+            ]);
+        }
         return new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -1092,10 +1096,52 @@ class Task extends \app\components\TActiveRecord
             ]
         ]);
     }
-
-    public static function monthlyReport($state = null, $dateAttribute = 'created_on')
+    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on',$company=null)
     {
-        return self::monthly($state, null, $dateAttribute);
+        $date = new \DateTime(date('Y-m'));
+        
+        $date->modify('-1 year');
+        $count = [];
+        $query = self::find()->alias('t')->joinWith('project as p');
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $month = $date->format('Y-m');
+            
+            $query->where([
+                'like',
+                't.'.$dateAttribute,
+                $month
+            ]);
+           
+            if ($created_by_id !== null) {
+                $query->andWhere([
+                    't.created_by_id' => $created_by_id
+                ]);
+            }
+            if ($state !== null) {
+                $state = is_array($state) ? $state : [
+                    $state
+                ];
+                $query->andWhere([
+                    'in',
+                    't.state_id',
+                    $state
+                ]);
+            }
+            if ($company != null) {
+                $query->andWhere([
+                    'p.company_id'=> $company
+                ]);
+            }
+          
+            $count[$month] = (int) $query->count();
+        }
+        return $count;
+    }
+    public static function monthlyReport($state = null, $dateAttribute = 'created_on',$company_id=null)
+    {
+      
+        return self::monthly($state, null,$dateAttribute,$company_id);
     }
 
     protected function processFeed($insert, $changedAttributes)

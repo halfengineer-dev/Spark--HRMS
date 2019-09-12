@@ -48,7 +48,6 @@ $this->params['breadcrumbs'][] = (string)$model;
         'attributes' => [
             'id',
             /*'title',*/
-            'description:html',
             [
 			'attribute' => 'helpdesk_id',
 			'format'=>'raw',

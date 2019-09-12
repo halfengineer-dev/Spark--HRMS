@@ -50,11 +50,11 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 
@@ -62,7 +62,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>
+		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())  ?>
 	 		
 
 

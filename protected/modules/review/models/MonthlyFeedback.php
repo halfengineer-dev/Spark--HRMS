@@ -277,6 +277,11 @@ class MonthlyFeedback extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
         $relations['department_id'] = [
             'department',
             'Department',

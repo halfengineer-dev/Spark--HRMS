@@ -11,11 +11,11 @@ use app\models\User;
 
 ?>
 
-<?php Pjax::begin(['id'=>'project-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'project-pjax-grid-'.$tab]); ?>
     <?php
 
     echo TGridView::widget([
-        'id' => 'project-grid-view',
+        'id' => 'project-grid-view-'.$tab,
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [

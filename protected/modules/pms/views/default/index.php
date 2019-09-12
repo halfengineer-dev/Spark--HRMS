@@ -71,7 +71,7 @@ echo TBaseDashBox::widget([
 			<div class="panel-heading">
 				<span class="tools pull-right"> </span>
 			</div>
-			<div class="col-md-6">
+			<div class="col-md-12">
 <?php
 $data = Project::monthly();
 echo Highcharts::widget([
@@ -98,60 +98,6 @@ echo Highcharts::widget([
             [
                 'name' => 'Projects',
                 'data' => array_values($data)
-            ]
-        ]
-    ]
-]);
-?>
-	</div>
-			<div class="col-md-6">
-<?php
-
-// To use Highcharts Map Collection, we must register those files separately.
-// The 'depends' option ensures that the main Highmaps script gets loaded first.
-$this->registerJsFile('http://code.highcharts.com/mapdata/custom/world.js', [
-    'depends' => 'miloschuman\highcharts\HighchartsAsset'
-]);
-
-echo Highmaps::widget([
-    'options' => [
-        'title' => [
-            'text' => 'Highmaps basic demo'
-        ],
-        'chart' => [
-            'map' => 'custom/world'
-        ],
-        'mapNavigation' => [
-            'enabled' => true,
-            'buttonOptions' => [
-                'verticalAlign' => 'bottom'
-            ]
-        ],
-        'colorAxis' => [
-            'min' => 0
-        ],
-        'series' => [
-            [
-                'data' => [
-                    [
-                        'India',
-                        10
-                    ]
-                ],
-                'joinBy' => [
-                    'name',
-                    'code3'
-                ],
-                'name' => 'Random data',
-                'states' => [
-                    'hover' => [
-                        'color' => '#BADA55'
-                    ]
-                ],
-                'dataLabels' => [
-                    'enabled' => true,
-                    'format' => '{point.name}'
-                ]
             ]
         ]
     ]

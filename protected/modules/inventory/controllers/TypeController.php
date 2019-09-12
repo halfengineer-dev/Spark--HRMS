@@ -34,7 +34,8 @@ class TypeController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -49,7 +50,6 @@ class TypeController extends TController
                             'update',
                             'clone', 
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -236,6 +236,18 @@ class TypeController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Type::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the Type model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

@@ -11,18 +11,17 @@
  */
 namespace app\modules\report\controllers;
 
+use app\components\TActiveForm;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
+use app\models\UserStatus;
 use app\models\search\User as UserSearch;
+use app\models\search\UserStatus as UserStatusModel;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
-use app\models\UserStatus;
-use app\models\search\UserStatus as UserStatusModel;
-use app\components\TActiveForm;
-
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -55,7 +54,7 @@ class UserController extends TController
         ];
     }
 
-    public function actionAssignment()
+    public function actionAssignment($company_id = null)
     {
         $searchModel = new UserSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -64,9 +63,21 @@ class UserController extends TController
         $active_arr = [];
         $notassignProvider = [];
         $assignedProvider = [];
-        $query = User::find()->andWhere([
-            'state_id' => User::STATE_ACTIVE
-        ]);
+        $get = Yii::$app->request->get();
+        if (! empty($get)) {
+            $company_id = isset($get['company_id']) ? $get['company_id'] : null;
+        }
+
+        $query = User::find()->alias('u')
+            ->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ])
+            ->joinWith('profile as p');
+        if ($company_id != null) {
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
         $active_arr = $query->all();
         $activeProvider = new ActiveDataProvider([
             'query' => $query,
@@ -86,13 +97,12 @@ class UserController extends TController
                 if ($countMyTasks == 0 && $countMyTestRequests == 0) {
                     $count_unassigned ++;
                     $notassignProvider[] = $user;
-                }else{
+                } else {
                     $count_assigned ++;
                 }
             }
         }
 
-        
         $assignedProvider = array_diff($active_arr, $notassignProvider);
 
         $unAssignedDataProvider = new ArrayDataProvider([
@@ -129,62 +139,64 @@ class UserController extends TController
             'count_unassigned' => $count_unassigned,
             'count_assigned' => $count_assigned,
             'unAssignedDataProvider' => $unAssignedDataProvider,
-            'assignedDataProvider' => $assignedDataProvider
+            'assignedDataProvider' => $assignedDataProvider,
+            'company_id' => $company_id
         ]);
     }
 
-    public function actionReport($duration='yearly')
+    public function actionReport($duration = 'yearly', $company_id = null)
     {
         $searchModel = new UserSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
             'state_id' => User::STATE_ACTIVE
         ]);
-        $year = Yii::$app->request->get('year');
-        
+        $get = Yii::$app->request->get();
+        if (! empty($get)) {
+            $company_id = isset($get['company_id']) ? $get['company_id'] : null;
+            $year = isset($get['year']) ? $get['year'] : date('Y-m-d');
+        }
+
         if ($duration != "yearly") {
             $year = isset($year) ? $year . '-01' : date('Y-m-d');
-            $data = User::daily(null,null,'created_on',$year);
-            $deletedUser = User::daily(User::STATE_DELETED,null,'updated_on',$year);    
+            $data = User::daily(null, null, 'created_on', $year);
+            $deletedUser = User::daily(User::STATE_DELETED, null, 'updated_on', $year);
         } else {
             $year = isset($year) ? $year . '-01-01' : date('Y-m-d');
-            $data = User::monthly(null,null,'created_on',$year);
-            $deletedUser = User::monthly(User::STATE_DELETED,null,'updated_on',$year);
+            $data = User::monthly(null, null, 'created_on', $year);
+            $deletedUser = User::monthly(User::STATE_DELETED, null, 'updated_on', $year);
         }
-        
-       
+
         return $this->render('report', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'data' => $data,
             'deletedUser' => $deletedUser,
-            'duration' =>$duration,
-            'year' =>$year
+            'duration' => $duration,
+            'year' => $year,
+            'company_id' => $company_id
         ]);
     }
+
     public function actionStatus()
     {
         $model = new UserStatus();
         $searchModel = new UserStatusModel();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);    
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $model->date = date('Y-m-d');
         $get = Yii::$app->request->get();
-        if (\yii::$app->request->isAjax && $model->load($get)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
         if (isset($get['UserStatus']))
             $model->setAttributes($get['UserStatus']);
-            if (isset($get['UserStatus']['date'])) {
-                return  $this->render('detail-report',[
-                    'date' => $get['UserStatus']['date'],
-                    'dataProvider' => $dataProvider,
-                    'searchModel' => $searchModel,
-                ]);
-            } else {
-               return $this->render('user-status',[
-                   'model' => $model
-               ]);
-            }
+        if (isset($get['UserStatus']['date'])) {
+            return $this->render('detail-report', [
+                'date' => $get['UserStatus']['date'],
+                'dataProvider' => $dataProvider,
+                'searchModel' => $searchModel
+            ]);
+        } else {
+            return $this->render('user-status', [
+                'model' => $model
+            ]);
+        }
     }
 }

@@ -16,10 +16,10 @@ use yii\widgets\Pjax;
 <div class="panel">
 	<div class="panel-body">
 
-		<div class="row mr0">
+		<div class="row mr0 position-relative">
 			<div class="col-sm-12 ">
 				<br>
-				<ul class="pull-right btn-group list-inline">
+				<ul class="btn-group list-inline">
 					<li>
 			<?php
 

@@ -30,11 +30,16 @@ class Goal extends GoalModel
                     'final_rating',
                     'state_id',
                     'type_id',
+                ],
+                'integer'
+            ],
+            [
+                [
                     'manager_id',
                     'user_id',
                     'created_by_id'
                 ],
-                'integer'
+                'string',
             ],
             [
                 [
@@ -76,7 +81,10 @@ class Goal extends GoalModel
      */
     public function search($params)
     {
-        $query = GoalModel::find()->alias('g')->joinWith('user as u');
+        $query = GoalModel::find()->alias('g')
+        ->joinWith('user as u')
+        ->joinWith('manager as m')
+        ->joinWith('createdBy as cb');
         
         if(!User::isAdmin() && User::hasRole("Manager")){
             $query->andWhere([
@@ -101,9 +109,6 @@ class Goal extends GoalModel
             'g.final_rating' => $this->final_rating,
             'g.state_id' => $this->state_id,
             'g.type_id' => $this->type_id,
-            'g.manager_id' => $this->manager_id,
-            'g.user_id' => $this->user_id,
-            'g.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
@@ -150,6 +155,21 @@ class Goal extends GoalModel
             'like',
             'g.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'm.full_name',
+            $this->manager_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->user_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
 
         return $dataProvider;

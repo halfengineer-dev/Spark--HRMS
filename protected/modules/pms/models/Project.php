@@ -87,11 +87,11 @@ class Project extends \app\components\TActiveRecord
     const STATE_ARCHIVED = 7;
 
     const IS_ARCHIVED = 1;
-     
+
     const IS_NOT_ARCHIVED = 0;
-    
+
     const IS_PUBLIC = 0;
-    
+
     const IS_PRIVATE = 1;
 
     public function __toString()
@@ -1059,7 +1059,7 @@ class Project extends \app\components\TActiveRecord
             }
         }
 
-        return parent::beforeSave($insert);
+        return true;
     }
 
     public function afterSave($insert, $changedAttributes)
@@ -1308,7 +1308,7 @@ class Project extends \app\components\TActiveRecord
             ->count();
     }
 
-    public static function monthlyReport($state = null, $dateAttribute = 'created_on')
+    public static function monthlyReport($state = null, $dateAttribute = 'created_on', $company_id = null)
     {
         $date = new \DateTime(date('Y-m'));
 
@@ -1325,7 +1325,11 @@ class Project extends \app\components\TActiveRecord
                 $dateAttribute,
                 $month
             ]);
-
+            if ($company_id != null) {
+                $query->andWhere([
+                    'company_id' => $company_id
+                ]);
+            }
             if ($state !== null) {
                 $state = is_array($state) ? $state : [
                     $state
@@ -1341,7 +1345,7 @@ class Project extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function monthlyInprogress()
+    public static function monthlyInprogress($company_id=null)
     {
         $date = new \DateTime(date('Y-m'));
 
@@ -1358,7 +1362,11 @@ class Project extends \app\components\TActiveRecord
                 'actual_start_date',
                 $month
             ]);
-
+            if ($company_id != null) {
+                $query->andWhere([
+                    'company_id' => $company_id
+                ]);
+            }
             $query->andWhere([
                 'in',
                 'state_id',
@@ -1374,7 +1382,7 @@ class Project extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function projectData($new = false, $late = false, $onTime = false, $fail = false, $company_id = null)
+    public static function projectData($company_id = null,$new = false, $late = false, $onTime = false, $fail = false)
     {
         $query = self::find()->alias('t');
 
@@ -1414,7 +1422,7 @@ class Project extends \app\components\TActiveRecord
 
         if ($company_id != null) {
             $query->andWhere([
-                'company_id ' => $company_id
+                "t.company_id" => $company_id
             ]);
         }
 
@@ -1798,15 +1806,14 @@ class Project extends \app\components\TActiveRecord
         return $dataProvider;
     }
 
-    
-    public static function getWeeklyProjects($start_date, $end_date, $state_id=null)
+    public static function getWeeklyProjects($start_date, $end_date, $state_id = null)
     {
         $project = self::find();
-        if($start_date == null || $end_date == null){
+        if ($start_date == null || $end_date == null) {
             $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
-        if($state_id != null){
+        if ($state_id != null) {
             $project->andWhere([
                 '>=',
                 'DATE(`actual_end_date`)',
@@ -1818,9 +1825,9 @@ class Project extends \app\components\TActiveRecord
                 $end_date
             ]);
             $project->andWhere([
-                'state_id' =>  $state_id
+                'state_id' => $state_id
             ]);
-        }else{
+        } else {
             $project->andWhere([
                 '>=',
                 'DATE(`created_on`)',
@@ -1831,16 +1838,15 @@ class Project extends \app\components\TActiveRecord
                 'DATE(`created_on`)',
                 $end_date
             ]);
-            
         }
         return isset($project) ? (int) $project->count() : 0;
     }
-    
-    public static function getProjectSummary($date,$state_id=null,$company_id = null)
+
+    public static function getProjectSummary($date, $state_id = null, $company_id = null)
     {
         $project = self::find();
-       
-        if($state_id != null){
+
+        if ($state_id != null) {
             $project->where([
                 'like',
                 'actual_end_date',
@@ -1848,7 +1854,7 @@ class Project extends \app\components\TActiveRecord
             ])->andWhere([
                 'state_id' => $state_id
             ]);
-        }else{
+        } else {
             $project->where([
                 'like',
                 'created_on',
@@ -1862,16 +1868,42 @@ class Project extends \app\components\TActiveRecord
         }
         return isset($project) ? (int) $project->count() : 0;
     }
-    
+
     public static function getLast12Months()
     {
         $date = new \DateTime(date('Y-m'));
         $date->modify('-1 year');
-        $months=[];
+        $months = [];
         for ($i = 0; $i < 12; $i ++) {
             $date->modify('+1 months');
             $months[] = $date->format('Y-m');
         }
         return $months;
+    }
+
+    public function getProgressContext()
+    {
+        $per = $this->progress_id;
+        if ($per >= 100) {
+            $context = 'progress-bar-success';
+        } elseif ($per >= 40 && $per < 100) {
+            $context = 'progress-bar-warning';
+        } else {
+            $context = 'progress-bar-danger';
+        }
+        return $context;
+    }
+
+    public function getContext()
+    {
+        $per = $this->getPerformance();
+        if ($per >= 100) {
+            $context = 'progress-bar-success';
+        } elseif ($per >= 50 && $per < 100) {
+            $context = '';
+        } else {
+            $context = 'progress-bar-danger';
+        }
+        return $context;
     }
 }

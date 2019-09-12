@@ -27,16 +27,21 @@ class Client extends ClientModel
                 [
                     'id',
                     'state_id',
-                    'company_id',
-                    'created_by_id'
+                    'phone'
                 ],
                 'integer'
             ],
             [
                 [
+                    'company_id',
+                    'created_by_id',
+                ],
+                'string'
+            ],
+            [
+                [
                     'name',
                     'email',
-                    'phone',
                     'alternate_email',
                     'company_name',
                     'skype_id',
@@ -73,7 +78,9 @@ class Client extends ClientModel
      */
     public function search($params)
     {
-        $query = ClientModel::find();
+        $query = ClientModel::find()->alias('c')
+        ->joinWith('company as cm')
+        ->joinWith('createdBy as cb');
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -89,60 +96,68 @@ class Client extends ClientModel
         }
         
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id
+            'c.state_id' => $this->state_id,
         ]);
         
         $query->andFilterWhere([
             'like',
-            'id',
+            'c.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'name',
+            'c.name',
             $this->name
         ])
             ->andFilterWhere([
             'like',
-            'email',
+            'c.email',
             $this->email
         ])
             ->andFilterWhere([
             'like',
-            'phone',
+            'c.phone',
             $this->phone
         ])
             ->andFilterWhere([
             'like',
-            'alternate_email',
+            'c.alternate_email',
             $this->alternate_email
         ])
             ->andFilterWhere([
             'like',
-            'company_name',
+            'c.company_name',
             $this->company_name
         ])
             ->andFilterWhere([
             'like',
-            'skype_id',
+            'c.skype_id',
             $this->skype_id
         ])
             ->andFilterWhere([
             'like',
-            'address',
+            'c.address',
             $this->address
         ])
             ->andFilterWhere([
             'like',
-            'country',
+            'c.country',
             $this->country
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'c.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'cm.title',
+                $this->company_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+                $this->created_by_id
         ]);
         
         return $dataProvider;

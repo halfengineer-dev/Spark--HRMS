@@ -6,24 +6,15 @@ use yii\helpers\Html;
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','User Status');?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app','User Status');?>
-</h3>
-
-			</div>
-
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel">
-				<div class="panel-body">
-
-					<div class="row">
+				<div class="row">
 									 <?php
         $form = TActiveForm::begin([
             'id' => 'userstatus-form',
-            'method' => "GET"
+            'method' => "GET",
+            'enableAjaxValidation' => false,
+            'enableClientValidation' => false
         ]);
 
         ?>
@@ -44,8 +35,8 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 ?>
 </div>
 
-						<div class="col-md-4">
-        <?= Html::submitButton(Yii::t('app', 'View'), ['id'=> 'userstatus-form-submit','class' =>  'btn btn-success' ]) ?>
+					<div class="col-md-4">
+        <?= Html::submitButton(Yii::t('app', 'View'), ['id'=> 'userstatus-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
     </div>
 				
  <?php TActiveForm::end(); ?>
@@ -53,11 +44,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 
 		</div>
 
-
-
-				</div>
 			</div>
-
 
 		</div>
 	</div>

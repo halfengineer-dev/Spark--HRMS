@@ -32,14 +32,19 @@ class PostUser extends PostUserModel
             [
                 [
                     'id',
+                    'state_id',
+                    'type_id',
+                ],
+                'integer'
+            ],
+            [
+                [
                     'announcement_id',
                     'user_id',
                     'department_id',
-                    'state_id',
-                    'type_id',
                     'created_by_id'
                 ],
-                'integer'
+                'string'
             ],
             [
                 [
@@ -74,7 +79,11 @@ class PostUser extends PostUserModel
      */
     public function search($params)
     {
-        $query = PostUserModel::find();
+        $query = PostUserModel::find()->alias('p')
+        ->joinWith('announcement as a')
+        ->joinWith('user as u')
+        ->joinWith('department as d')
+        ->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -90,22 +99,34 @@ class PostUser extends PostUserModel
         }
 
         $query->andFilterWhere([
-            'announcement_id' => $this->announcement_id,
-            'user_id' => $this->user_id,
-            'department_id' => $this->department_id,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id
+            'p.state_id' => $this->state_id,
+            'p.type_id' => $this->type_id,
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'p.id',
             $this->id
         ])->andFilterWhere([
             'like',
-            'created_on',
+            'p.created_on',
             $this->created_on
+        ])->andFilterWhere([
+            'like',
+            'a.title',
+            $this->announcement_id
+        ])->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->user_id
+        ])->andFilterWhere([
+            'like',
+            'd.title',
+            $this->department_id
+        ])->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
 
         return $dataProvider;

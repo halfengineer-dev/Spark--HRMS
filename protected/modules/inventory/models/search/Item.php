@@ -21,7 +21,8 @@ class Item extends ItemModel
     public function rules()
     {
         return [
-            [['id', 'min_threshold', 'max_threshold', 'type_id', 'state_id', 'current_stock', 'company_id', 'created_by_id'], 'integer'],
+            [['id', 'min_threshold', 'max_threshold', 'state_id', 'current_stock', 'company_id'], 'integer'],
+            [['type_id', 'created_by_id'], 'string'],
             [['title', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,9 @@ class Item extends ItemModel
      */
     public function search($params)
     {
-        $query = ItemModel::find();
+        $query = ItemModel::find()->alias('i')
+        ->joinWith('type as t')
+        ->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,18 +65,18 @@ class Item extends ItemModel
         }
 
         $query->andFilterWhere([
-            'min_threshold' => $this->min_threshold,
-            'max_threshold' => $this->max_threshold,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'current_stock' => $this->current_stock,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id,
+            'i.min_threshold' => $this->min_threshold,
+            'i.max_threshold' => $this->max_threshold,
+            'i.state_id' => $this->state_id,
+            'i.current_stock' => $this->current_stock,
+            'i.company_id' => $this->company_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'i.id', $this->id])
+            ->andFilterWhere(['like', 'i.title', $this->title])
+            ->andFilterWhere(['like', 'i.created_on', $this->created_on])
+            ->andFilterWhere(['like', 't.title', $this->type_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

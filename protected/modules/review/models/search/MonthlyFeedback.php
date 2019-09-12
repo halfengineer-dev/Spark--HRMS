@@ -21,7 +21,8 @@ class MonthlyFeedback extends MonthlyFeedbackModel
     public function rules()
     {
         return [
-            [['id', 'skill', 'hardwork', 'performance', 'overall_rating', 'user_id', 'state_id', 'type_id', 'department_id', 'created_by_id'], 'integer'],
+            [['id', 'skill', 'hardwork', 'performance', 'overall_rating', 'state_id', 'type_id'], 'integer'],
+            [['user_id', 'department_id',  'created_by_id'], 'string'],
             [['comment', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,11 @@ class MonthlyFeedback extends MonthlyFeedbackModel
      */
     public function search($params)
     {
-        $query = MonthlyFeedbackModel::find();
+        $query = MonthlyFeedbackModel::find()->alias('m')
+        ->joinWith('user as u')
+        ->joinWith('department as d')
+        ->joinWith('createdBy as cb');
+        
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,20 +67,20 @@ class MonthlyFeedback extends MonthlyFeedbackModel
         }
 
         $query->andFilterWhere([
-            'skill' => $this->skill,
-            'hardwork' => $this->hardwork,
-            'performance' => $this->performance,
-            'overall_rating' => $this->overall_rating,
-            'user_id' => $this->user_id,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'department_id' => $this->department_id,
-            'created_by_id' => $this->created_by_id,
+            'm.skill' => $this->skill,
+            'm.hardwork' => $this->hardwork,
+            'm.performance' => $this->performance,
+            'm.overall_rating' => $this->overall_rating,
+            'm.state_id' => $this->state_id,
+            'm.type_id' => $this->type_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'comment', $this->comment])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'm.id', $this->id])
+            ->andFilterWhere(['like', 'm.comment', $this->comment])
+            ->andFilterWhere(['like', 'm.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'u.full_name', $this->user_id])
+            ->andFilterWhere(['like', 'd.title', $this->department_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

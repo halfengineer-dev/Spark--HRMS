@@ -7,11 +7,9 @@ test:
     script:
         - mkdir -p $CI_PROJECT_DIR/protected/runtime
         - chmod -R 777 $CI_PROJECT_DIR/protected/runtime
-        - chown -R gitlab-runner:gitlab-runner $CI_PROJECT_DIR/protected/runtime
         - mkdir -p $CI_PROJECT_DIR/assets
         - chmod -R 777 $CI_PROJECT_DIR/assets
         - chmod -R 777 $CI_PROJECT_DIR/protected/config/
-        - chown -R gitlab-runner:gitlab-runner $CI_PROJECT_DIR/protected/config
         - rm /var/www/html/$CI_PROJECT_NAME && ln -s $CI_PROJECT_DIR /var/www/html/$CI_PROJECT_NAME
         - /home/gitlab-runner/scripts/clone-submodules.sh -l
         - composer install --prefer-dist 
@@ -26,6 +24,5 @@ test:
 deploy:
     stage: deploy
     script:
-        - chown -R gitlab-runner:gitlab-runner $CI_PROJECT_DIR/
-        - rm /var/www/html/promis3
-        - mv $CI_PROJECT_DIR /var/www/html/promis3
+        - cd /var/www/html
+        - /home/gitlab-runner/scripts/git-sync-all.sh

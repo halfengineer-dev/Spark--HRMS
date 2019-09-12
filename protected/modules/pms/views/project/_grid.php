@@ -5,6 +5,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\ProgressBar;
 use yii\widgets\Pjax;
+use yii\bootstrap\Progress;
 /**
  *
  * @var yii\web\View $this
@@ -61,11 +62,14 @@ use yii\widgets\Pjax;
                 'attribute' => 'progress_id',
                 'format' => 'raw',
                 'value' => function ($model) {
-                    return ProgressBar::widget([
-                        'clientOptions' => [
-                            'value' => $model->progress_id
-                        ]
-                    ]);
+                
+                return Progress::widget([
+                    'percent' => $model->progress_id,
+                    'barOptions' => [
+                        'class' => $model->getProgressContext()
+                    ]
+                ]);
+ 
                 }
             ],
             [

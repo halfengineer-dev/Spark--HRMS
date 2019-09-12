@@ -21,15 +21,15 @@ use app\modules\inventory\models\Item;
 		<?php if(User::isAdmin()){?>
 		<a href="<?php echo Url::toRoute(['/inventory']);?>">
 			<div class="col-md-3">
-				<section class="panel red ">
-					<div class="symbol">
-						<i class="fa fa-users"></i>
-					</div>
-					<div class="value white">
-						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php echo Item::find()->where(['state_id' => Item::STATE_LOW])->count ();?></h3>
-						<p>Low Inventory</p>
-					</div>
-				</section>
+				<div class="widget-overview red ">
+					<div class="value-view">
+                   <h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php echo Item::find()->where(['state_id' => Item::STATE_LOW])->count ();?></h3>
+                	</div>
+                <div class="content-view">
+                    <p>Low Inventory</p>
+                </div>
+				
+				</div>
 			</div>
 
 		</a>	<?php }?>

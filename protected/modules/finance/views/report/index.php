@@ -1,8 +1,10 @@
 <?php
 use app\components\TActiveForm;
 use app\components\TGridView;
+use app\modules\company\models\Company;
 use app\modules\finance\models\Expense;
 use miloschuman\highcharts\Highcharts;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
@@ -25,33 +27,36 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Expenses Report');?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app', 'Summary Report'); ?> 
-</h3>
-			</div>
-
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
-				<div class="row">
 					<ul class="nav nav-tabs">
 						<li <?php if($duration == 'yearly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['index', 'duration' => 'yearly'])?>">Yearly</a></li>
+							href="<?=Url::to(['index', 'duration' => 'yearly','id'=> $company_id])?>">Yearly</a></li>
 						<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['index', 'duration' => 'monthly'])?>">Monthly</a></li>
+							href="<?=Url::to(['index', 'duration' => 'monthly','id'=> $company_id])?>">Monthly</a></li>
 
 					</ul>
-				</div>
-				<div class="row">
+				
+				<div class="row mt-20 mb-20">
             	 <?php
             $form = TActiveForm::begin([
                 'id' => 'expense-form',
                 'method' => "GET"
             ]);
             ?>
-				<div class="col-md-4">
+            <div class="col-sm-3">
+						<label>Company</label>
+            <?php
+
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+
+                'class' => 'form-control'
+            ]);
+            ?>
+        </div>
+					<div class="col-md-3">
+						<label><?php echo ($duration == 'yearly')?'Year':'Month'?>&nbsp;&nbsp;</label> <br>
 				<?php
 
     echo DatePicker::widget([
@@ -70,66 +75,65 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
     ]);
     ?>
 				</div>
-					<div class="col-md-6">
-       				 <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'expense-form-submit','class' =>  'btn btn-success' ]) ?>
+					<div class="col-md-2">
+       				 <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'expense-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
     			</div>
 				 <?php TActiveForm::end(); ?>
 			</div>
-	
-						<?php
-    echo Highcharts::widget([
-        'scripts' => [
-            'highcharts-3d',
-            'modules/exporting'
+			<?php
+echo Highcharts::widget([
+    'scripts' => [
+        'highcharts-3d',
+        'modules/exporting'
+    ],
+
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
+        'chart' => [
+            'plotBackgroundColor' => null,
+            'plotBorderWidth' => null,
+            'plotShadow' => false,
+            'type' => 'pie'
+        ],
+        'title' => [
+            'text' => 'Data : ' . $title
+        ],
+        'tooltip' => [
+            'valueSuffix' => ''
+        ],
+        'plotOptions' => [
+            'pie' => [
+                'allowPointSelect' => true,
+                'cursor' => 'pointer',
+                'dataLabels' => [
+                    'enabled' => true
+                ],
+                'showInLegend' => true
+            ]
         ],
 
-        'options' => [
-            'credits' => array(
-                'enabled' => false
-            ),
-            'chart' => [
-                'plotBackgroundColor' => null,
-                'plotBorderWidth' => null,
-                'plotShadow' => false,
-                'type' => 'pie'
-            ],
-            'title' => [
-                'text' => 'Data : ' . $title
-            ],
-            'tooltip' => [
-                'valueSuffix' => ''
-            ],
-            'plotOptions' => [
-                'pie' => [
-                    'allowPointSelect' => true,
-                    'cursor' => 'pointer',
-                    'dataLabels' => [
-                        'enabled' => true
-                    ],
-                    'showInLegend' => true
-                ]
-            ],
-
-            'htmlOptions' => [
-                'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
-            ],
-            'series' => [
-                [
-                    'name' => 'Total Count',
-                    'colorByPoint' => true,
-                    'data' => $data
-                ]
+        'htmlOptions' => [
+            'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
+        ],
+        'series' => [
+            [
+                'name' => 'Total Count',
+                'colorByPoint' => true,
+                'data' => $data
             ]
         ]
-    ]);
-    ?>
+    ]
+]);
+?>
 				<div class="content-section clearfix">
 				<?php Pjax::begin(['id'=>'expense-pjax-grid']); ?>
     <?php
-
+    $dataProvider = isset($model) ? $model->searchAmountYear($year) : $dataProvider;
     echo TGridView::widget([
         'id' => 'expense-grid-view',
-        'dataProvider' => isset ($model ) ? $model->searchAmountYear($year) : $dataProvider,
+        'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'showFooter' => true,
         'tableOptions' => [
@@ -149,7 +153,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
             [
                 'header' => '<a>Amount (USD)</a>',
                 'attribute' => 'amount',
-                'footer' => Expense::getTotalAmount($dataProvider->models, 'amount')
+                'footer' => $dataProvider->query->sum('amount'),
             ],
             [
                 'header' => '<a>Paid (USD)</a>',
@@ -162,7 +166,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
                 'header' => '<a>UnPaid (USD)</a>',
                 'attribute' => 'sumpaid',
                 'value' => function ($data) {
-                    return $data->getExpenseAmount(Expense::TYPE_YEARLY, Expense::STATE_UNPAID);
+                return $data->getExpenseAmount(Expense::TYPE_YEARLY, Expense::STATE_UNPAID);
                 }
             ]
         ]

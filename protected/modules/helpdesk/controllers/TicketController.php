@@ -57,7 +57,8 @@ class TicketController extends TController
                             'reassign',
                             'search',
                             'select',
-                            'category'
+                            'category',
+                            'conclusion'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -377,6 +378,32 @@ class TicketController extends TController
             $response['status'] = 'OK';
         }
         return $response;
+    }
+    
+    public function actionConclusion($id)
+    {
+        $model = $this->findModel($id);
+        $model->scenario = "conclusion";
+        $model->loadDefaultValues();
+        $model->actual_time = $model->getActualTime();
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            $model->actual_time = strtotime($post['Ticket']['actual_time']) - strtotime("TODAY");
+            if ($model->save()) {
+                return $this->redirect([
+                    'view',
+                    'id' => $id
+                ]);
+            }
+        }
+        
+        return $this->render('conclusion', [
+            'model' => $model
+        ]);
     }
     
     /**

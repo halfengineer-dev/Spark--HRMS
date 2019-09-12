@@ -33,13 +33,19 @@ class Machine extends MachineModel
                 [
                     'id',
                     'gate_no',
-                    'company_id',
+                   
                     'type_id',
                     'state_id',
                     'created_by_id'
                 ],
                 'integer'
             ],
+            [
+            [
+               'company_id'
+            ],
+            'string'
+        ],
             [
                 [
                     'title',
@@ -77,7 +83,8 @@ class Machine extends MachineModel
      */
     public function search($params)
     {
-        $query = MachineModel::find();
+        $query = MachineModel::find()->alias('m')
+        ->joinWith('company as c');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -93,42 +100,46 @@ class Machine extends MachineModel
         }
 
         $query->andFilterWhere([
-            'gate_no' => $this->gate_no,
-            'company_id' => $this->company_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            'm.gate_no' => $this->gate_no,
+            'm.type_id' => $this->type_id,
+            'm.state_id' => $this->state_id,
+            'm.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'm.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'm.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'ip_address',
+            'm.ip_address',
             $this->ip_address
         ])
             ->andFilterWhere([
             'like',
-            'message',
+            'm.message',
             $this->message
         ])
             ->andFilterWhere([
             'like',
-            'unique_id',
+            'm.unique_id',
             $this->unique_id
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'm.created_on',
             $this->created_on
+        ])
+        ->andFilterWhere([
+            'like',
+            'c.title',
+            $this->company_id
         ]);
 
         return $dataProvider;

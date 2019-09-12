@@ -75,19 +75,11 @@ class FeedController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids');
-        foreach ($Ids as $Id) {
-            $model = $this->findModel($Id);
-            
-            if ($action == 'delete') {
-                if (! $model->delete()) {
-                    return $response['status'] = 'NOK';
-                }
-            }
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Feed::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
         }
-        
-        $response['status'] = 'OK';
-        
         return $response;
     }
 

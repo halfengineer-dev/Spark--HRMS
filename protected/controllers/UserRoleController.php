@@ -45,7 +45,7 @@ class UserRoleController extends TController
 												'add',
 												'view',
 												'update',
-												//'delete',
+											    'clone',
 												'ajax',
 										],
 										'allow' => true,
@@ -180,6 +180,34 @@ class UserRoleController extends TController
                 'model' => $model,
             ]);
     }
+    
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+        
+        $model = new UserRole();
+        $model->loadDefaultValues();
+        $model->state_id = UserRole::STATE_ACTIVE;
+        
+        $model->title  = $old->title;
+        
+        $model->rank_id  = $old->rank_id;
+        
+        $post = \yii::$app->request->post ();
+        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate ( $model );
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model,
+        ]);
+        
+    }
+    
     /**
      * Truncate an existing UserRole model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

@@ -22,7 +22,8 @@ class Permission extends PermissionModel
     public function rules()
     {
         return [
-            [['id', 'helpdesk_id', 'type_id', 'state_id', 'priority_id', 'assign_to_id', 'created_by_id'], 'integer'],
+            [['id', 'state_id', 'priority_id'], 'integer'],
+            [['helpdesk_id', 'type_id', 'assign_to_id', 'created_by_id'], 'string'],
             [['title', 'description', 'conclusion', 'start_date', 'end_date', 'expired_date', 'created_on'], 'safe'],
         ];
     }
@@ -47,11 +48,15 @@ class Permission extends PermissionModel
      */
     public function search($params)
     {
-        $query = PermissionModel::find();
+        $query = PermissionModel::find()->alias('t')
+        ->joinWith('helpdesk as h')
+        ->joinWith('type as y')
+        ->joinWith('assignTo as at')
+        ->joinWith('createdBy as cb');
 
         if(!User::isAdmin()){
             $query->andWhere([
-                'assign_to_id'=>\Yii::$app->user->id,
+                't.assign_to_id'=>\Yii::$app->user->id,
             ]);
         }
         
@@ -69,22 +74,22 @@ class Permission extends PermissionModel
         }
 
         $query->andFilterWhere([
-            'helpdesk_id' => $this->helpdesk_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'priority_id' => $this->priority_id,
-            'assign_to_id' => $this->assign_to_id,
-            'created_by_id' => $this->created_by_id,
+            't.state_id' => $this->state_id,
+            't.priority_id' => $this->priority_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'conclusion', $this->conclusion])
-            ->andFilterWhere(['like', 'start_date', $this->start_date])
-            ->andFilterWhere(['like', 'end_date', $this->end_date])
-            ->andFilterWhere(['like', 'expired_date', $this->expired_date])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 't.id', $this->id])
+            ->andFilterWhere(['like', 'h.title', $this->helpdesk_id])
+            ->andFilterWhere(['like', 't.title', $this->title])
+            ->andFilterWhere(['like', 't.description', $this->description])
+            ->andFilterWhere(['like', 'y.title', $this->type_id])
+            ->andFilterWhere(['like', 'at.full_name', $this->assign_to_id])
+            ->andFilterWhere(['like', 't.conclusion', $this->conclusion])
+            ->andFilterWhere(['like', 't.start_date', $this->start_date])
+            ->andFilterWhere(['like', 't.end_date', $this->end_date])
+            ->andFilterWhere(['like', 't.expired_date', $this->expired_date])
+            ->andFilterWhere(['like', 't.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

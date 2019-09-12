@@ -20,7 +20,7 @@ $form = TActiveForm::begin([
 						]);
 						
 						
-echo $form->errorSummary($model);	
+//echo $form->errorSummary($model);	
 ?>
 
 

@@ -30,9 +30,7 @@ class Request extends RequestModel
                     'project_id',
                     'state_id',
                     'priority_id',
-                    'progress_id',
-                    'assign_to_id',
-                    'created_by_id'
+                    'progress_id'
                 ],
                 'integer'
             ],
@@ -41,6 +39,8 @@ class Request extends RequestModel
                  'platform_id',
                  'test_plan_id',
                  'type_id',
+                 'created_by_id',
+                 'assign_to_id',
                ],
               'string'
             ],
@@ -96,7 +96,8 @@ class Request extends RequestModel
         $query = RequestModel::find()->alias("r")
         ->joinWith('project as p')
         ->joinWith('type as tp')
-        ->joinWith('createdBy as cb');
+        ->joinWith('createdBy as cb')
+        ->joinWith('assignTo as at');
         
         if (! User::hasRole('Manager')) {
             $query->andWhere([
@@ -121,8 +122,7 @@ class Request extends RequestModel
             'r.test_plan_id' => $this->test_plan_id,
             'r.state_id' => $this->state_id,
             'r.priority_id' => $this->priority_id,
-            'r.progress_id' => $this->progress_id,
-            'r.assign_to_id' => $this->assign_to_id,
+            'r.progress_id' => $this->progress_id
         ]);
 
         $query->andFilterWhere([
@@ -179,6 +179,11 @@ class Request extends RequestModel
             'like',
             'cb.full_name',
             $this->created_by_id
+        ])
+        ->andFilterWhere([
+            'like',
+            'at.full_name',
+            $this->assign_to_id
         ])
         ->andFilterWhere([
             'like',

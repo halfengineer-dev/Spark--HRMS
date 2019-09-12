@@ -7,38 +7,32 @@ use yii\helpers\Url;
 use yii\jui\DatePicker;
 
 ?>
+<?php
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Report'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
+?>
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Summary Report');?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app','Summary Report');?>
-</h3>
-
-			</div>
-
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
 				<div class="row">
 					<ul class="nav nav-tabs">
 						<li><a href="<?php echo Url::toRoute(['index'])?>">Daily Summary</a></li>
 						<li><a class="" href="<?php echo Url::toRoute(['weekly'])?>">Weekly
 								Summary</a></li>
-						<li><a class=""
-							href="<?php echo Url::toRoute(['monthly'])?>">Monthly Summary</a></li>
-						<li  class="active"><a class="" href="<?php echo Url::toRoute(['yearly'])?>">Yearly
+						<li><a class="" href="<?php echo Url::toRoute(['monthly'])?>">Monthly
 								Summary</a></li>
+						<li class="active"><a class=""
+							href="<?php echo Url::toRoute(['yearly'])?>">Yearly Summary</a></li>
 					</ul>
 				</div>
-				<div class="content-section clearfix"></div>
-
-			</div>
-			<div class="panel">
-				<div class="panel-body">
-
-					<div class="row">
+				<div class="row mb-20 mt-20">
 									 <?php
         $form = TActiveForm::begin([
             'id' => 'summary-form',
@@ -47,51 +41,49 @@ use yii\jui\DatePicker;
 
         ?>
 			<div class="col-md-4">
+			 <?php
+    echo DatePicker::widget([
+        'name' => 'date',
+        'value' => $date,
+        'dateFormat' => 'yyyy',
+        'options' => [
+            'autoclose' => true,
+            'minViewMode' => '1'
+        ],
+        'clientOptions' => [
+            'maxDate' => 'yyyy',
+            'changeYear' => true,
+            'changeMonth' => false
+        ]
+    ]);
+    ?>
+		</div>
 
-<?php
-echo DatePicker::widget([
-'name' => 'date',
- 'value' => $date,
-'dateFormat' =>  'yyyy',
-'options' => [
-'autoclose' => true,
-'minViewMode' => '1'
-	    ],
-	    'clientOptions' => [
-	    'maxDate' =>  'yyyy',
-	    'changeYear' => true,
-	    'changeMonth' => false
-	    ]
-	    ]);
-?>
-</div>
-
-						<div class="col-md-1">
+					<div class="col-md-1">
         <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'summary-form-submit','class' =>  'btn btn-success' ]) ?>
     </div>
-						<div class="col-md-3">
-							<strong>
-								<p class="mt-5">Data from : <?php echo $year.'-01-01 to : '.$year.'-'.date('12-31'); ?></p>
-							</strong>
-						</div>
+			
  <?php TActiveForm::end(); ?>
 
 
 		</div>
-<?php
-
-echo GridView::widget([
-    'id' => 'export-grid-view',
-    'dataProvider' => new ArrayDataProvider([
-        'allModels' => $items
-    ])
-]);
-?>
-
+				<div class="row">
+					<div class="col-md-12">
+						<strong>
+							<p>Data from  : <?php echo $year.'-01-01 to : '.$year.'-'.date('12-31'); ?></p>
+						</strong>
+					</div>
 				</div>
+				<?php
+
+    echo GridView::widget([
+        'id' => 'export-grid-view',
+        'dataProvider' => new ArrayDataProvider([
+            'allModels' => $items
+        ])
+    ]);
+    ?>
 			</div>
-
-
 		</div>
 	</div>
 </div>

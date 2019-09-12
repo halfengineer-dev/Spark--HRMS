@@ -302,6 +302,13 @@ class Feedback extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getManagers()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'manager_id'
+        ]);
+    }
+    
     /**
      *
      * @return \yii\db\ActiveQuery

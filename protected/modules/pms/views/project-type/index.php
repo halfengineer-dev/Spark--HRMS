@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
 		
 		<div class="panel panel-margin">
-		<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+		<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id = 'index'); ?> </header>
 			<div class="panel-body">
 				<div class="content-section clearfix">
 					

@@ -42,7 +42,7 @@ class Post extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) $this->id . '-' .$this->title;
     }
 
     public static function getTypeOptions()
@@ -248,6 +248,13 @@ class Post extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getCompanies()
+    {
+        return $this->hasOne(Company::className(), [
+            'id' => 'company_id'
+        ]);
+    }
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -476,7 +483,7 @@ class Post extends \app\components\TActiveRecord
         $model->title = $title;
         $model->content = $content;
         $model->is_sticky = 1;
-        $model->type_id = 2;
+        $model->type_id = Category::TYPE_CRITICAL;
         $model->state_id = self::STATE_PUBLISHED;
         $model->end_time = date('Y-m-d 23:55:00');
         $model->save();

@@ -11,11 +11,13 @@
  */
 use app\components\TActiveForm;
 use app\models\User;
-use yii\jui\Tabs;
-use yii\jui\DatePicker;
+use app\modules\company\models\Company;
 use miloschuman\highcharts\Highcharts;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\jui\DatePicker;
+use yii\jui\Tabs;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -28,45 +30,43 @@ $this->params['breadcrumbs'][] = [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
+$this->params['breadcrumbs'][] = Yii::t('app', 'User');
 ;
 ?>
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Users');?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app','Users');?>
-</h3>
 
-			</div>
+				<ul class="nav nav-tabs">
+					<li <?php if($duration == 'yearly'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['report', 'duration' => 'yearly','id'=> isset($company_id)?$company_id:null])?>">Yearly</a></li>
+					<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['report', 'duration' => 'monthly','id'=>  isset($company_id)?$company_id:null])?>">Monthly</a></li>
 
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
-			<div class="row">
-			<div class="col-md-12">
-					<ul class="nav nav-tabs">
-						<li <?php if($duration == 'yearly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['report', 'duration' => 'yearly'])?>">Yearly</a></li>
-						<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['report', 'duration' => 'monthly'])?>">Monthly</a></li>
-
-					</ul>
-					</div>
-				</div>
-				<div class="content-section clearfix">
-					<div class="row">
-									 <?php
+				</ul>
+				<div class=" row mb-20 mt-20">
+							 <?php
         $form = TActiveForm::begin([
             'id' => 'user-form',
             'method' => "GET"
         ]);
-
         ?>
-						<div class="col-md-4">
+     	
+			<div class="col-sm-6">
+						<label>Company</label>
+            <?php
 
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                'class' => 'form-control'
+            ]);
+            ?>
+        </div>
+
+					<div class="col-md-4">
+						<label><?php echo ($duration == 'yearly')? 'Year':'Month'?></label>
 <?php
 echo DatePicker::widget([
     'name' => 'year',
@@ -83,14 +83,17 @@ echo DatePicker::widget([
     ]
 ]);
 ?>
-</div>
 
-						<div class="col-md-6">
-        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success' ]) ?>
+					</div>
+					<div class="col-md-2">
+        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
     </div>
- <?php TActiveForm::end(); ?>
+
+	
+		
+<?php TActiveForm::end(); ?>
 </div>
-<?php
+  <?php
 
 echo Highcharts::widget([
     'options' => [
@@ -131,40 +134,41 @@ echo Tabs::widget([
         [
             'label' => 'Active',
             'content' => $this->render('/user/_profile.php', [
-            'dataProvider' => User::userReport(User::STATE_ACTIVE,'created_on',$year),
+                'tab' => 1,
+                'dataProvider' => User::userReport(User::STATE_ACTIVE, 'created_on', $year, $company_id),
                 'searchModel' => $searchModel
             ])
         ],
         [
             'label' => 'InActive',
             'content' => $this->render('/user/_profile.php', [
-                'dataProvider' => User::userReport(User::STATE_INACTIVE,'updated_on',$year),
+                'tab' => 2,
+                'dataProvider' => User::userReport(User::STATE_INACTIVE, 'updated_on', $year, $company_id),
                 'searchModel' => $searchModel
             ])
         ],
         [
             'label' => 'Banned',
             'content' => $this->render('/user/_profile.php', [
-            'dataProvider' => User::userReport(User::STATE_BANNED,'updated_on',$year),
+                'tab' => 3,
+                'dataProvider' => User::userReport(User::STATE_BANNED, 'updated_on', $year, $company_id),
                 'searchModel' => $searchModel
             ])
         ],
         [
             'label' => 'Removed',
             'content' => $this->render('/user/_profile.php', [
-            'dataProvider' => User::userReport(User::STATE_DELETED,'updated_on',$year),
+                'tab' => 4,
+                'dataProvider' => User::userReport(User::STATE_DELETED, 'updated_on', $year, $company_id),
                 'searchModel' => $searchModel
             ])
         ]
     ]
 ]);
 
-?>
-	
-				</div>
-
-			</div>
+?>      
+</div>
 		</div>
-	</div>
 
+	</div>
 </div>

@@ -21,7 +21,8 @@ class Post extends PostModel
     public function rules()
     {
         return [
-            [['id', 'state_id',  'created_by_id'], 'integer'],
+            [['id', 'state_id'], 'integer'],
+            [['created_by_id'], 'string'],
             [['question', 'option_1', 'option_2', 'option_3', 'option_4', 'option_5', 'created_on','type_id'], 'safe'],
         ];
     }
@@ -46,7 +47,7 @@ class Post extends PostModel
      */
     public function search($params)
     {
-        $query = PostModel::find()->alias('p')->joinWith('type as t');
+        $query = PostModel::find()->alias('p')->joinWith('type as t')->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -64,7 +65,6 @@ class Post extends PostModel
         $query->andFilterWhere([
             'p.state_id' => $this->state_id,
             't.title' => trim($this->type_id),
-            'p.created_by_id' => $this->created_by_id,
         ]);
 
         $query->andFilterWhere(['like', 'p.id', $this->id])
@@ -74,7 +74,9 @@ class Post extends PostModel
             ->andFilterWhere(['like', 'option_3', $this->option_3])
             ->andFilterWhere(['like', 'option_4', $this->option_4])
             ->andFilterWhere(['like', 'option_5', $this->option_5])
-            ->andFilterWhere(['like', 'p.created_on', $this->created_on]);
+            ->andFilterWhere(['like', 'p.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
+        
         return $dataProvider;
     }
 }

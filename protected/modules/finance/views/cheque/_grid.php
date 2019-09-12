@@ -37,7 +37,12 @@ echo TGridView::widget([
             'id',
             'issued_to',
             'amount',
-            'is_payee:boolean',
+            [
+                'attribute' => 'company_id',
+                'format'=>'raw',
+                'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
+                ],
+           // 'is_payee:boolean',
             /* ['attribute' => 'image_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->image_file);  },],*/
             /* [
@@ -45,7 +50,7 @@ echo TGridView::widget([
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('expense_id');  },
 				],*/
-            'date:date',
+            // 'date:date',
             /* 'content:html',*/
            // 'check_no',
             [
@@ -63,12 +68,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            /* 'created_on:datetime',*/
-            /* [
-				'attribute' => 'company_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
-				],*/
+             'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

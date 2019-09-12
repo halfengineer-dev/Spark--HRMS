@@ -167,22 +167,21 @@ class CalendarController extends TController
         $query->andWhere([
             'created_by_id'=>\Yii::$app->user->id,
         ]);
-        
         $leaves = $query->one();
-        
+
         if ($leaves != null) {
             $dates = explode(',', $leaves->start_date);
             foreach ($dates as $date) {
                 $date = trim($date);
                 if ($leaves->createdBy != null && strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
-                    
+
                     $dept = $leaves->createdBy->department;
                     $full_name = $leaves->createdBy->full_name;
                     
                     if ($dept != null) {
-                        $name = $full_name . ' [' . $dept . ']';
+                        $name = ' Leave: '.$full_name . ' [' . $dept . ']';
                     } else {
-                        $name = $full_name;
+                        $name = ' Leave: '.$full_name;
                     }
                     
                     if ($leaves->is_halfday == 1) {
@@ -192,7 +191,6 @@ class CalendarController extends TController
                     } else {
                         $title = $name;
                     }
-                    
                     $events[] = [
                         'title' => $title,
                         'start' => $date,
