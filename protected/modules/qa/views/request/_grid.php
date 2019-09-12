@@ -7,6 +7,7 @@ use yii\jui\ProgressBar;
 
 use app\models\User;
 
+use yii\bootstrap\Progress;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
@@ -101,11 +102,14 @@ use yii\widgets\Pjax;
 				    'attribute' => 'progress_id',
 				    'format' => 'raw',
 				    'value' => function ($model) {
-				    return ProgressBar::widget([
-				        'clientOptions' => [
-				            'value' => $model->progress_id
+				    
+				    return Progress::widget([
+				        'percent' => $model->progress_id,
+				        'barOptions' => [
+				            'class' => $model->getProgressContext()
 				        ]
 				    ]);
+				    
 				    }
 				    ],
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],

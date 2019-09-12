@@ -30,6 +30,7 @@ use app\modules\wiki\models\DocumentType;
 use app\modules\qa\models\Type;
 use app\modules\qa\models\TestCaseType;
 use app\modules\finance\models\Currency;
+use app\modules\announcement\models\Category;
 class TDefaultData
 {
 
@@ -294,33 +295,23 @@ class TDefaultData
                 'title' => 'Other'
             ]
         ]);
-               
-        if(\Yii::$app->hasModule('feature')){
-            if(class_exists(\Yii::$app->modules['feature']['class'])){
-                FeatureType::addData([
+        if(\Yii::$app->hasModule('announcement')){
+                Category::addData([
                     [
-                        'title' => 'Features',
+                        'title' => 'General',
                     ],
+                    [
+                        'title' => 'Event',
+                    ],
+                    [
+                        'title' => 'HR',
+                    ],
+                    [
+                        'title' => 'Critical',
+                    ]
                     
                 ]);
-                Feature::addData([
-                    [
-                        'title' => ' Project And Dashboard',
-                        'icon' => 'expense',
-                    ],
-                    [
-                        'title' => 'Reports And Finance',
-                        'icon' => 'expense',
-                    ],
-                    [
-                        'title' => 'Test Management System ( TMS)',
-                        'icon' => 'expense',
-                    ],
-                    
-                ]);
-            } 
         }
-      
         
         User::log(__FUNCTION__ . "End");
     }

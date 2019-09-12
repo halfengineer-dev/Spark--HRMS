@@ -20,7 +20,7 @@ $form = TActiveForm::begin([
 						]);
 						
 						
-echo $form->errorSummary($model);	
+//echo $form->errorSummary($model);	
 ?>
 
 
@@ -43,11 +43,11 @@ echo $form->errorSummary($model);
 	 		
 
 <div class="col-md-6">
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 	
 	 		
 	     <?php echo $form->field($model, 'logo_file')->fileInput()  ?>

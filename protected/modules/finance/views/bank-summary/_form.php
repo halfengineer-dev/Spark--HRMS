@@ -51,15 +51,15 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'bank_account_id')->dropDownList($model->getBankAccountOptions(), ['prompt' => ''])  ?>
+		 <?php echo $form->field($model, 'bank_account_id')->dropDownList($model->getBankAccountOptions())  ?>
 	 		
 
 

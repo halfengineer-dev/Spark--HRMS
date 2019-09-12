@@ -21,7 +21,8 @@ class Projection extends ProjectionModel
     public function rules()
     {
         return [
-            [['id', 'income', 'expense', 'currency_id', 'state_id', 'company_id', 'created_by_id'], 'integer'],
+            [['id', 'income', 'expense', 'state_id', 'company_id'], 'integer'],
+            [['currency_id', 'created_by_id'], 'string'],
             [['date', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,10 @@ class Projection extends ProjectionModel
      */
     public function search($params)
     {
-        $query = ProjectionModel::find();
+        $query = ProjectionModel::find()->alias('p')
+        ->joinWith('currency as c')
+        ->joinWith('createdBy as cb');
+        
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,17 +66,17 @@ class Projection extends ProjectionModel
         }
 
         $query->andFilterWhere([
-            'income' => $this->income,
-            'expense' => $this->expense,
-            'currency_id' => $this->currency_id,
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id,
+            'p.income' => $this->income,
+            'p.expense' => $this->expense,
+            'p.state_id' => $this->state_id,
+            'p.company_id' => $this->company_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'date', $this->date])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'p.id', $this->id])
+            ->andFilterWhere(['like', 'p.date', $this->date])
+            ->andFilterWhere(['like', 'p.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'c.name', $this->currency_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

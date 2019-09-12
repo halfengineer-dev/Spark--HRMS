@@ -23,9 +23,6 @@ use yii\helpers\ArrayHelper;
     ],
     ]);
     ?>
-	
-
-<?= $form->errorSummary($model); ?>
 
 
 <div class="col-md-6">

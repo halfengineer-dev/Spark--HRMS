@@ -28,6 +28,7 @@ use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
+use app\modules\company\models\Company;
 
 class ReportController extends TController
 {
@@ -66,54 +67,72 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionIndex($client_id = null)
+    public function actionIndex($company_id = null,$client_id=null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $get= \Yii::$app->request->get();
         if($get){
-            $client_id = $get['id'];
+            $company_id = isset($get['company_id'])?$get['company_id']:null;
+            $client_id = isset($get['id'])?$get['id']:null;
+            
         }
-        if($client_id){
+        if($company_id != null){
+            $dataProvider->query->andWhere([
+                't.company_id' => $company_id
+            ]);
+        } 
+        if($client_id != null){
             $dataProvider->query->andWhere([
                 'client_id' => $client_id
             ]);
         } 
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'company_id' => $company_id,
+            'client_id' => $client_id
         ]);
     }
 
     /**
      * Displays a Projects Report.
      */
-    public function actionProject()
+    public function actionProject($company_id=null)
     {
         $searchModel = new ProjectSearch();
-
-        $projects = Project::monthlyReport();
-        $completedProjects = Project::monthlyReport(Project::STATE_CLOSED, 'actual_end_date');
-        $failedProjects = Project::monthlyReport(Project::STATE_FAILED, 'actual_end_date');
-        $inprogressProjects = Project::monthlyInprogress();
-
+        $get = Yii::$app->request->get();
+        if(!empty($get)){
+            $company_id= isset($get['company_id'])?$get['company_id']:null;
+        }
+        
+        $projects = Project::monthlyReport(null,'created_on',$company_id);
+      $completedProjects = Project::monthlyReport(Project::STATE_CLOSED, 'actual_end_date',$company_id);
+        $failedProjects = Project::monthlyReport(Project::STATE_FAILED, 'actual_end_date',$company_id);
+        $inprogressProjects = Project::monthlyInprogress($company_id);
+ 
         return $this->render('report', [
             'projects' => $projects,
             'inprogressProjects' => $inprogressProjects,
             'failedProjects' => $failedProjects,
             'completedProjects' => $completedProjects,
-            'searchModel' => $searchModel
+            'searchModel' => $searchModel,
+            'company_id' => $company_id 
         ]);
     }
 
     /**
      * Displays a Tasks Report.
      */
-    public function actionTask()
+    public function actionTask($company_id=null)
     {
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $tasks = Task::monthlyReport();
+        $get = Yii::$app->request->get();
+        if(!empty($get)){
+            $company_id= isset($get['company_id'])?$get['company_id']:null;
+        }
+        $tasks = Task::monthlyReport(null,'created_on',$company_id);
         $completedTasks = Task::monthlyReport(Task::STATE_UNDERREVIEW, 'end_date');
         $inProgressTasks = Task::monthlyReport(Task::STATE_INPROGRESS, 'start_date');
         $assignedTasks = Task::monthlyReport(Task::STATE_ASSIGNED);
@@ -124,18 +143,22 @@ class ReportController extends TController
             'tasks' => $tasks,
             'inReviewTasks' => $completedTasks,
             'inProgressTasks' => $inProgressTasks,
-            'assignedTasks' => $assignedTasks
+            'assignedTasks' => $assignedTasks,
+            'company_id' => $company_id
         ]);
     }
 
     /**
      * Displays a Invoices Report.
      */
-    public function actionInvoice($duration = "weekly")
+    public function actionInvoice($duration = "weekly",$company_id=null)
     {
         $dates = [];
-        $request = Yii::$app->request;
-        $date = $request->get('date');
+        $get = Yii::$app->request->get();
+       if(!empty($get)){
+            $date= isset($get['date'])?$get['date']:date('Y-m-d');
+            $company_id= isset($get['company_id'])?$get['company_id']:null;
+        }
 
         if (isset($date)) {
             $cur_date = $date;
@@ -165,8 +188,8 @@ class ReportController extends TController
 
         $data = [];
         foreach ($asc_dates as $d) {
-            $data['paid'][$d] = (int) Invoice::getDailyAmount($d);
-            $data['expected'][$d] = (int) Invoice::getDailyExpected($d);
+            $data['paid'][$d] = (int) Invoice::getDailyAmount($d,$company_id);
+            $data['expected'][$d] = (int) Invoice::getDailyExpected($d,$company_id);
         }
         $model = new Invoice();
 
@@ -177,15 +200,20 @@ class ReportController extends TController
             'data' => $data,
             'dates' => $asc_dates,
             'duration' => $duration,
-            'date' => $date
+            'date' => $date,
+            'company_id' =>$company_id
         ]);
     }
 
-    public function actionMilestone($duration = "weekly")
+    public function actionMilestone($duration = "weekly",$company_id=null)
     {
         $dates = [];
-        $request = Yii::$app->request;
-        $date = $request->get('date');
+        $get = Yii::$app->request->get();
+        if(!empty($get)){
+            $date= isset($get['date'])?$get['date']:date('Y-m-d');
+            $company_id= isset($get['company_id'])?$get['company_id']:null;
+        }
+        
 
         if (isset($date)) {
             $cur_date = $date;
@@ -216,8 +244,8 @@ class ReportController extends TController
 
         $data = [];
         foreach ($asc_dates as $d) {
-            $data['new'][$d] = (int) Milestone::getNewMilestones($d);
-            $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d);
+            $data['new'][$d] = (int) Milestone::getNewMilestones($d,$company_id);
+            $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d,$company_id);
         }
         $model = new Milestone();
 
@@ -228,7 +256,8 @@ class ReportController extends TController
             'data' => $data,
             'dates' => $asc_dates,
             'duration' => $duration,
-            'date' => $date
+            'date' => $date,
+            'company_id' => $company_id
         ]);
     }
 
@@ -290,16 +319,29 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionClient()
+    public function actionClient($company_id=null)
     {
         $searchModel = new ClientSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        $get = Yii::$app->request->get();
+        if(!empty($get)){
+            $company_id= isset($get['company_id'])?$get['company_id']:null;
+        }
+        if($company_id != null){
+            $dataProvider->query->andWhere([
+                'company_id' => $company_id
+            ]);
+        }
         return $this->render('client', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'company_id' => $company_id
         ]);
     }
+    
+    /**
+     * Lists all Project Summary.
+     */
 
     protected function updateMenuItems($model = null)
     {

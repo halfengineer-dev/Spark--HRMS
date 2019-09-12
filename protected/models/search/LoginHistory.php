@@ -79,7 +79,6 @@ class LoginHistory extends LoginHistoryModel {
 				'user_id' => $this->user_id,
 				'state_id' => $this->state_id,
 				'type_id' => $this->type_id,
-				'created_on' => $this->created_on 
 		] );
 		
 		$query->andFilterWhere ( [ 
@@ -94,6 +93,10 @@ class LoginHistory extends LoginHistoryModel {
 				'like',
 				'failer_reason',
 				$this->failer_reason 
+		] )->andFilterWhere ( [
+		    'like',
+		    'created_on',
+		    $this->created_on
 		] )
             ->andFilterWhere(['like', 'code', $this->code]);
 

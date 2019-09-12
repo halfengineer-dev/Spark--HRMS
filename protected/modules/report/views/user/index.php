@@ -17,9 +17,16 @@ use app\modules\pms\models\Milestone;
 use app\modules\workflow\widgets\Workflow;
 use yii\helpers\Url;
 use yii\jui\Tabs;
+use app\components\TActiveForm;
+use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Dashboard')
+    'label' => Yii::t('app', 'Report')
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Assignment')
 ];
 ?>
 <div class="wrapper">
@@ -29,12 +36,12 @@ echo TBaseDashBox::widget([
         [
             'url' => "#",
             'data' => $count_assigned,
-            'header' => "USER HAVING TASK"
+            'header' => "User Having Task"
         ],
         [
             'url' => "#",
             'data' =>$count_unassigned,
-            'header' => "USER HAVING NO TASK"
+            'header' => "User Having N0 Task"
         ]
     ]
 ]);
@@ -43,8 +50,31 @@ echo TBaseDashBox::widget([
 
 
 	<div class="panel">
-
+	<header class="panel-heading head-border"> <?php echo Yii::t('app','Assignment');?> </header>
 		<div class="panel-body">
+		<div class=" row mb-20">
+							 <?php
+        $form = TActiveForm::begin([   
+            'method' => "GET"
+        ]);
+        ?>
+     	
+			<div class="col-sm-6">
+					<label>Company</label>
+            <?php
+
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+		
+<?php TActiveForm::end(); ?>
+        
+</div>
 			<div class="content-section clearfix">
 				<?php
 
@@ -53,22 +83,22 @@ echo TBaseDashBox::widget([
             [
                 'label' => 'Active Users',
                 'content' => $this->render('_grid.php', [
-                    'dataProvider' => $active,
-                   // 'searchModel' => $searchModel
+                    'tab' =>1,
+                    'dataProvider' => $active
                 ])
             ],
             [
                 'label' => 'Users Having Tasks',
                 'content' => $this->render('_grid.php', [
-                    'dataProvider' => $assignedDataProvider,
-                  //  'searchModel' => $searchModel
+                    'tab' =>2,
+                    'dataProvider' => $assignedDataProvider
                 ])
             ],
             [
                 'label' => 'Users Having No Task',
                 'content' => $this->render('_grid.php', [
-                    'dataProvider' => $unAssignedDataProvider,
-                  //  'searchModel' => $searchModel
+                    'tab' =>3,
+                    'dataProvider' => $unAssignedDataProvider
                 ])
             ]
         ]

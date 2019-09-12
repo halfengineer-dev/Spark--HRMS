@@ -65,6 +65,7 @@ use app\modules\pms\models\ClientStatus;
 use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\SkillProject;
 use app\modules\pms\models\Project;
+use app\modules\employee\models\Identity;
 
 class TMigrateDataController extends TConsoleController
 {
@@ -311,10 +312,11 @@ class TMigrateDataController extends TConsoleController
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-            if(isset($model->content) && $model->content == null)
+            if(empty($model->content))
             {
-                $model->content = $feedbacks->getType();
+                $model->content = $model->type;
             }
+       
             if(isset($model->created_on) && $model->created_on == "0000-00-00 00:00:00")
             {
                 $model->created_on = null;
@@ -616,14 +618,13 @@ class TMigrateDataController extends TConsoleController
         if ($user != null) {
             return false;
         }
-        
+   
         $data_json = @file_get_contents(SERVER_URL . "/api/user/view/id/" . $id . '?full=' . $loadProfile);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['detail'])) {
             return false;
         }
         $data = $data['detail'];
-        
         if (defined('STATE_CHECK') && $data['state_id'] != User::STATE_ACTIVE) {
             return false;
         }
@@ -659,7 +660,6 @@ class TMigrateDataController extends TConsoleController
             $role = $this->saveRole($data['role']);
             $user->role_id = $role->id;
         }
-
         try {
             if (! $user->save()) {
                 VarDumper::dump($user->errors);
@@ -686,31 +686,30 @@ class TMigrateDataController extends TConsoleController
  
         
         /* Get all feeds of the user */
-     /*  $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/id/".$user->id);
+      /*  $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/id/".$user->id);
         $feeds_data = json_decode($feeds_data_json, true);
       
-        if ($feeds_data == null || empty($feeds_data['list'])) {
-            return false;
+        if ($feeds_data != null) {
+            $feeds_data = $feeds_data['list'];
         }
-        $feeds_data = $feeds_data['list'];
+        
         if (! empty($feeds_data)) {
             $this->saveFeeds($feeds_data, $user);
-        }  */
+        }  */ 
         /* End of Feed data of the user */
         
         /* Get all commments of the user */
-     /*    $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/id/" . $user->id);
+     /*  $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/id/" . $user->id);
         $comments_data = json_decode($comments_data_json, true);
-        if ($comments_data == null || empty($comments_data['list'])) {
-            return false;
+        if ($comments_data != null) {
+            $comments_data = $comments_data['list'];
         }
-        $comments_data = $comments_data['list'];
-        if (! empty($feeds_data)) {
+     
+        if (! empty($comments_data)) {
             $this->saveComments($comments_data, $user);
-        } */
+        }  */
         /* End of Comment data of the user */
-            
-   
+        $this->saveEmployee($data);
         if ($loadProfile && ! empty($data['profiles'])) {
             $this->saveEmployee($data);
         }
@@ -746,7 +745,6 @@ class TMigrateDataController extends TConsoleController
     protected function saveEmployee($data)
     {
         $profile = $data['profiles'];
-       
         $c = Profile::findOne($profile['user_id']);
         if ($c == null) {
             $model = new Profile();
@@ -771,7 +769,7 @@ class TMigrateDataController extends TConsoleController
             {
                 $model->exit_date = null;
             }
-     
+            
             if (! empty($profile['manager_id'])) {
                 $this->saveUserId($profile['manager_id']);
             }
@@ -780,6 +778,30 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($profile);
                 VarDumper::dump($model->errors);
                 return false;
+            }
+     
+            if(isset($profile['epf_no']) || isset($profile['esi_no']) || isset($profile['pan_no']) || isset($profile['adhaar_number'])|| isset($profile['passport_no'])){
+                $identity = new Identity();
+                $identity->loadDefaultValues();
+                $identity->state_id = Identity::STATE_ACTIVE;
+                $identity->employee_id = $profile['user_id'];
+                $identity->created_on = date('Y-m-d H:i:s');
+                $identity->adhaar_number = isset($profile['adhaar_number'])?$profile['adhaar_number']:"";
+                $identity->pan_number =  isset($profile['pan_no'])?$profile['pan_no']:null;
+                $identity->epf_number = isset($profile['epf_no'])?$profile['epf_no']:null;
+                $identity->esi_number = isset($profile['esi_no'])?$profile['esi_no']:null;
+                $identity->passport_no = isset($profile['passport_no'])?$profile['passport_no']:null;
+                $identity->created_by_id = 3;
+                $identity->contact_no	= $profile['contact_no'];
+                if(empty($identity->adhaar_number)){
+                    $identity->adhaar_number = "Not Set";
+                }
+                if (! $identity->save()) {
+                    VarDumper::dump($identity);
+                    VarDumper::dump($identity->errors);
+                    return false;
+                }
+                
             }
            if (! empty($data['salaries'])) {
                 $this->saveSalary($data['salaries']);

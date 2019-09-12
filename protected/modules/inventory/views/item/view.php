@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
-            'title',
+           // 'title',
             'min_threshold',
             'max_threshold',
             [
@@ -38,10 +38,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('type_id'),
 			],
-            [
+            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
+			'value' => $model->getStateBadge(),], */
             'current_stock',
             'company_id',
             'created_on:datetime',

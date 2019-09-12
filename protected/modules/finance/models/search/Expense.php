@@ -25,15 +25,20 @@ class Expense extends ExpenseModel
             [
                 [
                     'id',
-                    'currency_id',
                     'amount',
                     'check_id',
-                    'type_id',
                     'state_id',
                     'company_id',
-                    'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'currency_id' ,
+                    'type_id',
+                    'created_by_id'
+                ], 
+                'string'
             ],
             [
                 [
@@ -75,7 +80,11 @@ class Expense extends ExpenseModel
      */
     public function search($params)
     {
-        $query = ExpenseModel::find();
+        $query = ExpenseModel::find()->alias('e')
+        ->joinWith('currency as c')
+        ->joinWith('type as t')
+        ->joinWith('createdBy as cb');
+        
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -91,13 +100,10 @@ class Expense extends ExpenseModel
         }
 
         $query->andFilterWhere([
-            'currency_id' => $this->currency_id,
-            'amount' => $this->amount,
-            'check_id' => $this->check_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id
+            'e.amount' => $this->amount,
+            'e.check_id' => $this->check_id,
+            'e.state_id' => $this->state_id,
+            'e.company_id' => $this->company_id,
         ]);
 
         $query->andFilterWhere([
@@ -144,6 +150,21 @@ class Expense extends ExpenseModel
             'like',
             'created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.name',
+            $this->currency_id
+        ])
+            ->andFilterWhere([
+            'like',
+            't.title',
+            $this->type_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
 
         return $dataProvider;

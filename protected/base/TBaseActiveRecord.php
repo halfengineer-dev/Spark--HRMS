@@ -26,10 +26,14 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function isAllowed()
     {
-        if (! User::isGuest())
+        if (User::isAdmin())
             return true;
-
+            if( User::hasRole('Manager')){
+                return true;
+            }
+            
         if ($this instanceof User) {
+
             if ($this->hasAttribute('id'))
                 return ($this->id == Yii::$app->user->id);
         }

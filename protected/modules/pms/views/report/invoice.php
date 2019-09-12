@@ -1,8 +1,10 @@
 <?php
 use app\components\TActiveForm;
 use app\components\TGridView;
+use app\modules\company\models\Company;
 use miloschuman\highcharts\Highcharts;
 use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
@@ -24,71 +26,85 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Invoice Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app','Invoice Report').' : '. current( $dates ).' to '. end( $dates );?>
-</h3>
+				<div class="row">
+							 <?php
+        $form = TActiveForm::begin([
+            'method' => "GET"
+        ]);
+        ?>
+					<div class="col-sm-3">
+						<label>Company&nbsp;&nbsp;</label>
+            <?php
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                'class' => 'form-control'
+            ]);
+            ?>
+        </div>
+					<div class="col-sm-3">
+						<div class="">
 
-			</div>
+							<label>Month&nbsp;&nbsp;</label> <br>
+            <?php
 
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
-				<div class="content-section clearfix">
-					<div class="row">
-						<div class="col-md-4">
-				 <?php
-    $form = TActiveForm::begin([
-        'id' => 'task-form',
-        'method' => "GET"
-    ]);
+            echo DatePicker::widget([
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
+                'dateFormat' => 'yyyy-MM',
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m"),
+                    'minViewMode' => 'months'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
 
-    ?>
-<?php
+            
+        </div>
 
-echo DatePicker::widget([
-    'name' => 'date',
-    'value' => $date,
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'maxDate' => date('Y-m-d'),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-]);
-?>
-</div>
-						<div class="form-group">
-							<div class="col-md-6">
-        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'invoice-form-submit','class' =>  'btn btn-success' ]) ?>
-    </div>
-						</div>
- <?php TActiveForm::end(); ?>
-</div>
-					<div class="well pull-right extended-summary" style="width: 300px">
+					</div>
+					<div class="col-sm-2">
+                        <?php
+
+                        echo Html::submitButton(Yii::t('app', 'Ok'), [
+                            'id' => 'my-submit-form-submit',
+                            'class' => 'btn btn-success mt-20'
+                        ]);
+                        ?>  
+                    </div>
+<?php TActiveForm::end(); ?>
+         <div class="col-sm-4">
+						<div class="well extended-summary pull-right">
 <?php if (isset ( $company_id )){ ?>
-	Total Paid Amount : <?php echo $model->last7DaysPaid( $dates,$company_id); ?> ( USD ) <br>
-	<?php } else {?>
-	Total Paid Amount : <?php echo  $model->last7DaysPaid($dates); ?> (USD) <br>
-	<?php } ?>
-	</div>
-					<ul class="nav nav-tabs">
-						<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['invoice', 'duration' => 'weekly'])?>">Weekly</a></li>
-						<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['invoice', 'duration' => 'monthly'])?>">Monthly</a></li>
+    Total Paid Amount : <?php echo $model->last7DaysPaid( $dates,$company_id); ?> ( USD ) <br>
+    <?php } else {?>
+    Total Paid Amount : <?php echo  $model->last7DaysPaid($dates); ?> (USD) <br>
+    <?php } ?>
+    </div>
+					</div>
+				</div>
 
-					</ul>
+
+				<ul class="nav nav-tabs">
+					<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['invoice', 'duration' => 'weekly','id'=> $company_id])?>">Weekly</a></li>
+					<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['invoice', 'duration' => 'monthly','id'=> $company_id])?>">Monthly</a></li>
+
+				</ul>
 <?php Pjax::begin(['id'=>'invoice-pjax-grid']); ?>
     <?php
 
     echo TGridView::widget([
         'id' => 'invoice-grid-view',
         'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
@@ -111,7 +127,6 @@ echo DatePicker::widget([
             'amount',
             [
                 'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
@@ -120,14 +135,12 @@ echo DatePicker::widget([
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
             ],
             [
                 'attribute' => 'currency_type_id',
-                'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
                 'value' => function ($data) {
                     return $data->getCurrencyType();
                 }
@@ -158,8 +171,7 @@ echo DatePicker::widget([
     ]);
     ?>
 <?php Pjax::end(); ?>
-</div>
-<?php
+	<?php
 
 echo Highcharts::widget([
     'options' => [
@@ -199,5 +211,3 @@ echo Highcharts::widget([
 			</div>
 		</div>
 	</div>
-
-</div>

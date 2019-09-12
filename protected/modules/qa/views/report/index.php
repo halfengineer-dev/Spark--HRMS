@@ -1,5 +1,9 @@
 <?php
+use app\components\TActiveForm;
+use app\modules\company\models\Company;
 use miloschuman\highcharts\Highcharts;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -24,19 +28,32 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Test Request');
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Test Request');?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app','Test Request');?>
-</h3>
+				<div class=" row mb-20">
+							 <?php
+        $form = TActiveForm::begin([
+            'method' => "GET"
+        ]);
+        ?>
+     	
+			<div class="col-sm-6">
+						<label>Company</label>
+            <?php
 
-			</div>
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
 
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
-
-<?php
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+		
+<?php TActiveForm::end(); ?>
+        
+</div>
+			<?php
 
 echo Highcharts::widget([
     'options' => [
@@ -77,8 +94,8 @@ echo Highcharts::widget([
 ]);
 
 ?>
-	
 			</div>
+
 		</div>
 	</div>
 

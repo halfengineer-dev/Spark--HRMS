@@ -44,7 +44,6 @@ class LoginHistoryController extends TController
                             'mass'
                         ],
                         'allow' => true,
-
                         'groups' => [
                             'Directors'
                         ]
@@ -125,6 +124,7 @@ class LoginHistoryController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
+
         $Ids = Yii::$app->request->post('ids');
         foreach ($Ids as $Id) {
             $model = $this->findModel($Id);
@@ -140,7 +140,6 @@ class LoginHistoryController extends TController
 
         return $response;
     }
-
     /**
      * Updates an existing LoginHistory model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -247,7 +246,7 @@ class LoginHistoryController extends TController
             default:
                 {
                     $this->menu['rule'] = array(
-                        'label' => '<span class=" glyphicon glyphicon-gear"></span>',
+                        'label' => '<span class=" glyphicon glyphicon-cog"></span>',
                         'title' => Yii::t('app', 'Add Rule'),
                         'url' => [
                             '/security/rule/add-history',

@@ -457,15 +457,20 @@ class Invoice extends \app\components\TActiveRecord
         return $query;
     }
 
-    public static function getExpextedTotal()
+    public static function getExpextedTotal($company_id=null)
     {
         $total = 0;
-        $results = self::find()->where([
+        $results = self::find()->alias('i')->joinWith("project as p")->where([
             '!=',
-            'state_id',
+            'i.state_id',
             self::STATE_PAID
         ]);
-
+        
+        if($company_id != null){
+            $results->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
         if (! empty($results)) {
 
             foreach ($results->each() as $result) {
@@ -477,15 +482,19 @@ class Invoice extends \app\components\TActiveRecord
         return $total;
     }
 
-    public static function getProjectedTotal()
+    public static function getProjectedTotal($company_id=null)
     {
         $total = 0;
-        $results = self::find()->where([
+        $results = self::find()->alias('i')->joinWith('project as p')->where([
             '!=',
-            'state_id',
+            'i.state_id',
             self::STATE_PAID
         ]);
-
+        if($company_id != null){
+            $results->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
         if (! empty($results)) {
 
             foreach ($results->each() as $result) {

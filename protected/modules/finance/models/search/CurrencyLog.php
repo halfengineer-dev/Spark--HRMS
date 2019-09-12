@@ -21,7 +21,8 @@ class CurrencyLog extends CurrencyLogModel
     public function rules()
     {
         return [
-            [['id', 'currency_id', 'state_id', 'type_id'], 'integer'],
+            [['id', 'state_id', 'type_id'], 'integer'],
+            [['currency_id'], 'string'],
             [['ex_rate'], 'number'],
             [['created_on'], 'safe'],
         ];
@@ -47,7 +48,7 @@ class CurrencyLog extends CurrencyLogModel
      */
     public function search($params)
     {
-        $query = CurrencyLogModel::find();
+        $query = CurrencyLogModel::find()->alias('cl')->joinWith('currency as c');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -63,14 +64,14 @@ class CurrencyLog extends CurrencyLogModel
         }
 
         $query->andFilterWhere([
-            'ex_rate' => $this->ex_rate,
-            'currency_id' => $this->currency_id,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
+            'cl.ex_rate' => $this->ex_rate,
+            'cl.state_id' => $this->state_id,
+            'cl.type_id' => $this->type_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'cl.id', $this->id])
+            ->andFilterWhere(['like', 'cl.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'c.name', $this->currency_id]);
 
         return $dataProvider;
     }

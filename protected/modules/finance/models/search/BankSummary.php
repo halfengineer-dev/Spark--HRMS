@@ -21,7 +21,8 @@ class BankSummary extends BankSummaryModel
     public function rules()
     {
         return [
-            [['id', 'currency_id', 'amount', 'type_id', 'state_id', 'bank_account_id', 'created_by_id'], 'integer'],
+            [['id', 'amount', 'type_id', 'state_id', 'bank_account_id'], 'integer'],
+            [['currency_id', 'created_by_id'], 'string'],
             [['title', 'day', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,9 @@ class BankSummary extends BankSummaryModel
      */
     public function search($params)
     {
-        $query = BankSummaryModel::find();
+        $query = BankSummaryModel::find()->alias('b')
+        ->joinwith('currency as c')
+        ->joinwith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,18 +65,18 @@ class BankSummary extends BankSummaryModel
         }
 
         $query->andFilterWhere([
-            'currency_id' => $this->currency_id,
             'amount' => $this->amount,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
+            'b.type_id' => $this->type_id,
+            'b.state_id' => $this->state_id,
             'bank_account_id' => $this->bank_account_id,
-            'created_by_id' => $this->created_by_id,
         ]);
 
         $query->andFilterWhere(['like', 'id', $this->id])
             ->andFilterWhere(['like', 'title', $this->title])
             ->andFilterWhere(['like', 'day', $this->day])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+            ->andFilterWhere(['like', 'created_on', $this->created_on])
+            ->andFilterWhere(['like', 'c.name', $this->currency_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

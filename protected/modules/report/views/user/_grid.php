@@ -12,12 +12,12 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'user-pjax-grid']); ?>
+<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'user-pjax-grid-'.$tab]); ?>
 
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete"])?>
     <?php
 
     echo TGridView::widget([
+        'id' => 'user-pjax-grid-'.$tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
         'tableOptions' => [
@@ -88,43 +88,5 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script>
 
-$('#bulk-delete').click(function(e){
-	
-	e.preventDefault();
-	 var keys = $('#w0').yiiGridView('getSelectedRows');
-	 //console.log('keys '+keys);
-
-	 if ( keys != '' ){
-
-		 alert("Do you really want to delete these items?");
-		
-		 var url = '<?php echo Url::toRoute(['user/mass','action'=>'delete']);?>';
-			
-
-	     $.ajax({
-			url  : url,
-			type : "POST",
-			data : {"ids" : keys},
-			success : function( response ){
-				if ( response.status == "OK" ){
-					 $("#error_flash").show();
-					 
-					 $.pjax.reload({container: '#p0'});
-				}else{ 
-					 $("#error_flash").hide();
-				}
-			}
-	     });
-
-		 
-	 }else{
-		
-		alert('Please select items to delete');
-	 }
-	 
-});
-
-</script>
 

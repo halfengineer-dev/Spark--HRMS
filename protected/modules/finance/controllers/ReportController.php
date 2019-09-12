@@ -48,15 +48,19 @@ class ReportController extends TController
     /**
      * Lists all Expenses Summary.
      */
-    public function actionIndex($duration = "yearly")
+    public function actionIndex($duration = "yearly",$company_id= null)
     {
         $model = new Expense();
         $searchModel = new ExpenseSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $types = Expense::getTypeOptions();
-
-        $request = Yii::$app->request;
-        $year = $request->get('year');
+        $get = Yii::$app->request->get();
+        if(!empty($get)){
+            $company_id= isset($get['company_id'])?$get['company_id']:null;
+            $year = isset($get['year'])?$get['year']:null;
+        }
+        
+      
 
         if ($duration != "yearly") {
             $year = isset($year) ? $year . '-01' : date('Y-m-d');
@@ -67,13 +71,15 @@ class ReportController extends TController
             $title = date('Y', strtotime($year));
             $searchAttribute = date('Y', strtotime($year));
         }
-
+        $dataProvider->query->andFilterWhere([
+            'YEAR(`day`)' => $year
+        ]);
         $data = [];
         $record = [];
         if (! empty($types)) {
             foreach ($types as $type => $value) {
                 $data['name'] = $value;
-                $data['y'] = Expense::getTotalExpense($type, $searchAttribute);
+                $data['y'] = Expense::getTotalExpense($type, $searchAttribute,$company_id);
                 $data['selected'] = true;
                 $record[] = $data;
             }
@@ -85,7 +91,8 @@ class ReportController extends TController
             'data' => $record,
             'duration' => $duration,
             'title' => $title,
-            'model' => $model
+            'model' => $model,
+            'company_id' => $company_id
         ]);
     }
 }

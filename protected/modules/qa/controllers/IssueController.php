@@ -389,7 +389,7 @@ class IssueController extends TController
                             'title' => Yii::t('app', 'Convert to task'),
                             'url' => [
                                 '/pms/task/add',
-                                'id' => $model->testRequest->project->id
+                                'id' => isset($model->testRequest->project)? $model->testRequest->project->id: ""
                             ]
                             // 'visible' => User::isAdmin ()
                         ];

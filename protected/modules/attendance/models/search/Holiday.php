@@ -102,10 +102,10 @@ class Holiday extends HolidayModel
             $this->created_by_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'day', $this->day])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'is_working', $this->is_working]);
+        $query->andFilterWhere(['like', 'h.id', $this->id])
+            ->andFilterWhere(['like', 'h.day', $this->day])
+            ->andFilterWhere(['like', 'h.title', $this->title])
+            ->andFilterWhere(['like', 'h.is_working', $this->is_working]);
 
         return $dataProvider;
     }

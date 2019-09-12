@@ -181,8 +181,6 @@ class TypeController extends TController
         $model->loadDefaultValues();
         $model->state_id = Type::STATE_ACTIVE;
 
-        $model->id = $old->id;
-
         $model->title = $old->title;
 
         $post = \yii::$app->request->post();
@@ -243,6 +241,18 @@ class TypeController extends TController
         ]);
     }
 
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
+        $status = Type::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+    
     /**
      * Finds the Type model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

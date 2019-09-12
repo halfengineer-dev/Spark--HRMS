@@ -10,11 +10,11 @@ use yii\helpers\Html;
  */
 
 ?>
-<?php Pjax::begin(['id'=>'task-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'task-pjax-grid-'.$tab]); ?>
     <?php
 
     echo TGridView::widget([
-        'id' => 'task-grid-view',
+        'id' => 'task-grid-view-'.$tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
         'tableOptions' => [

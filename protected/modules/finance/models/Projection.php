@@ -496,7 +496,7 @@ class Projection extends \app\components\TActiveRecord
             return true;
         }
     }
-    public static function getProjectionAmount($date, $attribute ){
+    public static function getProjectionAmount($date, $attribute){
         $amount = 0;
         $model =  self::find()->where([
             'like',

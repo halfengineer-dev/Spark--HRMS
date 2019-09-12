@@ -8,7 +8,7 @@ use app\models\UserStatus;
 
 /* $this->title = Yii::t('app', 'Index'); */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Tasks'),
+    'label' => Yii::t('app', 'User'),
     'url' => [
         'index'
     ]
@@ -18,33 +18,27 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ?>
 <div class="wrapper">
 	<div class=" panel ">
-
+	<header class="panel-heading head-border"> <?php echo Yii::t('app','Detailed Report');?> </header>
 		<div class="panel-body">
-		<?=  \app\components\PageHeader::widget(['title'=>'Detailed Report']); ?>			
-		
-		</div>
-	</div>
-
-	<div class="panel panel-margin">
-		<div class="panel-body">
-
-			<div class="content-section clearfix">
-    <?php
+			    <?php
     echo Tabs::widget([
         'items' => [
+            [
+                'label' => 'Users Status Sent',
+                'content' => $this->render('_user-status', [
+                    'dataProvider' => $dataProvider,
+                    'tab' => 2,
+                ])
+            ],
             [
                 'label' => 'Users Status Not Sent',
                 'content' => $this->render('_status-notsent', [
                     'dataProvider' => UserStatus::getNotSent($date),
+                    'tab' => 1,
                 ])
             ],
-            [
-                'label' => 'Users Status Sent',
-                'content' => $this->render('_user-status', [
-                    'dataProvider' => $dataProvider
-                ])
-            ]
-            
+          
+                 
         ],
         'options' => [
             'tag' => 'div'
@@ -59,8 +53,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
             'collapsible' => false
         ]
     ]);
-    ?>
-</div>
+    ?>			
 		</div>
 	</div>
 </div>

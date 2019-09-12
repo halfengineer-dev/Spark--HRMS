@@ -435,7 +435,7 @@ class Permission extends \app\components\TActiveRecord
         }
         // TODO : start here
 
-        return parent::beforeSave($insert);
+        return true;
     }
     public function getSubject()
     {

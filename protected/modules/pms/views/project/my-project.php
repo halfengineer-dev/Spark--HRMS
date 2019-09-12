@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<div class="panel panel-margin">
 			<div class="panel-body">
 				<div class="content-section clearfix">
-					<header class="panel-heading head-border"> </header>
+					<header class="panel-heading head-border"> <?php echo Yii::t('app','Projects'); ?></header>
 		<?php Pjax::begin(['id'=>'project-pjax-grid']); ?>
     <?php
 

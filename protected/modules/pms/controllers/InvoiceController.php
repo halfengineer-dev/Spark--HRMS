@@ -257,8 +257,6 @@ class InvoiceController extends TController
         $model->client_id = $old->client_id;
         
         $model->company_id = $old->company_id;
-        // $model->created_on = $old->created_on;
-        // $model->created_by_id = $old->created_by_id;
         
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

@@ -64,11 +64,16 @@ class MigrateDataController extends TMigrateDataController
 
         $this->actionDesignation();
         $this->actionUsers();
+        $this->actionAwardType();
+        $this->actionWarnings();
+        $this->actionUserRelieve();
         $this->actionDepartment();
         $this->actionCompany();
         $this->actionClients();
-        $this->actionProfiles();
+        $this->actionProfiles(); 
         $this->actionProjects();
+        $this->actionReleaseSheetItems();
+        $this->actionProjectAgreements();
         $this->actionTrainings();
         $this->actionPolls();
         $this->actionSkills();
@@ -85,11 +90,6 @@ class MigrateDataController extends TMigrateDataController
         $this->actionLeaveRequest();
         // $this->actionAnnoucements();
         $this->actionUserStatus();
-        $this->actionWarnings();
-        $this->actionAwardType();
-        $this->actionUserRelieve();
-        $this->actionReleaseSheetItems();
-        $this->actionProjectAgreements();
         $this->actionQaDevices();
         $this->actionTemplate();
         $this->actionEmployeeDocuments(); 
@@ -498,14 +498,16 @@ class MigrateDataController extends TMigrateDataController
             $client->phone = isset($detail['contact_phone']) ? $detail['contact_phone'] : "none";
             $client->created_on = $detail['create_time'];
             $client->created_by_id = $detail['create_user_id'];
-            if(isset($client->created_on) && $client->created_on == "0000-00-00 00:00:00")
-            {
-                $client->created_on = null;
-            }
+
+
             $client->state_id = ($detail['state_id'] == 0)? Client::STATE_ACTIVE:Client::STATE_INACTIVE;
             $user = User::findOne($client->created_by_id);
             if ($user == null) {
                 $client->created_by_id = 3;
+            }
+            if(isset($client->created_on) && $client->created_on == "0000-00-00 00:00:00")
+            {
+                $client->created_on = date('Y-m-d H:i:s');
             }
             try {
 
@@ -799,8 +801,8 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAttendance()
     {
-        $year = "2019";
-        $url = SERVER_URL . "/api/project/attendance/".$year;
+        $year = "2019-01-01";
+        $url = SERVER_URL . "/api/project/attendance/year/".$year;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -827,7 +829,7 @@ class MigrateDataController extends TMigrateDataController
             $attendance->setAttributes($detail);
             $attendance->id = $detail['id'];
             $attendance->created_on = $detail['create_time'];
-            $attendance->created_by_id = $detail['create_user_id'];
+            $attendance->created_by_id = isset($detail['create_user_id'])?$detail['create_user_id']:"";
             $attendance->total_working_hours = isset($detail['total_working_hours']) ? $detail['total_working_hours'] : "00:00:00";
             $user = User::findOne($attendance->created_by_id);
             if ($user == null) {
@@ -860,8 +862,8 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAttendanceEvent()
     {
-        $year = "2019";
-        $url = SERVER_URL . "/api/project/attendance-event/year".$year;
+        $year = "2019-01-01";
+        $url = SERVER_URL . "/api/project/attendance-event/year/".$year;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1153,11 +1155,11 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['feeds'])) {
                     $this->saveFeeds($detail['feeds'], $document);
                 }
-            } catch (Exception $e) {
+          } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
-            }
+            } 
         }
     }
 
@@ -1620,6 +1622,14 @@ class MigrateDataController extends TMigrateDataController
             $userCreated = User::findOne($relieve->created_by_id);
             if ($userCreated == null) {
                 $relieve->created_by_id = 3;
+            }
+            if(isset($relieve->settlement_date) && $relieve->settlement_date == "0000-00-00")
+            {
+                $relieve->settlement_date = date('Y-m-d');
+            }
+            if(empty($relieve->conclusion))
+            {
+                $relieve->conclusion = $relieve->reason;
             }
             try {
                 if (! $relieve->save()) {

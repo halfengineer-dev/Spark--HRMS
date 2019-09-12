@@ -69,6 +69,11 @@ use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use app\modules\favorite\models\Item;
+use app\modules\pms\models\ProjectStatus;
+use app\modules\review\models\Feedback;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\pms\models\ClientFeedback;
+use app\modules\wiki\models\Document;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -290,7 +295,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Task::className(), [
             'assign_to_id' => 'id'
-        ]);
+        ])->orderBy(['id' => SORT_DESC]);
     }
 
     public function getProjectsManaged()
@@ -375,9 +380,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         LoginHistory::deleteRelatedAll([
             'user_id' => $this->id
         ]);
-        Department::deleteRelatedAll([
+         Department::deleteRelatedAll([
             'created_by_id' => $this->id
-        ]);
+        ]); 
 
         \app\modules\wiki\Module::beforeDelete($this->id);
         \app\modules\comment\Module::beforeDelete($this->id);
@@ -1738,11 +1743,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $result;
     }
 
-    public static function userReport($state = null, $dateAttribute = 'created_on', $year = null)
+    public static function userReport($state = null, $dateAttribute = 'created_on', $year = null,$company_id=null)
     {
         $request = Yii::$app->request->get();
-        $query = self::find();
-
+        $query = self::find()->alias('u');
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -1753,22 +1758,27 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
         if ($state !== null) {
             $query->andWhere([
-                'state_id' => $state
+                'u.state_id' => $state
             ]);
         }
-
+        
         if ($year !== null) {
             $query->andWhere([
-                'Year(' . $dateAttribute . ')' => $year
+                'Year(u.'. $dateAttribute . ')' => $year
             ]);
         }
         if (! empty($request)) {
-            if ($request['duration'] == 'monthly') {
+            if (isset($request['duration']) && $request['duration'] == 'monthly') {
                 $date = new \DateTime($year);
                 $query->andWhere([
-                    'DATE_FORMAT(' . $dateAttribute . ',"%Y-%m")' => $date->format('Y-m')
+                    'DATE_FORMAT(u.' . $dateAttribute . ',"%Y-%m")' => $date->format('Y-m')
                 ]);
             }
+        }
+        if($company_id !=null){
+            $query->joinWith('profile as p')->andWhere([
+                'p.company_id' => $company_id
+            ]);
         }
         return $dataProvider;
     }
@@ -1958,5 +1968,173 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
            
         }
         return isset($user) ? (int) $user->count() : 0;
+    }
+    
+    public function getUserProjects()
+    {
+        $query = Project::find()->where([
+            'in',
+            'id',
+            Team::myProjects()
+        ])->orderBy("id desc");
+       return $query;
+    }
+    
+    public function getUserStatus()
+    {
+        $query = UserStatus::find()->where([
+            'created_by_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    }
+    
+    public function getProjectStatus()
+    {
+        $query = ProjectStatus::find()->where([
+            'created_by_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    }
+    
+    public function getUserFeedback()
+    {
+        $query = Feedback::find()->where([
+            'created_by_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    }
+    
+    public function getAttendanceRecord()
+    {
+        $query = Record::find()->where([
+            'user_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    } 
+    
+    public function getUserLeaves()
+    {
+        $query = LeaveRequest::find()->where([
+            'created_by_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    } 
+    
+    public function getProjectFeedback()
+    {
+        $query = ClientFeedback::find()->where([
+            'created_by_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    } 
+    
+    public function getUserTicket()
+    {
+        $query = Ticket::find()->where([
+            'assign_to_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    } 
+    
+    public function getUserDocument()
+    {
+        $query = Document::find()->where([
+            'created_by_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    } 
+    
+    public function getUserFile()
+    {
+        $query = File::find()->where([
+            'created_by_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    } 
+    
+    public function getLoginHistory()
+    {
+        $query = LoginHistory::find()->where([
+            'user_id' => \Yii::$app->user->id
+        ])->orderBy("id desc");
+        return $query;
+    } 
+    
+    public function getHourlyRate()
+    {
+        $rate = 0;
+        $salary = $this->lastSalary();
+        
+        if ($salary != null) {
+            
+            $no_of_days = 20;
+            
+            $per_day_amount = $salary->ctc / $no_of_days;
+            $hours_worked_per_day = 8.0;
+            $per_hour_amount = $per_day_amount / $hours_worked_per_day;
+            
+            $rate = round($per_hour_amount, 2);
+        }
+        return $rate;
+    }
+    
+    public function getTotalWorkingHours()
+    {
+        $results =  UserStatus::find()->select('SUM(final_time) as totalTime')->where([
+            'created_by_id' => $this->id
+        ]);
+ 
+        if (!empty($results)){
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        }else{
+            return 0;
+        }      
+    }
+    
+    public function getAttendanceBadge()
+    {
+        $attendance = Record::find()->where([
+            'user_id' => $this->id
+        ])->andWhere([
+            'DATE(`day`)' => date('Y-m-d')
+        ])->one();
+        
+        if ($attendance != null) {
+            return $attendance->getStateBadge();
+        }
+        return null;
+    }
+    
+    public function getCurrentlyStatus()
+    {
+        $date = date('Y-m-d');
+        
+        $event = Event::find()->where([
+            'created_by_id' => $this->id,
+            'date' => $date
+        ])->one();
+        
+        $status = "Unknown";
+        $class = "default";
+        
+        if(!empty($event)){
+            $type = $event->type_id;
+            
+            if ($type == Event::TYPE_IN) {
+                $status = "In";
+                $class = "success";
+            }
+            
+            if ($type == Event::TYPE_OUT) {
+                $status = "Out";
+                $class = "danger";
+            }
+        }
+        
+        return "<span class='label label-" . $class . "'>" . $status . "</span>";
     }
 }

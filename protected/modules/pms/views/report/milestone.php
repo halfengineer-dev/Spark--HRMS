@@ -1,7 +1,9 @@
 <?php
 use app\components\TActiveForm;
 use app\components\TGridView;
+use app\modules\company\models\Company;
 use miloschuman\highcharts\Highcharts;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
@@ -24,57 +26,66 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Milestone Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app','Milestone Report').' : '. current( $dates ).' to '. end( $dates );?>
-</h3>
-
-			</div>
-
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
-				<div class="content-section clearfix">
-					<div class="row">
-									 <?php
+				<div class="row">
+							 <?php
         $form = TActiveForm::begin([
             'id' => 'milestone-form',
             'method' => "GET"
         ]);
-
         ?>
-						<div class="col-md-4">
+					<div class="col-sm-3">
+						<label>Company&nbsp;&nbsp;</label>
+            <?php
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                'class' => 'form-control'
+            ]);
+            ?>
+        </div>
+					<div class="col-sm-3">
+						<div class="">
 
-<?php
+							<label>Month&nbsp;&nbsp;</label> <br>
+            <?php
 
-echo DatePicker::widget([
-    'name' => 'date',
-    'value' => $date,
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'maxDate' => date('Y-m-d'),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-]);
-?>
-</div>
+            echo DatePicker::widget([
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
+                'dateFormat' => 'yyyy-MM',
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m"),
+                    'minViewMode' => 'months'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
 
-						<div class="col-md-3">
-        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success' ]) ?>
-    </div>
-    					<div class="col-md-3 well pull-right extended-summary">
+            
+        </div>
+
+					</div>
+					<div class="col-sm-2">
+                     <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
+                      
+                    </div>
+<?php TActiveForm::end(); ?>
+         <div class="col-sm-4">
+						<div class="well extended-summary pull-right">
 <?php if (isset ( $company_id )){ ?>
 	Total Milestone Amount : <?php echo $model->getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
 	<?php } else {?>
 	Total Milestone Amount : <?php echo  $model->getNewMilestones($dates); ?> (USD) <br>
 	<?php } ?>
-	</div>
- <?php TActiveForm::end(); ?>
-</div>
+    </div>
+					</div>
+				</div>
 <?php
 
 echo Highcharts::widget([
@@ -113,19 +124,18 @@ echo Highcharts::widget([
 ?>
 
 					<ul class="nav nav-tabs">
-						<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['milestone', 'duration' => 'weekly'])?>">Weekly</a></li>
-						<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['milestone', 'duration' => 'monthly'])?>">Monthly</a></li>
+					<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['milestone', 'duration' => 'weekly','id'=> $company_id])?>">Weekly</a></li>
+					<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['milestone', 'duration' => 'monthly','id'=> $company_id])?>">Monthly</a></li>
 
-					</ul>
+				</ul>
     <?php Pjax::begin(['id'=>'milestone-pjax-grid']); ?>
     <?php
 
     echo TGridView::widget([
         'id' => 'milestone-grid-view',
         'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
@@ -148,7 +158,6 @@ echo Highcharts::widget([
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
@@ -172,11 +181,8 @@ echo Highcharts::widget([
     ]);
     ?>
 <?php Pjax::end(); ?>
-</div>
 
-	
 			</div>
+
 		</div>
 	</div>
-
-</div>

@@ -2,6 +2,10 @@
 use miloschuman\highcharts\Highcharts;
 use yii\jui\Tabs;
 use app\modules\pms\models\Project;
+use app\components\TActiveForm;
+use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -20,18 +24,32 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Projects');
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-
+			<header class="panel-heading head-border"> <?php echo Yii::t('app','Projects');?> </header>
 			<div class="task-index panel-body">
-				<h3>
-<?php echo Yii::t('app','Projects');?>
-</h3>
 
-			</div>
+		<div class=" row mb-20">
+							 <?php
+        $form = TActiveForm::begin([      
+            'method' => "GET"
+        ]);
+        ?>
+     	
+			<div class="col-sm-6">
+					<label>Company</label>
+            <?php
 
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
-
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+		
+<?php TActiveForm::end(); ?>
+        
+</div>
 <?php
 
 echo Highcharts::widget([
@@ -81,14 +99,16 @@ echo Tabs::widget([
         [
             'label' => 'New Projects Created',
             'content' => $this->render('_grid', [
-                'dataProvider' => Project::projectData(true),
+                'tab' => 1,
+                'dataProvider' => Project::projectData($company_id,true),
                 'searchModel' => $searchModel
             ])
         ],
         [
             'label' => 'Projects Running Late',
             'content' => $this->render('_grid', [
-                'dataProvider' =>Project::projectData(false,true),
+                'tab' => 2,
+                'dataProvider' =>Project::projectData($company_id,false,true),
                 'searchModel' => $searchModel
             ])
         ],
@@ -96,7 +116,8 @@ echo Tabs::widget([
             'label' => 'Projects Running On Time',
             
             'content' => $this->render('_grid', [
-                'dataProvider' => Project::projectData(false,false,true),
+                'tab' => 3,
+                'dataProvider' => Project::projectData($company_id,false,false,true),
                 'searchModel' => $searchModel
             ])
         ],
@@ -104,7 +125,8 @@ echo Tabs::widget([
             'label' => 'Projects Failed',
             
             'content' => $this->render('_grid', [
-                'dataProvider' => Project::projectData(false,false,false,true),
+                'tab' => 4,
+                'dataProvider' => Project::projectData($company_id,false,false,false,true),
                 'searchModel' => $searchModel
             ])
         ]
@@ -123,8 +145,9 @@ echo Tabs::widget([
     ]
 ]);
 ?>
-	
+
 			</div>
+
 		</div>
 	</div>
 
