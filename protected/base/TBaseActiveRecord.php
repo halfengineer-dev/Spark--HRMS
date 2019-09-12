@@ -106,13 +106,24 @@ class TBaseActiveRecord extends ActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        if (! $insert && ($this->oldAttributes['state_id'] != $this->state_id)) {
+            $this->beforeStateChange($this->oldAttributes['state_id'], $this->state_id);
+        }
         return WorkflowType::beforeModelSave($this, $insert);
     }
-
+    public function beforeStateChange($old_state_id, $state_id)
+    {
+        self::log ( "beforeStateChange from :$$old_state_id  to :$state_id");
+    }
+    public function afterStateChange($old_state_id, $state_id)
+    {
+        self::log ( "afterStateChange from :$$old_state_id  to :$state_id");
+    }
     public function afterSave($insert, $changedAttributes)
     {
-       // $this->processFeed($insert, $changedAttributes);
+        if (! $insert && ($this->oldAttributes['state_id'] != $this->state_id)) {
+            $this->beforeStateChange($this->oldAttributes['state_id'], $this->state_id);
+        }
         WorkflowType::afterModelSave($this, $insert, $changedAttributes);
         return parent::afterSave($insert, $changedAttributes);
     }

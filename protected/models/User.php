@@ -1718,23 +1718,23 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function lastSalary()
     {
-       $result = null; 
-       $profile= Profile::findOne([
-           'resume_id' => $this->id,
-           'state_id' => Profile::STATE_ACTIVE
-       ]);
-       if(! empty($profile)){
-           $salary = Package::find()->where([
-               'employee_id' => $this->id
-           ])
-           ->orderBy([
-               'id' => SORT_DESC
-           ])
-           ->one();
-           if ($salary != null) {
-               $result = $salary;
-           }
-       }
+        $result = null;
+        $profile = Profile::findOne([
+            'resume_id' => $this->id,
+            'state_id' => Profile::STATE_ACTIVE
+        ]);
+        if (! empty($profile)) {
+            $salary = Package::find()->where([
+                'employee_id' => $this->id
+            ])
+                ->orderBy([
+                'id' => SORT_DESC
+            ])
+                ->one();
+            if ($salary != null) {
+                $result = $salary;
+            }
+        }
         return $result;
     }
 
@@ -1858,13 +1858,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return $count;
     }
-    
-    public static function getWeeklyUserSummary($start_date, $end_date,$rank_id = null)
+
+    public static function getWeeklyUserSummary($start_date, $end_date, $rank_id = null)
     {
         $count = 0;
-        if($start_date == null || $end_date == null){
+        if ($start_date == null || $end_date == null) {
             $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
         $user = self::find()->where([
             '>=',
@@ -1875,12 +1875,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'DATE(`created_on`)',
             $end_date
         ]);
-        
+
         if ($rank_id != null) {
             $role_id = UserRole::findOne([
                 'rank_id' => $rank_id
             ]);
-            if (!empty($role_id)) {
+            if (! empty($role_id)) {
                 $user->andWhere([
                     'role_id' => $role_id->id
                 ]);
@@ -1889,16 +1889,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return $count;
         }
         $count = $user->count();
-        
+
         return $count;
     }
-    
-    
+
     public static function getWeeklyRemoved($start_date, $end_date)
     {
-        if($start_date == null || $end_date == null){
+        if ($start_date == null || $end_date == null) {
             $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
         $user = Profile::find()->where([
             '>=',
@@ -1911,11 +1910,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
         return isset($user) ? (int) $user->count() : 0;
     }
-      
-    public static function getUserReport($month,$rank_id=null,$company_id = null)
+
+    public static function getUserReport($month, $rank_id = null, $company_id = null)
     {
-        $count= 0;
-        $user= User:: findActive()->andWhere([
+        $count = 0;
+        $user = User::findActive()->andWhere([
             'like',
             'created_on',
             $month
@@ -1923,13 +1922,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($company_id != null) {
             $user->joinWith('profile');
             $user->andWhere([
-                'profile.company_id' => $company_id]);
+                'profile.company_id' => $company_id
+            ]);
         }
         if ($rank_id != null) {
             $role_id = UserRole::findOne([
                 'rank_id' => $rank_id
             ]);
-            if(!empty($role_id)){
+            if (! empty($role_id)) {
                 $user->andWhere([
                     'role_id' => $role_id->id
                 ]);
@@ -1937,26 +1937,58 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $count = $user->count();
             return $count;
         }
-      
+
         $count = $user->count();
-        
-        
+
         return $count;
     }
-    
+
     public static function getRemovedUserSummary($date, $company_id = null)
-    {   
+    {
         $user = Profile::findActive()->andWhere([
             'like',
             'exit_date',
             $date
         ]);
-        
+
         if ($company_id != null) {
             $user->andWhere([
-                'company_id' => $company_id]);
-           
+                'company_id' => $company_id
+            ]);
         }
         return isset($user) ? (int) $user->count() : 0;
+    }
+
+    public function beforeStateChange($old_state_id, $state_id)
+    {
+        self::log("beforeStateChange from :$$old_state_id  to :$state_id");
+    }
+
+    public function afterStateChange($old_state_id, $state_id)
+    {
+        if (defined('ENABLE_LDAP')) {
+            $username = $this->email;
+            if (strstr($this->email, '@')) {
+                $username = substr($this->username, 0, strpos($this->username, '@'));
+            }
+            $user = Yii::$app->ldap->search()
+                ->users()
+                ->find("$username");
+            if ($user->exists) {
+                $ac = $user->getUserAccountControlObject();
+
+                // Mark the account as enabled (normal).
+                if ($state_id != User::STATE_ACTIVE) {
+                    $ac->accountIsLocked();
+                } else {
+                    $ac->accountIsNormal();
+                }
+
+                // Set the account control on the user and save it.
+                $user->setUserAccountControl($ac);
+            }
+        }
+
+        parent::afterStateChange($old_state_id, $state_id);
     }
 }
