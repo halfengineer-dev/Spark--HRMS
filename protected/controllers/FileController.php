@@ -152,10 +152,11 @@ class FileController extends TController
 
     public function actionFiles($file)
     {
+        
         if (strstr($file, '..')) {
             throw new NotFoundHttpException(\Yii::t('app', "File not found"));
         }
-        $image_path = UPLOAD_PATH . $file;
+        $image_path = UPLOAD_PATH . basename($file);
         if (! file_exists($image_path)) {
             throw new NotFoundHttpException(\Yii::t('app', "File not found" . $image_path));
         }
