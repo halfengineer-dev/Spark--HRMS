@@ -5,89 +5,94 @@
  */
 namespace app\modules\finance\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\finance\models\CurrencyLog;
 use app\modules\finance\models\search\CurrencyLog as CurrencyLogSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
-use app\models\User;
+use Yii;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
+
 /**
  * CurrencyLogController implements the CRUD actions for CurrencyLog model.
  */
 class CurrencyLogController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										        'mass'
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												'clone',
-												'ajax',
-										],
-										'allow' => true,
-								    'matchCallback' => function () {
-								    return User::isManager();
-								    }
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            'clone',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'Marketing',
+                            'Directors'
+                        ]
+                    ],
+                    [
+                        'actions' => [
 
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all CurrencyLog models.
+     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new CurrencyLogSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single CurrencyLog model.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -95,13 +100,15 @@ class CurrencyLogController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new CurrencyLog model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
     public function actionAdd(/* $id*/)
@@ -109,38 +116,40 @@ class CurrencyLogController extends TController
         $model = new CurrencyLog();
         $model->loadDefaultValues();
         $model->state_id = CurrencyLog::STATE_ACTIVE;
-        
-       /* if (is_numeric($id)) {
-            $post = Post::findOne($id);
-            if ($post == null)
-            {
-              throw new NotFoundHttpException('The requested post does not exist.');
-            }
-            $model->id = $id;
-                
-        }*/
-        
+
+        /*
+         * if (is_numeric($id)) {
+         * $post = Post::findOne($id);
+         * if ($post == null)
+         * {
+         * throw new NotFoundHttpException('The requested post does not exist.');
+         * }
+         * $model->id = $id;
+         *
+         * }
+         */
+
         $model->checkRelatedData([
-       	'currency_id' => Currency::class,
+            'currency_id' => Currency::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Updates an existing CurrencyLog model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -148,59 +157,59 @@ class CurrencyLogController extends TController
     {
         $model = $this->findModel($id);
 
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-    
+
     /**
      * Clone an existing CurrencyLog model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new CurrencyLog();
         $model->loadDefaultValues();
-				
-		  $model->ex_rate  = $old->ex_rate;
-				
-		  $model->currency_id  = $old->currency_id;
-		  $model->state_id  = $old->state_id;
-				
-		  $model->type_id  = $old->type_id;
-				
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+
+        $model->ex_rate = $old->ex_rate;
+
+        $model->currency_id = $old->currency_id;
+        $model->state_id = $old->state_id;
+
+        $model->type_id = $old->type_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-    
+
     /**
      * Deletes an existing CurrencyLog model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -208,18 +217,21 @@ class CurrencyLogController extends TController
     {
         $model = $this->findModel($id);
 
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
+
     /**
      * Truncate an existing CurrencyLog model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -249,10 +261,11 @@ class CurrencyLogController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the CurrencyLog model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return CurrencyLog the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -261,18 +274,19 @@ class CurrencyLogController extends TController
     {
         if (($model = CurrencyLog::findOne($id)) !== null) {
 
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -328,7 +342,7 @@ class CurrencyLogController extends TController
                     ];
                 }
                 break;
- 
+
             default:
             case 'view':
                 {
@@ -344,10 +358,10 @@ class CurrencyLogController extends TController
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone'),
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')

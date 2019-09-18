@@ -28,13 +28,19 @@ class ClearController extends Controller
         $this->actionRuntime();
         $this->actionAsset();
     }
+
     /**
      * Add default data
      */
     public function actionDefault()
     {
+        $this->actionRuntime();
+        $this->actionAsset();
+        $this->actionUploads();
+        $this->actionDb(1);
         TDefaultData::data();
     }
+
     public static function actionRuntime($delete = false)
     {
         $dir = Yii::getAlias('@runtime');
@@ -43,9 +49,9 @@ class ClearController extends Controller
                 FileHelper::removeDirectory($dir);
                 return;
             }
-            
+
             $objects = scandir($dir);
-            
+
             $objects = FileHelper::findFiles($dir);
             foreach ($objects as $object) {
                 if (! unlink($object)) {
@@ -53,49 +59,59 @@ class ClearController extends Controller
                 }
             }
             reset($objects);
-            
+
             self::log('Runtime cleaned');
         }
     }
 
     public function actionAsset()
     {
-        $assetsDirs = glob(DB_CONFIG_PATH . '/../../assets/*', GLOB_ONLYDIR);
-        foreach ($assetsDirs as $dir) {
-            
-            FileHelper::removeDirectory($dir);
+        $assetsDirs = DB_CONFIG_PATH . '/../../assets/';
+        if (is_dir($assetsDirs)) {
+
+            FileHelper::removeDirectory($assetsDirs);
         }
         self::log('Assets cleaned');
+    }
+
+    public function actionUploads()
+    {
+        $uploadDirs = UPLOAD_PATH;
+        if (is_dir($uploadDirs)) {
+
+            FileHelper::removeDirectory($uploadDirs);
+        }
+        self::log('Uploads cleaned');
     }
 
     public function actionDb($dontSkip = 0)
     {
         if (YII_ENV == 'prod')
             return;
-            
-            VarDumper::dump(\Yii::$app->db->schema->tableNames);
-            $skip_tables = [
-                'tbl_user_role',
-                'tbl_user',
-            ];
-            \Yii::$app->db->createCommand()
+
+        VarDumper::dump(\Yii::$app->db->schema->tableNames);
+        $skip_tables = [
+            'tbl_user_role',
+            'tbl_user'
+        ];
+        \Yii::$app->db->createCommand()
             ->checkIntegrity(false)
             ->execute();
-            
-            foreach (\Yii::$app->db->schema->tableNames as $table) {
-                if (!$dontSkip  && in_array($table, $skip_tables)) {
-                    continue;
-                }
-                self::log("Cleaning " . $table);
-                \Yii::$app->db->createCommand()
+
+        foreach (\Yii::$app->db->schema->tableNames as $table) {
+            if (! $dontSkip && in_array($table, $skip_tables)) {
+                continue;
+            }
+            self::log("Cleaning " . $table);
+            \Yii::$app->db->createCommand()
                 ->truncateTable($table)
                 ->execute();
-            }
-            \Yii::$app->db->createCommand()
+        }
+        \Yii::$app->db->createCommand()
             ->checkIntegrity(true)
             ->execute();
-            
-            FileHelper::removeDirectory(UPLOAD_PATH);
+
+        FileHelper::removeDirectory(UPLOAD_PATH);
     }
 
     public function actionEmailQueue()
@@ -109,7 +125,7 @@ class ClearController extends Controller
             date('Y-m-d H:i:s', strtotime("-1 year"))
         ])
             ->orderBy('id asc');
-        
+
         EmailQueue::log("Cleaning up emails : " . $query->count());
         foreach ($query->each() as $email) {
             EmailQueue::log("Deleting  email :" . $email->id . ' - ' . $email);
@@ -129,15 +145,15 @@ class ClearController extends Controller
             'id',
             $id
         ])->orderBy('id asc');
-        
+
         if ($limit > 0) {
             $query->limit($limit);
         }
         File::log("Cleaning up files : " . $query->count());
         foreach ($query->each() as $file) {
-            
+
             try {
-                
+
                 $file->rename();
             } catch (Exception $e) {
                 echo $e->getMessage();

@@ -1,18 +1,24 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\inventory\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\inventory\models\Type;
 use app\modules\inventory\models\search\Type as TypeSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -52,9 +58,10 @@ class TypeController extends TController
                             'ajax',
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
+                        'groups' => [
+                            'HR',
+                            'Director'
+                        ]
                     ],
                     [
                         'actions' => [

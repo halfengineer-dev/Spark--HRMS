@@ -12,12 +12,11 @@
 namespace app\modules\finance\controllers;
 
 use app\components\TController;
+use app\components\filters\AccessControl;
 use app\models\User;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\search\Expense as ExpenseSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 
 class ReportController extends TController
 {

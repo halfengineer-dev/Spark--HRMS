@@ -182,6 +182,7 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(\Yii::t('app', 'Reports'), '#', 'key ', User::isAdmin(), [
                 self::addMenu(\Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Inhouse Summary'), '//pms/report/'.Client:: INHOUSE, 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
@@ -200,12 +201,6 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'lock', User::isAdmin())
             ]);
         }
-
-        $nav_left['InhouseReport'] = self::addMenu(Yii::t('app', 'Inhouse Report'), '#', 'user', User::isAdmin(), [
-            self::addMenu(\Yii::t('app', 'Project Summary'), '//pms/report/'.Client::
-                INHOUSE, 'lock', User::isAdmin()),
-            
-        ]);
   
         if (yii::$app->hasModule('hris')) {
             $nav_left['hris'] = self::addMenu(\Yii::t('app', 'HRIS'), '#', 'key ', User::isAdmin(), [

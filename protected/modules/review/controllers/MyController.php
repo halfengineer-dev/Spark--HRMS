@@ -1,7 +1,13 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\review\controllers;
 
@@ -10,12 +16,12 @@ use app\modules\review\models\My;
 use app\modules\review\models\search\My as MySearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\modules\review\models\Goal;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * MyController implements the CRUD actions for My model.
@@ -45,20 +51,29 @@ class MyController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'view',
                             'update',
                             'ajax',
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
+                        'ranks' => [
+                            'HR',
+                            'Directors'
+                        ]
                     ],
                     [
                         'actions' => [
-                            
+                            'index'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                    ],
+                    [
+                        'actions' => [                           
                             'view'
                         ],
                         'allow' => true,

@@ -43,7 +43,7 @@ echo $form->errorSummary($model);
 		 <?php //echo $form->field($model, 'question_id')->dropDownList($model->getQuestionOptions(), ['prompt' => '']) ?>
 	 		
 
-<?php if( !$question->closed() ){?>
+<?php if( isset($question) && !$question->closed() ){?>
 	   <div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">

@@ -32,7 +32,7 @@ class DefaultController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isManager();
+                        return User::isAdmin();
                         }
                     ]
                 ]

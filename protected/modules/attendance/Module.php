@@ -5,7 +5,6 @@
  */
 namespace app\modules\attendance;
 
-use app\components\TController;
 use app\components\TModule;
 use app\models\User;
 
@@ -22,13 +21,13 @@ class Module extends TModule
     // public $defaultRoute = 'attendance';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Attendance'), '#', 'key ', User::isAdmin(), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//attendance', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Record'), '//attendance/record', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Machine'), '//attendance/machine', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Leave Request'), '//attendance/leave-request', 'lock', User::isAdmin())
+        return self::addMenu(\Yii::t('app', 'Attendance'), '#', 'key ', Module::isAdmin(), [
+            self::addMenu(\Yii::t('app', 'Home'), '//attendance/record', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Record'), '//attendance/record', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Machine'), '//attendance/machine', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Leave Request'), '//attendance/leave-request', 'lock', User::isAdmin())
         ]);
     }
 

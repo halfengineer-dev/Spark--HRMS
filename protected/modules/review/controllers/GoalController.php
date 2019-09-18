@@ -1,8 +1,15 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
+
 namespace app\modules\review\controllers;
 
 use app\components\TActiveForm;
@@ -13,10 +20,10 @@ use app\modules\attendance\models\Event;
 use app\modules\review\models\Goal;
 use app\modules\review\models\search\Goal as GoalSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * GoalController implements the CRUD actions for Goal model.
@@ -37,13 +44,6 @@ class GoalController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'review',
-                            'pdf',
-                            'preview',
-                            'edit',
-                            'target',
-                            'final-review',
-                            'manage',
                             'mass'
                         ],
                         'allow' => true,
@@ -53,16 +53,34 @@ class GoalController extends TController
                     ],
                     [
                         'actions' => [
+                            'review',
+                            'pdf',
+                            'preview',
+                            'edit',
+                            'final-review',
+                            'manage',
+                            'clone',
                             'index',
                             'add',
                             'update',
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                        ],
+                    [
+                        'actions' => [
+                            'target',
                             'team-review',
-                            'clone'
+                            
                             ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
+                        'ranks' =>[
+                            '>=1000'
+                            
+                        ]
                     ],
                     [
                         'actions' => [
@@ -590,7 +608,8 @@ class GoalController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'manage'
-                        ]
+                        ],
+                        'visible' => User::hasDepartment("HR")
                     ];
                 }
                 break;
@@ -623,8 +642,8 @@ class GoalController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'manage'
-                        ]
-                        // 'visible' => User::isManager(),,
+                        ],
+                        'visible' => User::hasDepartment("HR")
                     ];
                 }
                 break;
@@ -663,7 +682,7 @@ class GoalController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => User::isAdmin()
+                        'visible' =>  User::hasRole("Directors")
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
@@ -673,7 +692,7 @@ class GoalController extends TController
                                 'clone',
                                 'id' => $model->id
                             ],
-                            'visible' => User::isAdmin()
+                            'visible' => User::hasDepartment("HR")
                         );
                         $this->menu['review'] = [
                             'label' => '<span class="glyphicon glyphicon-edit">Review Report</span>',
@@ -682,7 +701,7 @@ class GoalController extends TController
                                 'review',
                                 'id' => $model->id
                             ],
-                            'visible' => User::isAdmin() && in_array($model->state_id, [
+                            'visible' => User::hasRole("Manager") && $model->user_id != Yii::$app->user->identity->id && in_array($model->state_id, [
                                 Goal::STATE_INREVIEW,
                                 Goal::STATE_COMPLETED
                             ])
@@ -695,7 +714,7 @@ class GoalController extends TController
                                 'id' => $model->user_id,
                                 'type' => $model->type_id
                             ],
-                            'visible' => User::isAdmin() && $model->state_id == Goal::STATE_COMPLETED
+                            'visible' =>  User::hasDepartment("HR") && $model->state_id == Goal::STATE_COMPLETED
                         ];
                         $this->menu[] = [
                             'label' => '<span class="glyphicon glyphicon-pencil">Target</span>',
@@ -704,7 +723,7 @@ class GoalController extends TController
                                 'target',
                                 'id' => $model->id
                             ],
-                            'visible' => User::isAdmin() && in_array($model->state_id, [
+                            'visible' =>  User::hasRole("Manager") && in_array($model->state_id, [
                                 Goal::STATE_INACTIVE,
                                 Goal::STATE_DEFINED
                             ])
@@ -716,7 +735,7 @@ class GoalController extends TController
                                 'feedback/add',
                                 'id' => $model->id
                             ],
-                            'visible' => User::isAdmin() && in_array($model->state_id, [
+                            'visible' => $model->user_id != Yii::$app->user->identity->id && in_array($model->state_id, [
                                 Goal::STATE_DEFINED,
                                 Goal::STATE_INREVIEW
                             ])
@@ -729,13 +748,13 @@ class GoalController extends TController
                                 'id' => $model->id
                             ],
 
-                            'visible' => User::isAdmin() && $model->state_id == Goal::STATE_INREVIEW
+                            'visible' => User::hasDepartment("HR") && $model->state_id == Goal::STATE_INREVIEW
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => User::isAdmin()
+                            'visible' => User::hasDepartment("HR")
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

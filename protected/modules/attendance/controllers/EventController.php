@@ -16,11 +16,11 @@ use app\modules\attendance\models\Event;
 use app\modules\attendance\models\search\Event as EventSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 /**
  * EventController implements the CRUD actions for Event model.
  */
@@ -56,8 +56,8 @@ class EventController extends TController
 												
 										],
 										'allow' => true,
-										'roles' => [
-												'@'
+										'ranks' => [
+												'>=100'
 										]
 								],
 								[

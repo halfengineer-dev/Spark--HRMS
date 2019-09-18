@@ -1,23 +1,29 @@
 <?php
-
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\models\search\EmailQueue as EmailQueueSearch;
 use app\modules\massemailer\models\CampaignEmail;
+use app\modules\massemailer\models\EmailQueue;
 use app\modules\massemailer\models\Unsubscribe;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\massemailer\models\EmailQueue;
 
 /**
  * EmailQueueController implements the CRUD actions for EmailQueue model.
@@ -56,12 +62,11 @@ class EmailQueueController extends TController
                             'ajax',
                             'view',
                             'show',
-                            
                             'image'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '@'
+                            '1'
                         ]
                     ],
                     [
@@ -77,7 +82,6 @@ class EmailQueueController extends TController
                             '*'
                         ]
                     ]
-                
                 ]
             ],
             'verbs' => [
@@ -98,16 +102,16 @@ class EmailQueueController extends TController
         $Ids = Yii::$app->request->post('ids');
         foreach ($Ids as $Id) {
             $model = $this->findModel($Id);
-            
+
             if ($action == 'delete') {
                 if (! $model->delete()) {
                     return $response['status'] = 'NOK';
                 }
             }
         }
-        
+
         $response['status'] = 'OK';
-        
+
         return $response;
     }
 
@@ -198,7 +202,7 @@ class EmailQueueController extends TController
      * ]);
      * }
      */
-    
+
     /**
      * Updates an existing EmailQueue model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -209,7 +213,7 @@ class EmailQueueController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -237,7 +241,7 @@ class EmailQueueController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         $model->delete();
         return $this->redirect([
             'index'
@@ -253,7 +257,7 @@ class EmailQueueController extends TController
         if ($campaign) {
             $campaign->state_id = CampaignEmail::STATE_SEEN;
             $campaign->save();
-            
+
             header("Content-Type: image/png");
             $image = imagecreate(1, 1);
             /*
@@ -271,7 +275,7 @@ class EmailQueueController extends TController
         $model = $this->findModel($id, false);
         if ($model == null)
             throw new NotFoundHttpException('The requested page does not exist.');
-            return $model->message;
+        return $model->message;
     }
 
     public function actionUnsubscribe($id)
@@ -310,10 +314,10 @@ class EmailQueueController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = EmailQueue::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -323,9 +327,9 @@ class EmailQueueController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-           
+
             case 'index':
-                 {
+                {
                     $this->menu['clear'] = array(
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

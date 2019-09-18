@@ -19,11 +19,11 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\models\UserStatus;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -58,9 +58,9 @@ class TeamController extends TController
                             'clone',
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1','2','3','8'
+                        ]
                         ],
                     [
                         'actions' => [
@@ -73,9 +73,9 @@ class TeamController extends TController
                             'send'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Employee');
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [

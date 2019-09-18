@@ -17,10 +17,10 @@ use app\models\User;
 use app\modules\poll\models\Type;
 use app\modules\poll\models\search\Type as TypeSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * TypeController implements the CRUD actions for Type model.
@@ -58,9 +58,9 @@ class TypeController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole("Manager");
-                        }
+                        'groups' => [
+                            'HR'
+                        ]
                     ],
                     [
                         'actions' => [

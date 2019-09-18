@@ -108,6 +108,25 @@ class Project extends \app\components\TActiveRecord
         $projectteam->project_id = $this->id;
         $projectteam->save();
     }
+    public function isAllowed($manager = false)
+    {
+        if (User::hasRole("Directors"))
+            return true;
+            $query = Team::find()->where([
+                'user_id' => \Yii::$app->user->identity->id
+            ])->andWhere([
+                'project_id' => $this->id
+            ]);
+  
+            $count = $query->count();
+            if ($count > 0)
+                return true;
+                
+                if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
+                    return false;
+                    
+                    return parent::isAllowed();
+    }
 
     public static function getClientOptions()
     {

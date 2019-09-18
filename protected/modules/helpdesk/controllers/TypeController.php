@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\helpdesk\controllers;
 
@@ -10,12 +16,11 @@ use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Type as TypeSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
-use yii\helpers\Url;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * TypeController implements the CRUD actions for Type model.
@@ -48,21 +53,13 @@ class TypeController extends TController
                             'index',
                             'add',
                             'update',
-                            'clone'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
-                    ],
-                    [
-                        'actions' => [
+                            'clone',
                             'view',
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'groups' => [
+                            'Directors'
                         ]
                     ],
                     [

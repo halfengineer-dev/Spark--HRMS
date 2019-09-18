@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\controllers;
 
 use app\components\TActiveForm;
@@ -43,7 +43,7 @@ class UserStatusController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -56,18 +56,17 @@ class UserStatusController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
                             'ajax',
                             'rejected'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'ranks' => [
+                            '>=100'
                         ]
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -103,17 +102,17 @@ class UserStatusController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionView($id,$on_leave = null)
+    public function actionView($id, $on_leave = null)
     {
         $max_time = "08:30";
-      
+
         if (! empty($on_leave))
             $max_time = "05:30";
         $model = $this->findModel($id);
-        if (!yii::$app->user->identity->hasRank('100000') && $model->final_time < $model->getMinutes($max_time)) {
-               Yii::$app->session->setFlash('fail', '<i class="fa fa-exclamation-triangle vd_red"></i> Your working hours ( Work Time + Extra Time ) are less than ' . $max_time . ' hours !');
-            }
-       
+        if (! yii::$app->user->identity->hasRank('100000') && $model->final_time < $model->getMinutes($max_time)) {
+            Yii::$app->session->setFlash('fail', '<i class="fa fa-exclamation-triangle vd_red"></i> Your working hours ( Work Time + Extra Time ) are less than ' . $max_time . ' hours !');
+        }
+
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -138,7 +137,7 @@ class UserStatusController extends TController
             'date' => date('Y-m-d'),
             'created_by_id' => Yii::$app->user->id
         ]);
-        
+
         if ($today_status != null) {
             $status_id = $today_status->id;
             $this->redirect([
@@ -154,8 +153,7 @@ class UserStatusController extends TController
             'created_by_id' => Yii::$app->user->id,
             'date' => $date
         ]);
-        
-      
+
         if ($projects != null) {
             $time = '0';
             foreach ($projects->each() as $project) {
@@ -163,77 +161,78 @@ class UserStatusController extends TController
                     $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->work_time . " Hours]" . "</h3>" . $project->work_done;
                 if (! empty($project->work_pending))
                     $model->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
-                
+
                 $time += $project->work_time;
             }
             $model->work_time = gmdate('H:i', $time);
         }
-     
+
         if ($model->work_time == null) {
             $model->work_time = "08:30:00";
         }
-      
+
         if ($projects != null && $projects->count() == 0) {
             $model->addError('work_time', 'Please submit your project status first.');
         }
-        
+
         $query = UserStatus::find();
         $query->andWhere([
             'created_by_id' => Yii::$app->user->id,
             'state_id' => UserStatus::STATE_REJECTED
         ]);
-        
+
         $statusCount = $query->count();
         if ($statusCount >= 2) {
             $model->addError('date', "You have " . $statusCount . " user status unapproved. You must get this status approved from project manager !");
         }
-       
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($statusCount <= 1) {
-            
+
             if ($model->load($post)) {
-            
+
                 $query = LeaveRequest::find()->andWhere([
                     'created_by_id' => Yii::$app->user->id,
                     'state_id' => LeaveRequest::STATE_APPROVED,
                     'start_date' => date('Y-m-d')
-                ])->andWhere([
+                ])
+                    ->andWhere([
                     '!=',
                     'is_halfday',
                     '0'
-                ])->one();
+                ])
+                    ->one();
                 $leave_id = null;
                 $max_time = $model->getMinutes("08:30:00");
                 if (! empty($query)) {
                     $max_time = $model->getMinutes("05:30:00");
                     $leave_id = $query->id;
                 }
-               
-                $model->work_time =  $model->getMinutes($model->work_time);
+
+                $model->work_time = $model->getMinutes($model->work_time);
                 $model->extra_time = $model->getMinutes($post['UserStatus']['extra_time']);
-             
+
                 $model->final_time = $model->work_time + $model->getMinutes($post['UserStatus']['extra_time']);
-          
+
                 if ($model->save()) {
                     $this->redirect([
                         'view',
                         'id' => $model->id,
                         'on_leave' => $leave_id
                     ]);
-                }else{
+                } else {
                     $model->work_time = gmdate('H:i', $model->work_time);
                     $model->extra_time = $post['UserStatus']['extra_time'];
                 }
             }
         }
-        
-      
+
         $this->updateMenuItems($model);
-        return $this->render('add',[
+        return $this->render('add', [
             'model' => $model
         ]);
     }
@@ -254,19 +253,18 @@ class UserStatusController extends TController
         $model->final_time = $model->work_time + $model->extra_time;
         $model->work_time = $model->getWorkTime();
         $model->extra_time = $model->getExtraTime();
-      
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->work_time = $model->getMinutes( $model->work_time);
+            $model->work_time = $model->getMinutes($model->work_time);
             $model->extra_time = $model->getMinutes($post['UserStatus']['extra_time']);
             $model->final_time = $model->work_time + $model->extra_time;
-        
-            if(!$model->save()){
+
+            if (! $model->save()) {
                 $model->work_time = $model->getWorkTime();
                 $model->extra_time = $model->getExtraTime();
             }
@@ -288,7 +286,7 @@ class UserStatusController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -343,7 +341,7 @@ class UserStatusController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the UserStatus model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -355,10 +353,10 @@ class UserStatusController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = UserStatus::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -368,7 +366,7 @@ class UserStatusController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -424,7 +422,7 @@ class UserStatusController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

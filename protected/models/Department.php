@@ -38,6 +38,12 @@ class Department extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    public static function findByTitle($title)
+    {
+        return static::findOne([
+            'title' => $title
+        ]);
+    }
     public static function getStateOptions()
     {
         return [
@@ -46,6 +52,8 @@ class Department extends \app\components\TActiveRecord
             self::STATE_DELETED => "Deleted"
         ];
     }
+    
+    
 
     public function getState()
     {

@@ -88,10 +88,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 				</div>
 		</div>
 	</div>
-
+<div class="wrapper">
 	<div class=" panel ">
-
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
 	</div>
+</div>

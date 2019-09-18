@@ -14,6 +14,8 @@ namespace app\modules\pms\controllers;
 use app\base\RandomColor;
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\File;
 use app\models\User;
 use app\modules\company\models\Company;
@@ -24,16 +26,12 @@ use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
-use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
 use yii2fullcalendar\models\Event;
 use yii\data\ActiveDataProvider;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -57,6 +55,7 @@ class ProjectController extends TController
                             'archived',
                             'delete',
                             'mass',
+                            'mark-fixed',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -68,22 +67,38 @@ class ProjectController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',
-                            'assign',
+                            'update',                          
                             'ajax',
                             'calendar',
                             'tasks',
-                            'delete-user',
-                            'clone',
-                            'close-all',
-                            'mark-fixed',
+                            'clone',                                     
                             'message',
                             'conclusion'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1','2','9'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'assign',
+                            'delete-user'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=1000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'close-all', 
+                            'view',
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '1','2','9'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -94,9 +109,9 @@ class ProjectController extends TController
                             'favorite'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -323,7 +338,7 @@ class ProjectController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        
+
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andFilterWhere([
@@ -404,8 +419,8 @@ class ProjectController extends TController
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
-            'state_id'=> User::STATE_ACTIVE
-           ]);
+            'state_id' => User::STATE_ACTIVE
+        ]);
         $dataProvider->query->andWhere([
             'not',
             [
@@ -636,7 +651,7 @@ class ProjectController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Project model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

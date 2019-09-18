@@ -919,7 +919,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == UserRole::findByTitle('Trainee')->id || self::isManager());
+        return $user->isActive();
     }
 
     public static function isManager()
@@ -1244,6 +1244,25 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return false;
 
         if ($user->role->rank_id >= $role->rank_id)
+            return true;
+        return false;
+    }
+
+    public static function hasDepartment($name)
+    {
+        $user = Yii::$app->user->identity;
+        $department = Department::findByTitle($name);
+
+        if (User::isAdmin())
+            return true;
+
+        if ($user == null)
+            return false;
+
+        if ($department == null)
+            return false;
+
+        if ($user->department->id == $department->id)
             return true;
         return false;
     }
@@ -2140,7 +2159,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return "<span class='label label-" . $class . "'>" . $status . "</span>";
     }
-
 
     public function afterStateChange($old_state_id, $state_id)
     {

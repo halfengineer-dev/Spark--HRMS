@@ -21,7 +21,8 @@ class TestCase extends TestCaseModel
     public function rules()
     {
         return [
-            [['id', 'priority_id', 'type_id', 'platform_id', 'state_id', 'created_by_id'], 'integer'],
+            [['id', 'priority_id', 'platform_id', 'state_id', 'created_by_id'], 'integer'],
+            [['type_id',], 'string'],
             [['title', 'description', 'expected_result', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,7 @@ class TestCase extends TestCaseModel
      */
     public function search($params)
     {
-        $query = TestCaseModel::find();
+        $query = TestCaseModel::find()->alias('t')->joinWith('type as y');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,18 +63,18 @@ class TestCase extends TestCaseModel
         }
 
         $query->andFilterWhere([
-            'priority_id' => $this->priority_id,
-            'type_id' => $this->type_id,
-            'platform_id' => $this->platform_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            't.priority_id' => $this->priority_id,
+            't.platform_id' => $this->platform_id,
+            't.state_id' => $this->state_id,
+            't.created_by_id' => $this->created_by_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'expected_result', $this->expected_result])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 't.id', $this->id])
+            ->andFilterWhere(['like', 't.title', $this->title])
+            ->andFilterWhere(['like', 't.description', $this->description])
+            ->andFilterWhere(['like', 't.expected_result', $this->expected_result])
+            ->andFilterWhere(['like', 't.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'y.title', $this->type_id]);
 
         return $dataProvider;
     }

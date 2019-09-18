@@ -36,9 +36,9 @@ class DefaultController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isManager();
-                        }
+                        'groups' => [
+                            'Directors'
+                        ]
                     ]
                 ]
             ]

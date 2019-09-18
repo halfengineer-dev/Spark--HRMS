@@ -403,7 +403,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                     date('Y-m-d')
                 ]);
 
-                if ($timers != null) {
+                if ($timers->count() > 0) {
                     $this->work_done .= $task->getRelatedDataLink('title') . ' [' . $task->created_on . ' ] [' . $task->getPriority($task->priority_id) . ' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
                     if(!empty($commits)){
                         foreach ($commits as $commit){

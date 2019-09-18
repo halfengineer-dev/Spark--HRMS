@@ -14,7 +14,7 @@ use yii\widgets\Pjax;
 ?>
 
 <div class="panel">
-	<div class="panel-body">
+	<div class="panel-body position-relative">
 
 		<div class="row mr0 position-relative">
 			<div class="col-sm-12 ">

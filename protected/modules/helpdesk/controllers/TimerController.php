@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\helpdesk\controllers;
 
@@ -10,11 +16,11 @@ use app\modules\helpdesk\models\Timer;
 use app\modules\helpdesk\models\search\Timer as TimerSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\modules\helpdesk\models\Ticket;
 /**
  * TimerController implements the CRUD actions for Timer model.
@@ -33,6 +39,7 @@ class TimerController extends TController
 										'actions' => [
 												'clear',
 												'delete',
+										        'mass'
 										],
 										'allow' => true,
 										'matchCallback' => function () {
@@ -40,21 +47,28 @@ class TimerController extends TController
                                         }
 								],
 								[
+								    'actions' => [
+								        'index',
+								        'add',
+								        'view',
+								        'update',
+								        'clone'
+								    ],
+								    'allow' => true,
+								    'roles' => [
+								        '1'
+								    ]
+								],
+								[
 										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												'clone',
 												'ajax',
-												'mass',
 										        'start',
 										        'stop'
 										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
+								    'allow' => true,
+								    'ranks' => [
+								        '>=100'
+								    ]
 								],
 								[
 										'actions' => [

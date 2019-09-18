@@ -1,34 +1,40 @@
 <?php
-
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\controllers;
 
 use Imagine\Image\ManipulatorInterface;
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\EmailQueue;
 use app\models\LoginForm;
 use app\models\User;
+use app\models\UserRole;
+use app\models\UserTransferForm;
 use app\models\search\User as UserSearch;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\employee\models\Profile;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
+use app\modules\review\models\Goal;
 use Yii;
 use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UploadedFile;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\models\UserRole;
-use app\modules\attendance\models\LeaveRequest;
-use app\modules\employee\models\Profile;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\pms\models\Task;
-use app\modules\review\models\Goal;
-use app\models\UserTransferForm;
-use app\modules\qa\models\Request;
-use app\models\EmailQueue;
+
 /**
  * UserController implements the CRUD actions for User model.
  */
@@ -51,23 +57,22 @@ class UserController extends TController
                             'changepassword',
                             'image',
                             'toggle',
-                           'image-manager',
+                            'image-manager',
                             'image-upload',
                             'theme-param',
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'ranks' => [
+                            '>=100'
                         ]
                     ],
                     [
                         'actions' => [
                             'mass',
                             'shadow',
-                            'update',
                             'delete',
-                            'clear',
+                            'clear'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -78,28 +83,24 @@ class UserController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
-                            'update',
-                            'resetpassword'
+                            'update'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
                     ],
-                    
+
                     [
                         'actions' => [
                             'login',
                             'signup',
                             'recover',
                             'resetpassword',
-                            // 'dashboard',
                             'profileImage',
                             'download',
-                            'add-admin',
-
-                        
+                            'add-admin'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -124,7 +125,7 @@ class UserController extends TController
     {
         $runtime = Yii::getAlias('@runtime');
         $this->cleanRuntimeDir($runtime);
-        
+
         $this->cleanAssetsDir();
         return $this->goBack();
     }
@@ -172,7 +173,7 @@ class UserController extends TController
         $model = new User();
         $model->scenario = 'signup';
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
-            
+
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
@@ -208,7 +209,7 @@ class UserController extends TController
         $model->state_id = User::STATE_ACTIVE;
         $model->scenario = 'add';
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
-            
+
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
@@ -218,14 +219,14 @@ class UserController extends TController
             if (! empty($image)) {
                 $image->saveAs(UPLOAD_PATH . $image->baseName . '.' . $image->extension);
                 $model->profile_file = $image->baseName . '.' . $image->extension;
-                
+
                 Yii::$app->getSession()->setFlash('success', 'User Added Successfully.');
             }
             if ($model->validate()) {
                 $model->generatePasswordResetToken();
                 $model->sendRegistrationMailtoAdmin();
                 $model->sendRegistrationMailtoUser();
-                $model->setPassword( $model->password);
+                $model->setPassword($model->password);
                 if ($model->save()) {
                     Yii::$app->getSession()->setFlash('success', ' User Added Successfully.');
                     return $this->redirect([
@@ -249,7 +250,7 @@ class UserController extends TController
         if (isset($_POST['User'])) {
             $email = trim($_POST['User']['email']);
             if ($email != null) {
-                
+
                 $user = User::findOne([
                     'email' => $email
                 ]);
@@ -258,21 +259,21 @@ class UserController extends TController
                     if (! $user->save()) {
                         throw new HttpException("Cant Generate Authentication Key");
                     }
-                    
+
                     $email = $user->email;
                     $sub = "Recover Your Account at: " . \Yii::$app->params['company'];
-                        EmailQueue::add([
-                            'from' => \Yii::$app->params['adminEmail'],
-                            'to' => $email,
-                            'subject' => $sub,
-                            'html' => \yii::$app->view->renderFile('@app/mail/passwordResetToken.php', [
-                                'user' => $user
-                            ])
-                        ]);
-                        
+                    EmailQueue::add([
+                        'from' => \Yii::$app->params['adminEmail'],
+                        'to' => $email,
+                        'subject' => $sub,
+                        'html' => \yii::$app->view->renderFile('@app/mail/passwordResetToken.php', [
+                            'user' => $user
+                        ])
+                    ]);
+
                     \Yii::$app->session->setFlash('success', 'Please check your email to reset your password.');
                 } else {
-                    
+
                     \Yii::$app->session->setFlash('error', 'Email is not registered.');
                 }
             } else {
@@ -293,7 +294,7 @@ class UserController extends TController
             \Yii::$app->session->setFlash('error', 'This URL is expired.');
             return $this->redirect([
                 'user/recover'
-            ]);          
+            ]);
         }
         $newModel = new User([
             'scenario' => 'resetpassword'
@@ -328,12 +329,12 @@ class UserController extends TController
         $post = \yii::$app->request->post();
         $old_image = $model->profile_file;
         $password = $model->password;
-        
+
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
+
         if ($model->load($post)) {
             if (! empty($post['User']['password']))
                 $model->setPassword($post['User']['password']);
@@ -347,7 +348,7 @@ class UserController extends TController
                     'id' => $model->id
                 ]);
         }
-        
+
         $model->password = '';
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -362,17 +363,16 @@ class UserController extends TController
      * @param integer $id
      * @return mixed
      */
-
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        
+
         if (\Yii::$app->user->id == $model->id) {
             \Yii::$app->session->setFlash('user-action-error', 'You are not allowed to perform this operation.');
             return $this->goBack();
         }
-        
+
         $leaves = LeaveRequest::find()->andWhere([
             'created_by_id' => $id,
             'state_id' => LeaveRequest::STATE_PENDING
@@ -383,7 +383,7 @@ class UserController extends TController
                 $leave->save();
             }
         }
-        
+
         $goals = Goal::find()->andWhere([
             'user_id' => $id
         ])->andWhere([
@@ -394,7 +394,7 @@ class UserController extends TController
                 Goal::STATE_INREVIEW
             ]
         ]);
-        
+
         if (! empty($goals)) {
             foreach ($goals->each() as $goal) {
                 $goal->final_rating = 0;
@@ -406,78 +406,75 @@ class UserController extends TController
         $task = new UserTransferForm();
         $task->task = UserTransferForm::IS_CHECKED;
         $task->assign_to_id = Yii::$app->user->id;
-        
-        $projects = $model->getProjectsManaged();
-     
 
-       $post = Yii::$app->request->post();
- 
-       if (isset($post['UserTransferForm'])) {
-           $assign_user_id = $post['UserTransferForm']['assign_to_id'];
-            
-           if ($assign_user_id != null && $post['UserTransferForm']['task'] == UserTransferForm::IS_CHECKED) {
-                
+        $projects = $model->getProjectsManaged();
+
+        $post = Yii::$app->request->post();
+
+        if (isset($post['UserTransferForm'])) {
+            $assign_user_id = $post['UserTransferForm']['assign_to_id'];
+
+            if ($assign_user_id != null && $post['UserTransferForm']['task'] == UserTransferForm::IS_CHECKED) {
+
                 Task::reassign($assign_user_id, $id);
 
-                    if ($post['UserTransferForm']['ticket'] == UserTransferForm::IS_CHECKED) {
-                        Ticket::reassign($assign_user_id, $id);
-                       
-                 }
-                
-                 if ($post['UserTransferForm']['testrequest'] == UserTransferForm::IS_CHECKED) {
+                if ($post['UserTransferForm']['ticket'] == UserTransferForm::IS_CHECKED) {
+                    Ticket::reassign($assign_user_id, $id);
+                }
+
+                if ($post['UserTransferForm']['testrequest'] == UserTransferForm::IS_CHECKED) {
                     Request::reassign($assign_user_id, $id);
                 }
-                
-                if ($post['UserTransferForm']['project']== UserTransferForm::IS_CHECKED) {  
+
+                if ($post['UserTransferForm']['project'] == UserTransferForm::IS_CHECKED) {
                     foreach ($projects->each() as $project) {
                         $project->manager_id = $assign_user_id;
                         $project->save();
-                   
                     }
                 }
-               
+
                 $model->state_id = User::STATE_DELETED;
                 $profile = Profile::findActive()->andWhere([
                     'created_by_id' => $model->id
                 ])->one();
-                
+
                 if ($profile != null) {
                     $profile->exit_date = date('Y-m-d');
-
                 }
                 if ($model->save()) {
-                    
+
                     Yii::$app->session->setFlash('success', 'User deleted successfully !');
-                  
+
                     $this->redirect([
                         'view',
                         'id' => $model->id
                     ]);
-                } 
-            }
-             else {
-                
+                }
+            } else {
+
                 if ($task->assign_to_id == null) {
                     $task->addError('assign_to_id', 'Assign to cannot be blank.');
                 }
-                
+
                 if ($task->task == UserTransferForm::NOT_CHECKED) {
                     $task->addError('task', 'Please check tasks.');
                 }
-            } 
-       }
-       $assigned_tasks = $model->assignedTasks($id);
-       $assigned_tickets = $model->assignedTickets();
-       $assigned_requests = $model->assignedRequests();
-       return $this->render('delete', [
-           'model' => $task,
-           'user' => $model,
-           'task_count' => $assigned_tasks,
-           'ticket_count' => $assigned_tickets,
-           'testrequest_count' => $assigned_requests,
-           'project_count' => is_null($projects) ? 0 : count([$projects])
-       ]);
-    } 
+            }
+        }
+        $assigned_tasks = $model->assignedTasks($id);
+        $assigned_tickets = $model->assignedTickets();
+        $assigned_requests = $model->assignedRequests();
+        return $this->render('delete', [
+            'model' => $task,
+            'user' => $model,
+            'task_count' => $assigned_tasks,
+            'ticket_count' => $assigned_tickets,
+            'testrequest_count' => $assigned_requests,
+            'project_count' => is_null($projects) ? 0 : count([
+                $projects
+            ])
+        ]);
+    }
 
     public function actionMass($action = 'delete')
     {
@@ -527,13 +524,13 @@ class UserController extends TController
     public function actionLogin()
     {
         $this->layout = "guest-main";
-        
+
         if (! \Yii::$app->user->isGuest) {
             return $this->goHome();
         }
-        
+
         $model = new LoginForm();
-        
+
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
             // TODO: change redirect to return url
             return $this->goBack([
@@ -553,42 +550,39 @@ class UserController extends TController
     public function actionLogout()
     {
         Yii::$app->user->logout();
-        
+
         return $this->goHome();
     }
 
-    
     public function actionImage($id, $file = null, $thumbnail = false)
     {
         $model = User::findOne($id);
         if (empty($model))
             throw new NotFoundHttpException('The requested page does not exist.');
-            $file = UPLOAD_PATH . $model->profile_file;
-            
-            if (! is_file($file)) {
-                
-                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
-                
-            }
-            if ($thumbnail) {
-                $h = is_numeric($thumbnail) ? $thumbnail : 100;
-                
-                $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
-                $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
-                $img->save($thumb_path);
-                $file = $thumb_path;
-            }
-            return Yii::$app->response->sendFile($file);
+        $file = UPLOAD_PATH . $model->profile_file;
+
+        if (! is_file($file)) {
+
+            $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+        }
+        if ($thumbnail) {
+            $h = is_numeric($thumbnail) ? $thumbnail : 100;
+
+            $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
+            $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+            $img->save($thumb_path);
+            $file = $thumb_path;
+        }
+        return Yii::$app->response->sendFile($file);
     }
-    
-    
+
     public function actionChangepassword($id)
     {
         $this->layout = 'main';
         $model = $this->findModel($id);
         if (! ($model->isAllowed()))
             throw new \yii\web\HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-        
+
         $newModel = new User([
             'scenario' => 'changepassword'
         ]);
@@ -644,7 +638,7 @@ class UserController extends TController
          * ] );
          */
         $file = UPLOAD_PATH . '../../apk/ji_talent_app.apk';
-        
+
         if (file_exists($file)) {
             Yii::$app->response->sendFile($file);
         }
@@ -660,10 +654,10 @@ class UserController extends TController
     protected function findModel($id)
     {
         if (($model = User::findOne($id)) !== null) {
-            
+
             if (! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -699,7 +693,7 @@ class UserController extends TController
                 break;
             default:
             case 'view':
-                
+
                 if ($model != null && $model->id != 1)
                     $this->menu['shadow'] = array(
                         'label' => '<span class="glyphicon glyphicon-refresh ">Shadow</span>',
@@ -711,18 +705,17 @@ class UserController extends TController
 					/* 'htmlOptions'=>[], */
 					'visible' => User::isManager()
                     );
-                 if ($model != null)
-                $this->menu['add-profile'] = array(
-                    'label' => '<span class="glyphicon glyphicon-plus">Profile</span>',
-                    'title' => Yii::t('app', 'Add Profile'),
-                    'url' => [
-                        '/employee/profile/add',
-                        'id' => $model->id
-                        
-                    ],
-                    'visible' => User::isManager()
-                );
-                
+                if ($model != null)
+                    $this->menu['add-profile'] = array(
+                        'label' => '<span class="glyphicon glyphicon-plus">Profile</span>',
+                        'title' => Yii::t('app', 'Add Profile'),
+                        'url' => [
+                            '/employee/profile/add',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    );
+
                 if ($model != null)
                     $this->menu['changepassword'] = array(
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',
@@ -731,7 +724,7 @@ class UserController extends TController
                             'changepassword',
                             'id' => $model->id
                         ],
-                        
+
                         'visible' => User::isManager()
                     );
                 if ($model != null)
@@ -742,10 +735,10 @@ class UserController extends TController
                             'update',
                             'id' => $model->id
                         ],
-                        
+
                         'visible' => User::isManager()
                     );
-                
+
                 $this->menu['manage'] = array(
                     'label' => '<span class="glyphicon glyphicon-list"></span>',
                     'title' => Yii::t('app', 'Manage'),
@@ -762,7 +755,7 @@ class UserController extends TController
                             'delete',
                             'id' => $model->id
                         ],
-                        
+
                         'visible' => User::isAdmin()
                     );
         }

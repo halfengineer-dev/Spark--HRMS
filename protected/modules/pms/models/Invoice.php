@@ -50,7 +50,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Invoice-' . $this->project_id;
+        return (string) 'Invoice-' . $this->amount;
     }
 
     public static function getMilestoneOptions()
@@ -78,24 +78,6 @@ class Invoice extends \app\components\TActiveRecord
         return ArrayHelper::Map(Currency::findActive()->distinct()->all(), 'id', 'symbol');
     }
 
-    public function getCurrencyType()
-    {
-        $list = self::getCurrencyOptions();
-        return isset($list[$this->currency_type_id]) ? $list[$this->currency_type_id] : 'Not Defined';
-    }
-
-    public function getMilestoneType()
-    {
-        $list = self::getMilestoneOptions();
-        return isset($list[$this->milestone_id]) ? $list[$this->milestone_id] : 'Not Defined';
-    }
-
-    public function getCompanyType()
-    {
-        $list = self::getCompanyOptions();
-        return isset($list[$this->company_id]) ? $list[$this->company_id] : 'Not Defined';
-    }
-
     public static function getStateOptions()
     {
         return [
@@ -117,8 +99,8 @@ class Invoice extends \app\components\TActiveRecord
         $list = [
             self::STATE_DRAFT => "primary",
             self::STATE_SUBMITTED => "success",
-            self::STATE_PAID => "danger",
-            self::STATE_CANCELLED => "info"
+            self::STATE_PAID => "info",
+            self::STATE_CANCELLED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -790,6 +772,11 @@ class Invoice extends \app\components\TActiveRecord
                     }
                     
                     return round($amount);
+    }
+    
+    public function getAmountCurrency()
+    {
+        return $this->amount."[ ".$this->currency->name .']' ;
     }
   
 }

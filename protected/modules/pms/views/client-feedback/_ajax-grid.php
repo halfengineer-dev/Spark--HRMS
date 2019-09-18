@@ -11,17 +11,22 @@ use yii\widgets\Pjax;
  */
 
 ?>
-
+<div class="panel">
+	<div class="panel-body position-relative">
 <div class="row mr0">
-	<div class="panel-body pr0">
-<?php
+	<div class="col-md-12">
+<ul class="btn-group list-inline">
+	<li>
+		<?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions'])? $menu['htmlOptions']:null);
 ?>
+	</li>
+	</ul>
+
 </div>
 </div>
-<div class="panel">
-	<div class="panel-body">
+
 		<div class="col-sm-12">
 
             <?php Pjax::begin(['id'=>'client-feedback-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>

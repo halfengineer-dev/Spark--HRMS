@@ -55,7 +55,16 @@ class Feedback extends \app\components\TActiveRecord
     {
         return (string) $this->month_year;
     }
-
+    public function isAllowed()
+    {
+        if ($this->goal->user_id == Yii::$app->user->identity->id && Yii::$app->controller->action->id == 'view')
+            return true;
+            
+            if (Yii::$app->controller->action->id == 'update')
+                return $this->goal->user_id != Yii::$app->user->identity->id;
+                
+                return parent::isAllowed();
+    }
     public static function getTypeOptions()
     {
         return [

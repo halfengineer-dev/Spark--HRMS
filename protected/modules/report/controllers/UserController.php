@@ -11,7 +11,6 @@
  */
 namespace app\modules\report\controllers;
 
-use app\components\TActiveForm;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
@@ -40,14 +39,24 @@ class UserController extends TController
                 'rules' => [
                     [
                         'actions' => [
-                            'assignment',
                             'report',
                             'status'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isManager();
-                        }
+                        'groups' => [
+                            'Marketing',
+                            'Project Coordinator',
+                            'HR'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'assignment'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=1000'
+                        ]
                     ]
                 ]
             ]

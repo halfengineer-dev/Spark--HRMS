@@ -16,6 +16,8 @@ use alexantr\elfinder\ConnectorAction;
 use alexantr\elfinder\InputFileAction;
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\File;
 use app\models\User;
 use app\models\search\File as FileSearch;
@@ -23,8 +25,6 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * FileController implements the CRUD actions for File model.
@@ -92,42 +92,41 @@ class FileController extends TController
                             'connector',
                             'input',
                             'ckeditor'
-                        
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'mass',
-                            'clear',
-                            'delete',
+                        'ranks' => [
+                            '>=100'
                         ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
-                            'files',
-                            'view'
+                        [
+                            'actions' => [
+                                'mass',
+                                'clear',
+                                'delete'
+                            ],
+                            'allow' => true,
+                            'matchCallback' => function () {
+                                return User::isAdmin();
+                            }
                         ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
+                        [
+                            'actions' => [
+                                'files',
+                                'view'
+                            ],
+                            'allow' => true,
+                            'roles' => [
+                                '?',
+                                '*'
+                            ]
                         ]
                     ]
-                ]
-            ],
-            'verbs' => [
-                'class' => \yii\filters\VerbFilter::class,
-                'actions' => [
-                    'delete' => [
-                        'post'
+                ],
+                'verbs' => [
+                    'class' => \yii\filters\VerbFilter::class,
+                    'actions' => [
+                        'delete' => [
+                            'post'
+                        ]
                     ]
                 ]
             ]
@@ -152,10 +151,11 @@ class FileController extends TController
 
     public function actionFiles($file)
     {
+        
         if (strstr($file, '..')) {
             throw new NotFoundHttpException(\Yii::t('app', "File not found"));
         }
-        $image_path = UPLOAD_PATH . $file;
+        $image_path = UPLOAD_PATH . basename($file);
         if (! file_exists($image_path)) {
             throw new NotFoundHttpException(\Yii::t('app', "File not found" . $image_path));
         }
@@ -172,7 +172,7 @@ class FileController extends TController
     {
         $model = $this->findModel($id, false);
         $file = $model->getFullPath();
-        
+
         if (file_exists($file))
             return Yii::$app->response->sendFile($file);
         throw new NotFoundHttpException(Yii::t('app', "File not found"));
@@ -221,7 +221,7 @@ class FileController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -263,7 +263,7 @@ class FileController extends TController
             'index'
         ]);
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
@@ -287,10 +287,10 @@ class FileController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = File::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -300,7 +300,7 @@ class FileController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = array(

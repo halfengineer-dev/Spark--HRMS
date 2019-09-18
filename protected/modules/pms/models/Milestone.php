@@ -576,4 +576,9 @@ class Milestone extends \app\components\TActiveRecord
         }
         return round($total);
     }
+    
+    public function getAmountCurrency()
+    {
+        return $this->amount."[ ".$this->currency->name .']' ;
+    }
 }

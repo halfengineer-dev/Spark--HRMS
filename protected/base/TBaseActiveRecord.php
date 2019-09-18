@@ -26,7 +26,7 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function isAllowed()
     {
-        if (User::isAdmin())
+         if (User::isAdmin())
             return true;
             if( User::hasRole('Manager')){
                 return true;
@@ -42,7 +42,7 @@ class TBaseActiveRecord extends ActiveRecord
 
         if ($this->hasAttribute('user_id'))
             return ($this->user_id == Yii::$app->user->id);
-
+ 
         return false;
     }
 
@@ -107,6 +107,7 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function beforeSave($insert)
     {
+        
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -116,9 +117,19 @@ class TBaseActiveRecord extends ActiveRecord
         return WorkflowType::beforeModelSave($this, $insert);
     }
     public function beforeStateChange($old_state_id, $state_id)
-    {
+    { 
         self::log ( "beforeStateChange from :$$old_state_id  to :$state_id");
     }
+    
+    public static function log($strings)
+    {
+        if (php_sapi_name() == "cli") {
+            echo $strings . PHP_EOL;
+        } else {
+            Yii::debug($strings);
+        }
+    }
+    
     public function afterStateChange($old_state_id, $state_id)
     {
         self::log ( "afterStateChange from :$$old_state_id  to :$state_id");

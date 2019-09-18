@@ -1,30 +1,28 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Invoice;
-use yii\helpers\Url;
 
 /**
  * MilestoneController implements the CRUD actions for Milestone model.
@@ -57,26 +55,26 @@ class MilestoneController extends TController
                             'index',
                             'add',
                             'update',
-                            'clone',
+                            'clone'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
-                        ],
-                    [
-                        'actions' => [
-                            'view',
-                            'ajax',
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Employee');
-                        }
+                        'roles' => [
+                            '1','2','8','9'
+                        ]
                     ],
                     [
                         'actions' => [
-                            
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=100'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+
                             'view'
                         ],
                         'allow' => true,
@@ -95,11 +93,11 @@ class MilestoneController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new MilestoneSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -108,11 +106,11 @@ class MilestoneController extends TController
             $searchModel->project_id = $project->id;
             $params['Milestone']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -152,19 +150,19 @@ class MilestoneController extends TController
         $model = new Milestone();
         $model->loadDefaultValues();
         $model->state_id = Milestone::STATE_NSY;
-        
+
         if (is_numeric($id)) {
             $user = Project::findOne($id);
             if ($user == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            
+
             $model->project_id = $id;
         }
-        
+
         $model->planned_start_date = date('Y-m-d');
         $model->planned_end_date = date('Y-m-d', strtotime("+1 day"));
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'currency_id' => Currency::class,
@@ -179,7 +177,7 @@ class MilestoneController extends TController
             $sub = 'New Milestone';
             $content = 'A new milestone has been created for the project';
             $model->project->sendMailToTeam($sub, $content, $model);
-            
+
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -198,7 +196,7 @@ class MilestoneController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -223,29 +221,29 @@ class MilestoneController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Milestone();
         $model->loadDefaultValues();
         $model->state_id = Milestone::STATE_NSY;
-        
+
         $model->title = $old->title;
-        
+
         $model->project_id = $old->project_id;
-        
+
         $model->description = $old->description;
-        
+
         $model->planned_start_date = $old->planned_start_date;
-        
+
         $model->planned_end_date = $old->planned_end_date;
-        
+
         $model->actual_start_date = $old->actual_start_date;
-        
+
         $model->actual_end_date = $old->actual_end_date;
-        
+
         $model->currency_type = $old->currency_type;
-        
+
         $model->amount = $old->amount;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -270,7 +268,7 @@ class MilestoneController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -315,10 +313,10 @@ class MilestoneController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Milestone::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -328,7 +326,7 @@ class MilestoneController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -343,7 +341,7 @@ class MilestoneController extends TController
                 break;
             case 'index':
                 {
-                    if ( isset($model->project_id)) {
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),
@@ -398,7 +396,7 @@ class MilestoneController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
@@ -411,8 +409,8 @@ class MilestoneController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                     
-                        $this->menu['clone'] =[
+
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
@@ -434,6 +432,7 @@ class MilestoneController extends TController
                 }
         }
     }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
