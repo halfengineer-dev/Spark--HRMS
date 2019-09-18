@@ -14,13 +14,13 @@ namespace app\modules\qa\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\qa\models\TestCase;
 use app\modules\qa\models\TestCaseType;
 use app\modules\qa\models\search\TestCase as TestCaseSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -55,22 +55,14 @@ class TestCaseController extends TController
                             'index',
                             'add',
                             'update',
-                            'clone'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
-                    ],
-                    [
-                        'actions' => [
+                            'clone',
                             'view',
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'groups' => [
+                            'QA'
+                        ]
                     ],
                     [
                         'actions' => [

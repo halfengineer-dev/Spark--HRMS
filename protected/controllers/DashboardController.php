@@ -13,23 +13,23 @@ namespace app\controllers;
 
 use app\base\TDefaultData;
 use app\components\TController;
-use app\models\User;
 use app\components\filters\AccessControl;
-use app\models\Department;
+use app\components\filters\AccessRule;
 use app\models\Feed;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\ReleaseSheet;
-use app\modules\attendance\models\LeaveRequest;
+use app\models\User;
 use app\models\UserStatus;
-use app\modules\pms\models\Task;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\pms\models\search\Project as ProjectSearch;
-use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
-use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
-use app\modules\pms\models\search\Task as TaskSearch;
 use app\models\search\UserStatus as UserStatusSearch;
 use app\modules\asset\models\search\Device as DeviceSearch;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\ReleaseSheet;
+use app\modules\pms\models\Task;
+use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\ProjectStatus;
+use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
+use app\modules\pms\models\search\Task as TaskSearch;
 
 class DashboardController extends TController
 {
@@ -39,6 +39,9 @@ class DashboardController extends TController
         return [
             'access' => [
                 'class' => AccessControl::class,
+                'ruleConfig' => [
+                    'class' => AccessRule::class
+                ],
                 'rules' => [
                     [
                         'actions' => [
@@ -46,23 +49,21 @@ class DashboardController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'welcome',
+                            'default-data',
+                            'developer'
                         ],
-                        [
-                            'actions' => [
-                                'index',
-                                'welcome',
-                                'default-data',
-                                'developer'
-                            
-                            ],
-                            'allow' => true,
-                            'roles' => [
-                                '@'
-                            ]
+                        'allow' => true,
+                        'ranks' => [
+                            '>=100'
                         ]
-                        
+                    ]
                 ]
             ]
         ];
@@ -78,12 +79,12 @@ class DashboardController extends TController
     public function actionIndex()
     {
         $this->updateMenuItems();
-        if(User::isAdmin()){
-            return $this->actionAdmin ();
+        if (User::isAdmin()) {
+            return $this->actionAdmin();
         }
-        return $this->actionDeveloper ();
+        return $this->actionDeveloper();
     }
-    
+
     public function actionDefaultData()
     {
         TDefaultData::data();
@@ -91,26 +92,25 @@ class DashboardController extends TController
         \Yii::$app->session->setFlash('success', 'Done !!!');
         return $this->redirect(\Yii::$app->request->referrer);
     }
-    
-    public function actionDeveloper() {
 
+    public function actionDeveloper()
+    {
         $searchModel = new ProjectSearch();
-        
+
         $searchModelProject = new ReleaseSheetSearch();
-        
+
         $searchModelLeave = new LeaveRequestSearch();
-        $searchModelUserSatus= new UserStatusSearch();
+        $searchModelUserSatus = new UserStatusSearch();
         $searchModelProjectStatus = new ProjectStatus();
         $searchModelTask = new TaskSearch();
-      
-        
+
         $searchModelAsset = new DeviceSearch();
         $dataProviderAsset = $searchModelAsset->search(\Yii::$app->request->queryParams);
-        
-        $item=[];
-     
-        if (\Yii::$app->user->identity->department->title=="IT") {
-            $item =     [
+
+        $item = [];
+
+        if (\Yii::$app->user->identity->department->title == "IT") {
+            $item = [
                 [
                     'label' => 'Assets',
                     'content' => $this->renderPartial('@app/modules/asset/views/device/_grid.php', [
@@ -118,19 +118,19 @@ class DashboardController extends TController
                         'searchModel' => $searchModelAsset
                     ])
                 ]
-            ];         
-        }elseif (\Yii::$app->user->identity->department->title=="Business") {
-            $item =     [
+            ];
+        } elseif (\Yii::$app->user->identity->department->title == "Business") {
+            $item = [
                 [
                     'label' => 'Todays Release Sheet',
                     'content' => $this->renderPartial('@app/modules/pms/views/release-sheet/_grid.php', [
                         'dataProvider' => ReleaseSheet::getToday(),
                         'searchModel' => $searchModelProject
                     ])
-                ],
+                ]
             ];
-        }elseif(\Yii::$app->user->identity->department->title=="HR") {
-            $item =     [
+        } elseif (\Yii::$app->user->identity->department->title == "HR") {
+            $item = [
                 [
                     'label' => 'Tasks',
                     'content' => $this->renderPartial('@app/modules/pms/views/task/_grid.php', [
@@ -158,10 +158,10 @@ class DashboardController extends TController
                         'dataProvider' => UserStatus::getMy(),
                         'searchModel' => $searchModelUserSatus
                     ])
-                ],
+                ]
             ];
-        }else{
-            $item =     [
+        } else {
+            $item = [
                 [
                     'label' => 'Tasks',
                     'content' => $this->renderPartial('@app/modules/pms/views/task/_grid.php', [
@@ -196,27 +196,27 @@ class DashboardController extends TController
                         'dataProvider' => ReleaseSheet::getToday(),
                         'searchModel' => $searchModelProject
                     ])
-                ],
+                ]
             ];
-        }  
-        
-        $items =     [
+        }
+
+        $items = [
             [
                 'label' => 'Recent Activities',
                 'content' => $this->renderPartial('feeds.php', [
                     'dataProvider' => Feed::getRecentFeeds()
                 ])
-                
             ]
-        ];  
-        $type = $this->mergeArrays( $item,$items);
+        ];
+        $type = $this->mergeArrays($item, $items);
 
-        return $this->render ('index',[
+        return $this->render('index', [
             'type' => $type
         ]);
     }
-    
-    public function mergeArrays($arr1, $arr2) {
+
+    public function mergeArrays($arr1, $arr2)
+    {
         // merges TWO (2) arrays without adding indexing.
         $myArr = $arr1;
         foreach ($arr2 as $arrayItem) {
@@ -224,18 +224,19 @@ class DashboardController extends TController
         }
         return $myArr;
     }
-    
-    public function actionAdmin() {
+
+    public function actionAdmin()
+    {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, true);
         $searchModelProjectStatus = new ProjectStatus();
         $dataProviderProjectStatus = $searchModelProjectStatus->search(\Yii::$app->request->queryParams, true);
         $searchModelUserStatus = new UserStatusSearch();
-        $dataProviderUserStatus = $searchModelUserStatus->search(\Yii::$app->request->queryParams, true); 
+        $dataProviderUserStatus = $searchModelUserStatus->search(\Yii::$app->request->queryParams, true);
         $searchModelProject = new ReleaseSheetSearch();
         $dataProviderProject = $searchModelProject->search(\Yii::$app->request->queryParams, true);
         $searchModelLeave = new LeaveRequestSearch();
-        return $this->render('admin-index',[
+        return $this->render('admin-index', [
             'dataProvider' => $dataProvider,
             'searchModel' => $searchModel,
             'searchModelProject' => $searchModelProject,

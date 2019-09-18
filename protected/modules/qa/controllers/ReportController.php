@@ -34,9 +34,10 @@ class ReportController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Marketing',
+                            'Project Coordinator'
+                        ]
                     ]
                 ]
             ]

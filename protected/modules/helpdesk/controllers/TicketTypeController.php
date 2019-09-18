@@ -1,19 +1,25 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\helpdesk\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\helpdesk\models\TicketType;
 use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\TicketType as TicketTypeSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -48,21 +54,13 @@ class TicketTypeController extends TController
                             'index',
                             'add',
                             'update',
-                            'clone'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
-                    ],
-                    [
-                        'actions' => [
+                            'clone',
                             'view',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'groups' => [
+                            'Directors'
                         ]
                     ],
                     [

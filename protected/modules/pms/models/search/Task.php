@@ -112,7 +112,8 @@ class Task extends TaskModel
                     TaskModel::STATE_INPROGRESS,
                     TaskModel::STATE_NEW,
                     TaskModel::STATE_UNDERREVIEW,
-                    TaskModel::STATE_HOLD
+                    TaskModel::STATE_HOLD,
+                    TaskModel::STATE_FIXED
                 ]
             ]);
         }

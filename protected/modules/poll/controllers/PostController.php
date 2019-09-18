@@ -23,11 +23,11 @@ use app\modules\poll\models\Response;
 use app\modules\poll\models\Type;
 use app\modules\poll\models\search\Post as PostSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * PostController implements the CRUD actions for Post model.
@@ -68,18 +68,18 @@ class PostController extends TController
 
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole("Manager");
-                        }
+                        'groups' => [
+                            'HR'
+                        ]
                     ],
                     [
                         'actions' => [
                             'response'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole("Employee");
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [

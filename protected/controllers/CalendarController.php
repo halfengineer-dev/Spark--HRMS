@@ -1,30 +1,33 @@
 <?php
-
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\Calendar;
 use app\models\User;
-use app\models\search\Calendar as CalendarSearch;
-use Yii;
-use yii\web\HttpException;
-use yii\web\NotFoundHttpException;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\employee\models\Profile;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\Team;
-use yii2fullcalendar\models\Event;
 use app\modules\pms\models\Task;
-use app\modules\training\models\Session;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
+use app\modules\pms\models\Team;
 use app\modules\training\models\Attendee;
+use app\modules\training\models\Session;
+use Yii;
+use yii2fullcalendar\models\Event;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * CalendarController implements the CRUD actions for Calendar model.
@@ -46,15 +49,12 @@ class CalendarController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',
-                            'delete',
                             'ajax',
                             'review'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        
+                        'ranks' => [
+                            '>=100'
                         ]
                     ],
                     [
@@ -71,7 +71,6 @@ class CalendarController extends TController
                             return User::isAdmin();
                         }
                     ]
-                
                 ]
             ],
             'verbs' => [
@@ -95,28 +94,28 @@ class CalendarController extends TController
         $projects = Team::find();
         $events = [];
         $projects->andWhere([
-            'user_id'=>\Yii::$app->user->id,
+            'user_id' => \Yii::$app->user->id
         ]);
-        
+
         if ($projects != null) {
             foreach ($projects->each() as $model) {
-                
+
                 $event = new Event();
                 $event->id = $model->project->id;
                 $event->title = "End: " . $model->project;
-                $event->url =  $model->project->url;
-                $event->start = date('Y-m-d', strtotime( $model->project->planned_end_date));
+                $event->url = $model->project->url;
+                $event->start = date('Y-m-d', strtotime($model->project->planned_end_date));
                 $event->backgroundColor = "#fa5604";
                 $event->borderColor = "#fa5604";
                 $events[] = $event;
             }
             foreach ($projects->each() as $model) {
-                
+
                 $event = new Event();
-                $event->id =  $model->project->id;
-                $event->title = "Start: " .  $model->project;
-                $event->url =  $model->project->url;
-                $event->start = date('Y-m-d', strtotime( $model->project->planned_start_date));
+                $event->id = $model->project->id;
+                $event->title = "Start: " . $model->project;
+                $event->url = $model->project->url;
+                $event->start = date('Y-m-d', strtotime($model->project->planned_start_date));
                 $event->backgroundColor = "#228B22";
                 $event->borderColor = "#228B22";
                 $events[] = $event;
@@ -130,15 +129,14 @@ class CalendarController extends TController
                 Task::STATE_INPROGRESS
             ]
         ]);
-        
-        
+
         $query->andWhere([
-            'assign_to_id'=>\Yii::$app->user->id,
+            'assign_to_id' => \Yii::$app->user->id
         ]);
-        
+
         if ($query != null) {
             foreach ($query->each() as $model) {
-                
+
                 $event = new Event();
                 $event->id = $model->id;
                 $event->title = ' Task: ' . $model->title;
@@ -149,23 +147,28 @@ class CalendarController extends TController
                 $events[] = $event;
             }
         }
-        
+
         $now = strtotime(date('Y-m', strtotime('last month')));
         $month_end = date('Y-m-t', strtotime('+ 1 month'));
         $month_start = date('Y-m-d', $now);
-        
+
         $query = LeaveRequest::find()->where([
-            'or',[ 'state_id' => LeaveRequest::STATE_APPROVED],
-            ['created_by_id' => Yii::$app->user->id]
+            'or',
+            [
+                'state_id' => LeaveRequest::STATE_APPROVED
+            ],
+            [
+                'created_by_id' => Yii::$app->user->id
+            ]
         ])->orwhere([
             'between',
             'start_date',
             $month_start,
             $month_end
         ]);
-        
+
         $query->andWhere([
-            'created_by_id'=>\Yii::$app->user->id,
+            'created_by_id' => \Yii::$app->user->id
         ]);
         $leaves = $query->one();
 
@@ -177,13 +180,13 @@ class CalendarController extends TController
 
                     $dept = $leaves->createdBy->department;
                     $full_name = $leaves->createdBy->full_name;
-                    
+
                     if ($dept != null) {
-                        $name = ' Leave: '.$full_name . ' [' . $dept . ']';
+                        $name = ' Leave: ' . $full_name . ' [' . $dept . ']';
                     } else {
-                        $name = ' Leave: '.$full_name;
+                        $name = ' Leave: ' . $full_name;
                     }
-                    
+
                     if ($leaves->is_halfday == 1) {
                         $title = $name . ' (H)';
                     } elseif ($leaves->is_shortleave == 1) {
@@ -200,7 +203,7 @@ class CalendarController extends TController
                 }
             }
         }
-        
+
         $query2 = Record::find()->where([
             'day' => date('Y-m-d')
         ])->andWhere([
@@ -211,17 +214,17 @@ class CalendarController extends TController
                 Record::STATE_UNAPPROVED_HD
             ]
         ]);
-        
+
         $query2->andWhere([
-            'created_by_id'=>\Yii::$app->user->id,
+            'created_by_id' => \Yii::$app->user->id
         ]);
-        
+
         $attendances = $query2->one();
-        
+
         if ($attendances != null) {
-            
+
             if (strtotime($attendances) >= strtotime($month_start) && strtotime($attendances) <= strtotime($month_end)) {
-                
+
                 if ($attendances->state_id == Record::STATE_UNAPPROVED_HD) {
                     $events[] = array(
                         'title' => $attendances->user->full_name . ' (H)' . "[" . $attendances->user->department . "]",
@@ -229,7 +232,6 @@ class CalendarController extends TController
                         'url' => $attendances->getUrl(),
                         'backgroundColor' => "#ff4c4c"
                     );
-                    
                 } else {
                     $events[] = array(
                         'title' => $attendances->user->full_name . " [" . $attendances->user->department . "]",
@@ -240,19 +242,19 @@ class CalendarController extends TController
                 }
             }
         }
-        
+
         $cur_year = date('Y');
         $query = Profile::find()->where([
             '>=',
             'MONTH(`date_of_birth`)',
-            'date("m")',
+            'date("m")'
         ]);
         $query->andWhere([
-            'resume_id'=>\Yii::$app->user->id,
+            'resume_id' => \Yii::$app->user->id
         ]);
-        
+
         $users = $query->one();
-        
+
         if ($users != null && $users->state_id == User::STATE_ACTIVE) {
             $events[] = [
                 'title' => 'Birthday : ' . $users->full_name,
@@ -261,29 +263,29 @@ class CalendarController extends TController
                 'url' => $users->getUrl()
             ];
         }
-        
+
         $query = Attendee::find()->where([
             'in',
             'state_id',
             [
-                Session::STATE_SCHEDULED,
+                Session::STATE_SCHEDULED
             ]
         ]);
-        
+
         $query->andWhere([
-            'user_id'=>\Yii::$app->user->id,
+            'user_id' => \Yii::$app->user->id
         ]);
-        
+
         foreach ($query->each() as $model) {
             $event = new Event();
             $event->id = $model->session->id;
-            $event->title =  $model->session->getState()  .'  :  '.$model->session->title. ' [ '.$model->session->trainer->full_name.' ] ';
+            $event->title = $model->session->getState() . '  :  ' . $model->session->title . ' [ ' . $model->session->trainer->full_name . ' ] ';
             $event->url = $model->session->url;
             $event->start = date('Y-m-d', strtotime($model->session->date));
             $event->backgroundColor = "#6699FF";
             $events[] = $event;
         }
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'events' => $events
@@ -292,14 +294,13 @@ class CalendarController extends TController
 
     public function getColor($id)
     {
-        
         $colors = array(
             LeaveRequest::STATE_PENDING => "#33a2ff",
             LeaveRequest::STATE_APPROVED => "#00C957",
             LeaveRequest::STATE_CANCELLED => "#808080",
             LeaveRequest::STATE_REJECTED => "#FF7F00"
         );
-        
+
         $values = array_values($colors);
         return $values[$id % count($values)];
     }
@@ -351,7 +352,7 @@ class CalendarController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -379,7 +380,7 @@ class CalendarController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         $model->delete();
         return $this->redirect([
             'index'
@@ -397,10 +398,10 @@ class CalendarController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Calendar::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -410,7 +411,7 @@ class CalendarController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = array(

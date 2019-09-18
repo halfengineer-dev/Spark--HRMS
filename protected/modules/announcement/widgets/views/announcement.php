@@ -1,4 +1,4 @@
-<div class="wrapper pb0 pt0">
+
 	<div class="panel widget notice-view">
 		<div class="panel-heading ">
 			<h3 class="panel-title">
@@ -31,4 +31,4 @@ echo \yii\widgets\ListView::widget([
 		</div>
 
 </div>
-</div>
+

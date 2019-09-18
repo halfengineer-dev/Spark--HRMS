@@ -1,64 +1,59 @@
 <?php
-
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\jui\Tabs;
-use yii\grid\GridView;
-use app\modules\helpdesk\models\Ticket;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\helpdesk\models\search\Ticket */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Helpdesk'), 'url' => ['/helpdesk']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Tickets'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Helpdesk'),
+    'url' => [
+        '/helpdesk'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Ticket'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ?>
-<div class="wrapper">
+<div class = "wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-			
-				<div
-					class="ticket-index">
 
-<?=  \app\components\PageHeader::widget(); ?>
-<div class="panel-body">
-			<div class="content-section clearfix">
+			<div class="ticket-index">
+
+
+				<div class="panel-body">
+				<div class="text-right">
+				<?php echo Html::a('',Url::toRoute(['select']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?></div>
+				
+					<div class="content-section clearfix">
 				<?php
-    
-    echo Tabs::widget([
-        'items' => [
-            [
-                'label' => 'Ticket',
-                'content' => $this->render('@app/modules/helpdesk/views/ticket/_grid.php', [
-                'dataProvider' => $dataProviderTicket,
-                    'searchModel' => $searchModelTicket
-                ])
-            ],
-             [
-                'label' => 'Permission',
-                 'content' => $this->render('@app/modules/helpdesk/views/permission/_grid.php', [
-                 'dataProvider' => $dataProvider,
-                 'searchModel' => $searchModel,
-                ]) 
-            ]  
-        
-        ]
-    ]);
+				$this->context->startPanel();
+				$this->context->addPanelUrl('Tickets',Url::toRoute(['ticket/index']));
+				$this->context->addPanelUrl('Permissions',Url::toRoute(['permission/index']));
+				$this->context->endPanel();
+   
     ?>
 	
 
   </div>
-			
-		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
-				<div class="content-section clearfix">
-					<header class="panel-heading head-border">   <?php //echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+
+				</div>
+				<div class="panel panel-margin">
+					<div class="panel-body">
+						<div class="content-section clearfix">
+							<header class="panel-heading head-border">   <?php //echo strtoupper(Yii::$app->controller->action->id); ?> </header>
 		<?php //echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>
+					</div>
+				</div>
 			</div>
+
 		</div>
-	</div>
-
-</div>
-

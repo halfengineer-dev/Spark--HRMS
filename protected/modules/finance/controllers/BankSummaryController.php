@@ -5,18 +5,18 @@
  */
 namespace app\modules\finance\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\User;
+use app\modules\company\models\Bank as CompanyBank;
 use app\modules\finance\models\BankSummary;
 use app\modules\finance\models\Currency;
 use app\modules\finance\models\search\BankSummary as BankSummarySearch;
-use app\modules\company\models\Bank as CompanyBank;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
-use app\models\User;
+use Yii;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
 
 /**
  * BankSummaryController implements the CRUD actions for BankSummary model.
@@ -51,13 +51,14 @@ class BankSummaryController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
-                        ],
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                    ],
                     [
                         'actions' => [
 
@@ -270,7 +271,7 @@ class BankSummaryController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the BankSummary model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\company\controllers;
 
@@ -13,11 +19,11 @@ use app\modules\company\models\search\Company as CompanySearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use yii\imagine\Image;
 /**
  * CompanyController implements the CRUD actions for Company model.
@@ -54,10 +60,10 @@ class CompanyController extends TController
 										        'image',
 										        'move'
 										],
-										'allow' => true,
-								    'matchCallback' => function () {
-								    return User::isManager();
-								    }
+								    'allow' => true,
+								    'roles' => [
+								        '1'
+								    ]
 								],
 								[
 										'actions' => [

@@ -1,28 +1,27 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\ClientFeedback;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\ClientFeedback as ClientFeedbackSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 
 /**
  * ClientFeedbackController implements the CRUD actions for ClientFeedback model.
@@ -57,12 +56,12 @@ class ClientFeedbackController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',         
+                            'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1','2','8','9'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -85,12 +84,12 @@ class ClientFeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
-        $menu =[];
+        $menu = [];
         $searchModel = new ClientFeedbackSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -99,11 +98,11 @@ class ClientFeedbackController extends TController
             $searchModel->project_id = $project->id;
             $params['ClientFeedback']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -114,7 +113,8 @@ class ClientFeedbackController extends TController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
-        ]);}
+        ]);
+    }
 
     /**
      * Displays a single ClientFeedback model.
@@ -313,7 +313,7 @@ class ClientFeedbackController extends TController
                 break;
             case 'index':
                 {
-                    if ( isset($model->project_id)) {
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),
@@ -406,7 +406,7 @@ class ClientFeedbackController extends TController
                 }
         }
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';

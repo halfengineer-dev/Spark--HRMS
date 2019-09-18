@@ -1,20 +1,26 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\Feed;
 use app\models\User;
 use app\models\search\Feed as FeedSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * FeedController implements the CRUD actions for Feed model.
@@ -38,8 +44,8 @@ class FeedController extends TController
                             'more'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'ranks' => [
+                            '>=100'
                         ]
                     ],
                     [
@@ -57,7 +63,6 @@ class FeedController extends TController
                             return User::isAdmin();
                         }
                     ]
-                
                 ]
             ],
             'verbs' => [
@@ -152,7 +157,7 @@ class FeedController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -180,17 +185,17 @@ class FeedController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         $model->delete();
         return $this->redirect([
             'index'
         ]);
     }
+
     public function actionClear($truncate = true)
     {
-        
         $query = Feed::find();
-        
+
         foreach ($query->batch() as $models) {
             foreach ($models as $model) {
                 $model->delete();
@@ -203,7 +208,7 @@ class FeedController extends TController
             'index'
         ]);
     }
-    
+
     /**
      * Finds the Feed model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -215,10 +220,10 @@ class FeedController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Feed::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -228,7 +233,7 @@ class FeedController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = array(
@@ -242,7 +247,7 @@ class FeedController extends TController
                 }
                 break;
             case 'index':
-                {  
+                {
                     $this->menu['clear'] = array(
                         'label' => '<span class=" glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -255,7 +260,6 @@ class FeedController extends TController
                         ],
                         'visible' => User::isAdmin()
                     );
-                    
                 }
                 break;
             case 'update':

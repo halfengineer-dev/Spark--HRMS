@@ -61,9 +61,9 @@ class SkillProjectController extends TController
 
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1','2','8','9'
+                        ]
                     ],
                     [
                         'actions' => [

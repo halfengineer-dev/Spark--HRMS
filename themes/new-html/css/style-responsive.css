@@ -1,8 +1,12 @@
 
 /* MEDIA QUERIES */
 
-
-
+@media screen and (max-width: 1470px) and (min-width:991px)
+{
+    .project-card .col-md-3 {
+    width: 50% !important;
+}
+}
 @media screen and (max-width: 1024px) {
 
     body {
@@ -97,6 +101,8 @@
 
 
 @media screen and (max-width: 767px) {
+    ul.btn-group.list-inline {
+    position: relative !important;}
 
     .search-content {
         position: relative;
@@ -277,7 +283,11 @@
     .compose-mail .compose-options {
         top: 26px;
     }
-
+    .panel-body.position-relative .table-responsive .summary {
+    position: relative !important;
+    right: 0 !important;
+    top: 0 !important;
+}
 }
 
 @media screen and (max-width: 480px) {

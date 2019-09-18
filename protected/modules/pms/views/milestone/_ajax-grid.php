@@ -10,17 +10,17 @@ use yii\widgets\Pjax;
  */
 
 ?>
-
+<div class="panel">
+    <div class="panel-body position-relative">
 <div class="row mr0">
-	<div class="panel-body pr0">
+	<div class="col-md-12">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
 </div>
-<div class="panel">
-	<div class="panel-body">
+
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'milestone-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
@@ -45,10 +45,10 @@ echo TGridView::widget([
                             }
                         ],
                         /* 'description:html',*/
-                        /* 'planned_start_date:date',*/
-                        /* 'planned_end_date:date',*/
-                        /* 'actual_start_date:datetime',*/
-                        /* 'actual_end_date:datetime',*/
+                         'planned_start_date:date',
+                         'planned_end_date:date',
+                         'actual_start_date:datetime',
+                         'actual_end_date:datetime',
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',
@@ -57,21 +57,21 @@ echo TGridView::widget([
                                 return $data->getStateBadge();
                             }
                         ],
-                        [
+                        /* [
                             'attribute' => 'currency_type',
                             'value' => function ($data) {
                                 return $data->getCurrencyType();
                             }
-                        ],
-                        'amount',
-                        /* 'created_on:datetime',*/
-                        [
+                        ], */
+                        'amountCurrency',
+                         'created_on:datetime',
+                       /*  [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('created_by_id');
                             }
-                        ],
+                        ], */
 
                         [
                             'class' => 'app\components\TActionColumn',

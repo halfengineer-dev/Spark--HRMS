@@ -21,7 +21,8 @@ class TestCaseType extends TestCaseTypeModel
     public function rules()
     {
         return [
-            [['id', 'state_id', 'type_id', 'created_by_id'], 'integer'],
+            [['id', 'state_id', 'type_id'], 'integer'],
+            [['created_by_id'], 'string'],
             [['title', 'description', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,7 @@ class TestCaseType extends TestCaseTypeModel
      */
     public function search($params)
     {
-        $query = TestCaseTypeModel::find();
+        $query = TestCaseTypeModel::find()->alias('t')->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,15 +63,15 @@ class TestCaseType extends TestCaseTypeModel
         }
 
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id,
+            't.state_id' => $this->state_id,
+            't.type_id' => $this->type_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 't.id', $this->id])
+            ->andFilterWhere(['like', 't.title', $this->title])
+            ->andFilterWhere(['like', 't.description', $this->description])
+            ->andFilterWhere(['like', 't.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

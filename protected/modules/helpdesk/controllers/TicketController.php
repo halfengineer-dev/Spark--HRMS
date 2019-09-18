@@ -1,20 +1,26 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\helpdesk\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 use app\modules\helpdesk\models\search\TicketType;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
@@ -38,7 +44,6 @@ class TicketController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'update',
                             'mass',
                         ],
                         'allow' => true,
@@ -58,11 +63,12 @@ class TicketController extends TController
                             'search',
                             'select',
                             'category',
-                            'conclusion'
+                            'conclusion',
+                            'update'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'ranks' => [
+                            '>=100'
                         ]
                     ]
                 ]
@@ -91,22 +97,25 @@ class TicketController extends TController
      *
      * @return mixed
      */
+ 
     public function actionIndex()
     {
-        $searchModelTicket = new \app\modules\helpdesk\models\search\Ticket();
-        $dataProviderTicket = $searchModelTicket->search(Yii::$app->request->queryParams);
-        $searchModel = new \app\modules\helpdesk\models\search\Permission();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        $searchModel = new TicketSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
         $this->updateMenuItems();
+        if (\yii::$app->request->isAjax) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'searchModelTicket' => $searchModelTicket,
-            'dataProviderTicket' => $dataProviderTicket
+            'dataProvider' => $dataProvider
         ]);
     }
-
+    
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
@@ -534,7 +543,6 @@ class TicketController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign'),
-                            'visible' => User::hasRole('Manager')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

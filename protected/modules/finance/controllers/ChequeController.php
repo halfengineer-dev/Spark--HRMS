@@ -11,23 +11,22 @@
  */
 namespace app\modules\finance\controllers;
 
-use Yii;
-use app\modules\finance\models\Cheque;
-use app\modules\finance\models\search\Cheque as ChequeSearch;
+use Imagine\Image\ManipulatorInterface;
+use app\components\TActiveForm;
 use app\components\TController;
+use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\User;
+use app\modules\company\models\Company;
+use app\modules\finance\models\Cheque;
+use app\modules\finance\models\Expense;
+use app\modules\finance\models\search\Cheque as ChequeSearch;
+use Yii;
+use yii\imagine\Image;
+use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
-use yii\imagine\Image;
-use app\models\User;
-use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\finance\models\Expense;
-use app\modules\company\models\Company;
-use Imagine\Image\ManipulatorInterface;
-use Mpdf\Mpdf;
-use app\components\TPdfWriter;
 
 /**
  * ChequeController implements the CRUD actions for Cheque model.
@@ -48,7 +47,7 @@ class ChequeController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -67,9 +66,10 @@ class ChequeController extends TController
                             'image'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -158,8 +158,8 @@ class ChequeController extends TController
             if (! empty($image)) {
                 $image->saveAs(UPLOAD_PATH . $image->baseName . '.' . $image->extension);
                 $model->image_file = $image->baseName . '.' . $image->extension;
-            $model->save();
-            return $this->redirect($model->getUrl());
+                $model->save();
+                return $this->redirect($model->getUrl());
             }
         }
         $this->updateMenuItems();
@@ -251,24 +251,23 @@ class ChequeController extends TController
         $model = Cheque::findOne($id);
         if (empty($model))
             throw new NotFoundHttpException('The requested page does not exist.');
-            $file = UPLOAD_PATH . $model->image_file;
-            
-            if (! is_file($file)) {
-                
-                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
-                
-            }
-            if ($thumbnail) {
-                $h = is_numeric($thumbnail) ? $thumbnail : 100;
-                
-                $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
-                $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
-                $img->save($thumb_path);
-                $file = $thumb_path;
-            }
-            return Yii::$app->response->sendFile($file);
+        $file = UPLOAD_PATH . $model->image_file;
+
+        if (! is_file($file)) {
+
+            $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+        }
+        if ($thumbnail) {
+            $h = is_numeric($thumbnail) ? $thumbnail : 100;
+
+            $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
+            $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+            $img->save($thumb_path);
+            $file = $thumb_path;
+        }
+        return Yii::$app->response->sendFile($file);
     }
-    
+
     /**
      * Deletes an existing Cheque model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -302,7 +301,7 @@ class ChequeController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Cheque model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

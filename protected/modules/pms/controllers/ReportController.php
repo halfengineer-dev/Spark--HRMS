@@ -12,6 +12,8 @@
 namespace app\modules\pms\controllers;
 
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\attendance\models\Record;
 use app\modules\pms\models\Invoice;
@@ -26,10 +28,7 @@ use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
-use app\modules\company\models\Company;
-
+use app\modules\pms\models\Client;
 class ReportController extends TController
 {
 
@@ -48,16 +47,33 @@ class ReportController extends TController
                             'project',
                             'task',
                             'invoice',
-                            'milestone',
-                            'timer',
-                            'reminder',
-                            'stop-all',
-                            'client'
+                            'milestone'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Marketing',
+                            'Project Coordinator'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'timer',
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                           '>=1000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'client',
+                            'reminder',
+                            'stop-all'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'Directors'
+                        ]
                     ]
                 ]
             ]
@@ -81,12 +97,18 @@ class ReportController extends TController
             $dataProvider->query->andWhere([
                 't.company_id' => $company_id
             ]);
-        } 
+        }
         if($client_id != null){
             $dataProvider->query->andWhere([
                 'client_id' => $client_id
             ]);
-        } 
+        }else{
+            $dataProvider->query->andWhere([
+                '!=',
+                't.client_id',
+                Client:: INHOUSE
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,

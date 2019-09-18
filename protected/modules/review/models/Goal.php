@@ -73,6 +73,14 @@ class Goal extends \app\components\TActiveRecord
 
     const TYPE_YEARLY = 3;
 
+    public function isAllowed()
+    {
+        if (Yii::$app->user->identity->id == $this->user_id)
+            return true;
+           
+            return parent::isAllowed();
+    }
+    
     public static function getStateOptions()
     {
         return [

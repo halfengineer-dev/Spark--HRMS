@@ -21,12 +21,12 @@ use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\pms\models\Milestone;
 use yii\helpers\Url;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -65,9 +65,9 @@ class InvoiceController extends TController
                             'export-pdf'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1','2','8','9'
+                        ]
                     ],
                     [
                         'actions' => [

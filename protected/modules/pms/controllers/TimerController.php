@@ -18,10 +18,10 @@ use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * TimerController implements the CRUD actions for Timer model.
@@ -55,9 +55,9 @@ class TimerController extends TController
                             'update'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'ranks' => [
+                            '>=1000'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -68,9 +68,9 @@ class TimerController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [

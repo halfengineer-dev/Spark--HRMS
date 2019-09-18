@@ -13,13 +13,13 @@ namespace app\modules\qa\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\qa\models\Request;
 use app\modules\qa\models\Timer;
 use app\modules\qa\models\search\Timer as TimerSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -54,24 +54,24 @@ class TimerController extends TController
                             'index',
                             'add',
                             'update',
-                            'clone'
+                            'clone',
+                            'view'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1'
+                        ]
                     ],
                     [
                         'actions' => [
-                            'view',
                             'ajax',
                             'start',
                             'stop'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [

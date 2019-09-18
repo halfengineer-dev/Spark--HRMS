@@ -19,13 +19,13 @@ use app\modules\pms\models\Task;
 use app\modules\pms\models\TaskType;
 use app\modules\pms\models\search\Task as TaskSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\helpers\Url;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Permission;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -47,6 +47,7 @@ class TaskController extends TController
                             'clear',
                             'delete',
                             'mass',
+                            'fix-underreview'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -58,12 +59,12 @@ class TaskController extends TController
                             'add',
                             'update',
                             'clone',
-                            'fix-underreview'
+                           
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'ranks' => [
+                            '>=1000'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -75,9 +76,9 @@ class TaskController extends TController
                             'issue'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Employee');
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [

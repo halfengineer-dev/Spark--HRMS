@@ -7,14 +7,14 @@ namespace app\modules\finance\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use app\modules\finance\models\Projection;
 use app\modules\finance\models\search\Projection as ProjectionSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -51,16 +51,17 @@ class ProjectionController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
+                        'groups' => [
+                            'Marketing',
+                            'Directors'
+                        ]
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -117,7 +118,7 @@ class ProjectionController extends TController
         $model->loadDefaultValues();
         $model->state_id = Projection::STATE_ACTIVE;
         $model->setPrevProjection();
-        
+
         $model->checkRelatedData([
             'company_id' => Company::class,
             'created_by_id' => User::class,
@@ -147,7 +148,7 @@ class ProjectionController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -173,40 +174,39 @@ class ProjectionController extends TController
         }
         return $response;
     }
-    
+
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Projection();
         $model->loadDefaultValues();
         $model->state_id = Projection::STATE_ACTIVE;
-        
-        $model->date  = $old->date;
-        
-        $model->income  = $old->income;
-        
-        $model->expense  = $old->expense;
-        
-        $model->currency_id  = $old->currency_id;
 
-        $model->company_id  = $old->company_id;
+        $model->date = $old->date;
 
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+        $model->income = $old->income;
+
+        $model->expense = $old->expense;
+
+        $model->currency_id = $old->currency_id;
+
+        $model->company_id = $old->company_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing Projection model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -217,7 +217,7 @@ class ProjectionController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -262,10 +262,10 @@ class ProjectionController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Projection::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -275,7 +275,7 @@ class ProjectionController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -331,7 +331,7 @@ class ProjectionController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
