@@ -33,12 +33,19 @@ body {
 	border:0 !important
 }
 
-
+.text-right a
+{
+	font-size:16px;
+}
 .mb-10
 {
 	margin-bottom:10px;
 }
 /*custom css*/
+.right-section.col-sm-10 p
+{
+	margin-top:20px;
+}
 
 .side-navigation li{
 	list-style: none;

@@ -9,7 +9,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\base;
 
 use app\models\User;
@@ -31,36 +30,43 @@ use app\modules\qa\models\Type;
 use app\modules\qa\models\TestCaseType;
 use app\modules\finance\models\Currency;
 use app\modules\announcement\models\Category;
+use app\modules\rbac\models\Rule;
+
 class TDefaultData
 {
 
     public static function data()
     {
         User::log(__FUNCTION__);
-        
+
         Currency::sync();
-        
+
         UserRole::addData([
             [
                 'title' => 'Directors',
-                'rank_id' => 100000
+                'rank_id' => 100000,
+                'modules' => ['*']
             ],
-            
+
             [
                 'title' => 'GeneralManager',
-                'rank_id' => 10000
+                'rank_id' => 10000,
+                'modules' => ['attendance','pms','favorite','qa','helpdesk','training','review']
             ],
             [
                 'title' => 'Manager',
-                'rank_id' => 1000
+                'rank_id' => 1000,
+                'modules' => ['pms','favorite','qa','helpdesk','training','review']
             ],
             [
                 'title' => 'TeamLead',
-                'rank_id' => 500
+                'rank_id' => 500,
+                'modules' => ['pms','favorite','qa','helpdesk','training']
             ],
             [
                 'title' => 'Employee',
-                'rank_id' => 100
+                'rank_id' => 100,
+                'modules' => ['pms','favorite','qa','helpdesk','training']
             ],
             [
                 'title' => 'Trainee',
@@ -71,7 +77,7 @@ class TDefaultData
                 'rank_id' => 1
             ]
         ]);
-        
+
         User::addData([
             [
                 'full_name' => 'admin',
@@ -82,10 +88,10 @@ class TDefaultData
         ]);
         Type::addData([
             [
-                'title' => 'Regression',
+                'title' => 'Regression'
             ],
             [
-                'title' => 'Sanity',
+                'title' => 'Sanity'
             ],
             [
                 'title' => 'Bugs Resolved'
@@ -99,15 +105,15 @@ class TDefaultData
             [
                 'title' => 'Database Test Cases',
                 'description' => 'Database Test Cases'
-            ],
-        ]); 
+            ]
+        ]);
         TestPlan::addData([
             [
                 'title' => 'All',
                 'description' => 'All'
             ]
         ]);
-        
+
         Platform::addData([
             [
                 'title' => 'Designing',
@@ -146,9 +152,9 @@ class TDefaultData
                 'description' => 'Angular/Node'
             ]
         ]);
-        
+
         ProjectType::addData([
-            
+
             [
                 'title' => 'Software Development',
                 'description' => 'Software Development inlcuding Web, Mobile Apps'
@@ -165,7 +171,7 @@ class TDefaultData
                 'title' => 'IT/Hardware/Servers',
                 'description' => 'IT/Hardware'
             ],
-            
+
             [
                 'title' => 'HR/Admin',
                 'description' => 'Mobile Apps'
@@ -222,7 +228,7 @@ class TDefaultData
         SupportType::addData([
             [
                 'title' => 'General'
-            ],
+            ],  
             [
                 'title' => 'Login/signup Problem'
             ],
@@ -232,19 +238,22 @@ class TDefaultData
             [
                 'title' => 'Invoices'
             ],
-            [
+            [  
                 'title' => 'Any other Problems'
             ]
         ]);
 
         HelpDeskType::addData([
             [
-                'title' => 'HR'
+                'title' => 'HR',
+                'description' => 'Click here to raise a ticket for any query regarding Leaves, Salary, Attendance, Work environment or Management.'
             ],
             [
-                'title' => 'IT'
+                'title' => 'IT',
+                'description' => 'Click here to raise a ticket for any issue or request regarding GIT Workflow, Web Hosting, Network or Internet 
+                                  related problems, Server Maintenance, Computer Hardware and Software or any other IT related matter.'
             ]
-        ]);  
+        ]);
         TicketType::addData([
             [
                 'title' => 'PC Hardware',
@@ -283,7 +292,7 @@ class TDefaultData
                 'type_id' => 6
             ]
         ]);
-        
+
         InventoryType::addData([
             [
                 'title' => 'Packet'
@@ -295,24 +304,21 @@ class TDefaultData
                 'title' => 'Other'
             ]
         ]);
-        if(\Yii::$app->hasModule('announcement')){
-                Category::addData([
-                    [
-                        'title' => 'General',
-                    ],
-                    [
-                        'title' => 'Event',
-                    ],
-                    [
-                        'title' => 'HR',
-                    ],
-                    [
-                        'title' => 'Critical',
-                    ]
-                    
-                ]);
-        }
-        
+        Category::addData([
+            [
+                'title' => 'General'
+            ],
+            [
+                'title' => 'Event'
+            ],
+            [
+                'title' => 'HR'
+            ],
+            [
+                'title' => 'Critical'
+            ]
+        ]);
+
         User::log(__FUNCTION__ . "End");
     }
 }

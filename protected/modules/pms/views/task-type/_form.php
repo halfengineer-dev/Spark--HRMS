@@ -15,15 +15,14 @@ use app\models\User;
     <?php
     $form = TActiveForm::begin([
         //'layout' => 'horizontal',
-        'id' => 'task-type-form'
+        'id' => 'task-type-form',
+        'enableClientValidation' => false
     ]);
-    
-    echo $form->errorSummary($model);
     ?>
 
 <div class="col-md-3">
 	<?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>
 </div>
 <div class="col-md-9">

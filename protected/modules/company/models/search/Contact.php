@@ -21,7 +21,8 @@ class Contact extends ContactModel
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'company_id', 'created_by_id'], 'integer'],
+            [['id', 'type_id', 'state_id'], 'integer'],
+            [['company_id', 'created_by_id'], 'string'],
             [['name', 'landline_no', 'mobile_no', 'email', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,9 @@ class Contact extends ContactModel
      */
     public function search($params)
     {
-        $query = ContactModel::find();
+        $query = ContactModel::find()->alias('c')
+        ->joinWith('company as cm')
+        ->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,18 +65,18 @@ class Contact extends ContactModel
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id,
+            'c.type_id' => $this->type_id,
+            'c.state_id' => $this->state_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'name', $this->name])
-            ->andFilterWhere(['like', 'landline_no', $this->landline_no])
-            ->andFilterWhere(['like', 'mobile_no', $this->mobile_no])
-            ->andFilterWhere(['like', 'email', $this->email])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'c.id', $this->id])
+            ->andFilterWhere(['like', 'c.name', $this->name])
+            ->andFilterWhere(['like', 'c.landline_no', $this->landline_no])
+            ->andFilterWhere(['like', 'c.mobile_no', $this->mobile_no])
+            ->andFilterWhere(['like', 'c.email', $this->email])
+            ->andFilterWhere(['like', 'c.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'cm.title', $this->company_id])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

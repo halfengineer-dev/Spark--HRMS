@@ -21,7 +21,8 @@ class Department extends DepartmentModel
     public function rules()
     {
         return [
-            [['id', 'state_id', 'manager_id'], 'integer'],
+            [['id', 'state_id'], 'integer'],
+            [['manager_id'], 'string'],
             [['title', 'email', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,7 @@ class Department extends DepartmentModel
      */
     public function search($params)
     {
-        $query = DepartmentModel::find();
+        $query = DepartmentModel::find()->alias('d')->joinWith('manager as m');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,14 +63,14 @@ class Department extends DepartmentModel
         }
 
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
-            'manager_id' => $this->manager_id,
+            'd.state_id' => $this->state_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'email', $this->email])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'd.id', $this->id])
+            ->andFilterWhere(['like', 'd.title', $this->title])
+            ->andFilterWhere(['like', 'd.email', $this->email])
+            ->andFilterWhere(['like', 'd.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'm.full_name', $this->manager_id]);
 
         return $dataProvider;
     }

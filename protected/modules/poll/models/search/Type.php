@@ -47,7 +47,7 @@ class Type extends TypeModel
      */
     public function search($params)
     {
-        $query = TypeModel::find()->joinWith('createdBy as cb');
+        $query = TypeModel::find()->alias('p')->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -63,12 +63,12 @@ class Type extends TypeModel
         }
 
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
+            'p.state_id' => $this->state_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'created_on', $this->created_on])
+        $query->andFilterWhere(['like', 'p.id', $this->id])
+            ->andFilterWhere(['like', 'p.title', $this->title])
+            ->andFilterWhere(['like', 'p.created_on', $this->created_on])
             ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;

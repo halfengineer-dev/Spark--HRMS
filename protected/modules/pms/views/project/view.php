@@ -59,19 +59,19 @@ $this->params['breadcrumbs'][] = (string) $model;
                         $this->context->addPanelUrl('Bugs',Url::toRoute(['task/issue','id'=>$model->id]));
                         $this->context->addPanelUrl('Teams',Url::toRoute(['team/index','id'=>$model->id]));
                         $this->context->addPanel('Files', 'files', 'File', $model, null, true);
-                        if(User::hasRole('Manager')){
+                        if(User::hasDepartment('Project Coordinator')){
                             $this->context->addPanelUrl('Agreements',Url::toRoute(['agreement/index','id'=>$model->id]));
                         }
-                        if(User::hasRole('Manager')){ 
+                        if(User::hasDepartment('Project Coordinator')){
                             $this->context->addPanelUrl('Client Feedback',Url::toRoute(['client-feedback/index','id'=>$model->id]));
                         }
-                        if(User::hasRole('Manager')){
+                        if(User::hasDepartment('Project Coordinator')){
                             $this->context->addPanelUrl('Client Status',Url::toRoute(['client-status/index','id'=>$model->id]));
                         }
-                        if(User::hasRole('Manager')){
+                        if(User::hasDepartment('Project Coordinator')){
                             $this->context->addPanelUrl('Invoices',Url::toRoute(['invoice/index','id'=>$model->id]));
                         }
-                        if(User::hasRole('Manager')){
+                        if(User::hasDepartment('Project Coordinator')){
                             $this->context->addPanelUrl('Milestones',Url::toRoute(['milestone/index','id'=>$model->id]));
                         }
                         $this->context->addPanelUrl('Platforms',Url::toRoute(['project-platform/index','id'=>$model->id]));

@@ -11,6 +11,7 @@
  */
 namespace app\base;
 
+use app\components\TModule;
 use app\models\User;
 use Yii;
 use yii\web\Controller;
@@ -98,8 +99,7 @@ abstract class TBaseController extends Controller
 
             $item['items'] = $list;
         }
-    
-        return $item;
+     return $item;
     }
     
 
@@ -223,10 +223,10 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
             ]);
         }
-       
-        if (yii::$app->hasModule('attendance'))
+        if (TModule::isAllowed('attendance'))
             $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
-        if (yii::$app->hasModule('review'))
+        
+       if (TModule::isAllowed('review'))
             $nav_left['review'] = \app\modules\review\Module::subNav();
         /*  if (yii::$app->hasModule('payroll'))
             $nav_left['payroll'] = \app\modules\payroll\Module::subNav();  */

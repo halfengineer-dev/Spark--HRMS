@@ -27,10 +27,15 @@ class ProjectType extends ProjectTypeModel
                 [
                     'id',
                     'type_id',
-                    'state_id',
-                    'created_by_id'
+                    'state_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                     'created_by_id'
+                ],
+                'string'
             ],
             [
                 [
@@ -66,7 +71,7 @@ class ProjectType extends ProjectTypeModel
      */
     public function search($params)
     {
-        $query = ProjectTypeModel::find();
+        $query = ProjectTypeModel::find()->alias('p')->joinWith('createdBy as cb');
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -82,25 +87,29 @@ class ProjectType extends ProjectTypeModel
         }
         
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            'p.type_id' => $this->type_id,
+            'p.state_id' => $this->state_id
         ]);
         
         $query->andFilterWhere([
             'like',
-            'id',
+            'p.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'p.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'description',
+            'p.description',
             $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
         
         return $dataProvider;

@@ -16,6 +16,7 @@
 namespace app\models;
 
 use Yii;
+use app\modules\rbac\models\Rule;
 
 class UserRole extends \app\components\TActiveRecord
 {
@@ -24,19 +25,21 @@ class UserRole extends \app\components\TActiveRecord
     {
         return (string) $this->title;
     }
+
     public static function findByTitle($title)
     {
         return static::findOne([
             'title' => $title
         ]);
     }
-    
+
     public static function findByRank($id)
     {
         return static::findOne([
             'rank_id' => $id
         ]);
     }
+
     public function getRank()
     {
         return $this->rank_id;
@@ -264,6 +267,23 @@ class UserRole extends \app\components\TActiveRecord
             $model->rank_id = isset($item['rank_id']) ? $item['rank_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
+            if (isset($item['modules'])) {
+                foreach ($item['modules'] as $module) {
+                    $rule = new Rule();
+                    $rule->route = "*";
+
+                    $rule->module = $module;
+
+                    $rule->group_id = null;
+
+                    $rule->role_id = $model->id;
+
+                    $rule->user_id = null;
+                    $rule->state_id = self::STATE_ACTIVE;
+                    $rule->type_id = Rule::TYPE_ALLOW;
+                    $rule->save();
+                }
+            }
         }
     }
 }

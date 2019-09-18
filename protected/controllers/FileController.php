@@ -96,6 +96,7 @@ class FileController extends TController
                         'allow' => true,
                         'ranks' => [
                             '>=100'
+                            ]
                         ],
                         [
                             'actions' => [
@@ -121,12 +122,11 @@ class FileController extends TController
                         ]
                     ]
                 ],
-                'verbs' => [
-                    'class' => \yii\filters\VerbFilter::class,
-                    'actions' => [
-                        'delete' => [
-                            'post'
-                        ]
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::class,
+                'actions' => [
+                    'delete' => [
+                        'post'
                     ]
                 ]
             ]

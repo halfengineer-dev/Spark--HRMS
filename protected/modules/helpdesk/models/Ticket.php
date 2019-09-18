@@ -195,7 +195,8 @@ class Ticket extends \app\components\TActiveRecord
                     'estimated_time',
                     'actual_time',
                     // 'assign_to_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'type_id'
                 ],
                 'required'
             ],

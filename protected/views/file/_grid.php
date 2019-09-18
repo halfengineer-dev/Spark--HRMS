@@ -61,7 +61,7 @@ use yii\widgets\Pjax;
             
             [
                 'class' => 'app\components\TActionColumn',
-                'template' => '{view}{delete}',
+                'template' => '{view} {delete}',
                 'header' => '<a>Actions</a>'
             ]
         ]

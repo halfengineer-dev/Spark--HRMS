@@ -201,10 +201,9 @@ class TicketController extends TController
             throw new NotFoundHttpException('The requested type does not exist.');
         }
         $model->helpdesk_id = $id;
-        $request = Yii::$app->request;
+       
 
-        $get = $request->get();
-
+      
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);

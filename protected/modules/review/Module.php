@@ -9,52 +9,47 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\review;
-use app\components\TController;
+
 use app\components\TModule;
-use app\models\User;
+
 /**
  * review module definition class
  */
 class Module extends TModule
 {
+
     const NAME = 'review';
 
     public $controllerNamespace = 'app\modules\review\controllers';
-	
-	//public $defaultRoute = 'review';
-	
 
-
+    // public $defaultRoute = 'review';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Reviews'), '#', 'key ', Module::isAdmin(), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Feedbacks'), '//review/feedback', 'plug',Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Goals'), '//review/goal', 'plug',Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Monthly'), '//review/goal/manage', 'plug',Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Monthly Feedback'), '//review/monthly-feedback', 'plug',Module::isAdmin()),
-            
+        return self::addMenu(\Yii::t('app', 'Reviews'), '#', 'key ', Module::isAdmin(), [
+            self::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Feedbacks'), '//review/feedback', 'plug', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Goals'), '//review/goal', 'plug', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Monthly'), '//review/goal/manage', 'plug', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Monthly Feedback'), '//review/monthly-feedback', 'plug', Module::isAdmin())
         ]);
     }
-   
+
     public static function dbFile()
     {
         return __DIR__ . '/db/install.sql';
     }
-   
-    
-   /* public static function getRules()
-    {
-        return [
-            
-            'review/<id:\d+>/<title>' => 'review/post/view',
-           // 'review/post/<id:\d+>/<file>' => 'review/post/image',
-           //'review/category/<id:\d+>/<title>' => 'review/category/type'
-        
-        ];
-    }
-    */
-    
+
+    /*
+     * public static function getRules()
+     * {
+     * return [
+     *
+     * 'review/<id:\d+>/<title>' => 'review/post/view',
+     * // 'review/post/<id:\d+>/<file>' => 'review/post/image',
+     * //'review/category/<id:\d+>/<title>' => 'review/category/type'
+     *
+     * ];
+     * }
+     */
 }

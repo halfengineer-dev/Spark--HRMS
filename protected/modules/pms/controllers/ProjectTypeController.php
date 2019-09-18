@@ -250,6 +250,17 @@ class ProjectTypeController extends TController
             'index'
         ]);
     }
+    
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $status = ProjectType::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
 
     /**
      * Finds the ProjectType model based on its primary key value.
