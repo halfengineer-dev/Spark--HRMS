@@ -44,14 +44,13 @@ class ProfileController extends TController
 												'add',
 												'view',
 												'update',
-												//'delete',
 												'ajax',
 												'mass'
 										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
+								    'allow' => true,
+								    'roles' => [
+								        '1'
+								    ]
 								],
 								[
 										'actions' => [

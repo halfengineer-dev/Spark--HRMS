@@ -54,9 +54,9 @@ class SummaryController extends TController
                             'balance-sheet'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isManager();
-                        }
+                        'groups' => [
+                            'Directors'
+                        ]
                     ]
                 ]
             ]

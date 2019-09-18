@@ -18,10 +18,10 @@ use app\modules\poll\models\Post;
 use app\modules\poll\models\Response;
 use app\modules\poll\models\search\Response as ResponseSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * ResponseController implements the CRUD actions for Response model.
@@ -57,9 +57,9 @@ class ResponseController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole("Manager");
-                        }
+                        'groups' => [
+                            'HR'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -67,9 +67,9 @@ class ResponseController extends TController
                             'update'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole("Employee");
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -303,14 +303,7 @@ class ResponseController extends TController
                 break;
             case 'update':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+               
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

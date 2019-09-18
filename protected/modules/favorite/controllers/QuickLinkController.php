@@ -16,11 +16,11 @@ use app\modules\favorite\models\QuickLink;
 use app\modules\favorite\models\search\QuickLink as QuickLinkSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * QuickLinkController implements the CRUD actions for QuickLink model.
@@ -58,8 +58,8 @@ class QuickLinkController extends TController
                             'ajax',
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'ranks' => [
+                            '>=100'
                         ]
                     ],
                     [

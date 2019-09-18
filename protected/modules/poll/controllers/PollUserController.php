@@ -19,10 +19,10 @@ use app\modules\poll\models\PollUser;
 use app\modules\poll\models\Post;
 use app\modules\poll\models\search\PollUser as PollUserSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * PollUserController implements the CRUD actions for PollUser model.
@@ -59,9 +59,9 @@ class PollUserController extends TController
                   
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole("Manager");
-                        }
+                        'groups' => [
+                            'HR'
+                        ]
                     ],
                     [
                         'actions' => [

@@ -7,6 +7,8 @@ namespace app\modules\finance\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
@@ -14,8 +16,6 @@ use app\modules\finance\models\Income;
 use app\modules\finance\models\IncomeType;
 use app\modules\finance\models\search\Income as IncomeSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -51,16 +51,17 @@ class IncomeController extends TController
                             'add',
                             'view',
                             'update',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
+                        'groups' => [
+                            'Marketing',
+                            'Directors'
+                        ]
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -116,7 +117,7 @@ class IncomeController extends TController
         $model = new Income();
         $model->loadDefaultValues();
         $model->state_id = Income::STATE_PAID;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -126,7 +127,7 @@ class IncomeController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'company_id' => Company::class,
             'created_by_id' => User::class,
@@ -157,7 +158,7 @@ class IncomeController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -182,7 +183,7 @@ class IncomeController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -205,7 +206,7 @@ class IncomeController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Income model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -239,10 +240,10 @@ class IncomeController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Income::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -252,7 +253,7 @@ class IncomeController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -308,7 +309,7 @@ class IncomeController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

@@ -1,21 +1,26 @@
 <?php
-
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\LoginHistory;
 use app\models\User;
 use app\models\search\LoginHistory as LoginHistorySearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * LoginHistoryController implements the CRUD actions for LoginHistory model.
@@ -140,6 +145,7 @@ class LoginHistoryController extends TController
 
         return $response;
     }
+
     /**
      * Updates an existing LoginHistory model.
      * If update is successful, the browser will be redirected to the 'view' page.

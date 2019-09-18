@@ -1,12 +1,20 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\qa\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\qa\models\Request;
@@ -14,8 +22,6 @@ use app\modules\qa\models\TestPlan;
 use app\modules\qa\models\Type;
 use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -52,9 +58,9 @@ class RequestController extends TController
                             'reassign'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'groups' => [
+                            'QA'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -65,9 +71,9 @@ class RequestController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [

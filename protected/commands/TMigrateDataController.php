@@ -192,9 +192,42 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($task);
                     // return false;
                 }
+                /* Get all feeds of the task */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/Task/model_id/".$model->id);
+                
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the task */
+                
+                /* Get all Comments of the task */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/Task/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/Task/model_id/".$model->id);
+                $files_data = json_decode($files_data_json, true);
+                if ($files_data != null) {
+                    $files_data = $files_data['list'];
+                }
+                if (! empty($files_data)) {
+                    $this->saveFiles($files_data, $model);
+                } 
                } catch (Exception $e) {
-                echo $e->getTraceAsString();
-            }   
+                   self::log(__FUNCTION__ . $e->getTraceAsString());
+            } 
+            
         }
        
     }
@@ -247,6 +280,37 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($model->errors);
                 // return false;
             }
+            /* Get all feeds of the Milestone */
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ProjectMilestone/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the Milestone */
+            
+            /* Get all Comments of the Milestone */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ProjectMilestone/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            } 
+            $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/Project/ProjectMilestone/".$model->id);
+            $files_data = json_decode($files_data_json, true);
+            if ($files_data != null) {
+                $files_data = $files_data['list'];
+            }
+            if (! empty($files_data)) {
+                $this->saveFiles($files_data, $model);
+            } 
         }
        
     }
@@ -288,9 +352,42 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($model);
                     // return false;
                 }
+                /* Get all feeds of the Project Invoice */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/Projectinvoice/model_id/".$model->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the Project Invoice */
+                
+                /* Get all Comments of the Project Invoice */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/Projectinvoice/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                /* End of Comments data of the Project Invoice */
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/Projectinvoice/model_id/".$model->id);
+                $files_data = json_decode($files_data_json, true);
+                if ($files_data != null) {
+                    $files_data = $files_data['list'];
+                }
+                if (! empty($files_data)) {
+                    $this->saveFiles($files_data, $model);
+                } 
+                
             } catch (Exception $e) {
-                echo $e->getTraceAsString();
-            } 
+                self::log(__FUNCTION__ . $e->getTraceAsString());
+            }
         }
        
     }
@@ -327,12 +424,43 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($model);
                     // return false;
                 }
-                if (! empty($feedbacks['files'])) {
-                    $this->saveFiles($feedbacks['files'], $project);
+                /* Get all feeds of the Client Feedback */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ProjectFeedback/model_id/".$model->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
                 }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the Client Feedback */
+                
+                /* Get all Comments of the Client Feedback */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ProjectFeedback/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                /* End of Comments data of the Client Feedback */
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ProjectFeedback/model_id/".$model->id);
+                $files_data = json_decode($files_data_json, true);
+                if ($files_data != null) {
+                    $files_data = $files_data['list'];
+                }
+                if (! empty($files_data)) {
+                    $this->saveFiles($files_data, $model);
+                } 
+
             } catch (Exception $e) {
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getTraceAsString());
             }
+           
             }
            
         }
@@ -366,12 +494,46 @@ class TMigrateDataController extends TConsoleController
                         VarDumper::dump($model);
                         // return false;
                     }
+                    /* Get all feeds of the Client Status */
+                    $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ClientStatus/model_id/".$model->id);
+                    $feeds_data = json_decode($feeds_data_json, true);
+                    
+                    if ($feeds_data != null) {
+                        $feeds_data = $feeds_data['list'];
+                    }
+                    
+                    if (! empty($feeds_data)) {
+                        $this->saveFeeds($feeds_data, $model);
+                    }
+                    /* End of Feed data of the Client Status */
+                    
+                    /* Get all Comments of the Client Status */
+                    $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ClientStatus/model_id/".$model->id);
+                    $comments_data = json_decode($comments_data_json, true);
+                    if ($comments_data != null) {
+                        $comments_data = $comments_data['list'];
+                    }
+                    
+                    if (! empty($comments_data)) {
+                        $this->saveComments($comments_data, $model);
+                    }
+                    /* End of Comments data of the Client Status */
+                    $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ClientStatus/model_id/".$model->id);
+                    $files_data = json_decode($files_data_json, true);
+                    if ($files_data != null) {
+                        $files_data = $files_data['list'];
+                    }
+                    if (! empty($files_data)) {
+                        $this->saveFiles($files_data, $model);
+                    }
                 } catch (Exception $e) {
-                    echo $e->getTraceAsString();
+                    self::log(__FUNCTION__ . $e->getTraceAsString());
                 }
             }
             
         }
+            
+   
     
     protected function saveCurrency($type)
     {
@@ -435,6 +597,38 @@ class TMigrateDataController extends TConsoleController
                 // return false;
             }
         }
+        /* Get all feeds of the Project Team */
+        $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ProjectTeam/model_id/".$model->id);
+        $feeds_data = json_decode($feeds_data_json, true);
+        
+        if ($feeds_data != null) {
+            $feeds_data = $feeds_data['list'];
+        }
+        
+        if (! empty($feeds_data)) {
+            $this->saveFeeds($feeds_data, $model);
+        }
+        /* End of Feed data of the Project Team */
+        
+        /* Get all Comments of the Project Team */
+        $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ProjectTeam/model_id/".$model->id);
+        $comments_data = json_decode($comments_data_json, true);
+        if ($comments_data != null) {
+            $comments_data = $comments_data['list'];
+        }
+        
+        if (! empty($comments_data)) {
+            $this->saveComments($comments_data, $model);
+        }
+        $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ProjectTeam/model_id/".$model->id);
+        $files_data = json_decode($files_data_json, true);
+        if ($files_data != null) {
+            $files_data = $files_data['list'];
+        }
+        if (! empty($files_data)) {
+            $this->saveFiles($files_data, $model);
+        } 
+        /* End of Comments data of the Project Team */
     }
 
     protected function saveTestRequests($testRequests)
@@ -495,9 +689,42 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($request);
                     // return false;
                 }
+                /* Get all feeds of the Test Request */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/TestRequest/model_id/".$model->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the Test Request */
+                
+                /* Get all Comments of the Test Request */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/TestRequest/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                /* End of Comments data of the Test Request */
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/TestRequest/model_id/".$model->id);
+                $files_data = json_decode($files_data_json, true);
+                if ($files_data != null) {
+                    $files_data = $files_data['list'];
+                }
+                if (! empty($files_data)) {
+                    $this->saveFiles($files_data, $model);
+                } 
              } catch (Exception $e) {
-                echo $e->getTraceAsString();
-            }  
+                 self::log(__FUNCTION__ . $e->getTraceAsString());
+            } 
+            
         }
     }
 
@@ -533,9 +760,34 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($plan);
                 // return false;
             }
+            /* Get all feeds of the Test Plan */
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/TestPlan/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the Test Plan */
+            
+            /* Get all Comments of the Test Plan */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/TestPlan/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data of the Test Plan */
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
+       
     }
     
     protected function saveTestType($type)
@@ -557,9 +809,34 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($type);
                 // return false;
             }
+            /* Get all feeds of the Test Plan */
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/TestType/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the Test Plan */
+            
+            /* Get all Comments of the Test Plan */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/TestType/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data of the Test Plan */
         } catch (Exception $e) {
-            echo $e->getTraceAsString();
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
+        
     }
     
 
@@ -597,9 +874,42 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($platform);
                     // return false;
                 }
+                /* Get all feeds of the Project Platform */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ProjectPlatform/model_id/".$model->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the Project Platform */
+                
+                /* Get all Comments of the Project Platform */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ProjectPlatform/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                /* End of Comments data of the Project Platform */
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ProjectPlatform/model_id/".$model->id);
+                $files_data = json_decode($files_data_json, true);
+                if ($files_data != null) {
+                    $files_data = $files_data['list'];
+                }
+                if (! empty($files_data)) {
+                    $this->saveFiles($files_data, $model);
+                } 
             } catch (Exception $e) {
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getTraceAsString());
             }
+                     
         }
     }
 
@@ -686,7 +996,7 @@ class TMigrateDataController extends TConsoleController
  
         
         /* Get all feeds of the user */
-      /*  $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/id/".$user->id);
+       $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/id/".$user->id."type/User");
         $feeds_data = json_decode($feeds_data_json, true);
       
         if ($feeds_data != null) {
@@ -695,11 +1005,11 @@ class TMigrateDataController extends TConsoleController
         
         if (! empty($feeds_data)) {
             $this->saveFeeds($feeds_data, $user);
-        }  */ 
+        }   
         /* End of Feed data of the user */
         
         /* Get all commments of the user */
-     /*  $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/id/" . $user->id);
+         $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/id/" . $user->id."type/User");
         $comments_data = json_decode($comments_data_json, true);
         if ($comments_data != null) {
             $comments_data = $comments_data['list'];
@@ -707,9 +1017,9 @@ class TMigrateDataController extends TConsoleController
      
         if (! empty($comments_data)) {
             $this->saveComments($comments_data, $user);
-        }  */
+        }   
         /* End of Comment data of the user */
-        $this->saveEmployee($data);
+ 
         if ($loadProfile && ! empty($data['profiles'])) {
             $this->saveEmployee($data);
         }
@@ -752,7 +1062,7 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($profile);
             $model->id = $profile['user_id'];
-            $model->full_name = preg_replace('/s+/', '',$data["full_name"]);
+            $model->full_name = preg_replace("/ +/", ' ',$data["full_name"]);
             $model->emp_code = isset($profile['emp_id'])? $profile['emp_id']:'null';
             $model->designation_id = empty($profile['offered_designation']) ? 4 : $profile['offered_designation'];
             $model->job_description = empty($profile['job_description']) ? "Yet to be defined" : $profile['job_description'];
@@ -884,14 +1194,16 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($model->errors);
                 }
             } catch (Exception $e) {
-                echo $e->getTraceAsString();
+                self::log(__FUNCTION__ . $e->getTraceAsString());
             }
             
         }
     }
 
     protected function saveFeeds($feeds, $user)
-    {
+    {     
+        $modelType = $user;
+        
         foreach ($feeds as $feed) {
             $model = Feed::findOne($feed['id']);
             if ($model != null) {
@@ -901,17 +1213,17 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($feed);
             $model->id = $feed['id'];
-            $model->model_type = get_class($user);
-            $model->model_id = $user->id;
+            $model->model_type = get_class($modelType);
+            $model->model_id = $modelType->id;
             $model->content = $feed['content'];
             $model->created_on = $feed['create_time'];
             $model->created_by_id = $feed['create_user_id'];
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
                 $model->created_by_id = 3;
-            }
-          
+            };
             if (! $model->save()) {
+                print_r($model->errors);
                 VarDumper::dump($model->errors);
                 // return false;
             }
@@ -921,6 +1233,8 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveComments($comments, $user)
     {
+        $modelType = $user;
+        
         foreach ($comments as $comment) {
          
             $model = Comment::findOne($comment['id']);
@@ -931,8 +1245,8 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($comment);
             $model->id = $comment['id'];
-            $model->model_type = get_class($user);
-            $model->model_id = $user->id;
+            $model->model_type = get_class($modelType);
+            $model->model_id = $modelType->id;
             $model->comment = $comment['comment'];
             $model->created_on = $comment['create_time'];
             $model->created_by_id = $comment['create_user_id'];
@@ -1024,6 +1338,9 @@ class TMigrateDataController extends TConsoleController
             $model->created_on = $address['create_time'];
             $model->created_by_id = $address['user_id'];
             $model->employee_id = $address['user_id'];
+            if($model->address1 == null && $model->address2 != null){
+                $model->address1 = $model->address2;
+            }
             $model->pin_code = isset($address['pin_code'])?$address['pin_code']:0;
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
@@ -1222,6 +1539,8 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveFiles($files, $user)
     {
+        $modelType = $user;
+        
         foreach ($files as $file) {
           
             $attachment = File::findOne($file['id']);
@@ -1234,8 +1553,8 @@ class TMigrateDataController extends TConsoleController
             $attachment->id = $file['id'];
             // $attachment->model_type = $file['model_type'];
             $attachment->project_id = isset($file['project_id'])? $file['project_id']:NULL;
-            $attachment->model_id = $user->id;
-            $attachment->model_type = get_class($user);
+            $attachment->model_id = $modelType->id;
+            $attachment->model_type = get_class($modelType);
             $attachment->type_id = 0;
             $attachment->created_on = $file['create_time'];
             $attachment->created_by_id = $file['create_user_id'];
@@ -1276,7 +1595,7 @@ class TMigrateDataController extends TConsoleController
             $model->create_user_id 	 = $accessCard['user_id'];
             if(isset($model->create_time ) && $model->create_time  == "0000-00-00 00:00:00")
             {
-                $model->created_on = null;
+                $model->create_time = null;
             }
             $user = User::findOne($model->create_user_id);
             if ($user == null) {
@@ -1400,6 +1719,31 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($skill);
                 // return false;
             }
+            
+            /* Get all feeds of the Project Skill */
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ProjectSkill/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the Project Skill */
+            
+            /* Get all Comments of the Project Skill */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ProjectSkill/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data of the Project Skill */
         }
         
     }
@@ -1433,6 +1777,30 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($savepollResponse);
                     // return false;
                 }
+                /* Get all feeds of the  PollResponse */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/PollResponse/model_id/".$model->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the PollResponse */
+                
+                /* Get all Comments of the PollResponse */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/PollResponse/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                /* End of Comments data of the PollResponse */
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
             }
@@ -1458,7 +1826,6 @@ class TMigrateDataController extends TConsoleController
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-
         
             try {
 
@@ -1467,6 +1834,31 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($reviewFeedback);
                     // return false;
                 }
+                /* Get all feeds of the Test Case */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ReviewFeedback/model_id/".$model->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the Test Case */
+                
+                /* Get all Comments of the Test Case */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ReviewFeedback/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                /* End of Comments data of the Test Case */
+                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
             }
@@ -1546,15 +1938,32 @@ class TMigrateDataController extends TConsoleController
                     VarDumper::dump($case->errors);
                     continue;
                 }
-              
+                /* Get all feeds of the Test Case */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/TestCase/model_id/".$case->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $case);
+                }
+                /* End of Feed data of the Test Case */
+                
+                /* Get all Comments of the Test Case */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/TestCase/model_id/".$case->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $case);
+                }
+                /* End of Comments data of the Test Case */
                 if (! empty($detail['files'])) {
                     $this->saveFiles($detail['files'], $case);
-                }
-                if (! empty($detail['comments'])) {
-                    $this->saveComments($detail['comments'], $case);
-                }
-                if (! empty($detail['feeds'])) {
-                    $this->saveFeeds($detail['feeds'], $case);
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
@@ -1587,6 +1996,30 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($type);
                 // return false;
             }
+            /* Get all feeds of the Test Case Type*/
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/TestCaseType/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the Test Case Type*/
+            
+            /* Get all Comments of the Test Case Type */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/TestCaseType/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data of the Test Case Type*/
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
         }
@@ -1616,6 +2049,30 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($model->errors);
                 // return false;
             }
+            /* Get all feeds of the InventoryHistory*/
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/InventoryHistory/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the InventoryHistory*/
+            
+            /* Get all Comments of the InventoryHistory */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/InventoryHistory/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data of the InventoryHistory*/
         }
        
     }
@@ -1644,6 +2101,30 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($model->errors);
                 // return false;
             }
+            /* Get all feeds of the InventoryOrder*/
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/InventoryOrder/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the InventoryOrder*/
+            
+            /* Get all Comments of the InventoryOrder */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/InventoryOrder/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data of the InventoryOrder*/
         }
         
     }
@@ -1707,6 +2188,30 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($type);
                 // return false;
             }
+            /* Get all feeds of the AssetType*/
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/AssetType/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the AssetType*/
+            
+            /* Get all Comments of the AssetType */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/AssetType/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data of the AssetType*/
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
         }
@@ -1738,6 +2243,30 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($type);
                 // return false;
             }
+            /* Get all feeds of the ExpenseType*/
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ExpenseType/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data of the ExpenseType*/
+            
+            /* Get all Comments of the ExpenseType */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ExpenseType/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data of the ExpenseType*/
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
         }
@@ -1922,6 +2451,38 @@ class TMigrateDataController extends TConsoleController
                 if (! $model->save()) {
                     VarDumper::dump($model->errors);
                     // return false;
+                }
+                /* Get all feeds of the ReleaseSheet*/
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ReleaseSheet/model_id/".$model->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the ReleaseSheete*/
+                
+                /* Get all Comments of the ReleaseSheet */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ReleaseSheet/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                /* End of Comments data of the ReleaseSheet*/
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ReleaseSheet/model_id/".$model->id);
+                $files_data = json_decode($files_data_json, true);
+                if ($files_data != null) {
+                    $files_data = $files_data['list'];
+                }
+                if (! empty($files_data)) {
+                    $this->saveFiles($files_data, $model);
                 }
             }
             

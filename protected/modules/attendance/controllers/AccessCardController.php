@@ -1,92 +1,102 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
+
 namespace app\modules\attendance\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\search\AccessCard as AccessCardSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
-use app\models\User;
+use Yii;
 use yii\web\HttpException;
-use app\components\TActiveForm;
+use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
  */
 class AccessCardController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												//'delete',
-												'ajax',
-												'mass'
-										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
-
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all AccessCard models.
+     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new AccessCardSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single AccessCard model.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -94,52 +104,54 @@ class AccessCardController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new AccessCard model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new AccessCard();
         $model->loadDefaultValues();
         $model->state_id = AccessCard::STATE_ACTIVE;
-        
-       /* if (is_numeric($id)) {
-            $post = Post::findOne($id);
-            if ($post == null)
-            {
-              throw new NotFoundHttpException('The requested post does not exist.');
+        $model->issue_date = date('Y-m-d');
+        $model->valid_till = date('Y-m-d', strtotime('+1 year'));
+
+        if (is_numeric($id)) {
+            $user = User::findOne($id);
+            if ($user == null) {
+                throw new NotFoundHttpException('The requested user does not exist.');
             }
-            $model->id = $id;
-                
-        }*/
-        
+            $model->user_id = $id;
+        }
+
         $model->checkRelatedData([
-       	'user_id' => User::class,
+            'user_id' => User::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Updates an existing AccessCard model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -147,24 +159,24 @@ class AccessCardController extends TController
     {
         $model = $this->findModel($id);
 
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Deletes an existing AccessCard model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -172,18 +184,21 @@ class AccessCardController extends TController
     {
         $model = $this->findModel($id);
 
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
+
     /**
      * Truncate an existing AccessCard model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -205,6 +220,7 @@ class AccessCardController extends TController
     /**
      * Finds the AccessCard model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return AccessCard the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -213,18 +229,19 @@ class AccessCardController extends TController
     {
         if (($model = AccessCard::findOne($id)) !== null) {
 
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -280,7 +297,7 @@ class AccessCardController extends TController
                     ];
                 }
                 break;
- 
+
             default:
             case 'view':
                 {
@@ -293,16 +310,7 @@ class AccessCardController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
-                            'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
-                        );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
@@ -317,5 +325,16 @@ class AccessCardController extends TController
                     }
                 }
         }
+    }
+
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $status = AccessCard::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
     }
 }

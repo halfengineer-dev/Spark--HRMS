@@ -11,98 +11,102 @@
  */
 namespace app\modules\announcement\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\Department;
+use app\models\User;
+use app\modules\announcement\models\Post;
 use app\modules\announcement\models\PostUser;
 use app\modules\announcement\models\search\PostUser as PostUserSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
-use app\models\User;
+use Yii;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\announcement\models\Post;
-use app\models\Department;
+use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+
 /**
  * PostUserController implements the CRUD actions for PostUser model.
  */
 class PostUserController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										        'mass'
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-								    'actions' => [
-								        'index',
-								        'add',
-								        'update',
-								        'clone',
-								        'view',
-								    ],
-								    'allow' => true,
-								    'matchCallback' => function () {
-								    return User::isManager();
-								    }
-								],
-								[
-										'actions' => [
-										    'ajax'
-										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'update',
+                            'clone',
+                            'view'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=1000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=100'
+                        ]
+                    ],
+                    [
+                        'actions' => [
 
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all PostUser models.
+     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new PostUserSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single PostUser model.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -110,13 +114,15 @@ class PostUserController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new PostUser model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
     public function actionAdd(/* $id*/)
@@ -124,41 +130,43 @@ class PostUserController extends TController
         $model = new PostUser();
         $model->loadDefaultValues();
         $model->state_id = PostUser::STATE_ACTIVE;
-        
-       /* if (is_numeric($id)) {
-            $post = Post::findOne($id);
-            if ($post == null)
-            {
-              throw new NotFoundHttpException('The requested post does not exist.');
-            }
-            $model->id = $id;
-                
-        }*/
-        
+
+        /*
+         * if (is_numeric($id)) {
+         * $post = Post::findOne($id);
+         * if ($post == null)
+         * {
+         * throw new NotFoundHttpException('The requested post does not exist.');
+         * }
+         * $model->id = $id;
+         *
+         * }
+         */
+
         $model->checkRelatedData([
-       	'announcement_id' => Post::class,
-	'created_by_id' => User::class,
-	'department_id' => Department::class,
-	'user_id' => User::class,
+            'announcement_id' => Post::class,
+            'created_by_id' => User::class,
+            'department_id' => Department::class,
+            'user_id' => User::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Updates an existing PostUser model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -166,61 +174,61 @@ class PostUserController extends TController
     {
         $model = $this->findModel($id);
 
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-    
+
     /**
      * Clone an existing PostUser model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new PostUser();
         $model->loadDefaultValues();
-				
-		  $model->announcement_id  = $old->announcement_id;
-		  $model->user_id  = $old->user_id;
-				
-		  $model->department_id  = $old->department_id;
-		//$model->state_id  = $old->state_id		
-		  $model->state_id  = $old->state_id;
-				
-		  $model->type_id  = $old->type_id;
-				
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+
+        $model->announcement_id = $old->announcement_id;
+        $model->user_id = $old->user_id;
+
+        $model->department_id = $old->department_id;
+        // $model->state_id = $old->state_id
+        $model->state_id = $old->state_id;
+
+        $model->type_id = $old->type_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-    
+
     /**
      * Deletes an existing PostUser model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -228,18 +236,21 @@ class PostUserController extends TController
     {
         $model = $this->findModel($id);
 
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
+
     /**
      * Truncate an existing PostUser model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -269,10 +280,11 @@ class PostUserController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the PostUser model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return PostUser the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -281,18 +293,19 @@ class PostUserController extends TController
     {
         if (($model = PostUser::findOne($id)) !== null) {
 
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -348,7 +361,7 @@ class PostUserController extends TController
                     ];
                 }
                 break;
- 
+
             default:
             case 'view':
                 {
@@ -364,10 +377,10 @@ class PostUserController extends TController
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone'),
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')

@@ -1,28 +1,27 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\ClientStatus;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\ClientStatus as ClientStatusSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 
 /**
  * ClientStatusController implements the CRUD actions for ClientStatus model.
@@ -57,12 +56,12 @@ class ClientStatusController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1','2','8','9'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -85,11 +84,11 @@ class ClientStatusController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new ClientStatusSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -98,11 +97,11 @@ class ClientStatusController extends TController
             $searchModel->project_id = $project->id;
             $params['ClientStatus']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -302,7 +301,7 @@ class ClientStatusController extends TController
                 break;
             case 'index':
                 {
-                    if ( isset($model->project_id)) {
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),
@@ -328,14 +327,16 @@ class ClientStatusController extends TController
                 break;
             case 'update':
                 {
-                  /*   $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -384,6 +385,7 @@ class ClientStatusController extends TController
                 }
         }
     }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';

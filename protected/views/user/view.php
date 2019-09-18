@@ -28,27 +28,26 @@ echo BasePageHeader::widget([
 ?>
 </div>
 
-		<div class="panel panel-body widget light-widget ">
-			<div class="user-view panel-body">
+		<div class="widget light-widget ">
+			<div class="user-view">
 				<div class="row">
-
-
-
-					<div class="col-md-2 pr0">
-						<div class="profileimage pt-15">
-						
-	
-				<?php
+                    <div class="col-md-3 pr0">
+                        <div class="panel profile-panel1">
+                            <div class="panel-body">
+                                <div class="profileimage">
+                        
+    
+                <?php
     echo Html::img($model->getImageUrl(), [
         'class' => 'img-responsive',
         'alt' => $model,
-        'width' => '200',
-        'height' => '200'
-    ])?><br /> <br />
-					<p>
-        			<?=Html::a('Download image ', $model->imageUrl, ['class' => 'btn btn-warning'])?>
-   			 	</p>
-   			 <?php
+        'width' => '100%',
+        
+    ])?>
+                   <!--  <p>
+                    <?=Html::a('Download image ', $model->imageUrl, ['class' => 'btn btn-warning'])?>
+                </p> -->
+             <?php
 
     echo \app\components\TDetailView::widget([
         'model' => $model,
@@ -62,18 +61,18 @@ echo BasePageHeader::widget([
             //'email:email',
             /*'password',
             'date_of_birth:date',
-								'gender',
-								'about_me',
-								'contact_no',
-								'address',
-								'latitude',
-								'longitude',
-								'city',
-								'country',
-								'zipcode',
-								'language',
-								'profile_file',
-								'tos:boolean',*/
+                                'gender',
+                                'about_me',
+                                'contact_no',
+                                'address',
+                                'latitude',
+                                'longitude',
+                                'city',
+                                'country',
+                                'zipcode',
+                                'language',
+                                'profile_file',
+                                'tos:boolean',*/
             [
                 'attribute' => 'state_id',
                 'label' => 'Attendance',
@@ -88,7 +87,7 @@ echo BasePageHeader::widget([
                 'value' => $model->getCurrentlyStatus()
                 
             ], 
-								[
+                                [
                 'attribute' => 'role_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('role_id')
@@ -101,7 +100,7 @@ echo BasePageHeader::widget([
                 'value' => $model->getStateBadge()
             
             ], 
-								 [
+                                 [
                 'attribute' => 'type_id',
                 'label' => 'Department',
                 'format' => 'raw',
@@ -124,11 +123,14 @@ echo BasePageHeader::widget([
          */
         ]
     ])?>
+                </div>
+                            </div>
+                        </div>
+						
    			 	</div>
-   			 	</div>
-				<div class="col-md-10">	 
-			<div class=" panel ">
-				<div class=" panel-body ">
+				<div class="col-md-9">	 
+			<div class="panel">
+				<div class=" panel-body profile-panel">
 <?php
 $this->context->startPanel(); 
 $this->context->addPanelPage('Profile', $model, 'userProfile');

@@ -5,16 +5,16 @@
  */
 namespace app\controllers;
 
-use Yii;
-use app\models\Department;
-use app\models\search\Department as DepartmentSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\Department;
+use app\models\User;
+use app\models\search\Department as DepartmentSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * DepartmentController implements the CRUD actions for Department model.
@@ -48,17 +48,17 @@ class DepartmentController extends TController
                             'add',
                             'view',
                             'update',
-                            'clone', 
-                            'ajax',
+                            'clone',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '@'
+                            '1'
                         ]
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -114,7 +114,7 @@ class DepartmentController extends TController
         $model = new Department();
         $model->loadDefaultValues();
         $model->state_id = Department::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -124,7 +124,7 @@ class DepartmentController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'manager_id' => User::class
         ]);
@@ -152,7 +152,7 @@ class DepartmentController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -177,7 +177,7 @@ class DepartmentController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -192,33 +192,31 @@ class DepartmentController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Department();
         $model->loadDefaultValues();
         $model->state_id = Department::STATE_ACTIVE;
-        
-        
-        $model->title  = $old->title;
-        
-        $model->email  = $old->email;
-        
-        $model->manager_id  = $old->manager_id;
-      
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->title = $old->title;
+
+        $model->email = $old->email;
+
+        $model->manager_id = $old->manager_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Truncate an existing Department model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -252,7 +250,7 @@ class DepartmentController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the Department model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -264,10 +262,10 @@ class DepartmentController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Department::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -277,7 +275,7 @@ class DepartmentController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -333,7 +331,7 @@ class DepartmentController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

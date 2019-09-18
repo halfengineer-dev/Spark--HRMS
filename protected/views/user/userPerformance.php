@@ -19,7 +19,7 @@ echo TBaseDashBox::widget([
                 'user/view'
             ]),
             
-            'data' => $model->getTotalWorkingHours(),
+            'data' => $model->getTotalWorkingHours() != null ? $model->getTotalWorkingHours() : 0,
             'header' => "Total Worked Hours"
         ],
         [

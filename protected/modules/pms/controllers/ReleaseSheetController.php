@@ -19,10 +19,10 @@ use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * ReleaseSheetController implements the CRUD actions for ReleaseSheet model.
@@ -42,7 +42,8 @@ class ReleaseSheetController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                             'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -54,24 +55,16 @@ class ReleaseSheetController extends TController
                             'add',
                             'update',
                             'clone',
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
-                        ],
-                    [
-                        'actions' => [
                             'index',
                             'view',
                             'ajax',
-                            'mass'
+                            
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Employee');
-                        }
-                    ],
+                        'roles' => [
+                            '1','2','8','9'
+                        ]
+                        ],
                     [
                         'actions' => [
 

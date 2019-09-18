@@ -56,23 +56,11 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             'invoiced_on:date',
             'paid_on:datetime',
-            'amount',
-            [
-                'attribute' => 'currency_type_id',
-                'value' => $model->getCurrencyType()
-            ],
+            'amountCurrency',
             'gst',
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
-            ],
-            [
-                'attribute' => 'milestone_id',
-                'value' => $model->getMilestoneType()
-            ],
-            [
-                'attribute' => 'company_id',
-                'value' => $model->getCompanyType()
             ],
             'created_on:datetime',
             [

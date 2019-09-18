@@ -95,7 +95,7 @@ body {
 									<td align="center" style="vertical-align: top; height: 400px;"><?= $model->getRelatedDataLink('project_id')?></td>
 									<td align="center" style="vertical-align: top; height: 400px;"><?= $model->description?></td>
 									<td align="right" style="vertical-align: top; height: 400px;"
-										colspan="10"><?=  $model->getCurrencyType()?> <?= $model->amount?></td>
+										colspan="10"> <?= $model->amount ."[".$model->currency->name ."]"?></td>
 								</tr>
 
 							</table>
@@ -105,7 +105,7 @@ body {
 									<th style="text-align: right;" align="right">Sub Total</th>
 
 									<th style="text-align: right;" align="right">
-										<?=  $model->getCurrencyType()?> <?= $model->amount?></th>
+										 <?= $model->amount ."[".$model->currency->name ."]"?></th>
 								</tr>
 								<tr>
 									<th style="text-align: right;" align="right">GST (<?= $model->gst . '%'?>)</th>

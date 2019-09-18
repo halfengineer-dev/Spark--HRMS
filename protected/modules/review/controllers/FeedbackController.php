@@ -1,7 +1,13 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\review\controllers;
 
@@ -12,10 +18,10 @@ use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
 use app\modules\review\models\search\Feedback as FeedbackSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * FeedbackController implements the CRUD actions for Feedback model.
@@ -35,7 +41,8 @@ class FeedbackController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -44,20 +51,39 @@ class FeedbackController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
-                            'view',
                             'update',
-                            'clone',
-                            'ajax',
-                            'mass',
+                            'clone',                
                             'team-monthly-review',
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=1000'
+                        ]
+                       
+                    ],
+                    [
+                        'actions' => [
+                            'index',
                             'monthly-feedback'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                        
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax', 
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=100'
+                        ]
+                        
                     ],
                     [
                         'actions' => [
@@ -436,7 +462,8 @@ class FeedbackController extends TController
                         'title' => Yii::t('app', 'Create Monthly Feedback'),
                         'url' => [
                             'monthly-feedback'
-                        ]
+                        ],
+                        'visible' => User::hasDepartment("HR")
                     ];
                 }
                 break;

@@ -34,7 +34,7 @@ class AccessCard extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
     }
 
 
@@ -107,8 +107,9 @@ class AccessCard extends \app\components\TActiveRecord
 
     public function getCreateUser()
     {
-        $list = self::getCreateUserOptions();
-        return isset($list[$this->create_user_id]) ? $list[$this->create_user_id] : 'Not Defined';
+        return $this->hasOne(User::className(), [
+            'id' => 'create_user_id'
+        ]);
     }
 
     public function beforeValidate()
@@ -263,6 +264,11 @@ class AccessCard extends \app\components\TActiveRecord
             'User',
             'id'
         ];
+        $relations['create_user_id'] = [
+            'createUser',
+            'User',
+            'id'
+        ];
         return $relations;
     }
 
@@ -362,4 +368,5 @@ class AccessCard extends \app\components\TActiveRecord
             }
         }
     }
+   
 }

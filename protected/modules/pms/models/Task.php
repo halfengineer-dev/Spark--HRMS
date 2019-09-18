@@ -1407,4 +1407,31 @@ class Task extends \app\components\TActiveRecord
         return isset($task) ? (int) $task->count() : 0;
     }
    
+    public function isAllowed($manager = false)
+    {
+
+        if (Yii::$app->user->identity->hasRank('100000'))
+            return true;
+            
+            if ($this->project->hasAttribute('manager_id') && ($this->project->manager_id == Yii::$app->user->id))
+                return true;
+                
+                if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id)
+                    return true;
+                 
+                        if ($this->project->is_public == Project::IS_PRIVATE && ! Yii::$app->user->identity->hasRank('100000'))
+                            return false;
+                            
+                            if (Yii::$app->user->identity->hasRole('Manager') || Yii::$app->user->identity->hasRole('Business'))
+                                return true;
+                                
+                                if (Yii::$app->user->identity->type_id == 9) {
+                                    return true;
+                                }
+                               
+                                if (Yii::$app->user->identity->type_id == $this->assignedTo->type_id)
+                                    return true;
+                                    
+                                    return parent::isAllowed();
+    }
 }

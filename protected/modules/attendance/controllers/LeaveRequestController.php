@@ -19,10 +19,10 @@ use app\modules\attendance\models\Record;
 use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
 use app\modules\attendance\models\search\Record as RecordSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * LeaveRequestController implements the CRUD actions for LeaveRequest model.
@@ -62,9 +62,9 @@ class LeaveRequestController extends TController
                             'monthwise-attendance'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole("Employee");
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -450,6 +450,18 @@ class LeaveRequestController extends TController
                     ];
                 }
                 break;
+            case 'clone':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
             case 'update':
                 {
                     $this->menu['add'] = [
@@ -526,7 +538,6 @@ class LeaveRequestController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
         $status = LeaveRequest::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

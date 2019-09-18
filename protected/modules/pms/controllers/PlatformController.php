@@ -16,11 +16,11 @@ use app\modules\pms\models\Platform;
 use app\modules\pms\models\search\Platform as PlatformSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * PlatformController implements the CRUD actions for Platform model.
@@ -56,9 +56,9 @@ class PlatformController extends TController
                             'clone'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1','2','8','9'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -66,9 +66,9 @@ class PlatformController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Employee');
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [

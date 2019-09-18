@@ -21,7 +21,8 @@ class Issue extends IssueModel
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'test_request_id', 'created_by_id'], 'integer'],
+            [['id', 'type_id', 'state_id', 'test_request_id'], 'integer'],
+            [['created_by_id'], 'string'],
             [['title', 'description', 'created_on'], 'safe'],
         ];
     }
@@ -46,7 +47,7 @@ class Issue extends IssueModel
      */
     public function search($params)
     {
-        $query = IssueModel::find();
+        $query = IssueModel::find()->alias('i')->joinWith('createdBy as cb');
 
 		        $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -62,16 +63,16 @@ class Issue extends IssueModel
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'test_request_id' => $this->test_request_id,
-            'created_by_id' => $this->created_by_id,
+            'i.type_id' => $this->type_id,
+            'i.state_id' => $this->state_id,
+            'i.test_request_id' => $this->test_request_id,
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere(['like', 'i.id', $this->id])
+            ->andFilterWhere(['like', 'i.title', $this->title])
+            ->andFilterWhere(['like', 'i.description', $this->description])
+            ->andFilterWhere(['like', 'i.created_on', $this->created_on])
+            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
 
         return $dataProvider;
     }

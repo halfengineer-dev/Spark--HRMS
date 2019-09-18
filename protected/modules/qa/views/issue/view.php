@@ -48,10 +48,10 @@ $this->params['breadcrumbs'][] = (string)$model;
             'id',
             /*'title',*/
             /*'description:html',*/
-            [
+           /*  [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
-			],
+			], */
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',

@@ -1,7 +1,13 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\review\controllers;
 
@@ -12,10 +18,10 @@ use app\models\User;
 use app\modules\review\models\MonthlyFeedback;
 use app\modules\review\models\search\MonthlyFeedback as MonthlyFeedbackSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * MonthlyFeedbackController implements the CRUD actions for MonthlyFeedback model.
@@ -53,9 +59,10 @@ class MonthlyFeedbackController extends TController
                             'ajax',
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::isManager();
-                        }
+                        'groups' =>[
+                            'HR',
+                            'Directors'
+                        ]
                     ],
                     [
                         'actions' => [

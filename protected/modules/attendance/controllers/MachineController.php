@@ -16,11 +16,11 @@ use app\modules\attendance\models\Machine;
 use app\modules\attendance\models\search\Machine as MachineSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * MachineController implements the CRUD actions for Machine model.
@@ -59,8 +59,8 @@ class MachineController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'ranks' => [
+                            '>=100'
                         ]
                     ],
                     [

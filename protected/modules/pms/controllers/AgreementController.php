@@ -1,19 +1,21 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
 use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Agreement;
 use app\modules\pms\models\Client;
@@ -23,8 +25,6 @@ use app\modules\pms\models\ProjectPlatform;
 use app\modules\pms\models\search\Agreement as AgreementSearch;
 use app\modules\pms\models\search\Task;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
@@ -47,7 +47,8 @@ class AgreementController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -61,13 +62,15 @@ class AgreementController extends TController
                             'view',
                             'update',
                             'pdf',
-                            'ajax',
-                            'mass'
+                            'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1',
+                            '2',
+                            '8',
+                            '9'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -90,11 +93,11 @@ class AgreementController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new AgreementSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -103,11 +106,11 @@ class AgreementController extends TController
             $searchModel->project_id = $project->id;
             $params['Agreement']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -147,7 +150,7 @@ class AgreementController extends TController
         $agreement = Agreement::find()->where([
             'project_id' => $id
         ])->one();
-      
+
         if ($agreement != null) {
             return $this->redirect([
                 'view',
@@ -179,14 +182,14 @@ class AgreementController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-          
+
             $model->title = Html::encode($project->title) . '_SLA';
             $output = $this->preview($id, true, $post['Agreement']);
             if ($model->content == null) {
                 $model->content = $output;
             }
             $model->save();
-            return $this->redirect($model->getUrl('update',$model->id));
+            return $this->redirect($model->getUrl('update', $model->id));
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -196,24 +199,25 @@ class AgreementController extends TController
 
     public function preview($id = null, $ret = false, $checks = null)
     {
-        
         $project = Project::findOne($id);
-        
-        
-        $client = Client::findActive()->where(['id' => $project->client_id])->one();;
-       
+
+        $client = Client::findActive()->where([
+            'id' => $project->client_id
+        ])->one();
+        ;
+
         $milestones = Milestone::findActive()->where([
             'project_id' => $id
         ])->all();
-     
+
         $platforms = ProjectPlatform::findActive()->where([
             'project_id' => $id
         ])->all();
-        
+
         $tasks = Task::findActive()->where([
             'project_id' => $id
         ])->all();
-        
+
         $data = [
             'project' => $project,
             'client' => $client,
@@ -224,18 +228,17 @@ class AgreementController extends TController
         ];
 
         $output = $this->renderPartial('template1', $data);
-        
+
         if ($ret)
             return $output;
     }
-    
+
     public function actionPdf($id)
     {
-
-            $model = $this->findModel($id);
-            $mpdf = new TPdfWriter();    
-            $mpdf->WriteHTML($model->content);
-            $mpdf->Output($model . '.pdf', 'D');
+        $model = $this->findModel($id);
+        $mpdf = new TPdfWriter();
+        $mpdf->WriteHTML($model->content);
+        $mpdf->Output($model . '.pdf', 'D');
     }
 
     /**
@@ -346,8 +349,8 @@ class AgreementController extends TController
                 break;
             case 'index':
                 {
-                    
-                    if ( isset($model->project_id)) {
+
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),
@@ -373,7 +376,7 @@ class AgreementController extends TController
                 break;
             case 'update':
                 {
-                
+
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -422,6 +425,7 @@ class AgreementController extends TController
                 }
         }
     }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';

@@ -12,8 +12,10 @@
 namespace app\modules\favorite\controllers;
 
 use app\components\TController;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\User;
+
 
 /**
  * Default controller for the `favorite` module
@@ -34,9 +36,9 @@ class DefaultController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ]
                 ]
             ]

@@ -1,28 +1,28 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\World;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\search\Client as ClientSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\World;
 
 /**
  * ClientController implements the CRUD actions for Client model.
@@ -56,18 +56,17 @@ class ClientController extends TController
                             'add',
                             'view',
                             'update',
-                            'clone', 
+                            'clone',
                             'ajax'
-                            
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                        return User::hasRole('Manager');
-                        }
+                        'roles' => [
+                            '1','2','8','9'
+                        ]
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -123,7 +122,7 @@ class ClientController extends TController
         $model = new Client();
         $model->loadDefaultValues();
         $model->state_id = Client::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -133,7 +132,7 @@ class ClientController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'company_id' => Company::class,
             'created_by_id' => User::class
@@ -143,11 +142,11 @@ class ClientController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post)){
+        if ($model->load($post)) {
             $countries = World::countries();
             $model->country = $countries[$post['Client']['country']];
             $model->save();
-           return $this->redirect($model->getUrl());     
+            return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -165,7 +164,7 @@ class ClientController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -183,44 +182,43 @@ class ClientController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Client();
         $model->loadDefaultValues();
         $model->state_id = Client::STATE_ACTIVE;
-        
-        $model->name  = $old->name;
-        
-        $model->email  = $old->email;
-        
-        $model->phone  = $old->phone;
-        
-        $model->alternate_email  = $old->alternate_email;
-        
-        $model->company_name  = $old->company_name;
-        
-        $model->skype_id  = $old->skype_id;
-        
-        $model->address  = $old->address;
-        
-        $model->country  = $old->country;
-        
-        $model->company_id  = $old->company_id;
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->name = $old->name;
+
+        $model->email = $old->email;
+
+        $model->phone = $old->phone;
+
+        $model->alternate_email = $old->alternate_email;
+
+        $model->company_name = $old->company_name;
+
+        $model->skype_id = $old->skype_id;
+
+        $model->address = $old->address;
+
+        $model->country = $old->country;
+
+        $model->company_id = $old->company_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing Client model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -231,7 +229,7 @@ class ClientController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -254,7 +252,7 @@ class ClientController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Client model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -288,10 +286,10 @@ class ClientController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Client::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -301,7 +299,7 @@ class ClientController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -357,7 +355,7 @@ class ClientController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

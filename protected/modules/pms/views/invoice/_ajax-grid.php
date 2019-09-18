@@ -11,8 +11,10 @@ use yii\widgets\Pjax;
 
 ?>
 
+<div class="panel">
+    <div class="panel-body position-relative">
 <div class="row mr0">
-	<div class="panel-body pr0">
+	<div class="col-md-12">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
@@ -20,8 +22,6 @@ if (! empty($menu))
 </div>
 </div>
 
-<div class="panel">
-	<div class="panel-body">
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'invoice-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
@@ -37,17 +37,29 @@ echo TGridView::widget([
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
                         'id',
-                        'amount',
                         [
+                            'attribute' => 'project_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                            return $data->getRelatedDataLink('project_id');
+                            }
+                            ],
+                            [
+                                'attribute' => 'client_id',
+                                'format' => 'raw',
+                                'value' => function ($data) {
+                                return $data->getRelatedDataLink('client_id');
+                                }
+                                ],
+                        /* [
                             'attribute' => 'currency_type_id',
                             'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
                             'value' => function ($data) {
                                 return $data->getCurrencyType();
                             }
-                        ],
+                        ], */
+                            'amountCurrency',
                         /* 'gst',*/
-                        'invoiced_on:date',
-                        /* 'paid_on:datetime',*/
                         [
                             'attribute' => 'type_id',
                             'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -63,29 +75,19 @@ echo TGridView::widget([
                                 return $data->getStateBadge();
                             }
                         ],
+                        'invoiced_on:date',
+                        'paid_on:date',
                         /* 'description:html',*/
-                        [
-                            'attribute' => 'project_id',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getRelatedDataLink('project_id');
-                            }
-                        ],
+                        
                         /* 'milestone_id',*/
-                        [
-                            'attribute' => 'client_id',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getRelatedDataLink('client_id');
-                            }
-                        ],
+                        
                         /* 'company_id',*/
-                        /* 'created_on:datetime',*/
-                        /* [
+                         'created_on:datetime',
+                          [
             				'attribute' => 'created_by_id',
             				'format'=>'raw',
             				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-            				],*/
+            				],
             
                         [
                             'class' => 'app\components\TActionColumn',

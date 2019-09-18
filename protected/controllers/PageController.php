@@ -1,21 +1,26 @@
 <?php
-
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\Page;
 use app\models\User;
 use app\models\search\Page as PageSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * PageController implements the CRUD actions for Page model.
@@ -39,18 +44,17 @@ class PageController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'save',
-                            'mass'
-                        
+                            'save'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'ranks' => [
+                            '>=1000'
+                        ]
                     ],
                     [
                         'actions' => [
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -77,16 +81,16 @@ class PageController extends TController
         $Ids = Yii::$app->request->post('ids');
         foreach ($Ids as $Id) {
             $model = $this->findModel($Id);
-            
+
             if ($action == 'delete') {
                 if (! $model->delete()) {
                     return $response['status'] = 'NOK';
                 }
             }
         }
-        
+
         $response['status'] = 'OK';
-        
+
         return $response;
     }
 
@@ -195,7 +199,7 @@ class PageController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         $model->delete();
         return $this->redirect([
             'index'
@@ -213,10 +217,10 @@ class PageController extends TController
     protected function findModel($id)
     {
         if (($model = Page::findOne($id)) !== null) {
-            
+
             if (! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -226,7 +230,7 @@ class PageController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = array(

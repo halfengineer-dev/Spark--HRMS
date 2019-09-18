@@ -18,10 +18,10 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * ProjectStatusController implements the CRUD actions for ProjectStatus model.
@@ -54,9 +54,9 @@ class ProjectStatusController extends TController
                             'rejected'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
+                        'ranks' => [
+                            '>=1000'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -68,9 +68,9 @@ class ProjectStatusController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'ranks' => [
+                            '>=100'
+                        ]
                     ],
                     [
                         'actions' => [

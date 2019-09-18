@@ -33,8 +33,8 @@ use yii\widgets\Pjax;
             'id',
             'title',
             /* 'description:html',*/
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
+           /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+			'value' => function ($data) { return $data->getType();  },], */
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],
@@ -43,12 +43,12 @@ use yii\widgets\Pjax;
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('test_request_id');  },
 				],
-            /* [
+             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
-            /* 'created_on:datetime',*/
+				],
+             'created_on:datetime',
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],
