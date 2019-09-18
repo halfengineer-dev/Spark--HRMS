@@ -55,11 +55,12 @@
 		"yiisoft/yii2-debug" : "*",
 		"yiisoft/yii2-gii" : "*",
 		"yiisoft/yii2-faker" : "*",
-		"codeception/base" : "*",
-		"codeception/verify" : "*",
-		"codeception/specify" : "*",
 		"guzzlehttp/guzzle" : ">=4.1.4 <7.0",
-		"phpunit/phpunit" : "6.*"
+		"codeception/codeception": "^3.1.0",
+		"phpunit/phpunit": "~6.5.5",
+		"codeception/verify": "~1.1.0",
+		"symfony/event-dispatcher":"< 4.2.8",
+		"symfony/browser-kit": ">=2.7 < 4.1.0"
 	},
 	"config" : {
 		"process-timeout" : 1800,
