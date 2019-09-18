@@ -919,7 +919,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == UserRole::findByTitle('Trainee')->id || self::isManager());
+        return $user->isActive();
     }
 
     public static function isManager()
@@ -1134,7 +1134,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $model->role_id = isset($item['role_id']) ? $item['role_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
 
-            $model->type_id = isset($item['type_id']) ? $item['type_id'] :0;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
 
             $model->last_visit_time = isset($item['last_visit_time']) ? $item['last_visit_time'] : $faker->date($format = 'Y-m-d', $max = 'now');
 
@@ -1247,24 +1247,24 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return true;
         return false;
     }
-    
+
     public static function hasDepartment($name)
     {
         $user = Yii::$app->user->identity;
         $department = Department::findByTitle($name);
-        
-        if(User::isAdmin())
+
+        if (User::isAdmin())
             return true;
-        
+
         if ($user == null)
             return false;
-            
-            if ($department == null)
-                return false;
-                
-                if ($user->department->id == $department->id)
-                    return true;
-                    return false;
+
+        if ($department == null)
+            return false;
+
+        if ($user->department->id == $department->id)
+            return true;
+        return false;
     }
 
     public function sendTimerReminder()
@@ -2159,7 +2159,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return "<span class='label label-" . $class . "'>" . $status . "</span>";
     }
-
 
     public function afterStateChange($old_state_id, $state_id)
     {
