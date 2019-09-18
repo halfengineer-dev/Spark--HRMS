@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 			<div class="ticket-index">
 
-<?=  \app\components\PageHeader::widget(); ?>
+<?=  \app\components\PageHeader::widget(['title' => 'Ticket']); ?>
 
 
   </div>

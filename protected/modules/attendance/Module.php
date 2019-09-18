@@ -22,7 +22,7 @@ class Module extends TModule
     public static function subNav()
     {
         return self::addMenu(\Yii::t('app', 'Attendance'), '#', 'key ', Module::isAdmin(), [
-            self::addMenu(\Yii::t('app', 'Home'), '//attendance/record', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Home'), '//attendance/', 'lock', Module::isAdmin()),
             self::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', Module::isAdmin()),
             self::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', Module::isAdmin()),
             self::addMenu(\Yii::t('app', 'Record'), '//attendance/record', 'lock', Module::isAdmin()),

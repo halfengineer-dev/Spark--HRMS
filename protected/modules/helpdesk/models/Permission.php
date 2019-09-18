@@ -177,7 +177,6 @@ class Permission extends \app\components\TActiveRecord
                 [
                     'title',
                     'helpdesk_id',
-                    'assign_to_id',
                     'created_by_id'
                 ],
                 'required'
@@ -204,7 +203,8 @@ class Permission extends \app\components\TActiveRecord
                     'start_date',
                     'end_date',
                     'expired_date',
-                    'created_on'
+                    'created_on',
+                    'assign_to_id'
                 ],
                 'safe'
             ],
@@ -301,7 +301,7 @@ class Permission extends \app\components\TActiveRecord
             'priority_id' => Yii::t('app', 'Priority'),
             'start_date' => Yii::t('app', 'Start Date'),
             'end_date' => Yii::t('app', 'End Date'),
-            'expired_date' => Yii::t('app', 'Expired Date'),
+            'expired_date' => Yii::t('app', 'Expiring On'),
             'created_on' => Yii::t('app', 'Created On'),
             'assign_to_id' => Yii::t('app', 'Assign To'),
             'created_by_id' => Yii::t('app', 'Created By')

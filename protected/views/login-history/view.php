@@ -1,6 +1,6 @@
 <?php
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
 use app\base\BasePageHeader;
 
 /* @var $this yii\web\View */

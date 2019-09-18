@@ -16,7 +16,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 		<div
 			class="ticket-create">
-	<?=  \app\components\PageHeader::widget(); ?>
+	<?=  \app\components\PageHeader::widget(['title' => 'Ticket']); ?>
 </div>
 
 	</div>

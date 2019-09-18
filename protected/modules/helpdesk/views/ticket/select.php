@@ -18,7 +18,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 <div class="wrapper">
 	<div class="panel">
 		<div class="panel-body">
-			<?=  \app\components\PageHeader::widget(); ?>
+	<div class="text-right">
+	<?php echo Html::a('',Url::toRoute(['type/add']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?></div>
 		</div>
 	</div>
 <?php foreach($items as $item){?>

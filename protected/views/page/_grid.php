@@ -66,7 +66,7 @@ echo TGridView::widget([
         
         [
             'class' => 'app\components\TActionColumn',
-            'template' => '{view}{update}{delete}',
+            'template' => '{view} {update} {delete}',
             'header' => '<a>Actions</a>'
         ]
     ]

@@ -27,10 +27,15 @@ class TaskType extends TaskTypeModel
                 [
                     'id',
                     'type_id',
-                    'state_id',
-                    'created_by_id'
+                    'state_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                     'created_by_id'
+                ],  
+                'string'
             ],
             [
                 [
@@ -66,7 +71,7 @@ class TaskType extends TaskTypeModel
      */
     public function search($params)
     {
-        $query = TaskTypeModel::find();
+        $query = TaskTypeModel::find()->alias('t')->joinWith('createdBy as cb');
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -82,25 +87,29 @@ class TaskType extends TaskTypeModel
         }
         
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            't.type_id' => $this->type_id,
+            't.state_id' => $this->state_id
         ]);
         
         $query->andFilterWhere([
             'like',
-            'id',
+            't.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            't.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'description',
+            't.description',
             $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
         
         return $dataProvider;

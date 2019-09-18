@@ -27,7 +27,7 @@ $form = TActiveForm::begin([
 
 
 
-<div class="col-md-6">
+<div class="col-md-9">
 
 	
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
@@ -41,7 +41,7 @@ $form = TActiveForm::begin([
 	 		
 
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-3">
 
 
  <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
@@ -96,7 +96,7 @@ $form = TActiveForm::begin([
 	 		
 
 
-		 <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
 	 			</div>
 
 	
@@ -104,7 +104,7 @@ $form = TActiveForm::begin([
 
 	   <div class="form-group">
 		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'permission-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
