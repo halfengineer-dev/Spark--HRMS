@@ -44,9 +44,9 @@ class MachineController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -59,8 +59,9 @@ class MachineController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'groups' => [
+                            'Directors',
+                            'HR'
                         ]
                     ],
                     [

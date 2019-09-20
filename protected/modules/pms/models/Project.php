@@ -62,6 +62,9 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
+use app\modules\gitlab\models\Commit;
+use app\modules\gitlab\controllers\EventController;
+use app\modules\gitlab\models\Event;
 
 class Project extends \app\components\TActiveRecord
 {
@@ -149,7 +152,7 @@ class Project extends \app\components\TActiveRecord
     {
         return ProjectPlatform::find()->where([
             'project_id' => $this->id
-        ])->all();
+        ]);
     }
 
     public static function getPlatformsOptions($id)
@@ -625,6 +628,26 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
+    
+    public function getTasksCount()
+    {
+        return $this->hasMany(Task::className(), [
+            'project_id' => 'id'
+        ])->andWhere([
+            '!=',
+            'type_id',
+            Task::TYPE_ISSUE
+        ])->count();
+    }
+    
+    public function getIssues()
+    {
+        return $this->hasMany(Task::className(), [
+            'project_id' => 'id'
+        ])->andWhere([
+            'type_id' => Task::TYPE_ISSUE
+        ]);
+    }
 
     public function getTeamUsers()
     {
@@ -649,6 +672,13 @@ class Project extends \app\components\TActiveRecord
     public function getTeams()
     {
         return $this->hasMany(Team::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+    
+    public function getEvents()
+    {
+        return $this->hasMany(Event::className(), [
             'project_id' => 'id'
         ]);
     }
@@ -1318,11 +1348,10 @@ class Project extends \app\components\TActiveRecord
             'project_id' => $this->id
         ])
             ->andWhere([
-            'in',
+            '<=',
             'state_id',
-            [
-                Task::STATE_ASSIGNED
-            ]
+           Task::STATE_UNDERREVIEW
+           
         ])
             ->count();
     }
@@ -1756,24 +1785,6 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-    public function getTotalTasks()
-    {
-        $query = Task::find();
-        $query->andWhere([
-            'project_id' => $this->id
-        ]);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-
-        return $dataProvider->getCount();
-    }
 
     public function getMilestonesTotal()
     {

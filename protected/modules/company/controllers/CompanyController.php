@@ -40,17 +40,9 @@ class CompanyController extends TController
 						'rules' => [
 								[
 										'actions' => [
-												'clear',
-												'delete',
+										        'clear',
+										        'delete',
 										        'mass',
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
 												'index',
 												'add',
 												'view',
@@ -143,10 +135,11 @@ class CompanyController extends TController
 		    $image = UploadedFile::getInstance($model, 'logo_file');
 		    if (! empty($image)) {
 		        $image->saveAs(UPLOAD_PATH . $image->baseName . '.' . $image->extension);
-		        $model->logo_file = $image->baseName . '.' . $image->extension;
-		        if( $model->save())
-		            return $this->redirect($model->getUrl());
+		        $model->logo_file = $image->baseName . '.' . $image->extension;            
 		    }
+		      $model->save();
+		        return $this->redirect($model->getUrl());
+		   
 		}
         $this->updateMenuItems();
         return $this->render('add', [

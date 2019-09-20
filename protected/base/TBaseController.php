@@ -153,18 +153,19 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Vendor'), '//finance/vendor-type', 'question', User::hasRole('Manager'))
             ])
         ];
-        if (yii::$app->hasModule('pms')) {
+        if (TModule::isAllowed('pms')) {
             $nav_left['pms'] = self::addMenu(\Yii::t('app', 'PMS'), '#', 'key ', User::hasRole('Employee'), [
                 self::addMenu(\Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRole('Manager')),
                 self::addMenu(\Yii::t('app', 'Projects'), '//pms/project/my-projects', 'th-list', User::hasRole('Employee') && !User::hasRole('Manager')),
                 self::addMenu(\Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::hasRole('Employee')),
                 self::addMenu(\Yii::t('app', 'Clients'), '//pms/client', 'user', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Release Sheet'), '//pms/release-sheet', 'th-list', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRole('Manager'))
             ]);
         }
-        if (yii::$app->hasModule('qa')) {
+        if (TModule::isAllowed('qa')) {
             $nav_left['qa'] = self::addMenu(\Yii::t('app', 'QA'), '#', 'key ', User::hasRole('Employee'), [
                 self::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', User::hasRole('Employee')),
@@ -223,11 +224,13 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
             ]);
         }
+
+ 
         if (TModule::isAllowed('attendance'))
             $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
         
        if (TModule::isAllowed('review'))
-            $nav_left['review'] = \app\modules\review\Module::subNav();
+            $nav_left['review'] = \app\modules\review\Module::subNav(); 
         /*  if (yii::$app->hasModule('payroll'))
             $nav_left['payroll'] = \app\modules\payroll\Module::subNav();  */
         if (yii::$app->hasModule('training'))
@@ -240,8 +243,10 @@ abstract class TBaseController extends Controller
             $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
             $nav_left['help'] = \app\modules\help\Module::subNav();
-        if (yii::$app->hasModule('helpdesk'))
+        if (TModule::isAllowed('helpdesk'))
                 $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
+        
+        
         if (yii::$app->hasModule('seo'))
                     $nav_left['seo'] = \app\modules\seo\Module::subNav();
                     

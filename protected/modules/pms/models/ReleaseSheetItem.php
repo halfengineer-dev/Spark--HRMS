@@ -107,7 +107,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $list = [
             self::STATE_PENDING => "default",
             self::STATE_RELEASED => "success",
-            self::STATE_NOT_RELEASED => "danger"
+            self::STATE_NOT_RELEASED => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -125,11 +125,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getReleaseSheetOptions()
     {
-//         return [
-//             "TYPE1",
-//             "TYPE2",
-//             "TYPE3"
-//         ];
+
         return ArrayHelper::Map(ReleaseSheet::find()->all(), 'id', 'date');
     }
     public function beforeValidate()

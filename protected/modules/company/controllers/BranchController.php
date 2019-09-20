@@ -39,25 +39,17 @@ class BranchController extends TController
 										'actions' => [
 												'clear',
 												'delete',
-										        'mass'
+										        'mass',
+										        'index',
+										        'add',
+										        'view',
+										        'update',
+										        'clone',
+										        'ajax',
 										],
 										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-										        'clone', 
-												'ajax',
-										],
-								    'allow' => true,
-								    'roles' => [
-								        '1'
+								        'roles' => [
+								                '1'
 								    ]
 								],
 								[

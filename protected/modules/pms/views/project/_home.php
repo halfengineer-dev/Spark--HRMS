@@ -40,7 +40,7 @@ use app\models\User;
                     'items' => [
                         [
                             'url' => $model->getUrl('tasks'),
-                            'data' => $model->getTotalTasks(),
+                            'data' => $model->getTasks()->count(),
                             'header' => 'Total Tasks'
                         ],
                         [

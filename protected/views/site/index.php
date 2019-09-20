@@ -33,9 +33,9 @@ AppAsset::register($this);
         	</ul>
          
         </div>
-        
-        <img src="<?php echo $this->theme->getUrl ('img/slide-vector-1.png')?>" class="slider-img" alt="slider1">
-    
+        <div class="slider-image">
+       	 	<img src="<?php echo $this->theme->getUrl ('img/slide-vector-1.png')?>" class="slider-img" alt="slider1">
+    	</div>
       </div>
     </div>
 	<div class="slide slide-1">
@@ -54,10 +54,12 @@ AppAsset::register($this);
         	</ul>
           
         </div>
-        <img src="<?php echo $this->theme->getUrl ('img/slide-vector-2.png')?>" class="slider-img" alt="slider2">
+         <div class="slider-image">
+        	<img src="<?php echo $this->theme->getUrl ('img/slide-vector-2.png')?>" class="slider-img" alt="slider2">
+    </div>
       </div>
     </div>
-   
+ 
    
   </div>
 </div>

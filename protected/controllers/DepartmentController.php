@@ -38,9 +38,9 @@ class DepartmentController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '100000'
+                        ]
                     ],
                     [
                         'actions' => [

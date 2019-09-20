@@ -382,9 +382,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         LoginHistory::deleteRelatedAll([
             'user_id' => $this->id
         ]);
-        Department::deleteRelatedAll([
-            'created_by_id' => $this->id
-        ]);
 
         \app\modules\wiki\Module::beforeDelete($this->id);
         \app\modules\comment\Module::beforeDelete($this->id);
@@ -392,8 +389,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\massemailer\Module::beforeDelete($this->id);
         \app\modules\emailreader\Module::beforeDelete($this->id);
         \app\modules\employee\Module::beforeDelete($this->id);
-        \app\modules\pms\Module::beforeDelete($this->id);
-        \app\modules\company\Module::beforeDelete($this->id);
+        //TODO:Start HERE
+      //  \app\modules\pms\Module::beforeDelete($this->id);
+       // \app\modules\company\Module::beforeDelete($this->id);
         return true;
     }
 

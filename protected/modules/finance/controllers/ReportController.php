@@ -13,6 +13,7 @@ namespace app\modules\finance\controllers;
 
 use app\components\TController;
 use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\search\Expense as ExpenseSearch;
@@ -35,9 +36,9 @@ class ReportController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ]
                 ]
             ]

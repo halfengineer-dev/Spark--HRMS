@@ -35,11 +35,12 @@ class Milestone extends \app\components\TActiveRecord
 
     const STATE_NSY = 0;
 
-    const STATE_ONGOING = 1;
+    const STATE_COMPLETED = 1;
 
-    const STATE_COMPLETED = 2;
+    const STATE_INCOMPLETE = 2;
 
-    const STATE_INCOMPLETE = 3;
+    const STATE_ONGOING = 3;
+
     public $sum;
 
     public function __toString()
@@ -74,7 +75,7 @@ class Milestone extends \app\components\TActiveRecord
             self::STATE_NSY => "primary",
             self::STATE_COMPLETED => "success",
             self::STATE_INCOMPLETE => "danger",
-            self::STATE_ONGOING => "success"
+            self::STATE_ONGOING => "info"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -270,7 +271,7 @@ class Milestone extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
     }
-    
+
     public function getCurrencyType()
     {
         $list = self::getCurrencyOptions();
@@ -419,7 +420,8 @@ class Milestone extends \app\components\TActiveRecord
                     break;
             }
         }
-        if ($this->isNewRecord) {
+
+        if (empty($this->state_id) && $this->isNewRecord) {
             $this->state_id = self::STATE_NSY;
         }
 
@@ -531,7 +533,7 @@ class Milestone extends \app\components\TActiveRecord
         $total = 0;
         $query = self::find()->alias('t');
         $query->andWhere([
-            'like',      
+            'like',
             '(`t`.`created_on`)',
             $date
         ]);
@@ -576,9 +578,9 @@ class Milestone extends \app\components\TActiveRecord
         }
         return round($total);
     }
-    
+
     public function getAmountCurrency()
     {
-        return $this->amount."[ ".$this->currency->name .']' ;
+        return $this->amount . "[ " . $this->currency->name . ']';
     }
 }
