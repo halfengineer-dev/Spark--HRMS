@@ -659,7 +659,12 @@ class TMigrateDataController extends TConsoleController
             $model->id = $request['id'];
             $model->build_path = empty($request['path_info']) ? 'None' : $request['path_info'];
             $model->build_access = empty($request['release_build']) ? 'None' : $request['release_build'];
-            $model->platform_id = $request['platform_id'];
+            $type = ["4", "5", "7", "8","9","10","12"];
+            if(in_array($request['platform_id'],$type)){
+                $model->platform_id = null;
+            }
+            $array = ["0"=>"1", "1"=>"2", "2"=>"3", "3"=>"4", "6"=>"5", "11"=>"7","13"=>"8","14"=>"9"];
+            $model->platform_id = $array[$request['platform_id']];           
             $model->test_plan_id = empty($request['test_plan_id']) ? 1 : $request['test_plan_id'];
             $model->type_id = $request['type_id'];
             $model->result = empty($request['result']) ? '0' : '1';
@@ -999,11 +1004,14 @@ class TMigrateDataController extends TConsoleController
             $this->saveDepartment($data['department']);
         } 
         
-        if (! empty($data['files'])) {
-          $this->saveFiles($data['files'], $user);
-        }
- 
-        
+        $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/id/".$user->id."type/User");
+        $files_data = json_decode($files_data_json, true);
+        if ($files_data != null) {
+            $files_data = $files_data['list'];
+        }  
+        if (! empty($files_data)) {
+            $this->saveFiles($files_data, $user);
+        } 
         /* Get all feeds of the user */
        $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/id/".$user->id."type/User");
         $feeds_data = json_decode($feeds_data_json, true);
@@ -1097,6 +1105,39 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($profile);
                 VarDumper::dump($model->errors);
                 return false;
+            }
+            
+            /* Get all feeds */
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/Profile/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data  */
+            
+            /* Get all Comments  */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/Profile/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments data */
+            $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/Profile/model_id/".$model->id);
+            $files_data = json_decode($files_data_json, true);
+            if ($files_data != null) {
+                $files_data = $files_data['list'];
+            }
+            if (! empty($files_data)) {
+                $this->saveFiles($files_data, $model);
             }
      
             if(isset($profile['epf_no']) || isset($profile['esi_no']) || isset($profile['pan_no']) || isset($profile['adhaar_number'])|| isset($profile['passport_no'])){

@@ -42,12 +42,13 @@ class ResultController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -55,14 +56,12 @@ class ResultController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
                             'ajax',
-                            'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'groups' => [
+                            'QA'
+                        ]
                     ],
                     [
                         'actions' => [

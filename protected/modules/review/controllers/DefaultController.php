@@ -37,8 +37,8 @@ class DefaultController extends TController
                             'add'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ]
                 ]

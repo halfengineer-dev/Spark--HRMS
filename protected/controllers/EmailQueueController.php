@@ -50,23 +50,14 @@ class EmailQueueController extends TController
                             'ajax',
                             'clear',
                             'mass',
-                            'send-now'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
-                            'ajax',
+                            'send-now',
                             'view',
                             'show',
                             'image'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ],
                     [

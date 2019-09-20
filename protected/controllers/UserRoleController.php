@@ -41,15 +41,7 @@ class UserRoleController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
+                            'mass',
                             'index',
                             'add',
                             'view',
@@ -58,8 +50,8 @@ class UserRoleController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ],
                     [

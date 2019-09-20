@@ -15,11 +15,10 @@
 <tr>
 
 	<td align="left">
-		<p>Project-<?= $model->project->title; ?></p>
-		<p
-			style="font-size: 14px; padding: 0 0px 23px; border-bottom: 1px solid #ececec; text-align: left; color: #666; margin-bottom: 8px;">
-			A New Task <?php echo $model->title." Assigned to ". $model->assignTo ?> </p>
-
+		<p class="feedback">A Task has been assigned to you.</p></br>
+		<p>Project-<?= $model->project->title; ?></p></br>
+		<p>Task-<?=  $model->linkify();?></p></br>
+		<p>Task-<?=  $model->assignTo->linkify();?></p>
 	</td>
 </tr>
 

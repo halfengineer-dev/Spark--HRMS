@@ -163,8 +163,8 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelUrl('Bugs',Url::toRoute(['/pms/task/issue','id' => $model->project_id]));
-$this->context->addPanelPage('UnderReview Tasks', $model, 'under-review');
+$this->context->addPanelUrl('Bugs [' . $model->project->getIssues()->count() . ']',Url::toRoute(['/pms/task/issue','id' => $model->project_id]));
+$this->context->addPanelPage('UnderReview Tasks [' . $model->project->getUnderReview()->count() . ']', $model, 'under-review');
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */
 );
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */

@@ -28,7 +28,7 @@ class RecordController extends Controller
         ];
     }
     /**
-     * Sync attendance using date
+     * Sync attendance using date: php console.php attendance/record/sync-attendence -d=2019-06-26
      *
      * @param -d
      * @example php console.php attendance/record/sync-attendence -d=2019-06-26
@@ -154,7 +154,9 @@ class RecordController extends Controller
         }
         
     }
-    
+    /**
+     * Timer Report send yesterday attendance to user and hr department 
+     */
     public function actionTimeReport()
     {
         $date = date("Y-m-d", strtotime("-1 day"));
@@ -212,7 +214,9 @@ class RecordController extends Controller
         }
         
     }
-    
+    /**
+     * Send today's lunch report to hr department
+     */
     public function actionBreakReport()
     {
         $date = date("Y-m-d");

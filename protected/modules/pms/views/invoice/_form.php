@@ -25,22 +25,21 @@ use app\models\User;
 
 
 
-<div class="col-md-6">
+<div class="col-md-9">
 
-	
-		 <?php echo $form->field($model, 'amount')->textInput() ?>
-	 		
+	<div class="row">
+		<div class="col-sm-6">
+		 <?php echo $form->field($model, 'amount')->textInput() ?>	
+</div>
+<div class="col-sm-6">
+ <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '---SELECT---' , 'disabled' => true]) ?>
 
+</div>
+</div>
 
-		
-	 		
-
-
-		 <?php echo $form->field($model, 'gst')->textInput() ?>
-	 		
-
-
-		 <?php
+<div class="row">
+<div class="col-sm-6">
+<?php
 echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
     'options' => [
@@ -52,19 +51,9 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
         'changeYear' => true
     ]
 ])?>
-	 	
-
-	 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); ?>
-	 		
-
-	</div>
-	<div class="col-md-6">
-
-		 <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
-		 
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '---SELECT---']) ?>
-		 
-		  <?php
+		</div>
+		 	<div class="col-sm-6">
+		 	  <?php
 
     echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
         // 'dateFormat' => 'php:Y-m-d',
@@ -77,15 +66,23 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
             'changeYear' => true
         ]
     ])?>
+		 	</div>
+	 		</div>
 
+	 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); ?>
+	 		
+
+	</div>
+	<div class="col-md-3">
+
+		 <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
+		 
+		 <?php echo $form->field($model, 'gst')->textInput() ?>
+		
 		  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-		  
 		  	
-
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
-
-
 
 		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => '---SELECT---'])  ?>
 
@@ -94,11 +91,9 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '---SELECT---']) ?>
 	 			</div>
 
-
-
 	<div class="form-group">
 		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'invoice-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

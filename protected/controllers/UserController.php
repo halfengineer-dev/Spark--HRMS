@@ -75,9 +75,9 @@ class UserController extends TController
                             'clear'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ],
                     [
                         'actions' => [

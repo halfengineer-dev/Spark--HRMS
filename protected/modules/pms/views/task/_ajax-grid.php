@@ -52,7 +52,7 @@ if (! empty($menu))
                 'attribute' => 'platform_id',
                 'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
                 'value' => function ($data) {
-                    return $data->platform->title;
+                return (!empty($data->platform))?$data->platform->title :"";
                 }
             ],
             [
@@ -62,13 +62,13 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
-            [
+           /*  [
                 'attribute' => 'Assign By',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
-            ],
+            ], */
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
@@ -93,24 +93,24 @@ if (! empty($menu))
                     return $data->getPriority();
                 }
             ],
-            /* 'description:html',*/
             [
+                'header' => '<a>Timer Status</a>',
+                'value' => function ($data) {
+                    return $data->getTimerStatus();
+                }
+            ],
+            /* 'description:html',*/
+           /*  [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
                 }
-            ],
+            ], */
 
-            'EstimatedTime',
-            'ActualTime',
+            'estimatedTime',
+            'actualTime',
             'end_date:date',
-            [
-                'header' => '<a>Timer Status</a>',
-                'value' => function ($data) {
-                    return ($data->getTimerStatus() != null) ? $data->getTimerStatus() : "";
-                }
-            ],
 
             'created_on:datetime',
 

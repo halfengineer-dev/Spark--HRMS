@@ -1,20 +1,18 @@
 <?php
 namespace app\modules\qa\commands;
 
-use app\modules\emailreader\models\Email;
-use app\modules\emailreader\models\EmailAccount;
+use app\modules\qa\models\Request;
 use yii\base\Exception;
 use yii\console\Controller;
-use app\models\EmailQueue;
-use app\modules\qa\models\Request;
 
 class RequestController extends Controller
 {
 
     const MAX_ATTEMPTS = 5;
 
-
-
+    /**
+     * Sync request
+     */
     public function actionSync($reset = false)
     {
         Request::log("Sync request");
@@ -24,7 +22,7 @@ class RequestController extends Controller
             ->limit(1)
             ->orderBy('updated_on asc')
             ->all();
-        
+
         foreach ($accounts as $account) {
             Request::log("Syncing request :" . $account);
             try {
@@ -38,7 +36,9 @@ class RequestController extends Controller
         }
     }
 
-
+    /**
+     * Cleaning up emails
+     */
     public function actionClean()
     {
         $query = Request::find()->where([
@@ -63,11 +63,13 @@ class RequestController extends Controller
         }
     }
 
-
+    /**
+     * Clear all request
+     */
     public function actionClear($truncate = false)
     {
         $query = Request::find();
-        
+
         foreach ($query->batch() as $models) {
             foreach ($models as $model) {
                 Request::log('Deleting :' . $model->id);

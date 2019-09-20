@@ -25,6 +25,10 @@ class TimerController extends Controller
     {
         echo $string . PHP_EOL;
     }
+    /**
+     * Send pending emails
+     * @return string
+     */
     public function actionEmail()
     {
         $mails = EmailQueue::findActive(\app\models\EmailQueue::STATE_PENDING)->limit(50)
@@ -35,7 +39,10 @@ class TimerController extends Controller
         }
         return true;
     }
-
+/**
+ * create backup of database 
+ * @return string
+ */
     public function actionBackup()
     {
         $sql = new MysqlBackup();
@@ -63,6 +70,11 @@ class TimerController extends Controller
             return $sqlFile;
         }
     }
+    
+    /**
+     * create birthday post
+     * @return string
+     */
     
     public function actionBirthdayPost() {
         

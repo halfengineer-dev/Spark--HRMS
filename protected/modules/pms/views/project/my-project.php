@@ -86,6 +86,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
             [
                 'class' => 'app\components\TActionColumn',
+                'template' => '{view}',
                 'header' => '<a>Actions</a>'
             ]
         ]

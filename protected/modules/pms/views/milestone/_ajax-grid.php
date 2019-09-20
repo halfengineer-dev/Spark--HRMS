@@ -49,6 +49,7 @@ echo TGridView::widget([
                          'planned_end_date:date',
                          'actual_start_date:datetime',
                          'actual_end_date:datetime',
+                         'amountCurrency',
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',
@@ -63,7 +64,7 @@ echo TGridView::widget([
                                 return $data->getCurrencyType();
                             }
                         ], */
-                        'amountCurrency',
+                       
                          'created_on:datetime',
                        /*  [
                             'attribute' => 'created_by_id',

@@ -35,15 +35,7 @@ class DepartmentController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                            '100000'
-                        ]
-                    ],
-                    [
-                        'actions' => [
+                            'mass',
                             'index',
                             'add',
                             'view',
@@ -52,8 +44,8 @@ class DepartmentController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ],
                     [

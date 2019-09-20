@@ -1,10 +1,7 @@
 </td>
   <tr>											
 				     <td align="left" style="padding-top:8px;padding-bottom:3px;">
-				      <p style="font-size:14px;border-top: 1px solid #ececec;padding:16px 0px 4px;text-align:left;color:#666;margin-top:10px;"></p>
-				      <p style="font-size:14px;padding:0 0px 20px;text-align:left;color:#666">Thanks & Regards,<br><?php echo \yii::$app->name?> Team.</p>
-				      
-				   
+				      <p style="font-size:14px;border-top: 1px solid #ececec;padding:16px 0px 4px;text-align:left;color:#666;margin-top:10px;"></p>			   
 				    </td>
 				    
 				   </tr>

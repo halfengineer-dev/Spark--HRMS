@@ -23,6 +23,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\Department;
 
 /**
  * ReleaseSheetController implements the CRUD actions for ReleaseSheet model.
@@ -46,9 +47,9 @@ class ReleaseSheetController extends TController
                              'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -58,6 +59,7 @@ class ReleaseSheetController extends TController
                             'index',
                             'view',
                             'ajax',
+                            'message'
                             
                         ],
                         'allow' => true,
@@ -168,6 +170,8 @@ class ReleaseSheetController extends TController
                 } else {
                     $new_release = new ReleaseSheet();
                     $new_release->date = $post['ReleaseSheet']['date'];
+                    $new_release->type_id = $post['ReleaseSheet']['type_id'];
+                    $new_release->state_id = ReleaseSheet::STATE_NOT_RELEASED;
                     if ($new_release->save()) {
                         $new_release_item = new ReleaseSheetItem();
                         $new_release_item->project_id = $id;
@@ -179,7 +183,6 @@ class ReleaseSheetController extends TController
                         }
                     }
                 }
-
                 if ($save) {
                     $this->redirect([
                         'project/view',
@@ -261,6 +264,24 @@ class ReleaseSheetController extends TController
         return $this->render('update', [
             'model' => $model,
             'project' => $project
+        ]);
+    }
+    
+    public function actionMessage($id) {
+        
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        $department = Department::findActive();
+        if(!empty($department)){
+            $subject = "ReleaseSheet - " . date ( 'Y.m.d' );
+            foreach ($department->each() as $department){
+                $to = $department->email;
+                $model->sendMail ($to,$subject);
+            }
+            Yii::$app->session->setFlash ( 'success', 'Thank you!!! ReleaseSheet has been sent.' );
+        }
+        return $this->render('view', [
+            'model' => $model
         ]);
     }
 
@@ -378,6 +399,7 @@ class ReleaseSheetController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                   
                 }
                 break;
 
@@ -408,9 +430,21 @@ class ReleaseSheetController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
+                        $this->menu['manage'] = [
+                            'label' => '<span class="glyphicon glyphicon-envelope"></span>',
+                            'title' => Yii::t('app', 'Send Message'),
+                            'url' => [
+                                'message',
+                                'id' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
+                            'htmlOptions' => [
+                                'data-confirm' => "Are you sure to delete all items?"
+                            ],
                             'url' => $model->getUrl('delete')
                             // 'visible' => User::isAdmin ()
                         ];

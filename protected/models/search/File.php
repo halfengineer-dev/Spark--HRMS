@@ -25,7 +25,7 @@ class File extends FileModel {
 								'size',
 								'model_id',
 								'project_id',
-								'created_by_id' 
+								
 						],
 						'integer' 
 				],
@@ -35,7 +35,8 @@ class File extends FileModel {
 								'key',
 								'model_type',
 								'type_id',
-								'create_time' 
+								'created_on',
+						       'created_by_id' 
 						],
 						'safe' 
 				] 
@@ -60,7 +61,7 @@ class File extends FileModel {
 	 * @return ActiveDataProvider
 	 */
 	public function search($params) {
-		$query = FileModel::find ();
+		$query = FileModel::find ()->alias('f')->joinWith("createdBy as u");
 		
 		$dataProvider = new ActiveDataProvider ( [ 
 				'query' => $query,
@@ -76,30 +77,33 @@ class File extends FileModel {
 		}
 		
 		$query->andFilterWhere ( [ 
-				'id' => $this->id,
-				'size' => $this->size,
-				'model_id' => $this->model_id,
+				'f.id' => $this->id,
+				'f.size' => $this->size,
+				'f.model_id' => $this->model_id,
 				'project_id' => $this->project_id,
-				'create_time' => $this->create_time,
-				'created_by_id' => $this->created_by_id 
+		        'f.created_on' => $this->created_on,
 		] );
 		
 		$query->andFilterWhere ( [ 
 				'like',
-				'name',
+				'f.name',
 				$this->name 
 		] )->andFilterWhere ( [ 
 				'like',
-				'key',
+				'f.key',
 				$this->key 
 		] )->andFilterWhere ( [ 
 				'like',
-				'model_type',
+				'f.model_type',
 				$this->model_type 
 		] )->andFilterWhere ( [ 
 				'like',
-				'type_id',
+				'f.type_id',
 				$this->type_id 
+		] )->andFilterWhere ( [
+		    'like',
+		    'u.full_name',
+		    $this->created_by_id 
 		] );
 		
 		return $dataProvider;

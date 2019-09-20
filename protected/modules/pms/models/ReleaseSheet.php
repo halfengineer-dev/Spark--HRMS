@@ -28,6 +28,9 @@ use app\models\User;
 use app\modules\pms\models\search\ReleaseSheetItem;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\models\EmailQueue;
+use app\models\Department;
+
 
 class ReleaseSheet extends \app\components\TActiveRecord
 {
@@ -249,7 +252,7 @@ class ReleaseSheet extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        // ReleaseSheetItem::deleteRelatedAll(['release_sheet_id'=>$this->id]);
+         ReleaseSheetItem::deleteRelatedAll(['release_sheet_id'=>$this->id]);
         return true;
     }
 
@@ -273,6 +276,17 @@ class ReleaseSheet extends \app\components\TActiveRecord
                 case self::STATE_NOT_RELEASED:
                     break;
                 case self::STATE_RELEASED:
+                    $department = Department::findActive();
+                    if(!empty($department)){
+                        $subject = "ReleaseSheet - " . date ( 'Y.m.d' );
+                        foreach ($department->each() as $department){
+                            $to = $department->email;
+                            $response = $this->sendMail ($to,$subject);
+                        }
+                    }                   
+                    if ($response) {
+                        Yii::$app->session->setFlash ( 'success', 'Thank you!!! ReleaseSheet has been sent.' );
+                    }
                     break;
             }
         }
@@ -411,5 +425,18 @@ class ReleaseSheet extends \app\components\TActiveRecord
         } else {
             return false;
         }
+    }
+    
+    public function sendMail($to, $sub)
+    {
+        $message = \yii::$app->view->renderFile('@app/modules/pms/template/releaseSheet.php', [
+            'model' => $this
+        ]);
+        
+        EmailQueue::add([
+            'to' => $to,
+            'subject' => $sub,
+            'html' => $message
+        ], true);
     }
 }

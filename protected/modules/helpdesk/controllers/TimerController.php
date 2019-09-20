@@ -39,24 +39,16 @@ class TimerController extends TController
 										'actions' => [
 												'clear',
 												'delete',
-										        'mass'
+										        'mass',
+										        'index',
+										        'add',
+										        'view',
+										        'update',
+										        'clone'
 										],
 										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-								    'actions' => [
-								        'index',
-								        'add',
-								        'view',
-								        'update',
-								        'clone'
-								    ],
-								    'allow' => true,
-								    'roles' => [
-								        '1'
+								        'ranks' => [
+								                '>10000'
 								    ]
 								],
 								[

@@ -1,6 +1,5 @@
 <?php
 use app\components\TGridView;
-use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
  *
@@ -16,7 +15,7 @@ use yii\widgets\Pjax;
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'release-sheet-item-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
-            
+
                 echo TGridView::widget([
                     'id' => 'release-sheet-item-ajax-grid-view',
                     'dataProvider' => $dataProvider,
@@ -26,7 +25,7 @@ use yii\widgets\Pjax;
                     ],
                     'columns' => [
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
                         'id',
                         [
                             'attribute' => 'project_id',
@@ -45,7 +44,7 @@ use yii\widgets\Pjax;
                             'attribute' => 'Project Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
-                            return $data->getProjectTasks($data->project_id, $data->platform_id);
+                                return $data->getProjectTasks($data->project_id, $data->platform_id);
                             }
                         ],
                         /* 'platform_id',*/
@@ -65,12 +64,19 @@ use yii\widgets\Pjax;
                             }
                         ],
                         [
+                            'attribute' => 'testing_count',
+                            'value' => function ($data) {
+                                return $data->testingcount;
+                            }
+                        ],
+                        'comment:html',
+                       /*  [
                             'attribute' => 'release_sheet_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('release_sheet_id');
                             }
-                        ],
+                        ], */
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
@@ -78,7 +84,7 @@ use yii\widgets\Pjax;
                                 return $data->getRelatedDataLink('created_by_id');
                             }
                         ],
-            
+
                         [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>'
@@ -88,6 +94,6 @@ use yii\widgets\Pjax;
                 ?>
             <?php Pjax::end(); ?>
         </div>
-   	</div>
+	</div>
 </div>
 

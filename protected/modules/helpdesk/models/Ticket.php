@@ -494,7 +494,7 @@ class Ticket extends \app\components\TActiveRecord
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        if ($old_state != $this->state_id) {
+        if ($insert || $old_state != $this->state_id) {
             $sub = $this->getSubject();
             $content = $this->getContent($old_state);
 
