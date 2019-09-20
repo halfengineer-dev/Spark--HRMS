@@ -156,6 +156,12 @@ class TMigrateDataController extends TConsoleController
             $model->id = $task['id'];
             $model->created_on = $task['create_time'];
             $model->created_by_id = $task['create_user_id'];
+            $type = ["4", "5", "7", "8","9","10","12"];
+            if(in_array($task['platform_id'],$type)){
+                $model->platform_id = null;
+            }
+            $array = ["0"=>"1", "1"=>"2", "2"=>"3", "3"=>"4", "6"=>"5", "11"=>"7","13"=>"8","14"=>"9"];
+            $model->platform_id = $array[$task['platform_id']];
             $model->type_id = $task['type_id']+1;
             $model->actual_time = isset($task['actual_time'])?$task['actual_time']:'0';
             if (strtotime($model->start_date) > strtotime($model->end_date)) {
@@ -245,8 +251,10 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($milestone);
             $model->id = $milestone['id'];
+            $model->state_id = $milestone['state_id'];
             $model->created_on = $milestone['create_time'];
             $model->created_by_id = $milestone['create_user_id'];
+            
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
                 $model->created_by_id = 3;
@@ -275,7 +283,7 @@ class TMigrateDataController extends TConsoleController
                 $this->saveCurrency($milestone['currency']);
                 $model->currency_type = Currency::getByName($milestone['currency']['name'])->id;
             }
-            
+
             if (! $model->save()) {
                 VarDumper::dump($model->errors);
                 // return false;
@@ -948,6 +956,7 @@ class TMigrateDataController extends TConsoleController
         $user->full_name=  preg_replace('/s+/', '',$data["full_name"]); 
         $user->type_id = $data['department_id'];
         $user->created_on = $data['create_time'];
+        //$user->setPassword("test");
         if(isset($user->created_on) && $user->created_on == "0000-00-00 00:00:00")
         {
             $user->created_on = null;
@@ -2157,6 +2166,38 @@ class TMigrateDataController extends TConsoleController
                 VarDumper::dump($model->errors);
                 VarDumper::dump($type);
                 // return false;
+            }
+            /* Get all feeds */
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/DocumentType/model_id/".$model->id);
+            $feeds_data = json_decode($feeds_data_json, true);
+            
+            if ($feeds_data != null) {
+                $feeds_data = $feeds_data['list'];
+            }
+            
+            if (! empty($feeds_data)) {
+                $this->saveFeeds($feeds_data, $model);
+            }
+            /* End of Feed data */
+            
+            /* Get all Comments  */
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/DocumentType/model_id/".$model->id);
+            $comments_data = json_decode($comments_data_json, true);
+            if ($comments_data != null) {
+                $comments_data = $comments_data['list'];
+            }
+            
+            if (! empty($comments_data)) {
+                $this->saveComments($comments_data, $model);
+            }
+            /* End of Comments */
+            $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/DocumentType/model_id/".$model->id);
+            $files_data = json_decode($files_data_json, true);
+            if ($files_data != null) {
+                $files_data = $files_data['list'];
+            }
+            if (! empty($files_data)) {
+                $this->saveFiles($files_data, $model);
             }
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());

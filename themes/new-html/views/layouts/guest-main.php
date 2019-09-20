@@ -182,7 +182,7 @@ AppAsset::register($this);
 		<footer class="footer-2" id="footer">
 			<div class="container">
 				<div class="row">
-					<div class=" col-sm-4 single-footer-widget">
+					<div class=" col-md-4 single-footer-widget">
 						<div class="single-footer-widget">
 							<div class="logo pd-0">
 								<a href="/promis-one-1066/" class=""> ProMIS.<span>ONE</span>

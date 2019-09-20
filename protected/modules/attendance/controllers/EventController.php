@@ -41,9 +41,9 @@ class EventController extends TController
 										         'mass'
 										],
 										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
+								        'ranks' => [
+								                '>10000'
+								    ]
 								],
 								[
 										'actions' => [
@@ -56,8 +56,9 @@ class EventController extends TController
 												
 										],
 										'allow' => true,
-										'ranks' => [
-												'>=100'
+										'groups' => [
+												'Directors',
+										        'HR'
 										]
 								],
 								[

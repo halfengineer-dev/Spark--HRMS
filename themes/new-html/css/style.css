@@ -5392,6 +5392,13 @@ svg {
 .slide:nth-child(1) .slide__overlay-path {
   fill: #f1f1f1;
 }
+.slider-image {
+    position: absolute;
+    right: 20px;
+    width: 650px;
+    top: 20px;
+}
+
 @media (max-width: 991px) {
   .slide:nth-child(1) .slide__text {
     background-color: #f1f1f1;
@@ -5516,11 +5523,34 @@ svg {
   {
   	text-align: left;
   }
-  .slider-img
-  {
-  	top: 5% !important;
-  	width: 100% !important;
-  }
+  .slider-image {
+    width: 400px;
+    margin: auto;
+    right: 0;
+    left: 0;
+}
+.post-img-1
+{
+	width:100px;
+	float: left;
+	max-height: 100px;
+	margin-right: 5px;
+
+}
+.hk_footer_links ul li a p
+{
+	margin-top: 10px;
+}
+.hk_footer_widgets
+
+{
+	margin-top: 30px;
+	
+}
+#footer-list,.hk_footer {
+    padding-top: 0px;
+}
+
 }
 
 .slide_ul li
@@ -5533,32 +5563,35 @@ svg {
 	color: #1fae66;
 	margin-right: 10px;
 }
-.slider-img
-{
-	position: absolute;
-    right: 0;
-    width:40%;
-    top: 7%;
-}
-@media screen and (min-width: 768px) and (max-width:1024px)
-{
-	.slider-img
-	{
-		width:41% !important;
-		right:30% !important;	
-	}
-}
-@media screen and (min-width: 1024px) and (max-width:1366px)
+
+@media screen and (min-width: 1024px) and (max-width:1470px)
 {
 	.slide__overlay
 	{
-		min-height: 550px !important;
+		min-height: 600px !important;
 	}
-	.slider-img 
+	.slide__text-heading
 	{
-   	 width: 49% !important;
+		font-size: 5rem;
+	}
+		 .slider-image {
+    width: 500px;
+
+}
+
+}
+@media screen and (min-width: 992px) and (max-width:1024px)
+{
+	 .slider-image {
+    width: 400px;
+
+}
+.slide__overlay
+	{
+		min-height: 600px !important;
 	}
 }
+
 /*home slider end*/
 /*contactus page css*/
 .contact-form-bg .contact-form textarea#information-description,

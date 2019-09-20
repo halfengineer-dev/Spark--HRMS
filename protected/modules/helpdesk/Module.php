@@ -5,7 +5,6 @@
  */
 namespace app\modules\helpdesk;
 
-use app\components\TController;
 use app\components\TModule;
 use app\models\User;
 use app\modules\helpdesk\assets\HelpdeskAsset;
@@ -32,12 +31,12 @@ class Module extends TModule
     // public $defaultRoute = 'helpdesk';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::hasRole('Employee'), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock',  User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock',   User::hasRole('Employee')),
-            TController::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock',  User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isAdmin())
+        return self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ',  User::isAdmin(), [
+            self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock',  User::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock',   User::hasRole('Employee')),
+            self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock',  User::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isAdmin())
         ]);
     }
 

@@ -91,6 +91,8 @@ class Task extends \app\components\TActiveRecord
     const IS_NOT_ARCHIVED = 0;
 
     const IS_ARCHIVED = 1;
+    
+    const TYPE_ISSUE = 1;
 
     public function __toString()
     {
@@ -558,6 +560,7 @@ class Task extends \app\components\TActiveRecord
             'task_id' => 'id'
         ]);
     }
+    
     
     
     /**

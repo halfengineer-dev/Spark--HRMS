@@ -18,8 +18,7 @@ $form = TActiveForm::begin([
 					// 'layout' => 'horizontal',
 						'id'	=> 'company-form',
 						]);
-						
-						
+
 //echo $form->errorSummary($model);	
 ?>
 

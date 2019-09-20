@@ -18,11 +18,11 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\SkillProject;
 use app\modules\pms\models\search\SkillProject as SkillProjectSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\skill\models\Skill;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * SkillProjectController implements the CRUD actions for SkillProject model.
@@ -57,12 +57,21 @@ class SkillProjectController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
 
                         ],
                         'allow' => true,
                         'roles' => [
                             '1','2','8','9'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'ajax'
+                            
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                           '>=100'
                         ]
                     ],
                     [

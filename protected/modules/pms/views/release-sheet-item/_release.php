@@ -51,7 +51,13 @@ use yii\widgets\Pjax;
             ],
 
             'id',
-            'date:date',
+            [
+                'header' => '<a>Date</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->releaseSheet->date;
+                }
+                ],
             [
                 'header' => '<a>Manager</a>',
                 'format' => 'raw',

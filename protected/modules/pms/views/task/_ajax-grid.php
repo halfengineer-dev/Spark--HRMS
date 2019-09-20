@@ -48,17 +48,31 @@ if (! empty($menu))
 
             'id',
             'title',
-            /* 'description:html',*/
             [
-                'attribute' => 'project_id',
+                'attribute' => 'platform_id',
+                'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
+                'value' => function ($data) {
+                    return $data->platform->title;
+                }
+            ],
+            [
+                'attribute' => 'assign_to_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('project_id');
+                    return $data->getRelatedDataLink('assign_to_id');
+                }
+            ],
+            [
+                'attribute' => 'Assign By',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
                 }
             ],
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('type_id');
                 }
@@ -71,14 +85,23 @@ if (! empty($menu))
                     return $data->getStateBadge();
                 }
             ],
-
             [
                 'attribute' => 'priority_id',
                 'format' => 'html',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
                 'value' => function ($data) {
                     return $data->getPriority();
                 }
             ],
+            /* 'description:html',*/
+            [
+                'attribute' => 'project_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('project_id');
+                }
+            ],
+
             'EstimatedTime',
             'ActualTime',
             'end_date:date',
@@ -90,18 +113,6 @@ if (! empty($menu))
             ],
 
             'created_on:datetime',
-            [
-                'attribute' => 'assign_to_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('assign_to_id');
-                }
-            ],
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
 
             [
                 'class' => 'app\components\TActionColumn',

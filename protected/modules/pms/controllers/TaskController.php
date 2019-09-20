@@ -116,12 +116,18 @@ class TaskController extends TController
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
         if (\yii::$app->request->isAjax && $id != null) {
+            $dataProvider->query->andWhere([
+                '!=',
+                't.type_id',
+                Task::TYPE_ISSUE
+            ]);
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'menu'=> $this->menu['add'],
             ]);
         }
+        
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -144,7 +150,7 @@ class TaskController extends TController
         }
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
-            'tp.title' => 'Issues'
+            't.type_id' => Task::TYPE_ISSUE
         ]);
         $this->updateMenuItems();
         if (\yii::$app->request->isAjax && $id != null) {

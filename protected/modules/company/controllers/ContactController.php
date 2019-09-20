@@ -37,17 +37,9 @@ class ContactController extends TController
 						'rules' => [
 								[
 										'actions' => [
-												'clear',
-												'delete',
-										        'mass'
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
+										        'clear',
+										        'delete',
+										        'mass',
 												'index',
 												'add',
 												'view',
