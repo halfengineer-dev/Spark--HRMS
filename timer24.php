@@ -36,3 +36,4 @@ cmd($application, 'attendance/record/break-report');
 cmd($application, 'helpdesk/ticket/check-ticket');
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'timer/birthday-post');
+cmd($application, 'training/session/reminder');

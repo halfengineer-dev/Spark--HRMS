@@ -25,6 +25,7 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Project;
 
 /**
  * FileController implements the CRUD actions for File model.
@@ -138,11 +139,26 @@ class FileController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id=null)
     {
         $searchModel = new FileSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+        $params = Yii::$app->request->queryParams;
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['File']['project_id'] = $project->id;
+        }
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

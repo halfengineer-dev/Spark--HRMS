@@ -274,11 +274,11 @@ class UserRole extends \app\components\TActiveRecord
 
                     $rule->module = $module;
 
-                    $rule->group_id = null;
+                    $rule->group_id = 0;
 
                     $rule->role_id = $model->id;
 
-                    $rule->user_id = null;
+                    $rule->user_id = 0;
                     $rule->state_id = self::STATE_ACTIVE;
                     $rule->type_id = Rule::TYPE_ALLOW;
                     $rule->save();

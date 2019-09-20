@@ -41,13 +41,13 @@ use app\models\User;
             'key',
             // 'model_type',
             // 'model_id',
-            [
+            /* [
                 'attribute' => 'project_id',
                 'filter' => isset($searchModel) ? $searchModel->getProjectOptions() : null,
                 'value' => function ($data) {
                     return $data->getProject();
                 }
-            ],
+            ], */
             /*
              * ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
              * 'value' => function ($data) { return $data->getType(); },],

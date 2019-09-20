@@ -47,40 +47,12 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
 	
 	<div class="row">
 			<div class="col-sm-6">
-			<?php
-
-echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
+			 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => (!empty($model->project_id))? true : false]) ?>
 		</div>
 
 			<div class="col-sm-6">
-				 <?php
-
-    echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
-
-        'options' => [
-            'class' => 'form-control'
-        ],
-        'clientOptions' => [
-            'minDate' => date('Y-m-d'),
-            'changeMonth' => true,
-            'changeYear' => true
-        ]
-    ])?>
-</div>
-		</div>	
-		<div class="row">
-		<div class="col-sm-12">
-		 <?php
-echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+				 
+         <?php echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
     'options' => [
         'placeholder' => 'Enter estimated time...'
     ],
@@ -93,12 +65,42 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
 ]);
 ?> 
 </div>
-
-</div>
+		</div>	
+		<div class="row">
+		<div class="col-sm-6">
 		 
-	 		
+		<?php
 
-	 	
+echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
+</div>
+<div class="col-sm-6">
+<?php
+
+    echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
+
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
+		
+</div>
+</div>
+	 		
+ 	
 		   <?php //echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
 
 	</div>
@@ -107,9 +109,6 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
 <?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
 
 		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
-		 
-		  <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => (!empty($model->project_id))? true : false]) ?>
-	 		
 		 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 	
@@ -120,16 +119,15 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
 		 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>
 	 
 		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
+		 
+	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
 	
-
-	 
-		 <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
 	 			</div>
 
 
 	<div class="form-group">
 		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

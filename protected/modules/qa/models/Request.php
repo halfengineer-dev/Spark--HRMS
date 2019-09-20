@@ -1034,5 +1034,17 @@ class Request extends \app\components\TActiveRecord
         }
         return $context;
     }
+    
+    public function getWorkTime()
+    {
+        $total= 0 ;
+        $timer= Timer::find()->where([
+            'request_id' => $this->id
+        ]);
+        foreach($timer->each() as $time){
+            $total += $time->work_time;
+        }
+        return gmdate("H:i:s", $total);
+    }
 }
 

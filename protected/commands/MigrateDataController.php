@@ -56,7 +56,10 @@ use app\modules\qa\models\Request;
 use app\modules\pms\models\ProjectPlatform;
 use app\modules\pms\models\ClientStatus;
 
-
+/**
+ * Import data from another server
+ * @return string
+ */
 define('SERVER_URL', 'http://192.168.10.33/');
 //define('SERVER_URL', 'http://localhost/promis-api/');
 define('STATE_CHECK', true);

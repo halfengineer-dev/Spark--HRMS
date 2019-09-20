@@ -31,6 +31,7 @@ use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\modules\qa\models\Request;
 
 class ReleaseSheetItem extends \app\components\TActiveRecord
 {
@@ -44,29 +45,17 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        /* return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ]; */
+
         return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     public static function getPlatformOptions()
     {
-        /* return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ]; */
+      
         return ArrayHelper::Map(Platform::findActive()->all(), 'id', 'title');
     }
-    public function getPlatform()
-    {
-        $list = self::getPlatformOptions();
-        return isset($list[$this->platform_id]) ? $list[$this->platform_id] : 'Not Defined';
-    }
-
+    
+    
     public static function getTypeOptions()
     {
         return [
@@ -80,6 +69,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
+    
 
     const STATE_PENDING = 0;
 
@@ -113,6 +103,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
+    
+   
 
     public static function getActionOptions()
     {
@@ -276,6 +268,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
+    
+    public function getPlatform()
+    {
+        return $this->hasOne(Platform::className(), [
+            'id' => 'platform_id'
+        ]);
+    }
 
     /**
      *
@@ -329,6 +328,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'ReleaseSheet',
             'id'
         ];
+        
+        $relations['platform_id'] = [
+            'platform',
+            'Platform',
+            'id'
+        ];
+        
         return $relations;
     }
 
@@ -469,6 +475,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     }
     
     public function getProjectTasks($id, $platform_id) {
+        
         $query = Task::find()->where([
             'project_id' => $id
         ]);
@@ -480,7 +487,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             Task::STATE_INPROGRESS]
         ]);
        
-        $query->andWhere([
+         $query->andWhere([
             'platform_id'=> $platform_id    
         ]);
 
@@ -507,4 +514,20 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         }
     }
     
+    public function getTestingCount() {
+        $query = Request::find()->where([
+            'project_id' => $this->project_id,
+            'platform_id' => $this->platform_id
+        ])->andWhere([
+            'not in',
+            'state_id',
+            [
+                Request::STATE_COMPLETED,
+                Request::STATE_CLOSED,
+                Request::STATE_HOLD
+            ]
+            
+        ]);
+        return $query->count ();
+    }
 }

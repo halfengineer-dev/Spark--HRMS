@@ -41,15 +41,7 @@ class ProjectTypeController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
+                            'mass',
                             'index',
                             'add',
                             'update',
@@ -58,8 +50,8 @@ class ProjectTypeController extends TController
                             'ajax',
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'Directors'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ],
                     [

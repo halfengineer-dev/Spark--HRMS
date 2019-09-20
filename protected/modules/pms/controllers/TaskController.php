@@ -50,9 +50,9 @@ class TaskController extends TController
                             'fix-underreview'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ],
                     [
                         'actions' => [

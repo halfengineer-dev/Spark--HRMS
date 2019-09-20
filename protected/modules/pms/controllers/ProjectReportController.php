@@ -41,34 +41,26 @@ class ProjectReportController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ],
                     [
                         'actions' => [
                             'index',
                             'add',
-                            'update'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Manager');
-                        }
-                    ],
-                    [
-                        'actions' => [
-                            'view',
+                            'update',
                             'ajax',
-                            'mass'
+                            'view'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'groups' => [
+                            'Marketing'
+                        ]
                     ],
                     [
                         'actions' => [

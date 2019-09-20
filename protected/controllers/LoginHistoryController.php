@@ -49,8 +49,8 @@ class LoginHistoryController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'Directors'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ]
                 ]

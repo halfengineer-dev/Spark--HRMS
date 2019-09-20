@@ -649,6 +649,15 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getUnderReview()
+    {
+        return $this->hasMany(Task::className(), [
+            'project_id' => 'id'
+        ])->andWhere([
+            'state_id' => Task::STATE_UNDERREVIEW
+        ]);
+    }
+    
     public function getTeamUsers()
     {
         $data = [];
@@ -1114,9 +1123,9 @@ class Project extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        $old_manager_id = isset($this->oldAttributes['manager_id']) ? $this->oldAttributes['manager_id'] : $this->manager_id;
+        //$old_manager_id = isset($this->oldAttributes['manager_id']) ? $this->oldAttributes['manager_id'] : $this->manager_id;
 
-        if ($old_state != $this->state_id) {
+        if ( $insert || $old_state != $this->state_id) {
             $subject = $this->getSubject();
             $content = $this->getContent($old_state);
             switch ($this->state_id) {

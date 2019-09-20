@@ -41,12 +41,13 @@ class ModuleController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -54,14 +55,12 @@ class ModuleController extends TController
                             'add',
                             'view',
                             'update',
-                            // 'delete',
-                            'ajax',
-                            'mass'
+                            'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
+                        'groups' => [
+                            'QA'
+                        ]
                     ],
                     [
                         'actions' => [

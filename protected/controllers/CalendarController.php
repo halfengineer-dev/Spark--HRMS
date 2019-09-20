@@ -67,9 +67,9 @@ class CalendarController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ]
                 ]
             ],

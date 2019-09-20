@@ -8,7 +8,9 @@ use app\modules\announcement\models\Post;
 
 class PostController extends Controller
 {
-    // TODO : start here
+ /**
+ *This command is help to find your's employee's birthday dates and send greetings to the employee.
+ */
 public function actionCheckEmails()
 {
     $mail = EmailQueue::find()->where([

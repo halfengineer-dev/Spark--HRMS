@@ -70,7 +70,7 @@ if ($model->conclusion != null) {
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id')
+                'value' => $model->getRelatedDataLink('project_id',true)
             ],
             [
                 'attribute' => 'type_id',

@@ -47,7 +47,7 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'release_sheet_id')->dropDownList($model->getReleaseSheetOptions(), ['prompt' => '','readonly' => 'readonly']) ?>
+		 <?php echo $form->field($model, 'release_sheet_id')->dropDownList($model->getReleaseSheetOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
 	 		
 
 

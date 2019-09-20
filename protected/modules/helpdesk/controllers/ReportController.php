@@ -35,9 +35,9 @@ class ReportController extends TController
                             'ticket'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'ranks' => [
+                            '>10000'
+                        ]
                     ]
                 ]
             ]

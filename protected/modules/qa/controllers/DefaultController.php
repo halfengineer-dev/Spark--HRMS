@@ -36,8 +36,8 @@ class DefaultController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'Directors'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ]
                 ]

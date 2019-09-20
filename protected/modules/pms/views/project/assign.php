@@ -38,6 +38,7 @@ use yii\widgets\Pjax;
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
+        'enableRowClick'=>false,
         'columns' => [
             [
                 'name' => 'check',

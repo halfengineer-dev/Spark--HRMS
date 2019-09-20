@@ -58,7 +58,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']',Url::toRoute(['task/index','id'=>$model->id]));
                         $this->context->addPanelUrl('Bugs [' . $model->getIssues()->count() . ']',Url::toRoute(['task/issue','id'=>$model->id]));
                         $this->context->addPanelUrl('Teams [' . $model->getTeams()->count(). ']',Url::toRoute(['team/index','id'=>$model->id]));
-                        $this->context->addPanel('Files', 'files', 'File', $model, null, true);
+                        $this->context->addPanelUrl('Files [' . $model->getFiles()->count(). ']',Url::toRoute(['/file/index','id'=>$model->id]));
                         if(User::hasDepartment('Project Coordinator')){
                             $this->context->addPanelUrl('Agreements [' . $model->getAgreements()->count(). ']',Url::toRoute(['agreement/index','id'=>$model->id]));
                         }

@@ -42,15 +42,7 @@ class TimerController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
+                            'mass',
                             'index',
                             'add',
                             'update',
@@ -58,8 +50,8 @@ class TimerController extends TController
                             'view'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ],
                     [

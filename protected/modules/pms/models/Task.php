@@ -718,14 +718,14 @@ class Task extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
-        if ($old_state != $this->state_id) {
+        
+        if ($insert || $old_state != $this->state_id) {
             $sub = $this->getSubject();
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NEW:
                     break;
-                case self::STATE_ASSIGNED:
-                  
+                case self::STATE_ASSIGNED:                
                     $sub = 'New Task Assigned : ' . $this->id . $this->title;
                     $this->assignTaskMail($sub);
                     $this->project->sendMailToTeam($sub, $content);
