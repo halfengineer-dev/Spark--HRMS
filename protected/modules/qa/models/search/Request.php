@@ -6,10 +6,9 @@
 namespace app\modules\qa\models\search;
 
 use app\models\User;
-use Yii;
+use app\modules\qa\models\Request as RequestModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\qa\models\Request as RequestModel;
 
 /**
  * Request represents the model behind the search form about `app\modules\qa\models\Request`.
@@ -35,20 +34,20 @@ class Request extends RequestModel
                 'integer'
             ],
             [
-               [
-                 'platform_id',
-                 'test_plan_id',
-                 'type_id',
-                 'created_by_id',
-                 'assign_to_id',
-               ],
-              'string'
+                [
+                    'platform_id',
+                    'test_plan_id',
+                    'type_id',
+                    'created_by_id',
+                    'assign_to_id'
+                ],
+                'string'
             ],
             [
                 'project_id',
                 'integer',
                 'when' => function ($model) {
-                return is_numeric($model->project_id);
+                    return is_numeric($model->project_id);
                 }
             ],
             [
@@ -94,14 +93,20 @@ class Request extends RequestModel
     public function search($params)
     {
         $query = RequestModel::find()->alias("r")
-        ->joinWith('project as p')
-        ->joinWith('type as tp')
-        ->joinWith('createdBy as cb')
-        ->joinWith('assignTo as at');
-        
+            ->joinWith('project as p')
+            ->joinWith('type as tp')
+            ->joinWith('createdBy as cb')
+            ->joinWith('assignTo as at');
+
         if (! User::hasRole('Manager')) {
-            $query->andWhere([
-                'assign_to_id' => \Yii::$app->user->id
+            $query->orWhere([
+                'or',
+                [
+                    'r.assign_to_id' => \Yii::$app->user->id
+                ],
+                [
+                    'r.created_by_id' => \Yii::$app->user->id
+                ]
             ]);
         }
         $dataProvider = new ActiveDataProvider([
@@ -175,17 +180,17 @@ class Request extends RequestModel
             'r.created_on',
             $this->created_on
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'cb.full_name',
             $this->created_by_id
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'at.full_name',
             $this->assign_to_id
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'tp.title',
             $this->type_id
@@ -195,17 +200,17 @@ class Request extends RequestModel
             'r.update_time',
             $this->update_time
         ]);
-            if (is_numeric($this->project_id)) {
-                $query->andFilterWhere([
-                    'p.id' => $this->project_id
-                ]);
-            } else {
-                $query->andFilterWhere([
-                    'like',
-                    'p.title',
-                    $this->project_id
-                ]);
-            }
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'p.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.title',
+                $this->project_id
+            ]);
+        }
 
         return $dataProvider;
     }

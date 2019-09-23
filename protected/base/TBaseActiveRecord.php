@@ -28,9 +28,10 @@ class TBaseActiveRecord extends ActiveRecord
     {
          if (User::isAdmin())
             return true;
+         /* 
             if( User::hasRole('Manager')){
                 return true;
-            }
+            } */
             
         if ($this instanceof User) {
 

@@ -95,12 +95,12 @@ class Task extends TaskModel
             ->joinWith('assignTo as a')
             ->joinWith('type as tp');
 
-            if (empty($this->project_id) || ! \Yii::$app->user->identity->hasRank("100000") &&  ! \Yii::$app->user->identity->hasRank("5000") && \Yii::$app->user->identity->type_id != '9'){
+           if (empty($this->project_id) && ! \Yii::$app->user->identity->hasRank("100000") &&  ! \Yii::$app->user->identity->hasRank("5000") && !User::hasDepartment("QA")){
                 $query->andWhere([
                     'assign_to_id'=>
                     \Yii::$app->user->id
                 ]);
-            } 
+            }  
           
             
         if (empty($this->state_id)) {
