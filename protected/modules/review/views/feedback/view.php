@@ -123,7 +123,6 @@ echo \app\components\TDetailView::widget([
             'attribute' => 'department_id',
             'value' => $model->goal->user->department
         ],
-        'department_id',
         [
             'attribute' => 'created_by_id',
             'format' => 'raw',

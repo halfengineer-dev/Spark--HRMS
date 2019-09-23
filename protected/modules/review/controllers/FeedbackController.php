@@ -490,7 +490,7 @@ class FeedbackController extends TController
                         'url' => [
                             'index'
                         ],
-                         'visible' => User::isAdmin ()
+                        // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(

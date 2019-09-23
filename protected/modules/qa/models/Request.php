@@ -33,6 +33,7 @@
  */
 namespace app\modules\qa\models;
 
+use app\models\Department;
 use app\models\EmailQueue;
 use app\models\File;
 use app\models\User;
@@ -1045,6 +1046,20 @@ class Request extends \app\components\TActiveRecord
             $total += $time->work_time;
         }
         return gmdate("H:i:s", $total);
+    }
+    
+    public function isAllowed($manager = false)
+    {
+        if (User::hasDepartment("QA"))
+            return true;
+            
+            if (Yii::$app->user->identity->hasRole("Manager"))
+                return true;
+                
+                if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id)
+                    return true;
+                    
+                    return parent::isAllowed();
     }
 }
 
