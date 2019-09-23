@@ -31,6 +31,8 @@ function cmd($application, $cmd)
 cmd($application, '/emailreader/email/read');
 cmd($application, '/emailreader/email/sync');
 cmd($application, '/emailreader/email/clean');
+cmd($application, '/emailreader/email/send');
+cmd($application, '/massemailer/campaign/process');
 
 flock($fp, LOCK_UN);
 
