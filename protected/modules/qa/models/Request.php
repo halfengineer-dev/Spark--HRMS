@@ -1048,7 +1048,7 @@ class Request extends \app\components\TActiveRecord
         return gmdate("H:i:s", $total);
     }
     
-    public function isAllowed($manager = false)
+    public function isAllowed()
     {
         if (User::hasDepartment("QA"))
             return true;
