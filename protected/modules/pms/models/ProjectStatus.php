@@ -47,7 +47,19 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         return "Project Status:" . $this->createdBy;
     }
-
+    public function isAllowed()
+    {
+        if ( Yii::$app->user->identity->hasRank(10000))
+            return true;
+            
+            if (User::hasDepartment("HR") && \Yii::$app->user->identity->hasRank('100'))
+                return true;
+            
+                if ($this->project->manager_id == Yii::$app->user->identity->id)
+                    return true;
+            
+                return parent::isAllowed();
+    }
     const STATE_DRAFT = 0;
 
     const STATE_SUBMITTED = 1;

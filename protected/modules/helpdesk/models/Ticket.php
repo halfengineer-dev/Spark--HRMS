@@ -167,7 +167,7 @@ class Ticket extends \app\components\TActiveRecord
     public function getManagerId()
     {
         $department = Department::find()->where([
-            'title' => 'IT'
+            'id' => $this->helpdesk_id
         ])->one();
         return $department->manager_id;
     }

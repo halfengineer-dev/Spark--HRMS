@@ -74,6 +74,7 @@ use yii\bootstrap\Progress;
             ],
             [
                 'class' => 'app\components\TActionColumn',
+                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Project Coordinator") ? "{view} {update}":  "{view}")) ,
                 'header' => '<a>Actions</a>'
             ]
         ]

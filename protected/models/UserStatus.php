@@ -757,5 +757,29 @@ class UserStatus extends \app\components\TActiveRecord
         return $dataProvider;
     }
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        
+        if ( $insert || $old_state != $this->state_id) {
+            $this->sendStateMail();
+        }
+        
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    public function sendStateMail()
+    {
+        $view = "user-state";
+        $state =  $this->getState();
+        $subject = "[User Status] Your Daily Status : $state";
+        EmailQueue::add([
+            'to' => $this->createdBy->email,
+            'subject' => $subject,
+            'view' => $view,
+            'viewArgs' => [
+                'model' => $this
+            ]
+        ], true);
+    }
 }
 

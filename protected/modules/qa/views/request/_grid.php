@@ -112,7 +112,8 @@ use yii\widgets\Pjax;
 				    
 				    }
 				    ],
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
+				    ['class' => 'app\components\TActionColumn', 'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Project Coordinator") ? "{view} {update}":  "{view}")) , 'header'=>'<a>Actions</a>'],
+          
         ],
     ]); ?>
 <?php Pjax::end(); ?>

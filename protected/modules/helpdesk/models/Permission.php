@@ -28,6 +28,7 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\notification\models\Notification;
@@ -153,10 +154,21 @@ class Permission extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
+            if (empty($this->assign_to_id)) {
+                $this->assign_to_id = $this->getManagerId();
+            }
         } else {}
         return parent::beforeValidate();
     }
 
+    public function getManagerId()
+    {
+        $department = Department::find()->where([
+            'id' => $this->helpdesk_id
+        ])->one();
+        return $department->manager_id;
+    }
+    
     /**
      *
      * @inheritdoc
@@ -193,7 +205,7 @@ class Permission extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'priority_id',
-                    'assign_to_id',
+                    //'assign_to_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -452,7 +464,7 @@ class Permission extends \app\components\TActiveRecord
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
         
-        if ($old_state != $this->state_id) {
+        if ($insert || $old_state != $this->state_id) {
             $sub = $this->getSubject();
             $content = $this->getContent($old_state);
             

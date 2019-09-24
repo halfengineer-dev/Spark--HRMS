@@ -104,9 +104,9 @@ if (User::isAdmin()) {
             'EstimatedTime',
             'ActualTime',
             'created_on:datetime',
-
             [
                 'class' => 'app\components\TActionColumn',
+                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Manager") ? "{view} {update}": "{view}")) ,
                 'header' => '<a>Actions</a>'
             ]
         ]

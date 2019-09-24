@@ -2,6 +2,7 @@
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -69,6 +70,7 @@ echo TGridView::widget([
 
             [
                 'class' => 'app\components\TActionColumn',
+                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Project Coordinator") ? "{view} {update}": "{view}")),
                 'header' => '<a>Actions</a>'
             ]
         ]

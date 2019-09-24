@@ -719,7 +719,7 @@ class ProjectController extends TController
                         'url' => [
                             'add'
                         ],
-                        'visible' => User::hasRole("Manager")
+                        'visible' => User::hasRole("Project Coordinator")
                     ];
                     $this->menu['calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',
@@ -749,8 +749,8 @@ class ProjectController extends TController
                         'title' => Yii::t('app', 'add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasRole("Project Coordinator")
                     ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
@@ -795,33 +795,33 @@ class ProjectController extends TController
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                           'visible' => User::hasRole("Project Coordinator")
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasRole("Project Coordinator")
                         ];
                         $this->menu['close-all'] = [
                             'label' => '<span class="glyphicon glyphicon-ok"></span>',
                             'title' => Yii::t('app', 'CloseAll'),
-                            'url' => $model->getUrl('close-all')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('close-all'),
+                            'visible' => User::hasRole("Project Coordinator")
                         ];
                         $this->menu['archived'] = [
                             'label' => '<span class="glyphicon glyphicon-cloud"></span>',
                             'title' => Yii::t('app', 'Archived'),
-                            'url' => $model->getUrl('archived')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('archived'),
+                             'visible' => User::isAdmin ()
                         ];
 
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::isAdmin ()
                         ];
                     }
                 }
