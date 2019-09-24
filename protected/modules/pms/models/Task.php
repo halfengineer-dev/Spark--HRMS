@@ -1432,7 +1432,7 @@ class Task extends \app\components\TActiveRecord
                                     return true;
                                 }
                                
-                                if (Yii::$app->user->identity->type_id == $this->assignedTo->type_id)
+                                if (Yii::$app->user->identity->type_id == isset($this->assignedTo) ?$this->assignedTo->type_id:"")
                                     return true;
                                     
                                     return parent::isAllowed();

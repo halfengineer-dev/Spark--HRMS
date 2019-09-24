@@ -28,7 +28,8 @@ use app\components\filters\AccessRule;
  */
 class ProjectStatusController extends TController
 {
-
+    const ALLOWED_PENIDNG_STATUS_COUNT = 5;
+    
     public function behaviors()
     {
         return [
@@ -131,9 +132,6 @@ class ProjectStatusController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
-        if (! User::isAdmin() && ! ($model->created_by_id == Yii::$app->user->id))
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -157,10 +155,10 @@ class ProjectStatusController extends TController
             'state_id' => ProjectStatus::STATE_SUBMITTED
         ])->count();
 
-        if (($statusCount <= 3) && $statusCount > 0) {
-            if ($statusCount < 3)
+        if (($statusCount <= self::ALLOWED_PENIDNG_STATUS_COUNT) && $statusCount > 0) {
+            if ($statusCount < self::ALLOWED_PENIDNG_STATUS_COUNT)
                 \Yii::$app->session->setFlash('error', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
-            if ($statusCount == 3)
+                if ($statusCount == self::ALLOWED_PENIDNG_STATUS_COUNT)
                 $model->addError('project_id', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
         }
         if (is_numeric($id)) {

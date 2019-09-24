@@ -92,11 +92,12 @@ class ProjectStatus extends ProjectStatusModel
                 't.state_id' => ProjectStatusModel::STATE_REJECTED
             ]);
         }
-        if (! User::isAdmin()) {
+        
+        if (! User::isAdmin() && empty($this->project_id)) {
             $query->andWhere([
                 't.created_by_id' => \Yii::$app->user->id
             ]);
-        }
+        } 
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

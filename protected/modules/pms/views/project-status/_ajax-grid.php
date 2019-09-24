@@ -2,6 +2,7 @@
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -77,6 +78,7 @@ if (! empty($menu))
 
                         [
                             'class' => 'app\components\TActionColumn',
+                            'template' =>  User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
                             'header' => '<a>Actions</a>'
                         ]
                     ]
