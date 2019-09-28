@@ -20,7 +20,20 @@ class AcceptanceCest
 
     public function _after(AcceptanceTester $I)
     {}
-
+	    /**
+     *
+     * @group guest
+     */
+    public function CheckFilePermissions(AcceptanceTester $I)
+    {
+        $I->amOnPage('/');
+		
+  
+    }
+	    /**
+     *
+     * @group guest
+     */
     public function SignUpFormUserAdmin(AcceptanceTester $I)
     {
         $I->amOnPage('/user/add-admin');
