@@ -70,6 +70,24 @@ use app\modules\employee\models\Identity;
 class TMigrateDataController extends TConsoleController
 {
 
+    public $platforms = [
+        "0" => "1",
+        "1" => "2",
+        "2" => "3",
+        "3" => "4",
+        "4" => "2",
+        "5" => "6",
+        "6" => "5",
+        "7" => "10",
+        "8" => "12",
+        "9" => "11",
+        "10" => "11",
+        "11" => "7",
+        "12" => "7",
+        "13" => "8",
+        "14" => "9"
+    ];
+
     protected function saveTrainingFeedbacks($feedbacks)
     {
         foreach ($feedbacks as $feedback) {
@@ -154,24 +172,7 @@ class TMigrateDataController extends TConsoleController
             $model->created_on = $task['create_time'];
             $model->created_by_id = $task['create_user_id'];
 
-            $array = [
-                "0" => "1",
-                "1" => "2",
-                "2" => "3",
-                "3" => "4",
-                "4" => "2",
-                "5" => "6",
-                "6" => "5",
-                "7" => "10",
-                "8" => "12",
-                "9" => "11",
-                "10" => "11",
-                "11" => "7",
-                "12" => "7",
-                "13" => "8",
-                "14" => "9"
-            ];
-            $model->platform_id = $array[$task['platform_id']];
+            $model->platform_id = $this->platforms[$task['platform_id']];
             $model->type_id = $task['type_id'] + 1;
             $model->actual_time = isset($task['actual_time']) ? $task['actual_time'] : '0';
             if (strtotime($model->start_date) > strtotime($model->end_date)) {
@@ -644,29 +645,8 @@ class TMigrateDataController extends TConsoleController
             $model->id = $request['id'];
             $model->build_path = empty($request['path_info']) ? 'None' : $request['path_info'];
             $model->build_access = empty($request['release_build']) ? 'None' : $request['release_build'];
-            $type = [
-                "4",
-                "5",
-                "7",
-                "8",
-                "9",
-                "10",
-                "12"
-            ];
-            if (in_array($request['platform_id'], $type)) {
-                $model->platform_id = null;
-            }
-            $array = [
-                "0" => "1",
-                "1" => "2",
-                "2" => "3",
-                "3" => "4",
-                "6" => "5",
-                "11" => "7",
-                "13" => "8",
-                "14" => "9"
-            ];
-            $model->platform_id = $array[$request['platform_id']];
+            
+            $model->platform_id = $this->platforms[$request['platform_id']];
             $model->test_plan_id = empty($request['test_plan_id']) ? 1 : $request['test_plan_id'];
             $model->type_id = $request['type_id'];
             $model->result = empty($request['result']) ? '0' : '1';
