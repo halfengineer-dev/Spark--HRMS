@@ -21,15 +21,24 @@ use app\modules\attendance\models\Holiday;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\company\models\Company;
+use app\modules\employee\models\AwardType;
 use app\modules\employee\models\Designation;
+use app\modules\employee\models\Document as EmployeeDocument;
+use app\modules\employee\models\Profile;
+use app\modules\employee\models\Relieve;
+use app\modules\employee\models\Template;
+use app\modules\employee\models\Warning;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\Vendor;
 use app\modules\inventory\models\Consume;
 use app\modules\inventory\models\Item;
 use app\modules\inventory\models\Order;
+use app\modules\pms\models\Agreement;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\poll\models\Post;
+use app\modules\qa\models\Device as QaDevice;
 use app\modules\qa\models\TestCase;
 use app\modules\review\models\Goal;
 use app\modules\skill\models\Skill;
@@ -39,22 +48,6 @@ use app\modules\wiki\models\Document;
 use yii\base\Exception;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
-use app\modules\employee\models\Warning;
-use app\modules\employee\models\AwardType;
-use app\modules\employee\models\Relieve;
-use app\modules\employee\models\Profile;
-use app\modules\pms\models\ReleaseSheetItem;
-use app\modules\pms\models\Agreement;
-use app\modules\qa\models\Device as QaDevice;
-use app\modules\employee\models\Document as EmployeeDocument;
-use app\modules\employee\models\Template;
-use app\modules\pms\models\Task;
-use app\modules\pms\models\Invoice;
-use app\modules\pms\models\Milestone;
-use app\modules\pms\models\Team;
-use app\modules\qa\models\Request;
-use app\modules\pms\models\ProjectPlatform;
-use app\modules\pms\models\ClientStatus;
 
 /**
  * Import data from another server
@@ -263,11 +256,11 @@ class MigrateDataController extends TMigrateDataController
             $designation->id = $detail['id'];
             $designation->state_id = Designation::STATE_ACTIVE;
             $designation->created_on = $detail['create_time'];
-            $designation->created_by_id = 1;
+            $designation->created_by_id = 3;
 
             try {
 
-                if (! $designation->save(true)) {
+                if (! $designation->save(false)) {
                     VarDumper::dump($designation->errors);
                     continue;
                 }

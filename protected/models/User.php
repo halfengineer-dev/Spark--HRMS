@@ -1146,9 +1146,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
             $model->setPassword($model->password);
 
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
-            }
+            $model->save();
         }
     }
 
