@@ -171,8 +171,12 @@ class TMigrateDataController extends TConsoleController
             $model->id = $task['id'];
             $model->created_on = $task['create_time'];
             $model->created_by_id = $task['create_user_id'];
-
-            $model->platform_id = $this->platforms[$task['platform_id']];
+            if (isset($task['platform_id'])) {
+                // self::log($task['platform_id']);
+                $model->platform_id = $this->platforms[$task['platform_id']];
+            } else {
+                $model->platform_id = $this->platforms['0'];
+            }
             $model->type_id = $task['type_id'] + 1;
             $model->actual_time = isset($task['actual_time']) ? $task['actual_time'] : '0';
             if (strtotime($model->start_date) > strtotime($model->end_date)) {
@@ -645,8 +649,12 @@ class TMigrateDataController extends TConsoleController
             $model->id = $request['id'];
             $model->build_path = empty($request['path_info']) ? 'None' : $request['path_info'];
             $model->build_access = empty($request['release_build']) ? 'None' : $request['release_build'];
-            
-            $model->platform_id = $this->platforms[$request['platform_id']];
+            if (isset($request['platform_id'])) {
+                // self::log($task['platform_id']);
+                $model->platform_id = $this->platforms[$request['platform_id']];
+            } else {
+                $model->platform_id = $this->platforms['0'];
+            }
             $model->test_plan_id = empty($request['test_plan_id']) ? 1 : $request['test_plan_id'];
             $model->type_id = $request['type_id'];
             $model->result = empty($request['result']) ? '0' : '1';
@@ -835,33 +843,16 @@ class TMigrateDataController extends TConsoleController
                 continue;
             }
 
-            $type = [
-                "4",
-                "5",
-                "7",
-                "8",
-                "9",
-                "10",
-                "12"
-            ];
-            if (in_array($platform['type_id'], $type)) {
-                continue;
-            }
             $model = new ProjectPlatform();
             $model->loadDefaultValues();
             $model->setAttributes($platform);
             $model->id = $platform['id'];
-            $array = [
-                "0" => "1",
-                "1" => "2",
-                "2" => "3",
-                "3" => "4",
-                "6" => "5",
-                "11" => "7",
-                "13" => "8",
-                "14" => "9"
-            ];
-            $model->type_id = $array[$platform['type_id']];
+            if (isset($platform['type_id'])) {
+                // self::log($task['platform_id']);
+                $model->type_id = $this->platforms[$platform['type_id']];
+            } else {
+                $model->type_id = $this->platforms['0'];
+            }
             $model->created_on = $platform['create_time'];
             $model->created_by_id = $platform['create_user_id'];
             $user = User::findOne($model->created_by_id);
