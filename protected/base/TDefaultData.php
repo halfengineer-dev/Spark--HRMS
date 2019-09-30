@@ -45,28 +45,57 @@ class TDefaultData
             [
                 'title' => 'Directors',
                 'rank_id' => 100000,
-                'modules' => ['*']
+                'modules' => [
+                    '*'
+                ]
             ],
 
             [
                 'title' => 'GeneralManager',
                 'rank_id' => 10000,
-                'modules' => ['attendance','pms','favorite','qa','helpdesk','training','review']
+                'modules' => [
+                    'attendance',
+                    'pms',
+                    'favorite',
+                    'qa',
+                    'helpdesk',
+                    'training',
+                    'review'
+                ]
             ],
             [
                 'title' => 'Manager',
                 'rank_id' => 1000,
-                'modules' => ['pms','favorite','qa','helpdesk','training','review']
+                'modules' => [
+                    'pms',
+                    'favorite',
+                    'qa',
+                    'helpdesk',
+                    'training',
+                    'review'
+                ]
             ],
             [
                 'title' => 'TeamLead',
                 'rank_id' => 500,
-                'modules' => ['pms','favorite','qa','helpdesk','training']
+                'modules' => [
+                    'pms',
+                    'favorite',
+                    'qa',
+                    'helpdesk',
+                    'training'
+                ]
             ],
             [
                 'title' => 'Employee',
                 'rank_id' => 100,
-                'modules' => ['pms','favorite','qa','helpdesk','training']
+                'modules' => [
+                    'pms',
+                    'favorite',
+                    'qa',
+                    'helpdesk',
+                    'training'
+                ]
             ],
             [
                 'title' => 'Trainee',
@@ -121,7 +150,7 @@ class TDefaultData
             ],
             [
                 'title' => 'PHP',
-                'description' => 'PHP'
+                'description' => 'PHP, Yii2, Web Development'
             ],
             [
                 'title' => 'Android',
@@ -129,19 +158,19 @@ class TDefaultData
             ],
             [
                 'title' => 'IPhone',
-                'description' => 'IOS'
+                'description' => 'IOS, Swift, Objective C'
             ],
             [
                 'title' => '.net',
-                'description' => '.net'
+                'description' => '.net, Microsoft tech'
             ],
             [
                 'title' => 'Hybrid',
-                'description' => 'Hybrid'
+                'description' => 'Hybrid,Ionic'
             ],
             [
-                'title' => 'Java',
-                'description' => 'Java'
+                'title' => 'Java/ROR',
+                'description' => 'Java/ROR'
             ],
             [
                 'title' => 'Scripts/Shell/Python',
@@ -150,6 +179,19 @@ class TDefaultData
             [
                 'title' => 'Angular/Node',
                 'description' => 'Angular/Node'
+            ],
+            [
+                'title' => 'HR/Admin',
+                'description' => 'HR/Admin/Non-IT'
+            ],
+
+            [
+                'title' => 'Sales/Marketing',
+                'description' => 'Sales/Marketing/Non-IT'
+            ],
+            [
+                'title' => 'IT/Servers/Security',
+                'description' => 'IT/Servers/Security'
             ]
         ]);
 
@@ -228,7 +270,7 @@ class TDefaultData
         SupportType::addData([
             [
                 'title' => 'General'
-            ],  
+            ],
             [
                 'title' => 'Login/signup Problem'
             ],
@@ -238,7 +280,7 @@ class TDefaultData
             [
                 'title' => 'Invoices'
             ],
-            [  
+            [
                 'title' => 'Any other Problems'
             ]
         ]);

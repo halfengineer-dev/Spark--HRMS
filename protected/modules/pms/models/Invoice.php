@@ -123,7 +123,8 @@ class Invoice extends \app\components\TActiveRecord
             "Cash",
             "Online",
             "PayPal",
-            "Wire Transfer"
+            "Wire Transfer",
+            "Western Union"
         ];
     }
 
