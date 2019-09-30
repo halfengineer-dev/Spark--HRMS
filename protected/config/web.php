@@ -18,11 +18,11 @@ $config = [
     'vendorPath' => VENDOR_PATH,
     'timeZone' => date_default_timezone_get(),
     'components' => [
-        
+
         'request' => [
             'class' => 'app\components\TRequest'
         ],
-        
+
         'settings' => [
             'class' => 'app\components\Settings'
         ],
@@ -35,7 +35,7 @@ $config = [
         'user' => [
             'class' => 'app\components\WebUser'
         ],
-        
+
         'mailer' => require (MAILER_CONFIG_FILE_PATH),
         'log' => [
             'traceLevel' => defined('YII_DEBUG') ? 3 : 0,
@@ -49,7 +49,7 @@ $config = [
                 ]
             ]
         ],
-        
+
         'formatter' => [
             'class' => 'yii\i18n\Formatter',
             'thousandSeparator' => ',',
@@ -66,9 +66,9 @@ $config = [
         ],
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
-            
+
             'rules' => [
-                
+
                 [
                     'pattern' => 'sitemap',
                     'route' => 'sitemap/default/index',
@@ -88,12 +88,12 @@ $config = [
                 '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view',
                 '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<module>/<controller>/<action>',
                 '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
-                '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view', 
+                '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<controller>/<action>',
                 '<action:about|contact|privacy|settings|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
             ]
         ],
-        
+
         'view' => [
             'theme' => [
                 'class' => 'app\components\AppTheme',
@@ -101,9 +101,9 @@ $config = [
             ]
         ]
     ],
-    
+
     'params' => $params,
-    
+
     'modules' => [
         'api' => [
             'class' => 'app\modules\api\Api'
@@ -114,9 +114,9 @@ $config = [
                 'app\modules\feature\models\Feature',
                 'app\modules\blog\models\Post'
             ],
-            
+
             'urls' => [
-                
+
                 [
                     'loc' => '/site/about'
                 ],
@@ -143,7 +143,7 @@ $config = [
 ];
 
 if (file_exists(DB_CONFIG_FILE_PATH)) {
-    
+
     $config['components']['db'] = require (DB_CONFIG_FILE_PATH);
 } else {
     $config['modules']['installer'] = [
@@ -171,15 +171,17 @@ if (YII_ENV == 'dev') {
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
     ];
-
 } else {
     $config['components']['errorHandler'] = [
         'errorAction' => 'logger/log/custom-error'
     ];
-  
 }
+
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
+}
+if (defined('ENABLE_ERP')) {
+    $config['defaultRoute'] = 'dashboard/index';
 }
 $config['modules']['backup'] = [
     'class' => 'app\modules\backup\Module'
@@ -223,7 +225,7 @@ $config['modules']['review'] = [
 $config['modules']['notification'] = [
     'class' => 'app\modules\notification\Module',
     'isNotify' => false,
-    'isnotificationOnApp' =>  false
+    'isnotificationOnApp' => false
 ];
 $config['modules']['fileshare'] = [
     'class' => 'app\modules\fileshare\Module'
@@ -294,7 +296,7 @@ $config['modules']['helpdesk'] = [
     'class' => 'app\modules\helpdesk\Module'
 ];
 $config['modules']['favorite'] = [
-    'class' => 'app\modules\favorite\Module',   
+    'class' => 'app\modules\favorite\Module'
 ];
 $config['modules']['logger'] = [
     'class' => 'app\modules\logger\Module'

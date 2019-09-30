@@ -758,6 +758,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public static function findByUsername($username)
     {
+        if ( !strstr($username, '@'))
+        {
+            $username = $username . '@toxsltech.com';
+        }
         return static::findOne([
             'email' => $username,
             'state_id' => self::STATE_ACTIVE

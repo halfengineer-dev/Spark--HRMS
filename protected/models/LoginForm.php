@@ -49,13 +49,13 @@ class LoginForm extends Model {
 						'filter',
 						'filter' => 'trim'
 				],
-				[
+			/* 	[
 						[
 								'username'
 						],
 						'email',
 						'message' => 'Email is not a valid email address.'
-				],
+				], */
 				// rememberMe must be a boolean value
 				[
 						'rememberMe',

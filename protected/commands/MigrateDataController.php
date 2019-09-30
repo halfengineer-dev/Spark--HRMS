@@ -36,7 +36,6 @@ use app\modules\inventory\models\Order;
 use app\modules\pms\models\Agreement;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
-use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\poll\models\Post;
 use app\modules\qa\models\Device as QaDevice;
 use app\modules\qa\models\TestCase;
@@ -48,13 +47,14 @@ use app\modules\wiki\models\Document;
 use yii\base\Exception;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
+use app\modules\pms\models\ReleaseSheet;
 
 /**
  * Import data from another server
  * @return string
  */
 define('SERVER_URL', 'http://192.168.10.33/');
-//define('SERVER_URL', 'http://localhost/promis-api/');
+//define('SERVER_URL', 'http://localhost/promis-one_old/');
 define('STATE_CHECK', true);
 define('MIGRATION_IN_PROGRESS', 1 );
 class MigrateDataController extends TMigrateDataController
@@ -75,7 +75,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionClients();
         $this->actionProfiles(); 
         $this->actionProjects();
-        $this->actionReleaseSheetItems();
+        $this->actionReleaseSheets();
         $this->actionProjectAgreements();
         $this->actionTrainings();
         $this->actionPolls();
@@ -2089,50 +2089,46 @@ class MigrateDataController extends TMigrateDataController
             }
         }
     }
-    public function actionReleaseSheetItems()
+    
+    public function actionReleaseSheets()
     {
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/release-sheet-items");
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/release-sheets");
         $data = json_decode($data_json, true);
-        
         if ($data == null || empty($data['list'])) {
             return;
         }
-        ReleaseSheetItem::truncate();
-        
+        ReleaseSheet::truncate();
+       
         foreach ($data['list'] as $detail) {
             
-            $relieve = ReleaseSheetItem::find()->where([
-                'id' => $detail['id']
-            ])->one();
-            if ($relieve != null) {
-                continue;
-            }
-            $project= Project::findOne([
-                'id' =>$detail['project_id']
-            ]);
-            if ($project == null) {
-                continue;
-            }
-            if (! empty($detail['releaseSheet']) && is_array($detail['releaseSheet'])) {
-                $this->saveReleaseSheet($detail['releaseSheet']);
-            }
+            $release =  ReleaseSheet::findOne($detail['id']);
             
-            $releaseSheetItem = new ReleaseSheetItem();
-            $releaseSheetItem->loadDefaultValues();
-            $releaseSheetItem->setAttributes($detail);
-            $releaseSheetItem->id = $detail['id'];
-            $releaseSheetItem->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
-            $userCreated = User::findOne($releaseSheetItem->created_by_id);
-            if ($userCreated == null) {
-                $releaseSheetItem->created_by_id = 3;
+            if ($release != null) {
+                continue;
             }
+
+ 
+            $model = new ReleaseSheet();
+            $model->loadDefaultValues();
+            $model->setAttributes($detail);
+            $model->id = $detail['id'];
+            $user = User::findOne($model->created_by_id);
+            if ($user == null) {
+                $model->created_by_id = 3;
+            }
+
             try {
-                if (! $releaseSheetItem->save()) {
-                    VarDumper::dump($releaseSheetItem->errors);
-                    continue;
+                if (! $model->save()) {
+                    VarDumper::dump($model->errors);
+                    // return false;
                 }
-                /* Get all feeds of the ReleaseSheet*/
-                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ReleaseSheetItem/model_id/".$releaseSheetItem->id);
+                
+                if (! empty($detail['releaseSheetItems']) && is_array($detail['releaseSheetItems'])) {
+                    $this->saveReleaseSheetItems($detail['releaseSheetItems']);
+                }
+                
+                /* Get all feeds of the ReleaseSheet */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds?type=ReleaseSheet&model_id=" . $model->id);
                 $feeds_data = json_decode($feeds_data_json, true);
                 
                 if ($feeds_data != null) {
@@ -2140,30 +2136,29 @@ class MigrateDataController extends TMigrateDataController
                 }
                 
                 if (! empty($feeds_data)) {
-                    $this->saveFeeds($feeds_data, $releaseSheetItem);
+                    $this->saveFeeds($feeds_data, $model);
                 }
-                /* End of Feed data of the ReleaseSheete*/
+                /* End of Feed data of the ReleaseSheete */
                 
                 /* Get all Comments of the ReleaseSheet */
-                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ReleaseSheetItem/model_id/".$releaseSheetItem->id);
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ReleaseSheet/model_id/" . $model->id);
                 $comments_data = json_decode($comments_data_json, true);
                 if ($comments_data != null) {
                     $comments_data = $comments_data['list'];
                 }
                 
                 if (! empty($comments_data)) {
-                    $this->saveComments($comments_data, $releaseSheetItem);
+                    $this->saveComments($comments_data, $model);
                 }
-                /* End of Comments data of the ReleaseSheet*/
-                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ReleaseSheetItem/model_id/".$releaseSheetItem->id);
+                /* End of Comments data of the ReleaseSheet */
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ReleaseSheet/model_id/" . $model->id);
                 $files_data = json_decode($files_data_json, true);
                 if ($files_data != null) {
                     $files_data = $files_data['list'];
                 }
                 if (! empty($files_data)) {
-                    $this->saveFiles($files_data, $releaseSheetItem);
+                    $this->saveFiles($files_data, $model);
                 }
-              
                 
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
@@ -2172,6 +2167,9 @@ class MigrateDataController extends TMigrateDataController
             }
         }
     }
+   
+    
+
     
     public function actionProjectAgreements()
     {

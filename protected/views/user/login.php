@@ -94,23 +94,23 @@ if (Yii::$app->session->hasFlash('success')) :
 					<div class="content-bottom">
 						<h4>
 							<span class="icon-align"> <i class="fa fa-check"
-								aria-hidden="true"></i></span><span> Fast implementation </span>
+								aria-hidden="true"></i></span><span> How to Use </span>
 						</h4>
-						<p class="style">Painless data migration from all platforms</p>
+						<p class="style">Use your domain login and password.</p>
 					</div>
 					<div class="content-bottom">
 						<h4>
 							<span class="icon-align"> <i class="fa fa-unlock-alt" aria-hidden="true"></i>
-							</span><span> Easy to use </span>
+							</span><span> Suggestion </span>
 						</h4>
-						<p class="style">Minimal training required, even for less savvy users</p>
+						<p class="style">Don't need to enter @toxsltech.com. Your login and password should be same as your PC.</p>
 					</div>
 					<div class="content-bottom">
 						<h4>
 							<span class="icon-align"> <i class="fa fa-code-fork" aria-hidden="true"></i>
-							</span> <span> Flexible </span>
+							</span> <span> Help </span>
 						</h4>
-						<p class="style">Most aspects of ProMIS.ONE are configurable to suit your needs</p>
+						<p class="style">If you need any help contact to IT.</p>
 					</div>
 				</div>
 			</div>
