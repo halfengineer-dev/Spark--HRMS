@@ -2116,12 +2116,6 @@ class MigrateDataController extends TMigrateDataController
             if ($user == null) {
                 $model->created_by_id = 3;
             }
-            if (isset($model->contact) && empty($model->contact)) {
-                $model->contact = null;
-            }
-            if (isset($model->created_on) && $model->created_on == "0000-00-00 00:00:00") {
-                $model->created_on = null;
-            }
 
             try {
                 if (! $model->save()) {
