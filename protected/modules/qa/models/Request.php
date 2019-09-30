@@ -623,16 +623,6 @@ class Request extends \app\components\TActiveRecord
                     $this->mailSendToAdmin($sub, $content);
                     break;
             }
-            $to = $this->created_by_id;
-            if (\Yii::$app->user->id == $this->created_by_id) {
-                $to = $this->assign_to_id;
-            }
-            Notification::create([
-                'to_user_id' => $to,
-                'created_by_id' => \Yii::$app->user->id,
-                'model' => $this,
-                'title' => 'Test Request [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
-            ]);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -656,10 +646,11 @@ class Request extends \app\components\TActiveRecord
             'model' => $this
         ]);
         
-        $to_mail = $this->assignTo->email;
-        EmailQueue::add([
-            'to' => $to_mail,
-            'subject' => $sub,
+        Notification::create([
+            'to_user_id' => $this->assignTo->id,
+            'created_by_id' => \Yii::$app->user->id,
+            'model' => $this,
+            'title' => $sub,
             'html' => $message
         ], true);
     }
