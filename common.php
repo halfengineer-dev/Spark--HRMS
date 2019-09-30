@@ -4,6 +4,7 @@ date_default_timezone_set('Asia/Kolkata');
 define('PROJECT_ID', 'promis_one');
 define('PROJECT_NAME', 'ProMIS.ONE');
 
+define('ENABLE_ERP', true);
 //define('ENABLE_LDAP', true);
 //defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
 
