@@ -66,6 +66,7 @@ use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\SkillProject;
 use app\modules\pms\models\Project;
 use app\modules\employee\models\Identity;
+use app\modules\pms\models\ReleaseSheetItem;
 
 class TMigrateDataController extends TConsoleController
 {
@@ -2414,62 +2415,93 @@ class TMigrateDataController extends TConsoleController
         }
     }
 
-    protected function saveReleaseSheet($releaseSheet)
+    protected function saveReleaseSheetItems($releaseSheetItems)
     {
-        $model = ReleaseSheet::findOne($releaseSheet['id']);
-        if ($model == null) {
-            $model = new ReleaseSheet();
+        foreach ($releaseSheetItems as $releaseSheetItem) {
+            
+            $model = ReleaseSheetItem::find()->where([
+                'id' => $releaseSheetItem['id']
+            ])->one();
+            if ($model != null) {
+                continue;
+            }
+            
+            $project= Project::findOne([
+                'id' => $releaseSheetItem['project_id']
+            ]);
+            
+            if ($project == null) {
+                continue;
+            } 
+           
+            $model = new ReleaseSheetItem();
             $model->loadDefaultValues();
-            $model->setAttributes($releaseSheet);
-            $model->id = $releaseSheet['id'];
-            $user = User::findOne($model->created_by_id);
-            if ($user == null) {
+            $model->setAttributes($releaseSheetItem);
+            $model->id = $releaseSheetItem['id'];  
+            $model->release_sheet_id = $releaseSheetItem['release_sheet_id']; 
+            $model->project_id = $releaseSheetItem['project_id']; 
+            if(empty($model->comment)){
+                $model->comment = null;
+            }
+            if (isset($releaseSheetItem['platform_id'])) {
+                // self::log($task['platform_id']);
+                $model->platform_id = $this->platforms[$releaseSheetItem['platform_id']];
+            } else {
+                $model->platform_id = $this->platforms['0'];
+            }
+            $model->created_by_id = isset($releaseSheetItem['create_user_id']) ? $releaseSheetItem['create_user_id'] : "";
+            $userCreated = User::findOne($model->created_by_id);
+            if ($userCreated == null) {
                 $model->created_by_id = 3;
             }
-            if (isset($model->contact) && empty($model->contact)) {
-                $model->contact = null;
-            }
-            if (isset($model->created_on) && $model->created_on == "0000-00-00 00:00:00") {
-                $model->created_on = null;
-            }
-
-            if (! $model->save()) {
-                VarDumper::dump($model->errors);
+          
+            try {
+                
+                if (! $model->save()) {
+                    VarDumper::dump($model->errors);
+                    continue;
+                }
+                /* Get all feeds of the ReleaseSheet*/
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ReleaseSheetItem/model_id/".$model->id);
+                $feeds_data = json_decode($feeds_data_json, true);
+                
+                if ($feeds_data != null) {
+                    $feeds_data = $feeds_data['list'];
+                }
+                
+                if (! empty($feeds_data)) {
+                    $this->saveFeeds($feeds_data, $model);
+                }
+                /* End of Feed data of the ReleaseSheete*/
+                
+                /* Get all Comments of the ReleaseSheet */
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ReleaseSheetItem/model_id/".$model->id);
+                $comments_data = json_decode($comments_data_json, true);
+                if ($comments_data != null) {
+                    $comments_data = $comments_data['list'];
+                }
+                
+                if (! empty($comments_data)) {
+                    $this->saveComments($comments_data, $model);
+                }
+                /* End of Comments data of the ReleaseSheet*/
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ReleaseSheetItem/model_id/".$model->id);
+                $files_data = json_decode($files_data_json, true);
+                if ($files_data != null) {
+                    $files_data = $files_data['list'];
+                }
+                if (! empty($files_data)) {
+                    $this->saveFiles($files_data, $model);
+                }
+                
+                
+            } catch (Exception $e) {
+                self::log(__FUNCTION__ . $e->getMessage());
+                self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
-            /* Get all feeds of the ReleaseSheet */
-            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ReleaseSheet/model_id/" . $model->id);
-            $feeds_data = json_decode($feeds_data_json, true);
-
-            if ($feeds_data != null) {
-                $feeds_data = $feeds_data['list'];
-            }
-
-            if (! empty($feeds_data)) {
-                $this->saveFeeds($feeds_data, $model);
-            }
-            /* End of Feed data of the ReleaseSheete */
-
-            /* Get all Comments of the ReleaseSheet */
-            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ReleaseSheet/model_id/" . $model->id);
-            $comments_data = json_decode($comments_data_json, true);
-            if ($comments_data != null) {
-                $comments_data = $comments_data['list'];
-            }
-
-            if (! empty($comments_data)) {
-                $this->saveComments($comments_data, $model);
-            }
-            /* End of Comments data of the ReleaseSheet */
-            $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ReleaseSheet/model_id/" . $model->id);
-            $files_data = json_decode($files_data_json, true);
-            if ($files_data != null) {
-                $files_data = $files_data['list'];
-            }
-            if (! empty($files_data)) {
-                $this->saveFiles($files_data, $model);
-            }
         }
+       
     }
 
     protected function getPollTitle($id = null)

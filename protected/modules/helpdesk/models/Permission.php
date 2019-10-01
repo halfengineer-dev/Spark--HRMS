@@ -490,42 +490,24 @@ class Permission extends \app\components\TActiveRecord
                     $this->mailSendToAssignUser($sub, $content);
                     break;
             }
-            $to = $this->created_by_id;
-            if (\Yii::$app->user->id == $this->created_by_id) {
-                $to = $this->assign_to_id;
-            }
-            Notification::create([
-                'to_user_id' => $to,
-                'created_by_id' => \Yii::$app->user->id,
-                'model' => $this,
-                'title' => 'Ticket [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
-            ]);
+ 
         }
         return parent::afterSave($insert, $changedAttributes);
         
     }
     public function userMail($sub)
     {
-        $sub = 'Permission Based Ticket is Created';
+        //$sub = 'Permission Based Ticket is Created';
         $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
-        $email = User::find()->where([
-            'id' => $this->assign_to_id,
-        ])->one();
-        $to_mail = $email->email;
-        EmailQueue::add([
-            'to' => $to_mail,
-            'subject' => $sub,
-            'html' => $message,
-            'model' => $this
-        ], true);
         
-        EmailQueue::sendEmailToAdmins([
-            'to' => $to_mail,
-            'subject' => $sub,
-            'html' => $message,
-            'model' => $this
+        Notification::create([
+            'to_user_id' => $this->assignTo->id,
+            'created_by_id' => \Yii::$app->user->id,
+            'model' => $this,
+            'title' => $sub,
+            'html' => $message
         ], true);
         
       

@@ -42,7 +42,6 @@
  */
 namespace app\modules\pms\models;
 
-
 use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\File;
@@ -53,15 +52,12 @@ use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\db\ActiveQuery;;
+use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use app\modules\favorite\models\Item;
-
-
-
 
 class Task extends \app\components\TActiveRecord
 {
@@ -91,12 +87,12 @@ class Task extends \app\components\TActiveRecord
     const IS_NOT_ARCHIVED = 0;
 
     const IS_ARCHIVED = 1;
-    
+
     const TYPE_ISSUE = 1;
 
     public function __toString()
     {
-        return $this->id . ':' . $this->title . ' [' . date('Y-m-d',strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ' ;
+        return $this->id . ':' . $this->title . ' [' . date('Y-m-d', strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ';
     }
 
     public static function getProjectOptions()
@@ -108,18 +104,45 @@ class Task extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(TaskType::findActive()->all(), 'id', 'title');
     }
+
     public static function getStateWorkflow()
     {
         return [
-            self::STATE_NEW => [self::STATE_ASSIGNED, self::STATE_CLOSED],
-            self::STATE_ASSIGNED => [self::STATE_INPROGRESS, self::STATE_HOLD,self::STATE_FIXED, self::STATE_CLOSED],
-            self::STATE_INPROGRESS => [self::STATE_UNDERREVIEW, self::STATE_HOLD,self::STATE_FIXED, self::STATE_CLOSED],
-            self::STATE_UNDERREVIEW => [self::STATE_ASSIGNED, self::STATE_CLOSED],
-            self::STATE_FIXED => [self::STATE_ASSIGNED, self::STATE_CLOSED],
-            self::STATE_HOLD => [self::STATE_ASSIGNED, self::STATE_CLOSED],
-            self::STATE_CLOSED => [self::STATE_ASSIGNED, self::STATE_CLOSED],
+            self::STATE_NEW => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_ASSIGNED => [
+                self::STATE_INPROGRESS,
+                self::STATE_HOLD,
+                self::STATE_FIXED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_INPROGRESS => [
+                self::STATE_UNDERREVIEW,
+                self::STATE_HOLD,
+                self::STATE_FIXED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_UNDERREVIEW => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_FIXED => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_HOLD => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_CLOSED => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ]
         ];
     }
+
     public static function getStateOptions()
     {
         return [
@@ -154,7 +177,7 @@ class Task extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-    
+
     public static function getActionOptions()
     {
         if (User::isAdmin()) {
@@ -336,13 +359,13 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'validateTime'
             ],
-           [
-               [
-                   'title', 						 		
-               ],
-               'titleUniqueCheck',
-               'on' => "add"
-           ],
+            [
+                [
+                    'title'
+                ],
+                'titleUniqueCheck',
+                'on' => "add"
+            ],
             [
                 'end_date',
                 'compare',
@@ -472,19 +495,18 @@ class Task extends \app\components\TActiveRecord
         ]);
     }
 
-    
     public function scenarios()
     {
         $scenarios = parent::scenarios();
-        
+
         $scenarios['conclusion'] = [
             'conclusion'
         ];
-        
+
         $scenarios['title'] = [
             'add'
         ];
-        
+
         return $scenarios;
     }
 
@@ -564,16 +586,14 @@ class Task extends \app\components\TActiveRecord
             'task_id' => 'id'
         ]);
     }
-    
+
     public function getCommits()
     {
         return $this->hasMany(Commit::className(), [
             'task_id' => 'id'
         ]);
     }
-    
-    
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -585,8 +605,6 @@ class Task extends \app\components\TActiveRecord
             'state_id' => Timer::STATE_START
         ])->one();
     }
-    
-  
 
     public static function getHasManyRelations()
     {
@@ -609,7 +627,7 @@ class Task extends \app\components\TActiveRecord
             'Feed',
             'model_id'
         ];
-      
+
         return $relations;
     }
 
@@ -670,7 +688,6 @@ class Task extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-      
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -689,7 +706,7 @@ class Task extends \app\components\TActiveRecord
                         return false;
                     break;
                 case self::STATE_INPROGRESS:
-                 //  $this->start_date = date("Y-m-d H:i:s");
+                    // $this->start_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_UNDERREVIEW:
                     if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRole("Manager"))) {
@@ -697,15 +714,13 @@ class Task extends \app\components\TActiveRecord
                         return false;
                     }
                     $this->stopTimer();
-                    if (!$this->conclusion)
-                    {
+                    if (! $this->conclusion) {
                         Yii::$app->response->redirect([
                             'pms/task/conclusion',
                             'id' => $this->id
                         ])->send();
                     }
-                  
-                   
+
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
@@ -729,14 +744,14 @@ class Task extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
-        
-        if (!defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
+
+        if (! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
             $sub = $this->getSubject();
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NEW:
                     break;
-                case self::STATE_ASSIGNED:                
+                case self::STATE_ASSIGNED:
                     $sub = 'New Task Assigned : ' . $this->id . $this->title;
                     $this->assignTaskMail($sub);
                     $this->project->sendMailToTeam($sub, $content);
@@ -757,16 +772,6 @@ class Task extends \app\components\TActiveRecord
                     $this->project->sendMailToTeam($sub, $content);
                     break;
             }
-            $to = $this->project->created_by_id;
-            if (\Yii::$app->user->id == $this->project->created_by_id) {
-                $to = $this->assign_to_id;
-            }
-            Notification::create([
-                'to_user_id' => $to,
-                'created_by_id' => \Yii::$app->user->id,
-                'model' => $this,
-                'title' => 'Task [ ' . $this->title . ' ] is moved to [ ' . $this->state . ' ] State.'
-            ]);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -984,15 +989,15 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_FIXED
             ]
         ]);
-        if(!User::isAdmin()){
+        if (! User::isAdmin()) {
             $task->andWhere([
-                'assign_to_id'=>\Yii::$app->user->id,
+                'assign_to_id' => \Yii::$app->user->id
             ]);
         }
-      
-        $dataProvider = new ActiveDataProvider( [
-            'query' => $task,
-        ] );
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $task
+        ]);
         return $dataProvider;
     }
 
@@ -1014,15 +1019,17 @@ class Task extends \app\components\TActiveRecord
         return $task;
     }
 
-    public static function assignedTasks($state_id = self::STATE_NEW,$company_id = null)
+    public static function assignedTasks($state_id = self::STATE_NEW, $company_id = null)
     {
         $task = self::find()->alias('t');
 
         if ($company_id != null) {
             $task->where([
                 't.state_id' => $state_id
-            ])->joinWith('project as p')->andWhere([
-                'p.company_id'=> $company_id
+            ])
+                ->joinWith('project as p')
+                ->andWhere([
+                'p.company_id' => $company_id
             ]);
         } else {
             $task->where([
@@ -1066,7 +1073,7 @@ class Task extends \app\components\TActiveRecord
         ]);
         if ($company_id != null) {
             $query->joinWith("project as p")->andWhere([
-                'p.company_id'=> $company_id 
+                'p.company_id' => $company_id
             ]);
         }
         return new ActiveDataProvider([
@@ -1110,23 +1117,24 @@ class Task extends \app\components\TActiveRecord
             ]
         ]);
     }
-    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on',$company=null)
+
+    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on', $company = null)
     {
         $date = new \DateTime(date('Y-m'));
-        
+
         $date->modify('-1 year');
         $count = [];
         $query = self::find()->alias('t')->joinWith('project as p');
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $month = $date->format('Y-m');
-            
+
             $query->where([
                 'like',
-                't.'.$dateAttribute,
+                't.' . $dateAttribute,
                 $month
             ]);
-           
+
             if ($created_by_id !== null) {
                 $query->andWhere([
                     't.created_by_id' => $created_by_id
@@ -1144,18 +1152,18 @@ class Task extends \app\components\TActiveRecord
             }
             if ($company != null) {
                 $query->andWhere([
-                    'p.company_id'=> $company
+                    'p.company_id' => $company
                 ]);
             }
-          
+
             $count[$month] = (int) $query->count();
         }
         return $count;
     }
-    public static function monthlyReport($state = null, $dateAttribute = 'created_on',$company_id=null)
+
+    public static function monthlyReport($state = null, $dateAttribute = 'created_on', $company_id = null)
     {
-      
-        return self::monthly($state, null,$dateAttribute,$company_id);
+        return self::monthly($state, null, $dateAttribute, $company_id);
     }
 
     protected function processFeed($insert, $changedAttributes)
@@ -1191,34 +1199,37 @@ class Task extends \app\components\TActiveRecord
         if (strstr($this->estimated_time, ':')) {
             $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
         }
-      
+
         if ($time2 < $time1) {
             $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
             $valid = false;
         }
         return $valid;
     }
-    
+
     public function titleUniqueCheck($attribute)
     {
         $valid = true;
         $task = self::find()->where([
             'title' => $this->title
         ])->one();
-        
-        if(!empty($task)){
-            $resendActivationLink = Html::a($task->id,Url::toRoute(['/pms/task/view','id'=> $task->id]));
-            $this->addError('title', 'This title has already been taken in '. $resendActivationLink);
+
+        if (! empty($task)) {
+            $resendActivationLink = Html::a($task->id, Url::toRoute([
+                '/pms/task/view',
+                'id' => $task->id
+            ]));
+            $this->addError('title', 'This title has already been taken in ' . $resendActivationLink);
             $valid = false;
         }
         return $valid;
     }
 
-    
     public function getEstimatedTime()
     {
         return gmdate("H:i:s", $this->estimated_time);
     }
+
     public function getActualTime()
     {
         return gmdate("H:i:s", $this->actual_time);
@@ -1236,48 +1247,47 @@ class Task extends \app\components\TActiveRecord
 
         return false;
     }
-    
+
     public function assignTaskMail($sub)
     {
-      
         $message = \yii::$app->view->renderFile('@app/modules/pms/template/task.php', [
             'model' => $this
         ]);
-       
-        $to_mail = $this->assignTo->email;
-        EmailQueue::add([
-            'to' => $to_mail,
-            'subject' => $sub,
+
+        Notification::create([
+            'to_user_id' => $this->assignTo->id,
+            'created_by_id' => \Yii::$app->user->id,
+            'model' => $this,
+            'title' => $sub,
             'html' => $message
         ], true);
     }
+
     public static function favoriteTask()
     {
-        $model= new Task();
+        $model = new Task();
         $searchModel = new TaskSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
             'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
-       
+
         $dataProvider->query->andWhere([
             'in',
             't.id',
             $subQuery
-            
         ]);
-        
-  
+
         return $dataProvider;
     }
-    
+
     public static function reassign($assign_user_id, $id)
     {
         $tasks = Task::find()->where([
-            'assign_to_id' =>  $id
+            'assign_to_id' => $id
         ])->andWhere([
             'not in',
             'state_id',
@@ -1295,6 +1305,7 @@ class Task extends \app\components\TActiveRecord
             }
         }
     }
+
     public function stopTimer()
     {
         $timers = $this->timers;
@@ -1304,6 +1315,7 @@ class Task extends \app\components\TActiveRecord
             }
         }
     }
+
     public function hasCommit()
     {
         $model = Commit::findOne([
@@ -1314,13 +1326,13 @@ class Task extends \app\components\TActiveRecord
         }
         return false;
     }
-    
-    public static function getAllCommits($id,$count = null)
+
+    public static function getAllCommits($id, $count = null)
     {
         $query = Commit::find()->where([
-            'task_id'=> $id
+            'task_id' => $id
         ]);
-       
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -1329,53 +1341,59 @@ class Task extends \app\components\TActiveRecord
                 ]
             ]
         ]);
-        
+
         if ($count) {
             return $dataProvider->getCount();
         } else {
             return $dataProvider;
         }
     }
-    
+
     public static function getWeeklyTask($start_date, $end_date, $state = null)
     {
         $task = self::find();
-        if($start_date == null || $end_date == null){
+        if ($start_date == null || $end_date == null) {
             $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
         if ($state == null) {
             $task->andWhere([
-                'state_id' =>  self::STATE_ASSIGNED
-            ])->andWhere([
+                'state_id' => self::STATE_ASSIGNED
+            ])
+                ->andWhere([
                 '>=',
                 'DATE(`created_on`)',
                 $start_date
-            ])->andWhere([
+            ])
+                ->andWhere([
                 '<=',
                 'DATE(`created_on`)',
                 $end_date
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
             $task->andWhere([
-                'state_id' =>  self::STATE_INPROGRESS
-            ])->andWhere([
+                'state_id' => self::STATE_INPROGRESS
+            ])
+                ->andWhere([
                 '>=',
                 'DATE(`start_date`)',
                 $start_date
-            ])->andWhere([
+            ])
+                ->andWhere([
                 '<=',
                 'DATE(`start_date`)',
                 $end_date
             ]);
         } elseif ($state == self::STATE_UNDERREVIEW) {
             $task->andWhere([
-                'state_id' =>  self::STATE_UNDERREVIEW
-            ])->andWhere([
+                'state_id' => self::STATE_UNDERREVIEW
+            ])
+                ->andWhere([
                 '>=',
                 'DATE(`end_date`)',
                 $start_date
-            ])->andWhere([
+            ])
+                ->andWhere([
                 '<=',
                 'DATE(`end_date`)',
                 $end_date
@@ -1383,13 +1401,13 @@ class Task extends \app\components\TActiveRecord
         }
         return isset($task) ? (int) $task->count() : 0;
     }
-    
-    public static function getTaskSummary($date, $state = null,$company_id=null)
+
+    public static function getTaskSummary($date, $state = null, $company_id = null)
     {
         $task = self::find()->alias('t');
         if ($state == null) {
             $task->where([
-                't.state_id' =>  self::STATE_ASSIGNED,
+                't.state_id' => self::STATE_ASSIGNED
             ])->andWhere([
                 'like',
                 't.created_on',
@@ -1397,15 +1415,16 @@ class Task extends \app\components\TActiveRecord
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
             $task->andWhere([
-                't.state_id' =>  self::STATE_INPROGRESS
+                't.state_id' => self::STATE_INPROGRESS
             ])->andWhere([
                 'like',
                 't.start_date',
                 $date
-            ]);;
+            ]);
+            ;
         } elseif ($state == self::STATE_UNDERREVIEW) {
             $task->andWhere([
-                't.state_id' =>  self::STATE_UNDERREVIEW
+                't.state_id' => self::STATE_UNDERREVIEW
             ])->andWhere([
                 'like',
                 't.end_date',
@@ -1420,32 +1439,36 @@ class Task extends \app\components\TActiveRecord
         }
         return isset($task) ? (int) $task->count() : 0;
     }
-   
+
     public function isAllowed($manager = false)
     {
-
-        if (Yii::$app->user->identity->hasRank('100000'))
+        if (Yii::$app->user->identity->hasRank('100000')) {
             return true;
-            
-            if ($this->project->hasAttribute('manager_id') && ($this->project->manager_id == Yii::$app->user->id))
-                return true;
-                
-                if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id)
-                    return true;
-                 
-                        if ($this->project->is_public == Project::IS_PRIVATE && ! Yii::$app->user->identity->hasRank('100000'))
-                            return false;
-                            
-                            if (Yii::$app->user->identity->hasRole('Manager') || Yii::$app->user->identity->hasRole('Business'))
-                                return true;
-                                
-                                if (Yii::$app->user->identity->type_id == 9) {
-                                    return true;
-                                }
-                               
-                                if (Yii::$app->user->identity->type_id == isset($this->assignedTo) ?$this->assignedTo->type_id:"")
-                                    return true;
-                                    
-                                    return parent::isAllowed();
+        }
+
+        if ($this->project->hasAttribute('manager_id') && ($this->project->manager_id == Yii::$app->user->id)) {
+            return true;
+        }
+        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        if ($this->project->is_public == Project::IS_PRIVATE && ! Yii::$app->user->identity->hasRank('100000')) {
+            return false;
+        }
+
+        if (Yii::$app->user->identity->hasRole('Manager') || Yii::$app->user->identity->hasRole('Business')) {
+            return true;
+        }
+
+        if (Yii::$app->user->identity->type_id == 9) {
+            return true;
+        }
+
+        if (Yii::$app->user->identity->type_id == isset($this->assignedTo) ? $this->assignedTo->type_id : "") {
+            return true;
+        }
+
+        return parent::isAllowed();
     }
 }
