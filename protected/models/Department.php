@@ -18,11 +18,10 @@
  */
 namespace app\models;
 
+use app\modules\announcement\models\PostUser;
 use app\modules\training\models\Session as TrainingSession;
 use Yii;
 use yii\helpers\ArrayHelper;
-use app\modules\employee\models\Profile;
-use app\modules\announcement\models\PostUser;
 
 class Department extends \app\components\TActiveRecord
 {
