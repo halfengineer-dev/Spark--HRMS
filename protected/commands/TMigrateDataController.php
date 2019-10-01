@@ -172,7 +172,7 @@ class TMigrateDataController extends TConsoleController
             $model->id = $task['id'];
             $model->created_on = $task['create_time'];
             $model->created_by_id = $task['create_user_id'];
-            if (!isset($model->description)) {
+            if (empty($model->description)) {
                 $model->description = $model->title;
             }
             
@@ -659,6 +659,9 @@ class TMigrateDataController extends TConsoleController
                 $model->platform_id = $this->platforms[$request['platform_id']];
             } else {
                 $model->platform_id = $this->platforms['0'];
+            }
+            if (empty($model->description)) {
+                $model->description = $model->title;
             }
             $model->test_plan_id = empty($request['test_plan_id']) ? 1 : $request['test_plan_id'];
             $model->type_id = $request['type_id'];
