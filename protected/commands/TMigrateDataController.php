@@ -172,6 +172,10 @@ class TMigrateDataController extends TConsoleController
             $model->id = $task['id'];
             $model->created_on = $task['create_time'];
             $model->created_by_id = $task['create_user_id'];
+            if (!isset($model->description)) {
+                $model->description = $model->title;
+            }
+            
             if (isset($task['platform_id'])) {
                 // self::log($task['platform_id']);
                 $model->platform_id = $this->platforms[$task['platform_id']];

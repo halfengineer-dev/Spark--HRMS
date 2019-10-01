@@ -55,7 +55,7 @@ use app\modules\pms\models\ReleaseSheet;
  */
 define('SERVER_URL', 'http://192.168.10.33/');
 //define('SERVER_URL', 'http://localhost/promis-one_old/');
-define('STATE_CHECK', true);
+//define('STATE_CHECK', true);
 define('MIGRATION_IN_PROGRESS', 1 );
 class MigrateDataController extends TMigrateDataController
 {
