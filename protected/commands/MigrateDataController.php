@@ -256,7 +256,7 @@ class MigrateDataController extends TMigrateDataController
             $designation->id = $detail['id'];
             $designation->state_id = Designation::STATE_ACTIVE;
             $designation->created_on = $detail['create_time'];
-            $designation->created_by_id = 3;
+            $designation->created_by_id = 1;
 
             try {
 

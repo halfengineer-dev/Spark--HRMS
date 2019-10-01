@@ -96,7 +96,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return $this->id . ' [' . $this->title . '] '  . ' [' . date("m/d/Y",strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ' ;
+        return $this->id . ':' . $this->title . ' [' . date('Y-m-d',strtotime($this->end_date)) . '] [' . $this->getPriority() . '] ' ;
     }
 
     public static function getProjectOptions()
@@ -108,7 +108,18 @@ class Task extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(TaskType::findActive()->all(), 'id', 'title');
     }
-
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_NEW => [self::STATE_ASSIGNED, self::STATE_CLOSED],
+            self::STATE_ASSIGNED => [self::STATE_INPROGRESS, self::STATE_HOLD,self::STATE_FIXED, self::STATE_CLOSED],
+            self::STATE_INPROGRESS => [self::STATE_UNDERREVIEW, self::STATE_HOLD,self::STATE_FIXED, self::STATE_CLOSED],
+            self::STATE_UNDERREVIEW => [self::STATE_ASSIGNED, self::STATE_CLOSED],
+            self::STATE_FIXED => [self::STATE_ASSIGNED, self::STATE_CLOSED],
+            self::STATE_HOLD => [self::STATE_ASSIGNED, self::STATE_CLOSED],
+            self::STATE_CLOSED => [self::STATE_ASSIGNED, self::STATE_CLOSED],
+        ];
+    }
     public static function getStateOptions()
     {
         return [
