@@ -1553,17 +1553,19 @@ class TMigrateDataController extends TConsoleController
                 $attachment->created_by_id = 3;
             }
             $attachment->name = basename($file['name']);
-            $filename = UPLOAD_PATH . StringHelper::basename($attachment->model_type) . '_' . $attachment->model_id . '_' . $attachment->name;
+            $dir = StringHelper::basename($attachment->model_type);
+            
+            if (! is_dir(UPLOAD_PATH . $dir)) {
+                @mkdir(UPLOAD_PATH . $dir, FILE_MODE, true);
+            }
+            $filename = UPLOAD_PATH . $dir  . '/' . $dir . '_' . $attachment->model_id . '_' . $attachment->name;
             if (file_exists($filename))
                 unlink($filename);
             @file_put_contents($filename, file_get_contents($file['key']));
             $attachment->size = @filesize($filename);
             $attachment->key = basename($filename);
 
-            if (! $attachment->save()) {
-                VarDumper::dump($attachment->errors);
-                // return null;
-            }
+            $attachment->save();
         }
     }
 

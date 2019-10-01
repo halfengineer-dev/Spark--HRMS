@@ -48,10 +48,12 @@ class File extends \app\components\TActiveRecord
     {
         return (string) $this->name;
     }
+
     public static function getProjectOptions()
     {
         return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
+
     public static function getTypeOptions()
     {
         return [
@@ -72,11 +74,14 @@ class File extends \app\components\TActiveRecord
         $list = self::getProjectOptions();
         return isset($list[$this->project_id]) ? $list[$this->project_id] : 'Not Defined';
     }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-           /*  if (! isset($this->create_time))
-                $this->create_time = date('Y-m-d H:i:s'); */
+            /*
+             * if (! isset($this->create_time))
+             * $this->create_time = date('Y-m-d H:i:s');
+             */
             if (\Yii::$app instanceof yii\console\Application)
                 $this->created_by_id = 1;
             if (! isset($this->created_by_id))
@@ -124,8 +129,7 @@ class File extends \app\components\TActiveRecord
                 'integer'
             ],
             [
-                [
-              //      'create_time'
+                [ // 'create_time'
                 ],
                 'safe'
             ],
@@ -158,7 +162,7 @@ class File extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            
+
             [
                 [
                     'type_id'
@@ -184,7 +188,7 @@ class File extends \app\components\TActiveRecord
             'model_id' => Yii::t('app', 'Model'),
             'project_id' => Yii::t('app', 'Project'),
             'type_id' => Yii::t('app', 'Type'),
-          //  'create_time' => Yii::t('app', 'Create Time'),
+            // 'create_time' => Yii::t('app', 'Create Time'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -211,7 +215,7 @@ class File extends \app\components\TActiveRecord
         $path = $this->getFullPath();
         self::log("File full Path:" . $path);
         if (is_file($path)) {
-            
+
             unlink($path);
         }
         return true;
@@ -228,12 +232,12 @@ class File extends \app\components\TActiveRecord
         $json['model_id'] = $this->model_id;
         $json['project_id'] = $this->project_id;
         $json['type_id'] = $this->type_id;
-     //   $json['create_time'] = $this->create_time;
+        // $json['create_time'] = $this->create_time;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -261,19 +265,19 @@ class File extends \app\components\TActiveRecord
         $attachment->model_id = $model->id;
         $attachment->model_type = get_class($model);
         $attachment->type_id = File::TYPE_LINK;
-        
+
         if (\Yii::$app instanceof yii\console\Application || User::isGuest()) {
             $attachment->created_by_id = User::find()->select([
                 'id'
             ])->scalar();
         }
-        
+
         if ($model instanceof Project) {
             $attachment->project_id = $model->id;
         }
-        
+
         $attachment->name = $file->name;
-        
+
         $filename = UPLOAD_PATH . StringHelper::basename($attachment->model_type) . '/' . $attachment->model_id . '_' . $attachment->name;
         // $filename = str_replace(' ', '-', $filename);
         $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
@@ -281,11 +285,11 @@ class File extends \app\components\TActiveRecord
             unlink($filename);
         }
         symlink($file->getFullPath(), $filename);
-        
+
         $attachment->size = $file->size;
-        
+
         $attachment->key = basename($filename);
-        
+
         if (! $attachment->save()) {
             VarDumper::dump($attachment->errors);
             return null;
@@ -299,7 +303,7 @@ class File extends \app\components\TActiveRecord
             'model_id' => $model->id,
             'name' => basename($filename)
         ])->one();
-        
+
         if ($old) {
             return $old;
         }
@@ -308,29 +312,25 @@ class File extends \app\components\TActiveRecord
         $attachment->model_id = $model->id;
         $attachment->model_type = get_class($model);
         $attachment->type_id = File::TYPE_FILE;
-        
-        if (\Yii::$app instanceof yii\console\Application)
-            $attachment->created_by_id = User::find()->select([
-                'id'
-            ])->scalar();
-        
-        else if (User::isGuest())
-            $attachment->created_by_id = User::find()->select([
-                'id'
-            ])->scalar();
-        
+
+        $attachment->created_by_id = self::getCurrentUser();
+
         if ($model instanceof Project) {
             $attachment->project_id = $model->id;
             $attachment->type_id = 1;
         }
-        $dir = StringHelper::basename($attachment->model_type);
-        
-        if (! is_dir(UPLOAD_PATH . $dir)) {
-            @mkdir(UPLOAD_PATH . $dir, true);
+        else if ($model->hasAttribute('project_id')) {
+            $attachment->project_id = $model->project->id;
+            $attachment->type_id = 1;
         }
-        
+        $dir = StringHelper::basename($attachment->model_type);
+
+        if (! is_dir(UPLOAD_PATH . $dir)) {
+            @mkdir(UPLOAD_PATH . $dir, FILE_MODE, true);
+        }
+
         if ($data) {
-            
+
             if ($data instanceof UploadedFile) {
                 $attachment->name = $data->basename . '.' . $data->extension;
                 $filename = $dir . '/' . $attachment->model_id . '_' . $attachment->name;
@@ -339,7 +339,7 @@ class File extends \app\components\TActiveRecord
                     unlink(UPLOAD_PATH . $filename);
                 $data->saveAs(UPLOAD_PATH . $filename);
             } else {
-                
+
                 $attachment->name = basename($filename);
                 $filename = $dir . '/' . $attachment->model_id . '_' . $attachment->name;
                 $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
@@ -350,7 +350,7 @@ class File extends \app\components\TActiveRecord
         }
         $attachment->size = @filesize(UPLOAD_PATH . $filename);
         $attachment->key = $filename;
-        
+
         if (! $attachment->save()) {
             VarDumper::dump($attachment->errors);
             return null;
@@ -372,7 +372,7 @@ class File extends \app\components\TActiveRecord
     public function rename()
     {
         $path = $this->getFullPath();
-        
+
         if (is_file($path)) {
             File::log("Update file :" . $this->id . ' - ' . $this . '==>' . $path);
             $dir = dirname($this->key);
