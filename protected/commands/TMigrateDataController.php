@@ -156,7 +156,7 @@ class TMigrateDataController extends TConsoleController
     protected function saveTasks($tasks)
     {
         foreach ($tasks as $task) {
-            if (defined('STATE_CHECK')) {
+            if (defined('STATE_CHECK') || date('Y', strtotime($detail['create_time']) < 2019)) {
                 if ($task['state_id'] >= Task::STATE_CLOSED) {
                     continue;
                 }
@@ -175,7 +175,7 @@ class TMigrateDataController extends TConsoleController
             if (empty($model->description)) {
                 $model->description = $model->title;
             }
-            
+
             if (isset($task['platform_id'])) {
                 // self::log($task['platform_id']);
                 $model->platform_id = $this->platforms[$task['platform_id']];
@@ -935,8 +935,10 @@ class TMigrateDataController extends TConsoleController
             return false;
         }
         $data = $data['detail'];
-        if (defined('STATE_CHECK') && $data['state_id'] != User::STATE_ACTIVE) {
-            return false;
+        if (defined('STATE_CHECK') || date('Y', strtotime($detail['create_time']) < 2019)) {
+            if ($data['state_id'] != User::STATE_ACTIVE) {
+                return false;
+            }
         }
 
         self::log(__FUNCTION__ . ":Loading User: " . $data['id'] . PHP_EOL);
@@ -1561,11 +1563,11 @@ class TMigrateDataController extends TConsoleController
             }
             $attachment->name = basename($file['name']);
             $dir = StringHelper::basename($attachment->model_type);
-            
+
             if (! is_dir(UPLOAD_PATH . $dir)) {
                 @mkdir(UPLOAD_PATH . $dir, FILE_MODE, true);
             }
-            $filename = UPLOAD_PATH . $dir  . '/' . $dir . '_' . $attachment->model_id . '_' . $attachment->name;
+            $filename = UPLOAD_PATH . $dir . '/' . $dir . '_' . $attachment->model_id . '_' . $attachment->name;
             if (file_exists($filename))
                 unlink($filename);
             @file_put_contents($filename, file_get_contents($file['key']));
@@ -2427,29 +2429,29 @@ class TMigrateDataController extends TConsoleController
     protected function saveReleaseSheetItems($releaseSheetItems)
     {
         foreach ($releaseSheetItems as $releaseSheetItem) {
-            
+
             $model = ReleaseSheetItem::find()->where([
                 'id' => $releaseSheetItem['id']
             ])->one();
             if ($model != null) {
                 continue;
             }
-            
-            $project= Project::findOne([
+
+            $project = Project::findOne([
                 'id' => $releaseSheetItem['project_id']
             ]);
-            
+
             if ($project == null) {
                 continue;
-            } 
-           
+            }
+
             $model = new ReleaseSheetItem();
             $model->loadDefaultValues();
             $model->setAttributes($releaseSheetItem);
-            $model->id = $releaseSheetItem['id'];  
-            $model->release_sheet_id = $releaseSheetItem['release_sheet_id']; 
-            $model->project_id = $releaseSheetItem['project_id']; 
-            if(empty($model->comment)){
+            $model->id = $releaseSheetItem['id'];
+            $model->release_sheet_id = $releaseSheetItem['release_sheet_id'];
+            $model->project_id = $releaseSheetItem['project_id'];
+            if (empty($model->comment)) {
                 $model->comment = null;
             }
             if (isset($releaseSheetItem['platform_id'])) {
@@ -2463,38 +2465,38 @@ class TMigrateDataController extends TConsoleController
             if ($userCreated == null) {
                 $model->created_by_id = 3;
             }
-          
+
             try {
-                
+
                 if (! $model->save()) {
                     VarDumper::dump($model->errors);
                     continue;
                 }
-                /* Get all feeds of the ReleaseSheet*/
-                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ReleaseSheetItem/model_id/".$model->id);
+                /* Get all feeds of the ReleaseSheet */
+                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/ReleaseSheetItem/model_id/" . $model->id);
                 $feeds_data = json_decode($feeds_data_json, true);
-                
+
                 if ($feeds_data != null) {
                     $feeds_data = $feeds_data['list'];
                 }
-                
+
                 if (! empty($feeds_data)) {
                     $this->saveFeeds($feeds_data, $model);
                 }
-                /* End of Feed data of the ReleaseSheete*/
-                
+                /* End of Feed data of the ReleaseSheete */
+
                 /* Get all Comments of the ReleaseSheet */
-                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ReleaseSheetItem/model_id/".$model->id);
+                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/ReleaseSheetItem/model_id/" . $model->id);
                 $comments_data = json_decode($comments_data_json, true);
                 if ($comments_data != null) {
                     $comments_data = $comments_data['list'];
                 }
-                
+
                 if (! empty($comments_data)) {
                     $this->saveComments($comments_data, $model);
                 }
-                /* End of Comments data of the ReleaseSheet*/
-                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ReleaseSheetItem/model_id/".$model->id);
+                /* End of Comments data of the ReleaseSheet */
+                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/ReleaseSheetItem/model_id/" . $model->id);
                 $files_data = json_decode($files_data_json, true);
                 if ($files_data != null) {
                     $files_data = $files_data['list'];
@@ -2502,15 +2504,12 @@ class TMigrateDataController extends TConsoleController
                 if (! empty($files_data)) {
                     $this->saveFiles($files_data, $model);
                 }
-                
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
-       
     }
 
     protected function getPollTitle($id = null)
