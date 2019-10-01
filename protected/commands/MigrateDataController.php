@@ -68,6 +68,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionIndex()
     {
+        self::log(__FUNCTION__);
         $this->actionDesignation();
         $this->actionUsers();
         $this->actionAwardType();
@@ -103,6 +104,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionDepartment()
     {
+        self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/departments");
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -129,7 +131,7 @@ class MigrateDataController extends TMigrateDataController
                 $department->manager_id = 3;
             }
             $department->created_on = $detail['create_time'];
-            // $department->created_by_id = $detail['create_user_id'];
+            //$department->created_by_id = 1;
 
             try {
                 if (! empty($detail['manager_id'])) {
@@ -182,6 +184,8 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionCompany()
     {
+        self::log(__FUNCTION__);
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/company";
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
@@ -236,6 +240,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionDesignation()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/designations";
         $data_json = @file_get_contents($url);
 
@@ -263,9 +268,8 @@ class MigrateDataController extends TMigrateDataController
 
             try {
 
-                if (! $designation->save(false)) {
+                if (! $designation->save()) {
                     VarDumper::dump($designation->errors);
-                    exit();
                     continue;
                 }
 
@@ -311,6 +315,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionTrainings()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/trainings";
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -401,6 +406,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionProjects()
     {
+        self::log(__FUNCTION__);
         $i = 0;
         while ($i < self::MAX_PROJECTS) {
             $i ++;
@@ -420,7 +426,7 @@ class MigrateDataController extends TMigrateDataController
                 $project = new Project();
             }
             if (defined('STATE_CHECK') || date('Y', strtotime($detail['create_time']) < 2019)) {
-                if ($detail['state_id'] >= Project::STATE_CLOSED ) {
+                if ($detail['state_id'] >= Project::STATE_CLOSED) {
                     continue;
                 }
             }
@@ -551,6 +557,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionUsers()
     {
+        self::log(__FUNCTION__);
         $i = 0;
         while ($i < self::MAX_USERS) {
             $i ++;
@@ -560,6 +567,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionProfiles()
     {
+        self::log(__FUNCTION__);
         $query = User::find();
 
         foreach ($query->each() as $user) {
@@ -570,6 +578,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionClients()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/clients";
 
         $data_json = @file_get_contents($url);
@@ -653,6 +662,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionSkills()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/skills";
 
         $data_json = @file_get_contents($url);
@@ -741,6 +751,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionPolls()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/polls";
 
         $data_json = @file_get_contents($url);
@@ -828,6 +839,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionReviews()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/reviews";
 
         $data_json = @file_get_contents($url);
@@ -932,6 +944,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionTestCase()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/test-case";
         $data_json = @file_get_contents($url);
 
@@ -1019,6 +1032,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAttendance()
     {
+        self::log(__FUNCTION__);
         $year = "2019-01-01";
         $url = SERVER_URL . "/api/project/attendance/year/" . $year;
         $data_json = @file_get_contents($url);
@@ -1080,6 +1094,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAttendanceEvent()
     {
+        self::log(__FUNCTION__);
         $year = "2019-01-01";
         $url = SERVER_URL . "/api/project/attendance-event/year/" . $year;
         $data_json = @file_get_contents($url);
@@ -1139,6 +1154,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionHolidays()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/holidays";
 
         $data_json = @file_get_contents($url);
@@ -1214,6 +1230,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionLeaveRequest()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/leave-requests";
 
         $ch = curl_init();
@@ -1304,6 +1321,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionInventory()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/inventory";
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
@@ -1387,6 +1405,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionWikis()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/wikis";
 
         $data_json = @file_get_contents($url);
@@ -1475,6 +1494,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionExpenses()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/expenses";
 
         $data_json = @file_get_contents($url);
@@ -1558,6 +1578,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAssets()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/assets";
 
         $ch = curl_init();
@@ -1649,6 +1670,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAnnoucements()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/annoucements";
 
         $data_json = @file_get_contents($url);
@@ -1713,6 +1735,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionVendors()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/vendors";
 
         $data_json = @file_get_contents($url);
@@ -1799,6 +1822,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionUserStatus()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/user-status";
 
         $data_json = @file_get_contents($url);
@@ -1872,6 +1896,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionWarnings()
     {
+        self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/warnings");
         $data = json_decode($data_json, true);
 
@@ -1953,6 +1978,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionAwardType()
     {
+        self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/award-type");
         $data = json_decode($data_json, true);
 
@@ -2031,6 +2057,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionUserRelieve()
     {
+        self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/user-exit");
         $data = json_decode($data_json, true);
 
@@ -2086,6 +2113,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionReleaseSheets()
     {
+        self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/release-sheets");
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -2162,6 +2190,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionProjectAgreements()
     {
+        self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/project-agreements");
         $data = json_decode($data_json, true);
 
@@ -2242,6 +2271,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionQaDevices()
     {
+        self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/test-devices");
         $data = json_decode($data_json, true);
 
@@ -2284,6 +2314,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionEmployeeDocuments()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/hr-letter";
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
@@ -2341,6 +2372,7 @@ class MigrateDataController extends TMigrateDataController
 
     public function actionTemplate()
     {
+        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/template";
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);

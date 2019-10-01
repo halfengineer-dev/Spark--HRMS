@@ -1,6 +1,8 @@
 <?php
 namespace app\base;
 
+use Exception;
+
 class RandomColor
 {
 

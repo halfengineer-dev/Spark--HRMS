@@ -52,7 +52,6 @@ class Feed extends \app\components\TActiveRecord
 
     const TYPE_ADMIN = 6;
 
-
     public static function getTypeOptions()
     {
         return [
@@ -160,7 +159,7 @@ class Feed extends \app\components\TActiveRecord
                 'string',
                 'max' => 128
             ],
-            [
+            /*  [
                 [
                     'created_by_id'
                 ],
@@ -171,7 +170,7 @@ class Feed extends \app\components\TActiveRecord
                     'created_by_id' => 'id'
                 ]
             ],
-           /*  [
+           [
                 [
                     'project_id'
                 ],
@@ -194,14 +193,16 @@ class Feed extends \app\components\TActiveRecord
                 ],
                 'in',
                 'range' => array_keys(self::getStateOptions())
-            ],
-            /* [
-                [
-                    'type_id'
-                ],
-                'in',
-                'range' => array_keys(self::getTypeOptions())
-            ] */
+            ]
+            /*
+         * [
+         * [
+         * 'type_id'
+         * ],
+         * 'in',
+         * 'range' => array_keys(self::getTypeOptions())
+         * ]
+         */
         ];
     }
 
@@ -299,7 +300,7 @@ class Feed extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -311,7 +312,7 @@ class Feed extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {

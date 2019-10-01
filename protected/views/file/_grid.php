@@ -39,9 +39,9 @@ use yii\widgets\Pjax;
                 }
             ],
             'size:shortSize',
-            'key',
-            // 'model_type',
-            // 'model_id',
+            //'key',
+             'model_type',
+             'model_id',
             'project_id',
            /* [
                 'attribute' => 'type_id',
@@ -50,7 +50,7 @@ use yii\widgets\Pjax;
                     return $data->getType();
                 }
             ],*/
-             'create_time:datetime',
+             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

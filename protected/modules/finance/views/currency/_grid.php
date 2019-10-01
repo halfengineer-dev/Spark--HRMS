@@ -1,5 +1,4 @@
 <?php
-
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -9,6 +8,7 @@ use app\models\User;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\finance\models\search\Currency $searchModel
@@ -17,33 +17,46 @@ use yii\widgets\Pjax;
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_currency-grid"])?>
 <?php Pjax::begin(['id'=>'currency-pjax-grid']); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'currency-grid-view',
+    <?php
+
+echo TGridView::widget([
+        'id' => 'currency-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-           [ 
-								'name' => 'check',
-								'class' => 'yii\grid\CheckboxColumn',
-								'visible' => User::isAdmin () 
-						],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
 
             'id',
             'name',
             'symbol',
-            'ex_rate',
+            'currencyLog',
             [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
            /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
              'created_on:datetime',
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 <script> 
 $('#bulk_delete_currency-grid').click(function(e) {

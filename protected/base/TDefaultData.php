@@ -13,24 +13,19 @@ namespace app\base;
 
 use app\models\User;
 use app\models\UserRole;
-use app\modules\payroll\models\Head;
+use app\modules\announcement\models\Category;
+use app\modules\finance\models\Currency;
+use app\modules\helpdesk\models\TicketType;
+use app\modules\helpdesk\models\Type as HelpDeskType;
+use app\modules\inventory\models\Type as InventoryType;
 use app\modules\pms\models\Platform;
 use app\modules\pms\models\ProjectType;
 use app\modules\pms\models\TaskType;
+use app\modules\qa\models\TestCaseType;
 use app\modules\qa\models\TestPlan;
+use app\modules\qa\models\Type;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
-use app\modules\feature\models\Feature;
-use app\modules\feature\models\Type as FeatureType;
-use app\modules\inventory\models\Type as InventoryType;
-use app\modules\helpdesk\models\TicketType;
-use app\modules\helpdesk\models\Type as HelpDeskType;
-use app\modules\wiki\models\DocumentType;
-use app\modules\qa\models\Type;
-use app\modules\qa\models\TestCaseType;
-use app\modules\finance\models\Currency;
-use app\modules\announcement\models\Category;
-use app\modules\rbac\models\Rule;
 
 class TDefaultData
 {

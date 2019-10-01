@@ -31,7 +31,7 @@ if (! empty($menu))
             'id',
             'name',
             'symbol',
-            'ex_rate',
+            'currencyLog',
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],

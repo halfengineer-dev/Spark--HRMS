@@ -251,7 +251,12 @@ class Currency extends \app\components\TActiveRecord
             'currency_id' => 'id'
         ]);
     }
-
+    public function getCurrencyLog()
+    {
+        return CurrencyLog::find()->select('ex_rate')->where( [
+            'currency_id' => $this->id
+        ])->scalar();
+    }
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -306,11 +311,21 @@ class Currency extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         BankSummary::deleteRelatedAll(['currency_id'=>$this->id]);
-         CurrencyLog::deleteRelatedAll(['currency_id'=>$this->id]);
-         Expense::deleteRelatedAll(['currency_id'=>$this->id]);
-         Income::deleteRelatedAll(['currency_id'=>$this->id]);
-         Projection::deleteRelatedAll(['currency_id'=>$this->id]);
+        BankSummary::deleteRelatedAll([
+            'currency_id' => $this->id
+        ]);
+        CurrencyLog::deleteRelatedAll([
+            'currency_id' => $this->id
+        ]);
+        Expense::deleteRelatedAll([
+            'currency_id' => $this->id
+        ]);
+        Income::deleteRelatedAll([
+            'currency_id' => $this->id
+        ]);
+        Projection::deleteRelatedAll([
+            'currency_id' => $this->id
+        ]);
         return true;
     }
 
@@ -439,20 +454,20 @@ class Currency extends \app\components\TActiveRecord
 
     public static function getByType($type)
     {
-       
         if (is_numeric($type)) {
             $modelold = self::find()->where([
                 'id' => $type
                 // 'state_id' => self::STATE_PUBLISHED
-            ])
-            ->one();
+            ])->one();
             $type = $modelold->name;
         }
 
-        $model = self::find()->cache(1)->where([
+        $model = self::find()->cache(1)
+            ->where([
             'name' => $type,
             'state_id' => self::STATE_ACTIVE
-        ])->one();
+        ])
+            ->one();
 
         return $model;
     }
@@ -472,16 +487,15 @@ class Currency extends \app\components\TActiveRecord
     public static function sync()
     {
         $all = Currency::getActiveCurrencies();
-        /*   foreach ($all as $c) {
+        foreach ($all as $c) {
             $name = $c->name;
-         $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
+            $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
 
-           $response = file_get_contents($url);
+            $response = file_get_contents($url);
             $data = json_decode($response, true);
 
             if (isset($data['USD_' . $name])) {
-                print_r($data);
-                die();
+
                 $new_model = new CurrencyLog();
                 $new_model->currency_id = $c->id;
 
@@ -490,7 +504,7 @@ class Currency extends \app\components\TActiveRecord
 
                 $new_model->save();
             }
-        } */
+        }
     }
 
     public static function getCurrencySymbol($currencyCode, $locale = 'en_US')

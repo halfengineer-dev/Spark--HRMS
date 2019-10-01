@@ -40,7 +40,7 @@ class TBaseDashBox extends TDashBox
             if (! isset($item['color'])) {
                 $item['color'] = $this->color[$key];
                 $item['icon'] = $this->icon[$key];
-                $items[] = $item;
+                //$this->items[] = $item;
             }
           
         }

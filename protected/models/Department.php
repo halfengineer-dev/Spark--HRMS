@@ -151,7 +151,7 @@ class Department extends \app\components\TActiveRecord
                 'string',
                 'max' => 255
             ],
-            [
+           /*  [
                 [
                     'manager_id'
                 ],
@@ -161,7 +161,7 @@ class Department extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'manager_id' => 'id'
                 ]
-            ],
+            ], */
             [
                 [
                     'title',
