@@ -1274,7 +1274,7 @@ class TMigrateDataController extends TConsoleController
                 $model->created_by_id = 3;
             }
 
-            if (! $model->save()) {
+            if (! $model->save(false)) {
                 VarDumper::dump($model->errors);
                 // return false;
             }

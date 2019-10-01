@@ -262,6 +262,7 @@ class MigrateDataController extends TMigrateDataController
 
                 if (! $designation->save(false)) {
                     VarDumper::dump($designation->errors);
+                    exit;
                     continue;
                 }
                 
