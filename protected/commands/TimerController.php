@@ -7,16 +7,14 @@
 namespace app\commands;
 
 use app\components\Settings;
+use app\components\TConsoleController;
 use app\models\User;
-use app\modules\backup\helpers\MysqlBackup;
-use app\modules\massemailer\models\EmailQueue;
-use Yii;
-use yii\console\Controller;
-use app\modules\pms\models\Task;
-use app\modules\employee\models\Profile;
 use app\modules\announcement\models\Post;
+use app\modules\backup\helpers\MysqlBackup;
+use app\modules\employee\models\Profile;
+use app\modules\massemailer\models\EmailQueue;
 
-class TimerController extends Controller
+class TimerController extends TConsoleController
 {
 
     const MAX_ATTEMPTS = 5;

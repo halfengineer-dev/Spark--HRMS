@@ -43,7 +43,6 @@ use app\modules\review\models\My as MyFeedback;
 use app\modules\training\models\Feedback;
 use app\modules\wiki\models\DocumentType;
 use yii\base\Exception;
-use yii\console\Controller;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use app\modules\finance\models\VendorType;
@@ -62,7 +61,6 @@ use app\modules\employee\models\Education;
 use app\modules\employee\models\Bank;
 use app\modules\pms\models\ClientFeedback;
 use app\modules\pms\models\ClientStatus;
-use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\SkillProject;
 use app\modules\pms\models\Project;
 use app\modules\employee\models\Identity;
@@ -156,7 +154,7 @@ class TMigrateDataController extends TConsoleController
     protected function saveTasks($tasks)
     {
         foreach ($tasks as $task) {
-            if (defined('STATE_CHECK') || date('Y', strtotime($detail['create_time']) < 2019)) {
+            if (defined('STATE_CHECK') || date('Y', strtotime($task['create_time']) < 2019)) {
                 if ($task['state_id'] >= Task::STATE_CLOSED) {
                     continue;
                 }
@@ -935,7 +933,7 @@ class TMigrateDataController extends TConsoleController
             return false;
         }
         $data = $data['detail'];
-        if (defined('STATE_CHECK') || date('Y', strtotime($detail['create_time']) < 2019)) {
+        if (defined('STATE_CHECK') || date('Y', strtotime($data['create_time']) < 2019)) {
             if ($data['state_id'] != User::STATE_ACTIVE) {
                 return false;
             }

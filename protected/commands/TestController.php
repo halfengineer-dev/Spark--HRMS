@@ -6,9 +6,9 @@
  */
 namespace app\commands;
 
-use yii\console\Controller;
+use app\components\TConsoleController;
 
-class TestController extends Controller
+class TestController extends TConsoleController
 {
 
     private $models = [

@@ -1822,7 +1822,7 @@ class MigrateDataController extends TMigrateDataController
                 continue;
             }
             if ($user) {
-                if (defined('STATE_CHECK') || date('Y', strtotime($detail['create_time']) < 2019)) {
+                if (defined('STATE_CHECK') || date('Y', strtotime($user['create_time']) < 2019)) {
                     if ($user['state_id'] != User::STATE_ACTIVE) {
 
                         continue;

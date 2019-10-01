@@ -11,18 +11,11 @@ use app\models\EmailQueue;
 use app\models\File;
 use Yii;
 use yii\base\Exception;
-use yii\console\Controller;
 use yii\helpers\FileHelper;
-use yii\helpers\VarDumper;
+use app\components\TConsoleController;
 
-class ClearController extends Controller
+class ClearController extends TConsoleController
 {
-
-    public static function log($string)
-    {
-        echo $string . PHP_EOL;
-    }
-
     public function actionIndex()
     {
         $this->actionRuntime();
@@ -89,7 +82,6 @@ class ClearController extends Controller
         if (YII_ENV == 'prod')
             return;
 
-        VarDumper::dump(\Yii::$app->db->schema->tableNames);
         $skip_tables = [
             'tbl_user_role',
             'tbl_user'
