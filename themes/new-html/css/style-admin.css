@@ -1,9 +1,25 @@
+@import
+	url('https://fonts.googleapis.com/css?family=Arimo|Bree+Serif|Fjalla+One|Gugi|Montserrat|Oswald|Roboto|Titillium+Web')
+	;
 body {
 	
 	font-size: 12px !important;
+	font-family: 'Arimo', 'Roboto', sans-serif !important;
 
 }
+.ui-widget
+{
+	font-family: 'Arimo', 'Roboto', sans-serif !important;
+}
 
+@font-face {
+  font-family:'Oswald-Regular';
+  src: url(../fonts/Oswald-Regular.ttf);
+}
+h1, h2, h3, h4, h5, h6
+{
+	font-family: 'Oswald-Regular';
+}
 .m-t-10 {
 	margin-top: 10px;
 }
