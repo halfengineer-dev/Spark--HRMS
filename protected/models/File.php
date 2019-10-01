@@ -366,6 +366,13 @@ class File extends \app\components\TActiveRecord
 
     public function getFullPath()
     {
+        $dir = StringHelper::basename($this->model_type);
+        
+        $path = UPLOAD_PATH . $dir . '/' .$this->key;
+        if ( is_file($path ))
+        {
+            return $path;
+        }
         return UPLOAD_PATH . $this->key;
     }
 

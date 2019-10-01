@@ -1,8 +1,7 @@
 <?php
 use app\components\TGridView;
-use yii\widgets\Pjax;
-use yii\helpers\Html;
 use app\models\User;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -41,18 +40,20 @@ use app\models\User;
             'key',
             // 'model_type',
             // 'model_id',
-            /* [
-                'attribute' => 'project_id',
-                'filter' => isset($searchModel) ? $searchModel->getProjectOptions() : null,
-                'value' => function ($data) {
-                    return $data->getProject();
-                }
-            ], */
+            /*
+             * [
+             * 'attribute' => 'project_id',
+             * 'filter' => isset($searchModel) ? $searchModel->getProjectOptions() : null,
+             * 'value' => function ($data) {
+             * return $data->getProject();
+             * }
+             * ],
+             */
             /*
              * ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
              * 'value' => function ($data) { return $data->getType(); },],
              */
-          //  'create_time:datetime',
+            'create_time:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -65,7 +66,7 @@ use app\models\User;
                 'class' => 'app\components\TActionColumn',
                 'template' => '{view},{delete}',
                 'header' => '<a>Actions</a>',
-                'visible' => User::isManager(),
+                'visible' => User::isManager()
             ]
         ]
     ]);
@@ -73,4 +74,4 @@ use app\models\User;
 <?php Pjax::end(); ?>
 	</div>
 	</div>
-	</div>
+</div>
