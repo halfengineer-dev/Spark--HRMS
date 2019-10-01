@@ -21,9 +21,9 @@ use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Permission as PermissionSearch;
 use app\modules\helpdesk\models\search\TicketType;
 use Yii;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 
 /**
  * PermissionController implements the CRUD actions for Permission model.
@@ -119,7 +119,7 @@ class PermissionController extends TController
     {
         $model = new Permission();
         $model->loadDefaultValues();
-        $model->state_id = Permission::STATE_ASSIGNED;
+        $model->state_id = Permission::STATE_NEW;
         $model->expired_date = date('Y-m-d H:i:s', strtotime("+7 day"));
         if (is_numeric($id)) {
             $permission = Type::findOne($id);
@@ -284,7 +284,6 @@ class PermissionController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
         $status = Permission::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

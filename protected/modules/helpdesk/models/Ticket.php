@@ -32,11 +32,11 @@ namespace app\modules\helpdesk\models;
 use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
+use app\modules\helpdesk\models\search\Ticket as TicketSearch;
+use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
-use app\modules\notification\models\Notification;
-use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 
 
 class Ticket extends \app\components\TActiveRecord
@@ -169,7 +169,11 @@ class Ticket extends \app\components\TActiveRecord
         $department = Department::find()->where([
             'id' => $this->helpdesk_id
         ])->one();
-        return $department->manager_id;
+        if ( $department != null )
+        {
+            return $department->manager_id;
+        }
+        return self::getCurrentUser();
     }
 
     /**

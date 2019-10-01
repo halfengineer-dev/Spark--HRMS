@@ -11,16 +11,16 @@
  */
 namespace app\modules\helpdesk\controllers;
 
-use Yii;
-use app\modules\helpdesk\models\Type;
-use app\modules\helpdesk\models\search\Type as TypeSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
+use app\modules\helpdesk\models\Type;
+use app\modules\helpdesk\models\search\Type as TypeSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * TypeController implements the CRUD actions for Type model.

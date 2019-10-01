@@ -1,7 +1,7 @@
 <?php
 
 /* @var $this yii\web\View */
-/* @var $user common\models\User */
+/* @var $user app\models\User */
 ?>
 <?= $this->render ( 'header.php' );?>
 <tr>

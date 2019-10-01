@@ -18,25 +18,25 @@ class Module extends TModule
     const NAME = 'helpdesk';
 
     public $controllerNamespace = 'app\modules\helpdesk\controllers';
+
     public function init()
     {
         parent::init();
+        
         if (\Yii::$app instanceof \yii\web\Application) {
-            
             HelpdeskAsset::register(\Yii::$app->getView());
         }
         // custom initialization code goes here
     }
 
-    // public $defaultRoute = 'helpdesk';
     public static function subNav()
     {
-        return self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ',  User::isAdmin(), [
-            self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock',  User::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Ticket'), '//helpdesk/ticket', 'lock',   User::hasRole('Employee')),
+        return self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::isAdmin(), [
+            self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'lock', User::hasRole('Employee')),
             self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock',  User::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Permission'), '//helpdesk/permission', 'lock', User::isAdmin())
+            self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Permissions'), '//helpdesk/permission', 'lock', User::hasRole('Employee'))
         ]);
     }
 

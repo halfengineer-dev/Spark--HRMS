@@ -11,17 +11,17 @@
  */
 namespace app\modules\helpdesk\controllers;
 
-use Yii;
-use app\modules\helpdesk\models\Timer;
-use app\modules\helpdesk\models\search\Timer as TimerSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
 use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\models\Timer;
+use app\modules\helpdesk\models\search\Timer as TimerSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 /**
  * TimerController implements the CRUD actions for Timer model.
  */

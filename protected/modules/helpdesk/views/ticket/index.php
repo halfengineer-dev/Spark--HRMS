@@ -1,7 +1,6 @@
 <?php
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\jui\Tabs;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\helpdesk\models\search\Ticket */
@@ -22,7 +21,7 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
-<div class = "wrapper">
+<div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
 
@@ -30,16 +29,20 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 
 				<div class="panel-body">
-				<div class="text-right">
+					<div class="text-right">
 				<?php echo Html::a('',Url::toRoute(['select']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?></div>
-				
+
 					<div class="content-section clearfix">
 				<?php
-				$this->context->startPanel();
-				$this->context->addPanelUrl('Tickets',Url::toRoute(['ticket/index']));
-				$this->context->addPanelUrl('Permissions',Url::toRoute(['permission/index']));
-				$this->context->endPanel();
-   
+    $this->context->startPanel();
+    $this->context->addPanelUrl('Tickets', Url::toRoute([
+        'ticket/index'
+    ]));
+    $this->context->addPanelUrl('Permissions', Url::toRoute([
+        'permission/index'
+    ]));
+    $this->context->endPanel();
+
     ?>
 	
 
@@ -57,3 +60,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			</div>
 
 		</div>
+	</div>
+	
+</div>

@@ -189,7 +189,7 @@ class TicketController extends TController
     {
         $model = new Ticket();
         $model->loadDefaultValues();
-        $model->state_id = Ticket::STATE_ASSIGNED;
+        $model->state_id = Ticket::STATE_NEW;
         $model->estimated_time = 0;
         $model->actual_time = 0;
         $model->start_date = date('Y-m-d H:i:s');
@@ -201,20 +201,7 @@ class TicketController extends TController
             throw new NotFoundHttpException('The requested type does not exist.');
         }
         $model->helpdesk_id = $id;
-       
 
-      
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
 
         $model->checkRelatedData([
             'assign_to_id' => User::class,

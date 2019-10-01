@@ -12,11 +12,9 @@
 namespace app\modules\helpdesk\controllers;
 
 use app\components\TController;
-use app\models\User;
-use app\modules\qa\models\Request;
+use app\modules\helpdesk\models\Ticket;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\modules\helpdesk\models\Ticket;
 
 class ReportController extends TController
 {

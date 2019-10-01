@@ -5,7 +5,6 @@ use yii\helpers\Html;
 use kartik\time\TimePicker;
 
 /* @var $this yii\web\View */
-/* @var $model app\models\Ticket */
 
 /* $this->title = Yii::t('app', 'Add'); */
 
