@@ -5,7 +5,7 @@
  */
 return [
     'company' => 'jiWeb Technologies LLP',
-    'adminEmail' => 'admin@ProMIS.ONE',
+    'adminEmail' => 'promis@toxsltech.com',
     'companyUrl' => 'https://www.jiwebtech.com',
     'companyAddress' => 'C-127, 4th floor, Phase 8, Industrial Area, Sector 72, Mohali, Punjab',
     'facebook' => 'https://www.facebook.com/promis.one/',
@@ -15,7 +15,7 @@ return [
     'user.passwordResetTokenExpire' => 3600,
     'hr_email'  => 'hr@toxsl.com',
     'it_email'  => 'it@toxsl.com',
-    'leaveRequestEmail'=>'support@toxsltech.com',
+    //'leaveRequestEmail'=>'support@toxsltech.com',
     //'domain' => 'promis.one',
     //'extBaseUrl' => 'https://promis.one/'
 ];
