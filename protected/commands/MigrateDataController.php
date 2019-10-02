@@ -319,15 +319,11 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/trainings";
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
-        $data_json = curl_exec($ch);
-        curl_close($ch);
-
+        $data_json = @file_get_contents($url);
+        
         $data = json_decode($data_json, true);
+        
+     
         if ($data == null || empty($data['list'])) {
             return;
         }
@@ -346,11 +342,12 @@ class MigrateDataController extends TMigrateDataController
             $trainingSession->setAttributes($detail);
             $trainingSession->id = $detail['id'];
             $trainingSession->room_id = 0;
-            $trainingSession->trainer_id = isset($detail['trainer_id']) ? $detail['trainer_id'] : "";
+            $trainingSession->trainer_id = isset($detail['trainer_id']) ? $detail['trainer_id'] : "3";
             $trainer = User::findOne($trainingSession->trainer_id);
             if ($trainer == null) {
                 $trainingSession->trainer_id = 3;
             }
+            $trainingSession->created_on = $detail['create_time'];
             $trainingSession->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($trainingSession->created_by_id);
             if ($user == null) {
@@ -2127,7 +2124,7 @@ class MigrateDataController extends TMigrateDataController
 
             $release = ReleaseSheet::findOne($detail['id']);
 
-            if ($release != null) {
+            if ($release != null || date('Y', strtotime($detail['create_time'])) < 2019) {
                 continue;
             }
 
