@@ -41,14 +41,14 @@ if (! empty($menu))
             'title',
             /* 'description:html',*/
            /*  'build_path', */
-            /* 'build_access:html',*/
+            /* 'build_access:html',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
                 }
-            ],
+            ],*/
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
@@ -73,13 +73,13 @@ if (! empty($menu))
                     return $data->getResultBadge();
                 }
             ],
-            /*   [
+              [
               'attribute' => 'platform_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->platform;
                 }
-            ], */
+            ], 
      /*        [
                 'attribute' => 'test_plan_id',
                 'format' => 'raw',
@@ -99,7 +99,7 @@ if (! empty($menu))
             /* 'progress_id',*/
             /* 'check_date:datetime',*/
             /* 'start_date:datetime',*/
-            /* 'end_date:datetime',*/
+             'end_date:datetime',
            
             
             /* 'update_time:datetime',*/

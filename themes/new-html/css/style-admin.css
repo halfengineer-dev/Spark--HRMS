@@ -2296,18 +2296,8 @@ body,
 	border-bottom-left-radius: 0;
 	border-bottom-right-radius: 0 !important;
 }
-.btn.btn-default.dropdown-toggle span {
-	font-size: 12px;
-}
-.label {
-	padding: 2px 5px;
-	font-size: 80%;
-	border-radius: 0;
-}
-.btn {
-	padding: 5px 10px;
-	border-radius: 0;
-}
+
+
 .ui-corner-all, .ui-corner-top, .ui-corner-right, .ui-corner-tr {
     border-top-right-radius: 0;
 }

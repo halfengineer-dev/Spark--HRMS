@@ -43,14 +43,14 @@ use yii\widgets\Pjax;
             
                         'id',
                         'date:date',
-                        [
+                        /* [
                             'attribute' => 'project_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('project_id');
                             }
                         ],
-                        /* 'content:html',*/
+                        'content:html',*/
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',

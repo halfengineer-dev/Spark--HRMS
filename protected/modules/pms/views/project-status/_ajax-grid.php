@@ -59,14 +59,14 @@ if (! empty($menu))
                             'value' => function ($data) {
                                 return $data->getType();
                             }
-                        ], */
+                        ], 
                         [
                             'attribute' => 'project_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('project_id');
                             }
-                        ],
+                        ],*/
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
