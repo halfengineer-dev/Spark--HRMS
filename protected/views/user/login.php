@@ -68,8 +68,8 @@ if (Yii::$app->session->hasFlash('success')) :
                 <span id="reauth-email" class="reauth-email"></span>
                 
                 
-                     <?= $form->field ( $model, 'username', $fieldOptions1 )->label ( false )->textInput ( [ 'placeholder' => $model->getAttributeLabel ( 'email' ) ] )?>
-            <?= $form->field ( $model, 'password', $fieldOptions2 )->label ( false )->passwordInput ( [ 'placeholder' => $model->getAttributeLabel ( 'password' ) ] )?>
+                     <?= $form->field ( $model, 'username', $fieldOptions1 )->label ( false )->textInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain username':$model->getAttributeLabel ( 'email' ) ] )?>
+            <?= $form->field ( $model, 'password', $fieldOptions2 )->label ( false )->passwordInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain password': $model->getAttributeLabel ( 'password' ) ] )?>
            <div class="row">
 				<div class="col-md-6">
 					<div id="remember" class="checkbox">
@@ -96,21 +96,21 @@ if (Yii::$app->session->hasFlash('success')) :
 							<span class="icon-align"> <i class="fa fa-check"
 								aria-hidden="true"></i></span><span> How to Use </span>
 						</h4>
-						<p class="style">Use your domain login and password.</p>
+						<p class="style">Use your login email and password.</p>
 					</div>
 					<div class="content-bottom">
 						<h4>
 							<span class="icon-align"> <i class="fa fa-unlock-alt" aria-hidden="true"></i>
 							</span><span> Suggestion </span>
 						</h4>
-						<p class="style">Don't need to enter @toxsltech.com. Your login and password should be same as your PC.</p>
+						<p class="style"><?php  if(defined('ENABLE_LDAP')) {?>Your PC login username and password should work.<?php }?>  Make sure you have caps off. </p>
 					</div>
 					<div class="content-bottom">
 						<h4>
 							<span class="icon-align"> <i class="fa fa-code-fork" aria-hidden="true"></i>
 							</span> <span> Help </span>
 						</h4>
-						<p class="style">If you need any help contact to IT.</p>
+						<p class="style">If you need any help, please contact support team. <?php  if(defined('ENABLE_LDAP')) {?>  You can try <a href='http://192.168.10.24/help/content/more?id=8&title=promis' target='_blank'>IT Help Page</a> .<?php }?></p>
 					</div>
 				</div>
 			</div>

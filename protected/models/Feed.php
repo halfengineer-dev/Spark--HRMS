@@ -159,7 +159,7 @@ class Feed extends \app\components\TActiveRecord
                 'string',
                 'max' => 128
             ],
-            /*  [
+            [
                 [
                     'created_by_id'
                 ],
@@ -170,7 +170,7 @@ class Feed extends \app\components\TActiveRecord
                     'created_by_id' => 'id'
                 ]
             ],
-           [
+         /*  [
                 [
                     'project_id'
                 ],
