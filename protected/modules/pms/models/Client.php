@@ -4,6 +4,17 @@
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+
+namespace app\modules\pms\models;
+
+use app\models\User;
+use app\modules\company\models\Company;
+use app\modules\favorite\models\Item;
+use app\modules\pms\models\search\Client as ClientSearch;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_pms_client".
  *
@@ -25,19 +36,11 @@
  * @property Invoice[] $invoices
  * @property Project[] $projects
  */
-namespace app\modules\pms\models;
-
-use app\components\World;
-use app\models\User;
-use app\modules\company\models\Company;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-use app\modules\favorite\models\Item;
-use app\modules\pms\models\search\Client as ClientSearch;
 
 class Client extends \app\components\TActiveRecord
 {
+
+    public $count = 0;
 
     public function __toString()
     {
@@ -53,9 +56,9 @@ class Client extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
+
     const INHOUSE = 1;
-    
+
     public static function getStateOptions()
     {
         return [
@@ -361,9 +364,15 @@ class Client extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Agreement::deleteRelatedAll(['client_id'=>$this->id]);
-         Invoice::deleteRelatedAll(['client_id'=>$this->id]);
-         Project::deleteRelatedAll(['client_id'=>$this->id]);
+        Agreement::deleteRelatedAll([
+            'client_id' => $this->id
+        ]);
+        Invoice::deleteRelatedAll([
+            'client_id' => $this->id
+        ]);
+        Project::deleteRelatedAll([
+            'client_id' => $this->id
+        ]);
         return true;
     }
 
@@ -486,7 +495,7 @@ class Client extends \app\components\TActiveRecord
         }
     }
 
-    public static function activeClients($bool = false, $company_id = null)
+    public static function activeClients($count = false, $company_id = null)
     {
         $query = self::find();
         $query->andWhere([
@@ -506,97 +515,98 @@ class Client extends \app\components\TActiveRecord
                 ]
             ]
         ]);
-        if ($bool) {
+        if ($count) {
             return $dataProvider->getCount();
         } else {
             return $dataProvider;
         }
     }
 
-
-    public function getTotalClients($country)
+    public function getTotalClients()
     {
         $query = Client::find();
         $query->andWhere([
-            'country' => $country
+            'country' => $this->country
         ]);
         $count = $query->count();
         return $count;
     }
 
-    public static function countryCount($company_id=null)
+    public static function countryCount($company_id = null)
     {
-        $query = self::find()->select('country');
-        if($company_id != null){
+        $query = self::find()->select([
+            '*',
+            'COUNT(id) AS count'
+        ])->groupBy([
+            'country'
+        ]);
+        if ($company_id != null) {
             $query->andWhere([
                 'company_id' => $company_id
-            ]);          
+            ]);
         }
-        $query->andWhere([
-            'not',
-            [
-                'country' => null
-            ]
-        ])->distinct(true);
+        $query->orderBy('count DESC');
+
+        /*
+         * $query->andWhere([
+         * 'not',
+         * [
+         * 'country' => null
+         * ]
+         * ]);
+         */
 
         $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'country' => SORT_DESC
-                ]
-            ]
+            'query' => $query
+            // 'sort' => [
+            // 'defaultOrder' => [
+            // 'country' => SORT_DESC
+            // ]
+            // ]
         ]);
-        
+
         return $dataProvider;
     }
 
     public function getTotalSpend()
     {
         $total = 0;
-        $projects = [];
-        foreach ($this->projects as $project) {
-            $projects[] = $project->id;
-        }
 
-        $query = Invoice::find();
+        $query = Invoice::find()->alias('i')->joinWith('project as p');
+
         $query->andWhere([
-            'state_id' => Invoice::STATE_PAID
+            'i.state_id' => Invoice::STATE_PAID
         ]);
         $query->andWhere([
-            'in',
-            'project_id',
-            $projects
+            'p.client_id' => $this->id
         ]);
-        $models = $query;
-        if ($models != null) {
-            foreach ($models->each() as $model) {
-                $total = $total + $model->amount;
-            }
+
+        foreach ($query->each() as $model) {
+            // TODO: currency check missing
+            $total = $total + $model->amount;
         }
 
         return $total;
     }
+
     public static function favoriteClient()
     {
-        $model= new Client();
+        $model = new Client();
         $searchModel = new ClientSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
-        
+
         $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
             'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
-        
+
         $dataProvider->query->andWhere([
             'in',
             'id',
             $subQuery
-            
         ]);
-      
+
         return $dataProvider;
     }
 }

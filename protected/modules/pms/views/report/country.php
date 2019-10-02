@@ -1,7 +1,6 @@
 <?php
 use app\components\TGridView;
 use yii\widgets\Pjax;
-use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -22,13 +21,14 @@ use app\models\User;
         ],
         'columns' => [
           'country',
-            [
+            //,'count'
+             [
                 'attribute' => 'Count',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTotalClients($data->country);
+                return $data->getTotalClients();
                 }
-            ],
+            ], 
         ]
     ]);
     ?>

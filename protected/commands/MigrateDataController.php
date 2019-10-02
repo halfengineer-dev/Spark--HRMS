@@ -56,8 +56,9 @@ use app\modules\pms\models\ReleaseSheet;
  */
 define('SERVER_URL', 'http://192.168.10.33/');
 // define('SERVER_URL', 'http://localhost/promis-one_old/');
-// define('STATE_CHECK', true);
+define('STATE_CHECK', true);
 define('MIGRATION_IN_PROGRESS', 1);
+ini_set('memory_limit', '-1');
 
 class MigrateDataController extends TMigrateDataController
 {
@@ -92,6 +93,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionExpenses();
         $this->actionAssets();
         $this->actionAttendanceEvent();
+
         $this->actionAttendance();
         $this->actionHolidays();
         $this->actionLeaveRequest();
@@ -131,7 +133,7 @@ class MigrateDataController extends TMigrateDataController
                 $department->manager_id = 3;
             }
             $department->created_on = $detail['create_time'];
-            //$department->created_by_id = 1;
+            // $department->created_by_id = 1;
 
             try {
                 if (! empty($detail['manager_id'])) {
@@ -251,7 +253,7 @@ class MigrateDataController extends TMigrateDataController
         }
         foreach ($data['list'] as $detail) {
             $designation = Designation::find()->where([
-                'id' => $detail['id']
+                'title' => $detail['title']
             ])->one();
 
             if ($designation != null) {
@@ -261,7 +263,7 @@ class MigrateDataController extends TMigrateDataController
             $designation = new Designation();
             $designation->loadDefaultValues();
             $designation->setAttributes($detail);
-            $designation->id = $detail['id'];
+            //$designation->id = $detail['id'];
             $designation->state_id = Designation::STATE_ACTIVE;
             $designation->created_on = $detail['create_time'];
             $designation->created_by_id = 1;
@@ -425,7 +427,7 @@ class MigrateDataController extends TMigrateDataController
             if ($project == null) {
                 $project = new Project();
             }
-            if (defined('STATE_CHECK') || date('Y', strtotime($detail['create_time']) < 2019)) {
+            if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
                 if ($detail['state_id'] >= Project::STATE_CLOSED) {
                     continue;
                 }
@@ -857,7 +859,7 @@ class MigrateDataController extends TMigrateDataController
             if ($goal != null) {
                 continue;
             }
-            if (defined('STATE_CHECK') || date('Y', strtotime($detail['create_time']) < 2019)) {
+            if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
                 if ($detail['state_id'] >= Goal::STATE_COMPLETED) {
                     continue;
                 }
@@ -1846,7 +1848,7 @@ class MigrateDataController extends TMigrateDataController
                 continue;
             }
             if ($user) {
-                if (defined('STATE_CHECK') || date('Y', strtotime($user['create_time']) < 2019)) {
+                if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
                     if ($user['state_id'] != User::STATE_ACTIVE) {
 
                         continue;

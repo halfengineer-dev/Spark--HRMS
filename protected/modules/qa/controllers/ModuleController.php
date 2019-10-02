@@ -18,8 +18,8 @@ use app\models\User;
 use app\modules\qa\models\Module;
 use app\modules\qa\models\search\Module as ModuleSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 

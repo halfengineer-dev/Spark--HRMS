@@ -26,7 +26,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'invoice-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'invoice-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -42,17 +42,17 @@ echo TGridView::widget([
             ],
 
             'id',
-            'amount',
-            [
+            'amountCurrency',
+           /* [
                 'attribute' => 'currency_type_id',
                 'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
                 'value' => function ($data) {
-                    return $data->getCurrencyType();
+                    return $data->currency;
                 }
             ],
-            /* 'gst',*/
+             'gst',*/
             'invoiced_on:date',
-            /* 'paid_on:datetime',*/
+            'paid_on:datetime',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -86,11 +86,13 @@ echo TGridView::widget([
             ],
             /* 'company_id',*/
             /* 'created_on:datetime',*/
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
 
             [
                 'class' => 'app\components\TActionColumn',

@@ -19,8 +19,8 @@ use app\modules\qa\models\Result;
 use app\modules\qa\models\TestCase;
 use app\modules\qa\models\search\Result as ResultSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 

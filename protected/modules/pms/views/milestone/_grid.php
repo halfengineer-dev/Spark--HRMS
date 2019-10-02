@@ -66,7 +66,7 @@ if (User::isAdmin()) {
             [
                 'attribute' => 'currency_type',
                 'value' => function ($data) {
-                    return $data->getCurrencyType();
+                    return $data->currency;
                 }
             ],
             'amount',

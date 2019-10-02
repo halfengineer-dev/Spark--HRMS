@@ -14,7 +14,6 @@ namespace app\modules\qa\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\User;
 
 /**
  * Default controller for the `test` module

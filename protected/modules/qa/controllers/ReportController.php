@@ -12,10 +12,10 @@
 namespace app\modules\qa\controllers;
 
 use app\components\TController;
-use app\models\User;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\modules\qa\models\Request;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
+
 
 class ReportController extends TController
 {

@@ -5,10 +5,9 @@
  */
 namespace app\modules\pms\models\search;
 
-use Yii;
+use app\modules\pms\models\Client as ClientModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\Client as ClientModel;
 
 /**
  * Client represents the model behind the search form about `app\modules\pms\models\Client`.

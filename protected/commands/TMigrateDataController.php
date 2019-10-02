@@ -65,6 +65,7 @@ use app\modules\pms\models\SkillProject;
 use app\modules\pms\models\Project;
 use app\modules\employee\models\Identity;
 use app\modules\pms\models\ReleaseSheetItem;
+use app\modules\employee\models\Designation;
 
 class TMigrateDataController extends TConsoleController
 {
@@ -154,7 +155,7 @@ class TMigrateDataController extends TConsoleController
     protected function saveTasks($tasks)
     {
         foreach ($tasks as $task) {
-            if (defined('STATE_CHECK') || date('Y', strtotime($task['create_time']) < 2019)) {
+            if (defined('STATE_CHECK') && date('Y', strtotime($task['create_time'])) < 2019) {
                 if ($task['state_id'] >= Task::STATE_CLOSED) {
                     continue;
                 }
@@ -926,14 +927,17 @@ class TMigrateDataController extends TConsoleController
         if ($user != null) {
             return false;
         }
+        $url = SERVER_URL . "/api/user/view/id/" . $id;
+        if (! empty($loadProfile))
+            $url .= '?full=1';
 
-        $data_json = @file_get_contents(SERVER_URL . "/api/user/view/id/" . $id . '?full=' . $loadProfile);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['detail'])) {
             return false;
         }
         $data = $data['detail'];
-        if (defined('STATE_CHECK') || date('Y', strtotime($data['create_time']) < 2019)) {
+        if (defined('STATE_CHECK') && date('Y', strtotime($data['create_time'])) < 2019) {
             if ($data['state_id'] != User::STATE_ACTIVE) {
                 return false;
             }
@@ -948,7 +952,7 @@ class TMigrateDataController extends TConsoleController
         $user->full_name = preg_replace('/s+/', '', $data["full_name"]);
         $user->type_id = $data['department_id'];
         $user->created_on = $data['create_time'];
-        // $user->setPassword("test");
+        $user->setPassword("test");
         if (isset($user->created_on) && $user->created_on == "0000-00-00 00:00:00") {
             $user->created_on = null;
         }
@@ -967,6 +971,18 @@ class TMigrateDataController extends TConsoleController
             $role = $this->saveRole($data['role']);
             $user->role_id = $role->id;
         }
+        $dir = StringHelper::basename(User::class);
+
+        if (! is_dir(UPLOAD_PATH . $dir)) {
+            @mkdir(UPLOAD_PATH . $dir, FILE_MODE, true);
+        }
+        $filename = UPLOAD_PATH . $dir . '/' . $dir . '_' . $user->id . '_' . StringHelper::basename($user->profile_image);
+        if (file_exists($filename))
+            unlink($filename);
+        @file_put_contents($filename, file_get_contents($user->profile_image));
+
+        $user->profile_file = StringHelper::basename($filename);
+
         try {
             if (! $user->save()) {
                 VarDumper::dump($user->errors);
@@ -1061,8 +1077,15 @@ class TMigrateDataController extends TConsoleController
             $model->setAttributes($profile);
             $model->id = $profile['user_id'];
             $model->full_name = preg_replace("/ +/", ' ', $data["full_name"]);
-            $model->emp_code = isset($profile['emp_id']) ? $profile['emp_id'] : 'null';
-            $model->designation_id = empty($profile['offered_designation']) ? 4 : $profile['offered_designation'];
+            $model->emp_code = isset($profile['emp_id']) ? $profile['emp_id'] : null;
+
+            if (! empty($profile['designation'])) {
+                $d = Designation::find()->where([
+                    'title' => $profile['designation']['title']
+                ]);
+                $model->designation_id = $d ? $d->id : 1;
+            }
+
             $model->job_description = empty($profile['job_description']) ? "Yet to be defined" : $profile['job_description'];
             $model->date_of_birth = $profile['birthday_date'];
             $model->gender_type_id = $profile['gender'];
@@ -1177,7 +1200,7 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($company);
             $model->id = $company['id'];
-            $model->title = $company['name'];
+            $model->title = current(explode(' ', $company['name']));
             $model->legal_name = $company['name'];
             $model->created_on = $company['create_time'];
             $model->created_by_id = $company['create_user_id'];

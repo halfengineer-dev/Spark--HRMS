@@ -14,6 +14,8 @@ namespace app\modules\poll\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\poll\models\PollUser;
 use app\modules\poll\models\Post;
@@ -21,8 +23,6 @@ use app\modules\poll\models\search\PollUser as PollUserSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * PollUserController implements the CRUD actions for PollUser model.
@@ -258,7 +258,7 @@ class PollUserController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+        
         $status = PollUser::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

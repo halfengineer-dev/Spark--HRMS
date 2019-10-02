@@ -36,9 +36,8 @@ use yii\helpers\ArrayHelper;
 
 class Invoice extends \app\components\TActiveRecord
 {
-    
+
     public $sum;
-   
 
     const STATE_DRAFT = 0;
 
@@ -440,16 +439,18 @@ class Invoice extends \app\components\TActiveRecord
         return $query;
     }
 
-    public static function getExpextedTotal($company_id=null)
+    public static function getExpextedTotal($company_id = null)
     {
         $total = 0;
-        $results = self::find()->alias('i')->joinWith("project as p")->where([
+        $results = self::find()->alias('i')
+            ->joinWith("project as p")
+            ->where([
             '!=',
             'i.state_id',
             self::STATE_PAID
         ]);
-        
-        if($company_id != null){
+
+        if ($company_id != null) {
             $results->andWhere([
                 'p.company_id' => $company_id
             ]);
@@ -465,15 +466,17 @@ class Invoice extends \app\components\TActiveRecord
         return $total;
     }
 
-    public static function getProjectedTotal($company_id=null)
+    public static function getProjectedTotal($company_id = null)
     {
         $total = 0;
-        $results = self::find()->alias('i')->joinWith('project as p')->where([
+        $results = self::find()->alias('i')
+            ->joinWith('project as p')
+            ->where([
             '!=',
             'i.state_id',
             self::STATE_PAID
         ]);
-        if($company_id != null){
+        if ($company_id != null) {
             $results->andWhere([
                 'p.company_id' => $company_id
             ]);
@@ -548,7 +551,7 @@ class Invoice extends \app\components\TActiveRecord
     public static function getDailyAmount($date, $company_id = null)
     {
         $total = 0;
-        if($date == null){
+        if ($date == null) {
             $date = date('Y-m-d');
         }
         $query = self::find()->alias('i');
@@ -637,13 +640,13 @@ class Invoice extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public static function favoriteInvoice()
     {
-        $model= new Invoice();
+        $model = new Invoice();
         $searchModel = new InvoiceSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
             'state_id' => Item::STATE_ACTIVE,
@@ -662,26 +665,28 @@ class Invoice extends \app\components\TActiveRecord
     public static function getWeeklyNew($start_date, $end_date, $state = null)
     {
         $total = 0;
-        if($start_date == null || $end_date == null){
+        if ($start_date == null || $end_date == null) {
             $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
         $models = self::find()->select([
             'SUM(amount) as sum'
         ]);
-        if($state != null){
+        if ($state != null) {
             $models->andWhere([
                 '>=',
                 'DATE(`paid_on`)',
                 $start_date
-            ])->andWhere([
+            ])
+                ->andWhere([
                 '<=',
                 'DATE(`paid_on`)',
                 $end_date
-            ])->andWhere([
+            ])
+                ->andWhere([
                 'state_id' => $state
             ]);
-        }else{
+        } else {
             $models->andWhere([
                 '>=',
                 'DATE(`created_on`)',
@@ -692,20 +697,19 @@ class Invoice extends \app\components\TActiveRecord
                 $end_date
             ]);
         }
-         
+
         if ($models != null) {
             foreach ($models->each() as $model) {
                 $total += $model->sum;
             }
         }
-        return round($total); 
+        return round($total);
     }
 
-    
-    public static function getInvoiceSummary($date, $state = null,$company_id = null)
+    public static function getInvoiceSummary($date, $state = null, $company_id = null)
     {
         $total = 0;
- 
+
         $models = self::find()->alias('i')->select([
             'SUM(i.amount) as sum'
         ]);
@@ -713,16 +717,16 @@ class Invoice extends \app\components\TActiveRecord
             $models->where([
                 'like',
                 'i.paid_on',
-                $date,
+                $date
             ])->andWhere([
                 'i.state_id' => $state
             ]);
-        }else{
+        } else {
             $models->where([
                 'like',
                 'i.created_on',
-                $date,
-                ]);
+                $date
+            ]);
         }
         if ($company_id != null) {
             $models->joinWith('project as p');
@@ -738,7 +742,7 @@ class Invoice extends \app\components\TActiveRecord
         }
         return round($total);
     }
-    
+
     public function getExchangedAmount($attribute = null, $auto = true)
     {
         $currency = 'USD';
@@ -746,38 +750,30 @@ class Invoice extends \app\components\TActiveRecord
         if ($attribute == null) {
             if ($this->hasAttribute('amount'))
                 $attribute = 'amount';
-                if ($this->hasAttribute('ammount'))
-                    $attribute = 'ammount';
         }
-        
+
         $currency_model = null;
-        if ($this->hasAttribute('currency_type') && isset($this->currency_type))
-            $currency_model = Currency::getByType($this->currency_type);
-            
-            if ($this->hasAttribute('currency') && isset($this->currency))
-                $currency_model = Currency::getByType($this->currency);
-                
-                if ($this->hasAttribute('currency_id') && isset($this->currency_id))
-                    $currency_model = Currency::getByType($this->currency_id);
-                    
-                    if ($currency_model == null) {
-                        $currency_model = Currency::getByName($currency);
-                    }
-                    $currency = $currency_model->name;
-                    
-                    $amount = isset($this->$attribute) ? $this->$attribute : 0;
-                    
-                    if ($auto && $currency !== 'USD') {
-                        $amount = $amount / $currency_model->ex_rate;
-                        $currency = 'USD';
-                    }
-                    
-                    return round($amount);
+
+        if ($this->hasAttribute('currency_id') && isset($this->currency_id))
+            $currency_model = Currency::getByType($this->currency_id);
+
+        if ($currency_model == null) {
+            $currency_model = Currency::getByName($currency);
+        }
+        $currency = $currency_model->name;
+
+        $amount = isset($this->$attribute) ? $this->$attribute : 0;
+
+        if ($auto && $currency !== 'USD') {
+            $amount = $amount / $currency_model->getCurrencyLog();
+            $currency = 'USD';
+        }
+
+        return round($amount);
     }
-    
+
     public function getAmountCurrency()
     {
-        return $this->amount."[ ".$this->currency->name .']' ;
+        return $this->amount . " [" . $this->currency->name . ']';
     }
-  
 }

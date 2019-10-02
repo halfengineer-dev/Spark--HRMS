@@ -13,6 +13,8 @@ namespace app\modules\poll\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\announcement\models\Category;
 use app\modules\announcement\models\Post as Announcement;
@@ -26,8 +28,6 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * PostController implements the CRUD actions for Post model.
@@ -391,7 +391,7 @@ class PostController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+        
         $status = Post::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

@@ -99,6 +99,45 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 						href="<?=Url::to(['invoice', 'duration' => 'monthly','id'=> $company_id])?>">Monthly</a></li>
 
 				</ul>
+
+				<div class='row'>
+				<?php
+
+    echo Highcharts::widget([
+        'options' => [
+            'credits' => array(
+                'enabled' => false
+            ),
+
+            'title' => [
+                'text' => 'Invoice Report'
+            ],
+            'chart' => [
+                'type' => 'spline'
+            ],
+            'xAxis' => [
+                'categories' => array_values($dates)
+            ],
+            'yAxis' => [
+                'title' => [
+                    'text' => 'Amount (USD)'
+                ]
+            ],
+            'series' => [
+                [
+                    'name' => 'Paid',
+                    'data' => array_values($data['paid'])
+                ],
+                [
+                    'name' => 'Expected',
+                    'data' => array_values($data['expected'])
+                ]
+            ]
+        ]
+    ]);
+
+    ?>
+				</div>
 <?php Pjax::begin(['id'=>'invoice-pjax-grid']); ?>
     <?php
 
@@ -124,7 +163,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                     return $data->getRelatedDataLink('client_id');
                 }
             ],
-            'amount',
+            'amountCurrency',
             [
                 'attribute' => 'type_id',
                 'value' => function ($data) {
@@ -139,12 +178,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                     return $data->getStateBadge();
                 }
             ],
-            [
-                'attribute' => 'currency_type_id',
-                'value' => function ($data) {
-                    return $data->getCurrencyType();
-                }
-            ],
+            // [
+            // 'attribute' => 'currency_type_id',
+            // 'value' => function ($data) {
+            // return $data->currency;
+            // }
+            // ],
             'invoiced_on:date',
             'paid_on:datetime',
             /* 'gst',*/
@@ -171,43 +210,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
     ]);
     ?>
 <?php Pjax::end(); ?>
-	<?php
-
-echo Highcharts::widget([
-    'options' => [
-        'credits' => array(
-            'enabled' => false
-        ),
-
-        'title' => [
-            'text' => 'Invoice Report'
-        ],
-        'chart' => [
-            'type' => 'spline'
-        ],
-        'xAxis' => [
-            'categories' => array_values($dates)
-        ],
-        'yAxis' => [
-            'title' => [
-                'text' => 'Amount (USD)'
-            ]
-        ],
-        'series' => [
-            [
-                'name' => 'Paid',
-                'data' => array_values($data['paid'])
-            ],
-            [
-                'name' => 'Expected',
-                'data' => array_values($data['expected'])
-            ]
-        ]
-    ]
-]);
-
-?>
+	
 	
 			</div>
 		</div>
 	</div>
+</div>

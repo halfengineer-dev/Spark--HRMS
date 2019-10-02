@@ -231,7 +231,7 @@ class TestPlanController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+        
         $status = TestPlan::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

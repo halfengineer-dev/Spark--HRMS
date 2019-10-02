@@ -1,5 +1,6 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
@@ -12,21 +13,21 @@ use yii\widgets\Pjax;
 ?>
 
 <div class="panel">
-    <div class="panel-body position-relative">
-<div class="row mr0">
-	<div class="col-md-12">
+	<div class="panel-body position-relative">
+		<div class="row mr0">
+			<div class="col-md-12">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
-</div>
+		</div>
 
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'invoice-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
 
-echo TGridView::widget([
+                echo TGridView::widget([
                     'id' => 'invoice-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
@@ -41,21 +42,22 @@ echo TGridView::widget([
                             'attribute' => 'project_id',
                             'format' => 'raw',
                             'value' => function ($data) {
-                            return $data->getRelatedDataLink('project_id');
+                                return $data->getRelatedDataLink('project_id');
                             }
-                            ],
-                            [
-                                'attribute' => 'client_id',
-                                'format' => 'raw',
-                                'value' => function ($data) {
+                        ],
+                        [
+                            'attribute' => 'client_id',
+                            'format' => 'raw',
+                            'visible' => User::isAdmin(),
+                            'value' => function ($data) {
                                 return $data->getRelatedDataLink('client_id');
-                                }
-                                ],
+                            }
+                        ],
                         /* [
                             'attribute' => 'currency_type_id',
                             'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
                             'value' => function ($data) {
-                                return $data->getCurrencyType();
+                                return $data->currency;
                             }
                         ], */
                             'amountCurrency',
@@ -83,12 +85,14 @@ echo TGridView::widget([
                         
                         /* 'company_id',*/
                          'created_on:datetime',
-                          [
-            				'attribute' => 'created_by_id',
-            				'format'=>'raw',
-            				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-            				],
-            
+                        [
+                            'attribute' => 'created_by_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getRelatedDataLink('created_by_id');
+                            }
+                        ],
+
                         [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>'

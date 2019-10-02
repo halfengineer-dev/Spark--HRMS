@@ -13,6 +13,8 @@ namespace app\modules\poll\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\poll\models\Post;
 use app\modules\poll\models\Response;
@@ -20,8 +22,6 @@ use app\modules\poll\models\search\Response as ResponseSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * ResponseController implements the CRUD actions for Response model.
@@ -240,7 +240,7 @@ class ResponseController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+        
         $status = Response::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -303,7 +303,7 @@ class ResponseController extends TController
                 break;
             case 'update':
                 {
-               
+
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

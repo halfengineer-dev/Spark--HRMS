@@ -1,11 +1,10 @@
 <?php
-use yii\jui\Tabs;
-use yii\widgets\Pjax;
-use app\modules\pms\models\Client;
 use app\components\TActiveForm;
-use yii\helpers\Html;
-use yii\helpers\ArrayHelper;
 use app\modules\company\models\Company;
+use app\modules\pms\models\Client;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use yii\jui\Tabs;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */

@@ -13,14 +13,14 @@ namespace app\modules\poll\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\poll\models\Type;
 use app\modules\poll\models\search\Type as TypeSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * TypeController implements the CRUD actions for Type model.
@@ -245,7 +245,7 @@ class TypeController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+        
         $status = Type::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

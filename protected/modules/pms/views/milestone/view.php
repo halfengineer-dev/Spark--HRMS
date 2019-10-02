@@ -45,7 +45,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'amount',
             [
                 'attribute' => 'currency_type',
-                'value' => $model->getCurrencyType(),
+                'value' => $model->currency,
             ],
             'planned_start_date:date',
             'planned_end_date:date',

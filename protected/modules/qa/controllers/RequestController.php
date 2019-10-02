@@ -138,11 +138,12 @@ class RequestController extends TController
             'result',
             'state_id'
         ))) {
-            if ($old_result == null) {
-                $msg = 'Result Updated : To ' . $model->result;
-            } else {
+            $msg = 'Result Updated : To ' . $model->result;
+            if ($old_result != null) {
+
                 $msg = 'Result Updated : From ' . $old_result . ' to ' . $model->result;
             }
+            \Yii::$app->session->setFlash('success', $msg);
         }
 
         return $this->redirect($model->getUrl());
@@ -186,7 +187,7 @@ class RequestController extends TController
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             $model->project_id = $project->id;
-            if ($test = $model->checkRequest($id)) {
+            if ( $model->checkRequest($id)) {
                 $model->addError('project_id', "Test request on this project already exist.");
             }
         }
@@ -323,7 +324,7 @@ class RequestController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+
         $status = Request::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

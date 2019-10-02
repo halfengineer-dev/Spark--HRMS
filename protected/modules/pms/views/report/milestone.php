@@ -151,7 +151,7 @@ echo Highcharts::widget([
                 }
             ],
             /* 'description:html',*/
-             'planned_start_date:date',
+            // 'planned_start_date:date',
             'planned_end_date:date',
             'actual_start_date:datetime',
             'actual_end_date:datetime',
@@ -163,8 +163,8 @@ echo Highcharts::widget([
                 }
             ],
             // 'currency_type',
-            'amount',
-            // 'created_on:datetime',
+            'amountCurrency',
+            'created_on:datetime',
             // [
             // 'attribute' => 'created_by_id',
             // 'format' => 'raw',
@@ -186,3 +186,4 @@ echo Highcharts::widget([
 
 		</div>
 	</div>
+</div>
