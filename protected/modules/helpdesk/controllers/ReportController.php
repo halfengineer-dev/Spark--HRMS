@@ -12,9 +12,9 @@
 namespace app\modules\helpdesk\controllers;
 
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\modules\helpdesk\models\Ticket;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 
 class ReportController extends TController
 {
@@ -52,7 +52,7 @@ class ReportController extends TController
         $Inprogress = Ticket::monthly(Ticket::STATE_INPROGRESS);
         $fixed = Ticket::monthly(Ticket::STATE_FIXED);
         return $this->render('index', [
-            'data' =>$data,
+            'data' => $data,
             'new' => $new,
             'Inprogress' => $Inprogress,
             'fixed' => $fixed

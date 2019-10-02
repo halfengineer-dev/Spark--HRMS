@@ -976,13 +976,14 @@ class TMigrateDataController extends TConsoleController
         if (! is_dir(UPLOAD_PATH . $dir)) {
             @mkdir(UPLOAD_PATH . $dir, FILE_MODE, true);
         }
-        $filename = UPLOAD_PATH . $dir . '/' . $dir . '_' . $user->id . '_' . StringHelper::basename($user->profile_image);
-        if (file_exists($filename))
-            unlink($filename);
-        @file_put_contents($filename, file_get_contents($user->profile_image));
+        if (isset($data['profile_image'])) {
+            $filename = UPLOAD_PATH . $dir . '/' . $dir . '_' . $user->id . '_' . StringHelper::basename($data['profile_image']);
+            if (file_exists($filename))
+                unlink($filename);
+            @file_put_contents($filename, file_get_contents($data['profile_image']));
 
-        $user->profile_file = StringHelper::basename($filename);
-
+            $user->profile_file = StringHelper::basename($filename);
+        }
         try {
             if (! $user->save()) {
                 VarDumper::dump($user->errors);
@@ -1078,14 +1079,18 @@ class TMigrateDataController extends TConsoleController
             $model->id = $profile['user_id'];
             $model->full_name = preg_replace("/ +/", ' ', $data["full_name"]);
             $model->emp_code = isset($profile['emp_id']) ? $profile['emp_id'] : null;
-
+            
+            $d = 1;
             if (! empty($profile['designation'])) {
-                $d = Designation::find()->where([
+                $designation = Designation::find()->where([
                     'title' => $profile['designation']['title']
-                ]);
-                $model->designation_id = $d ? $d->id : 1;
+                ])->one();
+                
+                if ( $designation ) $d =$designation->id;
             }
-
+            
+            $model->designation_id = $d ;
+            
             $model->job_description = empty($profile['job_description']) ? "Yet to be defined" : $profile['job_description'];
             $model->date_of_birth = $profile['birthday_date'];
             $model->gender_type_id = $profile['gender'];
