@@ -1256,7 +1256,7 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveFeeds($feeds, $user)
     {
-        self::log(__FUNCTION__);
+       // self::log(__FUNCTION__);
 
         $modelType = $user;
 
@@ -1284,7 +1284,7 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveComments($comments, $user)
     {
-        self::log(__FUNCTION__);
+        //self::log(__FUNCTION__);
         $modelType = $user;
 
         foreach ($comments as $comment) {
@@ -1316,7 +1316,7 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveWorkHistory($profileWorkHistories)
     {
-        self::log(__FUNCTION__);
+       // self::log(__FUNCTION__);
         foreach ($profileWorkHistories as $work) {
 
             $model = Package::findOne($work['id']);
@@ -1345,7 +1345,7 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveSalary($salaries)
     {
-        self::log(__FUNCTION__);
+        //self::log(__FUNCTION__);
         foreach ($salaries as $salary) {
 
             $model = Package::findOne($salary['id']);
@@ -1377,7 +1377,7 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveProfileAddresses($address)
     {
-        self::log(__FUNCTION__);
+        //self::log(__FUNCTION__);
         $c = Address::findOne($address['id']);
         if ($c == null) {
             $model = new Address();
@@ -1409,7 +1409,7 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveProfileReferences($profileReferences)
     {
-        self::log(__FUNCTION__);
+        //self::log(__FUNCTION__);
         foreach ($profileReferences as $refrence) {
 
             $model = Reference::findOne($refrence['id']);
@@ -1566,7 +1566,7 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveFiles($files, $user)
     {
-        self::log(__FUNCTION__);
+        //self::log(__FUNCTION__);
         $modelType = $user;
 
         foreach ($files as $file) {

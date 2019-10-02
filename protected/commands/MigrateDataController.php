@@ -48,6 +48,7 @@ use yii\base\Exception;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use app\modules\pms\models\ReleaseSheet;
+use yii\helpers\Console;
 
 /**
  * Import data from another server
@@ -263,7 +264,7 @@ class MigrateDataController extends TMigrateDataController
             $designation = new Designation();
             $designation->loadDefaultValues();
             $designation->setAttributes($detail);
-            //$designation->id = $detail['id'];
+            // $designation->id = $detail['id'];
             $designation->state_id = Designation::STATE_ACTIVE;
             $designation->created_on = $detail['create_time'];
             $designation->created_by_id = 1;
@@ -320,10 +321,9 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/trainings";
         $data_json = @file_get_contents($url);
-        
+
         $data = json_decode($data_json, true);
-        
-     
+
         if ($data == null || empty($data['list'])) {
             return;
         }
@@ -407,6 +407,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $i = 0;
+        Console::startProgress(0, self::MAX_PROJECTS);
         while ($i < self::MAX_PROJECTS) {
             $i ++;
             $url = SERVER_URL . "/api/project/view/id/" . $i;
@@ -550,29 +551,37 @@ class MigrateDataController extends TMigrateDataController
             if (! empty($files_data)) {
                 $this->saveFiles($files_data, $project);
             }
+            Console::updateProgress($i, self::MAX_PROJECTS);
             /* End of Feed data of the project */
         }
+        Console::endProgress();
     }
 
     public function actionUsers()
     {
         self::log(__FUNCTION__);
         $i = 0;
+        Console::startProgress(0, self::MAX_USERS, "Users");
+
         while ($i < self::MAX_USERS) {
             $i ++;
             $this->saveUserId($i, true);
+            Console::updateProgress($i, self::MAX_USERS);
         }
+        Console::endProgress();
     }
 
     public function actionProfiles()
     {
         self::log(__FUNCTION__);
         $query = User::find();
-
-        foreach ($query->each() as $user) {
+        Console::startProgress(0, 100);
+        foreach ($query->each() as $key => $user) {
 
             $this->saveUserId($user->id, true);
+            Console::updateProgress($key, 100);
         }
+        Console::endProgress();
     }
 
     public function actionClients()
