@@ -2133,7 +2133,7 @@ class MigrateDataController extends TMigrateDataController
 
             $release = ReleaseSheet::findOne($detail['id']);
 
-            if ($release != null || date('Y', strtotime($detail['create_time'])) < 2019) {
+            if ($release != null || date('Y', strtotime($detail['date'])) < 2019) {
                 continue;
             }
 

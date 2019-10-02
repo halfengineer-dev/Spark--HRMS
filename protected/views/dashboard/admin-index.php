@@ -4,18 +4,16 @@
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 use app\base\TBaseDashBox;
-use app\components\notice\Notices;
 use app\models\Feed;
+use app\models\UserStatus;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\Task;
-use app\modules\workflow\widgets\Workflow;
 use yii\helpers\Url;
 use yii\jui\Tabs;
-use app\modules\pms\models\ProjectStatus;
-use app\models\UserStatus;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -39,7 +37,7 @@ echo TBaseDashBox::widget([
             ]),
 
             'data' => Project::getMy()->count,
-            'header' => "Project"
+            'header' => "Projects"
         ],
         [
             'url' => Url::toRoute([

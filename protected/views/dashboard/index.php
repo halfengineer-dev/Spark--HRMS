@@ -44,7 +44,7 @@ echo TBaseDashBox::widget([
             ]),
 
             'data' => Project::getMy()->count,
-            'header' => "Project"
+            'header' => "Projects"
         ],
         [
             'url' => Url::toRoute([
