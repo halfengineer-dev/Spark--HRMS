@@ -912,6 +912,10 @@ class TMigrateDataController extends TConsoleController
         }
     }
 
+    public static function remove_extra_spaces($text)
+    {
+        return preg_replace('/\s\s+/', ' ', $text);
+    }
     /**
      *
      * @param
@@ -949,7 +953,7 @@ class TMigrateDataController extends TConsoleController
         $user->loadDefaultValues();
         $user->setAttributes($data);
         $user->id = $data['id'];
-        $user->full_name = preg_replace('/\s+/', '', $data["full_name"]);
+        $user->full_name = self::remove_extra_spaces($data["full_name"]);
         $user->type_id = $data['department_id'];
         $user->created_on = $data['create_time'];
         $user->setPassword("test");
@@ -1077,7 +1081,7 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($profile);
             $model->id = $profile['user_id'];
-            $model->full_name = preg_replace("/\s+/", ' ', $data["full_name"]);
+            $model->full_name = self::remove_extra_spaces( $data["full_name"]);
             $model->emp_code = isset($profile['emp_id']) ? $profile['emp_id'] : null;
             
             $d = 1;
