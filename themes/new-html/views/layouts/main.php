@@ -183,10 +183,14 @@ $this->beginBody()?>
 									<li><a href="<?php echo $user->getUrl('update');?>"> <span
 											class="fa fa-pencil pull-right"></span> Update
 									</a></li>
-									<li><a href="<?php  echo Url::toRoute([
-                                                        '/user/logout'
-                                                    ]);
-                                                    ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out
+									<li><a
+										href="<?php
+
+echo Url::toRoute([
+            '/user/logout'
+        ]);
+        ?>"> <i
+											class="fa fa-sign-out pull-right"></i> Log Out
 									</a></li>
 
 									<li><a href="http://192.168.10.33/pms/task/add/1066?type=1"> <i
@@ -207,7 +211,7 @@ $this->beginBody()?>
 			<!-- header section end-->
 
 			<!-- page head start-->
-			 <?=Breadcrumbs::widget([ // 'homeLink' =>['label' =>''],'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
+			 <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
 			<!--body wrapper start-->
 			<section class="main_wrapper">
 				<div class="wrapper pb0"><?= ShadowWidget::widget ()?>
