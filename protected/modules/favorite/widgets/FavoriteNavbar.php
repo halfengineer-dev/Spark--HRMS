@@ -56,7 +56,7 @@ class FavoriteNavbar extends TBaseWidget
                 });
             }, 3000);";
         
-        $this->getView()->registerJs($js);
+       // $this->getView()->registerJs($js);
         
         echo $this->render('_favorite', [
             'id' => $this->id,
