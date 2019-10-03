@@ -185,7 +185,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id =null,$ticket_id=null,$permission_id=null)
+    public function actionAdd($id =null,$ticket_id=null,$permission_id=null, $type = 2)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -194,7 +194,7 @@ class TaskController extends TController
         $model->start_date = date('Y-m-d H:i:s');
         $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
-        $model->type_id = 2;
+        $model->type_id = $type;
         
         if (is_numeric($id)) {
             $project = Project::findOne($id);

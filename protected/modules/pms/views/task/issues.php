@@ -47,14 +47,14 @@ use yii\widgets\Pjax;
 
             'id',
             'title',
-            /* 'description:html',*/
+            /* 'description:html',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
                 }
-            ],
+            ],*/
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
