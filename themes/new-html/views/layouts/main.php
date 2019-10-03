@@ -2,21 +2,17 @@
 use app\assets\AppAsset;
 use app\components\FlashMessage;
 use app\components\TActiveForm;
+use app\modules\announcement\widgets\Announcements;
+use app\modules\favorite\widgets\FavoriteNavbar;
+use app\modules\favorite\widgets\QuickLinks;
+use app\modules\notification\widgets\NotificationWidget;
 use app\modules\shadow\components\ShadowWidget;
+use app\modules\workflow\widgets\Workflow;
+use app\widgets\TopNavbar;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
-use app\modules\notification\widgets\NotificationWidget;
-use app\modules\favorite\widgets\FavoriteNavbar;
-use app\modules\pms\models\Timer;
-use app\models\User;
-use app\modules\workflow\widgets\Workflow;
-use app\components\notice\Notices;
-use app\widgets\TopNavbar;
-use app\modules\announcement\widgets\Announcements;
-use app\modules\favorite\widgets\QuickLinks;
-
 
 $user = Yii::$app->user->identity;
 
@@ -65,7 +61,8 @@ $this->beginPage()?>
 
 echo $this->theme->getUrl('css/style-responsive.css')?>"
 	rel="stylesheet">
-<link href="<?php
+<link
+	href="<?php
 
 echo $this->theme->getUrl('css/font-awesome.css')?>"
 	rel="stylesheet">
@@ -157,8 +154,8 @@ $this->beginBody()?>
 						<ul class="notification-menu">
 							<li><?php echo FavoriteNavbar::widget(['visible'=>true]);?></li>
 							<li><?php echo NotificationWidget::widget();?></li>
-                            <li><?php echo QuickLinks::widget(['visible'=>true]);?></li>
-						
+							<li><?php echo QuickLinks::widget(['visible'=>true]);?></li>
+
 							<li><a
 								href="<?php
 
@@ -186,17 +183,14 @@ $this->beginBody()?>
 									<li><a href="<?php echo $user->getUrl('update');?>"> <span
 											class="fa fa-pencil pull-right"></span> Update
 									</a></li>
-									<li><a
-										href="<?php
-
-        echo Url::toRoute([
-            '/user/logout'
-        ]);
-        ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out
+									<li><a href="<?php  echo Url::toRoute([
+                                                        '/user/logout'
+                                                    ]);
+                                                    ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out
 									</a></li>
 
-									<li><a href="http://192.168.10.33/task/report-bug/add?id=659">
-											<i class="fa fa-sign-out pull-right"></i> Report a Problem
+									<li><a href="http://192.168.10.33/pms/task/add/1066?type=1"> <i
+											class="fa fa-sign-out pull-right"></i> Report a Problem
 									</a></li>
 
 								</ul></li>
@@ -213,14 +207,10 @@ $this->beginBody()?>
 			<!-- header section end-->
 
 			<!-- page head start-->
-			 <?=Breadcrumbs::widget ( [
-			    // 'homeLink' =>['label' =>''],
-			     'links' => isset ( $this->params ['breadcrumbs'] ) ? $this->params ['breadcrumbs'] : [ ] 
-			     
-			 ] )?>
+			 <?=Breadcrumbs::widget([ // 'homeLink' =>['label' =>''],'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
 			<!--body wrapper start-->
 			<section class="main_wrapper">
-			<div class="wrapper pb0"><?= ShadowWidget::widget ()?>
+				<div class="wrapper pb0"><?= ShadowWidget::widget ()?>
 			<?= Workflow::widget()?>
 			<?= Announcements::widget() ?>			
 			<?= FlashMessage::widget(['type'=>'toster','position'=>'bottom-right'])?> 
@@ -323,8 +313,8 @@ $this->beginBody()?>
 
 
 
-       // update();
-        //setInterval(update, 10000);
+        update();
+        setInterval(update, 10000);
     	$(document).delegate('#stop-btn','click',function(){
     		var id = $('#model-id').val();
     		 $.ajax({
