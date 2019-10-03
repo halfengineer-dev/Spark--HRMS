@@ -29,7 +29,7 @@ use yii\helpers\Html;
 	<?php echo Yii::t('app','Pending Work')?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'team-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -42,7 +42,7 @@ echo TGridView::widget([
                 'header' => '<a>User</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->createdBy;
+                    return $data->createdBy;
                 }
             ],
             [
@@ -50,29 +50,33 @@ echo TGridView::widget([
                 'header' => '<a>Department</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->createdBy->department->title;
+                    return $data->createdBy->department;
                 }
-                ],
-                [
-                    'attribute' => 'task',
-                    'header' => '<a>Task</a>',
-                    'format' => 'raw',
-                    'value' => function ($data) {
+            ],
+            [
+                'attribute' => 'task',
+                'header' => '<a>Task</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
                     return $data->getTasks();
-                    }
-                    ],
+                }
             ]
-         ]);
+        ]
+    ]);
     ?>
 
 	<div class="col-12">
-	<?php 
-	if ( User::hasRole('Manager') && !User::isAdmin() ) {
-	    echo Html::a('Save', ['send'], ['class' => 'btn btn-success']);
-	}
-	?>
+	<?php
+if (User::hasRole('Manager') && ! User::isAdmin()) {
+    echo Html::a('Save', [
+        'send'
+    ], [
+        'class' => 'btn btn-success'
+    ]);
+}
+?>
 	</div>
-<script> 
+			<script> 
 $('#bulk_delete_team-grid').click(function(e) {
 	e.preventDefault();
 	 var keys = $('#team-grid-view').yiiGridView('getSelectedRows');
@@ -100,6 +104,6 @@ $('#bulk_delete_team-grid').click(function(e) {
 });
 
 </script>
-</div>
-</div>
+		</div>
+	</div>
 </div>
