@@ -1120,7 +1120,7 @@ class TMigrateDataController extends TConsoleController
             }
 
             /* Get all feeds */
-            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/Profile/model_id/" . $model->id);
+            $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files?type=profile&model_id=" . $model->id);
             $feeds_data = json_decode($feeds_data_json, true);
 
             if ($feeds_data != null) {
@@ -1133,7 +1133,7 @@ class TMigrateDataController extends TConsoleController
             /* End of Feed data */
 
             /* Get all Comments */
-            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/Profile/model_id/" . $model->id);
+            $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files?type=comments&model_id=" . $model->id);
             $comments_data = json_decode($comments_data_json, true);
             if ($comments_data != null) {
                 $comments_data = $comments_data['list'];
@@ -1143,7 +1143,7 @@ class TMigrateDataController extends TConsoleController
                 $this->saveComments($comments_data, $model);
             }
             /* End of Comments data */
-            $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/Profile/model_id/" . $model->id);
+            $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files?type=Profile&model_id=". $model->id);
             $files_data = json_decode($files_data_json, true);
             if ($files_data != null) {
                 $files_data = $files_data['list'];
