@@ -1,28 +1,34 @@
 <?php
 
-use yii\helpers\Html;
-use yii\grid\GridView;
-
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\qa\models\search\Issue */
 /* @var $dataProvider yii\data\ActiveDataProvider */
-
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Qa'), 'url' => ['/qa']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Issues'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Qa'),
+    'url' => [
+        '/qa'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Issues'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ?>
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-			
-				<div
-					class="issue-index">
+
+			<div class="issue-index">
 
 <?=  \app\components\PageHeader::widget(); ?>
 
 
   </div>
-			
+
 		</div>
 		<div class="panel panel-margin">
 			<div class="panel-body">

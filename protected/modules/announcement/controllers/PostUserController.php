@@ -66,6 +66,7 @@ class PostUserController extends TController
                     ],
                     [
                         'actions' => [
+                            'index',
                             'ajax'
                         ],
                         'allow' => true,
@@ -75,7 +76,6 @@ class PostUserController extends TController
                     ],
                     [
                         'actions' => [
-
                             'view'
                         ],
                         'allow' => true,

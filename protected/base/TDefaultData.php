@@ -38,6 +38,7 @@ class TDefaultData
 
         UserRole::addData([
             [
+                'id' => 1,
                 'title' => 'Directors',
                 'rank_id' => 100000,
                 'modules' => [
@@ -46,6 +47,7 @@ class TDefaultData
             ],
 
             [
+                'id' => 2,
                 'title' => 'GeneralManager',
                 'rank_id' => 10000,
                 'modules' => [
@@ -59,6 +61,7 @@ class TDefaultData
                 ]
             ],
             [
+                'id' => 3,
                 'title' => 'Manager',
                 'rank_id' => 1000,
                 'modules' => [
@@ -71,6 +74,7 @@ class TDefaultData
                 ]
             ],
             [
+                'id' => 4,
                 'title' => 'TeamLead',
                 'rank_id' => 500,
                 'modules' => [
@@ -82,6 +86,7 @@ class TDefaultData
                 ]
             ],
             [
+                'id' => 5,
                 'title' => 'Employee',
                 'rank_id' => 100,
                 'modules' => [
@@ -93,12 +98,65 @@ class TDefaultData
                 ]
             ],
             [
+                'id' => 6,
                 'title' => 'Trainee',
                 'rank_id' => 10
             ],
             [
+                'id' => 7,
                 'title' => 'External',
                 'rank_id' => 1
+            ],
+            [
+                'id' => 8,
+                'title' => 'BDE',
+                'rank_id' => 5000,
+                'modules' => [
+                    'pms',
+                    'favorite',
+                    'qa',
+                    'helpdesk',
+                    'training',
+                    'reports'
+                ]
+            ],
+            [
+                'id' => 9,
+                'title' => 'Project Coordinator',
+                'rank_id' => 9000,
+                'modules' => [
+                    'pms',
+                    'favorite',
+                    'qa',
+                    'helpdesk',
+                    'training'
+                ]
+            ],
+            [
+                'id' => 10,
+                'title' => 'IT Admins',
+                'rank_id' => 3000,
+                'modules' => [
+                    'pms',
+                    'favorite',
+                    'qa',
+                    'helpdesk',
+                    'training'
+                ]
+            ],
+            [
+                'id' => 11,
+                'title' => 'HR Executive',
+                'rank_id' => 2000,
+                'modules' => [
+                    'pms',
+                    'favorite',
+                    'qa',
+                    'helpdesk',
+                    'training',
+                    'attendance',
+                    'reviews'
+                ]
             ]
         ]);
 

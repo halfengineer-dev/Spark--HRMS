@@ -52,7 +52,7 @@ if (! empty($menu))
                 'attribute' => 'platform_id',
                 'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
                 'value' => function ($data) {
-                return (!empty($data->platform))?$data->platform->title :"";
+                    return (! empty($data->platform)) ? $data->platform->title : "";
                 }
             ],
             [
@@ -116,7 +116,7 @@ if (! empty($menu))
 
             [
                 'class' => 'app\components\TActionColumn',
-                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Manager") ? "{view} {update}": "{view}")) ,
+                'template' => User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Manager") ? "{view} {update}" : "{view}")),
                 'header' => '<a>Actions</a>'
             ]
         ]

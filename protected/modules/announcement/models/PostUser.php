@@ -62,7 +62,7 @@ class PostUser extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-
+    
     public static function getStateOptions()
     {
         return [
@@ -118,7 +118,7 @@ class PostUser extends \app\components\TActiveRecord
     {
         if ($this->isNewRecord) {
             if (empty($this->user_id)) {
-                $this->user_id = self::getCurrentUser();
+                $this->user_id = null;
             }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
@@ -149,8 +149,6 @@ class PostUser extends \app\components\TActiveRecord
             [
                 [
                     'announcement_id',
-                    'user_id',
-                    'department_id',
                     'created_by_id'
                 ],
                 'required'
@@ -168,6 +166,8 @@ class PostUser extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'user_id',
+                    'department_id',
                     'created_on'
                 ],
                 'safe'

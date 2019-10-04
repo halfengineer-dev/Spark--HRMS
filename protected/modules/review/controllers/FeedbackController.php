@@ -13,6 +13,8 @@ namespace app\modules\review\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
@@ -20,8 +22,6 @@ use app\modules\review\models\search\Feedback as FeedbackSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * FeedbackController implements the CRUD actions for Feedback model.
@@ -42,7 +42,7 @@ class FeedbackController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
+                            'mass'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -53,14 +53,13 @@ class FeedbackController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone',                
-                            'team-monthly-review',
+                            'clone',
+                            'team-monthly-review'
                         ],
                         'allow' => true,
                         'ranks' => [
                             '>=1000'
                         ]
-                       
                     ],
                     [
                         'actions' => [
@@ -70,24 +69,23 @@ class FeedbackController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'Project Coordinator'
                         ]
-                        
                     ],
                     [
                         'actions' => [
                             'view',
-                            'ajax', 
+                            'ajax'
                         ],
                         'allow' => true,
                         'ranks' => [
                             '>=100'
                         ]
-                        
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -131,19 +129,19 @@ class FeedbackController extends TController
     public function actionMonthlyFeedback()
     {
         $model = new Feedback();
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'goal_id' => Goal::class
         ]);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            
+
             $month = $post['Feedback']['month_year'];
             $goal_ids = $post['Feedback']['goal_id'];
             // TODO : start here
@@ -151,7 +149,7 @@ class FeedbackController extends TController
                 $goal = Goal::find()->where([
                     'id' => $goal_id
                 ])->one();
-                
+
                 $query = Feedback::find()->alias('t')
                     ->where([
                     'goal_id' => $goal->id
@@ -160,11 +158,11 @@ class FeedbackController extends TController
                     'YEAR(`t`.`month_year`)' => date('Y', strtotime($month)),
                     'MONTH(`t`.`month_year`)' => date('m', strtotime($month))
                 ]);
-                
+
                 $model_count = $query->count();
-                
+
                 if (! ($model_count > 0)) {
-                    
+
                     $model = new Feedback();
                     $model->setAttributes($post['Feedback']);
                     $model->goal_id = $goal->id;
@@ -180,7 +178,7 @@ class FeedbackController extends TController
             }
             return $this->redirect('team-monthly-review');
         }
-        
+
         $this->updateMenuItems($model);
         return $this->render('monthly-feedback', array(
             'model' => $model
@@ -213,7 +211,7 @@ class FeedbackController extends TController
         $model = new Feedback();
         $model->loadDefaultValues();
         $model->state_id = Feedback::STATE_COMPLETED;
-        
+
         if (is_numeric($id)) {
             $goal = Goal::findOne($id);
             if ($goal == null) {
@@ -222,7 +220,7 @@ class FeedbackController extends TController
             if ($goal->state_id == Goal::STATE_COMPLETED) {
                 throw new HttpException(403, 'The goal state is completed.');
             }
-            
+
             $model->goal_id = $id;
             $model->month_year = $goal->start_date;
             $model->manager_id = $goal->manager_id;
@@ -230,7 +228,7 @@ class FeedbackController extends TController
             $model->department_id = $goal->user->type_id;
             $model->data = $goal->getUpdateData();
         }
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'goal_id' => Goal::class
@@ -286,11 +284,11 @@ class FeedbackController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Feedback();
         $model->loadDefaultValues();
         $model->state_id = Feedback::STATE_COMPLETED;
-        
+
         // $model->id = $old->id;
         $model->month_year = $old->month_year;
         $model->comment = $old->comment;
@@ -335,7 +333,7 @@ class FeedbackController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -358,7 +356,7 @@ class FeedbackController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Feedback model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -392,10 +390,10 @@ class FeedbackController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Feedback::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -405,7 +403,7 @@ class FeedbackController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -420,7 +418,7 @@ class FeedbackController extends TController
                 break;
             case 'index':
                 {
-                    
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -456,7 +454,7 @@ class FeedbackController extends TController
                 break;
             case 'team-monthly-review':
                 {
-                    
+
                     $this->menu[''] = [
                         'label' => '<span class="glyphicon glyphicon-plus">Create Monthly Feedback</span>',
                         'title' => Yii::t('app', 'Create Monthly Feedback'),
@@ -469,7 +467,7 @@ class FeedbackController extends TController
                 break;
             case 'monthly-feedback':
                 {
-                    
+
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -480,7 +478,7 @@ class FeedbackController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
@@ -489,7 +487,7 @@ class FeedbackController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ],
+                        ]
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
@@ -500,19 +498,19 @@ class FeedbackController extends TController
                                 'clone',
                                 'id' => $model->id
                             ],
-                             'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }

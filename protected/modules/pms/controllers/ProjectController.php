@@ -719,7 +719,7 @@ class ProjectController extends TController
                         'url' => [
                             'add'
                         ],
-                        'visible' => User::hasRole("Project Coordinator")
+                        //'visible' => User::hasRole("Project Coordinator")
                     ];
                     $this->menu['calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',

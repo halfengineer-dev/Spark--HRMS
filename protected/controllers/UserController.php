@@ -592,6 +592,7 @@ class UserController extends TController
         }
         if ($newModel->load(Yii::$app->request->post()) && $newModel->validate()) {
             $model->setPassword($newModel->newPassword);
+            $model->last_password_change = date('Y-m-d h:i:s');
             if ($model->save()) {
                 Yii::$app->getSession()->setFlash('success', 'Password Changed');
                 return $this->redirect([

@@ -386,6 +386,11 @@ class Ticket extends \app\components\TActiveRecord
         ]);
     }
 
+    public function isAllowed()
+    {
+        return true;
+    }
+    
     public static function getHasManyRelations()
     {
         $relations = [];

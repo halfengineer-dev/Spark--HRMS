@@ -21,7 +21,6 @@ use app\modules\pms\models\search\Task as TaskSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Permission;
 use app\components\filters\AccessControl;
@@ -63,9 +62,19 @@ class TaskController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'GeneralManager',
-                            'Manager',
                             'QA'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'add',
+                            'update',
+                            'clone',
+                            
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '1','2','3','9'
                         ]
                     ],
                     [

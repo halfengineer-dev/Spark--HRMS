@@ -417,7 +417,10 @@ class Post extends \app\components\TActiveRecord
     {
         return '/announcement/' . parent::getControllerID();
     }
-
+    public function isAllowed()
+    {
+        return true;
+    }
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -461,19 +464,18 @@ class Post extends \app\components\TActiveRecord
             }
         }
     }
-
+    
     public function isVisible()
     {
-        $aanounc = PostUser::find()->where([
-            'state_id' => PostUser::STATE_ACTIVE,
-            'user_id' => \Yii::$app->user->identity->id
-        ])->all();
-
-        if (! empty($aanounc)) {
-
-            return true;
+        if(!empty($this->postUsers)){
+         foreach ($this->postUsers as $user){
+             if ($user->user_id == null || User::hasRole("Directors")) {
+                 return true;
+             }elseif($user->user_id ==  \Yii::$app->user->id){
+                 return true;
+             }
+            }
         }
-
         return false;
     }
     

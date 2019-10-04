@@ -30,6 +30,7 @@ use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\ProjectStatus;
 use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
+use app\components\WebUser;
 
 class DashboardController extends TController
 {
@@ -78,6 +79,10 @@ class DashboardController extends TController
 
     public function actionIndex()
     {
+        if (!\Yii::$app->user->identity->checkPasswordDuration()){
+            \Yii::$app->session->setFlash('error', 'You must change your password');
+            return $this->redirect(\Yii::$app->user->identity->getUrl('changepassword'));
+        }
         $this->updateMenuItems();
         if (User::isAdmin()) {
             return $this->actionAdmin();

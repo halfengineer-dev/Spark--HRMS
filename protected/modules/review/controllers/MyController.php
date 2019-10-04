@@ -11,17 +11,17 @@
  */
 namespace app\modules\review\controllers;
 
-use Yii;
-use app\modules\review\models\My;
-use app\modules\review\models\search\My as MySearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
-use app\modules\review\models\Goal;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
+use app\modules\review\models\Goal;
+use app\modules\review\models\My;
+use app\modules\review\models\search\My as MySearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * MyController implements the CRUD actions for My model.
@@ -54,12 +54,13 @@ class MyController extends TController
                             'add',
                             'view',
                             'update',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'Project Coordinator'
                         ]
                     ],
                     [
@@ -69,11 +70,12 @@ class MyController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'Project Coordinator'
                         ]
                     ],
                     [
-                        'actions' => [                           
+                        'actions' => [
                             'view'
                         ],
                         'allow' => true,
@@ -124,21 +126,20 @@ class MyController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id)
+    public function actionAdd($id)
     {
         $model = new My();
         $model->loadDefaultValues();
         $model->state_id = My::STATE_ACTIVE;
-        
+
         if (is_numeric($id)) {
             $resume = Goal::findOne($id);
             if ($resume == null) {
                 throw new NotFoundHttpException('The requested offer letter does not exist.');
             }
             $model->goal_id = $id;
-            
         }
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'goal_id' => Goal::class
@@ -167,7 +168,7 @@ class MyController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -192,7 +193,7 @@ class MyController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -215,7 +216,7 @@ class MyController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing My model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -249,10 +250,10 @@ class MyController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = My::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -262,7 +263,7 @@ class MyController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -315,7 +316,7 @@ class MyController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

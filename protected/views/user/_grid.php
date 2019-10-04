@@ -2,7 +2,6 @@
 use app\components\MassAction;
 use app\components\TGridView;
 use app\models\User;
-use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
@@ -14,7 +13,9 @@ use yii\widgets\Pjax;
 
 ?>
 
-<?php if (User::isAdmin()) {
+<?php
+
+if (User::isAdmin()) {
     echo MassAction::widget([
         'url' => Url::toRoute([
             'user/mass'
@@ -81,6 +82,7 @@ use yii\widgets\Pjax;
             ],
             [
                 'attribute' => 'type_id',
+                'header' => '<a>Department</a>',
                 'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
                 'format' => 'raw',
                 'value' => function ($data) {

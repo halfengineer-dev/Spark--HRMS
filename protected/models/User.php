@@ -52,28 +52,28 @@
 namespace app\models;
 
 use app\modules\attendance\models\Event;
+use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
+use app\modules\favorite\models\Item;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\massemailer\helpers\EmailImportHelper;
+use app\modules\pms\models\ClientFeedback;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\Timer;
 use app\modules\qa\models\Request;
+use app\modules\review\models\Feedback;
+use app\modules\wiki\models\Document;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\favorite\models\Item;
-use app\modules\pms\models\ProjectStatus;
-use app\modules\review\models\Feedback;
-use app\modules\attendance\models\LeaveRequest;
-use app\modules\pms\models\ClientFeedback;
-use app\modules\wiki\models\Document;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -389,9 +389,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\massemailer\Module::beforeDelete($this->id);
         \app\modules\emailreader\Module::beforeDelete($this->id);
         \app\modules\employee\Module::beforeDelete($this->id);
-        //TODO:Start HERE
-      //  \app\modules\pms\Module::beforeDelete($this->id);
-       // \app\modules\company\Module::beforeDelete($this->id);
+        // TODO:Start HERE
+        // \app\modules\pms\Module::beforeDelete($this->id);
+        // \app\modules\company\Module::beforeDelete($this->id);
         return true;
     }
 
@@ -758,8 +758,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public static function findByUsername($username)
     {
-        if ( !strstr($username, '@'))
-        {
+        if (! strstr($username, '@')) {
             $username = $username . '@toxsltech.com';
         }
         return static::findOne([
@@ -1479,7 +1478,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($isAccepted === true) {
             return Relieve::findOne([
                 'employee_id' => $this->id,
-                'state_id' => Relieve::STATE_DELETED
+                'state_id' => Relieve::STATE_EXIT
             ]);
         }
         return Relieve::findOne([
@@ -2186,5 +2185,18 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
 
         parent::afterStateChange($old_state_id, $state_id);
+    }
+
+    public function checkPasswordDuration()
+    {
+        if (! empty($this->last_password_change)) {
+            $last = strtotime($this->last_password_change);
+
+            $last += Yii::$app->params['user.passwordchangeExpireDays'] * (3600 * 24 * 1000);
+            if (time() >= $last) {
+                return false;
+            }
+            return true;
+        }
     }
 }

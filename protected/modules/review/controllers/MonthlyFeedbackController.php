@@ -13,6 +13,8 @@ namespace app\modules\review\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\Department;
 use app\models\User;
 use app\modules\review\models\MonthlyFeedback;
@@ -20,8 +22,6 @@ use app\modules\review\models\search\MonthlyFeedback as MonthlyFeedbackSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * MonthlyFeedbackController implements the CRUD actions for MonthlyFeedback model.
@@ -56,17 +56,18 @@ class MonthlyFeedbackController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'groups' =>[
+                        'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'Project Coordinator'
                         ]
                     ],
                     [
                         'actions' => [
-                            
+
                             'view'
                         ],
                         'allow' => true,
@@ -122,7 +123,7 @@ class MonthlyFeedbackController extends TController
         $model = new MonthlyFeedback();
         $model->loadDefaultValues();
         $model->state_id = MonthlyFeedback::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -132,7 +133,7 @@ class MonthlyFeedbackController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'department_id' => Department::class,
             'user_id' => User::class
@@ -161,7 +162,7 @@ class MonthlyFeedbackController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -186,11 +187,11 @@ class MonthlyFeedbackController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new MonthlyFeedback();
         $model->loadDefaultValues();
         $model->state_id = MonthlyFeedback::STATE_ACTIVE;
-        
+
         // $model->id = $old->id;
         $model->skill = $old->skill;
         $model->hardwork = $old->hardwork;
@@ -223,7 +224,7 @@ class MonthlyFeedbackController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -246,7 +247,7 @@ class MonthlyFeedbackController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing MonthlyFeedback model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -280,10 +281,10 @@ class MonthlyFeedbackController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = MonthlyFeedback::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -293,7 +294,7 @@ class MonthlyFeedbackController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -349,7 +350,7 @@ class MonthlyFeedbackController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

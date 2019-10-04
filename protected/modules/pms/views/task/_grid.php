@@ -1,11 +1,9 @@
 <?php
+use app\components\MassAction;
 use app\components\TGridView;
 use app\models\User;
-use app\modules\pms\models\Task;
-use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
-use app\components\MassAction;
 /**
  *
  * @var yii\web\View $this
@@ -35,17 +33,17 @@ if (User::isAdmin()) {
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
-        'rowOptions' => function ($model, $index, $widget, $grid){
-        if(($model->isDelayed()))
-            return [
-                'class'=>'lesshour',
-                'data-url' => $model->getUrl()        
-            ];
+        'rowOptions' => function ($model, $index, $widget, $grid) {
+            if (($model->isDelayed()))
+                return [
+                    'class' => 'lesshour',
+                    'data-url' => $model->getUrl()
+                ];
             else
-            return [
-                'class'=>'normal',
-                'data-url' => $model->getUrl()
-            ];
+                return [
+                    'class' => 'normal',
+                    'data-url' => $model->getUrl()
+                ];
         },
         'columns' => [
             [
@@ -86,13 +84,13 @@ if (User::isAdmin()) {
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
-//             [
-//                 'attribute' => '<a>Assigned By<a>',
-//                 'format' => 'raw',
-//                 'value' => function ($data) {
-//                 return $data->getRelatedDataLink('created_by_id');
-//                 }
-//                 ],
+            // [
+            // 'attribute' => '<a>Assigned By<a>',
+            // 'format' => 'raw',
+            // 'value' => function ($data) {
+            // return $data->getRelatedDataLink('created_by_id');
+            // }
+            // ],
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
@@ -106,7 +104,7 @@ if (User::isAdmin()) {
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',
-                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Manager") ? "{view} {update}": "{view}")) ,
+                'template' => User::isAdmin() ? "{view} {update} {delete}" : ((User::hasRole("Manager") ? "{view} {update}" : "{view}")),
                 'header' => '<a>Actions</a>'
             ]
         ]
