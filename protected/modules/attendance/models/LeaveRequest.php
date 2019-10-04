@@ -489,7 +489,7 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        $to = \Yii::$app->params['leaveRequestEmail'];
+        $to = \Yii::$app->params['hr_email'];
         $from = $this->createdBy->email;
         $view = "@app/modules/attendance/template/leave-request-reply.php";
         switch ($this->state_id) {
@@ -522,7 +522,17 @@ class LeaveRequest extends \app\components\TActiveRecord
         }
 
         if ($to != null && $from != null)
-            $this->sendMail($to, $from, $subject, $view);
+        {
+            $message = \yii::$app->view->renderFile($view, [
+                'model' => $this
+            ]);
+            EmailQueue::add([
+                'from' => $from,
+                'to' => $to,
+                'subject' => $subject,
+                'html' => $message
+            ], true);
+        }
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -728,18 +738,5 @@ class LeaveRequest extends \app\components\TActiveRecord
             }
         }
         return $valid;
-    }
-
-    public function sendMail($to, $from, $subject, $view)
-    {
-        $message = \yii::$app->view->renderFile($view, [
-            'model' => $this
-        ]);
-        EmailQueue::add([
-            'from' => $from,
-            'to' => $to,
-            'subject' => $subject,
-            'html' => $message
-        ], true);
     }
 }
