@@ -1,19 +1,28 @@
 <?php
-
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use app\models\User;
 use yii\widgets\Pjax;
-
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\UserStatus */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', ''), 'url' => ['/']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Status'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', ''),
+    'url' => [
+        '/'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'User Status'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ?>
 <div class="wrapper">
 	<div class=" panel ">
@@ -31,18 +40,22 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_user-status-grid"])?>
 <?php Pjax::begin(['id'=>'user-status-pjax-grid']); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'user-status-grid-view',
+    <?php
+
+echo TGridView::widget([
+        'id' => 'user-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-           [ 
-								'name' => 'check',
-								'class' => 'yii\grid\CheckboxColumn',
-								'visible' => User::isAdmin () 
-						],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
 
             'id',
             'date:date',
@@ -50,11 +63,23 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
             /* 'work_pending:html',*/
             'workTime', 
             /* 'extra_work:html',*/
-            'extraTime', 
+            'extraTime',
             'finalTime',
             [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
+                'attribute' => 'User',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getRelatedDataLink('created_by_id');
+                }
+                ],
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },], */
             'created_on:datetime',
@@ -64,9 +89,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				], */
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 <script> 
 $('#bulk_delete_user-status-grid').click(function(e) {
@@ -98,5 +127,5 @@ $('#bulk_delete_user-status-grid').click(function(e) {
 </script>
 
 		</div>
-		</div>
-		</div>
+	</div>
+</div>

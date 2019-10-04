@@ -9,6 +9,51 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\models;
+
+use app\modules\attendance\models\Event;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
+use app\modules\emailreader\helpers\RuleActionHelper;
+use app\modules\employee\models\Package;
+use app\modules\employee\models\Profile;
+use app\modules\employee\models\Relieve;
+use app\modules\favorite\models\Item;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\massemailer\helpers\EmailImportHelper;
+use app\modules\pms\models\ClientFeedback;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectStatus;
+use app\modules\pms\models\Task;
+use app\modules\pms\models\Team;
+use app\modules\pms\models\Timer;
+use app\modules\qa\models\Request;
+use app\modules\review\models\Feedback;
+use app\modules\wiki\models\Document;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
+use yii\web\NotFoundHttpException;
+use app\modules\review\models\Feedback as ReviewFeedback;
+use app\modules\review\models\Goal as ReviewGoal;
+use app\modules\review\models\My as ReviewMy;
+use app\modules\pms\models\Agreement as PmsAgreement;
+use app\modules\pms\models\Client as PmsClient;
+use app\modules\pms\models\ClientFeedback as PmsClientFeedback;
+use app\modules\pms\models\ClientStatus as PmsClientStatus;
+use app\modules\pms\models\Invoice as PmsInvoice;
+use app\modules\pms\models\Milestone as PmsMilestone;
+use app\modules\pms\models\Platform as PmsPlatform;
+use app\modules\pms\models\Project as PmsProject;
+use app\modules\pms\models\ProjectPlatform as PmsProjectPlatform;
+use app\modules\pms\models\ProjectStatus as PmsProjectStatus;
+use app\modules\pms\models\ProjectType as PmsProjectType;
+use app\modules\pms\models\ReleaseSheet as PmsReleaseSheet;
+use app\modules\pms\models\ReleaseSheetItem as PmsReleaseSheetItem;
+use app\modules\pms\models\Task as PmsTask;
+use app\modules\pms\models\TaskType as PmsTaskType;
+use app\modules\pms\models\Team as PmsTeam;
+use app\modules\pms\models\Timer as PmsTimer;
 
 /**
  * This is the model class for table "tbl_user".
@@ -49,32 +94,6 @@
  * @property Rule[] $rules
  * @property Template[] $templates
  */
-namespace app\models;
-
-use app\modules\attendance\models\Event;
-use app\modules\attendance\models\LeaveRequest;
-use app\modules\attendance\models\Record;
-use app\modules\emailreader\helpers\RuleActionHelper;
-use app\modules\employee\models\Package;
-use app\modules\employee\models\Profile;
-use app\modules\employee\models\Relieve;
-use app\modules\favorite\models\Item;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\massemailer\helpers\EmailImportHelper;
-use app\modules\pms\models\ClientFeedback;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\ProjectStatus;
-use app\modules\pms\models\Task;
-use app\modules\pms\models\Team;
-use app\modules\pms\models\Timer;
-use app\modules\qa\models\Request;
-use app\modules\review\models\Feedback;
-use app\modules\wiki\models\Document;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-use yii\web\NotFoundHttpException;
-
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
 
@@ -176,7 +195,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getActiveUsers()
     {
-        return self::getUsers();
+        return ArrayHelper::Map(User::findActive()->orderBy('full_name ASC')->all(), 'id', 'full_name');
     }
 
     public static function getUsers($role_id = 1)
@@ -330,7 +349,319 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'Task',
             'id'
         ];
+        $relations['AnnouncementPosts'] = [
+            'announcementPosts',
+            'AnnouncementPost',
+            'id',
+            'created_by_id'
+        ];
 
+        $relations['AttendanceAccessCards'] = [
+            'attendanceAccessCards',
+            'AttendanceAccessCard',
+            'id',
+            'user_id'
+        ];
+
+        $relations['AttendanceLeaveRequests'] = [
+            'attendanceLeaveRequests',
+            'AttendanceLeaveRequest',
+            'id',
+            'created_by_id'
+        ];
+
+        $relations['AttendanceRecords'] = [
+            'attendanceRecords',
+            'AttendanceRecord',
+            'id',
+            'user_id'
+        ];
+
+        $relations['BlogPosts'] = [
+            'blogPosts',
+            'BlogPost',
+            'id',
+            'created_by_id'
+        ];
+
+        $relations['EmailreaderEmailAccounts'] = [
+            'emailreaderEmailAccounts',
+            'EmailreaderEmailAccount',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmailreaderEmailAccountRules'] = [
+            'emailreaderEmailAccountRules',
+            'EmailreaderEmailAccountRule',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmailreaderEmailTemplates'] = [
+            'emailreaderEmailTemplates',
+            'EmailreaderEmailTemplate',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmailreaderRules'] = [
+            'emailreaderRules',
+            'EmailreaderRule',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeAddresses'] = [
+            'employeeAddresses',
+            'EmployeeAddress',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeAttributes'] = [
+            'employeeAttributes',
+            'EmployeeAttributes',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeAwards'] = [
+            'employeeAwards',
+            'EmployeeAward',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeAwardTypes'] = [
+            'employeeAwardTypes',
+            'EmployeeAwardType',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeBanks'] = [
+            'employeeBanks',
+            'EmployeeBank',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeDesignations'] = [
+            'employeeDesignations',
+            'EmployeeDesignation',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeDocuments'] = [
+            'employeeDocuments',
+            'EmployeeDocument',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeEducations'] = [
+            'employeeEducations',
+            'EmployeeEducation',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeFamilies'] = [
+            'employeeFamilies',
+            'EmployeeFamily',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeFitnesses'] = [
+            'employeeFitnesses',
+            'EmployeeFitness',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeHealthCards'] = [
+            'employeeHealthCards',
+            'EmployeeHealthCard',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeIdentities'] = [
+            'employeeIdentities',
+            'EmployeeIdentity',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeePackages'] = [
+            'employeePackages',
+            'EmployeePackage',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeProfiles'] = [
+            'employeeProfiles',
+            'EmployeeProfile',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeReferences'] = [
+            'employeeReferences',
+            'EmployeeReference',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeRelieves'] = [
+            'employeeRelieves',
+            'EmployeeRelieve',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeSkills'] = [
+            'employeeSkills',
+            'EmployeeSkill',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeTemplates'] = [
+            'employeeTemplates',
+            'EmployeeTemplate',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeWarnings'] = [
+            'employeeWarnings',
+            'EmployeeWarning',
+            'id',
+            'created_by_id'
+        ];
+        $relations['EmployeeWorkHistories'] = [
+            'employeeWorkHistories',
+            'EmployeeWorkHistory',
+            'id',
+            'created_by_id'
+        ];
+
+        $relations['FavoriteItems'] = [
+            'favoriteItems',
+            'FavoriteItem',
+            'id',
+            'created_by_id'
+        ];
+        $relations['FavoriteQuickLinks'] = [
+            'favoriteQuickLinks',
+            'FavoriteQuickLink',
+            'id',
+            'created_by_id'
+        ];
+
+        $relations['HelpdeskPermissions'] = [
+            'helpdeskPermissions',
+            'HelpdeskPermission',
+            'id',
+            'created_by_id'
+        ];
+        $relations['HelpdeskTickets'] = [
+            'helpdeskTickets',
+            'HelpdeskTicket',
+            'id',
+            'created_by_id'
+        ];
+        $relations['Notices'] = [
+            'notices',
+            'Notice',
+            'id',
+            'created_by_id'
+        ];
+        $relations['Pages'] = [
+            'pages',
+            'Page',
+            'id',
+            'created_by_id'
+        ];
+        $relations['PmsClients'] = [
+            'pmsClients',
+            'PmsClient',
+            'id',
+            'created_by_id'
+        ];
+        $relations['PmsClientStatuses'] = [
+            'pmsClientStatuses',
+            'PmsClientStatus',
+            'id',
+            'created_by_id'
+        ];
+        $relations['PmsInvoices'] = [
+            'pmsInvoices',
+            'PmsInvoice',
+            'id',
+            'created_by_id'
+        ];
+        $relations['PmsMilestones'] = [
+            'pmsMilestones',
+            'PmsMilestone',
+            'id',
+            'created_by_id'
+        ];
+        $relations['PmsPlatforms'] = [
+            'pmsPlatforms',
+            'PmsPlatform',
+            'id',
+            'created_by_id'
+        ];
+        $relations['PmsProjects'] = [
+            'pmsProjects',
+            'PmsProject',
+            'id',
+            'created_by_id'
+        ];
+        $relations['PmsProjectStatuses'] = [
+            'pmsProjectStatuses',
+            'PmsProjectStatus',
+            'id',
+            'created_by_id'
+        ];
+        $relations['PmsTasks'] = [
+            'pmsTasks',
+            'PmsTask',
+            'id',
+            'created_by_id'
+        ];
+        $relations['QaRequests'] = [
+            'qaRequests',
+            'QaRequest',
+            'id',
+            'created_by_id'
+        ];
+        $relations['ReviewFeedbacks'] = [
+            'reviewFeedbacks',
+            'ReviewFeedback',
+            'id',
+            'created_by_id'
+        ];
+        $relations['ReviewGoals'] = [
+            'reviewGoals',
+            'ReviewGoal',
+            'id',
+            'user_id'
+        ];
+        $relations['ReviewMonthlyFeedbacks'] = [
+            'reviewMonthlyFeedbacks',
+            'ReviewMonthlyFeedback',
+            'id',
+            'user_id'
+        ];
+        $relations['Tickets'] = [
+            'tickets',
+            'Ticket',
+            'id',
+            'created_by_id'
+        ];
+        $relations['UserStatuses'] = [
+            'userStatuses',
+            'UserStatus',
+            'id',
+            'created_by_id'
+        ];
+        $relations['WikiDocuments'] = [
+            'wikiDocuments',
+            'WikiDocument',
+            'id',
+            'created_by_id'
+        ];
+        $relations['WorkflowApprovals'] = [
+            'workflowApprovals',
+            'WorkflowApproval',
+            'id',
+            'user_id'
+        ];
         return $relations;
     }
 
@@ -390,8 +721,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\emailreader\Module::beforeDelete($this->id);
         \app\modules\employee\Module::beforeDelete($this->id);
         // TODO:Start HERE
-        // \app\modules\pms\Module::beforeDelete($this->id);
-        // \app\modules\company\Module::beforeDelete($this->id);
+        \app\modules\pms\Module::beforeDelete($this->id);
+        \app\modules\company\Module::beforeDelete($this->id);
         return true;
     }
 
@@ -634,10 +965,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $json['country'] = $this->country;
         $json['zipcode'] = $this->zipcode;
         $json['language'] = $this->language;
-        if (isset($this->profile_file))
-            $json['profile_file'] = \Yii::$app->createAbsoluteUrl('file/files', array(
+        if (! empty($this->profile_file)) {
+            $json['profile_file'] = \Yii::$app->urlManager->createAbsoluteUrl([
+                '/file/files',
                 'file' => $this->profile_file
-            ));
+            ]);
+        } else {
+            $json['profile_file'] = "";
+        }
         $json['tos'] = $this->tos;
         $json['role_id'] = $this->role_id;
         $json['state_id'] = $this->state_id;
@@ -2198,5 +2533,258 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
             return true;
         }
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewFeedbacks()
+    {
+        return $this->hasMany(ReviewFeedback::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewGoals()
+    {
+        return $this->hasMany(ReviewGoal::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewGoals0()
+    {
+        return $this->hasMany(ReviewGoal::className(), [
+            'manager_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewGoals1()
+    {
+        return $this->hasMany(ReviewGoal::className(), [
+            'user_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewMies()
+    {
+        return $this->hasMany(ReviewMy::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsAgreements()
+    {
+        return $this->hasMany(PmsAgreement::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsClients()
+    {
+        return $this->hasMany(PmsClient::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsClientFeedbacks()
+    {
+        return $this->hasMany(PmsClientFeedback::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsClientStatuses()
+    {
+        return $this->hasMany(PmsClientStatus::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsInvoices()
+    {
+        return $this->hasMany(PmsInvoice::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsMilestones()
+    {
+        return $this->hasMany(PmsMilestone::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsPlatforms()
+    {
+        return $this->hasMany(PmsPlatform::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsProjects()
+    {
+        return $this->hasMany(PmsProject::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsProjectPlatforms()
+    {
+        return $this->hasMany(PmsProjectPlatform::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsProjectStatuses()
+    {
+        return $this->hasMany(PmsProjectStatus::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsProjectTypes()
+    {
+        return $this->hasMany(PmsProjectType::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsReleaseSheets()
+    {
+        return $this->hasMany(PmsReleaseSheet::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsReleaseSheetItems()
+    {
+        return $this->hasMany(PmsReleaseSheetItem::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTasks()
+    {
+        return $this->hasMany(PmsTask::className(), [
+            'assign_to_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTasks0()
+    {
+        return $this->hasMany(PmsTask::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTaskTypes()
+    {
+        return $this->hasMany(PmsTaskType::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTeams()
+    {
+        return $this->hasMany(PmsTeam::className(), [
+            'user_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTimers()
+    {
+        return $this->hasMany(PmsTimer::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 }

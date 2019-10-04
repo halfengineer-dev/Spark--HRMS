@@ -36,6 +36,7 @@ use app\modules\inventory\models\Order;
 use app\modules\pms\models\Agreement;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ReleaseSheet;
 use app\modules\poll\models\Post;
 use app\modules\qa\models\Device as QaDevice;
 use app\modules\qa\models\TestCase;
@@ -45,10 +46,9 @@ use app\modules\training\models\Feedback;
 use app\modules\training\models\Session;
 use app\modules\wiki\models\Document;
 use yii\base\Exception;
+use yii\helpers\Console;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
-use app\modules\pms\models\ReleaseSheet;
-use yii\helpers\Console;
 
 /**
  * Import data from another server
@@ -93,7 +93,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionWikis();
         $this->actionExpenses();
         $this->actionAssets();
-        //$this->actionAttendanceEvent();
+        // $this->actionAttendanceEvent();
 
         $this->actionAttendance();
         $this->actionHolidays();
@@ -108,7 +108,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionDepartment()
     {
         self::log(__FUNCTION__);
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/departments");
+        $data_json = file_get_contents(SERVER_URL . "/api/project/departments");
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -145,38 +145,7 @@ class MigrateDataController extends TMigrateDataController
                     VarDumper::dump($department->errors);
                     continue;
                 }
-                /* Get all feeds */
-                $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/Department/model_id/" . $department->id);
-                $feeds_data = json_decode($feeds_data_json, true);
-
-                if ($feeds_data != null) {
-                    $feeds_data = $feeds_data['list'];
-                }
-
-                if (! empty($feeds_data)) {
-                    $this->saveFeeds($feeds_data, $department);
-                }
-                /* End of Feed data */
-
-                /* Get all Comments */
-                $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/Department/model_id/" . $department->id);
-                $comments_data = json_decode($comments_data_json, true);
-                if ($comments_data != null) {
-                    $comments_data = $comments_data['list'];
-                }
-
-                if (! empty($comments_data)) {
-                    $this->saveComments($comments_data, $department);
-                }
-                /* End of Comments data */
-                $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/Department/model_id/" . $department->id);
-                $files_data = json_decode($files_data_json, true);
-                if ($files_data != null) {
-                    $files_data = $files_data['list'];
-                }
-                if (! empty($files_data)) {
-                    $this->saveFiles($files_data, $department);
-                }
+                $this->getFeedCommentFiles($department, 'Department');
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -190,7 +159,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/company";
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -245,7 +214,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/designations";
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -277,7 +246,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($designation, 'Designation');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -290,7 +258,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/trainings";
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
 
         $data = json_decode($data_json, true);
 
@@ -330,9 +298,8 @@ class MigrateDataController extends TMigrateDataController
                     VarDumper::dump($trainingSession->errors);
                     continue;
                 }
-                
+
                 $this->getFeedCommentFiles($trainingSession, 'Training');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -345,12 +312,12 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $i = 0;
-        Console::startProgress(0, self::MAX_PROJECTS,'Projects');
+        Console::startProgress(0, self::MAX_PROJECTS, 'Projects');
         while ($i < self::MAX_PROJECTS) {
             $i ++;
             $url = SERVER_URL . "/api/project/view/id/" . $i;
             self::log(__FUNCTION__ . ":Loading :" . $url . PHP_EOL);
-            $data_json = @file_get_contents($url);
+            $data_json = file_get_contents($url);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['detail'])) {
                 continue;
@@ -459,7 +426,7 @@ class MigrateDataController extends TMigrateDataController
             self::log(__FUNCTION__ . ": clientStatuses saved: " . PHP_EOL);
 
             $this->getFeedCommentFiles($project, 'Project');
-            
+
             Console::updateProgress($i, self::MAX_PROJECTS);
             /* End of Feed data of the project */
         }
@@ -498,7 +465,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/clients";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -538,7 +505,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($client, 'Client');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -552,7 +518,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/skills";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -592,7 +558,7 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($skill, 'Skill');
-                
+
                 if (! empty($detail['userSkills'])) {
                     $this->saveUserSkills($detail['userSkills']);
                 }
@@ -612,7 +578,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/polls";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -656,7 +622,6 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveFiles($detail['files'], $poll);
                 }
                 $this->getFeedCommentFiles($poll, 'Poll');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -670,7 +635,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/reviews";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -743,7 +708,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/test-case";
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -783,7 +748,6 @@ class MigrateDataController extends TMigrateDataController
                     VarDumper::dump($case->errors);
                     continue;
                 }
-                
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
@@ -795,61 +759,65 @@ class MigrateDataController extends TMigrateDataController
     public function actionAttendance()
     {
         self::log(__FUNCTION__);
-        $year = "2019-01-01";
-        $url = SERVER_URL . "/api/project/attendance/year/" . $year;
-        $data_json = @file_get_contents($url);
-        $data = json_decode($data_json, true);
-        if ($data == null || empty($data['list'])) {
-            return;
-        }
-
         Record::truncate();
-        foreach ($data['list'] as $detail) {
-            $attendance = Record::findOne([
-                'id' => $detail['id']
-            ]);
-            if ($attendance != null) {
+        for ($i = 1; $i <= 12; $i ++) {
+            $date = "2019-" . $i . "-01";
+            $yearMonth = date('Y-m-d', strtotime($date));
+            $url = SERVER_URL . "/api/project/attendance/?year=" . $yearMonth;
+            // echo $url;
+            $data_json = file_get_contents($url);
+            $data = json_decode($data_json, true);
+            if ($data == null || empty($data['list'])) {
                 continue;
             }
 
-            $userExist = User::findOne([
-                'id' => $detail['user_id']
-            ]);
-            if ($userExist == null) {
-                continue;
-            }
-            $attendance = new Record();
-            $attendance->loadDefaultValues();
-            $attendance->setAttributes($detail);
-            $attendance->id = $detail['id'];
-            $attendance->created_on = $detail['create_time'];
-            $attendance->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
-            $attendance->total_working_hours = isset($detail['total_working_hours']) ? $detail['total_working_hours'] : "00:00:00";
-            $user = User::findOne($attendance->created_by_id);
-            if ($user == null) {
-                $attendance->created_by_id = 3;
-            }
-
-            try {
-
-                if (! $attendance->save()) {
-                    VarDumper::dump($attendance->errors);
+            foreach ($data['list'] as $detail) {
+                $attendance = Record::findOne([
+                    'id' => $detail['id']
+                ]);
+                if ($attendance != null) {
                     continue;
                 }
 
-                if (! empty($detail['files'])) {
-                    $this->saveFiles($detail['files'], $attendance);
+                $userExist = User::findOne([
+                    'id' => $detail['user_id']
+                ]);
+                if ($userExist == null) {
+                    continue;
                 }
-                if (! empty($detail['comments'])) {
-                    $this->saveComments($detail['comments'], $attendance);
+                $attendance = new Record();
+                $attendance->loadDefaultValues();
+                $attendance->setAttributes($detail);
+                $attendance->id = $detail['id'];
+                $attendance->created_on = $detail['create_time'];
+                $attendance->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+                $attendance->total_working_hours = isset($detail['total_working_hours']) ? $detail['total_working_hours'] : "00:00:00";
+                $user = User::findOne($attendance->created_by_id);
+                if ($user == null) {
+                    $attendance->created_by_id = 3;
                 }
-                if (! empty($detail['feeds'])) {
-                    $this->saveFeeds($detail['feeds'], $attendance);
+
+                try {
+
+                    if (! $attendance->save()) {
+                        VarDumper::dump($attendance->errors);
+                        continue;
+                    }
+
+                    if (! empty($detail['files'])) {
+                        $this->saveFiles($detail['files'], $attendance);
+                    }
+                    if (! empty($detail['comments'])) {
+                        $this->saveComments($detail['comments'], $attendance);
+                    }
+                    if (! empty($detail['feeds'])) {
+                        $this->saveFeeds($detail['feeds'], $attendance);
+                    }
+                } catch (Exception $e) {
+                    self::log(__FUNCTION__ . $e->getMessage());
+                    self::log(__FUNCTION__ . $e->getTraceAsString());
+                    // return false;
                 }
-            } catch (Exception $e) {
-                self::log(__FUNCTION__ . $e->getMessage());
-                self::log(__FUNCTION__ . $e->getTraceAsString());
-                // return false;
             }
         }
     }
@@ -857,59 +825,62 @@ class MigrateDataController extends TMigrateDataController
     public function actionAttendanceEvent()
     {
         self::log(__FUNCTION__);
-        $year = "2019-01-01";
-        $url = SERVER_URL . "/api/project/attendance-event/year/" . $year;
-        $data_json = @file_get_contents($url);
-        $data = json_decode($data_json, true);
-        if ($data == null || empty($data['list'])) {
-            return;
-        }
-        Event::truncate();
-        foreach ($data['list'] as $detail) {
-            $event = Event::findOne([
-                'id' => $detail['id']
-            ]);
-            if ($event != null) {
-                continue;
+        for ($i = 1; $i <= 12; $i ++) {
+            $date = "2019-" . $i . "-01";
+            $yearMonth = date('Y-m-d', strtotime($date));
+            $url = SERVER_URL . "/api/project/attendance-event/?year=" . $yearMonth;
+            $data_json = file_get_contents($url);
+            $data = json_decode($data_json, true);
+            if ($data == null || empty($data['list'])) {
+                return;
             }
-            $userExist = User::findOne($detail['user_id']);
-            if ($userExist == null) {
-                continue;
-            }
-
-            $event = new Event();
-            $event->loadDefaultValues();
-            $event->setAttributes($detail);
-            $event->id = $detail['id'];
-            $event->type_id = $detail['event_type_id'];
-            $event->created_on = $detail['create_time'];
-            $event->machine_event_id = isset($detail['machine_event_id']) ? $detail['machine_event_id'] : 0;
-            $event->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
-            $user = User::findOne($event->created_by_id);
-            if ($user == null) {
-                $event->created_by_id = 3;
-            }
-
-            try {
-
-                if (! $event->save()) {
-                    VarDumper::dump($event->errors);
+            Event::truncate();
+            foreach ($data['list'] as $detail) {
+                $event = Event::findOne([
+                    'id' => $detail['id']
+                ]);
+                if ($event != null) {
+                    continue;
+                }
+                $userExist = User::findOne($detail['user_id']);
+                if ($userExist == null) {
                     continue;
                 }
 
-                if (! empty($detail['files'])) {
-                    $this->saveFiles($detail['files'], $event);
+                $event = new Event();
+                $event->loadDefaultValues();
+                $event->setAttributes($detail);
+                $event->id = $detail['id'];
+                $event->type_id = $detail['event_type_id'];
+                $event->created_on = $detail['create_time'];
+                $event->machine_event_id = isset($detail['machine_event_id']) ? $detail['machine_event_id'] : 0;
+                $event->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+                $user = User::findOne($event->created_by_id);
+                if ($user == null) {
+                    $event->created_by_id = 3;
                 }
-                if (! empty($detail['comments'])) {
-                    $this->saveComments($detail['comments'], $event);
+
+                try {
+
+                    if (! $event->save()) {
+                        VarDumper::dump($event->errors);
+                        continue;
+                    }
+
+                    if (! empty($detail['files'])) {
+                        $this->saveFiles($detail['files'], $event);
+                    }
+                    if (! empty($detail['comments'])) {
+                        $this->saveComments($detail['comments'], $event);
+                    }
+                    if (! empty($detail['feeds'])) {
+                        $this->saveFeeds($detail['feeds'], $event);
+                    }
+                } catch (Exception $e) {
+                    self::log(__FUNCTION__ . $e->getMessage());
+                    self::log(__FUNCTION__ . $e->getTraceAsString());
+                    // return false;
                 }
-                if (! empty($detail['feeds'])) {
-                    $this->saveFeeds($detail['feeds'], $event);
-                }
-            } catch (Exception $e) {
-                self::log(__FUNCTION__ . $e->getMessage());
-                self::log(__FUNCTION__ . $e->getTraceAsString());
-                // return false;
             }
         }
     }
@@ -919,7 +890,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/holidays";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -949,8 +920,6 @@ class MigrateDataController extends TMigrateDataController
                     VarDumper::dump($holiday->errors);
                     continue;
                 }
-
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -964,13 +933,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/leave-requests";
 
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
-        $data_json = curl_exec($ch);
-        curl_close($ch);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1011,7 +974,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($leaveRequest, 'LeaveRequest');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1024,7 +986,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/inventory";
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1057,8 +1019,6 @@ class MigrateDataController extends TMigrateDataController
                     VarDumper::dump($item->errors);
                     continue;
                 }
-
-               
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1072,7 +1032,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/wikis";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
 
@@ -1117,7 +1077,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($document, 'Document');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1131,7 +1090,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/expenses";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
 
@@ -1171,7 +1130,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($expense, 'Expense');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1233,7 +1191,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($device, 'Asset');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1247,7 +1204,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/annoucements";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
 
@@ -1312,7 +1269,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/vendors";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1355,7 +1312,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($vendor, 'Vendor');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1369,7 +1325,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/user-status";
 
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1441,7 +1397,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionWarnings()
     {
         self::log(__FUNCTION__);
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/warnings");
+        $data_json = file_get_contents(SERVER_URL . "/api/project/warnings");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1481,7 +1437,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($warning, 'Warning');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1493,7 +1448,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionAwardType()
     {
         self::log(__FUNCTION__);
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/award-type");
+        $data_json = file_get_contents(SERVER_URL . "/api/project/award-type");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1529,7 +1484,6 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['achievements']) && is_array($detail['achievements'])) {
                     $this->saveAchievements($detail['achievements']);
                 }
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1541,7 +1495,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionUserRelieve()
     {
         self::log(__FUNCTION__);
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/user-exit");
+        $data_json = file_get_contents(SERVER_URL . "/api/project/user-exit");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1598,7 +1552,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionReleaseSheets()
     {
         self::log(__FUNCTION__);
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/release-sheets");
+        $data_json = file_get_contents(SERVER_URL . "/api/project/release-sheets");
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1633,7 +1587,6 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($model, 'ReleaseSheet');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1645,7 +1598,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionProjectAgreements()
     {
         self::log(__FUNCTION__);
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/project-agreements");
+        $data_json = file_get_contents(SERVER_URL . "/api/project/project-agreements");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1695,7 +1648,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionQaDevices()
     {
         self::log(__FUNCTION__);
-        $data_json = @file_get_contents(SERVER_URL . "/api/project/test-devices");
+        $data_json = file_get_contents(SERVER_URL . "/api/project/test-devices");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1739,7 +1692,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/hr-letter";
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1797,7 +1750,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/template";
-        $data_json = @file_get_contents($url);
+        $data_json = file_get_contents($url);
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1823,7 +1776,7 @@ class MigrateDataController extends TMigrateDataController
             if (isset($template->created_on) && $template->created_on == "0000-00-00 00:00:00") {
                 $template->created_on = null;
             }
-            
+
             try {
 
                 if (! $template->save(false)) {

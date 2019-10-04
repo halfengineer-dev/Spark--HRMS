@@ -577,4 +577,16 @@ class Milestone extends \app\components\TActiveRecord
     {
         return $this->amount . "[ " . $this->currency->name . ']';
     }
+    
+    public function isAllowed()
+    {
+        if (Yii::$app->user->identity->hasRank('100000')) {
+            return true;
+        }
+            
+        if (Yii::$app->user->identity->hasRole("Manager")) {
+                return true;
+        }
+                    return parent::isAllowed();
+    }
 }

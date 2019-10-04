@@ -45,10 +45,16 @@ class Feedback extends FeedbackModel
                 [
                     'manager_id',
                     'created_by_id',
-                    'goal_id',
                 ],
                    'string'
             ],
+            [
+                'goal_id',
+                'integer',
+                'when' => function ($model) {
+                return is_numeric($model->goal_id);
+                }
+                ],
             [
                 [
                     'month_year',
@@ -166,12 +172,18 @@ class Feedback extends FeedbackModel
             'like',
             'cb.full_name',
             $this->created_by_id
-        ])
-            ->andFilterWhere([
-            'like',
-            'g.title',
-            $this->goal_id
         ]);
+            if (is_numeric($this->goal_id)) {
+            $query->andFilterWhere([
+                'g.id' => $this->goal_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'g.title',
+                $this->goal_id
+            ]);
+        }
 
         return $dataProvider;
     }

@@ -40,7 +40,7 @@ use yii\helpers\Url;
                 'header' => '<a>User</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->createdBy;
+                return $data->createdBy. $data->getPendingWork();
                 }
             ],
             [

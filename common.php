@@ -1,7 +1,7 @@
 <?php
 date_default_timezone_set('Asia/Kolkata');
 
-define('PROJECT_ID', 'promis_one');
+define('PROJECT_ID', 'promis_one_new');
 define('PROJECT_NAME', 'ProMIS.ONE');
 
 define('ENABLE_ERP', true);

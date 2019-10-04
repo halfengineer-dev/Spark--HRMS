@@ -537,16 +537,13 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function getPendingWork()
     {
-        $query = Record::find()->where([
+        $model = Record::find()->where([
             'user_id' => $this->created_by_id,
             'DATE(`day`)' => date('Y-m-d')
-        ]);
-
-        $model = $query->one();
-
+        ])->one();
         if ($model != null) {
             $label_class = $model->getStateBadge();
-            return "&nbsp;<span class='label label-" . $label_class . "'>" . $model->getState() . "</span>";
+            return "&nbsp;". $label_class . "</span>";
         }
         return null;
     }
