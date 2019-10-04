@@ -25,9 +25,9 @@ class Module extends TModule
             self::addMenu(\Yii::t('app', 'Home'), '//attendance/', 'lock', Module::isAdmin()),
             self::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', Module::isAdmin()),
             self::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Record'), '//attendance/record', 'lock', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Records'), '//attendance/record', 'lock', Module::isAdmin()),
             self::addMenu(\Yii::t('app', 'Machine'), '//attendance/machine', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Leave Request'), '//attendance/leave-request', 'lock', User::isAdmin())
+            self::addMenu(\Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::isAdmin())
         ]);
     }
 

@@ -1,10 +1,8 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
-use yii\helpers\Url;
-use yii\widgets\Pjax;
-use app\models\Department;
 use yii\helpers\Html;
+use yii\helpers\Url;
 /**
  *
  * @var yii\web\View $this
@@ -48,6 +46,7 @@ use yii\helpers\Html;
             [
                 'attribute' => 'department_id',
                 'header' => '<a>Department</a>',
+                'filter' => User::getDepartmentOptions(),
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->createdBy->department;

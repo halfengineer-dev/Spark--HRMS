@@ -5,7 +5,6 @@
  */
 namespace app\modules\api2\controllers;
 
-use app\models\Log;
 use app\modules\api2\components\ApiTxController;
 use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\Event;
@@ -37,7 +36,7 @@ class EventController extends ApiTxController
         return $verbs;
     }
 
-    public function actionEvent($cid, $tid, $gid)
+    public function actionEvent($cid, $tid)
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -50,7 +49,7 @@ class EventController extends ApiTxController
             'card_id' => $cid,
             'state_id' => AccessCard::STATE_ACTIVE
         ])->one();
-        if (empty($card)){
+        if (empty($card)) {
             $response['error'] = 'Not Allowed, AccessCard is not active';
             $response['status'] = '400';
             return $response;
@@ -63,52 +62,48 @@ class EventController extends ApiTxController
         } else {
             $model->type_id = Event::TYPE_OUT;
         }
-        
-        $gate = Machine::find()->where([
-            'id' => $gid,
-            'state_id' => Machine::STATE_ACTIVE
+        $gate = Machine::findActive()->andWhere([
+            'ip_address' => \yii::$app->request->remoteIP
         ])->one();
-        if (empty($gate)){
+
+        if (empty($gate)) {
             $response['error'] = 'Not Allowed, Gate is not active or Invalid.';
             $response['status'] = '400';
             return $response;
         }
-        $model->machine_event_id = $gid;
-        
-        
+        $model->machine_event_id = $gate->id;
+
         if ($card && $card->state_id == AccessCard::STATE_ACTIVE) {
             $model->state_id = Event::STATE_ALLOWED;
             $response['status'] = '200';
             $response['card'] = $card->toArray();
-            
-            $user=$card->user;
-            if(!empty($user))
-            {
-                $response['card']['user']=$user->toArray();
+
+            $user = $card->user;
+            if (! empty($user)) {
+                $response['card']['user'] = $user->toArray();
             }
         } else {
             $model->state_id = Event::STATE_NOT_ALLOWED;
             $response['error'] = 'This operation is not allowed';
             $response['status'] = '400';
         }
-        
+
         $query = Event::find()->where([
             'user_id' => $model->user_id,
-            'type_id'=> $model->type_id,
+            'type_id' => $model->type_id
         ])->andWhere([
             '>=',
             'created_on',
             date("Y-m-d H:i:s", strtotime("-60 seconds"))
         ]);
         $prev = $query->one();
-        if (!empty($prev)){
+        if (! empty($prev)) {
             $response['prev'] = $prev;
-        }else{
+        } else {
             $model->time = date('H:i:s');
             $model->date = date("Y-m-d");
             $model->save();
         }
         return $response;
     }
-   
 }

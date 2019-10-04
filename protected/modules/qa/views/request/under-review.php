@@ -1,10 +1,10 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
+use app\modules\pms\models\Task;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
-use app\modules\pms\models\Task;
 /**
  *
  * @var yii\web\View $this
@@ -22,7 +22,7 @@ use app\modules\pms\models\Task;
         't.state_id' => Task::STATE_UNDERREVIEW,
         't.project_id' => $model->project_id
     ]);
-   
+
     echo TGridView::widget([
         'id' => 'task-grid-view',
         'dataProvider' => $dataProvider,

@@ -9,12 +9,13 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\review\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
 use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\attendance\models\Event;
 use app\modules\review\models\Goal;
@@ -22,8 +23,6 @@ use app\modules\review\models\search\Goal as GoalSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * GoalController implements the CRUD actions for Goal model.
@@ -62,24 +61,23 @@ class GoalController extends TController
                             'clone',
                             'index',
                             'add',
-                            'update',
+                            'update'
                         ],
                         'allow' => true,
                         'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'Project Coordinator'
                         ]
-                        ],
+                    ],
                     [
                         'actions' => [
                             'target',
-                            'team-review',
-                            
-                            ],
+                            'team-review'
+                        ],
                         'allow' => true,
-                        'ranks' =>[
+                        'ranks' => [
                             '>=1000'
-                            
                         ]
                     ],
                     [
@@ -399,7 +397,7 @@ class GoalController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Goal model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -459,15 +457,15 @@ class GoalController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionTeamReview($id = null)
     {
         $model = new Goal();
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-     
+
         $this->updateMenuItems($model);
-        
+
         return $this->render('team-review', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -682,7 +680,7 @@ class GoalController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' =>  User::hasRole("Directors")
+                        'visible' => User::hasRole("Directors")
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
@@ -714,7 +712,7 @@ class GoalController extends TController
                                 'id' => $model->user_id,
                                 'type' => $model->type_id
                             ],
-                            'visible' =>  User::hasDepartment("HR") && $model->state_id == Goal::STATE_COMPLETED
+                            'visible' => User::hasDepartment("HR") && $model->state_id == Goal::STATE_COMPLETED
                         ];
                         $this->menu[] = [
                             'label' => '<span class="glyphicon glyphicon-pencil">Target</span>',
@@ -723,7 +721,7 @@ class GoalController extends TController
                                 'target',
                                 'id' => $model->id
                             ],
-                            'visible' =>  User::hasRole("Manager") && in_array($model->state_id, [
+                            'visible' => User::hasRole("Manager") && in_array($model->state_id, [
                                 Goal::STATE_INACTIVE,
                                 Goal::STATE_DEFINED
                             ])

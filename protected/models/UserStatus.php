@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -29,19 +29,17 @@
  */
 namespace app\models;
 
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
+use app\modules\employee\models\Profile;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
-use app\modules\pms\models\Timer;
-use app\modules\attendance\models\Record;
-use app\modules\attendance\models\LeaveRequest;
 use yii\data\ActiveDataProvider;
-use app\modules\employee\models\Profile;
-
 
 class UserStatus extends \app\components\TActiveRecord
 {
-    
+
     public $totalTime;
 
     public function __toString()
@@ -145,7 +143,7 @@ class UserStatus extends \app\components\TActiveRecord
                     'date',
                     'work_done',
                     'created_by_id',
-                    'work_time',
+                    'work_time'
                 ],
                 'required'
             ],
@@ -170,8 +168,8 @@ class UserStatus extends \app\components\TActiveRecord
                 [
 
                     'state_id',
-                    'type_id',
-                   // 'created_by_id'
+                    'type_id'
+                    // 'created_by_id'
                 ],
                 'integer'
             ],
@@ -280,29 +278,38 @@ class UserStatus extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        
+
         if ($old_state != $this->state_id) {
-            
+
             switch ($this->state_id) {
                 case self::STATE_APPROVED:
-                    if($this->created_by_id == Yii::$app->user->id)
+                    if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                        if (! Yii::$app->user->identity->hasRole('Manager') && !User::isAdmin()){    
-                            return false;
-                        }
-                            if($this->createdBy->role->rank_id > Yii::$app->user->identity->hasRank("100") && Yii::$app->user->identity->hasRank("10000") ){
-                                return false;
-                            }
-                             break;
+                        if (Yii::$app->user->identity->hasRank("9000")) {
+                            return true;
+                        }                       
+                        if (User::hasDepartment("HR")) {
+                            return true;
+                        }             
+                    break;
                 case self::STATE_DRAFT:
                     return false;
+                case self::STATE_REJECTED:
+                    if ($this->created_by_id == Yii::$app->user->id)
+                        return false;
+                        if (Yii::$app->user->identity->hasRank("9000")) {
+                            return true;
+                        }
+                        if (User::hasDepartment("HR") && !($this->created_by_id == Yii::$app->user->id)) {
+                            return true;
+                        }
                 case self::STATE_SUBMITTED:
                     break;
             }
         }
-        
+
         if ($this->isNewRecord) {
             if ($this->work_time >= 28800) {
                 $this->state_id = UserStatus::STATE_APPROVED;
@@ -415,66 +422,64 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function validateExtraWork($attribute)
     {
-        $valid=true;
+        $valid = true;
         $max_time = 30600;
         $work_time = $this->work_time;
-        if($work_time !=null){
+        if ($work_time != null) {
             if (strstr($this->work_time, ':')) {
                 $work_time = $this->getMinutes($this->work_time);
             }
             $query = LeaveRequest::find()->where([
                 'created_by_id' => \Yii::$app->user->id,
-                'state_id'=> LeaveRequest::STATE_APPROVED,
+                'state_id' => LeaveRequest::STATE_APPROVED,
                 'start_date' => date('Y-m-d')
             ])->andWhere([
                 '!=',
                 'is_halfday',
                 '0'
             ]);
-            
+
             $on_leave = $query->one();
             if (! empty($on_leave))
                 $max_time = 19800;
-                if ($work_time >= $max_time) {
-                    if ($this->extra_work != null) {
-                        $this->addError('extra_work', 'You have already completed your working hours. So, you cannot add extra work.');
-                        $valid=false;
-                    }
+            if ($work_time >= $max_time) {
+                if ($this->extra_work != null) {
+                    $this->addError('extra_work', 'You have already completed your working hours. So, you cannot add extra work.');
+                    $valid = false;
+                }
+            } else {
+
+                if ($this->final_time == 0) {
+                    $this->addError('final_time', 'Working hours ( Work Time + Extra Time ) should not be 0:00');
+                    $valid = false;
+                }
+
+                if ($this->final_time > $max_time) {
+                    $this->addError('final_time', $this->getAttributeLabel('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
+                    $valid = false;
                 } else {
-                    
-                    if ($this->final_time == 0) {
-                        $this->addError('final_time', 'Working hours ( Work Time + Extra Time ) should not be 0:00');
-                        $valid=false;
+
+                    if (($this->extra_time != null && $this->extra_time != 0) && ($this->extra_work == null || empty($this->extra_work))) {
+                        $this->addError('extra_work', 'Please mention extra work done for extra time');
+                        $valid = false;
                     }
-                    
-                    if ($this->final_time > $max_time) {
-                        $this->addError('final_time', $this->getAttributeLabel('Working hours ( Work Time + Extra Time ) should not be greater than ' . gmdate("H:i", $max_time)));
-                        $valid=false;
-                    } else {
-                        
-                        if (($this->extra_time != null && $this->extra_time != 0) && ($this->extra_work == null ||  empty($this->extra_work)) ) {
-                            $this->addError('extra_work', 'Please mention extra work done for extra time');
-                            $valid=false;
-                        }
-                        if (($this->extra_time == null || $this->extra_time == 0) && ($this->extra_work != null || empty($this->extra_work ))) {
-                            $this->addError('extra_time', 'Extra time cannot be 0:00 for extra work done');
-                            $valid=false;
-                        }
-                        
+                    if (($this->extra_time == null || $this->extra_time == 0) && ($this->extra_work != null || empty($this->extra_work))) {
+                        $this->addError('extra_time', 'Extra time cannot be 0:00 for extra work done');
+                        $valid = false;
                     }
                 }
+            }
         }
-        
 
         return $valid;
     }
-    
+
     public function getTasks()
     {
         $tasks = [];
         $html = '';
         $ids = [];
-        $projects= Project::find()->where([
+        $projects = Project::find()->where([
             'in',
             'state_id',
             [
@@ -482,26 +487,28 @@ class UserStatus extends \app\components\TActiveRecord
                 Project::STATE_MAINTANCE
             ]
         ]);
-        if(!empty($projects)){
+        if (! empty($projects)) {
             foreach ($projects->each() as $project) {
                 $ids[] = $project->id;
             }
         }
         $task = Task::find()->where([
             'assign_to_id' => $this->created_by_id
-        ])->andWhere([
+        ])
+            ->andWhere([
             'in',
             'project_id',
             $ids
-        ])->andWhere([
+        ])
+            ->andWhere([
             'in',
             'state_id',
             [
                 Task::STATE_ASSIGNED,
                 Task::STATE_INPROGRESS
             ]
-            
-        ])->orderBy('priority_id DESC');  
+        ])
+            ->orderBy('priority_id DESC');
         $data = $task->all();
         if ($data) {
             $html .= '<h4> Tasks </h4>';
@@ -511,9 +518,9 @@ class UserStatus extends \app\components\TActiveRecord
                 $badge = $task->getTimerStatus();
                 if ($task->hasAttribute('project_id')) {
                     if ($end_date <= time()) {
-                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title. ' ' . $badge . '</li>';
+                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
                     } else {
-                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title. ' ' . $badge . '</li>';
+                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
                     }
                 } else {
                     if ($end_date <= time()) {
@@ -524,19 +531,19 @@ class UserStatus extends \app\components\TActiveRecord
                 }
             }
             $html .= '</ul>';
-        }  
+        }
         return $html;
     }
-    
+
     public function getPendingWork()
     {
-        $query  = Record::find()->where([
+        $query = Record::find()->where([
             'user_id' => $this->created_by_id,
             'DATE(`day`)' => date('Y-m-d')
         ]);
-        
+
         $model = $query->one();
-        
+
         if ($model != null) {
             $label_class = $model->getStateBadge();
             return "&nbsp;<span class='label label-" . $label_class . "'>" . $model->getState() . "</span>";
@@ -551,7 +558,7 @@ class UserStatus extends \app\components\TActiveRecord
         $from = Yii::$app->user->identity->email;
         $view = 'todo';
         $subject = '[To Do List] [' . $dept_name . ' Team] :' . " [ " . $date . " ]";
-        
+
         if ($dept_name == 'HR') {
             $to_mails = [
                 Yii::$app->user->identity->email
@@ -562,13 +569,13 @@ class UserStatus extends \app\components\TActiveRecord
                 'pc@toxsltech.com'
             ];
         }
-        
+
         foreach ($to_mails as $to) {
             $response = UserStatus::sendMail($to, $from, $subject, $view, $models);
         }
         return $response;
     }
-    
+
     public static function sendMail($to, $from, $subject, $view, $data = null)
     {
         EmailQueue::add([
@@ -581,46 +588,46 @@ class UserStatus extends \app\components\TActiveRecord
             ]
         ], true);
     }
-    
+
     public static function getMy()
     {
         $dataProvider = null;
         $query = self::find();
 
+        $query->andWhere([
+            '!=',
+            'state_id',
+            self::STATE_APPROVED
+        ])
+            ->andWhere([
+            '>=',
+            'date',
+            date('Y-m-d', strtotime('-7 days'))
+        ])
+            ->orderBy('date DESC');
+
+        if (! User::isAdmin()) {
             $query->andWhere([
-                '!=',
-                'state_id',
-                self::STATE_APPROVED
-            ])->andWhere([
-                '>=',
-                'date',
-                date('Y-m-d', strtotime('-7 days'))
-            ])->orderBy('date DESC');
-            
-            if(!User::isAdmin()){
-                $query->andWhere([
-                    'created_by_id'=>\Yii::$app->user->id,
-                ]);
-            }
-            
-            $mylist = $query;
-          
-            if (isset($mylist)) {
-                $dataProvider = new ActiveDataProvider( [
-                    'query' => $query,
-                ] );
-            }
-            return $dataProvider;
+                'created_by_id' => \Yii::$app->user->id
+            ]);
+        }
+
+        $mylist = $query;
+
+        if (isset($mylist)) {
+            $dataProvider = new ActiveDataProvider([
+                'query' => $query
+            ]);
+        }
+        return $dataProvider;
     }
-    
 
     public static function getDailyWorkTime($date)
     {
-        if($date == null){
+        if ($date == null) {
             $date = date('Y-m-d');
         }
-        $results = self::find()->select('SUM(final_time) as totalTime')
-        ->where([
+        $results = self::find()->select('SUM(final_time) as totalTime')->where([
             'date' => $date
         ]);
 
@@ -630,26 +637,27 @@ class UserStatus extends \app\components\TActiveRecord
                     return round($data->totalTime / 3600);
                 }
             }
-        return 0;      
+        return 0;
     }
-    
+
     public static function getWeeklyWorkTime($start_date, $end_date)
     {
-        if($start_date == null || $end_date == null){
+        if ($start_date == null || $end_date == null) {
             $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
         $results = self::find()->select('SUM(final_time) as totalTime')
-        ->where([
+            ->where([
             '>=',
             'DATE(`date`)',
             $start_date
-        ])->andWhere([
+        ])
+            ->andWhere([
             '<=',
             'DATE(`date`)',
             $end_date
         ]);
-        
+
         if (! empty($results))
             foreach ($results->each() as $data) {
                 if (isset($data->totalTime)) {
@@ -658,14 +666,13 @@ class UserStatus extends \app\components\TActiveRecord
             }
         return 0;
     }
-    
+
     public static function getMonthlyWorkTime($month)
     {
-        if($month == null){
+        if ($month == null) {
             $month = date('Y-m');
         }
-        $results = self::find()->select('SUM(final_time) as totalTime')
-        ->where([
+        $results = self::find()->select('SUM(final_time) as totalTime')->where([
             'date' => $month
         ]);
         if (! empty($results))
@@ -676,20 +683,18 @@ class UserStatus extends \app\components\TActiveRecord
             }
         return 0;
     }
-    
-    
+
     public static function getYearlyWorkTime($year)
     {
-        if($year == null){
+        if ($year == null) {
             $year = date('Y');
         }
-        $results = self::find()->select('SUM(final_time) as totalTime')
-        ->where([
+        $results = self::find()->select('SUM(final_time) as totalTime')->where([
             'like',
             'date',
             $year
         ]);
-        
+
         if (! empty($results))
             foreach ($results->each() as $data) {
                 if (isset($data->totalTime)) {
@@ -698,54 +703,65 @@ class UserStatus extends \app\components\TActiveRecord
             }
         return 0;
     }
-    
-    
+
     public static function getNotSent($date)
     {
         $ids = [];
-        $user_ids =[];
-        $profiles = Profile::find()->alias('p')->select('p.resume_id')->andWhere([
+        $user_ids = [];
+        $profiles = Profile::find()->alias('p')
+            ->select('p.resume_id')
+            ->andWhere([
             '<=',
-            'p.joining_date', 
+            'p.joining_date',
             $date
-        ])->andWhere([
+        ])
+            ->andWhere([
             '>=',
             'p.exit_date',
             $date
-        ])->orWhere([
+        ])
+            ->orWhere([
             'p.exit_date' => null
-        ])->andWhere([
+        ])
+            ->andWhere([
             'p.state_id' => Profile::STATE_ACTIVE
-        ]); 
+        ]);
         if ($profiles != null) {
-            foreach ( $profiles->each() as $profile ) {
-                $user_ids [] = $profile->resume_id;
+            foreach ($profiles->each() as $profile) {
+                $user_ids[] = $profile->resume_id;
             }
         }
-        $models = self::find()->alias('s')->joinWith('createdBy as cb')->where([
+        $models = self::find()->alias('s')
+            ->joinWith('createdBy as cb')
+            ->where([
             's.date' => $date
-        ])->andWhere([
+        ])
+            ->andWhere([
             'in',
             's.created_by_id',
             $user_ids
         ]);
-            
+
         foreach ($models->each() as $model) {
             $ids[] = $model->created_by_id;
         }
         $ids = array_diff($user_ids, $ids);
-        $user = User::find()->alias('u')->joinWith('role as r')->andWhere([
+        $user = User::find()->alias('u')
+            ->joinWith('role as r')
+            ->andWhere([
             'in',
-            'u.id', 
+            'u.id',
             $ids
-        ])->andWhere([
+        ])
+            ->andWhere([
             '!=',
-            'r.rank_id', 
+            'r.rank_id',
             '100000'
-        ])->andWhere([
-            'u.state_id' =>User::STATE_ACTIVE
+        ])
+            ->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
         ]);
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $user,
             'sort' => [
@@ -756,21 +772,22 @@ class UserStatus extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        
-        if ( $insert || $old_state != $this->state_id) {
+
+        if ($insert || $old_state != $this->state_id) {
             $this->sendStateMail();
         }
-        
+
         return parent::afterSave($insert, $changedAttributes);
     }
+
     public function sendStateMail()
     {
         $view = "user-state";
-        $state =  $this->getState();
+        $state = $this->getState();
         $subject = "[User Status] Your Daily Status : $state";
         EmailQueue::add([
             'to' => $this->createdBy->email,

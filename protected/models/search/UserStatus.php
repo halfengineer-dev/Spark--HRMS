@@ -15,18 +15,49 @@ use yii\data\ActiveDataProvider;
  */
 class UserStatus extends UserStatusModel
 {
+
     /**
+     *
      * @inheritdoc
      */
+    public $department_id;
+
     public function rules()
     {
         return [
-            [['id', 'work_time', 'extra_time', 'final_time', 'state_id', 'type_id', 'created_by_id'], 'integer'],
-            [['date', 'work_done', 'work_pending', 'extra_work', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'work_time',
+                    'extra_time',
+                    'final_time',
+                    'state_id',
+                    'type_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_by_id',
+                ],
+                'string'
+            ],            
+            [
+                [
+                    'date',
+                    'work_done',
+                    'work_pending',
+                    'extra_work',
+                    'created_on',
+                    'department_id'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +65,12 @@ class UserStatus extends UserStatusModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -47,27 +81,28 @@ class UserStatus extends UserStatusModel
     public function search($params)
     {
         $query = UserStatusModel::find()->alias("t")->joinWith('createdBy as u');
-        if( Yii::$app->controller->action->id == 'rejected'){
-            $query =  $query->andWhere(['t.state_id' => UserStatusModel::STATE_REJECTED]);
+        if (Yii::$app->controller->action->id == 'rejected') {
+            $query = $query->andWhere([
+                't.state_id' => UserStatusModel::STATE_REJECTED
+            ]);
         }
-     
-        if (! User::isAdmin() && ! User::hasRole("Manager")) {
+
+        if (! User::isAdmin()) {
             $query->andWhere([
                 't.created_by_id' => \Yii::$app->user->id
             ]);
-    
         }
-     
-		   $dataProvider = new ActiveDataProvider([
+
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
@@ -76,22 +111,43 @@ class UserStatus extends UserStatusModel
             't.extra_time' => $this->extra_time,
             't.final_time' => $this->final_time,
             't.state_id' => $this->state_id,
-            't.type_id' => $this->type_id,
-          //  't.created_by_id' => $this->created_by_id
-        ]);
-        
-        $query->andFilterWhere([
-              'like',
-            'u.full_name',
-            $this->created_by_id
-           
+            't.type_id' => $this->type_id
         ]);
 
-        $query->andFilterWhere(['like', 't.id', $this->id])
-            ->andFilterWhere(['like', 't.date', $this->date])
-            ->andFilterWhere(['like', 't.work_done', $this->work_done])
-            ->andFilterWhere(['like', 't.work_pending', $this->work_pending])
-            ->andFilterWhere(['like', 't.extra_work', $this->extra_work]);
+        $query->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->created_by_id
+        ]);
+
+        $query->andFilterWhere([
+            'like',
+            't.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            't.date',
+            $this->date
+        ])
+            ->andFilterWhere([
+            'like',
+            't.work_done',
+            $this->work_done
+        ])
+            ->andFilterWhere([
+            'like',
+            't.work_pending',
+            $this->work_pending
+        ])
+            ->andFilterWhere([
+            'like',
+            't.extra_work',
+            $this->extra_work
+        ]);
+        $query->andFilterWhere([
+            'u.type_id' => $this->department_id
+        ]);
 
         return $dataProvider;
     }

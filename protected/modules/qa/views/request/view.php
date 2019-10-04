@@ -1,14 +1,13 @@
 <?php
-use app\modules\workflow\widgets\UserAction;
+use app\base\BasePageHeader;
 use app\modules\comment\widgets\CommentsWidget;
-use app\modules\qa\widgets\TimerWidget;
 use app\modules\qa\models\Request;
+use app\modules\qa\widgets\TimerWidget;
+use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap\Progress;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\helpers\HtmlPurifier;
-use yii\jui\ProgressBar;
-use app\base\BasePageHeader;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
 
@@ -49,7 +48,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="col-sm-6">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'request-detail-view',
         'model' => $model,
         'options' => [
@@ -57,12 +56,12 @@ echo \app\components\TDetailView::widget([
         ],
         'attributes' => [
             'id',
-            'title',
+           // 'title',
             /*'description:html',*/
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id')
+                'value' => $model->getRelatedDataLink('project_id',true)
             ],
             [
                 'attribute' => 'type_id',
@@ -105,29 +104,31 @@ echo \app\components\TDetailView::widget([
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('assign_to_id')
-            ],
-          /*   [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ], */
+            ]
+            /*
+         * [
+         * 'attribute' => 'state_id',
+         * 'format' => 'raw',
+         * 'value' => $model->getStateBadge()
+         * ],
+         */
         ]
     ])?>
 
 					<label>Progress (<?php echo $model->progress_id; ?>)</label>
                 	 <?php
-                	 echo Progress::widget([
-                	     'percent' => $model->progress_id,
-                	     'barOptions' => [
-                	         'class' => $model->getProgressContext()
-                	     ]
-                	 ]);
+                echo Progress::widget([
+                    'percent' => $model->progress_id,
+                    'barOptions' => [
+                        'class' => $model->getProgressContext()
+                    ]
+                ]);
                 ?>
     			
 </div>
 
-    
-    <ul class="pull-right btn-group list-inline">
+
+			<ul class="pull-right btn-group list-inline">
 				<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_FAIL]),['class'=>'btn btn-warning'])?>
 					</li>
 				<li><?php echo Html::a('Pass',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_PASS]),['class'=>'btn btn-warning'])?>
@@ -135,12 +136,12 @@ echo \app\components\TDetailView::widget([
 			</ul>
 
  <?php
- if (Yii::$app->user->id == $model->assign_to_id) {
-echo TimerWidget::widget([
-    'model' => $model,
-    'model_id' => $model->id
-]);
- }
+if (Yii::$app->user->id == $model->assign_to_id) {
+    echo TimerWidget::widget([
+        'model' => $model,
+        'model_id' => $model->id
+    ]);
+}
 ?>
 
 		<?php
@@ -163,12 +164,15 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelUrl('Bugs [' . $model->project->getIssues()->count() . ']',Url::toRoute(['/pms/task/issue','id' => $model->project_id]));
-$this->context->addPanelPage('UnderReview Tasks [' . $model->project->getUnderReview()->count() . ']', $model, 'under-review');
-$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */
-);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanelUrl('Bugs [' . $model->project->getIssues()
+    ->count() . ']', Url::toRoute([
+    '/pms/task/issue',
+    'id' => $model->project_id
+]));
+$this->context->addPanelPage('UnderReview Tasks [' . $model->project->getUnderReview()
+    ->count() . ']', $model, 'under-review');
+$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
 				</div>

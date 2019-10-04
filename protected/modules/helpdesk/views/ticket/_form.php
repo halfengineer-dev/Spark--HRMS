@@ -76,7 +76,7 @@ $form = TActiveForm::begin([
 	 		
 
 
-		 <?php /* echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+		 <?php  echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
     'options' => [
         'placeholder' => 'Enter estimated time...'
     ],
@@ -86,7 +86,7 @@ $form = TActiveForm::begin([
         'showMeridian' => false,
         'defaultTime' => '00:30'
     ]
-]); */
+]); 
 		 ?>
 	 		
 

@@ -32,34 +32,37 @@ namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
 use app\modules\gitlab\models\Commit;
+use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 class ProjectStatus extends \app\components\TActiveRecord
 {
-    
+
     public $totalTime;
+
     public $avg_rate;
 
     public function __toString()
     {
         return "Project Status:" . $this->createdBy;
     }
+
     public function isAllowed()
     {
-        if ( Yii::$app->user->identity->hasRank(10000))
+        if (Yii::$app->user->identity->hasRank(10000))
             return true;
-            
-            if (User::hasDepartment("HR") && \Yii::$app->user->identity->hasRank('100'))
-                return true;
-            
-                if ($this->project->manager_id == Yii::$app->user->identity->id)
-                    return true;
-            
-                return parent::isAllowed();
+
+        if (User::hasDepartment("HR") && \Yii::$app->user->identity->hasRank('100'))
+            return true;
+
+        if ($this->project->manager_id == Yii::$app->user->identity->id)
+            return true;
+
+        return parent::isAllowed();
     }
+
     const STATE_DRAFT = 0;
 
     const STATE_SUBMITTED = 1;
@@ -189,9 +192,9 @@ class ProjectStatus extends \app\components\TActiveRecord
                 [
                     // 'work_time',
                     'state_id',
-                    'type_id',
-                   // 'project_id',
-                   // 'created_by_id'
+                    'type_id'
+                    // 'project_id',
+                    // 'created_by_id'
                 ],
                 'integer'
             ],
@@ -354,23 +357,34 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        
+
         if ($old_state != $this->state_id) {
-            
+
             switch ($this->state_id) {
                 case self::STATE_APPROVED:
-                    if($this->created_by_id == Yii::$app->user->id)
+                    if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                        if (! Yii::$app->user->identity->hasRole('Manager'))
-                            return false;
-                            if($this->createdBy->role->rank_id > Yii::$app->user->identity->hasRank("100")){
-                                return false;
-                            }
-                            break;
+                    if (Yii::$app->user->identity->hasRank("9000")) {
+                        return true;
+                    }
+                   
+                    if (User::hasDepartment("HR")) {
+                        return true;
+                    }
+                    break;
                 case self::STATE_DRAFT:
                     return false;
+                case self::STATE_REJECTED:
+                    if ($this->created_by_id == Yii::$app->user->id)
+                        return false;
+                        if (Yii::$app->user->identity->hasRank("9000")) {
+                            return true;
+                        }                    
+                        if (User::hasDepartment("HR") && !($this->created_by_id == Yii::$app->user->id)) {
+                            return true;
+                        }
                 case self::STATE_SUBMITTED:
                     break;
             }
@@ -397,12 +411,12 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($tasks != null) {
 
             foreach ($tasks->each() as $task) {
-                
+
                 $commits = Commit::find()->where([
                     'task_id' => $task->id,
-                    'DATE(created_on)'=> $date
+                    'DATE(created_on)' => $date
                 ])->all();
-                
+
                 $timers = Timer::find()->where([
                     'created_by_id' => Yii::$app->user->id
                 ]);
@@ -417,12 +431,12 @@ class ProjectStatus extends \app\components\TActiveRecord
 
                 if ($timers->count() > 0) {
                     $this->work_done .= $task->getRelatedDataLink('title') . ' [' . $task->created_on . ' ] [' . $task->getPriority($task->priority_id) . ' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
-                    if(!empty($commits)){
-                        foreach ($commits as $commit){
-                            $this->work_done .= "<br/>" ."Commits :-" . "<br/>" . $commit->url . "<br/><br/>";
+                    if (! empty($commits)) {
+                        foreach ($commits as $commit) {
+                            $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->url . "<br/><br/>";
                         }
-                    }else{
-                        $this->work_done .=  "<br/>" . "No commit found." . "<br/>";
+                    } else {
+                        $this->work_done .= "<br/>" . "No commit found." . "<br/>";
                     }
                     foreach ($timers->each() as $timer) {
 
@@ -577,38 +591,38 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         $valid = true;
         $timecheck = '08:30';
-        $time1 = strtotime($timecheck)-strtotime("TODAY");
+        $time1 = strtotime($timecheck) - strtotime("TODAY");
 
         $time2 = $this->work_time;
-        
+
         if (strtotime($time2) == strtotime("00:00:00")) {
             $this->addError('work_time', 'Work Time Should Not Be 00:00');
-         //   Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
+            // Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
             $valid = false;
         }
 
-      //  $worktime = strtotime($time2)-strtotime("TODAY");
-    
-       // $timer_worktime = strtotime($this->getTimerTime())-strtotime("TODAY");
-        
-//         if ($timer_worktime != $worktime) {
-         
-//             if ($worktime < $time1) {
-//                 $this->addError($attribute, 'Working hours should not be greater then 8:30');
-//                 $valid = false;
-//             } else {
-             
-//                 if ($this->confirm != self::STATUS_CONFIRM) {
-                   
-//                     $this->confirm = self::STATUS_CONFIRM;
-//                    $this->addError($attribute, 'Working hours not same as timer time. Click Confirm to proceed.');
-//                     Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
-//                     return false;  
-//                 }
+        // $worktime = strtotime($time2)-strtotime("TODAY");
 
-//                 $this->state_id = self::STATE_SUBMITTED;
-//             }
-//         }
+        // $timer_worktime = strtotime($this->getTimerTime())-strtotime("TODAY");
+
+        // if ($timer_worktime != $worktime) {
+
+        // if ($worktime < $time1) {
+        // $this->addError($attribute, 'Working hours should not be greater then 8:30');
+        // $valid = false;
+        // } else {
+
+        // if ($this->confirm != self::STATUS_CONFIRM) {
+
+        // $this->confirm = self::STATUS_CONFIRM;
+        // $this->addError($attribute, 'Working hours not same as timer time. Click Confirm to proceed.');
+        // Yii::$app->session->setFlash('worktime_error', 'Manual editing of work time needs approval from manager.');
+        // return false;
+        // }
+
+        // $this->state_id = self::STATE_SUBMITTED;
+        // }
+        // }
         return $valid;
     }
 
@@ -627,7 +641,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             'state_id' => SORT_DESC
         ]);
         $tasks = $query;
-     
+
         if ($tasks != null) {
 
             foreach ($tasks->each() as $task) {
@@ -643,7 +657,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                     'DATE(`created_on`)',
                     date('Y-m-d')
                 ]);
-                
+
                 if ($timers != null) {
 
                     foreach ($timers->each() as $timer) {
@@ -653,23 +667,21 @@ class ProjectStatus extends \app\components\TActiveRecord
                     }
                 }
             }
-            
+
             $work_time = gmdate("H:i", $work_time);
-        
         }
         return $work_time;
     }
-    
+
     public static function getDailyTime($date)
     {
-        if($date == null){
+        if ($date == null) {
             $date = date('Y-m-d');
         }
-        $results = self::find()->select('SUM(work_time) as totalTime')
-        ->where([
+        $results = self::find()->select('SUM(work_time) as totalTime')->where([
             'date' => $date
         ]);
-        
+
         if (! empty($results))
             foreach ($results->each() as $data) {
                 if (isset($data->totalTime)) {
@@ -677,27 +689,27 @@ class ProjectStatus extends \app\components\TActiveRecord
                 }
             }
         return 0;
-        
     }
-    
+
     public static function getWeeklyTime($start_date, $end_date)
     {
-        if($start_date == null || $end_date == null){
+        if ($start_date == null || $end_date == null) {
             $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date =  date('Y-m-d', strtotime('+6 days' . $start_date));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
-        
+
         $results = self::find()->select('SUM(work_time) as totalTime')
-        ->where([
+            ->where([
             '>=',
             'DATE(`date`)',
             $start_date
-        ])->andWhere([
+        ])
+            ->andWhere([
             '<=',
             'DATE(`date`)',
             $end_date
         ]);
-        
+
         if (! empty($results))
             foreach ($results->each() as $data) {
                 if (isset($data->totalTime)) {
@@ -705,21 +717,19 @@ class ProjectStatus extends \app\components\TActiveRecord
                 }
             }
         return 0;
-        
     }
-    
+
     public static function getMonthlyWorkTime($month)
     {
-        if($month == null){
+        if ($month == null) {
             $month = date('Y-m');
         }
-        $results = self::find()->select('SUM(work_time) as totalTime')
-        ->where([
+        $results = self::find()->select('SUM(work_time) as totalTime')->where([
             'like',
             'date',
             $month
         ]);
-        
+
         if (! empty($results))
             foreach ($results->each() as $data) {
                 if (isset($data->totalTime)) {
@@ -727,59 +737,58 @@ class ProjectStatus extends \app\components\TActiveRecord
                 }
             }
         return 0;
-}
-
-public static function getYearlyWorkTime($year)
-{
-    if($year == null){
-        $year = date('Y');
     }
-    $results = self::find()->select('SUM(work_time) as totalTime')
-    ->where([
-        'like',
-        'date',
-        $year
-    ]);
-    
-    if (! empty($results))
-        foreach ($results->each() as $data) {
-            if (isset($data->totalTime)) {
-                return round($data->totalTime / 3600);
-            }
+
+    public static function getYearlyWorkTime($year)
+    {
+        if ($year == null) {
+            $year = date('Y');
         }
-    return 0;
-    
-}
-
-public static function getMy()
-{
-    $dataProvider = null;
-    $query = self::find();
-    
-    $query->andWhere([
-        '!=',
-        'state_id',
-        self::STATE_APPROVED
-    ])->andWhere([
-        '>=',
-        'date',
-        date('Y-m-d', strtotime('-7 days'))
-    ])->orderBy('date DESC');
-    
-    if(!User::isAdmin()){
-        $query->andWhere([
-            'created_by_id'=>\Yii::$app->user->id,
+        $results = self::find()->select('SUM(work_time) as totalTime')->where([
+            'like',
+            'date',
+            $year
         ]);
-    }
-    
-    $mylist = $query;
-    
-    if (isset($mylist)) {
-        $dataProvider = new ActiveDataProvider( [
-            'query' => $query,
-        ] );
-    }
-    return $dataProvider;
-}
 
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+    }
+
+    public static function getMy()
+    {
+        $dataProvider = null;
+        $query = self::find();
+
+        $query->andWhere([
+            '!=',
+            'state_id',
+            self::STATE_APPROVED
+        ])
+            ->andWhere([
+            '>=',
+            'date',
+            date('Y-m-d', strtotime('-7 days'))
+        ])
+            ->orderBy('date DESC');
+
+        if (! User::isAdmin()) {
+            $query->andWhere([
+                'created_by_id' => \Yii::$app->user->id
+            ]);
+        }
+
+        $mylist = $query;
+
+        if (isset($mylist)) {
+            $dataProvider = new ActiveDataProvider([
+                'query' => $query
+            ]);
+        }
+        return $dataProvider;
+    }
 }

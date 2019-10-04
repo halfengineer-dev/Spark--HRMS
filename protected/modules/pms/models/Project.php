@@ -55,6 +55,7 @@ use app\models\UserRole;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
 use app\modules\favorite\models\Item;
+use app\modules\gitlab\models\Event;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\qa\models\Request;
 use Yii;
@@ -62,9 +63,6 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Inflector;
-use app\modules\gitlab\models\Commit;
-use app\modules\gitlab\controllers\EventController;
-use app\modules\gitlab\models\Event;
 
 class Project extends \app\components\TActiveRecord
 {

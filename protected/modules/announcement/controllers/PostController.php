@@ -23,6 +23,7 @@ use app\modules\announcement\models\search\Post as PostSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\data\ActiveDataProvider;
 
 /**
  * PostController implements the CRUD actions for Post model.
@@ -182,22 +183,31 @@ class PostController extends TController
                     $deptIds = $post['PostUser']['department_id'];
                 }
                 if ($model->save()) {
-                    foreach ($deptIds as $id) {
-                        $users = User::findActive()->where([
-                            'type_id' => $id
-                        ]);
-                        if ($users != null) {
-                            foreach ($users->each() as $user) {
-                                $postUser = new PostUser();
-                                $postUser->loadDefaultValues();
-                                $postUser->user_id = $user->id;
-                                $postUser->department_id = $user->type_id;
-                                $postUser->announcement_id = $model->id;
-                                $postUser->state_id = PostUser::STATE_ACTIVE;
-                                $postUser->save();
+                    if(!empty($deptIds)){
+                        foreach ($deptIds as $id) {
+                            $users = User::findActive()->where([
+                                'type_id' => $id
+                            ]);
+                            if ($users != null) {
+                                foreach ($users->each() as $user) {
+                                    $postUser = new PostUser();
+                                    $postUser->loadDefaultValues();
+                                    $postUser->user_id = $user->id;
+                                    $postUser->department_id = $user->type_id;
+                                    $postUser->announcement_id = $model->id;
+                                    $postUser->state_id = PostUser::STATE_ACTIVE;
+                                    $postUser->save();
+                                }
                             }
                         }
+                    }else{
+                        $postUser = new PostUser();
+                        $postUser->loadDefaultValues();
+                        $postUser->announcement_id = $model->id;
+                        $postUser->state_id = PostUser::STATE_ACTIVE;
+                        $postUser->save();
                     }
+                  
                 }
             }
             return $this->redirect($model->getUrl());
@@ -241,6 +251,15 @@ class PostController extends TController
                     $deptIds = $post['PostUser']['department_id'];
                 }
                 if ($model->save()) {
+                    PostUser::updateAll([
+                        'state_id' => PostUser::STATE_DELETED
+                    ],
+                        [
+                           'announcement_id' => $model->id
+                        ]
+                    );
+                    
+                    if(!empty($deptIds)){
                     foreach ($deptIds as $id) {
                         $users = User::findActive()->where([
                             'type_id' => $id
@@ -256,6 +275,13 @@ class PostController extends TController
                                 $postUser->save();
                             }
                         }
+                    }
+                    }else{
+                        $postUser = new PostUser();
+                        $postUser->loadDefaultValues();
+                        $postUser->announcement_id = $model->id;
+                        $postUser->state_id = PostUser::STATE_ACTIVE;
+                        $postUser->save();
                     }
                 }
             }
@@ -481,4 +507,5 @@ class PostController extends TController
                 }
         }
     }
+
 }

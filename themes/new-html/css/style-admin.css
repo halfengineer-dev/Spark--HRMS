@@ -2600,6 +2600,11 @@ table tr.even {
 {
 	color:#1fae66;
 }
+
+.list-view.announcement-list .alert a
+{
+	color:#333333 !important;
+}
 @media screen and (max-width: 1400px) and (min-width:991px)
 {
 	.widget-overview h3

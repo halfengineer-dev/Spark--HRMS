@@ -73,8 +73,8 @@ if (! empty($menu))
                     return $data->getResultBadge();
                 }
             ],
-              [
-              'attribute' => 'platform_id',
+            [
+                'attribute' => 'platform_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->platform;

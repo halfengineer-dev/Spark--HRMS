@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS `tbl_announcement_post_user` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `announcement_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
-  `department_id` int(11) NOT NULL,
+  `department_id` int(11)  NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,

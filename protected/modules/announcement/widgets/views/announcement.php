@@ -1,21 +1,19 @@
+<?php
+use yii\helpers\Url;
+use yii\helpers\Html;
 
-	<div class="panel widget notice-view">
-		<div class="panel-heading ">
-			<h3 class="panel-title">
-				<span> </span> Announcement
-			</h3>
-		</div> 	
+?>
+<div class="panel widget notice-view">
+	<div class="panel-heading ">
+		<h3 class="panel-title">Announcements</h3>
+	</div>
 	<div id='announcement' class="panel-body-list">
 
-			<div class="content-list content-image menu-action-right">
-				<ul class="list-wrapper">
+		<div class="content-list panel-body">
 
 <?php
 echo \yii\widgets\ListView::widget([
     'dataProvider' => $announcement,
-    
-    // 'summary' => false,
-    
     'itemOptions' => [
         'class' => 'item'
     ],
@@ -25,10 +23,11 @@ echo \yii\widgets\ListView::widget([
     ]
 ]);
 ?>
-</ul>
+<span><?=Html::a('Show More ... ', Url::toRoute('/announcement/post'), ['class' => 'btn btn-success']);?></span>
 
-			</div>
 		</div>
+
+	</div>
 
 </div>
 
