@@ -148,7 +148,7 @@ class Request extends \app\components\TActiveRecord
 
     public static function getActionOptions()
     {
-        if (User::isAdmin()) {
+        if (User::hasRole('GeneralManager')) {
             return [
                 self::STATE_REJECTED => "Reject",
                 self::STATE_ASSIGNED => "Assign",

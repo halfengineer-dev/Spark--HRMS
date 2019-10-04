@@ -105,7 +105,7 @@ abstract class TBaseController extends Controller
             'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'dashboard', true),
             'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::hasRole('Employee'), [
                 self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//user-status/rejected', 'ban',User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//user-status/rejected', 'ban', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status', 'check-square', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Daily Status'), '//user-status', 'check-square-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
@@ -200,7 +200,9 @@ abstract class TBaseController extends Controller
         }
 
         if (yii::$app->hasModule('hris')) {
-            $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::isAdmin(), [
+            $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::hasRole('Manager'), [
+                self::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Announcement'), '//announcement/post', 'lock', User::isAdmin()),
@@ -221,24 +223,22 @@ abstract class TBaseController extends Controller
             ]);
         }
 
-        if (TModule::isAllowed('attendance'))
+        if (yii::$app->hasModule('attendance'))
             $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
 
-        if (TModule::isAllowed('review'))
+        if (yii::$app->hasModule('review'))
             $nav_left['review'] = \app\modules\review\Module::subNav();
         if (yii::$app->hasModule('payroll'))
             $nav_left['payroll'] = \app\modules\payroll\Module::subNav();
         if (yii::$app->hasModule('training'))
             $nav_left['training'] = \app\modules\training\Module::subNav();
-        if (yii::$app->hasModule('employee'))
-            $nav_left['employee'] = \app\modules\employee\Module::subNav();
         if (yii::$app->hasModule('wiki'))
             $nav_left['wiki'] = \app\modules\wiki\Module::subNav();
         if (yii::$app->hasModule('fileshare'))
             $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
         if (yii::$app->hasModule('help'))
             $nav_left['help'] = \app\modules\help\Module::subNav();
-        if (TModule::isAllowed('helpdesk'))
+        if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
 
         if (User::isAdmin()) {
@@ -254,16 +254,14 @@ abstract class TBaseController extends Controller
                 $nav_left['workflow'] = \app\modules\workflow\Module::subNav();
         }
 
-        
-          if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
-          // VarDumper::dump($nav_left[$this->module->id]['items']);
-          $this->nav_left = $nav_left[$this->module->id]['items'];
-          if (! empty($this->nav_left)) {
-          $this->nav_left[] = self::addMenu(Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
-          return $this->nav_left;
-          }
-          }
-         
+        if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
+            // VarDumper::dump($nav_left[$this->module->id]['items']);
+            $this->nav_left = $nav_left[$this->module->id]['items'];
+            if (! empty($this->nav_left)) {
+                $this->nav_left[] = self::addMenu(Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
+                return $this->nav_left;
+            }
+        }
 
         $this->nav_left = $nav_left;
         return $this->nav_left;

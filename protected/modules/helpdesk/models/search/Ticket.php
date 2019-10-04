@@ -5,12 +5,9 @@
  */
 namespace app\modules\helpdesk\models\search;
 
-use Yii;
+use app\modules\helpdesk\models\Ticket as TicketModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\helpdesk\models\Ticket as TicketModel;
-use app\models\User;
-use app\modules\helpdesk\models\search\Ticket;
 
 /**
  * Ticket represents the model behind the search form about `app\modules\helpdesk\models\Ticket`.
@@ -37,12 +34,12 @@ class Ticket extends TicketModel
                 'integer'
             ],
             [
-            [
-                'helpdesk_id',
-                'type_id',
-                'assign_to_id',
-            ],
-            'string'
+                [
+                    'helpdesk_id',
+                    'type_id',
+                    'assign_to_id'
+                ],
+                'string'
             ],
             [
                 [
@@ -82,28 +79,33 @@ class Ticket extends TicketModel
      */
     public function search($params, $user_id = null)
     {
-        $query = TicketModel::find()->alias('r') 
-        ->joinWith('helpdesk as h')
-        ->joinWith('type as t')
-        ->joinWith('assignTo as at')
-        ->where([
-             '!=', 
-             'r.state_id',
-              Ticket::STATE_FIXED 
+        $query = TicketModel::find()->alias('r')
+            ->joinWith('helpdesk as h')
+            ->joinWith('type as t')
+            ->joinWith('assignTo as at')
+            ->where([
+            '!=',
+            'r.state_id',
+            Ticket::STATE_FIXED
         ]);
 
         if ($user_id != null) {
             $query->andWhere([
-                'r.created_by_id' => $user_id 
+                'r.created_by_id' => $user_id
             ]);
         }
-        if(!User::isAdmin()){
+        if (empty($this->helpdesk_id) && ! \Yii::$app->user->identity->hasRank("100000")) {
             $query->andWhere([
-                'r.assign_to_id'=>\Yii::$app->user->id,
-            ]);
+                'or',
+                [
+                    'r.assign_to_id' => \Yii::$app->user->id
+                ],
+                [
+                    'r.created_by_id' => \Yii::$app->user->id
+                ]
+                ]);
         }
-        
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -133,7 +135,7 @@ class Ticket extends TicketModel
             ->andFilterWhere([
             'like',
             'h.title',
-                $this->helpdesk_id
+            $this->helpdesk_id
         ])
             ->andFilterWhere([
             'like',
@@ -168,7 +170,7 @@ class Ticket extends TicketModel
             ->andFilterWhere([
             'like',
             'at.full_name',
-             $this->assign_to_id
+            $this->assign_to_id
         ])
             ->andFilterWhere([
             'like',

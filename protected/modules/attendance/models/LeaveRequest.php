@@ -489,7 +489,7 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        $to = \Yii::$app->params['leaveRequestEmail'];
+        $to = \Yii::$app->params['hr_email'];
         $from = $this->createdBy->email;
         $view = "@app/modules/attendance/template/leave-request-reply.php";
         switch ($this->state_id) {
