@@ -104,11 +104,32 @@ class FeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id=null)
     {
         $searchModel = new FeedbackSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+        $params = Yii::$app->request->queryParams;
+        if (is_numeric($id)) {
+            $user = User::findOne($id);
+            if (is_null($user)) {
+                throw new NotFoundHttpException('The requested user does not exist.');
+            }
+            $goal = Goal::findOne([
+                'user_id' => $id
+            ]);
+            if (empty($goal)) {
+                throw new NotFoundHttpException('The requested goal does not exist.');
+            }
+            $searchModel->goal_id = $goal->id;
+            $params['Feedback']['goal_id'] = $goal->id;
+        }
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

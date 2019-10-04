@@ -1,6 +1,6 @@
 <?php
-use yii\helpers\Url;
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 ?>
 <div class="panel widget notice-view">
@@ -13,7 +13,7 @@ use yii\helpers\Html;
 
 <?php
 echo \yii\widgets\ListView::widget([
-    'dataProvider' => $announcement,
+    'dataProvider' => $dataProvider,
     'itemOptions' => [
         'class' => 'item'
     ],

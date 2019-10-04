@@ -1,15 +1,18 @@
 <?php
-
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\announcement\widgets;
 
 use app\components\TBaseWidget;
 use app\modules\announcement\models\Post;
-use app\modules\announcement\models\PostUser;
-use Yii;
 use yii\data\ActiveDataProvider;
 
 /**
@@ -17,10 +20,6 @@ use yii\data\ActiveDataProvider;
  */
 class Announcements extends TBaseWidget
 {
-
-    public $model;
-
-    public $disabled = false;
 
     protected function getRecentNotices()
     {
@@ -38,13 +37,22 @@ class Announcements extends TBaseWidget
             [
                 'p.end_time' => null
             ]
-        ])
-            ->joinWith('postUsers as ps');
-
-        $query->andWhere([
-            'ps.state_id' => PostUser::STATE_ACTIVE
         ]);
-        
+        /*
+         * ->joinWith('postUsers as ps');
+         *
+         * $query->andWhere([
+         * 'ps.state_id' => PostUser::STATE_ACTIVE
+         * ])->andWhere([
+         * 'or',
+         * [
+         * 'ps.user_id' => Yii::$app->user->id
+         * ],
+         * [
+         * 'ps.user_id' => null
+         * ]
+         * ]);
+         */
 
         if ($query->count() == 0)
             return null;
@@ -59,26 +67,14 @@ class Announcements extends TBaseWidget
         ]);
     }
 
-    public function run()
+    public function renderHtml()
     {
-        if ($this->disabled) {
-            return; // Do nothing
-        }
-
-        if (\Yii::$app->user->isGuest) {
-            return;
-        }
-
-        if ($this->model == null) {
-            $this->model = Yii::$app->user->identity;
-        }
-        
         $announcements = $this->getRecentNotices();
         if ($announcements == null)
             return;
 
-        return $this->render('announcement', [
-            'announcement' => $announcements
+        echo $this->render('announcement', [
+            'dataProvider' => $announcements
         ]);
     }
 }

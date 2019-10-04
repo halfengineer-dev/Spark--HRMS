@@ -36,6 +36,7 @@ use app\modules\inventory\models\Order;
 use app\modules\pms\models\Agreement;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ReleaseSheet;
 use app\modules\poll\models\Post;
 use app\modules\qa\models\Device as QaDevice;
 use app\modules\qa\models\TestCase;
@@ -45,10 +46,9 @@ use app\modules\training\models\Feedback;
 use app\modules\training\models\Session;
 use app\modules\wiki\models\Document;
 use yii\base\Exception;
+use yii\helpers\Console;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
-use app\modules\pms\models\ReleaseSheet;
-use yii\helpers\Console;
 
 /**
  * Import data from another server
@@ -56,7 +56,7 @@ use yii\helpers\Console;
  * @return string
  */
 define('SERVER_URL', 'http://192.168.10.33/');
-// define('SERVER_URL', 'http://localhost/promis-one_old/');
+//define('SERVER_URL', 'http://localhost/promis-one_old/');
 define('STATE_CHECK', true);
 define('MIGRATION_IN_PROGRESS', 1);
 ini_set('memory_limit', '-1');
@@ -93,8 +93,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionWikis();
         $this->actionExpenses();
         $this->actionAssets();
-        $this->actionAttendanceEvent();
-
+        //$this->actionAttendanceEvent();   
         $this->actionAttendance();
         $this->actionHolidays();
         $this->actionLeaveRequest();
@@ -1041,70 +1040,77 @@ class MigrateDataController extends TMigrateDataController
     public function actionAttendance()
     {
         self::log(__FUNCTION__);
-        $year = "2019-01-01";
-        $url = SERVER_URL . "/api/project/attendance/year/" . $year;
-        $data_json = @file_get_contents($url);
-        $data = json_decode($data_json, true);
-        if ($data == null || empty($data['list'])) {
-            return;
-        }
-
         Record::truncate();
-        foreach ($data['list'] as $detail) {
-            $attendance = Record::findOne([
-                'id' => $detail['id']
-            ]);
-            if ($attendance != null) {
+        for ($i = 1; $i <= 12; $i ++) {
+            $date = "2019-".$i."-01";     
+            $yearMonth = date('Y-m-d',strtotime($date));
+            $url =  SERVER_URL . "/api/project/attendance/?year=" . $yearMonth;
+           //echo $url;
+            $data_json = @file_get_contents($url);
+            $data = json_decode($data_json, true);
+            if ($data == null || empty($data['list'])) {
                 continue;
             }
-
-            $userExist = User::findOne([
-                'id' => $detail['user_id']
-            ]);
-            if ($userExist == null) {
-                continue;
-            }
-            $attendance = new Record();
-            $attendance->loadDefaultValues();
-            $attendance->setAttributes($detail);
-            $attendance->id = $detail['id'];
-            $attendance->created_on = $detail['create_time'];
-            $attendance->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
-            $attendance->total_working_hours = isset($detail['total_working_hours']) ? $detail['total_working_hours'] : "00:00:00";
-            $user = User::findOne($attendance->created_by_id);
-            if ($user == null) {
-                $attendance->created_by_id = 3;
-            }
-
-            try {
-
-                if (! $attendance->save()) {
-                    VarDumper::dump($attendance->errors);
+       
+            foreach ($data['list'] as $detail) {
+                $attendance = Record::findOne([
+                    'id' => $detail['id']
+                ]);
+                if ($attendance != null) {
                     continue;
                 }
-
-                if (! empty($detail['files'])) {
-                    $this->saveFiles($detail['files'], $attendance);
+                
+                $userExist = User::findOne([
+                    'id' => $detail['user_id']
+                ]);
+                if ($userExist == null) {
+                    continue;
                 }
-                if (! empty($detail['comments'])) {
-                    $this->saveComments($detail['comments'], $attendance);
+                $attendance = new Record();
+                $attendance->loadDefaultValues();
+                $attendance->setAttributes($detail);
+                $attendance->id = $detail['id'];
+                $attendance->created_on = $detail['create_time'];
+                $attendance->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+                $attendance->total_working_hours = isset($detail['total_working_hours']) ? $detail['total_working_hours'] : "00:00:00";
+                $user = User::findOne($attendance->created_by_id);
+                if ($user == null) {
+                    $attendance->created_by_id = 3;
                 }
-                if (! empty($detail['feeds'])) {
-                    $this->saveFeeds($detail['feeds'], $attendance);
+                
+                try {
+                    
+                    if (! $attendance->save()) {
+                        VarDumper::dump($attendance->errors);
+                        continue;
+                    }
+                    
+                    if (! empty($detail['files'])) {
+                        $this->saveFiles($detail['files'], $attendance);
+                    }
+                    if (! empty($detail['comments'])) {
+                        $this->saveComments($detail['comments'], $attendance);
+                    }
+                    if (! empty($detail['feeds'])) {
+                        $this->saveFeeds($detail['feeds'], $attendance);
+                    }
+                } catch (Exception $e) {
+                    self::log(__FUNCTION__ . $e->getMessage());
+                    self::log(__FUNCTION__ . $e->getTraceAsString());
+                    // return false;
                 }
-            } catch (Exception $e) {
-                self::log(__FUNCTION__ . $e->getMessage());
-                self::log(__FUNCTION__ . $e->getTraceAsString());
-                // return false;
             }
         }
+   
     }
 
     public function actionAttendanceEvent()
     {
         self::log(__FUNCTION__);
-        $year = "2019-01-01";
-        $url = SERVER_URL . "/api/project/attendance-event/year/" . $year;
+        for ($i = 1; $i <= 12; $i ++) {
+         $date = "2019-".$i."-01";
+         $yearMonth = date('Y-m-d',strtotime($date));
+         $url =  SERVER_URL . "/api/project/attendance-event/?year=" . $yearMonth;
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1157,6 +1163,7 @@ class MigrateDataController extends TMigrateDataController
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
+          }
         }
     }
 

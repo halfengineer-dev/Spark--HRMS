@@ -146,7 +146,7 @@ $this->context->addPanelUrl('Work History',Url::toRoute(['/employee/work-history
 $this->context->addPanelUrl('References',Url::toRoute(['/employee/reference/index','id'=>$model->id]));
 $this->context->addPanelUrl('Achievements',Url::toRoute(['/employee/award/index','id'=>$model->id]));
 $this->context->addPanelUrl('Warning',Url::toRoute(['/employee/warning/index','id'=>$model->id]));
-$this->context->addPanelPage('Review Feedbacks', $model, 'userFeedback');
+$this->context->addPanelUrl('Review Feedbacks',Url::toRoute(['/review/feedback/index','id'=>$model->id]));
 $this->context->addPanelPage('Login History', $model, 'loginHistory');
 $this->context->addPanelPage('Performance', $model, 'userPerformance');
 $this->context->addPanelUrl('Salary History',Url::toRoute(['/employee/package/index','id'=>$model->id]));

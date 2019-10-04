@@ -74,6 +74,26 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\review\models\Feedback as ReviewFeedback;
+use app\modules\review\models\Goal as ReviewGoal;
+use app\modules\review\models\My as ReviewMy;
+use app\modules\pms\models\Agreement as  PmsAgreement;
+use app\modules\pms\models\Client as PmsClient;
+use app\modules\pms\models\ClientFeedback as PmsClientFeedback;
+use app\modules\pms\models\ClientStatus as PmsClientStatus;
+use app\modules\pms\models\Invoice as PmsInvoice;
+use app\modules\pms\models\Milestone as PmsMilestone;
+use app\modules\pms\models\Platform as PmsPlatform;
+use app\modules\pms\models\Project as PmsProject;
+use app\modules\pms\models\ProjectPlatform as PmsProjectPlatform;
+use app\modules\pms\models\ProjectStatus as PmsProjectStatus;
+use app\modules\pms\models\ProjectType as PmsProjectType;
+use app\modules\pms\models\ReleaseSheet as PmsReleaseSheet;
+use app\modules\pms\models\ReleaseSheetItem as PmsReleaseSheetItem;
+use app\modules\pms\models\Task as PmsTask;
+use app\modules\pms\models\TaskType as PmsTaskType;
+use app\modules\pms\models\Team as PmsTeam;
+use app\modules\pms\models\Timer as PmsTimer;
 
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -634,10 +654,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $json['country'] = $this->country;
         $json['zipcode'] = $this->zipcode;
         $json['language'] = $this->language;
-        if (isset($this->profile_file))
-            $json['profile_file'] = \Yii::$app->createAbsoluteUrl('file/files', array(
+        if (! empty($this->profile_file)) {
+            $json['profile_file'] = \Yii::$app->urlManager->createAbsoluteUrl([
+                '/file/files',
                 'file' => $this->profile_file
-            ));
+            ]);
+        } else {
+            $json['profile_file'] = "";
+        }
         $json['tos'] = $this->tos;
         $json['role_id'] = $this->role_id;
         $json['state_id'] = $this->state_id;
@@ -2199,4 +2223,188 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return true;
         }
     }
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewFeedbacks()
+    {
+        return $this->hasMany(ReviewFeedback::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewGoals()
+    {
+        return $this->hasMany(ReviewGoal::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewGoals0()
+    {
+        return $this->hasMany(ReviewGoal::className(), ['manager_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewGoals1()
+    {
+        return $this->hasMany(ReviewGoal::className(), ['user_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReviewMies()
+    {
+        return $this->hasMany(ReviewMy::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsAgreements()
+    {
+        return $this->hasMany(PmsAgreement::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsClients()
+    {
+        return $this->hasMany(PmsClient::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsClientFeedbacks()
+    {
+        return $this->hasMany(PmsClientFeedback::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsClientStatuses()
+    {
+        return $this->hasMany(PmsClientStatus::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsInvoices()
+    {
+        return $this->hasMany(PmsInvoice::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsMilestones()
+    {
+        return $this->hasMany(PmsMilestone::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsPlatforms()
+    {
+        return $this->hasMany(PmsPlatform::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsProjects()
+    {
+        return $this->hasMany(PmsProject::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsProjectPlatforms()
+    {
+        return $this->hasMany(PmsProjectPlatform::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsProjectStatuses()
+    {
+        return $this->hasMany(PmsProjectStatus::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsProjectTypes()
+    {
+        return $this->hasMany(PmsProjectType::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsReleaseSheets()
+    {
+        return $this->hasMany(PmsReleaseSheet::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsReleaseSheetItems()
+    {
+        return $this->hasMany(PmsReleaseSheetItem::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTasks()
+    {
+        return $this->hasMany(PmsTask::className(), ['assign_to_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTasks0()
+    {
+        return $this->hasMany(PmsTask::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTaskTypes()
+    {
+        return $this->hasMany(PmsTaskType::className(), ['created_by_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTeams()
+    {
+        return $this->hasMany(PmsTeam::className(), ['user_id' => 'id']);
+    }
+    
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPmsTimers()
+    {
+        return $this->hasMany(PmsTimer::className(), ['created_by_id' => 'id']);
+    }
+    
 }

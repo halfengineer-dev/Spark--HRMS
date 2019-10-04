@@ -75,12 +75,14 @@ class EventController extends ApiTxController
 
         if ($card && $card->state_id == AccessCard::STATE_ACTIVE) {
             $model->state_id = Event::STATE_ALLOWED;
-            $response['status'] = '200';
-            $response['card'] = $card->toArray();
+            $response['status'] = 200;
+            $response['card'] = $card->asJson();
 
             $user = $card->user;
             if (! empty($user)) {
-                $response['card']['user'] = $user->toArray();
+                $response['card']['user'] = $user->asJson();
+                $response['card']['department'] = $user->department->asJson();
+                $response['card']['machine'] = $gate;
             }
         } else {
             $model->state_id = Event::STATE_NOT_ALLOWED;
@@ -103,6 +105,7 @@ class EventController extends ApiTxController
             $model->time = date('H:i:s');
             $model->date = date("Y-m-d");
             $model->save();
+            $response['event'] = $model;
         }
         return $response;
     }

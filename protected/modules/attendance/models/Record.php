@@ -177,6 +177,9 @@ class Record extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
             }
+            if (empty($this->total_working_hours)) {
+                $this->total_working_hours = 0;
+            }
         } else {}
         return parent::beforeValidate();
     }

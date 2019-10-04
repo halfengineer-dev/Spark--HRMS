@@ -203,8 +203,7 @@ abstract class TBaseController extends Controller
             $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::hasRole('Manager'), [
                 self::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'lock', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Template'), '//employee/template', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Announcement'), '//announcement/post', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Category'), '//announcement/category', 'lock', User::isAdmin())
             ]);
@@ -217,6 +216,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Expense'), '//finance/expense', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'lock', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
