@@ -27,11 +27,11 @@
  */
 namespace app\modules\attendance\models;
 
+use app\models\EmailQueue;
 use app\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
-use app\models\EmailQueue;
 
 class LeaveRequest extends \app\components\TActiveRecord
 {
@@ -65,6 +65,22 @@ class LeaveRequest extends \app\components\TActiveRecord
             self::TYPE_PAID => "Paid",
             self::TYPE_OTHERS => "Others"
         ];
+    }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        if (User::hasDepartment("HR") && Yii::$app->user->identity->role->rank_id > 100) {
+            return true;
+        }
+
+        if (Yii::$app->user->identity->role->rank_id >= 10000) {
+            return true;
+        }
+
+        return parent::isAllowed();
     }
 
     public function getType()
@@ -168,13 +184,13 @@ class LeaveRequest extends \app\components\TActiveRecord
                 ],
                 'string'
             ],
-/*             [
+            [
                 [
                     'start_date'
                 ],
                 'validateLeave'
             ],
- */            [
+            [
                 [
                     'end_date',
                     'created_on'
@@ -454,30 +470,42 @@ class LeaveRequest extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PENDING:
-                    if ($old_state == self::STATE_APPROVED)
+                    if ($old_state == self::STATE_APPROVED) {
                         return false;
-                    if (($old_state == self::STATE_REJECTED))
+                    }
+
+                    if (($old_state == self::STATE_REJECTED)) {
                         return false;
+                    }
+
                     break;
                 case self::STATE_CANCELLED:
-                    if (Yii::$app->user->identity->hasRank("100000"))
+                    if (User::isAdmin()) {
                         return true;
+                    }
 
                     if (in_array($old_state, [
                         self::STATE_APPROVED,
                         self::STATE_REJECTED
-                    ]))
+                    ])) {
                         return false;
+                    }
 
-                    if ($this->created_by_id == Yii::$app->user->id)
+                    if ($this->created_by_id == Yii::$app->user->id) {
                         return true;
+                    }
 
                     break;
 
                 case self::STATE_APPROVED:
+                    if (User::isAdmin() || User::hasDepartment('HR')) {
+                        return true;
+                    }
+                    break;
                 case self::STATE_REJECTED:
-                    if (! Yii::$app->user->identity->hasrole("HR"))
-                        return false;
+                    if (User::isAdmin() || User::hasDepartment('HR')) {
+                        return true;
+                    }
                     break;
             }
         }
@@ -500,7 +528,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             case self::STATE_APPROVED:
                 {
                     $to = $this->createdBy->email;
-                    $from = \Yii::$app->params['leaveRequestEmail'];
+                    $from = \Yii::$app->params['hr_email'];
                     $subject = "Leave Approved: " . $this->start_date;
                 }
                 break;
@@ -521,8 +549,7 @@ class LeaveRequest extends \app\components\TActiveRecord
                 break;
         }
 
-        if ($to != null && $from != null)
-        {
+        if ($to != null && $from != null) {
             $message = \yii::$app->view->renderFile($view, [
                 'model' => $this
             ]);

@@ -966,13 +966,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $json['zipcode'] = $this->zipcode;
         $json['language'] = $this->language;
         if (! empty($this->profile_file)) {
-            $json['profile_file'] = \Yii::$app->urlManager->createAbsoluteUrl([
-                '/file/files',
-                'file' => $this->profile_file
-            ]);
-        } else {
-            $json['profile_file'] = "";
-        }
+            $json['profile_file'] = $this->getUrl('image');
+        } 
         $json['tos'] = $this->tos;
         $json['role_id'] = $this->role_id;
         $json['state_id'] = $this->state_id;
@@ -1314,7 +1309,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getFiles()
+    public function getUserFiles()
     {
         return $this->hasMany(File::className(), [
             'model_id' => 'id'
