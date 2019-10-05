@@ -481,8 +481,8 @@ class MigrateDataController extends TMigrateDataController
             $client->loadDefaultValues();
             $client->setAttributes($detail);
             $client->id = $detail['id'];
-            $client->email = isset($detail['contact_email']) ? $detail['contact_email'] : "none";
-            $client->phone = isset($detail['contact_phone']) ? $detail['contact_phone'] : "none";
+            $client->email = isset($detail['contact_email']) ? $detail['contact_email'] : "invalid@nomeail.com";
+            $client->phone = isset($detail['contact_phone']) ? $detail['contact_phone'] : null;
             $client->created_on = $detail['create_time'];
             $client->created_by_id = $detail['create_user_id'];
 

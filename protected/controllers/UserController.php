@@ -562,7 +562,7 @@ class UserController extends TController
         $file = UPLOAD_PATH . $model->profile_file;
 
         if (! is_file($file)) {
-            $images = $model->getUserFiles();
+            $images = $model->userFiles;
             if (! empty($images)) {
                 $file = $images[0]->getFullPath();
             }
