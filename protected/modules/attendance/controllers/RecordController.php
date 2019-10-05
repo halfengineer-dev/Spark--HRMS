@@ -626,6 +626,10 @@ class RecordController extends TController
                 'in',
                 'id',
                 $user_ids
+            ])->andWhere([
+                '!=',
+                'role_id',
+                User::ROLE_ADMIN
             ])
                 ->orderBy([
                 'full_name' => SORT_ASC
@@ -787,6 +791,10 @@ class RecordController extends TController
                 'in',
                 'id',
                 $user_ids
+            ])>andWhere([
+                '!=',
+                'role_id',
+                User::ROLE_ADMIN
             ])->orderBy([
                 'full_name' => SORT_ASC
             ]);

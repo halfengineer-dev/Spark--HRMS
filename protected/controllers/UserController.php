@@ -34,6 +34,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UploadedFile;
+use app\models\File;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -556,14 +557,18 @@ class UserController extends TController
 
     public function actionImage($id, $file = null, $thumbnail = false)
     {
-        $model = User::findOne($id);
-        if (empty($model))
-            throw new NotFoundHttpException('The requested page does not exist.');
+        $model = $this->findModel($id, false);
+
         $file = UPLOAD_PATH . $model->profile_file;
 
         if (! is_file($file)) {
-
-            $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+            $images = $model->getUserFiles();
+            if (! empty($images)) {
+                $file = $images[0]->getFullPath();
+            }
+            if (! is_file($file)) {
+                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+            }
         }
         if ($thumbnail) {
             $h = is_numeric($thumbnail) ? $thumbnail : 100;

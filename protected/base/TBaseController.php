@@ -224,10 +224,10 @@ abstract class TBaseController extends Controller
             ]);
         }
 
-        if (yii::$app->hasModule('attendance'))
+        if (TModule::isAllowed('attendance'))
             $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
 
-        if (yii::$app->hasModule('review'))
+        if (TModule::isAllowed('review'))
             $nav_left['review'] = \app\modules\review\Module::subNav();
         if (yii::$app->hasModule('payroll'))
             $nav_left['payroll'] = \app\modules\payroll\Module::subNav();

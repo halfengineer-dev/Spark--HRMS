@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\base;
 
@@ -26,24 +32,24 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function isAllowed()
     {
-         if (User::isAdmin())
+        if (User::isAdmin()) {
             return true;
-         /* 
-            if( User::hasRole('Manager')){
-                return true;
-            } */
-            
+        }
+
         if ($this instanceof User) {
 
-            if ($this->hasAttribute('id'))
+            if ($this->hasAttribute('id')) {
                 return ($this->id == Yii::$app->user->id);
+            }
         }
-        if ($this->hasAttribute('created_by_id'))
+        if ($this->hasAttribute('created_by_id')) {
             return ($this->created_by_id == Yii::$app->user->id);
+        }
 
-        if ($this->hasAttribute('user_id'))
+        if ($this->hasAttribute('user_id')) {
             return ($this->user_id == Yii::$app->user->id);
- 
+        }
+
         return false;
     }
 
@@ -108,7 +114,6 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function beforeSave($insert)
     {
-        
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -117,11 +122,12 @@ class TBaseActiveRecord extends ActiveRecord
         }
         return WorkflowType::beforeModelSave($this, $insert);
     }
+
     public function beforeStateChange($old_state_id, $state_id)
-    { 
-        self::log ( "beforeStateChange from :$old_state_id  to :$state_id");
+    {
+        self::log("beforeStateChange from :$old_state_id  to :$state_id");
     }
-    
+
     public static function log($strings)
     {
         if (php_sapi_name() == "cli") {
@@ -130,11 +136,12 @@ class TBaseActiveRecord extends ActiveRecord
             Yii::debug($strings);
         }
     }
-    
+
     public function afterStateChange($old_state_id, $state_id)
     {
-        self::log ( "afterStateChange from :$$old_state_id  to :$state_id");
+        self::log("afterStateChange from :$$old_state_id  to :$state_id");
     }
+
     public function afterSave($insert, $changedAttributes)
     {
         if (! $insert && ($this->oldAttributes['state_id'] != $this->state_id)) {
