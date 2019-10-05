@@ -8,7 +8,7 @@
 			</div>
 		</div>
 		<div class="rightcoment">
-			<div class="mic-info"><?= $model->content;?></div>
+			<div class="mic-info activity"><?= $model->content;?></div>
 			<div class="mic-info"><?= ($model->createdBy != null) ?  "By " . $model->createdBy->linkify() : ''?> 
 			<?= Yii::$app->formatter->asRelativeTime($model->created_on, 'now');?></div>
 		</div>

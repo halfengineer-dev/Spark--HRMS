@@ -25,79 +25,17 @@ AppAsset::register($this);
 <!-- Set the viewport width to device width for mobile -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Fav and touch icons -->
-
-<link rel="shortcut icon"
-	href="<?=$this->theme->getUrl ('img/favicon.png')?>">
-<!-- Plugin CSS -->
-
-<link
-	href="<?php echo $this->theme->getUrl('plugins/jquery-ui/jquery-ui.custom.min.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/css/prettyPhoto.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/isotope/css/isotope.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/pnotify/css/jquery.pnotify.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/google-code-prettify/prettify.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/tagsInput/jquery.tagsinput.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/bootstrap-switch/bootstrap-switch.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/daterangepicker/daterangepicker-bs3.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/bootstrap-timepicker/bootstrap-timepicker.min.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="<?php echo $this->theme->getUrl('plugins/colorpicker/css/colorpicker.css')?>"
-	rel="stylesheet" type="text/css">
-<link
-	href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css"
-	rel="stylesheet" type="text/css">
-<link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
-<!-- Theme CSS -->
+<link rel="shortcut icon" href="<?=$this->theme->getUrl ('img/favicon.png')?>">
+<link rel="stylesheet" href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
 <link href="<?php echo $this->theme->getUrl('css/style.css')?>" rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/chrome.css')?>"
-	rel="stylesheet" type="text/chrome">
-<!-- chrome only css -->
+<link href="<?php echo $this->theme->getUrl('css/chrome.css')?>" rel="stylesheet" type="text/chrome">
+<link href="<?php echo $this->theme->getUrl('css/pe-icon-7-stroke.css')?>" rel="stylesheet" type="text/css">
 
-<!-- for specific page responsive in style css -->
-
-
-<!-- Custom CSS -->
-<link href="<?php echo $this->theme->getUrl('css/custom.css')?>"
-	rel="stylesheet" type="text/css">
-
-<!-- Head SCRIPTS -->
-<script type="text/javascript"
-	src="<?php echo $this->theme->getUrl('js/modernizr.js')?>"></script>
-<script type="text/javascript"
-	src="<?php echo $this->theme->getUrl('js/mobile-detect.min.js')?>"></script>
-<script type="text/javascript"
-	src="<?php echo $this->theme->getUrl('js/mobile-detect-modernizr.js')?>"></script>
-
-<script type="text/javascript"
-	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
-<script type="text/javascript"
-	src="<?php echo $this->theme->getUrl('js/jquery-migrate-3.0.0.min.js')?>"></script>
+<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
+<script type="text/javascript" src="<?php echo $this->theme->getUrl('js/jquery-migrate-3.0.0.min.js')?>"></script>
 </head>
 
-<body id="login-page"
-	class="middle-layout no-nav-left no-nav-right  nav-top-fixed background-login     responsive remove-navbar front-layout   clearfix"
+<body id="login-page" class="middle-layout no-nav-left no-nav-right  nav-top-fixed background-login     responsive remove-navbar front-layout   clearfix"
 	data-active="login-page " data-smooth-scrolling="1">     
 <?php $this->beginBody()?>
 <div class="body">
@@ -244,7 +182,7 @@ AppAsset::register($this);
 								
 									<li><a href="<?php echo $blog->url;?>">
 											<div class="row">
-												<div class="col-md-3 pr0">
+												<div class="col-md-3 col-sm-3 col-xs-12 pr0">
 													<div class="post-img-1">
 														<?php
 
@@ -258,7 +196,7 @@ AppAsset::register($this);
 													</div>
 												</div>
 
-												<div class="col-md-9">
+												<div class="col-md-9 col-sm-9 col-xs-12">
 													<p class="para-sub"><?=Html::encode($blog->title);?> 
 													</p>
 												</div>
@@ -331,56 +269,9 @@ AppAsset::register($this);
 		</a>
 	
 	<!-- Javascript =============================================== -->
- 
-		<script type="text/javascript"
-			src='<?php echo $this->theme->getUrl('plugins/jquery-ui/jquery-ui.custom.min.js')?>'></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js')?>"></script>
 
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('js/caroufredsel.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('js/plugins.js')?>"></script>
+<script type="text/javascript" 	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
 
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/breakpoints/breakpoints.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/dataTables/jquery.dataTables.min.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/prettyPhoto-plugin/js/jquery.prettyPhoto.js')?>"></script>
-
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/mCustomScrollbar/jquery.mCustomScrollbar.concat.min.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/tagsInput/jquery.tagsinput.min.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/bootstrap-switch/bootstrap-switch.min.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/blockUI/jquery.blockUI.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/pnotify/js/jquery.pnotify.min.js')?>"></script>
-
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('js/theme.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
-
-		<!-- Specific Page Scripts Put Here -->
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/stellar/jquery.stellar.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/waypoints/waypoints.min.js')?>"></script>
-		<script type="text/javascript"
-			src="<?php echo $this->theme->getUrl('plugins/jquery-easing/jquery.easing.1.3.js')?>"></script>
-
-		<script
-			src="<?php echo $this->theme->getUrl('plugins/layerslider/js/greensock.js')?>"
-			type="text/javascript"></script>
-		
-
-		<script
-			src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"
-			type="text/javascript"></script>
 
 <script type="text/javascript">
 	$(document).ready(function() {
