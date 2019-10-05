@@ -78,10 +78,9 @@ class EventController extends ApiTxController
             $response['status'] = 200;
             $response['card'] = $card->asJson();
 
-            $user = $card->user;
-            if (! empty($user)) {
-                $response['card']['user'] = $user->asJson();
-                $response['card']['department'] = $user->department->asJson();
+            if (! empty($card->user)) {
+                $response['card']['user'] = $card->user->asJson();
+                $response['card']['department'] = $card->user->department->asJson();
                 $response['card']['machine'] = $gate;
             }
         } else {

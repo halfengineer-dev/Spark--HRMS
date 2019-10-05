@@ -1893,14 +1893,7 @@ a.sh-pricing-button-style8:hover span, a.sh-pricing-button-style9:hover span,
 	opacity: 0.75
 }
 
-<<<<<<< HEAD
-=======
-.isotope:after {
-	content: '';
-	display: block;
-	clear: both
-}
->>>>>>> 249b15368f37ea7a7e55f5e3f7775a131e52937f
+
 
 .inner-section {
 	padding-bottom: 65px;
@@ -4206,17 +4199,14 @@ body.sticky-menu-active header {
 }
 
 .mega-menu .custom-nav li a {
-<<<<<<< HEAD
+
     color: #000;
     font-size: 16px;
     text-transform: uppercase;
     padding: 3px 15px;
     font-family: 'Oswald-Regular';
-=======
-	color: #707e77;
-	font-size: 14px;
-	padding: 3px 15px;
->>>>>>> 249b15368f37ea7a7e55f5e3f7775a131e52937f
+	
+
 }
 
 .mega-menu .custom-nav  li a:hover, .mega-menu .custom-nav  li a:focus {
@@ -5586,7 +5576,7 @@ svg {
 	transform: translateY(-50%);
 	opacity: 0;
 }
-<<<<<<< HEAD
+
 .slide__text-heading {
   font-size: 6rem;
    margin-bottom: 2rem;

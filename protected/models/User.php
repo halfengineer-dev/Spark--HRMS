@@ -965,7 +965,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $json['country'] = $this->country;
         $json['zipcode'] = $this->zipcode;
         $json['language'] = $this->language;
-        if (! empty($this->profile_file)) {
+        if (! empty($this->profile->profile_image)) {
             $json['profile_file'] = $this->getUrl('image');
         } 
         $json['tos'] = $this->tos;

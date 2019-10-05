@@ -135,7 +135,7 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($client);
             $model->id = $client['id'];
-            $model->email = empty($client['contact_email']) ? null : $client['contact_email'];
+            $model->email = empty($client['contact_email']) ? 'invalid@nomeail.com' : $client['contact_email'];
             $model->phone = empty($client['contact_phone']) ? 'none' : $client['contact_phone'];
             $model->address = empty($client['address']) ? 'unknown' : $client['address'];
             $model->created_on = $client['create_time'];
@@ -184,9 +184,13 @@ class TMigrateDataController extends TConsoleController
             }
             $model->type_id = $task['type_id'] + 1;
             $model->actual_time = isset($task['actual_time']) ? $task['actual_time'] : '0';
-            if (strtotime($model->start_date) > strtotime($model->end_date)) {
-                $model->end_date = $model->start_date;
+            if (isset($model->start_date)) {
+                if (strtotime($model->start_date) > strtotime($model->end_date)) {
+
+                    $model->end_date = date('Y-m-d H:i:s', strtotime('+1 day', strtotime($model->start_date)));
+                }
             }
+
             if (isset($model->start_date) && $model->start_date == "0000-00-00 00:00:00") {
                 $model->start_date = null;
             }
@@ -202,6 +206,10 @@ class TMigrateDataController extends TConsoleController
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
                 $model->created_by_id = 3;
+            }
+
+            if ($model->estimated_time < 1800) {
+                $model->estimated_time = 1800;
             }
             $user = User::findOne($model->assign_to_id);
             if ($user == null) {
@@ -501,10 +509,10 @@ class TMigrateDataController extends TConsoleController
             if (isset($model->end_date) && $model->end_date == "0000-00-00 00:00:00") {
                 $model->end_date = null;
             }
-            if (isset($model->start_date) && $model->end_date != null) {
+            if (isset($model->start_date)) {
                 if (strtotime($model->start_date) > strtotime($model->end_date)) {
-                    
-                    $model->end_date = date('Y-m-d H:i:s', strtotime('+1 day', strtotime($model->start_date))); 
+
+                    $model->end_date = date('Y-m-d H:i:s', strtotime('+1 day', strtotime($model->start_date)));
                 }
             }
             try {
@@ -728,7 +736,7 @@ class TMigrateDataController extends TConsoleController
     protected function saveRole($role)
     {
         $model = UserRole::findOne([
-            'rank_id' => $role['rank_id']
+            'title' => $role['title']
         ]);
         if ($model == null) {
             $model = new UserRole();
@@ -933,7 +941,7 @@ class TMigrateDataController extends TConsoleController
 
             try {
                 if (! $model->save()) {
-                    self::log( __FUNCTION__);
+                    self::log(__FUNCTION__);
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1194,7 +1202,7 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($families);
             $model->id = $families['id'];
-            $model->full_name = preg_replace('/s+|@|&|`|\(|\)|<|>|#/', '', $families["full_name"]);
+            $model->full_name = self::remove_extra_spaces($families["full_name"]);
             $model->created_on = $families['create_time'];
             $model->created_by_id = $families['user_id'];
             $model->employee_id = $families['user_id'];
@@ -1505,32 +1513,29 @@ class TMigrateDataController extends TConsoleController
         }
     }
 
-    protected function saveReviewSelves($reviewSelves)
+    protected function saveReviewSelves($reviewSelf)
     {
-        foreach ($reviewSelves as $reviewSelf) {
+        $model = MyFeedback::findOne($reviewSelf['id']);
+        if ($model != null) {
+            return;
+        }
+        $model = new MyFeedback();
+        $model->loadDefaultValues();
+        $model->setAttributes($reviewSelf);
+        $model->id = $reviewSelf['id'];
+        $model->goal_id = $reviewSelf['goal_id'];
+        $model->type_id = $reviewSelf['type_id'];
+        $model->created_on = $reviewSelf['create_time'];
+        $model->created_by_id = $reviewSelf['create_user_id'];
 
-            $model = MyFeedback::findOne($reviewSelf['id']);
-            if ($model != null) {
-                continue;
+        try {
+
+            if (! $model->save()) {
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
-            $model = new MyFeedback();
-            $model->loadDefaultValues();
-            $model->setAttributes($reviewSelf);
-            $model->id = $reviewSelf['id'];
-            $model->goal_id = $reviewSelf['goal_id'];
-            $model->type_id = $reviewSelf['type_id'];
-            $model->created_on = $reviewSelf['create_time'];
-            $model->created_by_id = $reviewSelf['create_user_id'];
-
-            try {
-
-                if (! $model->save()) {
-                    self::log(__FUNCTION__);
-                    self::log(VarDumper::dumpAsString($model));
-                }
-            } catch (Exception $e) {
-                self::log(__FUNCTION__ . $e->getTraceAsString());
-            }
+        } catch (Exception $e) {
+            self::log(__FUNCTION__ . $e->getTraceAsString());
         }
     }
 
@@ -1995,8 +2000,11 @@ class TMigrateDataController extends TConsoleController
             return $list[$id];
         return $id;
     }
+
     public static function log($strings)
     {
-    
+        if (YII_ENV == 'dev') {
+            return parent::log($strings);
+        }
     }
 }
