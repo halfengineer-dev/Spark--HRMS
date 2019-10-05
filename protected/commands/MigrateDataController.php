@@ -63,7 +63,9 @@ ini_set('memory_limit', '-1');
 
 class MigrateDataController extends TMigrateDataController
 {
+
     const MAX_PROJECTS = 1300;
+
     const MAX_USERS = 750;
 
     public function actionIndex()
@@ -180,12 +182,12 @@ class MigrateDataController extends TMigrateDataController
             $company->created_by_id = $detail['create_user_id'];
             $user = User::findOne($company->created_by_id);
             if ($user == null) {
-                $company->created_by_id = 3;
+                $company->created_by_id = 1;
             }
 
             try {
 
-                if (! $company->save(false)) {
+                if (! $company->save()) {
                     VarDumper::dump($company->errors);
                     VarDumper::dump($detail);
                     continue;
@@ -313,7 +315,7 @@ class MigrateDataController extends TMigrateDataController
         while ($i < self::MAX_PROJECTS) {
             $i ++;
             $url = SERVER_URL . "/api/project/view/id/" . $i;
-            //self::log(__FUNCTION__ . ":Loading :" . $url . PHP_EOL);
+            // self::log(__FUNCTION__ . ":Loading :" . $url . PHP_EOL);
             $data_json = @file_get_contents($url);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['detail'])) {
@@ -389,7 +391,7 @@ class MigrateDataController extends TMigrateDataController
                 continue;
             }
 
-           // self::log(__FUNCTION__ . ":Saved Project: " . $project . PHP_EOL);
+            // self::log(__FUNCTION__ . ":Saved Project: " . $project . PHP_EOL);
 
             if (! empty($detail['tasks'])) {
                 $this->saveTasks($detail['tasks']);
@@ -407,20 +409,20 @@ class MigrateDataController extends TMigrateDataController
             if (! empty($detail['testRequests'])) {
                 $this->saveTestRequests($detail['testRequests']);
             }
-            //self::log(__FUNCTION__ . ": testRequests saved: " . PHP_EOL);
+            // self::log(__FUNCTION__ . ": testRequests saved: " . PHP_EOL);
             if (! empty($detail['platforms'])) {
                 $this->savePlatforms($detail['platforms']);
             }
-           // self::log(__FUNCTION__ . ": platforms saved: " . PHP_EOL);
+            // self::log(__FUNCTION__ . ": platforms saved: " . PHP_EOL);
             if (! empty($detail['projectFeedbacks'])) {
                 $this->saveprojectFeedbacks($detail['projectFeedbacks'], $project);
             }
-            //self::log(__FUNCTION__ . ": projectFeedbacks saved: " . PHP_EOL);
+            // self::log(__FUNCTION__ . ": projectFeedbacks saved: " . PHP_EOL);
 
             if (! empty($detail['clientStatuses'])) {
                 $this->saveClientStatuses($detail['clientStatuses'], $project);
             }
-            //self::log(__FUNCTION__ . ": clientStatuses saved: " . PHP_EOL);
+            // self::log(__FUNCTION__ . ": clientStatuses saved: " . PHP_EOL);
 
             $this->getFeedCommentFiles($project, 'Project');
 
@@ -448,7 +450,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $query = User::find();
-        Console::startProgress(0, 100);
+        Console::startProgress(0, 100, "Profiles");
         foreach ($query->each() as $key => $user) {
 
             $this->saveUserId($user->id, true);
@@ -468,46 +470,15 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-        foreach ($data['list'] as $detail) {
-            $client = Client::find()->where([
-                'id' => $detail['id']
-            ])->one();
 
-            if ($client != null) {
-                continue;
-            }
+        $count = count($data['list']);
+        Console::startProgress(0, $count, "Clients");
 
-            $client = new Client();
-            $client->loadDefaultValues();
-            $client->setAttributes($detail);
-            $client->id = $detail['id'];
-            $client->email = isset($detail['contact_email']) ? $detail['contact_email'] : "invalid@nomeail.com";
-            $client->phone = isset($detail['contact_phone']) ? $detail['contact_phone'] : null;
-            $client->created_on = $detail['create_time'];
-            $client->created_by_id = $detail['create_user_id'];
-
-            $client->state_id = ($detail['state_id'] == 0) ? Client::STATE_ACTIVE : Client::STATE_INACTIVE;
-            $user = User::findOne($client->created_by_id);
-            if ($user == null) {
-                $client->created_by_id = 3;
-            }
-            if (isset($client->created_on) && $client->created_on == "0000-00-00 00:00:00") {
-                $client->created_on = date('Y-m-d H:i:s');
-            }
-            try {
-
-                if (! $client->save()) {
-                    VarDumper::dump($client->errors);
-                    continue;
-                }
-
-                $this->getFeedCommentFiles($client, 'Client');
-            } catch (Exception $e) {
-                self::log(__FUNCTION__ . $e->getMessage());
-                self::log(__FUNCTION__ . $e->getTraceAsString());
-                // return false;
-            }
+        foreach ($data['list'] as $key => $detail) {
+            $this->saveClient($detail);
+            Console::updateProgress($key, $count);
         }
+        Console::endProgress();
     }
 
     public function actionSkills()
@@ -689,8 +660,8 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['reviewFeedbacks'])) {
                     $this->saveReviewFeedbacks($detail['reviewFeedbacks']);
                 }
-                if (! empty($detail['reviewSelves'])) {
-                    $this->saveReviewSelves($detail['reviewSelves']);
+                if (! empty($detail['reviewSelf'])) {
+                    $this->saveReviewSelves($detail['reviewSelf']);
                 }
                 $this->getFeedCommentFiles($goal, 'ReviewGoal');
             } catch (Exception $e) {
@@ -1110,7 +1081,7 @@ class MigrateDataController extends TMigrateDataController
             $expense->setAttributes($detail);
             $expense->id = $detail['id'];
             $expense->created_on = $detail['create_time'];
-            $expense->currency_id = 1;
+            $expense->currency_id = $detail['currency'];
             $expense->company_id = isset($detail['company']) ? $detail['company']['id'] : 1;
             $expense->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($expense->created_by_id);
@@ -1286,7 +1257,7 @@ class MigrateDataController extends TMigrateDataController
             $vendor->loadDefaultValues();
             $vendor->setAttributes($detail);
             $vendor->id = $detail['id'];
-            $vendor->full_name = ($detail['full_name'] != null) ? $detail['full_name'] : "o";
+            $vendor->full_name = ($detail['full_name'] != null) ? $detail['full_name'] : "Not Set";
             $vendor->state_id = ($detail['state_id'] == 0) ? Vendor::STATE_ACTIVE : Vendor::STATE_INACTIVE;
             $vendor->created_on = $detail['create_time'];
             if (! filter_var($vendor->email, FILTER_VALIDATE_EMAIL)) {

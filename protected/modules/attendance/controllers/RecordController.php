@@ -898,7 +898,7 @@ class RecordController extends TController
         }
 
         if (! empty($get)) {
-            $model->company_id = $get['id'];
+            $model->company_id = $get['cid'];
         } else {
             $model->company_id = 1;
         }
@@ -907,7 +907,12 @@ class RecordController extends TController
             $model->day = $date;
             $model->setAttribute('day', $date);
         }
+        if ($user_id != null) {
+            $user = User::findOne($user_id);
+            $model->user_id = $user->full_name;
+        }
         if ($date != null) {
+            $model->day = $date;
             $profile = Profile::findActive()->andWhere([
                 'company_id' => $model->company_id
             ]);
@@ -923,7 +928,7 @@ class RecordController extends TController
                 }
             }
         }
-
+        
         return $this->render('mark', [
             'model' => $model,
             'date' => $date,

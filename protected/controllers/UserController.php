@@ -56,7 +56,6 @@ class UserController extends TController
                             'view',
                             'logout',
                             'changepassword',
-                            'image',
                             'toggle',
                             'image-manager',
                             'image-upload',
@@ -101,7 +100,8 @@ class UserController extends TController
                             'resetpassword',
                             'profileImage',
                             'download',
-                            'add-admin'
+                            'add-admin',
+                            'image',
                         ],
                         'allow' => true,
                         'roles' => [
@@ -657,11 +657,11 @@ class UserController extends TController
         Yii::$app->session->set('is_collapsed', $is_collapsed);
     }
 
-    protected function findModel($id)
+    protected function findModel($id, $accessCheck = true)
     {
         if (($model = User::findOne($id)) !== null) {
 
-            if (! ($model->isAllowed()))
+            if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
