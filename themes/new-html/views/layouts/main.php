@@ -114,7 +114,13 @@ $this->beginBody()?>
 
 				<!--logo and logo icon start-->
 				<div class="logo theme-logo-bg hidden-xs hidden-sm">
-					<a href="<?= Url::home();?>"><h3><?= Yii::$app->name ?></h3> </a>
+					<div class="panel-header">
+									<div class="logo">
+										<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span>
+
+										</a>
+									</div>
+								</div>
 				</div>
 
 
@@ -186,11 +192,10 @@ $this->beginBody()?>
 									<li><a
 										href="<?php
 
-echo Url::toRoute([
+        echo Url::toRoute([
             '/user/logout'
         ]);
-        ?>"> <i
-											class="fa fa-sign-out pull-right"></i> Log Out
+        ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out
 									</a></li>
 
 									<li><a href="http://192.168.10.33/pms/task/add/1066?type=1"> <i

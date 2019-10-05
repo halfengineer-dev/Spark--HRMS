@@ -1561,8 +1561,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function hasRank($rank_id)
     {
-        if ($this->role->rank_id >= $rank_id)
+        if ($this->role->rank_id >= $rank_id){
             return true;
+        }
         return false;
     }
 
@@ -1571,14 +1572,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         $role = UserRole::findByTitle($name);
 
-        if ($user == null)
+        if ($user == null || $role == null)
+        {
             return false;
-
-        if ($role == null)
-            return false;
+        }
 
         if ($user->role->rank_id >= $role->rank_id)
+        {
             return true;
+        }
         return false;
     }
 

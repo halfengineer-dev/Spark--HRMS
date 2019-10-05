@@ -119,7 +119,7 @@ class TBaseActiveRecord extends ActiveRecord
     }
     public function beforeStateChange($old_state_id, $state_id)
     { 
-        self::log ( "beforeStateChange from :$$old_state_id  to :$state_id");
+        self::log ( "beforeStateChange from :$old_state_id  to :$state_id");
     }
     
     public static function log($strings)

@@ -114,8 +114,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
@@ -135,7 +135,7 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($client);
             $model->id = $client['id'];
-            $model->email = $client['contact_email'];
+            $model->email = empty($client['contact_email']) ? null : $client['contact_email'];
             $model->phone = empty($client['contact_phone']) ? 'none' : $client['contact_phone'];
             $model->address = empty($client['address']) ? 'unknown' : $client['address'];
             $model->created_on = $client['create_time'];
@@ -146,8 +146,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($client);
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
             $this->getFeedCommentFiles($model, 'Client');
         }
@@ -211,9 +211,8 @@ class TMigrateDataController extends TConsoleController
             try {
 
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
-                    VarDumper::dump($task);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
 
                 $this->getFeedCommentFiles($model, 'Task');
@@ -264,8 +263,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
             $this->getFeedCommentFiles($model, 'ProjectMilestone');
         }
@@ -304,8 +303,8 @@ class TMigrateDataController extends TConsoleController
 
             try {
                 if (! $model->save()) {
-                    VarDumper::dump($model);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
                 $this->getFeedCommentFiles($model, 'ProjectInvoice');
             } catch (Exception $e) {
@@ -342,8 +341,8 @@ class TMigrateDataController extends TConsoleController
 
             try {
                 if (! $model->save()) {
-                    VarDumper::dump($model);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
 
                 $this->getFeedCommentFiles($model, 'ProjectFeedback');
@@ -378,10 +377,9 @@ class TMigrateDataController extends TConsoleController
 
             try {
                 if (! $model->save()) {
-                    VarDumper::dump($model);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
-               
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
             }
@@ -404,9 +402,8 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         } catch (Exception $e) {
             echo $e->getTraceAsString();
@@ -443,9 +440,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($team);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
         $this->getFeedCommentFiles($model, 'ProjectTeam');
@@ -505,13 +501,17 @@ class TMigrateDataController extends TConsoleController
             if (isset($model->end_date) && $model->end_date == "0000-00-00 00:00:00") {
                 $model->end_date = null;
             }
-
+            if (isset($model->start_date) && $model->end_date != null) {
+                if (strtotime($model->start_date) > strtotime($model->end_date)) {
+                    
+                    $model->end_date = date('Y-m-d H:i:s', strtotime('+1 day', strtotime($model->start_date))); 
+                }
+            }
             try {
 
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
-                    VarDumper::dump($request);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
                 $this->getFeedCommentFiles($model, 'TestRequest');
             } catch (Exception $e) {
@@ -548,9 +548,8 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($plan);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -571,9 +570,8 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -609,9 +607,8 @@ class TMigrateDataController extends TConsoleController
             try {
 
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
-                    VarDumper::dump($platform);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -686,7 +683,8 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $user->save()) {
-                VarDumper::dump($user->errors);
+                self::log(__FUNCTION__);
+                VarDumper::dump($user);
                 return false;
             }
         } catch (Exception $e) {
@@ -697,7 +695,7 @@ class TMigrateDataController extends TConsoleController
         self::log(__FUNCTION__ . ":Saved User: " . $user->email . PHP_EOL);
 
         if (isset($data['profile_image'])) {
-            self::log(__FUNCTION__ . ":Loading User: " . $data['profile_image'] . PHP_EOL);
+            self::log(__FUNCTION__ . ":Loading User Image: " . $data['profile_image'] . PHP_EOL);
 
             $this->saveFile($user, [
                 'id' => 0,
@@ -713,7 +711,6 @@ class TMigrateDataController extends TConsoleController
             $this->saveDepartment($data['department']);
         }
 
-       
         $this->getFeedCommentFiles($user, 'User');
 
         if ($loadProfile && ! empty($data['profiles'])) {
@@ -741,7 +738,8 @@ class TMigrateDataController extends TConsoleController
             // $model->created_by_id = $role['create_user_id'];
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
         return $model;
@@ -791,12 +789,11 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($profile);
-                VarDumper::dump($model->errors);
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
                 return false;
             }
-
-            $this->getFeedCommentFiles($model, 'Profile');
+            $this->getFeedCommentFiles($model, 'Profile', $profile['id']);
 
             if (isset($profile['epf_no']) || isset($profile['esi_no']) || isset($profile['pan_no']) || isset($profile['adhaar_number']) || isset($profile['passport_no'])) {
                 $identity = new Identity();
@@ -815,8 +812,8 @@ class TMigrateDataController extends TConsoleController
                     $identity->adhaar_number = "Not Set";
                 }
                 if (! $identity->save()) {
-                    VarDumper::dump($identity);
-                    VarDumper::dump($identity->errors);
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                     return false;
                 }
             }
@@ -847,10 +844,13 @@ class TMigrateDataController extends TConsoleController
         }
     }
 
-    protected function getFeedCommentFiles($model, $modelType)
+    protected function getFeedCommentFiles($model, $modelType, $old_id = null)
     {
         /* Get all feeds */
-        $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds/type/$modelType/model_id/" . $model->id);
+        if ($old_id == null) {
+            $old_id = $model->id;
+        }
+        $feeds_data_json = @file_get_contents(SERVER_URL . "/api/project/user-feeds?type=$modelType&model_id=" . $old_id);
         $feeds_data = json_decode($feeds_data_json, true);
 
         if ($feeds_data != null) {
@@ -863,7 +863,7 @@ class TMigrateDataController extends TConsoleController
         /* End of Feed data */
 
         /* Get all Comments */
-        $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments/type/$modelType/model_id/" . $model->id);
+        $comments_data_json = @file_get_contents(SERVER_URL . "/api/project/user-comments?type=$modelType&model_id=" . $old_id);
         $comments_data = json_decode($comments_data_json, true);
         if ($comments_data != null) {
             $comments_data = $comments_data['list'];
@@ -873,7 +873,7 @@ class TMigrateDataController extends TConsoleController
             $this->saveComments($comments_data, $model);
         }
         /* End of Comments data */
-        $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files/type/$modelType/model_id/" . $model->id);
+        $files_data_json = @file_get_contents(SERVER_URL . "/api/project/user-files?type=$modelType&model_id=" . $old_id);
         $files_data = json_decode($files_data_json, true);
         if ($files_data != null) {
             $files_data = $files_data['list'];
@@ -901,8 +901,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($company);
-                VarDumper::dump($model->errors);
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
             $this->getFeedCommentFiles($model, 'Company');
         }
@@ -933,7 +933,7 @@ class TMigrateDataController extends TConsoleController
 
             try {
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
+                    self::log( __FUNCTION__);
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -963,15 +963,14 @@ class TMigrateDataController extends TConsoleController
             $model->created_by_id = $feed['create_user_id'];
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
 
     protected function saveComments($comments, $user)
     {
-        // self::log(__FUNCTION__);
         $modelType = $user;
 
         foreach ($comments as $comment) {
@@ -994,9 +993,12 @@ class TMigrateDataController extends TConsoleController
                 $model->created_by_id = 3;
             }
 
-            if (! $model->save(false)) {
-                VarDumper::dump($model->errors);
-                // return false;
+            if (! $model->save()) {
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
+            }
+            if (! empty($comment['files'])) {
+                $this->saveFiles($comment['files'], $model);
             }
         }
     }
@@ -1024,8 +1026,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
@@ -1055,9 +1057,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                var_dump($salary);
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
             $this->getFeedCommentFiles($model, 'Salary');
         }
@@ -1087,7 +1088,8 @@ class TMigrateDataController extends TConsoleController
 
             try {
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1130,8 +1132,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
@@ -1174,8 +1176,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
@@ -1210,8 +1212,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
@@ -1246,8 +1248,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
@@ -1329,7 +1331,8 @@ class TMigrateDataController extends TConsoleController
 
             try {
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1355,8 +1358,8 @@ class TMigrateDataController extends TConsoleController
         try {
 
             if (! $skill->save()) {
-                VarDumper::dump($skill->errors);
-                return;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getMessage());
@@ -1395,9 +1398,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($skill);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
@@ -1433,12 +1435,9 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($skill);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
-
-            
         }
     }
 
@@ -1466,11 +1465,9 @@ class TMigrateDataController extends TConsoleController
             try {
 
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
-                    VarDumper::dump($savepollResponse);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
             }
@@ -1499,11 +1496,9 @@ class TMigrateDataController extends TConsoleController
             try {
 
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
-                    VarDumper::dump($reviewFeedback);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
             }
@@ -1530,9 +1525,8 @@ class TMigrateDataController extends TConsoleController
             try {
 
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
-                    VarDumper::dump($reviewSelf);
-                    // return false;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1578,10 +1572,9 @@ class TMigrateDataController extends TConsoleController
             try {
 
                 if (! $case->save()) {
-                    VarDumper::dump($case->errors);
-                    continue;
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                 }
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1606,11 +1599,9 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
-            
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
         }
@@ -1637,10 +1628,9 @@ class TMigrateDataController extends TConsoleController
                 $model->created_by_id = 3;
             }
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
-            
         }
     }
 
@@ -1665,10 +1655,9 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
-            
         }
     }
 
@@ -1695,11 +1684,9 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
-            
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
         }
@@ -1725,11 +1712,9 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
-            
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
         }
@@ -1755,11 +1740,9 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
-            
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
         }
@@ -1781,9 +1764,8 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1806,9 +1788,8 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1838,9 +1819,8 @@ class TMigrateDataController extends TConsoleController
                 }
                 try {
                     if (! $model->save()) {
-                        VarDumper::dump($model->errors);
-                        VarDumper::dump($post);
-                        // return false;
+                        self::log(__FUNCTION__);
+                        self::log(VarDumper::dumpAsString($model));
                     }
                 } catch (Exception $e) {
                     self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1865,9 +1845,8 @@ class TMigrateDataController extends TConsoleController
 
         try {
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($type);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         } catch (Exception $e) {
 
@@ -1905,9 +1884,8 @@ class TMigrateDataController extends TConsoleController
             }
 
             if (! $model->save()) {
-                VarDumper::dump($model->errors);
-                VarDumper::dump($achievement);
-                // return false;
+                self::log(__FUNCTION__);
+                self::log(VarDumper::dumpAsString($model));
             }
         }
     }
@@ -1955,10 +1933,10 @@ class TMigrateDataController extends TConsoleController
             try {
 
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
                     continue;
                 }
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -2016,5 +1994,9 @@ class TMigrateDataController extends TConsoleController
         if (is_numeric($id))
             return $list[$id];
         return $id;
+    }
+    public static function log($strings)
+    {
+    
     }
 }

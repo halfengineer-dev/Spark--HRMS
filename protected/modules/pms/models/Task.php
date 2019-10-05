@@ -10,6 +10,25 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 
+
+namespace app\modules\pms\models;
+
+use app\models\Feed;
+use app\models\File;
+use app\models\User;
+use app\modules\favorite\models\Item;
+use app\modules\gitlab\models\Commit;
+use app\modules\notification\models\Notification;
+use app\modules\pms\models\search\Task as TaskSearch;
+use app\modules\qa\models\Request;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\db\ActiveQuery;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use yii\helpers\Inflector;
+use yii\helpers\Url;
+
 /**
  * This is the model class for table "tbl_pms_task".
  *
@@ -40,24 +59,6 @@
  * @property TaskLink[] $taskLinks0
  * @property Timer[] $timers
  */
-namespace app\modules\pms\models;
-
-use app\models\Feed;
-use app\models\File;
-use app\models\User;
-use app\modules\favorite\models\Item;
-use app\modules\gitlab\models\Commit;
-use app\modules\notification\models\Notification;
-use app\modules\pms\models\search\Task as TaskSearch;
-use app\modules\qa\models\Request;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
-use yii\helpers\Inflector;
-use yii\helpers\Url;
-
 class Task extends \app\components\TActiveRecord
 {
 
@@ -1441,15 +1442,15 @@ class Task extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if (Yii::$app->user->identity->hasRank('100000')) {
+        if (User::isAdmin()) {
             return true;
         }
 
-          if ($this->project->hasAttribute('manager_id') && ($this->project->manager_id == Yii::$app->user->id)) {
+        if ($this->project->hasAttribute('manager_id') && ($this->project->manager_id == Yii::$app->user->id)) {
             return true;
         }
 
-         if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
+        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
 
@@ -1463,8 +1464,11 @@ class Task extends \app\components\TActiveRecord
 
         if (Yii::$app->user->identity->type_id == isset($this->assignTo) ? $this->assignTo->type_id : "") {
             return true;
-        } 
-
+        }
+        
+        if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
+            return false;
+        
         return parent::isAllowed();
     }
 }

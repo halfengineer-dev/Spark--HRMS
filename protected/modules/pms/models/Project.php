@@ -3,6 +3,24 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\pms\models;
+
+use app\models\EmailQueue;
+use app\models\Feed;
+use app\models\File;
+use app\models\User;
+use app\models\UserRole;
+use app\modules\company\models\Company;
+use app\modules\emailreader\models\Email;
+use app\modules\favorite\models\Item;
+use app\modules\gitlab\models\Event;
+use app\modules\pms\models\search\Project as ProjectSearch;
+use app\modules\qa\models\Request;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\db\ActiveQuery;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Inflector;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -45,25 +63,6 @@
  * @property Task[] $tasks
  * @property Team[] $teams
  */
-namespace app\modules\pms\models;
-
-use app\models\EmailQueue;
-use app\models\Feed;
-use app\models\File;
-use app\models\User;
-use app\models\UserRole;
-use app\modules\company\models\Company;
-use app\modules\emailreader\models\Email;
-use app\modules\favorite\models\Item;
-use app\modules\gitlab\models\Event;
-use app\modules\pms\models\search\Project as ProjectSearch;
-use app\modules\qa\models\Request;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
-use yii\helpers\Inflector;
-
 class Project extends \app\components\TActiveRecord
 {
 
@@ -109,24 +108,25 @@ class Project extends \app\components\TActiveRecord
         $projectteam->project_id = $this->id;
         $projectteam->save();
     }
+
     public function isAllowed($manager = false)
     {
         if (User::hasRole("Directors"))
             return true;
-            $query = Team::find()->where([
-                'user_id' => \Yii::$app->user->identity->id
-            ])->andWhere([
-                'project_id' => $this->id
-            ]);
-  
-            $count = $query->count();
-            if ($count > 0)
-                return true;
-                
-                if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
-                    return false;
-                    
-                    return parent::isAllowed();
+        $query = Team::find()->where([
+            'user_id' => \Yii::$app->user->identity->id
+        ])->andWhere([
+            'project_id' => $this->id
+        ]);
+
+        $count = $query->count();
+        if ($count > 0)
+            return true;
+
+        if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
+            return false;
+
+        return parent::isAllowed();
     }
 
     public static function getClientOptions()
@@ -626,18 +626,20 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-    
+
     public function getTasksCount()
     {
         return $this->hasMany(Task::className(), [
             'project_id' => 'id'
-        ])->andWhere([
+        ])
+            ->andWhere([
             '!=',
             'type_id',
             Task::TYPE_ISSUE
-        ])->count();
+        ])
+            ->count();
     }
-    
+
     public function getIssues()
     {
         return $this->hasMany(Task::className(), [
@@ -655,7 +657,7 @@ class Project extends \app\components\TActiveRecord
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
     }
-    
+
     public function getTeamUsers()
     {
         $data = [];
@@ -682,7 +684,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-    
+
     public function getEvents()
     {
         return $this->hasMany(Event::className(), [
@@ -1121,9 +1123,9 @@ class Project extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        //$old_manager_id = isset($this->oldAttributes['manager_id']) ? $this->oldAttributes['manager_id'] : $this->manager_id;
+        // $old_manager_id = isset($this->oldAttributes['manager_id']) ? $this->oldAttributes['manager_id'] : $this->manager_id;
 
-        if ( $insert || $old_state != $this->state_id) {
+        if ($insert || $old_state != $this->state_id) {
             $subject = $this->getSubject();
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
@@ -1357,8 +1359,7 @@ class Project extends \app\components\TActiveRecord
             ->andWhere([
             '<=',
             'state_id',
-           Task::STATE_UNDERREVIEW
-           
+            Task::STATE_UNDERREVIEW
         ])
             ->count();
     }
@@ -1400,7 +1401,7 @@ class Project extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function monthlyInprogress($company_id=null)
+    public static function monthlyInprogress($company_id = null)
     {
         $date = new \DateTime(date('Y-m'));
 
@@ -1437,7 +1438,7 @@ class Project extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function projectData($company_id = null,$new = false, $late = false, $onTime = false, $fail = false)
+    public static function projectData($company_id = null, $new = false, $late = false, $onTime = false, $fail = false)
     {
         $query = self::find()->alias('t');
 
@@ -1791,7 +1792,6 @@ class Project extends \app\components\TActiveRecord
             }
         }
     }
-
 
     public function getMilestonesTotal()
     {

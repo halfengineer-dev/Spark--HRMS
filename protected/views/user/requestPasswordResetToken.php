@@ -3,7 +3,7 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $form yii\bootstrap\ActiveForm */
-/* @var $model \frontend\models\PasswordResetRequestForm */
+/* @var $model \app\models\PasswordResetRequestForm */
 
 // $this->title = 'Request password reset';
 $this->params['breadcrumbs'][] = [

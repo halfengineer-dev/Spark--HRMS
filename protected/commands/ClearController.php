@@ -79,6 +79,8 @@ class ClearController extends TConsoleController
 
     public function actionDb($dontSkip = 0)
     {
+        self::log('clean db dontSkip:' . $dontSkip);
+        
         if (YII_ENV == 'prod')
             return;
 
