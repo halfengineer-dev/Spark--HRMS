@@ -63,9 +63,7 @@ ini_set('memory_limit', '-1');
 
 class MigrateDataController extends TMigrateDataController
 {
-
     const MAX_PROJECTS = 1300;
-
     const MAX_USERS = 750;
 
     public function actionIndex()
@@ -108,7 +106,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionDepartment()
     {
         self::log(__FUNCTION__);
-        $data_json = file_get_contents(SERVER_URL . "/api/project/departments");
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/departments");
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -157,9 +155,8 @@ class MigrateDataController extends TMigrateDataController
     public function actionCompany()
     {
         self::log(__FUNCTION__);
-        self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/company";
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -214,7 +211,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/designations";
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -258,7 +255,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/trainings";
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
 
@@ -316,8 +313,8 @@ class MigrateDataController extends TMigrateDataController
         while ($i < self::MAX_PROJECTS) {
             $i ++;
             $url = SERVER_URL . "/api/project/view/id/" . $i;
-            self::log(__FUNCTION__ . ":Loading :" . $url . PHP_EOL);
-            $data_json = file_get_contents($url);
+            //self::log(__FUNCTION__ . ":Loading :" . $url . PHP_EOL);
+            $data_json = @file_get_contents($url);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['detail'])) {
                 continue;
@@ -392,7 +389,7 @@ class MigrateDataController extends TMigrateDataController
                 continue;
             }
 
-            self::log(__FUNCTION__ . ":Saved Project: " . $project . PHP_EOL);
+           // self::log(__FUNCTION__ . ":Saved Project: " . $project . PHP_EOL);
 
             if (! empty($detail['tasks'])) {
                 $this->saveTasks($detail['tasks']);
@@ -410,20 +407,20 @@ class MigrateDataController extends TMigrateDataController
             if (! empty($detail['testRequests'])) {
                 $this->saveTestRequests($detail['testRequests']);
             }
-            self::log(__FUNCTION__ . ": testRequests saved: " . PHP_EOL);
+            //self::log(__FUNCTION__ . ": testRequests saved: " . PHP_EOL);
             if (! empty($detail['platforms'])) {
                 $this->savePlatforms($detail['platforms']);
             }
-            self::log(__FUNCTION__ . ": platforms saved: " . PHP_EOL);
+           // self::log(__FUNCTION__ . ": platforms saved: " . PHP_EOL);
             if (! empty($detail['projectFeedbacks'])) {
                 $this->saveprojectFeedbacks($detail['projectFeedbacks'], $project);
             }
-            self::log(__FUNCTION__ . ": projectFeedbacks saved: " . PHP_EOL);
+            //self::log(__FUNCTION__ . ": projectFeedbacks saved: " . PHP_EOL);
 
             if (! empty($detail['clientStatuses'])) {
                 $this->saveClientStatuses($detail['clientStatuses'], $project);
             }
-            self::log(__FUNCTION__ . ": clientStatuses saved: " . PHP_EOL);
+            //self::log(__FUNCTION__ . ": clientStatuses saved: " . PHP_EOL);
 
             $this->getFeedCommentFiles($project, 'Project');
 
@@ -465,7 +462,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/clients";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -518,7 +515,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/skills";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -578,7 +575,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/polls";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -635,7 +632,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/reviews";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -708,7 +705,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/test-case";
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -765,7 +762,7 @@ class MigrateDataController extends TMigrateDataController
             $yearMonth = date('Y-m-d', strtotime($date));
             $url = SERVER_URL . "/api/project/attendance/?year=" . $yearMonth;
             // echo $url;
-            $data_json = file_get_contents($url);
+            $data_json = @file_get_contents($url);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['list'])) {
                 continue;
@@ -829,7 +826,7 @@ class MigrateDataController extends TMigrateDataController
             $date = "2019-" . $i . "-01";
             $yearMonth = date('Y-m-d', strtotime($date));
             $url = SERVER_URL . "/api/project/attendance-event/?year=" . $yearMonth;
-            $data_json = file_get_contents($url);
+            $data_json = @file_get_contents($url);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['list'])) {
                 return;
@@ -890,7 +887,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/holidays";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -933,7 +930,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/leave-requests";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -986,7 +983,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/inventory";
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1032,7 +1029,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/wikis";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
 
@@ -1090,7 +1087,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/expenses";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
 
@@ -1204,7 +1201,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/annoucements";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
 
@@ -1269,7 +1266,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/vendors";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1325,7 +1322,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/user-status";
 
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1397,7 +1394,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionWarnings()
     {
         self::log(__FUNCTION__);
-        $data_json = file_get_contents(SERVER_URL . "/api/project/warnings");
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/warnings");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1448,7 +1445,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionAwardType()
     {
         self::log(__FUNCTION__);
-        $data_json = file_get_contents(SERVER_URL . "/api/project/award-type");
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/award-type");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1495,7 +1492,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionUserRelieve()
     {
         self::log(__FUNCTION__);
-        $data_json = file_get_contents(SERVER_URL . "/api/project/user-exit");
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/user-exit");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1552,7 +1549,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionReleaseSheets()
     {
         self::log(__FUNCTION__);
-        $data_json = file_get_contents(SERVER_URL . "/api/project/release-sheets");
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/release-sheets");
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
             return;
@@ -1598,7 +1595,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionProjectAgreements()
     {
         self::log(__FUNCTION__);
-        $data_json = file_get_contents(SERVER_URL . "/api/project/project-agreements");
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/project-agreements");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1648,7 +1645,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionQaDevices()
     {
         self::log(__FUNCTION__);
-        $data_json = file_get_contents(SERVER_URL . "/api/project/test-devices");
+        $data_json = @file_get_contents(SERVER_URL . "/api/project/test-devices");
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1692,7 +1689,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/hr-letter";
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
@@ -1750,7 +1747,7 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/template";
-        $data_json = file_get_contents($url);
+        $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
 
         if ($data == null || empty($data['list'])) {
