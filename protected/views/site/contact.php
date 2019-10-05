@@ -24,15 +24,12 @@ use app\modules\contact\widgets\ContactWidget;
 			<div class="row">
 				<div class="col-sm-4">
 					<div class="single-contact-option text-center">
-						<!-- <i class="fa fa-envelope"></i> -->
-						<span class="pe-icon pe-7s-mail-open-file"></span>
 						<h4>Email:</h4>
 						<p>info@jiwebtech.com</p>
 					</div>
 				</div>
 				<div class="col-sm-4">
 					<div class="single-contact-option text-center">
-						<span class="pe-icon pe-7s-map-2"></span>
 						<h4>Find Us at:</h4>
 						<span>jiWeb Technologies Pvt. Ltd. C-127, 2nd Floor, Phase 8,
 							Industrial Area, Sector 72 Mohali, Punjab</span>
@@ -40,9 +37,6 @@ use app\modules\contact\widgets\ContactWidget;
 				</div>
 				<div class="col-sm-4">
 					<div class="single-contact-option text-center">
-						<!-- <i class="fa fa-envelope"></i> -->
-						<span class="pe-icon pe-7s-mail-open-file"></span>
-
 						<h4 class="heading-title">Contact number:</h4>
 						<p>
 							Phone :+91 956 922 7788

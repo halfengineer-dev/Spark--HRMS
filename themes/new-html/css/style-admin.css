@@ -1,14 +1,14 @@
-@import
-	url('https://fonts.googleapis.com/css?family=Arimo|Bree+Serif|Fjalla+One|Gugi|Montserrat|Oswald|Roboto|Titillium+Web')
-	;
+
 
 body {
 	font-size: 12px !important;
-	font-family: 'Arimo', 'Roboto', sans-serif !important;
-}
 
-.ui-widget {
-	font-family: 'Arimo', 'Roboto', sans-serif !important;
+	font-family:'Roboto-Regular'!important;
+}
+.ui-widget
+{
+	font-family:'Roboto-Regular'!important;
+
 }
 
 @font-face {
@@ -16,7 +16,13 @@ body {
 	src: url(../fonts/Oswald-Regular.ttf);
 }
 
-h1, h2, h3, h4, h5, h6 {
+@font-face {
+  font-family:'Roboto-Regular';
+  src: url(../fonts/Roboto-Regular.ttf);
+}
+h1, h2, h3, h4, h5, h6
+{
+
 	font-family: 'Oswald-Regular';
 }
 
@@ -2677,6 +2683,21 @@ table tr.even {
 	color: #1fae66;
 }
 
+.mic-info.activity {
+    color: #000;
+    font-size: 14px;
+}
+.mic-info a
+{
+	font-size: 12px;
+    font-weight: 500;
+   color: #4caf50;
+}
+div#comments .menu-text a.label
+{
+	font-size: 14px;
+}
+
 .list-view.announcement-list .alert a {
 	color: #333333 !important;
 }
@@ -2684,6 +2705,7 @@ table tr.even {
 @media screen and (max-width: 1400px) and (min-width:991px) {
 	.widget-overview h3 {
 		font-size: 16px !important;
+
 	}
 	.widget-overview p {
 		margin-top: 0px !important;

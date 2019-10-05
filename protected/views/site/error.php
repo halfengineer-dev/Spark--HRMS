@@ -9,8 +9,11 @@ use yii\helpers\Html;
 ?>
 <!-- Main content -->
 <section class="content">
-
-	<div class="error-page">
+	<div class="container">
+		<div class="login-box">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="error-page">
 		<h2 class="headline text-info">
 			<i class="fa fa-warning text-yellow"></i>
 		</h2>
@@ -28,6 +31,10 @@ use yii\helpers\Html;
 					to dashboard</a> or try using the search form.
 			</p>
 		</div>
+	</div>
+			</div>
+		</div>
+	</div>
 	</div>
 
 </section>
