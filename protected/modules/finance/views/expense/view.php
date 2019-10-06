@@ -5,16 +5,20 @@ use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Expense */
 
-/*$this->title =  $model->label() .' : ' . $model->title; */
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Expenses'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+/* $this->title = $model->label() .' : ' . $model->title; */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Expenses'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="expense-view panel-body">
+		<div class="expense-view panel-body">
 			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
 
 
@@ -24,24 +28,29 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-		<div class="col-md-6">
-		<p> <strong>DESCRIPTION: </strong>
+			<div class="col-md-6">
+				<p>
+					<strong>DESCRIPTION: </strong>
 		<?php  echo $model->description;?> </p>
-		</div>
-		
-		<div class="col-md-6">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'expense-detail-view',
+			</div>
+
+			<div class="col-md-6">
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'expense-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
-           // 'title',
+            // 'title',
             [
-			'attribute' => 'currency_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('currency_id'),
-			],
+                'attribute' => 'currency_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('currency_id')
+            ],
             'amount',
             'day:date',
             'due_date:date',
@@ -50,58 +59,60 @@ $this->params['breadcrumbs'][] = (string)$model;
             'check_file',
             'check_no',
             [
-			'attribute' => 'type_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('type_id'),
-			],
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('type_id')
+            ],
            /*  [
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),], */
             /*'description:html',*/
             [
-			'attribute' => 'company_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('company_id'),
-			],
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('company_id')
+            ],
             'created_on:datetime',
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
-        ],
-    ]) ?>
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
 
 </div>
 
 
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="expense-panel">
+		<div class=" panel-body ">
+			<div class="expense-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">

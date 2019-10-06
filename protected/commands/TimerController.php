@@ -19,10 +19,7 @@ class TimerController extends TConsoleController
 
     const MAX_ATTEMPTS = 5;
 
-    public function log($string)
-    {
-        echo $string . PHP_EOL;
-    }
+
     /**
      * Send pending emails
      * @return string
@@ -49,11 +46,11 @@ class TimerController extends TConsoleController
         $last_backup = $settings->getValue('last_backup', '2017-10-10');
         $last_backup_time = strtotime($last_backup);
         $next_backup_time = strtotime("+" . $backup_interval . "days", $last_backup_time);
-        $this->log(__FUNCTION__ . ":last_backup_time = $last_backup_time  and next_backup_time=$next_backup_time");
+        self::log(__FUNCTION__ . ":last_backup_time = $last_backup_time  and next_backup_time=$next_backup_time");
         if (time() >= $next_backup_time) {
             $settings->setValue('last_backup', date("Y-m-d H:i:s"));
             if (! $sql->startBackup()) {
-                $this->log(__FUNCTION__ . ":Started");
+                self::log(__FUNCTION__ . ":Started");
             }
             $tables = $sql->getTables();
             foreach ($tables as $tableName) {
@@ -64,7 +61,7 @@ class TimerController extends TConsoleController
             }
             
             $sqlFile = $sql->endBackup();
-            $this->log(__FUNCTION__ . ":Finished : " . $sqlFile);
+            self::log(__FUNCTION__ . ":Finished : " . $sqlFile);
             return $sqlFile;
         }
     }

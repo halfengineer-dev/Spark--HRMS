@@ -406,11 +406,12 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $query = User::find();
-        Console::startProgress(0, 100, "Profiles");
+        $count = $query->count();
+        Console::startProgress(0, $count, "Profiles");
         foreach ($query->each() as $key => $user) {
 
             $this->saveUserId($user->id, true);
-            Console::updateProgress($key, 100);
+            Console::updateProgress($key, $count);
         }
         Console::endProgress();
     }
