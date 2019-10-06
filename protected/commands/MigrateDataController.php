@@ -34,7 +34,6 @@ use app\modules\inventory\models\Consume;
 use app\modules\inventory\models\Item;
 use app\modules\inventory\models\Order;
 use app\modules\pms\models\Agreement;
-use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheet;
 use app\modules\poll\models\Post;
@@ -142,7 +141,7 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 if (! $department->save(false)) {
-                    VarDumper::dump($department->errors);
+                    self::log(VarDumper::dumpAsString($department));
                     continue;
                 }
                 $this->getFeedCommentFiles($department, 'Department');
@@ -188,8 +187,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $company->save()) {
-                    VarDumper::dump($company->errors);
-                    VarDumper::dump($detail);
+                    self::log(VarDumper::dumpAsString($company));
                     continue;
                 }
                 if (! empty($detail['files'])) {
@@ -240,7 +238,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $designation->save()) {
-                    VarDumper::dump($designation->errors);
+                    self::log(VarDumper::dumpAsString($designation));
                     continue;
                 }
 
@@ -294,7 +292,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $trainingSession->save()) {
-                    VarDumper::dump($trainingSession->errors);
+                    self::log(VarDumper::dumpAsString($trainingSession));
                     continue;
                 }
 
@@ -386,8 +384,7 @@ class MigrateDataController extends TMigrateDataController
             }
             if (! $project->save()) {
 
-                VarDumper::dump($project->errors);
-                VarDumper::dump($detail);
+                self::log(VarDumper::dumpAsString($project));
                 continue;
             }
 
@@ -521,7 +518,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $skill->save()) {
-                    VarDumper::dump($skill->errors);
+                    self::log(VarDumper::dumpAsString($skill));
                     continue;
                 }
 
@@ -579,7 +576,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $poll->save()) {
-                    VarDumper::dump($poll->errors);
+                    self::log(VarDumper::dumpAsString($poll));
                     continue;
                 }
 
@@ -653,7 +650,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $goal->save()) {
-                    VarDumper::dump($goal->errors);
+                    self::log(VarDumper::dumpAsString($goal));
                     continue;
                 }
 
@@ -713,7 +710,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $case->save()) {
-                    VarDumper::dump($case->errors);
+                    self::log(VarDumper::dumpAsString($case));
                     continue;
                 }
             } catch (Exception $e) {
@@ -768,7 +765,7 @@ class MigrateDataController extends TMigrateDataController
                 try {
 
                     if (! $attendance->save()) {
-                        VarDumper::dump($attendance->errors);
+                        self::log(VarDumper::dumpAsString($attendance));
                         continue;
                     }
 
@@ -831,7 +828,7 @@ class MigrateDataController extends TMigrateDataController
                 try {
 
                     if (! $event->save()) {
-                        VarDumper::dump($event->errors);
+                        self::log(VarDumper::dumpAsString($event));
                         continue;
                     }
 
@@ -885,7 +882,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $holiday->save()) {
-                    VarDumper::dump($holiday->errors);
+                    self::log(VarDumper::dumpAsString($holiday));
                     continue;
                 }
             } catch (Exception $e) {
@@ -937,7 +934,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $leaveRequest->save()) {
-                    VarDumper::dump($leaveRequest->errors);
+                    self::log(VarDumper::dumpAsString($leaveRequest));
                     continue;
                 }
 
@@ -984,7 +981,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $item->save()) {
-                    VarDumper::dump($item->errors);
+                    self::log(VarDumper::dumpAsString($item));
                     continue;
                 }
             } catch (Exception $e) {
@@ -1040,7 +1037,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $document->save()) {
-                    VarDumper::dump($document->errors);
+                    self::log(VarDumper::dumpAsString($document));
                     continue;
                 }
 
@@ -1093,7 +1090,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $expense->save()) {
-                    VarDumper::dump($expense->errors);
+                    self::log(VarDumper::dumpAsString($expense));
                     continue;
                 }
 
@@ -1110,14 +1107,8 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/assets";
-
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/525.13 (KHTML, like Gecko) Chrome/0.A.B.C Safari/525.13");
-        $data_json = curl_exec($ch);
-        curl_close($ch);
+        $data_json = @file_get_contents($url);
+        
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1154,7 +1145,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $device->save()) {
-                    VarDumper::dump($device->errors);
+                    self::log(VarDumper::dumpAsString($device));
                     continue;
                 }
 
@@ -1207,7 +1198,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $post->save()) {
-                    VarDumper::dump($post->errors);
+                    self::log(VarDumper::dumpAsString($post));
                     continue;
                 }
 
@@ -1275,7 +1266,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $vendor->save()) {
-                    VarDumper::dump($vendor->errors);
+                    self::log(VarDumper::dumpAsString($vendor));
                     continue;
                 }
 
@@ -1341,7 +1332,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $userStatus->save()) {
-                    VarDumper::dump($userStatus->errors);
+                    self::log(VarDumper::dumpAsString($userStatus));
                     continue;
                 }
 
@@ -1400,7 +1391,7 @@ class MigrateDataController extends TMigrateDataController
             }
             try {
                 if (! $warning->save()) {
-                    VarDumper::dump($warning->errors);
+                    self::log(VarDumper::dumpAsString($warning));
                     continue;
                 }
 
@@ -1445,7 +1436,7 @@ class MigrateDataController extends TMigrateDataController
             }
             try {
                 if (! $awardType->save()) {
-                    VarDumper::dump($awardType->errors);
+                    self::log(VarDumper::dumpAsString($awardType));
                     continue;
                 }
 
@@ -1505,7 +1496,7 @@ class MigrateDataController extends TMigrateDataController
             }
             try {
                 if (! $relieve->save()) {
-                    VarDumper::dump($relieve->errors);
+                    self::log(VarDumper::dumpAsString($relieve));
                     continue;
                 }
                 $this->getFeedCommentFiles($relieve, 'UserExit');
@@ -1546,7 +1537,7 @@ class MigrateDataController extends TMigrateDataController
 
             try {
                 if (! $model->save()) {
-                    VarDumper::dump($model->errors);
+                    self::log(VarDumper::dumpAsString($model));
                     // return false;
                 }
 
@@ -1601,7 +1592,7 @@ class MigrateDataController extends TMigrateDataController
             }
             try {
                 if (! $projectAgreement->save()) {
-                    VarDumper::dump($projectAgreement->errors);
+                    self::log(VarDumper::dumpAsString($projectAgreement));
                     continue;
                 }
                 $this->getFeedCommentFiles($projectAgreement, 'ProjectAgreement');
@@ -1645,7 +1636,7 @@ class MigrateDataController extends TMigrateDataController
             }
             try {
                 if (! $device->save()) {
-                    VarDumper::dump($device->errors);
+                    self::log(VarDumper::dumpAsString($device));
                     continue;
                 }
             } catch (Exception $e) {
@@ -1702,8 +1693,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $employeeDocument->save(false)) {
-                    VarDumper::dump($employeeDocument->errors);
-                    VarDumper::dump($detail);
+                    self::log(VarDumper::dumpAsString($employeeDocument));
                     continue;
                 }
             } catch (Exception $e) {
@@ -1748,8 +1738,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $template->save(false)) {
-                    VarDumper::dump($template->errors);
-                    VarDumper::dump($detail);
+                    self::log(VarDumper::dumpAsString($template));
                     continue;
                 }
             } catch (Exception $e) {

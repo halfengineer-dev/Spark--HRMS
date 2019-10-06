@@ -135,7 +135,7 @@ class TDefaultData
             [
                 'id' => 10,
                 'title' => 'IT Admins',
-                'rank_id' => 3000,
+                'rank_id' => 50000,
                 'modules' => [
                     'pms',
                     'favorite',

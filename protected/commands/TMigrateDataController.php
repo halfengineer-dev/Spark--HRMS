@@ -11,61 +11,61 @@
  */
 namespace app\commands;
 
+use app\components\TConsoleController;
 use app\models\Department;
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
 use app\models\UserRole;
+use app\modules\announcement\models\Category as AnnouncementCategory;
+use app\modules\announcement\models\PostUser;
 use app\modules\asset\models\Type as AssetType;
 use app\modules\attendance\models\AccessCard;
 use app\modules\comment\models\Comment;
 use app\modules\company\models\Company;
+use app\modules\employee\models\Address;
+use app\modules\employee\models\Award;
+use app\modules\employee\models\Bank;
+use app\modules\employee\models\Designation;
+use app\modules\employee\models\Education;
+use app\modules\employee\models\Family;
+use app\modules\employee\models\Identity;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
+use app\modules\employee\models\Reference;
 use app\modules\employee\models\Skill as EmployeeSkill;
 use app\modules\employee\models\WorkHistory;
 use app\modules\finance\models\Currency;
 use app\modules\finance\models\ExpenseType;
+use app\modules\finance\models\VendorType;
+use app\modules\inventory\models\Consume;
 use app\modules\inventory\models\Order;
 use app\modules\pms\models\Client;
+use app\modules\pms\models\ClientFeedback;
+use app\modules\pms\models\ClientStatus;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
+use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectPlatform;
+use app\modules\pms\models\ReleaseSheetItem;
+use app\modules\pms\models\SkillProject;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\poll\models\Response;
+use app\modules\poll\models\Type as PollType;
 use app\modules\qa\models\Request;
 use app\modules\qa\models\TestCase;
 use app\modules\qa\models\TestCaseType;
+use app\modules\qa\models\TestPlan;
 use app\modules\qa\models\Type;
 use app\modules\review\models\Feedback as ReviewFeedback;
 use app\modules\review\models\My as MyFeedback;
+use app\modules\skill\models\Type as SkillType;
 use app\modules\training\models\Feedback;
 use app\modules\wiki\models\DocumentType;
 use yii\base\Exception;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
-use app\modules\finance\models\VendorType;
-use app\modules\announcement\models\Category as AnnouncementCategory;
-use app\modules\announcement\models\PostUser as PostUser;
-use app\modules\poll\models\Type as PollType;
-use app\modules\qa\models\TestPlan;
-use app\modules\skill\models\Type as SkillType;
-use app\modules\inventory\models\Consume;
-use app\components\TConsoleController;
-use app\modules\employee\models\Award;
-use app\modules\employee\models\Address;
-use app\modules\employee\models\Reference;
-use app\modules\employee\models\Family;
-use app\modules\employee\models\Education;
-use app\modules\employee\models\Bank;
-use app\modules\pms\models\ClientFeedback;
-use app\modules\pms\models\ClientStatus;
-use app\modules\pms\models\SkillProject;
-use app\modules\pms\models\Project;
-use app\modules\employee\models\Identity;
-use app\modules\pms\models\ReleaseSheetItem;
-use app\modules\employee\models\Designation;
 
 class TMigrateDataController extends TConsoleController
 {
@@ -736,7 +736,7 @@ class TMigrateDataController extends TConsoleController
     protected function saveRole($role)
     {
         $model = UserRole::findOne([
-            'title' => $role['title']
+            'rank_id' => $role['rank_id']
         ]);
         if ($model == null) {
             $model = new UserRole();
@@ -748,6 +748,8 @@ class TMigrateDataController extends TConsoleController
             if (! $model->save()) {
                 self::log(__FUNCTION__);
                 self::log(VarDumper::dumpAsString($model));
+                self::log(VarDumper::dumpAsString($role));
+                exit;
             }
         }
         return $model;
@@ -972,7 +974,7 @@ class TMigrateDataController extends TConsoleController
 
             if (! $model->save()) {
                 self::log(__FUNCTION__);
-                self::log(VarDumper::dumpAsString($model));
+                //self::log(VarDumper::dumpAsString($model));
             }
         }
     }
