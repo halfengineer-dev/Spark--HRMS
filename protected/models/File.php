@@ -4,6 +4,14 @@
  * Company: ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\models;
+
+use app\modules\pms\models\Project;
+use Yii;
+use yii\helpers\ArrayHelper;
+use yii\helpers\StringHelper;
+use yii\helpers\VarDumper;
+use yii\web\UploadedFile;
 
 /**
  * This is the model class for table "tbl_file".
@@ -16,19 +24,10 @@
  * @property integer $model_id
  * @property integer $project_id
  * @property integer $type_id
- * @property string $create_time
+ * @property string $created_on
  * @property integer $created_by_id
  *
  */
-namespace app\models;
-
-use app\modules\pms\models\Project;
-use Yii;
-use yii\helpers\ArrayHelper;
-use yii\helpers\StringHelper;
-use yii\helpers\VarDumper;
-use yii\web\UploadedFile;
-
 class File extends \app\components\TActiveRecord
 {
 
@@ -78,14 +77,13 @@ class File extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            /*
-             * if (! isset($this->create_time))
-             * $this->create_time = date('Y-m-d H:i:s');
-             */
-            if (\Yii::$app instanceof yii\console\Application)
-                $this->created_by_id = 1;
-            if (! isset($this->created_by_id))
-                $this->created_by_id = Yii::$app->user->id;
+            if (! isset($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+
+            if (! isset($this->created_by_id)) {
+                $this->created_by_id = self::getCurrentUser();
+            }
         } else {}
         return parent::beforeValidate();
     }
@@ -129,7 +127,8 @@ class File extends \app\components\TActiveRecord
                 'integer'
             ],
             [
-                [ // 'create_time'
+                [ 
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -188,7 +187,7 @@ class File extends \app\components\TActiveRecord
             'model_id' => Yii::t('app', 'Model'),
             'project_id' => Yii::t('app', 'Project'),
             'type_id' => Yii::t('app', 'Type'),
-            // 'create_time' => Yii::t('app', 'Create Time'),
+            'created_on' => Yii::t('app', 'Create On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -232,7 +231,7 @@ class File extends \app\components\TActiveRecord
         $json['model_id'] = $this->model_id;
         $json['project_id'] = $this->project_id;
         $json['type_id'] = $this->type_id;
-        // $json['create_time'] = $this->create_time;
+        $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy
@@ -318,8 +317,7 @@ class File extends \app\components\TActiveRecord
         if ($model instanceof Project) {
             $attachment->project_id = $model->id;
             $attachment->type_id = 1;
-        }
-        else if ($model->hasAttribute('project_id')) {
+        } else if ($model->hasAttribute('project_id')) {
             $attachment->project_id = $model->project->id;
             $attachment->type_id = 1;
         }
@@ -352,7 +350,7 @@ class File extends \app\components\TActiveRecord
         $attachment->key = $filename;
 
         if (! $attachment->save()) {
-            VarDumper::dump($attachment->errors);
+            VarDumper::dump($attachment);
             return null;
         }
         return $attachment;
@@ -367,10 +365,9 @@ class File extends \app\components\TActiveRecord
     public function getFullPath()
     {
         $dir = StringHelper::basename($this->model_type);
-        
-        $path = UPLOAD_PATH . $dir . '/' .$this->key;
-        if ( is_file($path ))
-        {
+
+        $path = UPLOAD_PATH . $dir . '/' . $this->key;
+        if (is_file($path)) {
             return $path;
         }
         return UPLOAD_PATH . $this->key;

@@ -20,7 +20,6 @@ use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Holiday;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
-use app\modules\company\models\Company;
 use app\modules\employee\models\AwardType;
 use app\modules\employee\models\Designation;
 use app\modules\employee\models\Document as EmployeeDocument;
@@ -163,47 +162,7 @@ class MigrateDataController extends TMigrateDataController
             return;
         }
         foreach ($data['list'] as $detail) {
-            $company = Company::find()->where([
-                'id' => $detail['id']
-            ])->one();
-
-            if ($company != null) {
-                continue;
-            }
-
-            $company = new Company();
-            $company->loadDefaultValues();
-            $company->setAttributes($detail);
-            $company->id = $detail['id'];
-            $company->title = current(explode(' ', $detail['name']));
-            $company->legal_name = $detail['name'];
-            $company->created_on = $detail['create_time'];
-            $company->created_by_id = $detail['create_user_id'];
-            $user = User::findOne($company->created_by_id);
-            if ($user == null) {
-                $company->created_by_id = 1;
-            }
-
-            try {
-
-                if (! $company->save()) {
-                    self::log(VarDumper::dumpAsString($company));
-                    continue;
-                }
-                if (! empty($detail['files'])) {
-                    $this->saveFiles($detail['files'], $company);
-                }
-                if (! empty($detail['comments'])) {
-                    $this->saveComments($detail['comments'], $company);
-                }
-                if (! empty($detail['feeds'])) {
-                    $this->saveFeeds($detail['feeds'], $company);
-                }
-            } catch (Exception $e) {
-                self::log(__FUNCTION__ . $e->getMessage());
-                self::log(__FUNCTION__ . $e->getTraceAsString());
-                // return false;
-            }
+            $this->saveCompany($detail);
         }
     }
 
@@ -1079,6 +1038,10 @@ class MigrateDataController extends TMigrateDataController
             $expense->id = $detail['id'];
             $expense->created_on = $detail['create_time'];
             $expense->currency_id = $detail['currency'];
+            if (! empty($detail['currency'])) {
+                $c = $this->saveCurrency($detail['currency']);
+                $expense->currency_id = $c->id;
+            }
             $expense->company_id = isset($detail['company']) ? $detail['company']['id'] : 1;
             $expense->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $user = User::findOne($expense->created_by_id);
@@ -1108,7 +1071,6 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/assets";
         $data_json = @file_get_contents($url);
-        
 
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {

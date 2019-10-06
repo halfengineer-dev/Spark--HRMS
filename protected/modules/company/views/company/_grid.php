@@ -32,7 +32,7 @@ use yii\widgets\Pjax;
 
             'id',
             ['attribute' => 'logo_file','format'=>'image',
-             'value' => function ($data) { return $data->getImageUrl($data->logo_file);  },],
+             'value' => function ($data) { return $data->getImageUrl(true);  },],
             'title',
             'legal_name',
             /* 'address',*/

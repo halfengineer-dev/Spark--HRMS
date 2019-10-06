@@ -101,7 +101,7 @@ class UserController extends TController
                             'profileImage',
                             'download',
                             'add-admin',
-                            'image',
+                            'image'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -559,10 +559,14 @@ class UserController extends TController
     {
         $model = $this->findModel($id, false);
 
-        $file = UPLOAD_PATH . $model->profile_file;
+        $image = $model->profile->profileImage;
+
+        if ($image != null) {
+            $file = $image->getFullPath();
+        }
 
         if (! is_file($file)) {
-            $images = $model->userFiles;
+            $images = $model->profile->profileImage;
             if (! empty($images)) {
                 $file = $images[0]->getFullPath();
             }

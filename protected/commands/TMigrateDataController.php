@@ -135,6 +135,7 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($client);
             $model->id = $client['id'];
+            $model->state_id = $client['state_id'];
             $model->email = empty($client['contact_email']) ? 'invalid@nomeail.com' : $client['contact_email'];
             $model->phone = empty($client['contact_phone']) ? 'none' : $client['contact_phone'];
             $model->address = empty($client['address']) ? 'unknown' : $client['address'];
@@ -266,8 +267,8 @@ class TMigrateDataController extends TConsoleController
                 $model->actual_start_date = null;
             }
             if (! empty($milestone['currency'])) {
-                $this->saveCurrency($milestone['currency']);
-                $model->currency_type = Currency::getByName($milestone['currency']['name'])->id;
+                $c = $this->saveCurrency($milestone['currency']);
+                $model->currency_type = $c->id;
             }
 
             if (! $model->save()) {
@@ -301,9 +302,9 @@ class TMigrateDataController extends TConsoleController
                 $model->created_by_id = 3;
             }
             if (! empty($invoice['currency'])) {
-                $this->saveCurrency($invoice['currency']);
+                $c = $this->saveCurrency($invoice['currency']);
 
-                $model->currency_type_id = Currency::getByName($invoice['currency']['name'])->id;
+                $model->currency_type_id = $c->id;
             }
             if (isset($model->created_on) && $model->created_on == "0000-00-00 00:00:00") {
                 $model->created_on = null;
@@ -399,23 +400,24 @@ class TMigrateDataController extends TConsoleController
         $model = Currency::findOne([
             'name' => $type['name']
         ]);
-        if ($model != null) {
-            return;
-        }
-        $model = new Currency();
-        $model->loadDefaultValues();
-        $model->setAttributes($type);
-        // $model->id = $type['id'];
-        $model->state_id = Type::STATE_ACTIVE;
+        if ($model == null) {
 
-        try {
-            if (! $model->save()) {
-                self::log(__FUNCTION__);
-                self::log(VarDumper::dumpAsString($model));
+            $model = new Currency();
+            $model->loadDefaultValues();
+            $model->setAttributes($type);
+            // $model->id = $type['id'];
+            $model->state_id = Type::STATE_ACTIVE;
+
+            try {
+                if (! $model->save()) {
+                    self::log(__FUNCTION__);
+                    self::log(VarDumper::dumpAsString($model));
+                }
+            } catch (Exception $e) {
+                echo $e->getTraceAsString();
             }
-        } catch (Exception $e) {
-            echo $e->getTraceAsString();
         }
+        return $model;
     }
 
     protected function saveTeam($teams)
@@ -749,7 +751,7 @@ class TMigrateDataController extends TConsoleController
                 self::log(__FUNCTION__);
                 self::log(VarDumper::dumpAsString($model));
                 self::log(VarDumper::dumpAsString($role));
-                exit;
+                exit();
             }
         }
         return $model;
@@ -974,7 +976,7 @@ class TMigrateDataController extends TConsoleController
 
             if (! $model->save()) {
                 self::log(__FUNCTION__);
-                //self::log(VarDumper::dumpAsString($model));
+                // self::log(VarDumper::dumpAsString($model));
             }
         }
     }
