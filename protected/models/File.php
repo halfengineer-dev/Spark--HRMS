@@ -12,6 +12,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use yii\web\UploadedFile;
+use phpDocumentor\Reflection\DocBlock\Tags\Param;
 
 /**
  * This is the model class for table "tbl_file".
@@ -127,7 +128,7 @@ class File extends \app\components\TActiveRecord
                 'integer'
             ],
             [
-                [ 
+                [
                     'created_on'
                 ],
                 'safe'
@@ -402,5 +403,13 @@ class File extends \app\components\TActiveRecord
                 }
             }
         }
+    }
+
+    public function isAllowed($manager = false)
+    {
+        if ($this->getModel()->isAllowed()) {
+            return true;
+        }
+        return parent::isAllowed();
     }
 }

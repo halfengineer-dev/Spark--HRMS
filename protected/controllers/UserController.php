@@ -34,7 +34,6 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UploadedFile;
-use app\models\File;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -685,7 +684,7 @@ class UserController extends TController
                         'url' => [
                             'add'
                         ],
-                        'visible' => User::isAdmin()
+                        'visible' => User::isAdmin() || User::hasDepartment('HR')
                     );
                 }
                 break;

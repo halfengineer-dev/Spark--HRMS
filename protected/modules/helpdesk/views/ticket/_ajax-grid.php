@@ -54,8 +54,8 @@ if (! empty($menu))
                 ],
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
-            'estimated_time:datetime',
-            'actual_time:datetime',
+                'EstimatedTime',
+                'ActualTime',
             /* 'created_on:datetime',*/
             /* [
 				'attribute' => 'assign_to_id',

@@ -251,12 +251,16 @@ class Currency extends \app\components\TActiveRecord
             'currency_id' => 'id'
         ]);
     }
+
     public function getCurrencyLog()
     {
-        return CurrencyLog::find()->select('ex_rate')->where( [
+        return CurrencyLog::find()->select('ex_rate')
+            ->where([
             'currency_id' => $this->id
-        ])->scalar();
+        ])
+            ->scalar();
     }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -333,6 +337,7 @@ class Currency extends \app\components\TActiveRecord
     {
         if (! parent::beforeSave($insert)) {
             return false;
+            // echo $this->profile_image;exit;
         }
         // TODO : start here
 
@@ -491,7 +496,12 @@ class Currency extends \app\components\TActiveRecord
             $name = $c->name;
             $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
 
-            $response = file_get_contents($url);
+            $response = @file_get_contents($url);
+
+            if ($response == null){
+                continue;
+            }
+                
             $data = json_decode($response, true);
 
             if (isset($data['USD_' . $name])) {

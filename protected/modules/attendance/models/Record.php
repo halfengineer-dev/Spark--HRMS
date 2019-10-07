@@ -469,19 +469,15 @@ class Record extends \app\components\TActiveRecord
             'type_id' => Event::TYPE_IN,
             'date' => $this->day
         ])
-        ->andWhere([
-            '>=',
-            'time',
-            "08:00:00"
-        ])
         ->orderBy('time ASC')
         ->one();
         
         if ($event != null) {
             return date('h:i a', strtotime($event->time));
-        } else {
-            return $this->in_time;
         }
+            
+        return $this->in_time;
+        
     }
     
     public function getTotalTime()
@@ -490,7 +486,9 @@ class Record extends \app\components\TActiveRecord
         $out_time = $this->getOutTimeOptions();
 
         $work_time = strtotime($out_time) - strtotime($in_time);
- 
+        if($work_time == 0){
+            return 0;
+        }
         return date("H:i", $work_time);
     }
     
@@ -552,34 +550,18 @@ class Record extends \app\components\TActiveRecord
             'user_id' => $this->user_id
         ])
         ->andWhere([
-            'and',
-            [
                 'date' => $start_date
-            ],
-            [
-                '>=',
-                'time',
-                "08:00:00"
-            ]
         ])
         ->orWhere([
-            'and',
-            [
                 'date' => $end_date
-            ],
-            [
-                '<=',
-                'time',
-                "08:00:00"
-            ]
         ])
-        ->orderBy('date DESC,time DESC')->one();
+        ->orderBy('time DESC')->one();
         
         if ($event != null) {
             return date('h:i a', strtotime($event->time));
-        } else {
-            return $this->out_time;
         }
+        return $this->out_time;
+     
     }
     
     public static function mark($date, $user = null)

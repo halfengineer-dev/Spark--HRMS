@@ -167,21 +167,21 @@ if (User::isAdmin()) {
                 'attribute' => 'in_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getInTimeOptions();
+                return $data->in_time;
                 }
             ],
             [
                 'attribute' => 'out_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getOutTimeOptions();
+                return $data->out_time;
                 }
             ],
             [
                 'attribute' => 'total_working_hours',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getTotalTime();
+                return $data->total_working_hours;
                 }
             ],
             'is_verified:boolean',
@@ -200,7 +200,7 @@ if (User::isAdmin()) {
 
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
+                'header' => '<a>Actions</a>',
             ]
         ]
     ]);

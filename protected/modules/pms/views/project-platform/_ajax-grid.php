@@ -1,8 +1,8 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
-use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -45,13 +45,13 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('type_id');
                 }
             ],
-            [
+           /*  [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
                 }
-            ],
+            ], */
             'repo_url:url',
             [
                 'attribute' => 'state_id',

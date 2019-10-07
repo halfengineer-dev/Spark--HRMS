@@ -11,21 +11,21 @@ use yii\widgets\Pjax;
 
 ?>
 <div class="panel">
-    <div class="panel-body position-relative">
-<div class="row mr0">
-	<div class="col-md-12">
+	<div class="panel-body position-relative">
+		<div class="row mr0">
+			<div class="col-md-12">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
-</div>
+		</div>
 
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'milestone-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
 
-echo TGridView::widget([
+                echo TGridView::widget([
                     'id' => 'milestone-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
@@ -37,19 +37,19 @@ echo TGridView::widget([
 
                         'id',
                         'title',
-                        [
+                      /*   [
                             'attribute' => 'project_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('project_id');
                             }
-                        ],
+                        ], */
                         /* 'description:html',*/
                          'planned_start_date:date',
-                         'planned_end_date:date',
-                         'actual_start_date:datetime',
-                         'actual_end_date:datetime',
-                         'amountCurrency',
+                        'planned_end_date:date',
+                        'actual_start_date:datetime',
+                        'actual_end_date:datetime',
+                        'amountCurrency',
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',

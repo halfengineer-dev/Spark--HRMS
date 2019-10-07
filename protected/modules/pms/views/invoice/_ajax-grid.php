@@ -35,16 +35,15 @@ if (! empty($menu))
                         'class' => 'table table-bordered'
                     ],
                     'columns' => [
-                        // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-
+                            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
                         'id',
-                        [
+                    /*     [
                             'attribute' => 'project_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('project_id');
                             }
-                        ],
+                        ], */
                         [
                             'attribute' => 'client_id',
                             'format' => 'raw',

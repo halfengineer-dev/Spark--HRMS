@@ -190,10 +190,10 @@ class TicketController extends TController
         $model = new Ticket();
         $model->loadDefaultValues();
         $model->state_id = Ticket::STATE_NEW;
-        $model->estimated_time = 0;
-        $model->actual_time = 0;
+      //  $model->estimated_time = 0;
+      //  $model->actual_time = 0;
         $model->start_date = date('Y-m-d H:i:s');
-        $model->end_date = date('Y-m-d H:i:s');
+        $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         if (is_numeric($id)) {
             $ticket = Type::findOne($id);
         }
@@ -215,7 +215,14 @@ class TicketController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            $model->actual_time = isset($post['Ticket']['actual_time']) ? $post['Ticket']['actual_time'] : '0';
+            $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
+            if(!$model->save()){
+                print_r($model->getErrors());
+                die();
+            }
+            
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -254,13 +261,19 @@ class TicketController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        
+        $model->estimated_time = $model->getEstimatedTime();
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            $model->start_date = date('Y-m-d H:i:s', strtotime($model->start_date));
+            $model->end_date = date('Y-m-d H:i:s', strtotime($model->end_date));
+            $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
+            $model->save();
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);

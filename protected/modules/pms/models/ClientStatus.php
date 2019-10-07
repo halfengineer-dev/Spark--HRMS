@@ -24,6 +24,7 @@ use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+use app\models\File;
 
 class ClientStatus extends \app\components\TActiveRecord
 {
@@ -244,6 +245,13 @@ class ClientStatus extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getFiles()
+    {
+        return $this->hasMany(File::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+    
     public static function getHasManyRelations()
     {
         $relations = [];
