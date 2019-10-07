@@ -41,7 +41,6 @@ class TimerController extends TConsoleController
     public function actionBackup()
     {
         $sql = new MysqlBackup();
-        $settings = new Settings();
         $backup_interval = $settings->getValue('db_backup', '7');
         $last_backup = $settings->getValue('last_backup', '2017-10-10');
         $last_backup_time = strtotime($last_backup);

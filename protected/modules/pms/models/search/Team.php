@@ -26,14 +26,15 @@ class Team extends TeamModel
                 [
                     'id',
                     'project_id',
-                    'user_id',
-                    'role_id',
+
                     'created_by_id'
                 ],
                 'integer'
             ],
             [
                 [
+                    'user_id',
+                    'role_id',
                     'created_on'
                 ],
                 'safe'
@@ -67,7 +68,7 @@ class Team extends TeamModel
     {
         $query = TeamModel::find()->alias('t')
             ->joinWith('project as p')
-            ->joinWith('createdBy as cb');
+            ->joinWith('user as u');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -100,8 +101,8 @@ class Team extends TeamModel
         ])
         ->andFilterWhere([
             'like',
-            'cb.full_name',
-            $this->created_by_id
+            'u.full_name',
+            $this->user_id
         ]);
         
         

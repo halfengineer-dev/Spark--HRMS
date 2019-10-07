@@ -199,7 +199,7 @@ class TaskController extends TController
         $model = new Task();
         $model->loadDefaultValues();
         $model->scenario = "add";
-        $model->state_id = Task::STATE_ASSIGNED;
+        $model->state_id = Task::STATE_NEW;
         $model->start_date = date('Y-m-d H:i:s');
         $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
