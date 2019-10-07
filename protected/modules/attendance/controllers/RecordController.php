@@ -909,7 +909,7 @@ class RecordController extends TController
         }
         if ($user_id != null) {
             $user = User::findOne($user_id);
-            $model->user_id = $user->full_name;
+            $model->user_id = $user->id;
         }
         if ($date != null) {
             $model->day = $date;

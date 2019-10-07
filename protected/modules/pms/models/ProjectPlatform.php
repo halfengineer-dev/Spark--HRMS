@@ -4,6 +4,12 @@
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+namespace app\modules\pms\models;
+
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_pms_project_platform".
  *
@@ -18,12 +24,6 @@
  * @property Project $project
  * @property Platform $type
  */
-namespace app\modules\pms\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class ProjectPlatform extends \app\components\TActiveRecord
 {
 

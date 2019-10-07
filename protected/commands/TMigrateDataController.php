@@ -117,6 +117,7 @@ class TMigrateDataController extends TConsoleController
                 self::log(__FUNCTION__);
                 self::log(VarDumper::dumpAsString($model));
             }
+            $this->getFeedCommentFiles($model, 'TrainingFeedback');
         }
     }
 
@@ -389,6 +390,7 @@ class TMigrateDataController extends TConsoleController
                     self::log(__FUNCTION__);
                     self::log(VarDumper::dumpAsString($model));
                 }
+                $this->getFeedCommentFiles($model, 'ClientStatus');
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
             }
@@ -453,8 +455,9 @@ class TMigrateDataController extends TConsoleController
                 self::log(__FUNCTION__);
                 self::log(VarDumper::dumpAsString($model));
             }
+            $this->getFeedCommentFiles($model, 'ProjectTeam');
         }
-        $this->getFeedCommentFiles($model, 'ProjectTeam');
+        
     }
 
     protected function saveTestRequests($testRequests)
@@ -623,6 +626,7 @@ class TMigrateDataController extends TConsoleController
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getTraceAsString());
             }
+            $this->getFeedCommentFiles($model, 'ProjectPlatform');
         }
     }
 
@@ -1640,6 +1644,7 @@ class TMigrateDataController extends TConsoleController
                 self::log(__FUNCTION__);
                 self::log(VarDumper::dumpAsString($model));
             }
+            $this->getFeedCommentFiles($model, 'InventoryHistory');
         }
     }
 
@@ -1667,6 +1672,7 @@ class TMigrateDataController extends TConsoleController
                 self::log(__FUNCTION__);
                 self::log(VarDumper::dumpAsString($model));
             }
+            $this->getFeedCommentFiles($model, 'InventoryOrder');
         }
     }
 

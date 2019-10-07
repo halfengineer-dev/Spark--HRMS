@@ -97,7 +97,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionHolidays();
         $this->actionLeaveRequest();
         // $this->actionAnnoucements();
-        $this->actionUserStatus();
+       // $this->actionUserStatus();
         $this->actionQaDevices();
         $this->actionTemplate();
         $this->actionEmployeeDocuments();
@@ -254,7 +254,9 @@ class MigrateDataController extends TMigrateDataController
                     self::log(VarDumper::dumpAsString($trainingSession));
                     continue;
                 }
-
+                if (! empty($detail['feedbacks'])) {
+                    $this->saveTrainingFeedbacks($detail['feedbacks']);
+                }
                 $this->getFeedCommentFiles($trainingSession, 'Training');
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
@@ -543,9 +545,7 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['pollResponses'])) {
                     $this->savepollResponses($detail['pollResponses']);
                 }
-                if (! empty($detail['files'])) {
-                    $this->saveFiles($detail['files'], $poll);
-                }
+            
                 $this->getFeedCommentFiles($poll, 'Poll');
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
@@ -575,21 +575,22 @@ class MigrateDataController extends TMigrateDataController
             if ($goal != null) {
                 continue;
             }
-            if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
-                if ($detail['state_id'] >= Goal::STATE_COMPLETED) {
-                    continue;
-                }
-            }
+
             if ($detail['user_id']) {
                 $user = User::findOne([
-                    'id' => $detail['user_id'],
-                    'state_id' => User::STATE_ACTIVE
+                    'id' => $detail['user_id']
                 ]);
                 if (empty($user)) {
                     continue;
                 }
             }
-
+            
+            if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
+                if ($detail['state_id'] >= Goal::STATE_COMPLETED) {
+                    continue;
+                }
+            }
+            
             $goal = new Goal();
             $goal->loadDefaultValues();
             $goal->setAttributes($detail);
@@ -943,6 +944,13 @@ class MigrateDataController extends TMigrateDataController
                 if (! $item->save()) {
                     self::log(VarDumper::dumpAsString($item));
                     continue;
+                }
+                $this->getFeedCommentFiles($item, 'Inventory');
+                if (! empty($detail['inventoryOrders'])) {
+                    $this->saveInventoryOrders($detail['inventoryOrders']);
+                }
+                if (! empty($detail['inventoryHistories'])) {
+                    $this->saveInventoryHistories($detail['inventoryHistories']);
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
@@ -1406,6 +1414,7 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['achievements']) && is_array($detail['achievements'])) {
                     $this->saveAchievements($detail['achievements']);
                 }
+                $this->getFeedCommentFiles($awardType, 'AwardType');
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1602,6 +1611,7 @@ class MigrateDataController extends TMigrateDataController
                     self::log(VarDumper::dumpAsString($device));
                     continue;
                 }
+                $this->getFeedCommentFiles($device, 'TestDevice');
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1659,6 +1669,7 @@ class MigrateDataController extends TMigrateDataController
                     self::log(VarDumper::dumpAsString($employeeDocument));
                     continue;
                 }
+                $this->getFeedCommentFiles($employeeDocument, 'HrLetter');
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
