@@ -1,4 +1,14 @@
 <?php
+/**
+ * Company: ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ * Author : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
+namespace app\models;
+
+use Yii;
+use yii\helpers\Inflector;
+use yii\helpers\Json;
+use yii\base\InvalidConfigException;
 
 /**
  * This is the model class for table "tbl_setting".
@@ -11,13 +21,6 @@
  * @property integer $state_id
  * @property integer $created_by_id
  */
-namespace app\models;
-
-use Yii;
-use yii\helpers\Inflector;
-use yii\helpers\Json;
-use yii\base\InvalidConfigException;
-
 class Setting extends \app\components\TActiveRecord
 {
 
@@ -354,77 +357,77 @@ class Setting extends \app\components\TActiveRecord
                     case self::KEY_TYPE_BOOL:
                         $checked = ($value) ? "checked = checked" : '';
                         $html .= "<input type='checkbox' $checked " . $required . " value='" . $value . "' class='form-control' name='Setting[keyValue][" . $key . "][value]'>";
-                        
+
                         $html .= "<input type='hidden' value='" . self::KEY_TYPE_BOOL . "' name='Setting[keyValue][" . $key . "][type]'>";
                         $html .= "<input type='hidden' value='" . $typeRequired . "' name='Setting[keyValue][" . $key . "][required]'>";
-                        
+
                         break;
                     case self::KEY_TYPE_STRING:
                         $html .= "<input type='text' " . $required . " value='" . $value . "' class='form-control' name='Setting[keyValue][" . $key . "][value]' placeholder='" . Inflector::titleize($key) . "'>";
-                        
+
                         $html .= "<input type='hidden' value='" . self::KEY_TYPE_STRING . "' name='Setting[keyValue][" . $key . "][type]'>";
                         $html .= "<input type='hidden' value='" . $typeRequired . "' name='Setting[keyValue][" . $key . "][required]'>";
-                        
+
                         break;
                     case self::KEY_TYPE_INT:
                         $html .= "<input type='number' " . $required . " value='" . $value . "' class='form-control' name='Setting[keyValue][" . $key . "][value]' placeholder='" . Inflector::titleize($key) . "'>";
-                        
+
                         $html .= "<input type='hidden' value='" . self::KEY_TYPE_INT . "' name='Setting[keyValue][" . $key . "][type]'>";
                         $html .= "<input type='hidden' value='" . $typeRequired . "' name='Setting[keyValue][" . $key . "][required]'>";
-                        
+
                         break;
                     case self::KEY_TYPE_EMAIL:
                         $html .= "<input type='email' " . $required . " value='" . $value . "' name='Setting[keyValue][" . $key . "][value]' class='form-control' placeholder='" . Inflector::titleize($key) . "'>";
-                        
+
                         $html .= "<input type='hidden' value='" . self::KEY_TYPE_EMAIL . "' name='Setting[keyValue][" . $key . "][type]'>";
                         $html .= "<input type='hidden' value='" . $typeRequired . "' name='Setting[keyValue][" . $key . "][required]'>";
-                        
+
                         break;
-                    
+
                     case self::KEY_TYPE_DATE:
-                        
+
                         $html .= "<input type='date' " . $required . " value='" . $value . "' name='Setting[keyValue][" . $key . "][value]' class='form-control' placeholder='" . Inflector::titleize($key) . "'>";
-                        
+
                         $html .= "<input type='hidden' value='" . self::KEY_TYPE_DATE . "' name='Setting[keyValue][" . $key . "][type]'>";
                         $html .= "<input type='hidden' value='" . $typeRequired . "' name='Setting[keyValue][" . $key . "][required]'>";
-                        
+
                         break;
-                    
+
                     case self::KEY_TYPE_TIME:
-                        
+
                         $html .= "<input type='time' " . $required . " value='" . $value . "' name='Setting[keyValue][" . $key . "][value]' class='form-control' placeholder='" . Inflector::titleize($key) . "'>";
-                        
+
                         $html .= "<input type='hidden' value='" . self::KEY_TYPE_TIME . "' name='Setting[keyValue][" . $key . "][type]'>";
                         $html .= "<input type='hidden' value='" . $typeRequired . "' name='Setting[keyValue][" . $key . "][required]'>";
-                        
+
                         break;
-                    
+
                     case self::KEY_TYPE_TEXT:
-                        
+
                         $html .= "<textarea rows='4' cols='50' {$required} name='Setting[keyValue][{$key}][value]' class='form-control'>{$value}</textarea>";
-                        
+
                         $html .= "<input type='hidden' value='" . self::KEY_TYPE_TEXT . "' name='Setting[keyValue][{$key}][type]'>";
                         $html .= "<input type='hidden' value='{$typeRequired}' name='Setting[keyValue][{$key}][required]'>";
-                        
+
                         break;
-                    
+
                     default:
                         $html .= "<input type='text' " . $required . " value='" . $value . "' name='Setting[keyValue][" . $key . "][value]' class='form-control' placeholder='" . Inflector::titleize($key) . "'>";
-                        
+
                         $html .= "<input type='hidden' value='" . self::KEY_TYPE_STRING . "' name='Setting[keyValue][" . $key . "][type]'>";
                         $html .= "<input type='hidden' value='" . $typeRequired . "' name='Setting[keyValue][" . $key . "][required]'>";
-                        
+
                         break;
                 }
             } else {
                 $html .= "<input type='text' " . $required . " value='" . $value . "' name='Setting[keyValue][" . $key . "][value]' class='form-control' placeholder='" . Inflector::titleize($key) . "'>";
-                
+
                 $html .= "<input type='hidden' value='" . self::KEY_TYPE_STRING . "' name='Setting[keyValue][" . $key . "][type]'>";
                 $html .= "<input type='hidden' value='" . $typeRequired . "' name='Setting[keyValue][" . $key . "][required]'>";
             }
         } else {
             $html .= "<input type='text' class='form-control' name='Setting[keyValue][" . $field . "][value]' placeholder='" . Inflector::titleize($field) . "'>";
-            
+
             $html .= "<input type='hidden' value='" . self::KEY_TYPE_STRING . "' name='Setting[keyValue][" . $key . "][type]'>";
             $html .= "<input type='hidden' value='" . false . "' name='Setting[keyValue][" . $key . "][required]'>";
         }
@@ -459,7 +462,7 @@ class Setting extends \app\components\TActiveRecord
                 }
                 $model->value = Json::encode($save);
             }
-            
+
             if (! $model->save()) {
                 \Yii::$app->session->setFlash('error', "Error! " . $model->errors);
             }
