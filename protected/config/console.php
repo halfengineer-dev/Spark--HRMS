@@ -30,6 +30,17 @@ $config = [
         'cache' => [
             'class' => 'yii\caching\FileCache'
         ],
+        'settings' => [
+            'class' => 'app\components\Settings'
+        ],
+        'formatter' => [
+            'class' => 'yii\i18n\Formatter',
+            'thousandSeparator' => ',',
+            'decimalSeparator' => '.',
+            'defaultTimeZone' => date_default_timezone_get(),
+            'datetimeFormat' => 'php:Y-m-d h:i:s A',
+            'dateFormat' => 'php:Y-m-d'
+        ],
         'log' => [
             'targets' => [
                 [

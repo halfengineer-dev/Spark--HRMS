@@ -23,12 +23,9 @@ function cmd($application, $cmd)
     }
 }
 
-cmd($application, 'timer/backup');
-cmd($application, 'backup/timer/remove');
 cmd($application, 'timer/expire');
 cmd($application, 'timer/today');
 cmd($application, 'pms/project/update');
-cmd($application, 'clear/email-queue');
 cmd($application, 'pms/project/update-state');
 cmd($application, 'attendance/record/sync-attendence');
 cmd($application, 'attendance/record/time-report');
@@ -37,3 +34,6 @@ cmd($application, 'helpdesk/ticket/check-ticket');
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'timer/birthday-post');
 cmd($application, 'training/session/reminder');
+cmd($application, 'clear/email-queue');
+
+cmd($application, 'backup/timer');
