@@ -72,16 +72,10 @@ $this->params['breadcrumbs'][] = (string)$model;
                 'format'=>'raw',
                 'value' => $model->getRelatedDataLink('assign_to_id'),
             ],
-            'start_date:datetime',
-            'end_date:datetime',
-            [
-                'attribute' => 'estimated_time',
-                'value' => Ticket::convert_seconds($model->estimated_time)
-            ],
-            [
-                'attribute' => 'actual_time',
-                'value' => ($model->actual_time != 0) ? Ticket::convert_seconds($model->actual_time) : ""
-            ],
+            'start_date:date',
+            'end_date:date',
+            'EstimatedTime',
+            'ActualTime',
             'created_on:datetime',  
             [
 			'attribute' => 'created_by_id',

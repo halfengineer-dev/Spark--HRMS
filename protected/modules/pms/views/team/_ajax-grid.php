@@ -5,6 +5,7 @@ use yii\grid\GridView;
 use yii\widgets\Pjax;
 use app\models\User;
 use yii\helpers\Url;
+use yii\httpclient\debug\SearchModel;
 /**
  *
  * @var yii\web\View $this
@@ -45,11 +46,11 @@ echo TGridView::widget([
         'class' => 'table table-bordered'
     ],
     'columns' => [
-        'user_id',
         [
 
-            'attribute' => 'full_name',
+            'attribute' => 'user_id',
             'format' => 'raw',
+
             'value' => function ($data) {
                 return ($data->user != null) ? $data->getRelatedDataLink('user_id') : "";
             }
@@ -66,6 +67,7 @@ echo TGridView::widget([
 
             'header' => '<a>Average Hourly Rate</a>',
             'format' => 'raw',
+            'visible' => User::isAdmin(),
             'value' => function ($data) {
                 return $data->getAvgRate();
             }
@@ -74,6 +76,7 @@ echo TGridView::widget([
 
             'header' => '<a>Rate</a>',
             'format' => 'raw',
+            'visible' => User::isAdmin(),
             'value' => function ($data) {
                 return $data->getTotalRate();
             }

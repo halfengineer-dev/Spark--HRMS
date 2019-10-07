@@ -2784,4 +2784,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'created_by_id' => 'id'
         ]);
     }
+    
+    public function isAllowed($manager = false)
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        if (User::hasDepartment('HR') || User::hasRole('GeneralManager')){
+            return true;
+        }
+        return parent::isAllowed();
+    }
 }

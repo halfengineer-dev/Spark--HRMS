@@ -57,10 +57,8 @@ class MyController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'HR',
-                            'Directors',
-                            'Project Coordinator'
+                        'ranks' => [
+                           '>=100'
                         ]
                     ],
                     [

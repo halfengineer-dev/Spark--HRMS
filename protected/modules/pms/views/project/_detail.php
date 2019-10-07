@@ -38,7 +38,7 @@ use yii\jui\ProgressBar;
         ],
         'attributes' => [
             'id',
-            'title',
+         //   'title',
            
 
             [

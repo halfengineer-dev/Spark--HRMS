@@ -236,6 +236,12 @@ class Ticket extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'estimated_time'
+                ],
+                'validateTime'
+            ],
+            [
+                [
                     'title',
                     'conclusion'
                 ],
@@ -805,4 +811,25 @@ class Ticket extends \app\components\TActiveRecord
                 return $dataProvider;
     }
     
+    public function getEstimatedTime()
+    {
+        return gmdate("H:i:s", $this->estimated_time);
+    }
+    
+    public function validateTime($attribute, $params)
+    {
+        $valid = true;
+        $timecheck = '0:30';
+        $time1 = strtotime($timecheck) - strtotime('TODAY');
+        $time2 = $this->estimated_time;
+        if (strstr($this->estimated_time, ':')) {
+            $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
+        }
+        
+        if ($time2 < $time1) {
+            $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
+            $valid = false;
+        }
+        return $valid;
+    }
 }
