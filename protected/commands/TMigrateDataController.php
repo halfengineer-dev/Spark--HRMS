@@ -979,7 +979,7 @@ class TMigrateDataController extends TConsoleController
             $model->created_by_id = $feed['create_user_id'];
 
             if (! $model->save()) {
-                self::log(__FUNCTION__);
+                //self::log(__FUNCTION__);
                 // self::log(VarDumper::dumpAsString($model));
             }
         }

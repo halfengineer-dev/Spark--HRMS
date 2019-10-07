@@ -726,6 +726,9 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function validateLeave($attribute, $params)
     {
+        if (defined('MIGRATION_IN_PROGRESS')) {
+            return true;
+        }
         $valid = true;
         $new_date = $this->start_date;
         $dates = explode(",", $new_date);
