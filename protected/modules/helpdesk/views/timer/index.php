@@ -1,28 +1,31 @@
 <?php
 
-use yii\helpers\Html;
-use yii\grid\GridView;
-
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\helpdesk\models\search\Timer */
 /* @var $dataProvider yii\data\ActiveDataProvider */
-
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Helpdesk'), 'url' => ['/helpdesk']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Timers'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Helpdesk'),
+    'url' => [
+        '/helpdesk'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Timers'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ?>
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-			
-				<div
-					class="timer-index">
+
+			<div class="timer-index">
 
 <?=  \app\components\PageHeader::widget(); ?>
-
-
-  </div>
-			
+</div>
 		</div>
 		<div class="panel panel-margin">
 			<div class="panel-body">

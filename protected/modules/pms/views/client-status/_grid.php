@@ -1,10 +1,9 @@
 <?php
+use app\components\MassAction;
 use app\components\TGridView;
 use app\models\User;
-use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
-use app\components\MassAction;
 /**
  *
  * @var yii\web\View $this
@@ -27,7 +26,7 @@ if (User::isAdmin()) {
 <?php Pjax::begin(['id'=>'client-status-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'client-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,

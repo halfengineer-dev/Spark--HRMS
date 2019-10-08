@@ -1,7 +1,7 @@
 <?php
-use app\modules\workflow\widgets\UserAction;
-use app\modules\comment\widgets\CommentsWidget;
 use app\base\BasePageHeader;
+use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectStatus */
 
@@ -20,10 +20,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		<div class="project-status-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+       </div>
 	</div>
 
 	<div class=" panel ">
@@ -45,16 +42,18 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id')
             ],
-           // 'rate',
-           /* [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ],
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ], */
+            // 'rate',
+            /*
+             * [
+             * 'attribute' => 'state_id',
+             * 'format' => 'raw',
+             * 'value' => $model->getStateBadge()
+             * ],
+             * [
+             * 'attribute' => 'type_id',
+             * 'value' => $model->getType()
+             * ],
+             */
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -64,42 +63,42 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-</div>
-<div class="panel">
-    <div class="panel-body">
-<div class="row">
-    <div class="col-md-6">
-        <div class="panel">
-            <div class="panel-heading">
-                <h4 class="my-0">Work Done</h4>
-            </div>
-            <div class="panel-body bg-grey-clr">
-                <p>
+	</div>
+	<div class="panel">
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-md-6">
+					<div class="panel">
+						<div class="panel-heading">
+							<h4 class="my-0">Work Done</h4>
+						</div>
+						<div class="panel-body bg-grey-clr">
+							<p>
                         <?php
                         echo $model->work_done;
                         ?>
                 </p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="panel">
-            <div class="panel-heading">
-                <h4 class="my-0">Work Pending</h4>
-            </div>
-            <div class="panel-body bg-grey-clr">
-                <p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="panel">
+						<div class="panel-heading">
+							<h4 class="my-0">Work Pending</h4>
+						</div>
+						<div class="panel-body bg-grey-clr">
+							<p>
                     <?php
 
                     echo $model->work_pending;
                     ?>
                 </p>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
-</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
             
 <?php
 
@@ -111,19 +110,14 @@ echo UserAction::widget([
 ]);
 ?>
 
-		
-
-
-
-	<div class=" panel ">
+<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="project-status-panel">
 
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Files', 'files', 'File', $model);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>

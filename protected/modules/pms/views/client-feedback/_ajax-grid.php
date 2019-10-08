@@ -1,7 +1,6 @@
 <?php
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -32,7 +31,7 @@ if (! empty($menu))
             <?php Pjax::begin(['id'=>'client-feedback-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
 
-echo TGridView::widget([
+                echo TGridView::widget([
                     'id' => 'client-feedback-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,

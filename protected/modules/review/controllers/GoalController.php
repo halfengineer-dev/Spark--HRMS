@@ -23,7 +23,9 @@ use app\modules\review\models\search\Goal as GoalSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-
+use app\modules\review\models\search\Feedback as FeedbackSearch;
+use app\modules\review\models\search\My as MySearch;
+use app\models\search\User as UserSearch;
 /**
  * GoalController implements the CRUD actions for Goal model.
  */
@@ -126,12 +128,28 @@ class GoalController extends TController
     {
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        
+        $searchModelFeedback = new FeedbackSearch();
+        $dataProviderFeedback = $searchModelFeedback->search(Yii::$app->request->queryParams);
+        
+        $searchModelMy = new MySearch();
+        $dataProviderMy = $searchModelMy->search(Yii::$app->request->queryParams);
+        
+        $userModel = new UserSearch();
+        $dataProviderUser = $searchModelMy->search(Yii::$app->request->queryParams);
+        
         $this->updateMenuItems();
 
         return $this->render('manage', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'searchModelFeedback' => $searchModelFeedback,
+            'dataProviderFeedback' => $dataProviderFeedback,
+            'searchModelMy' => $searchModelMy,
+            'dataProviderMy' => $dataProviderMy,
+            'userModel' => $userModel,
+            'dataProviderUser' => $dataProviderUser
+            
         ]);
     }
 

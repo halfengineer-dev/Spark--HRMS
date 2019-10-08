@@ -17,7 +17,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'request-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'request-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,

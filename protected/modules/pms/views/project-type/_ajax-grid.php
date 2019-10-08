@@ -16,12 +16,10 @@ if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 ?>
 
-
-
 <?php Pjax::begin(['id'=>'project-type-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-    
-echo TGridView::widget([
+
+    echo TGridView::widget([
         'id' => 'project-type-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -30,7 +28,7 @@ echo TGridView::widget([
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
             'id',
             'title',
             /* 'description:html',
@@ -56,7 +54,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

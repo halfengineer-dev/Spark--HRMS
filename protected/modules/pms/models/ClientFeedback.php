@@ -1,16 +1,21 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
-
 namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_pms_client_feedback".
  *
@@ -217,15 +222,6 @@ class ClientFeedback extends \app\components\TActiveRecord
         ]);
     }
 
-    // public function getFiles()
-    // {
-    //     return $this->hasMany(File::className(), [
-    //         'model_id' => 'id'
-    //     ])->andWhere([
-    //         'model_type' => self::className()
-    //     ]);
-    // }
-    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -240,7 +236,7 @@ class ClientFeedback extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -289,7 +285,7 @@ class ClientFeedback extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -306,7 +302,7 @@ class ClientFeedback extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -318,7 +314,7 @@ class ClientFeedback extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {

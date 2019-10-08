@@ -1,11 +1,11 @@
 <?php
-use miloschuman\highcharts\Highcharts;
-use yii\jui\Tabs;
-use app\modules\pms\models\Project;
 use app\components\TActiveForm;
-use yii\helpers\Html;
-use yii\helpers\ArrayHelper;
 use app\modules\company\models\Company;
+use app\modules\pms\models\Project;
+use miloschuman\highcharts\Highcharts;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use yii\jui\Tabs;
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -27,20 +27,20 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Projects');
 			<header class="panel-heading head-border"> <?php echo Yii::t('app','Projects');?> </header>
 			<div class="task-index panel-body">
 
-		<div class=" row mb-20">
+				<div class=" row mb-20">
 							 <?php
-        $form = TActiveForm::begin([      
+        $form = TActiveForm::begin([
             'method' => "GET"
         ]);
         ?>
      	
 			<div class="col-sm-6">
-					<label>Company</label>
+						<label>Company</label>
             <?php
 
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Company---',
-                
+
                 'class' => 'form-control',
                 'onchange' => 'this.form.submit()'
             ]);
@@ -100,7 +100,7 @@ echo Tabs::widget([
             'label' => 'New Projects Created',
             'content' => $this->render('_grid', [
                 'tab' => 1,
-                'dataProvider' => Project::projectData($company_id,true),
+                'dataProvider' => Project::projectData($company_id, true),
                 'searchModel' => $searchModel
             ])
         ],
@@ -108,25 +108,25 @@ echo Tabs::widget([
             'label' => 'Projects Running Late',
             'content' => $this->render('_grid', [
                 'tab' => 2,
-                'dataProvider' =>Project::projectData($company_id,false,true),
+                'dataProvider' => Project::projectData($company_id, false, true),
                 'searchModel' => $searchModel
             ])
         ],
         [
             'label' => 'Projects Running On Time',
-            
+
             'content' => $this->render('_grid', [
                 'tab' => 3,
-                'dataProvider' => Project::projectData($company_id,false,false,true),
+                'dataProvider' => Project::projectData($company_id, false, false, true),
                 'searchModel' => $searchModel
             ])
         ],
         [
             'label' => 'Projects Failed',
-            
+
             'content' => $this->render('_grid', [
                 'tab' => 4,
-                'dataProvider' => Project::projectData($company_id,false,false,false,true),
+                'dataProvider' => Project::projectData($company_id, false, false, false, true),
                 'searchModel' => $searchModel
             ])
         ]

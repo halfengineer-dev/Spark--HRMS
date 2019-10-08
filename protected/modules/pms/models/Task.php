@@ -9,12 +9,9 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
-
 namespace app\modules\pms\models;
 
 use app\models\Feed;
-use app\models\File;
 use app\models\User;
 use app\modules\favorite\models\Item;
 use app\modules\gitlab\models\Commit;
@@ -486,15 +483,6 @@ class Task extends \app\components\TActiveRecord
         ];
     }
 
-    public function getFiles()
-    {
-        return $this->hasMany(File::className(), [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::className()
-        ]);
-    }
-
     public function scenarios()
     {
         $scenarios = parent::scenarios();
@@ -734,10 +722,12 @@ class Task extends \app\components\TActiveRecord
                     break;
             }
         }
-     /*    if ($this->isNewRecord) {
-            if (isset($this->assign_to_id) && $this->state_id == self::STATE_NEW)
-                $this->state_id = self::STATE_ASSIGNED;
-        } */
+        /*
+         * if ($this->isNewRecord) {
+         * if (isset($this->assign_to_id) && $this->state_id == self::STATE_NEW)
+         * $this->state_id = self::STATE_ASSIGNED;
+         * }
+         */
         return true;
     }
 
@@ -1465,10 +1455,10 @@ class Task extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->type_id == isset($this->assignTo) ? $this->assignTo->type_id : "") {
             return true;
         }
-        
+
         if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
             return false;
-        
+
         return parent::isAllowed();
     }
 }

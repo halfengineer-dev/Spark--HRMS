@@ -1,9 +1,14 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\modules\pms\models;
 
 use app\models\User;
@@ -34,12 +39,12 @@ class ProjectPlatform extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map ( Platform::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Platform::findActive()->all(), 'id', 'title');
     }
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     const STATE_INACTIVE = 0;
@@ -253,7 +258,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -298,7 +303,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -315,7 +320,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -327,7 +332,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -339,7 +344,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -376,7 +381,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->type_id = 0;
             $model->project_id = 1;
             $model->repo_url = $faker->text(10);

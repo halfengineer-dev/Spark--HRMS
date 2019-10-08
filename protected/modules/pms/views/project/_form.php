@@ -18,12 +18,8 @@ use yii\helpers\Html;
         'id' => 'project-form'
     ]);
 
- //   echo $form->errorSummary($model);
+    // echo $form->errorSummary($model);
     ?>
-
-
-
-
 
 <div class="col-md-9">
 
@@ -92,11 +88,8 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 	 			</div>
 
 
-
-
 	<div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

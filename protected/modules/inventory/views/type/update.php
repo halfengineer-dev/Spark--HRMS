@@ -1,20 +1,31 @@
 <?php
 
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\inventory\models\Type */
 
-/* $this->title = Yii::t('app', 'Update {modelClass}: ', [
-    'modelClass' => 'Type',
-]) . ' ' . $model->title; */
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Types'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => $model->title, 'url' => ['view', 'id' => $model->id]];
+/*
+ * $this->title = Yii::t('app', 'Update {modelClass}: ', [
+ * 'modelClass' => 'Type',
+ * ]) . ' ' . $model->title;
+ */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Types'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => $model->title,
+    'url' => [
+        'view',
+        'id' => $model->id
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="wrapper">
 	<div class=" panel ">
-		<div
-			class="type-update">
+		<div class="type-update">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>

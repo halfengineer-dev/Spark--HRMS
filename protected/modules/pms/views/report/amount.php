@@ -13,7 +13,7 @@ use yii\widgets\Pjax;
     <?php
 
     echo TGridView::widget([
-        'id' => 'client-grid-view-'.$tab,
+        'id' => 'client-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
         'tableOptions' => [
@@ -29,11 +29,9 @@ use yii\widgets\Pjax;
                 'attribute' => 'Spend amount ($)',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTotalSpend();
+                    return $data->getTotalSpend();
                 }
-                ],
-            
-          
+            ]
         ]
     ]);
     ?>

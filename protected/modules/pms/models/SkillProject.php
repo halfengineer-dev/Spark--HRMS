@@ -1,8 +1,20 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\User;
+use app\modules\skill\models\Skill;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_skill_project".
@@ -15,14 +27,6 @@
  * @property Project $project
  * @property Skill $skill
  */
-namespace app\modules\pms\models;
-
-
-use Yii;
-use yii\helpers\ArrayHelper;
-use app\modules\skill\models\Skill;
-use app\models\User;
-
 class SkillProject extends \app\components\TActiveRecord
 {
 
@@ -33,20 +37,22 @@ class SkillProject extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-       
-         return ArrayHelper::Map ( Project::find()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Project::find()->all(), 'id', 'title');
     }
 
     public static function getSkillOptions($id)
     {
-        $selected_skill = SkillProject::find()->select('skill_id')->where([
+        $selected_skill = SkillProject::find()->select('skill_id')
+            ->where([
             'project_id' => $id
-        ])->column();
-        
-        
-        return ArrayHelper::Map(\app\modules\skill\models\Skill::findActive()->where(['not in',
+        ])
+            ->column();
+
+        return ArrayHelper::Map(\app\modules\skill\models\Skill::findActive()->where([
+            'not in',
             'id',
-            $selected_skill])->all(), 'id', 'title');
+            $selected_skill
+        ])->all(), 'id', 'title');
     }
 
     public function beforeValidate()
@@ -88,7 +94,7 @@ class SkillProject extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'project_id',       
+                    'project_id',
                     'skill_level'
                 ],
                 'integer'
@@ -110,18 +116,20 @@ class SkillProject extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'project_id' => 'id'
                 ]
-            ],
-         /*    [
-                 [
-                    'skill_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => SkillProject::className(),
-                'targetAttribute' => [
-                    'skill_id' => 'id'
-                ]
-            ]   */
+            ]
+            /*
+         * [
+         * [
+         * 'skill_id'
+         * ],
+         * 'exist',
+         * 'skipOnError' => true,
+         * 'targetClass' => SkillProject::className(),
+         * 'targetAttribute' => [
+         * 'skill_id' => 'id'
+         * ]
+         * ]
+         */
         ];
     }
 
@@ -150,13 +158,14 @@ class SkillProject extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
-    
+
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
         ]);
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -171,7 +180,7 @@ class SkillProject extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -198,7 +207,7 @@ class SkillProject extends \app\components\TActiveRecord
             'User',
             'id'
         ];
-   
+
         return $relations;
     }
 
@@ -217,7 +226,7 @@ class SkillProject extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -232,7 +241,7 @@ class SkillProject extends \app\components\TActiveRecord
         if ($with_relations) {
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -244,7 +253,7 @@ class SkillProject extends \app\components\TActiveRecord
             }
             // skill
             $list = $this->skill;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -281,28 +290,28 @@ class SkillProject extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->project_id = 1;
             $model->skill_id = 1;
             $model->skill_level = $faker->text(10);
             $model->save();
         }
     }
-    
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
-                
-                $model->skill_id = isset($item['skill_id']) ? $item['skill_id'] : 1;
-                
-                $model->skill_level = isset($item['skill_level']) ? $item['skill_level'] : $faker->text(10);
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+
+            $model->skill_id = isset($item['skill_id']) ? $item['skill_id'] : 1;
+
+            $model->skill_level = isset($item['skill_level']) ? $item['skill_level'] : $faker->text(10);
+            $model->save();
+        }
     }
 }

@@ -12,7 +12,6 @@ use yii\widgets\Pjax;
 
 ?>
 
-
 <div class="panel">
 	<div class="panel-body">
 
@@ -113,7 +112,7 @@ use yii\widgets\Pjax;
                             'release-sheet/delete/' . $model->release_sheet_id
                         ], [
                             'class' => 'btn btn-danger',
-                            'data-confirm' => Yii::t ( 'yii', 'Are you sure you want to delete this item?' ),
+                            'data-confirm' => Yii::t('yii', 'Are you sure you want to delete this item?'),
                             'data-method' => 'post'
                         ]);
                     }

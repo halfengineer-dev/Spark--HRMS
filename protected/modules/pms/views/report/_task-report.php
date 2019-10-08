@@ -13,7 +13,7 @@ use yii\widgets\Pjax;
     <?php
 
     echo TGridView::widget([
-        'id' => 'task-grid-view-'.$tab,
+        'id' => 'task-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
@@ -26,9 +26,9 @@ use yii\widgets\Pjax;
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('assign_to_id');
+                    return $data->getRelatedDataLink('assign_to_id');
                 }
-                ],
+            ],
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -36,7 +36,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
-          
+
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
@@ -58,10 +58,10 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getType() : null,
                 'value' => function ($data) {
-                return $data->type->title;
+                    return $data->type->title;
                 }
-                ],
-          
+            ],
+
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
@@ -74,8 +74,8 @@ use yii\widgets\Pjax;
                 'attribute' => 'end_date',
                 'format' => 'date',
                 'filter' => false
-                ],
-           
+            ],
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

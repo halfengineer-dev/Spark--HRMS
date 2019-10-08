@@ -1,8 +1,8 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
-use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -11,17 +11,16 @@ use app\models\User;
  */
 
 ?>
-
 <div class="panel">
-    <div class="panel-body position-relative">
-<div class="row mr0">
-	<div class="col-md-12">
+	<div class="panel-body position-relative">
+		<div class="row mr0">
+			<div class="col-md-12">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
-</div>
+		</div>
 
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'project-status-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
@@ -78,7 +77,7 @@ if (! empty($menu))
 
                         [
                             'class' => 'app\components\TActionColumn',
-                            'template' =>  User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
+                            'template' => User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
                             'header' => '<a>Actions</a>'
                         ]
                     ]

@@ -27,39 +27,38 @@ $this->params['breadcrumbs'][] = [
 				<div class="content-section clearfix">
 			
 <?php
-$searchModel = new \app\modules\review\models\search\Feedback();
-$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-$searchModelMy = new \app\modules\review\models\search\My();
-$dataProviderMy = $searchModelMy->search(Yii::$app->request->queryParams);
 
 echo Tabs::widget([
     'items' => [
         [
             'label' => 'Pending Reviews',
             'content' => $this->render('/goal/_grid', [
-            'dataProvider' => Goal::getPendingReviews() ,
-             'searchModel' => new \app\modules\review\models\search\Goal()
+                'dataProvider' => Goal::getPendingReviews(),
+                'searchModel' => $searchModel,
+                'tab' => "tab1"
             ])
         ],
         [
             'label' => 'Completed Reviews',
             'content' => $this->render('/goal/_grid', [
                 'dataProvider' => Goal::getCompleteReviews(),
-                'searchModel' => new \app\modules\review\models\search\Goal()
+                'searchModel' => $searchModel,
+                'tab' => "tab2"
             ])
         ],
         [
             'label' => 'Pending Goals',
-            'content' => $this->render('/goal/_grid', [
+            'content' => $this->render('_goal-grid', [
                 'dataProvider' => Goal::getPendingGoals(),
-                'searchModel' => new \app\modules\review\models\search\Goal()
+                'searchModel' => $userModel,
+                'tab' => "tab3"
             ])
         ],
         [
             'label' => 'Feedbacks',
             'content' => $this->render('/feedback/_grid', [
-                'dataProvider' => $dataProvider,
-                'searchModel' => $searchModel
+                'dataProvider' => $dataProviderFeedback,
+                'searchModel' => $searchModelFeedback
             ])
         ],
         [
@@ -69,7 +68,6 @@ echo Tabs::widget([
                 'searchModel' => $searchModelMy
             ])
         ]
-
     ],
     'options' => [
         'tag' => 'div'

@@ -1,11 +1,10 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
+use yii\bootstrap\Progress;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\jui\ProgressBar;
 use yii\widgets\Pjax;
-use yii\bootstrap\Progress;
 /**
  *
  * @var yii\web\View $this
@@ -31,7 +30,7 @@ use yii\bootstrap\Progress;
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
             'title',
             [
@@ -62,19 +61,18 @@ use yii\bootstrap\Progress;
                 'attribute' => 'progress_id',
                 'format' => 'raw',
                 'value' => function ($model) {
-                
-                return Progress::widget([
-                    'percent' => $model->progress_id,
-                    'barOptions' => [
-                        'class' => $model->getProgressContext()
-                    ]
-                ]);
- 
+
+                    return Progress::widget([
+                        'percent' => $model->progress_id,
+                        'barOptions' => [
+                            'class' => $model->getProgressContext()
+                        ]
+                    ]);
                 }
             ],
             [
                 'class' => 'app\components\TActionColumn',
-                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Project Coordinator") ? "{view} {update}":  "{view}")) ,
+                'template' => User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Project Coordinator") ? "{view} {update}" : "{view}")),
                 'header' => '<a>Actions</a>'
             ]
         ]

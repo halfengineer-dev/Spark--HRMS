@@ -128,7 +128,7 @@ class MyController extends TController
     {
         $model = new My();
         $model->loadDefaultValues();
-        $model->state_id = My::STATE_ACTIVE;
+        $model->state_id = My::STATE_PENDING;
 
         if (is_numeric($id)) {
             $resume = Goal::findOne($id);

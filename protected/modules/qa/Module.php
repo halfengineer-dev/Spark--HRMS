@@ -18,13 +18,13 @@ class Module extends TModule
     const NAME = 'qa';
 
     public $controllerNamespace = 'app\modules\qa\controllers';
-    
+
     public function init()
     {
         parent::init();
         if (\Yii::$app instanceof \yii\web\Application) {
-            
-           QaAsset::register(\Yii::$app->getView());
+
+            QaAsset::register(\Yii::$app->getView());
         }
         // custom initialization code goes here
     }
@@ -46,11 +46,10 @@ class Module extends TModule
     public static function getRules()
     {
         return [
-            
+
             'test/<id:\d+>/<title>' => 'test/request/view'
             // 'test/post/<id:\d+>/<file>' => 'test/post/image',
             // 'test/category/<id:\d+>/<title>' => 'test/category/type'
-        
         ];
     }
 }

@@ -1,20 +1,22 @@
 <?php
 
-
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ReleaseSheet */
 
-/* $this->title = Yii::t('app', 'Add');*/
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Release Sheets'), 'url' => ['index']];
+/* $this->title = Yii::t('app', 'Add'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Release Sheets'),
+    'url' => [
+        'index'
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
 	<div class="panel">
 
-		<div
-			class="release-sheet-create">
+		<div class="release-sheet-create">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 

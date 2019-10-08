@@ -1,21 +1,22 @@
 <?php
 
-use yii\helpers\Html;
-
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\TaskType */
 
-/* $this->title = Yii::t('app', 'Add');*/
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Task Types'), 'url' => ['index']];
+/* $this->title = Yii::t('app', 'Add'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Task Types'),
+    'url' => [
+        'index'
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
 	<div class="panel">
 
-		<div
-			class="task-type-create">
+		<div class="task-type-create">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 

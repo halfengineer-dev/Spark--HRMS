@@ -1,13 +1,13 @@
 <?php
 use app\base\TBaseDashBox;
 use app\models\Feed;
+use app\models\User;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap\Progress;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
-use app\models\User;
 ?>
 <div class="panel">
 	<div class="panel-body">
@@ -98,12 +98,12 @@ use app\models\User;
 					<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
 			<div class="w3-light-grey">
                     	 <?php
-                    	 echo Progress::widget([
-                    	     'percent' => $model->performance,
-                    	     'barOptions' => [
-                    	         'class' => $model->getContext()
-                    	     ]
-                    	 ]);
+                    echo Progress::widget([
+                        'percent' => $model->performance,
+                        'barOptions' => [
+                            'class' => $model->getContext()
+                        ]
+                    ]);
                     ?>
     				</div>
 		</div>

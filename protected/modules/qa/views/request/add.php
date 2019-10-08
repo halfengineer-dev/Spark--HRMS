@@ -2,7 +2,6 @@
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
-
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Qas'),
     'url' => [

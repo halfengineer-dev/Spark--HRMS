@@ -1,8 +1,18 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\User;
+use Yii;
 
 /**
  * This is the model class for table "tbl_pms_project_type".
@@ -16,11 +26,6 @@
  * @property Project[] $projects
  * @property User $createdBy
  */
-namespace app\modules\pms\models;
-
-use app\models\User;
-use Yii;
-
 class ProjectType extends \app\components\TActiveRecord
 {
 
@@ -217,7 +222,7 @@ class ProjectType extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Projects'] = [
             'projects',
             'Project',
@@ -249,7 +254,9 @@ class ProjectType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Project::deleteRelatedAll(['type_id'=>$this->id]);
+        Project::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return true;
     }
 
@@ -259,7 +266,7 @@ class ProjectType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -275,7 +282,7 @@ class ProjectType extends \app\components\TActiveRecord
         if ($with_relations) {
             // projects
             $list = $this->projects;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -287,7 +294,7 @@ class ProjectType extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -317,19 +324,18 @@ class ProjectType extends \app\components\TActiveRecord
             $params['title'] = (string) $this;
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
-   
-    
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->description = $faker->text;
             $model->type_id = 0;
-            $model->state_id = $states[rand(0, count($states)- 1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
             $model->save();
         }
     }
@@ -341,11 +347,11 @@ class ProjectType extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();

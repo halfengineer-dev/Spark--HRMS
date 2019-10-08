@@ -1,6 +1,5 @@
 <?php
 use app\components\TGridView;
-use app\models\User;
 use yii\widgets\Pjax;
 /**
  *
@@ -14,7 +13,7 @@ use yii\widgets\Pjax;
     <?php
 
     echo TGridView::widget([
-        'id' => 'task-grid-view-'.$tab,
+        'id' => 'task-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
         'tableOptions' => [
@@ -49,10 +48,9 @@ use yii\widgets\Pjax;
                 'attribute' => 'Project',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->task->project->title;
+                    return $data->task->project->title;
                 }
-                ],
-
+            ]
         ]
     ]);
     ?>

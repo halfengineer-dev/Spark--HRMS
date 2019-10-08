@@ -1,12 +1,11 @@
 <?php
-use yii\web\JsExpression;
-use yii2fullcalendar\yii2fullcalendar;
-use yii\helpers\Url;
-use yii2fullcalendar\models\Event;
-
-use app\modules\pms\models\Task;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
+use app\modules\pms\models\Task;
+use yii2fullcalendar\yii2fullcalendar;
+use yii2fullcalendar\models\Event;
+use yii\helpers\Url;
+use yii\web\JsExpression;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -21,8 +20,6 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
-
-
 $y = Yii::$app->request->getQueryParam('id');
 
 $models = Task::find()->where([
@@ -31,8 +28,7 @@ $models = Task::find()->where([
     [
         Task::STATE_NEW,
         Task::STATE_ASSIGNED,
-        Task::STATE_INPROGRESS,
-       
+        Task::STATE_INPROGRESS
     ]
 ])->andWhere([
     'project_id' => $y
@@ -87,37 +83,28 @@ foreach ($query->each() as $model) {
     $event->backgroundColor = "#2874a6";
     $events[] = $event;
 }
-
-
 ?>
-
-
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
 			<div class=" panel ">
 				<div class="calendar-index">
-
 <?=  \app\components\PageHeader::widget(); ?>
 
     <?php
     // echo $this->render('_search', ['model' => $searchModel]);
     // $url = Url::toRoute(['/interview/view']);
     $JSEventClick = <<<EOF
-function(calEvent, jsEvent, view) {
- window.location.href = calEvent.url;
-}
-EOF;
+    function(calEvent, jsEvent, view) {
+     window.location.href = calEvent.url;
+    }
+    EOF;
     ?>
-
-
-
-  </div>
+</div>
 			</div>
 		</div>
 		<div class="page-head">
 
-		
 		 <?php
 
 echo yii2fullcalendar::widget([
@@ -132,9 +119,7 @@ echo yii2fullcalendar::widget([
 ]);
 ?>
 
-		
-		
-	</div>
+</div>
 
 	</div>
 </div>

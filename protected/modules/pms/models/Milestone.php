@@ -1,8 +1,20 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\User;
+use app\modules\finance\models\Currency;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_milestone".
@@ -23,14 +35,6 @@
  * @property User $createdBy
  * @property Project $project
  */
-namespace app\modules\pms\models;
-
-use app\models\File;
-use app\models\User;
-use app\modules\finance\models\Currency;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Milestone extends \app\components\TActiveRecord
 {
 
@@ -294,15 +298,6 @@ class Milestone extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
-
-    // public function getFiles()
-    // {
-    //     return $this->hasMany(File::className(), [
-    //         'model_id' => 'id'
-    //     ])->andWhere([
-    //         'model_type' => self::className()
-    //     ]);
-    // }
 
     public static function getHasManyRelations()
     {

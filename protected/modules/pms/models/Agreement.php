@@ -1,18 +1,22 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
-
 namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
 use app\modules\favorite\models\Item;
 use app\modules\pms\models\search\Agreement as AgreementSearch;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_agreement".
@@ -112,7 +116,7 @@ class Agreement extends \app\components\TActiveRecord
             "TYPE3"
         ];
     }
-    
+
     public static function getClientOptions()
     {
         return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
@@ -317,7 +321,7 @@ class Agreement extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -366,7 +370,7 @@ class Agreement extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -395,7 +399,7 @@ class Agreement extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -407,7 +411,7 @@ class Agreement extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -444,7 +448,7 @@ class Agreement extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = \Helper::faker()->text(10);
             $model->content = \Helper::faker()->text;
             $model->is_scope = \Helper::faker()->boolean;
@@ -464,26 +468,25 @@ class Agreement extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function favoriteAgreement()
     {
-        $model= new Agreement();
+        $model = new Agreement();
         $searchModel = new AgreementSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
-        
+
         $subQuery = Item::find()->select('model_id')->where([
             'created_by_id' => \Yii::$app->user->id,
             'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
-        
+
         $dataProvider->query->andWhere([
             'in',
             'id',
             $subQuery
-            
         ]);
-        
+
         return $dataProvider;
     }
 }

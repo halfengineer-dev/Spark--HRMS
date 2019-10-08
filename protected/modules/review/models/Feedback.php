@@ -35,6 +35,7 @@
  */
 namespace app\modules\review\models;
 
+use app\models\Department;
 use app\models\User;
 use app\models\UserRole;
 use Yii;
@@ -44,27 +45,29 @@ class Feedback extends \app\components\TActiveRecord
 {
 
     const TYPE_MONTHLY = 0;
-    
+
     const TYPE_QUARTERLY = 1;
-    
+
     const TYPE_HALFYEARLY = 2;
-    
+
     const TYPE_YEARLY = 3;
-    
+
     public function __toString()
     {
         return (string) $this->month_year;
     }
+
     public function isAllowed()
     {
         if ($this->goal->user_id == Yii::$app->user->identity->id && Yii::$app->controller->action->id == 'view')
             return true;
-            
-            if (Yii::$app->controller->action->id == 'update')
-                return $this->goal->user_id != Yii::$app->user->identity->id;
-                
-                return parent::isAllowed();
+
+        if (Yii::$app->controller->action->id == 'update')
+            return $this->goal->user_id != Yii::$app->user->identity->id;
+
+        return parent::isAllowed();
     }
+
     public static function getTypeOptions()
     {
         return [
@@ -125,13 +128,13 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getGoalOptions()
     {
-        return ArrayHelper::Map (Goal::find()->all(), 'id', 'title' );
+        return ArrayHelper::Map(Goal::find()->all(), 'id', 'title');
     }
 
     public static function getManagerOptions()
     {
         return ArrayHelper::Map(User::findActive()->where([
-            
+
             'role_id' => UserRole::findByTitle('Manager')
         ])->all(), 'id', 'full_name');
     }
@@ -144,17 +147,14 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getDepartmentOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
     }
 
     public function getDepartment()
     {
-        $list = self::getDepartmentOptions();
-        return isset($list[$this->department_id]) ? $list[$this->department_id] : 'Not Defined';
+        return $this->hasOne(Department::className(), [
+            'id' => 'department_id'
+        ]);
     }
 
     public function beforeValidate()
@@ -317,7 +317,7 @@ class Feedback extends \app\components\TActiveRecord
             'id' => 'manager_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -332,7 +332,7 @@ class Feedback extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -354,6 +354,11 @@ class Feedback extends \app\components\TActiveRecord
             'Goal',
             'id'
         ];
+        $relations['department_id'] = [
+            'department',
+            'Department',
+            'id'
+        ];
         return $relations;
     }
 
@@ -372,7 +377,7 @@ class Feedback extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -421,7 +426,7 @@ class Feedback extends \app\components\TActiveRecord
             $str .= "</td></tr>";
         }
         $str .= "</tbody></table>";
-        
+
         return $str;
     }
 
@@ -454,7 +459,7 @@ class Feedback extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -466,7 +471,7 @@ class Feedback extends \app\components\TActiveRecord
             }
             // goal
             $list = $this->goal;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -491,7 +496,7 @@ class Feedback extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->month_year = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->comment = $faker->text;
             $model->performance = $faker->text(10);
@@ -523,44 +528,44 @@ class Feedback extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->month_year = isset($item['month_year']) ? $item['month_year'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->comment = isset($item['comment']) ? $item['comment'] : $faker->text;
-            
+
             $model->performance = isset($item['performance']) ? $item['performance'] : $faker->text(10);
-            
+
             $model->skill = isset($item['skill']) ? $item['skill'] : $faker->text(10);
-            
+
             $model->hardwork = isset($item['hardwork']) ? $item['hardwork'] : $faker->text(10);
-            
+
             $model->workload = isset($item['workload']) ? $item['workload'] : $faker->text(10);
-            
+
             $model->training_ability = isset($item['training_ability']) ? $item['training_ability'] : $faker->text(10);
-            
+
             $model->attitude = isset($item['attitude']) ? $item['attitude'] : $faker->text(10);
-            
+
             $model->communication = isset($item['communication']) ? $item['communication'] : $faker->text(10);
-            
+
             $model->punctuality = isset($item['punctuality']) ? $item['punctuality'] : $faker->text(10);
-            
+
             $model->manegerial_ability = isset($item['manegerial_ability']) ? $item['manegerial_ability'] : $faker->text(10);
-            
+
             $model->others = isset($item['others']) ? $item['others'] : $faker->text;
-            
+
             $model->training_required = isset($item['training_required']) ? $item['training_required'] : $faker->text;
-            
+
             $model->data = isset($item['data']) ? $item['data'] : $faker->text;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->goal_id = isset($item['goal_id']) ? $item['goal_id'] : 1;
-            
+
             $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
-            
+
             $model->department_id = isset($item['department_id']) ? $item['department_id'] : 1;
-            
+
             $model->rating = isset($item['rating']) ? $item['rating'] : $faker->text(10);
             $model->save();
         }

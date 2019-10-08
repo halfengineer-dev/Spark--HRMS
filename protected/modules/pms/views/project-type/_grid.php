@@ -15,8 +15,8 @@ use yii\widgets\Pjax;
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_project-type-grid"])?>
 <?php Pjax::begin(['id'=>'project-type-pjax-grid']); ?>
     <?php
-    
-echo TGridView::widget([
+
+    echo TGridView::widget([
         'id' => 'project-type-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -30,7 +30,7 @@ echo TGridView::widget([
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
             'title',
             /* 'description:html',
@@ -56,7 +56,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

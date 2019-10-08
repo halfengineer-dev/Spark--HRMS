@@ -2701,6 +2701,10 @@ div#comments .menu-text a.label
 .list-view.announcement-list .alert a {
 	color: #333333 !important;
 }
+#expense-check_id div.radio {
+    display: inline-block;
+   margin-right: 12px;
+}
 
 @media screen and (max-width: 1400px) and (min-width:991px) {
 	.widget-overview h3 {

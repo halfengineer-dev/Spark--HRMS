@@ -1,9 +1,8 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
 use kartik\time\TimePicker;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Ticket */
@@ -14,20 +13,14 @@ use kartik\time\TimePicker;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'ticket-form',
-						]);
-						
-						
-//echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'ticket-form'
+    ]);
 
-
-
-
-
+    // echo $form->errorSummary($model);
+    ?>
 <div class="col-md-9">
 
 	
@@ -52,31 +45,43 @@ $form = TActiveForm::begin([
 	 		
 
 
-		 <?php echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ])  ?>
+		 <?php
+
+echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 
-		 <?php echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ])  ?>
+		 <?php
+
+echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 
-		 <?php  echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+		 <?php
+
+echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
     'options' => [
         'placeholder' => 'Enter estimated time...'
     ],
@@ -86,28 +91,24 @@ $form = TActiveForm::begin([
         'showMeridian' => false,
         'defaultTime' => '00:30'
     ]
-]); 
-		 ?>
-	 		
-
-
-		
-		 <?php /* echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
-    'options' => [
-        'placeholder' => 'Enter actual time...'
-    ],
-    'pluginOptions' => [
-        'format' => 'HH:ii',
-        'autoclose' => true,
-        'showMeridian' => false,
-      //  'defaultTime' => '00:30'
-    ]
-]); */
-		 ?>
-	 		
-
-
-		 <?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+]);
+?>
+	 		 <?php 
+/*
+       * echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
+       * 'options' => [
+       * 'placeholder' => 'Enter actual time...'
+       * ],
+       * 'pluginOptions' => [
+       * 'format' => 'HH:ii',
+       * 'autoclose' => true,
+       * 'showMeridian' => false,
+       * // 'defaultTime' => '00:30'
+       * ]
+       * ]);
+       */
+    ?>
+	 		<?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
 		 
 		 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---']) ?>
@@ -118,13 +119,8 @@ $form = TActiveForm::begin([
 	 <?php }?>	
 	 
 	 			</div>
-
-	
-
-
-	   <div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+	<div class="form-group">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

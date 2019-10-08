@@ -20,12 +20,7 @@ use yii\helpers\Html;
 
     // echo $form->errorSummary($model);
     ?>
-
-
-
-
-
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
+      <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		
 
 

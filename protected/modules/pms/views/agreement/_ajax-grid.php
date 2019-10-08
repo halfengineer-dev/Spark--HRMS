@@ -13,26 +13,26 @@ use yii\widgets\Pjax;
 
 <div class="panel">
 	<div class="panel-body position-relative">
-<div class="row mr0 ">
-	<div class="col-sm-12">
-	<ul class="btn-group list-inline">
-		<li>
+		<div class="row mr0 ">
+			<div class="col-sm-12">
+				<ul class="btn-group list-inline">
+					<li>
 		<?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 		</li>
-	</ul>
+				</ul>
 
-</div>
-</div>
+			</div>
+		</div>
 
 		<div class="col-sm-12">
 
 <?php Pjax::begin(['id'=>'agreement-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'agreement-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,

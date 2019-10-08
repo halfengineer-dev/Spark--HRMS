@@ -13,22 +13,22 @@ use yii\widgets\Pjax;
     <?php
 
     echo TGridView::widget([
-        'id' => 'client-grid-view-'.$tab,
+        'id' => 'client-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
-       // 'filterModel' => $searchModel,
+        // 'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
         'columns' => [
-          'country',
-            //,'count'
-             [
+            'country',
+            // ,'count'
+            [
                 'attribute' => 'Count',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTotalClients();
+                    return $data->getTotalClients();
                 }
-            ], 
+            ]
         ]
     ]);
     ?>

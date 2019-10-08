@@ -57,28 +57,25 @@ use app\models\User;
 		        'changeYear' => true
 		    ]
 		])?>
-	 		
-
-
-		 <?php //echo $form->field($model, 'check_id')->dropDownList($model->getCheckOptions(), ['prompt' => '']) ?>
+		 	<?php echo $form->field($model, 'amount')->textInput() ?>	
+	 		 	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>	
 		<?php echo $form->field($model, 'bill_file')->fileInput() ?>
 	 	 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())  ?>	
 
 	</div>
 	<div class="col-md-6">
-
-		
+     <?php echo $form->field($model, 'check_id')->radioList($model->getCheckOptions(), ['prompt' => '']) ?>
+		<div id = "expense_file">
 		 <?php echo $form->field($model, 'check_file')->fileInput()  ?>
-	 	<?php echo $form->field($model, 'amount')->textInput() ?>	
-	 	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-
+		 </div>
+		<div id="check_no_div">
 		 <?php echo $form->field($model, 'check_no')->textInput(['maxlength' => 255])  ?>
-	 		
-		<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-	 <?php }?>		
-
-
+		</div>
 		 <?php echo  $form->field($model, 'description')->textarea(['rows' => 6]);  ?>
+		 
+		 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+	 <?php }?>		
+		 
 	 		
 </div>
 
@@ -95,3 +92,44 @@ use app\models\User;
     <?php TActiveForm::end(); ?>
 
 </div>
+
+
+<script>
+
+$(document).ready(function () {
+	if($('input[name="Expense[check_id]"]').is(':checked')){
+		var check_id = $('input[name="Expense[check_id]"]:checked').val();
+
+		if(check_id == 1){	
+			$('label[for="expense-check_file"]').html("Cash Memo");
+			$('#expense_file').show();
+			$('#check_no_div').hide();
+		}else if(check_id == 2){
+			$('label[for="expense-check_file"]').html("Cheque File");
+			$('#expense_file').show();
+			$('#check_no_div').show();
+		}else{
+			$('#payment_type, #check_no_div').hide();
+		}
+		
+	}
+});
+
+
+$('input[type="radio"]').change(function() {
+	var check_id = $(this).val();
+	if(check_id == 1){	
+		$('label[for="expense-check_file"]').html("Cash Memo");
+		$('#expense_file').show();
+		$('#check_no_div').hide();
+	}else if(check_id == 2){	
+		$('label[for="expense-check_file"]').html("Cheque File");
+		$('#expense_file').show();
+		$('#check_no_div').show();
+	}else{
+		$('#expense_file, #check_no_div').hide();
+	}
+	
+});
+
+</script>

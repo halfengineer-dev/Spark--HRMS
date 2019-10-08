@@ -26,6 +26,7 @@ use app\modules\qa\models\TestPlan;
 use app\modules\qa\models\Type;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
+use app\modules\attendance\models\Machine;
 
 class TDefaultData
 {
@@ -170,13 +171,16 @@ class TDefaultData
         ]);
         Type::addData([
             [
-                'title' => 'Regression'
+                'title' => 'Regression',
+                'description' => 'Regression testing is a type of software testing which ensures that previously developed and tested software application working in the same way as it was working before recent code/configuration changes done.'
             ],
             [
-                'title' => 'Sanity'
+                'title' => 'Sanity',
+                'description' => 'Sanity testing is the surface level testing where QA engineer verifies that all the menus, functions, commands available in the product and project are working fine.'
             ],
             [
-                'title' => 'Bugs Resolved'
+                'title' => 'Bugs Resolved',
+                'decsription' => 'Bug Resolved is a state when all the bug stated by qa are fixed.'
             ]
         ]);
         TestCaseType::addData([
@@ -302,22 +306,28 @@ class TDefaultData
         ]);
         TaskType::addData([
             [
-                'title' => 'Issue'
+                'title' => 'Issue',
+                'description' => 'Select to generate a bug report while any error or bug found in coding.'
             ],
             [
-                'title' => 'Functionality'
+                'title' => 'Functionality',
+                'description' => 'Select from the drop-down list to assign a task related to functionality.'
             ],
             [
-                'title' => 'Change Request'
+                'title' => 'Change Request',
+                'description' => 'Change Reques'
             ],
             [
-                'title' => 'Test'
+                'title' => 'Test',
+                'description' => 'Select Test to generate a test request for testing after development.'
             ],
             [
-                'title' => 'Features'
+                'title' => 'Features',
+                'description' => 'Features'
             ],
             [
-                'title' => 'Activity'
+                'title' => 'Activity',
+                'description' => 'Select Activity to review the activities performed on the task.'
             ]
         ]);
         SupportType::addData([
@@ -352,38 +362,47 @@ class TDefaultData
         TicketType::addData([
             [
                 'title' => 'PC Hardware',
+                'description'=> 'Some PC Hardware include Computer would not Start. Slow Internet.Computer is Slow.',
                 'type_id' => 6
             ],
             [
                 'title' => 'Software Problems',
+                'description'=> 'Some common software computer problems include, Peripheral commands interpreted incorrectly. Computer freezes.Computer is slow',
                 'type_id' => 6
             ],
             [
                 'title' => 'Internet Related Problems',
+                'description'=> 'Some common internet related problem like internet not working.',
                 'type_id' => 6
             ],
             [
-                'title' => 'Server maintenance',
+                'title' => 'Server Maintenance',
+                'description'=> 'Server maintenance is process of keeping a server software updated and running so that a computer network can operate smoothly and avoid downtime or loss of data.',
                 'type_id' => 6
             ],
             [
                 'title' => 'Webhosting',
+                'description'=> "Some common Webhosting problems include Web server is slow. Contact data is hard to find in hosting companys website.Everything is down, you are unable to log in to hosting panel.",
                 'type_id' => 6
             ],
             [
-                'title' => 'App Store  Management',
+                'title' => 'App Store Management',
+                'description'=> 'App Store Management',
                 'type_id' => 6
             ],
             [
                 'title' => 'HR / Admin',
+                'description'=> 'Select to raise a ticket for any query regarding GIT Workflow, Web Hosting, Network or Internet,Leaves, Salary, Attendance, Work environment or Management',
                 'type_id' => 5
             ],
             [
-                'title' => 'Email Problem',
+                'title' => 'Email Problems',
+                'description'=> 'Email problems can arise with your account itself or with the configuration of your email.',
                 'type_id' => 6
             ],
             [
                 'title' => 'GIT WorkFlow',
+                'description'=> 'Select If you faced any problems related to Git.',
                 'type_id' => 6
             ]
         ]);
@@ -411,6 +430,22 @@ class TDefaultData
             ],
             [
                 'title' => 'Critical'
+            ]
+        ]);
+        Machine::addData([
+            [
+                'title' => "Gate 1",
+                'company_id' => 1,
+                'ip_address' => '192.168.10.115',
+                'unique_id' => '192.168.10.115',
+                'message' => "No one in the brief history of computing has ever written a piece of perfect software. It\'s unlikely that you\'ll be the first."
+            ],
+            [
+                'title' => "Gate 2",
+                'company_id' => 1,
+                'ip_address' => '192.168.10.116',
+                'unique_id' => '192.168.10.116',
+                'message' => "Every great developer you know got there by solving problems they were unqualified to solve until they actually did it."
             ]
         ]);
 

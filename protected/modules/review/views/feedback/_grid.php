@@ -1,11 +1,8 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -18,8 +15,8 @@ use yii\widgets\Pjax;
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_feedback-grid"])?>
 <?php Pjax::begin(['id'=>'feedback-pjax-grid']); ?>
     <?php
-    
-echo TGridView::widget([
+
+    echo TGridView::widget([
         'id' => 'feedback-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -33,7 +30,7 @@ echo TGridView::widget([
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
             'month_year:date',
             [
@@ -66,13 +63,19 @@ echo TGridView::widget([
                 }
             ],
             
-            [
+           /*  [
                 'attribute' => 'manager_id',
                 'value' => function ($data) {
                     return $data->getManager();
                 }
-            ], 
-            /* 'department_id',*/
+            ],  */
+            [
+                'attribute' => 'department_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('department_id');
+                }
+            ],
             'rating',
             [
                 'attribute' => 'created_by_id',
@@ -82,7 +85,7 @@ echo TGridView::widget([
                 }
             ],
             'created_on:datetime',
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

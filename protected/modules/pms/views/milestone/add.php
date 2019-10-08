@@ -1,21 +1,22 @@
 <?php
 
-use yii\helpers\Html;
-
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Milestone */
 
-/* $this->title = Yii::t('app', 'Add');*/
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Milestones'), 'url' => ['index']];
+/* $this->title = Yii::t('app', 'Add'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Milestones'),
+    'url' => [
+        'index'
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
 	<div class="panel">
 
-		<div
-			class="milestone-create">
+		<div class="milestone-create">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 

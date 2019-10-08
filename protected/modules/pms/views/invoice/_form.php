@@ -1,7 +1,7 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Invoice */
@@ -20,25 +20,20 @@ use app\models\User;
 
     echo $form->errorSummary($model);
     ?>
-
-
-
-
-
 <div class="col-md-9">
 
-	<div class="row">
-		<div class="col-sm-6">
+		<div class="row">
+			<div class="col-sm-6">
 		 <?php echo $form->field($model, 'amount')->textInput() ?>	
 </div>
-<div class="col-sm-6">
+			<div class="col-sm-6">
  <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '---SELECT---' , 'disabled' => true]) ?>
 
 </div>
-</div>
+		</div>
 
-<div class="row">
-<div class="col-sm-6">
+		<div class="row">
+			<div class="col-sm-6">
 <?php
 echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -52,7 +47,7 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
     ]
 ])?>
 		</div>
-		 	<div class="col-sm-6">
+			<div class="col-sm-6">
 		 	  <?php
 
     echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
@@ -67,7 +62,7 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
         ]
     ])?>
 		 	</div>
-	 		</div>
+		</div>
 
 	 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); ?>
 	 		
@@ -92,8 +87,7 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
 	 			</div>
 
 	<div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'invoice-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

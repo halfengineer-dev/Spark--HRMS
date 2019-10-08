@@ -51,18 +51,18 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 <?php TActiveForm::end(); ?>
 <?php if($client_id == null){?>
 <div class="col-sm-6">
-    <div class="well pull-right extended-summary">
+						<div class="well pull-right extended-summary">
 
-                    <h4>Total Amount</h4>     
+							<h4>Total Amount</h4>     
                     
                     Projected Invoices ( USD ): <?php echo Invoice::getProjectedTotal($company_id);?><br>
                     Expected Invoices ( USD ):<?php echo Invoice::getExpextedTotal($company_id);?><br>
 
-                </div>
-</div>
+						</div>
+					</div>
     <?php }?>    
 </div>
-				
+
 				<div class="content-section clearfix">
 		<?php Pjax::begin(['id'=>'project-pjax-grid']); ?>
     <?php

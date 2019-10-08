@@ -31,96 +31,98 @@ if (User::isAdmin()) {
 <div class="row">
 	<div class="col-sm-6">
 		<?php
-    $form = TActiveForm::begin([
-        'id' => 'my-submit-form',
-        'action' => [
-            'index',
-            'id' =>  $model->company_id
-        ],
-        'method' => "GET"
-    ]);
-    ?>
+$form = TActiveForm::begin([
+    'id' => 'my-submit-form',
+    'action' => [
+        'index',
+        'id' => $model->company_id
+    ],
+    'method' => "GET"
+]);
+?>
             <?php
-            echo $form->field($model, 'company_id')->dropDownList(ArrayHelper::map(Company::findActive()->all(), 'id', 'title'))->label("Company") ?>
+            echo $form->field($model, 'company_id')
+                ->dropDownList(ArrayHelper::map(Company::findActive()->all(), 'id', 'title'))
+                ->label("Company")?>
           
            
             <?php TActiveForm::end(); ?>
                       
      </div>
             	 <?php
-                $form = TActiveForm::begin([
-                    'id' => 'my-submit-form',
-                    'action' => [
-                        'export',
-                        'id' =>  $model->company_id,
-                        'export' => 1
-                    ],
-                    'method' => "GET"
-                ]);
-                ?>
+            $form = TActiveForm::begin([
+                'id' => 'my-submit-form',
+                'action' => [
+                    'export',
+                    'id' => $model->company_id,
+                    'export' => 1
+                ],
+                'method' => "GET"
+            ]);
+            ?>
     
 	<div class="col-sm-6">
 
 		<label>Month&nbsp;&nbsp;</label> <br>
-        <div class="row">
-            <div class="col-sm-9">
+		<div class="row">
+			<div class="col-sm-9">
                  <?php
 
-            echo DatePicker::widget([
-                'name' => 'date',
-                'attribute' => 'date',
-                'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
-                'dateFormat' => 'yyyy-MM',
-                'options' => [
-                    'autoclose' => true,
-                    'endDate' => date("Y-m"),
-                    'minViewMode' => 'months'
-                ],
-                'clientOptions' => [
-                    'maxDate' => 'yyyy-MM',
-                    'changeYear' => true
-                ]
-            ]);
-            ?>
+                echo DatePicker::widget([
+                    'name' => 'date',
+                    'attribute' => 'date',
+                    'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
+                    'dateFormat' => 'yyyy-MM',
+                    'options' => [
+                        'autoclose' => true,
+                        'endDate' => date("Y-m"),
+                        'minViewMode' => 'months'
+                    ],
+                    'clientOptions' => [
+                        'maxDate' => 'yyyy-MM',
+                        'changeYear' => true
+                    ]
+                ]);
+                ?>
             </div>
-            <div class="col-sm-3">
+			<div class="col-sm-3">
                  <?php
 
-            echo '&nbsp; &nbsp';
-            echo Html::submitButton(Yii::t('app', 'Export'), [
-                'id' => 'my-submit-form-submit',
-                'class' => 'btn btn-success'
-            ]);
-            ?>  
+                echo '&nbsp; &nbsp';
+                echo Html::submitButton(Yii::t('app', 'Export'), [
+                    'id' => 'my-submit-form-submit',
+                    'class' => 'btn btn-success'
+                ]);
+                ?>  
             </div>
-        </div>
-            
-    </div>
+		</div>
+
+	</div>
 <?php TActiveForm::end(); ?>
         
 </div>
 <div class="state-information">
 
 	<ul class="btn-group list-inline">
-					<li> <?php echo Html::a('Attendance Sheet',Url::toRoute(['sheet','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning attendance'])?>
+		<li> <?php echo Html::a('Attendance Sheet',Url::toRoute(['sheet','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning attendance'])?>
 					</li>
-					<li><?php echo Html::a('Export Monthly',Url::toRoute(['export','export'=>1,'id' => $model->company_id]),['class'=>'glyphicon glyphicon-file btn btn-warning export'])?>
+		<li><?php echo Html::a('Export Monthly',Url::toRoute(['export','export'=>1,'id' => $model->company_id]),['class'=>'glyphicon glyphicon-file btn btn-warning export'])?>
 					</li>
-						<li><?php echo Html::a(' Mark Attendance',Url::toRoute(['mark','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning mark'])?>
+		<li><?php echo Html::a(' Mark Attendance',Url::toRoute(['mark','cid' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning mark'])?>
 					</li>
-						<li><?php echo Html::a('Today Attendance',Url::toRoute(['today','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning today'])?>
+		<li><?php echo Html::a('Today Attendance',Url::toRoute(['today','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning today'])?>
 					</li>
-				</ul>
-	
-	
-	
+	</ul>
+
+
+
 </div>
 <?php Pjax::begin(['id'=>'record-pjax-grid']); ?>
     <?php
 
     echo TGridView::widget([
         'id' => 'record-grid-view',
-        'dataProvider' =>isset ($model ) ? $model->searchAttendance ( $model->company_id ) : $dataProvider,
+        'dataProvider' => isset($model) ? $model->searchAttendance($model->company_id,Yii::$app->request->queryParams) : $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
@@ -167,21 +169,21 @@ if (User::isAdmin()) {
                 'attribute' => 'in_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->in_time;
+                    return $data->in_time;
                 }
             ],
             [
                 'attribute' => 'out_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->out_time;
+                    return $data->out_time;
                 }
             ],
             [
                 'attribute' => 'total_working_hours',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->total_working_hours;
+                    return $data->total_working_hours;
                 }
             ],
             'is_verified:boolean',
@@ -197,10 +199,18 @@ if (User::isAdmin()) {
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],*/
-
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',
+                'template' => '{view}{update}{delete}',
+                'buttons' => [
+                    'update' => function ($url, $model, $key) {
+                    return Html::a("<span class='fa fa-pencil' title='Update'></span> ",$url,[
+                                 'class' => 'openModal btn btn-info'
+                            ]);
+                        
+                    }
+                ]
             ]
         ]
     ]);

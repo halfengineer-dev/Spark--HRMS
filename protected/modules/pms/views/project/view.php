@@ -1,10 +1,9 @@
 <?php
+use app\base\BasePageHeader;
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
-use app\modules\pms\models\Team;
-use app\models\User;
 use yii\helpers\Url;
-use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -55,43 +54,103 @@ $this->params['breadcrumbs'][] = (string) $model;
                         $this->context->startPanel();
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');
-                        $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']',Url::toRoute(['task/index','id'=>$model->id]));
-                        $this->context->addPanelUrl('Bugs [' . $model->getIssues()->count() . ']',Url::toRoute(['task/issue','id'=>$model->id]));
-                        $this->context->addPanelUrl('Teams [' . $model->getTeams()->count(). ']',Url::toRoute(['team/index','id'=>$model->id]));
-                        $this->context->addPanelUrl('Files [' . $model->getFiles()->count(). ']',Url::toRoute(['/file/index','id'=>$model->id]));
-                        if(User::hasDepartment('Project Coordinator')){
-                            $this->context->addPanelUrl('Agreements [' . $model->getAgreements()->count(). ']',Url::toRoute(['agreement/index','id'=>$model->id]));
+                        $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
+                            'task/index',
+                            'id' => $model->id
+                        ]));
+                        $this->context->addPanelUrl('Bugs [' . $model->getIssues()
+                            ->count() . ']', Url::toRoute([
+                            'task/issue',
+                            'id' => $model->id
+                        ]));
+                        $this->context->addPanelUrl('Teams [' . $model->getTeams()
+                            ->count() . ']', Url::toRoute([
+                            'team/index',
+                            'id' => $model->id
+                        ]));
+                        $this->context->addPanelUrl('Files [' . $model->getFiles()
+                            ->count() . ']', Url::toRoute([
+                            '/file/index',
+                            'id' => $model->id
+                        ]));
+                        if (User::hasDepartment('Project Coordinator')) {
+                            $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
+                                ->count() . ']', Url::toRoute([
+                                'agreement/index',
+                                'id' => $model->id
+                            ]));
                         }
-                        if(User::hasDepartment('Project Coordinator')){
-                            $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()->count(). ']',Url::toRoute(['client-feedback/index','id'=>$model->id]));
+                        if (User::hasDepartment('Project Coordinator')) {
+                            $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
+                                ->count() . ']', Url::toRoute([
+                                'client-feedback/index',
+                                'id' => $model->id
+                            ]));
                         }
-                        if(User::hasDepartment('Project Coordinator')){
-                            $this->context->addPanelUrl('Client Status [' . $model->getClientStatuses()->count(). ']',Url::toRoute(['client-status/index','id'=>$model->id]));
+                        if (User::hasDepartment('Project Coordinator')) {
+                            $this->context->addPanelUrl('Client Status [' . $model->getClientStatuses()
+                                ->count() . ']', Url::toRoute([
+                                'client-status/index',
+                                'id' => $model->id
+                            ]));
                         }
-                        if(User::hasDepartment('Project Coordinator')){
-                            $this->context->addPanelUrl('Invoices [' . $model->getInvoices()->count() . ']',Url::toRoute(['invoice/index','id'=>$model->id]));
+                        if (User::hasDepartment('Project Coordinator')) {
+                            $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
+                                ->count() . ']', Url::toRoute([
+                                'invoice/index',
+                                'id' => $model->id
+                            ]));
                         }
-                        if(User::hasDepartment('Project Coordinator')){
-                            $this->context->addPanelUrl('Milestones [' . $model->getMilestones()->count() . ']',Url::toRoute(['milestone/index','id'=>$model->id]));
+                        if (User::hasDepartment('Project Coordinator')) {
+                            $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+                                ->count() . ']', Url::toRoute([
+                                'milestone/index',
+                                'id' => $model->id
+                            ]));
                         }
-                        $this->context->addPanelUrl('Platforms [' . $model->getPlatformsSelected()->count() . ']',Url::toRoute(['project-platform/index','id'=>$model->id]));
-                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()->count(). ']',Url::toRoute(['/qa/request/index','id'=>$model->id]));
-                        $this->context->addPanelUrl('Project Status [' . $model->getProjectStatuses()->count(). ']',Url::toRoute(['project-status/index','id'=>$model->id]));
-                        $this->context->addPanelUrl('ReleaseSheets [' . $model->getReleaseSheetItems()->count(). ']',Url::toRoute(['release-sheet-item/index','id'=>$model->id]));
-                        $this->context->addPanelUrl('GIT [' . $model->getEvents()->count() . ']',Url::toRoute(['/gitlab/event/index','id'=>$model->id]));
-                        if(User::hasRole('Manager')){
-                            $this->context->addPanelUrl('Skills [' . $model->getSkillProjects()->count(). ']',Url::toRoute(['skill-project/index','id'=>$model->id]));
+                        $this->context->addPanelUrl('Platforms [' . $model->getPlatformsSelected()
+                            ->count() . ']', Url::toRoute([
+                            'project-platform/index',
+                            'id' => $model->id
+                        ]));
+                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
+                            ->count() . ']', Url::toRoute([
+                            '/qa/request/index',
+                            'id' => $model->id
+                        ]));
+                        $this->context->addPanelUrl('Project Status [' . $model->getProjectStatuses()
+                            ->count() . ']', Url::toRoute([
+                            'project-status/index',
+                            'id' => $model->id
+                        ]));
+                        $this->context->addPanelUrl('ReleaseSheets [' . $model->getReleaseSheetItems()
+                            ->count() . ']', Url::toRoute([
+                            'release-sheet-item/index',
+                            'id' => $model->id
+                        ]));
+                        $this->context->addPanelUrl('GIT [' . $model->getEvents()
+                            ->count() . ']', Url::toRoute([
+                            '/gitlab/event/index',
+                            'id' => $model->id
+                        ]));
+                        if (User::hasRole('Manager')) {
+                            $this->context->addPanelUrl('Skills [' . $model->getSkillProjects()
+                                ->count() . ']', Url::toRoute([
+                                'skill-project/index',
+                                'id' => $model->id
+                            ]));
                         }
-                        
+
                         $this->context->endPanel();
-?>
+                        ?>
 				</div>
 		</div>
 	</div>
-<div class="wrapper">
-	<div class=" panel ">
+	<div class="wrapper">
+		<div class=" panel ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
+	</div>
 	</div>
 </div>

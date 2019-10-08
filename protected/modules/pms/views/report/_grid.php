@@ -1,7 +1,7 @@
 <?php
 use app\components\TGridView;
-use yii\widgets\Pjax;
 use app\models\User;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -15,7 +15,7 @@ use app\models\User;
     <?php
 
     echo TGridView::widget([
-        'id' => 'project-grid-view-'.$tab,
+        'id' => 'project-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
@@ -50,16 +50,14 @@ use app\models\User;
                 }
             ],
             'planned_end_date:date',
-            User::hasRole('Manager')?[
+            User::hasRole('Manager') ? [
                 'header' => '<a>Action</a>',
                 'class' => 'app\components\TActionColumn'
-            ]
-            : [
+            ] : [
                 'header' => '<a>Action</a>',
                 'class' => 'app\components\TActionColumn',
-                'template' => '{view}' 
-            ]  
-            
+                'template' => '{view}'
+            ]
         ]
     ]);
     ?>

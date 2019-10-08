@@ -1,39 +1,39 @@
 <?php
-
-use app\modules\comment\widgets\CommentsWidget;
-
-
 use app\base\BasePageHeader;
-
+use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Type */
 
-/*$this->title =  $model->label() .' : ' . $model->title; */
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Types'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+/* $this->title = $model->label() .' : ' . $model->title; */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Types'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="type-view panel-body">
+		<div class="type-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+       </div>
 	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'type-detail-view',
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'type-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
             'title',
@@ -42,41 +42,35 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),], */
-            'created_on:datetime',
-        ],
-    ]) ?>
-
-
+            'created_on:datetime'
+        ]
+    ])?>
 <?php  echo $model->description;?>
+<?php
 
-
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
-
-
+	</div>
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="type-panel">
+		<div class=" panel-body ">
+			<div class="type-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Requests', 'requests', 'Request',$model /*,null,true*/);
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Requests', 'requests', 'Request', $model /* ,null,true */);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>

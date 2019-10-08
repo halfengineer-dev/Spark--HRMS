@@ -26,7 +26,7 @@ if (User::isAdmin()) {
 <?php Pjax::begin(['id'=>'project-status-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'project-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -77,7 +77,7 @@ echo TGridView::widget([
 
             [
                 'class' => 'app\components\TActionColumn',
-                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
+                'template' => User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
                 'header' => '<a>Actions</a>'
             ]
         ]
