@@ -741,7 +741,7 @@ class Company extends \app\components\TActiveRecord
 
             $model->legal_name = isset($item['legal_name']) ? $item['legal_name'] : $faker->name;
 
-            $model->logo_file = isset($item['logo_file']) ? $item['logo_file'] : $faker->text(10);
+            $model->logo_file = isset($item['logo_file']) ? $item['logo_file'] : null;
 
             $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
 

@@ -381,7 +381,7 @@ class Machine extends \app\components\TActiveRecord
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            $model->save(false);
+            $model->save();
         }
     }
 }

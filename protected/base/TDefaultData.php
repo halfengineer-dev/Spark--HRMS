@@ -27,6 +27,7 @@ use app\modules\qa\models\Type;
 use app\modules\skill\models\Type as SkillType;
 use app\modules\support\models\SupportType;
 use app\modules\attendance\models\Machine;
+use app\modules\company\models\Company;
 
 class TDefaultData
 {
@@ -362,47 +363,47 @@ class TDefaultData
         TicketType::addData([
             [
                 'title' => 'PC Hardware',
-                'description'=> 'Some PC Hardware include Computer would not Start. Slow Internet.Computer is Slow.',
+                'description' => 'Some PC Hardware include Computer would not Start. Slow Internet.Computer is Slow.',
                 'type_id' => 6
             ],
             [
                 'title' => 'Software Problems',
-                'description'=> 'Some common software computer problems include, Peripheral commands interpreted incorrectly. Computer freezes.Computer is slow',
+                'description' => 'Some common software computer problems include, Peripheral commands interpreted incorrectly. Computer freezes.Computer is slow',
                 'type_id' => 6
             ],
             [
                 'title' => 'Internet Related Problems',
-                'description'=> 'Some common internet related problem like internet not working.',
+                'description' => 'Some common internet related problem like internet not working.',
                 'type_id' => 6
             ],
             [
                 'title' => 'Server Maintenance',
-                'description'=> 'Server maintenance is process of keeping a server software updated and running so that a computer network can operate smoothly and avoid downtime or loss of data.',
+                'description' => 'Server maintenance is process of keeping a server software updated and running so that a computer network can operate smoothly and avoid downtime or loss of data.',
                 'type_id' => 6
             ],
             [
                 'title' => 'Webhosting',
-                'description'=> "Some common Webhosting problems include Web server is slow. Contact data is hard to find in hosting companys website.Everything is down, you are unable to log in to hosting panel.",
+                'description' => "Some common Webhosting problems include Web server is slow. Contact data is hard to find in hosting companys website.Everything is down, you are unable to log in to hosting panel.",
                 'type_id' => 6
             ],
             [
                 'title' => 'App Store Management',
-                'description'=> 'App Store Management',
+                'description' => 'App Store Management',
                 'type_id' => 6
             ],
             [
                 'title' => 'HR / Admin',
-                'description'=> 'Select to raise a ticket for any query regarding GIT Workflow, Web Hosting, Network or Internet,Leaves, Salary, Attendance, Work environment or Management',
+                'description' => 'Select to raise a ticket for any query regarding GIT Workflow, Web Hosting, Network or Internet,Leaves, Salary, Attendance, Work environment or Management',
                 'type_id' => 5
             ],
             [
                 'title' => 'Email Problems',
-                'description'=> 'Email problems can arise with your account itself or with the configuration of your email.',
+                'description' => 'Email problems can arise with your account itself or with the configuration of your email.',
                 'type_id' => 6
             ],
             [
                 'title' => 'GIT WorkFlow',
-                'description'=> 'Select If you faced any problems related to Git.',
+                'description' => 'Select If you faced any problems related to Git.',
                 'type_id' => 6
             ]
         ]);
@@ -430,6 +431,15 @@ class TDefaultData
             ],
             [
                 'title' => 'Critical'
+            ]
+        ]);
+        Company::addData([
+            [
+                'title' => 'ToXSL',
+                'legal_name' => 'ToXSL Technologies Private Limited',
+                'address' => 'C-127, 2nd Floor, Phase 8 Industrial Area, Mohali, Punjab 160071',
+                'country' => 'India',
+                
             ]
         ]);
         Machine::addData([
