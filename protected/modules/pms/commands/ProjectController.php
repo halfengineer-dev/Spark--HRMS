@@ -8,6 +8,14 @@ use yii\console\Controller;
 
 class ProjectController extends Controller
 {
+    public function actionClientState()
+    {
+        $clients = User::find();
+        foreach ($clients->each() as $client) {
+            
+            $client->state_id = $client->state_id +1;
+        }
+    }
     /**
      * Update all employee's project status whose project status are in submitted state and no action is performed on these status
      */
