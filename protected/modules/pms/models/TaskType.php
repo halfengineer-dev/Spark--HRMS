@@ -1,8 +1,18 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\User;
+use Yii;
 
 /**
  * This is the model class for table "tbl_pms_task_type".
@@ -16,11 +26,6 @@
  * @property Task[] $tasks
  * @property User $createdBy
  */
-namespace app\modules\pms\models;
-
-use app\models\User;
-use Yii;
-
 class TaskType extends \app\components\TActiveRecord
 {
 
@@ -138,7 +143,7 @@ class TaskType extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            
+
             [
                 [
                     'state_id'
@@ -190,7 +195,7 @@ class TaskType extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Tasks'] = [
             'tasks',
             'Task',
@@ -234,7 +239,7 @@ class TaskType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -250,7 +255,7 @@ class TaskType extends \app\components\TActiveRecord
         if ($with_relations) {
             // tasks
             $list = $this->tasks;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -262,7 +267,7 @@ class TaskType extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -299,11 +304,11 @@ class TaskType extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->description = $faker->text;
             $model->type_id = 0;
-            $model->state_id = $states[rand(0, count($states)- 1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
             $model->save();
         }
     }
@@ -313,17 +318,17 @@ class TaskType extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-                
-                $model->description = isset($item['description']) ? $item['description'] : $faker->text;
-                
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->state_id = self::STATE_ACTIVE;
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+            $model->save();
+        }
     }
 }
 

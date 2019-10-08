@@ -1,12 +1,11 @@
 <?php
-use app\components\TDashBox;
+use app\base\TBaseDashBox;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
 use app\modules\review\models\MonthlyFeedback;
 use app\modules\review\models\My;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
-use app\base\TBaseDashBox;
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'review'),
     'url' => [
@@ -23,12 +22,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <?php
 echo TBaseDashBox::widget([
     'items' => [
-        
+
         [
             'url' => Url::toRoute([
                 '/review/goal/index'
             ]),
-            
+
             'data' => Goal::find()->count(),
             'header' => Goal::label(2)
         ],
@@ -36,16 +35,16 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/review/feedback/index'
             ]),
-            
+
             'data' => Feedback::find()->count(),
             'header' => Feedback::label(2)
         ],
-        
+
         [
             'url' => Url::toRoute([
                 '/review/monthly-feedback/index'
             ]),
-            
+
             'data' => MonthlyFeedback::find()->count(),
             'header' => MonthlyFeedback::label(2)
         ],
@@ -53,9 +52,9 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/review/my/index'
             ]),
-            
+
             'data' => My::find()->count(),
-            'header' => My::label(2)
+            'header' => "My"
         ]
     ]
 ]);
@@ -63,7 +62,7 @@ echo TBaseDashBox::widget([
 
 </div>
 	</div>
-	
+
 	<div class="panel">
 		<div class="panel-body">
 			Welcome <strong>
@@ -73,7 +72,7 @@ echo TBaseDashBox::widget([
 
 		</div>
 	</div>
-	
+
 	<div class="panel">
 
 		<div class="panel-body">
@@ -88,7 +87,7 @@ echo Highcharts::widget([
         'credits' => array(
             'enabled' => false
         ),
-        
+
         'title' => [
             'text' => 'Monthly  '
         ],
@@ -108,7 +107,6 @@ echo Highcharts::widget([
                 'name' => 'Goals',
                 'data' => array_values($data)
             ]
-        
         ]
     ]
 ]);
@@ -118,73 +116,39 @@ echo Highcharts::widget([
 
 
 			<div class="col-md-6">
-<?php
-$data = Goal::monthly();
-$pending = Goal::getPendingGoals()->getCount();
-$completed = Goal::getCompletedGoals()->count();
+			<?php
 
+$data = Feedback::monthly();
 echo Highcharts::widget([
-    'scripts' => [
-        'highcharts-3d',
-        'modules/exporting'
-    ],
-    
     'options' => [
         'credits' => array(
             'enabled' => false
         ),
-        'chart' => [
-            'plotBackgroundColor' => null,
-            'plotBorderWidth' => null,
-            'plotShadow' => false,
-            'type' => 'pie'
-        ],
+
         'title' => [
-            'text' => 'Statistics'
+            'text' => 'Monthly  '
         ],
-        'tooltip' => [
-            'valueSuffix' => ''
+        'chart' => [
+            'type' => 'spline'
         ],
-        'plotOptions' => [
-            'pie' => [
-                'allowPointSelect' => true,
-                'cursor' => 'pointer',
-                'dataLabels' => [
-                    'enabled' => true
-                ],
-                'showInLegend' => true
+        'xAxis' => [
+            'categories' => array_keys($data)
+        ],
+        'yAxis' => [
+            'title' => [
+                'text' => 'Count'
             ]
-        ],
-        
-        'htmlOptions' => [
-            'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
         ],
         'series' => [
             [
-                'name' => 'Total Count',
-                'colorByPoint' => true,
-                
-                'data' => [
-                    [
-                        'name' => 'Pending',
-                        'color' => '#0084ff',
-                        'y' => (int) $pending,
-                        'selected' => true
-                    ],
-                    [
-                        'name' => 'Completed',
-                        'color' => '#ffa127',
-                        'y' => (int) $completed,
-                        'selected' => true
-                    ]
-                ]
-            
+                'name' => 'Feedbacks',
+                'data' => array_values($data)
             ]
         ]
     ]
 ]);
-?>	
-	</div>
+?>
+			</div>
 		</div>
 
 	</div>
@@ -193,10 +157,6 @@ echo Highcharts::widget([
 	<div class="panel">
 		<div class="panel-body">
 <?php
-$searchModel = new \app\modules\review\models\search\Goal();
-$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-$dataProvider->pagination->pageSize = 5;
-
 echo $this->render('/goal/_grid', [
     'dataProvider' => $dataProvider,
     'searchModel' => $searchModel

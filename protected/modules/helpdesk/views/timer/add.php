@@ -1,21 +1,26 @@
 <?php
 
-use yii\helpers\Html;
-
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Timer */
-
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Helpdesk'), 'url' => ['/helpdesk']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Timers'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Helpdesk'),
+    'url' => [
+        '/helpdesk'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Timers'),
+    'url' => [
+        'index'
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
 	<div class="panel">
 
-		<div
-			class="timer-create">
+		<div class="timer-create">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 

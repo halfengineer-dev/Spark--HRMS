@@ -15,7 +15,7 @@ use yii\widgets\Pjax;
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_my-grid"])?>
 <?php Pjax::begin(['id'=>'my-pjax-grid']); ?>
     <?php
-    
+
     echo TGridView::widget([
         'id' => 'my-grid-view',
         'dataProvider' => $dataProvider,
@@ -30,7 +30,7 @@ use yii\widgets\Pjax;
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
             'performance',
             'workload',
@@ -64,6 +64,7 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'header' => 'User',
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -71,7 +72,7 @@ use yii\widgets\Pjax;
                 }
             ],
             'created_on:datetime',
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

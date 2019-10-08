@@ -11,27 +11,27 @@ use yii\widgets\Pjax;
 
 ?>
 <div class="panel">
-    <div class="panel-body position-relative">
-<div class="row mr0">
-	<div class="col-md-12">
-     <ul class="btn-group list-inline">
-            <li>
+	<div class="panel-body position-relative">
+		<div class="row mr0">
+			<div class="col-md-12">
+				<ul class="btn-group list-inline">
+					<li>
                 <?php
                 if (! empty($menu))
-                    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions'])? $menu['htmlOptions']:null);
+                    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
                 ?>
             </li>
-        </ul>
+				</ul>
 
-</div>
-</div>
+			</div>
+		</div>
 
 		<div class="col-sm-12">
 
             <?php Pjax::begin(['id'=>'client-status-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
-            
-            echo TGridView::widget([
+
+                echo TGridView::widget([
                     'id' => 'client-status-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
@@ -40,7 +40,7 @@ use yii\widgets\Pjax;
                     ],
                     'columns' => [
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
                         'id',
                         'date:date',
                         /* [
@@ -59,14 +59,14 @@ use yii\widgets\Pjax;
                                 return $data->getStateBadge();
                             }
                         ],
-            //             [
-            //                 'attribute' => 'type_id',
-            //                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-            //                 'value' => function ($data) {
-            //                     return $data->getType();
-            //                 }
-            //             ],
-                        /* 'created_on:datetime',*/
+                        // [
+                        // 'attribute' => 'type_id',
+                        // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                        // 'value' => function ($data) {
+                        // return $data->getType();
+                        // }
+                        // ],
+                        /* 'created_on:datetime', */
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
@@ -74,7 +74,7 @@ use yii\widgets\Pjax;
                                 return $data->getRelatedDataLink('created_by_id');
                             }
                         ],
-            
+
                         [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>'
@@ -84,6 +84,6 @@ use yii\widgets\Pjax;
                 ?>
             <?php Pjax::end(); ?>
         </div>
-    </div>
+	</div>
 </div>
 

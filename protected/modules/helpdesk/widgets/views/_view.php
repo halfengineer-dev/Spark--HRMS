@@ -25,13 +25,16 @@ use yii\helpers\Url;
 	</div>
 	<div class="clearfix"></div>
 	<small style="color: grey; margin-left: 15px;">Keep the page open.</small>
-	<br><br>
+	<br>
+	<br>
 </div>
 
 <script>
 $( document ).ready(function() {
-	<?php if ( $timer_state != null  &&  $timer_state->state_id == Timer::STATE_START) {
-	   ?>
+	<?php
+
+if ($timer_state != null && $timer_state->state_id == Timer::STATE_START) {
+    ?>
     		start(false);
     <?php }?>
 

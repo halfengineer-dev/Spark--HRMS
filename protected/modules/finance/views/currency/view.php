@@ -62,7 +62,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php  ?>
 </div>
 </div>
-<div clas="panel">
+<div class="panel">
 		<?php
 
 echo UserAction::widget([

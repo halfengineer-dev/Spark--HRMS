@@ -18,22 +18,27 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 <div class="wrapper">
 	<div class="panel">
 		<div class="panel-body">
-	<div class="text-right">
-	<?php echo Html::a('',Url::toRoute(['type/add']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?></div>
+        	<div class="text-right">
+        		<?php echo Html::a('',Url::toRoute(['type/add']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?>
+        	</div>
 		</div>
 	</div>
-<?php foreach($items as $item){?>
+	<?php foreach($items as $item){?>
 	<div class="panel">
-	  <a href="<?=  $item['url']?>">
-		<div class="row mr0 green">
-    		<div class="left-section col-sm-2">
-    		<h1><?php echo $item['title']?></h1>
-    		</div>
-    		<div class="right-section col-sm-10">
-    			<p><?php echo ($item['description'] != "")?$item['description']: ""?></p>
-			</div>
-		</div>
+        	<div class="panel-body">
+        		<a href="<?=  $item['url']?>">
+                		<div class="row mr0 green">
+                    		<div class="left-section col-sm-2">
+                    			<h1><?php echo $item['title']?></h1>
+                    		</div>
+                    		<div class="right-section col-sm-10">
+                    			<p><?php echo ($item['description'] != "")?$item['description']: ""?></p>
+                			</div>
+                		</div>
+                	</a>
+        	</div>
+        	  
 		
-  </div>
-  <?php }?>
+ 	 </div>
+  	<?php }?>
 </div>

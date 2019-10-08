@@ -1,9 +1,8 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
-use app\models\User;
 use app\components\World;
+use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
@@ -14,15 +13,14 @@ use app\components\World;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'client-form',
-						]);
-						
-						
-//echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'client-form'
+    ]);
+
+    // echo $form->errorSummary($model);
+    ?>
 
 
 
@@ -73,12 +71,11 @@ $form = TActiveForm::begin([
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions()) ?>
 	 			</div>
 
-	
 
 
-	   <div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+
+	<div class="form-group">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'client-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

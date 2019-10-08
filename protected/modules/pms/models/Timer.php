@@ -1,8 +1,21 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\Feed;
+use app\models\User;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\data\ArrayDataProvider;
 
 /**
  * This is the model class for table "tbl_pms_timer".
@@ -17,14 +30,6 @@
  * @property User $createdBy
  * @property Task $task
  */
-namespace app\modules\pms\models;
-
-use app\models\Feed;
-use app\models\User;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\data\ArrayDataProvider;
-
 class Timer extends \app\components\TActiveRecord
 {
 
@@ -472,36 +477,34 @@ class Timer extends \app\components\TActiveRecord
     {
         return gmdate("H:i:s", $this->work_time);
     }
-    
+
     public function teamTimers()
     {
         $query = self::find()->alias('t');
-        
+
         $query->andFilterWhere([
             't.work_time' => $this->work_time,
             't.task_id' => $this->task_id,
             't.state_id' => self::STATE_START,
             't.stopped_on' => $this->stopped_on
         ]);
-      
-            $users = User::findActive();
-            $ids=[];
-            foreach ($users->each() as $user) {
-                $ids[] = $user->id;
-            }
-            $query->andWhere([
-                'in',
-                't.created_by_id',
-                $ids
-            ]);
-            $query->joinWith('createdBy as u');
-          
-            $query->andWhere([
-                'DATE(t.created_on)' =>  date('Y-m-d')
-                
-            ]);
-          
-            
+
+        $users = User::findActive();
+        $ids = [];
+        foreach ($users->each() as $user) {
+            $ids[] = $user->id;
+        }
+        $query->andWhere([
+            'in',
+            't.created_by_id',
+            $ids
+        ]);
+        $query->joinWith('createdBy as u');
+
+        $query->andWhere([
+            'DATE(t.created_on)' => date('Y-m-d')
+        ]);
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -512,36 +515,33 @@ class Timer extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-    
-    
+
     public function teamNoTimers()
     {
         $users = User::findActive();
-        
-        $not_running_timers =[];
-   
+
+        $not_running_timers = [];
+
         foreach ($users->each() as $user) {
             if ($user->todayTimer == null) {
-              
+
                 $not_running_timers[] = $user;
             }
         }
-      
+
         $dataProvider = new ArrayDataProvider([
-            'allModels' => $not_running_timers,
+            'allModels' => $not_running_timers
         ]);
         return $dataProvider;
     }
-    
+
     public static function getCurrentTimer()
     {
         $timer = self::find()->where([
             'created_by_id' => Yii::$app->user->id,
             'state_id' => self::STATE_START
         ])->one();
-   
+
         return $timer;
     }
-    
-
 }

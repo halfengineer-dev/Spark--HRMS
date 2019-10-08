@@ -21,11 +21,7 @@ use yii\helpers\Html;
     echo $form->errorSummary($model);
     ?>
 
-
-
-
-
-		 <?php
+ <?php
 
 echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -44,8 +40,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 
-
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
 

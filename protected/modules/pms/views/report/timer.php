@@ -1,6 +1,5 @@
 <?php
 use yii\jui\Tabs;
-use yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -24,17 +23,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 		</div>
 	</div>
 
-		<div class="panel panel-margin">
-			<div class="panel-body">
+	<div class="panel panel-margin">
+		<div class="panel-body">
 
-				<div class="content-section clearfix">
+			<div class="content-section clearfix">
     <?php
 
     echo Tabs::widget([
         'items' => [
             [
                 'label' => 'Running',
-           
+
                 'content' => $this->render('_timer-report', [
                     'tab' => 1,
                     'dataProvider' => $model->teamTimers()
@@ -43,7 +42,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
             [
                 'label' => 'Not Running',
                 'content' => $this->render('_list-report', [
-                    'tab' =>2,
+                    'tab' => 2,
                     'dataProvider' => $model->teamNoTimers()
                 ])
             ]
@@ -63,6 +62,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
     ]);
     ?>
 </div>
-			</div>
 		</div>
 	</div>
+</div>

@@ -1,28 +1,30 @@
 <?php
 
-use yii\helpers\Html;
-use yii\grid\GridView;
-
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Agreement */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-/* $this->title = Yii::t('app', 'Index');*/
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Agreements'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+/* $this->title = Yii::t('app', 'Index'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Agreements'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ?>
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-			
-				<div
-					class="agreement-index">
+
+			<div class="agreement-index">
 
 <?=  \app\components\PageHeader::widget(); ?>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
   </div>
-			
+
 		</div>
 		<div class="panel panel-margin">
 			<div class="panel-body">

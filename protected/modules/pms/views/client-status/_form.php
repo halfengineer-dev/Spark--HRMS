@@ -1,8 +1,7 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ClientStatus */
@@ -13,28 +12,28 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					 'layout' => 'horizontal',
-						'id'	=> 'client-status-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        'layout' => 'horizontal',
+        'id' => 'client-status-form'
+    ]);
 
+    echo $form->errorSummary($model);
+    ?>
 
+ <?php
 
-
-
-		 <?php echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-M-D'),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
+echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-M-D'),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 

@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\pms\models;
 
@@ -243,14 +249,6 @@ class ClientStatus extends \app\components\TActiveRecord
         ]);
     }
 
-    // public function getFiles()
-    // {
-    // return $this->hasMany(File::className(), [
-    // 'model_id' => 'id'
-    // ])->andWhere([
-    // 'model_type' => self::className()
-    // ]);
-    // }
     public static function getHasManyRelations()
     {
         $relations = [];

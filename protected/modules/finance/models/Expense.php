@@ -51,13 +51,19 @@ class Expense extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
     }
-
+   
+    const PAYMENT_CASH = 1;
+    
+    const PAYMENT_CHEQUE = 2;
+    
+    const PAYMENT_ONLINE = 3;
+    
     public static function getCheckOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::PAYMENT_CASH => "Cash",
+            self::PAYMENT_CHEQUE => "Cheque",
+            self::PAYMENT_ONLINE => "Online"
         ];
     }
 
@@ -308,7 +314,7 @@ class Expense extends \app\components\TActiveRecord
             'amount' => Yii::t('app', 'Amount'),
             'day' => Yii::t('app', 'Day'),
             'due_date' => Yii::t('app', 'Due Date'),
-            'check_id' => Yii::t('app', 'Check'),
+            'check_id' => Yii::t('app', 'Payment Type'),
             'bill_file' => Yii::t('app', 'Bill File'),
             'check_file' => Yii::t('app', 'Check File'),
             'check_no' => Yii::t('app', 'Check No'),

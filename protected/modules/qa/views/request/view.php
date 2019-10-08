@@ -31,10 +31,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		<div class="request-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+      </div>
 	</div>
 
 	<div class=" panel ">
@@ -56,12 +53,12 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-           // 'title',
-            /*'description:html',*/
+            // 'title',
+            /* 'description:html', */
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id',true)
+                'value' => $model->getRelatedDataLink('project_id', true)
             ],
             [
                 'attribute' => 'type_id',
@@ -114,8 +111,7 @@ $this->params['breadcrumbs'][] = (string) $model;
          */
         ]
     ])?>
-
-					<label>Progress (<?php echo $model->progress_id; ?>)</label>
+         <label>Progress (<?php echo $model->progress_id; ?>)</label>
                 	 <?php
                 echo Progress::widget([
                     'percent' => $model->progress_id,
@@ -126,8 +122,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ?>
     			
 </div>
-
-
 			<ul class="pull-right btn-group list-inline">
 				<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_FAIL]),['class'=>'btn btn-warning'])?>
 					</li>
@@ -143,8 +137,7 @@ if (Yii::$app->user->id == $model->assign_to_id) {
     ]);
 }
 ?>
-
-		<?php
+<?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -152,12 +145,8 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-				
-		</div>
 	</div>
-
-
-
+	</div>
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="request-panel">

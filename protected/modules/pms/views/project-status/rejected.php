@@ -34,8 +34,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_project-status-grid"])?>
 <?php Pjax::begin(['id'=>'project-status-pjax-grid']); ?>
     <?php
-    
-echo TGridView::widget([
+
+    echo TGridView::widget([
         'id' => 'project-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -49,15 +49,15 @@ echo TGridView::widget([
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('project_id');
+                    return $data->getRelatedDataLink('project_id');
                 }
-                ],
+            ],
             'date:date',
             /* 'release_info:html',*/
             /* 'work_done:html',*/
@@ -87,7 +87,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
@@ -124,8 +124,6 @@ $('#bulk_delete_project-status-grid').click(function(e) {
 });
 
 </script>
-
-
 		</div>
 	</div>
 </div>

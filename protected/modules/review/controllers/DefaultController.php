@@ -15,7 +15,8 @@ namespace app\modules\review\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-
+use \app\modules\review\models\search\Goal as GoalSearch;
+use app\modules\review\models\Goal;
 /**
  * Default controller for the `review` module
  */
@@ -53,6 +54,17 @@ class DefaultController extends TController
      */
     public function actionIndex()
     {
-        return $this->render('index');
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            '<=',
+            'g.state_id',
+            Goal::STATE_DEFINED 
+        ]);
+        $dataProvider->pagination->pageSize = 5;
+        return $this->render('index',[
+            'dataProvider' => $dataProvider,
+            'searchModel' => $searchModel
+        ]);
     }
 }

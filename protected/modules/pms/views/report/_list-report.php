@@ -1,7 +1,7 @@
 <?php
 use app\components\TGridView;
-use yii\widgets\Pjax;
 use yii\helpers\Html;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -14,7 +14,7 @@ use yii\helpers\Html;
     <?php
 
     echo TGridView::widget([
-        'id' => 'task-grid-view-'.$tab,
+        'id' => 'task-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
         'tableOptions' => [
@@ -34,20 +34,19 @@ use yii\helpers\Html;
                 'class' => 'app\components\TActionColumn',
                 'template' => '{send_reminder}',
                 'buttons' => [
-                    
+
                     'send_reminder' => function ($url, $model, $key) {
-                    if ($model->isPresentToday() == "Present") {
-                        return Html::a("<span class='fa fa-paper-plane' title='Send Reminder'></span> ", [
-                            'report/reminder',
-                            'id'=>$model->id
-                           
-                        ], [
-                            'class' => 'btn btn-danger',
-                            'style' => 'padding: 0px 5px;border-radius: 0;'
-                        ]);
+                        if ($model->isPresentToday() == "Present") {
+                            return Html::a("<span class='fa fa-paper-plane' title='Send Reminder'></span> ", [
+                                'report/reminder',
+                                'id' => $model->id
+                            ], [
+                                'class' => 'btn btn-danger',
+                                'style' => 'padding: 0px 5px;border-radius: 0;'
+                            ]);
+                        }
                     }
-                    }
-                    ]
+                ]
             ]
         ]
     ]);

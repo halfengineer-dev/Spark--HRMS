@@ -119,16 +119,7 @@ class ExpenseController extends TController
         $model = new Expense();
         $model->loadDefaultValues();
         $model->state_id = Expense::STATE_UNPAID;
-        
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
+        $model->check_id = Expense::PAYMENT_CASH;
         
         $model->checkRelatedData([
             'created_by_id' => User::class,

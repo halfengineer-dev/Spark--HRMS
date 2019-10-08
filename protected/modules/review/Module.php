@@ -28,10 +28,8 @@ class Module extends TModule
     {
         return self::addMenu(\Yii::t('app', 'Reviews'), '#', 'key ', Module::isAdmin(), [
             self::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Monthly'), '//review/feedback', 'plug', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Goals'), '//review/goal', 'plug', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Monthly Feedback'), '//review/goal/manage', 'plug', Module::isAdmin()),
-            //self::addMenu(\Yii::t('app', 'Monthly Feedback'), '//review/monthly-feedback', 'plug', Module::isAdmin())
+            self::addMenu(\Yii::t('app', 'Goals'), '//review/goal/manage', 'plug', Module::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Monthly'), '//review/feedback', 'plug', Module::isAdmin()),           
         ]);
     }
 

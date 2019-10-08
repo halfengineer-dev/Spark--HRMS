@@ -12,22 +12,22 @@ use yii\widgets\Pjax;
 
 ?>
 <div class="panel">
-    <div class="panel-body position-relative">
-<div class="row mr0">
-	<div class="col-md-12">
+	<div class="panel-body position-relative">
+		<div class="row mr0">
+			<div class="col-md-12">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions'])? $menu['htmlOptions']:null);
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
-</div>
+		</div>
 
 		<div class="col-sm-12">
 
 <?php Pjax::begin(['id'=>'project-platform-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'project-platform-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -70,7 +70,7 @@ echo TGridView::widget([
 
             [
                 'class' => 'app\components\TActionColumn',
-                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Project Coordinator") ? "{view} {update}": "{view}")),
+                'template' => User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Project Coordinator") ? "{view} {update}" : "{view}")),
                 'header' => '<a>Actions</a>'
             ]
         ]

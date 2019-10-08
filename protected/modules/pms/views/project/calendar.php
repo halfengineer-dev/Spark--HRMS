@@ -56,7 +56,7 @@ $query = ReleaseSheetItem::find()->where([
     ]
 ]);
 foreach ($query->each() as $model) {
-    
+
     $event = new Event();
     $event->id = $model->id;
     $event->title = ' Release: ' . $model->project->title;
@@ -103,7 +103,7 @@ foreach ($query->each() as $model) {
 $projects = Project::findActive();
 
 foreach ($projects->each() as $model) {
-    
+
     $event = new Event();
     $event->id = $model->id;
     $event->title = "End: " . $model;
@@ -114,7 +114,7 @@ foreach ($projects->each() as $model) {
     $events[] = $event;
 }
 foreach ($projects->each() as $model) {
-    
+
     $event = new Event();
     $event->id = $model->id;
     $event->title = "Start: " . $model;
@@ -141,10 +141,10 @@ foreach ($projects->each() as $model) {
     // echo $this->render('_search', ['model' => $searchModel]);
     // $url = Url::toRoute(['/interview/view']);
     $JSEventClick = <<<EOF
-function(calEvent, jsEvent, view) {
- window.location.href = calEvent.url;
-}
-EOF;
+    function(calEvent, jsEvent, view) {
+     window.location.href = calEvent.url;
+    }
+    EOF;
     ?>
 
 

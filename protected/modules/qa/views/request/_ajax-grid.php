@@ -20,8 +20,6 @@ if (! empty($menu))
 ?>
 </div>
 		</div>
-
-
 		<div class="col-sm-12">
 
 <?php Pjax::begin(['id'=>'request-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
@@ -120,4 +118,6 @@ if (! empty($menu))
     ]);
     ?>
 <?php Pjax::end(); ?>
-
+</div>
+	</div>
+</div>

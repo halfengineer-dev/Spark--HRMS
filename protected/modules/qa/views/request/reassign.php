@@ -1,6 +1,6 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
@@ -26,22 +26,22 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<div class=" panel ">
 
 			<div class="request-index">
-			<div class="project-status-view panel-body">
-<h2>
+				<div class="project-status-view panel-body">
+					<h2>
 			<?php echo Yii::t('app','Reassign')?>
 			
 			</h2>
+				</div>
 			</div>
-</div>
-</div>
+		</div>
 
-	<div class="panel panel-margin">
+		<div class="panel panel-margin">
 			<div class="panel-body">
 				<div class="content-section clearfix">
 					<div class="panel-body">
     <?php
     $form = TActiveForm::begin([
-         //'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'request-form'
     ]);
 
@@ -56,17 +56,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		 <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignedOptions(), ['prompt' => '']) ?>
 	 			</div>
 
-	<div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+						<div class="form-group">
+							<div
+								class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'request-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
+						</div>
 
     <?php TActiveForm::end(); ?>
 
 </div>
-		</div>
+				</div>
 			</div>
 		</div>
 	</div>

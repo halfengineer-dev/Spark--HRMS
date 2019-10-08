@@ -1,8 +1,7 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ReleaseSheetItem */
@@ -13,21 +12,16 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					 'layout' => 'horizontal',
-						'id'	=> 'release-sheet-item-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        'layout' => 'horizontal',
+        'id' => 'release-sheet-item-form'
+    ]);
 
+    echo $form->errorSummary($model);
+    ?>
 
-
-
-
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','readonly' => 'readonly']) ?>
+       <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','readonly' => 'readonly']) ?>
 	 		
 
 
@@ -49,9 +43,7 @@ echo $form->errorSummary($model);
 
 		 <?php echo $form->field($model, 'release_sheet_id')->dropDownList($model->getReleaseSheetOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
 	 		
-
-
-	   <div class="form-group">
+         <div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'release-sheet-item-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

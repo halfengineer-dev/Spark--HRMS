@@ -1,21 +1,26 @@
 <?php
 
-use yii\helpers\Html;
-
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\TicketType */
-
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Helpdesk'), 'url' => ['/helpdesk']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Ticket Types'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Helpdesk'),
+    'url' => [
+        '/helpdesk'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Ticket Types'),
+    'url' => [
+        'index'
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
 	<div class="panel">
 
-		<div
-			class="ticket-type-create">
+		<div class="ticket-type-create">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 

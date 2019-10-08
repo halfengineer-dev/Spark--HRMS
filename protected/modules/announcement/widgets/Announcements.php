@@ -13,6 +13,7 @@ namespace app\modules\announcement\widgets;
 
 use app\components\TBaseWidget;
 use app\modules\announcement\models\Post;
+use app\modules\announcement\models\PostUser;
 use yii\data\ActiveDataProvider;
 
 /**
@@ -37,22 +38,20 @@ class Announcements extends TBaseWidget
             [
                 'p.end_time' => null
             ]
+        ])
+            ->joinWith('postUsers as ps');
+
+        $query->andWhere([
+            'ps.state_id' => PostUser::STATE_ACTIVE
+        ])->andWhere([
+            'or',
+            [
+                'ps.user_id' => \Yii::$app->user->id
+            ],
+            [
+                'ps.user_id' => null
+            ]
         ]);
-        /*
-         * ->joinWith('postUsers as ps');
-         *
-         * $query->andWhere([
-         * 'ps.state_id' => PostUser::STATE_ACTIVE
-         * ])->andWhere([
-         * 'or',
-         * [
-         * 'ps.user_id' => Yii::$app->user->id
-         * ],
-         * [
-         * 'ps.user_id' => null
-         * ]
-         * ]);
-         */
 
         if ($query->count() == 0)
             return null;

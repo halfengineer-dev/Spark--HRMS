@@ -9,6 +9,14 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\Feed;
+use app\models\User;
+use app\modules\gitlab\models\Commit;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -28,16 +36,6 @@
  * @property User $createdBy
  * @property Project $project
  */
-namespace app\modules\pms\models;
-
-use app\models\Feed;
-use app\models\User;
-use app\modules\gitlab\models\Commit;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-use app\models\File;
-
 class ProjectStatus extends \app\components\TActiveRecord
 {
 
@@ -307,15 +305,6 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
     }
 
-/*    public function getFiles()
-    {
-        return $this->hasMany(File::className(), [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::className()
-        ]);
-    }*/
-    
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -379,7 +368,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                     if (Yii::$app->user->identity->hasRank("9000")) {
                         return true;
                     }
-                   
+
                     if (User::hasDepartment("HR")) {
                         return true;
                     }
@@ -389,12 +378,12 @@ class ProjectStatus extends \app\components\TActiveRecord
                 case self::STATE_REJECTED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                        if (Yii::$app->user->identity->hasRank("9000")) {
-                            return true;
-                        }                    
-                        if (User::hasDepartment("HR") && !($this->created_by_id == Yii::$app->user->id)) {
-                            return true;
-                        }
+                    if (Yii::$app->user->identity->hasRank("9000")) {
+                        return true;
+                    }
+                    if (User::hasDepartment("HR") && ! ($this->created_by_id == Yii::$app->user->id)) {
+                        return true;
+                    }
                 case self::STATE_SUBMITTED:
                     break;
             }
