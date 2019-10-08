@@ -18,7 +18,7 @@ if (isset($model->createdBy)) {
 			</div>
 		</div>
 		<div class="rightcoment">
-			<div class="mic-info activity"><?= $model->content;?></div>
+			<div class="mic-info activity"><?= $model->content;?> <?= $model->getModel()->linkify();?> </div>
 			<div class="mic-info"><?= ($model->createdBy != null) ?  "By " . $model->createdBy->linkify() : ''?> 
 			<?= Yii::$app->formatter->asRelativeTime($model->created_on, 'now');?></div>
 		</div>
