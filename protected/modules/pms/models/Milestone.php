@@ -25,6 +25,7 @@
  */
 namespace app\modules\pms\models;
 
+use app\models\File;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use Yii;
@@ -293,6 +294,15 @@ class Milestone extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
+
+    // public function getFiles()
+    // {
+    //     return $this->hasMany(File::className(), [
+    //         'model_id' => 'id'
+    //     ])->andWhere([
+    //         'model_type' => self::className()
+    //     ]);
+    // }
 
     public static function getHasManyRelations()
     {
@@ -577,16 +587,16 @@ class Milestone extends \app\components\TActiveRecord
     {
         return $this->amount . "[ " . $this->currency->name . ']';
     }
-    
+
     public function isAllowed()
     {
         if (Yii::$app->user->identity->hasRank('100000')) {
             return true;
         }
-            
+
         if (Yii::$app->user->identity->hasRole("Manager")) {
-                return true;
+            return true;
         }
-                    return parent::isAllowed();
+        return parent::isAllowed();
     }
 }

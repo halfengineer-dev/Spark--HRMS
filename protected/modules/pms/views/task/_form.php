@@ -120,7 +120,7 @@ echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
 	 
 		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
 		 
-	     <?php //echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
+	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
 	
 	 			</div>
 

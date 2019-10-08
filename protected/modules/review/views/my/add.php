@@ -8,7 +8,7 @@ use yii\helpers\Html;
 
 /* $this->title = Yii::t('app', 'Add');*/
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Reviews'), 'url' => ['/review']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Mies'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Mine'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 		<div
 			class="my-create">
-	<?=  \app\components\PageHeader::widget(); ?>
+	<?=  \app\components\PageHeader::widget(['title' => 'Mine']); ?>
 </div>
 
 	</div>

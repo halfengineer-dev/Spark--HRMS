@@ -245,12 +245,14 @@ class ClientStatus extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getFiles()
-    {
-        return $this->hasMany(File::className(), [
-            'project_id' => 'id'
-        ]);
-    }
+    // public function getFiles()
+    // {
+    //     return $this->hasMany(File::className(), [
+    //         'model_id' => 'id'
+    //     ])->andWhere([
+    //         'model_type' => self::className()
+    //     ]);
+    // }
     
     public static function getHasManyRelations()
     {

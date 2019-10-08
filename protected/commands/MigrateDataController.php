@@ -274,7 +274,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionProjects()
     {
         self::log(__FUNCTION__);
-        $i = self::MAX_PROJECTS -100;
+        $i = 0;
         Console::startProgress(0, self::MAX_PROJECTS, 'Projects');
         while ($i < self::MAX_PROJECTS) {
             $i ++;
@@ -516,8 +516,9 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-
-        foreach ($data['list'] as $detail) {
+        $count = count($data['list']);
+        Console::startProgress(0, $count, "Poll");
+        foreach ($data['list'] as $key => $detail) {
             $poll = Post::find()->where([
                 'id' => $detail['id']
             ])->one();
@@ -552,12 +553,14 @@ class MigrateDataController extends TMigrateDataController
                 }
             
                 $this->getFeedCommentFiles($poll, 'Poll');
+                Console::updateProgress($key, $count);
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
+        Console::endProgress();
     }
 
     public function actionReviews()
@@ -929,7 +932,9 @@ class MigrateDataController extends TMigrateDataController
         Item::truncate();
         Order::truncate();
         Consume::truncate();
-        foreach ($data['list'] as $detail) {
+        $count = count($data['list']);
+        Console::startProgress(0, $count, "Inventory");
+        foreach ($data['list'] as $key => $detail) {
             $item = Item::findOne([
                 'id' => $detail['id']
             ]);
@@ -966,7 +971,9 @@ class MigrateDataController extends TMigrateDataController
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
+            Console::updateProgress($key, $count);
         }
+        Console::endProgress();
     }
 
     public function actionWikis()
@@ -1039,7 +1046,9 @@ class MigrateDataController extends TMigrateDataController
             return;
         }
         Expense::truncate();
-        foreach ($data['list'] as $detail) {
+        $count = count($data['list']);
+        Console::startProgress(0, $count, "Expenses");
+        foreach ($data['list'] as $key => $detail) {
             $expense = Expense::findOne([
                 'id' => $detail['id']
             ]);
@@ -1076,12 +1085,14 @@ class MigrateDataController extends TMigrateDataController
                 }
 
                 $this->getFeedCommentFiles($expense, 'Expense');
+                Console::updateProgress($key, $count);
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
+        Console::endProgress();
     }
 
     public function actionAssets()
@@ -1262,6 +1273,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionUserStatus()
     {
         self::log(__FUNCTION__);
+        UserStatus::truncate();
         for ($i = 1; $i <= 12; $i ++) {
         $date = "2019-" . $i . "-01";
         $yearMonth = date('Y-m-d', strtotime($date));
@@ -1271,7 +1283,6 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-        UserStatus::truncate();
         foreach ($data['list'] as $detail) {
             $userStatus = UserStatus::findOne([
                 'id' => $detail['id']
@@ -1311,8 +1322,8 @@ class MigrateDataController extends TMigrateDataController
             if (isset($userStatus->created_on) && $userStatus->created_on == "0000-00-00 00:00:00") {
                 $userStatus->created_on = null;
             }
-            if($userStatus->extra_time != "00:00:00"){
-                $userStatus->extra_time = strtotime($userStatus->extra_time) - strtotime('TODAY');
+            if($userStatus->work_time != "00:00:00"){
+                $userStatus->work_time = strtotime($userStatus->work_time) - strtotime("TODAY");
             }
             try {
 
@@ -1334,6 +1345,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionProjectStatus()
     {
         self::log(__FUNCTION__);
+        ProjectStatus::truncate();
         for ($i = 1; $i <= 12; $i ++) {
             $date = "2019-" . $i . "-01";
             $yearMonth = date('Y-m-d', strtotime($date));
@@ -1343,7 +1355,6 @@ class MigrateDataController extends TMigrateDataController
             if ($data == null || empty($data['list'])) {
                 return;
             }
-            UserStatus::truncate();
             foreach ($data['list'] as $detail) {
                 $projectStatus = ProjectStatus::findOne([
                     'id' => $detail['id']
@@ -1375,6 +1386,7 @@ class MigrateDataController extends TMigrateDataController
                 $projectStatus->loadDefaultValues();
                 $projectStatus->setAttributes($detail);
                 $projectStatus->id = $detail['id'];
+                $projectStatus->work_time = isset($detail['work_time'])? $detail['work_time']:"00:00:00";
                 $projectStatus->created_on = $detail['create_time'];
                 $projectStatus->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
                 $user = User::findOne($projectStatus->created_by_id);

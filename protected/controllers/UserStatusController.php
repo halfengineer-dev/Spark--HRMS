@@ -85,9 +85,26 @@ class UserStatusController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id = null)
     {
         $searchModel = new UserStatusSearch();
+        $params = Yii::$app->request->queryParams;
+        if (is_numeric($id)) {
+            $user = User::findOne($id);
+            if (is_null($user)) {
+                throw new NotFoundHttpException('The requested user does not exist.');
+            }
+            $searchModel->created_by_id = $user->id;
+            $params['UserStatus']['created_by_id'] = $user->id;
+        }
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider
+            ]);
+        }
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
         return $this->render('index', [

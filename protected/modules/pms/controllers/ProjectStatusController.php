@@ -105,8 +105,7 @@ class ProjectStatusController extends TController
             $searchModel->project_id = $project->id;
             $params['ProjectStatus']['project_id'] = $project->id;
         }
-
-        $dataProvider = $searchModel->search($params);
+       $dataProvider = $searchModel->search($params);
 
         $this->updateMenuItems($searchModel);
 

@@ -1,10 +1,20 @@
+<?php
+use yii\helpers\Html;
+?>
 <li class="list-group-item">
 	<div class="row  mr0">
 		<div class="pull-left">
 			<div class="comment-image">
-				<img
-					src="https://p.w3layouts.com/demos/minimal_admin_panel/web/images/in.jpg"
-					class="img-circle img-responsive" alt="" />
+					<?php
+if (isset($model->createdBy)) {
+    echo Html::img($model->createdBy->getImageUrl(), [
+        'class' => 'img-responsive',
+        'alt' => $model->createdBy,
+        'height' => '50',
+        'width' => '50'
+    ]);
+}
+?>
 			</div>
 		</div>
 		<div class="rightcoment">

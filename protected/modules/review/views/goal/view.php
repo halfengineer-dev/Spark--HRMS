@@ -105,7 +105,7 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model);
-$this->context->addPanel('Mies', 'mies', 'My', $model);
+$this->context->addPanel('Mine', 'mies', 'My', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->endPanel();
 ?>

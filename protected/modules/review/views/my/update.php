@@ -8,7 +8,7 @@
     'modelClass' => 'My',
 ]) . ' ' . $model->id; */
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Reviews'), 'url' => ['/review']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Mies'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Mine'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>

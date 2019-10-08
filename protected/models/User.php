@@ -2339,14 +2339,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $query;
     }
 
-    public function getProjectStatus()
+/*     public function getProjectStatus()
     {
         $query = ProjectStatus::find()->where([
             'created_by_id' => \Yii::$app->user->id
         ])->orderBy("id desc");
         return $query;
     }
-
+ */
     public function getUserFeedback()
     {
         $query = Feedback::find()->where([

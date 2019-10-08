@@ -20,11 +20,10 @@
  */
 namespace app\modules\qa\models;
 
-use Yii;
-use app\models\Feed;
-use app\modules\qa\models\Request;
 use app\models\User;
+use Yii;
 use yii\helpers\ArrayHelper;
+use app\models\File;
 
 class Issue extends \app\components\TActiveRecord
 {
@@ -93,7 +92,7 @@ class Issue extends \app\components\TActiveRecord
 
     public static function getTestRequestOptions()
     {
-         return ArrayHelper::Map ( Request::find()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Request::find()->all(), 'id', 'title');
     }
 
     public function beforeValidate()
@@ -246,6 +245,15 @@ class Issue extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getFiles()
+    {
+        return $this->hasMany(File::className(), [
+            'model_id' => 'id'
+        ])->andWhere([
+            'model_type' => self::className()
+        ]);
+    }
+    
     public static function getHasManyRelations()
     {
         $relations = [];
