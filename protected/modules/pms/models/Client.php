@@ -3,8 +3,6 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-
-
 namespace app\modules\pms\models;
 
 use app\models\User;
@@ -36,7 +34,6 @@ use yii\helpers\ArrayHelper;
  * @property Invoice[] $invoices
  * @property Project[] $projects
  */
-
 class Client extends \app\components\TActiveRecord
 {
 
@@ -45,8 +42,8 @@ class Client extends \app\components\TActiveRecord
     public function __toString()
     {
         $name = $this->name;
-        if (! empty($this->name)) {
-            $name .= '[' . $this->company . ']';
+        if (! empty($this->company_name)) {
+            $name .= '[' . $this->company_name . ']';
         }
         return (string) $name;
     }

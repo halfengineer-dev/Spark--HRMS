@@ -1,4 +1,7 @@
 <?php
+namespace app\models;
+
+use Yii;
 
 /**
  * This is the model class for table "tbl_notice".
@@ -11,15 +14,9 @@
  * @property integer $state_id
  * @property integer $type_id
  * @property string $created_on
- * @property integer $created_by_id
- 
- * === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\models;
-
-use Yii;
-
 class Notice extends \app\components\TActiveRecord
 {
 
@@ -115,6 +112,7 @@ class Notice extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public static function tableName()
@@ -123,6 +121,7 @@ class Notice extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -208,6 +207,7 @@ class Notice extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -273,7 +273,7 @@ class Notice extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {

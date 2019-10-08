@@ -3,6 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\pms\models;
+
+use app\models\Feed;
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_client_status".
@@ -18,14 +24,6 @@
  * @property User $createdBy
  * @property Project $project
  */
-namespace app\modules\pms\models;
-
-use app\models\Feed;
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-use app\models\File;
-
 class ClientStatus extends \app\components\TActiveRecord
 {
 
@@ -247,13 +245,12 @@ class ClientStatus extends \app\components\TActiveRecord
 
     // public function getFiles()
     // {
-    //     return $this->hasMany(File::className(), [
-    //         'model_id' => 'id'
-    //     ])->andWhere([
-    //         'model_type' => self::className()
-    //     ]);
+    // return $this->hasMany(File::className(), [
+    // 'model_id' => 'id'
+    // ])->andWhere([
+    // 'model_type' => self::className()
+    // ]);
     // }
-    
     public static function getHasManyRelations()
     {
         $relations = [];

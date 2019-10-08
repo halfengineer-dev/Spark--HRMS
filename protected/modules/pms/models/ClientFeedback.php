@@ -4,6 +4,13 @@
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+
+namespace app\modules\pms\models;
+
+use app\models\Feed;
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_pms_client_feedback".
  *
@@ -17,14 +24,6 @@
  * @property User $createdBy
  * @property Project $project
  */
-namespace app\modules\pms\models;
-
-use app\models\Feed;
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-use app\models\File;
-
 class ClientFeedback extends \app\components\TActiveRecord
 {
 

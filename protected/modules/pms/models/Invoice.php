@@ -4,6 +4,17 @@
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+
+namespace app\modules\pms\models;
+
+use app\models\User;
+use app\modules\company\models\Company;
+use app\modules\favorite\models\Item;
+use app\modules\finance\models\Currency;
+use app\modules\pms\models\search\Invoice as InvoiceSearch;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_pms_invoice".
  *
@@ -23,18 +34,6 @@
  * @property Currency $currency
  * @property Project $project
  */
-namespace app\modules\pms\models;
-
-use app\models\User;
-use app\modules\company\models\Company;
-use app\modules\favorite\models\Item;
-use app\modules\finance\models\Currency;
-use app\modules\pms\models\search\Invoice as InvoiceSearch;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-use app\models\File;
-
 class Invoice extends \app\components\TActiveRecord
 {
 
@@ -50,7 +49,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Invoice-' . $this->amount;
+        return (string) 'Invoice-' . $this->id;
     }
 
     public static function getMilestoneOptions()
