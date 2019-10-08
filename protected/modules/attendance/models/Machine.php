@@ -28,11 +28,10 @@
  */
 namespace app\modules\attendance\models;
 
-use Yii;
-use app\models\Feed;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use app\modules\company\models\Company;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 class Machine extends \app\components\TActiveRecord
 {
@@ -54,20 +53,6 @@ class Machine extends \app\components\TActiveRecord
         ]);
     }
 
-    public static function getUniqueOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getUnique()
-    {
-        // $list = self::getUniqueOptions();
-        // return isset($list[$this->unique_id]) ? $list[$this->unique_id] : 'Not Defined';
-    }
 
     public static function getTypeOptions()
     {
@@ -396,7 +381,7 @@ class Machine extends \app\components\TActiveRecord
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            $model->save();
+            $model->save(false);
         }
     }
 }
