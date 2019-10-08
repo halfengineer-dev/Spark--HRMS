@@ -435,6 +435,7 @@ class TDefaultData
         Machine::addData([
             [
                 'title' => "Gate 1",
+                'gate_no' => 1,
                 'company_id' => 1,
                 'ip_address' => '192.168.10.115',
                 'unique_id' => '192.168.10.115',
@@ -442,6 +443,7 @@ class TDefaultData
             ],
             [
                 'title' => "Gate 2",
+                'gate_no' => 2,
                 'company_id' => 1,
                 'ip_address' => '192.168.10.116',
                 'unique_id' => '192.168.10.116',

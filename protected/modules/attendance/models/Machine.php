@@ -65,8 +65,8 @@ class Machine extends \app\components\TActiveRecord
 
     public function getUnique()
     {
-        //$list = self::getUniqueOptions();
-        //return isset($list[$this->unique_id]) ? $list[$this->unique_id] : 'Not Defined';
+        // $list = self::getUniqueOptions();
+        // return isset($list[$this->unique_id]) ? $list[$this->unique_id] : 'Not Defined';
     }
 
     public static function getTypeOptions()
@@ -396,9 +396,7 @@ class Machine extends \app\components\TActiveRecord
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
-            }
+            $model->save();
         }
     }
 }
