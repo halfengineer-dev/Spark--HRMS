@@ -15,13 +15,10 @@ use yii\widgets\Pjax;
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 ?>
-
-
-
 <?php Pjax::begin(['id'=>'issue-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'issue-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,

@@ -20,10 +20,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		<div class="agreement-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+       </div>
 	</div>
 
 	<div class=" panel ">
@@ -34,7 +31,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'agreement-detail-view',
         'model' => $model,
         'options' => [
@@ -42,8 +39,8 @@ echo \app\components\TDetailView::widget([
         ],
         'attributes' => [
             'id',
-            //'title',
-            /*'content:html',*/
+            // 'title',
+            /* 'content:html', */
             'is_scope:boolean',
             'is_terms:boolean',
             'is_confidential:boolean',
@@ -96,16 +93,13 @@ echo UserAction::widget([
 		</div>
 	</div>
 
-
-
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="agreement-panel">
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>

@@ -1,11 +1,9 @@
 <?php
 use app\components\TGridView;
-use yii\helpers\Html;
-use yii\grid\GridView;
-use yii\widgets\Pjax;
 use app\models\User;
+use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\httpclient\debug\SearchModel;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -24,16 +22,16 @@ use yii\httpclient\debug\SearchModel;
 		<div class="panel-body position-relative">
 
 			<div class="row mr0">
-                <div class="col-md-12">
-				<ul class="btn-group list-inline">
-					<li> <?php echo Html::a('Manage Users',Url::toRoute(['project/assign','id' => $searchModel->project_id]),['class'=>'glyphicon glyphicon-plus btn btn-warning'])?>
+				<div class="col-md-12">
+					<ul class="btn-group list-inline">
+						<li> <?php echo Html::a('Manage Users',Url::toRoute(['project/assign','id' => $searchModel->project_id]),['class'=>'glyphicon glyphicon-plus btn btn-warning'])?>
 					</li>
-					<li><?php echo Html::a('Delete Users',Url::toRoute(['project/delete-user','id' => $searchModel->project_id]),['class'=>'glyphicon glyphicon-trash btn btn-warning'])?>
+						<li><?php echo Html::a('Delete Users',Url::toRoute(['project/delete-user','id' => $searchModel->project_id]),['class'=>'glyphicon glyphicon-trash btn btn-warning'])?>
 					</li>
-				</ul>
-            </div>
+					</ul>
+				</div>
 			</div>
-<div class="col-md-12">
+			<div class="col-md-12">
 <?php Pjax::begin(['id'=>'project-platform-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
 
  <?php
@@ -115,6 +113,6 @@ echo TGridView::widget([
 ?>
 <?php Pjax::end(); ?>
 </div>
-</div>
+		</div>
 	</div>
 </div>

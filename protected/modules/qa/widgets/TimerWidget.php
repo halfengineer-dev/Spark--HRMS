@@ -6,7 +6,7 @@
  */
 namespace app\modules\qa\widgets;
 
-use app\components\TBaseWidget;                           
+use app\components\TBaseWidget;
 use app\modules\qa\models\Timer;
 
 /**
@@ -33,16 +33,16 @@ class TimerWidget extends TBaseWidget
                 foreach ($timers->each() as $timer) {
 
                     if ($timer->state_id == Timer::STATE_START) {
-          
+
                         $start = new \DateTime($timer->created_on);
                         $stop = new \DateTime();
-                        $hours=(($start->diff($stop)->h) * 3600);
-                        $minutes= (($start->diff($stop)->i) *60);
-                        $seconds= $start->diff($stop)->s;
+                        $hours = (($start->diff($stop)->h) * 3600);
+                        $minutes = (($start->diff($stop)->i) * 60);
+                        $seconds = $start->diff($stop)->s;
                         $work_time = $hours + $minutes + $seconds;
                     }
 
-                   $time = $work_time + $timer->work_time;
+                    $time = $work_time + $timer->work_time;
 
                     $work_time = $time;
                 }

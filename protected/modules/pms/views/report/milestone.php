@@ -66,10 +66,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
                 ]
             ]);
             ?>
-
-            
-        </div>
-
+            </div>
 					</div>
 					<div class="col-sm-2">
                      <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
@@ -122,8 +119,7 @@ echo Highcharts::widget([
 ]);
 
 ?>
-
-					<ul class="nav nav-tabs">
+                    <ul class="nav nav-tabs">
 					<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
 						href="<?=Url::to(['milestone', 'duration' => 'weekly','id'=> $company_id])?>">Weekly</a></li>
 					<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a

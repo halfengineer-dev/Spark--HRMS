@@ -1,21 +1,22 @@
 <?php
 
-use yii\helpers\Html;
-
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Agreement */
 
-/* $this->title = Yii::t('app', 'Add');*/
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Agreements'), 'url' => ['index']];
+/* $this->title = Yii::t('app', 'Add'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Agreements'),
+    'url' => [
+        'index'
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
 	<div class="panel">
 
-		<div
-			class="agreement-create">
+		<div class="agreement-create">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 

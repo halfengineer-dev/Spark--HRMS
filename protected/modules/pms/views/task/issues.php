@@ -2,7 +2,6 @@
 use app\components\TGridView;
 use app\models\User;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -26,8 +25,6 @@ use yii\widgets\Pjax;
         echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
     ?>
 </li>
-
-
 				</ul>
 			</div>
 		</div>
@@ -104,7 +101,7 @@ use yii\widgets\Pjax;
 
             [
                 'class' => 'app\components\TActionColumn',
-                'template' =>  User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Manager") ? "{view} {update}": "{view}")) ,
+                'template' => User::isAdmin() ? "{view} {update}{delete}" : ((User::hasRole("Manager") ? "{view} {update}" : "{view}")),
                 'header' => '<a>Actions</a>'
             ]
         ]

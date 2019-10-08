@@ -27,10 +27,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		<div class="issue-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+       </div>
 	</div>
 
 	<div class=" panel ">
@@ -45,17 +42,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 			</div>
 
 			<div class="col-sm-6">
-			
-    <?php
+		 <?php
 
 echo \app\components\TDetailView::widget([
-        'id' => 'issue-detail-view',
-        'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
-        'attributes' => [
-            'id',
+    'id' => 'issue-detail-view',
+    'model' => $model,
+    'options' => [
+        'class' => 'table table-bordered'
+    ],
+    'attributes' => [
+        'id',
             /*'title',*/
             /*'description:html',*/
            /*  [
@@ -67,23 +63,22 @@ echo \app\components\TDetailView::widget([
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
             [
-                'attribute' => 'test_request_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('test_request_id')
-            ],
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
-            ],
-            'created_on:datetime'
-        ]
-    ])?>
+            'attribute' => 'test_request_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('test_request_id')
+        ],
+        [
+            'attribute' => 'created_by_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('created_by_id')
+        ],
+        'created_on:datetime'
+    ]
+])?>
 
 </div>
 
-
-		<?php
+<?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -91,12 +86,8 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
+</div>
 	</div>
-
-
-
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="issue-panel">

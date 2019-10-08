@@ -26,7 +26,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'team-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'team-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,

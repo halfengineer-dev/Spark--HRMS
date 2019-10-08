@@ -331,7 +331,7 @@ class RecordController extends TController
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
-        return $this->render('update', [
+        return $this->renderAjax('update', [
             'model' => $model
         ]);
     }
@@ -579,12 +579,7 @@ class RecordController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                        $this->menu['update'] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil"></span>',
-                            'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
-                        ];
+                       
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
@@ -791,7 +786,7 @@ class RecordController extends TController
                 'in',
                 'id',
                 $user_ids
-            ])>andWhere([
+            ])->andWhere([
                 '!=',
                 'role_id',
                 User::ROLE_ADMIN
@@ -918,9 +913,13 @@ class RecordController extends TController
             ]);
             if (! empty($profile)) {
                 foreach ($profile->each() as $user) {
-                    $user = User::findOne([
+                    $user = User::find()->where([
                         'id' => $user->resume_id,
                         'state_id' => User::STATE_ACTIVE
+                    ])->andWhere([
+                        '!=',
+                        'role_id',
+                        User::ROLE_ADMIN
                     ]);
                     if (! empty($user)) {
                         Record::mark($date, $user);

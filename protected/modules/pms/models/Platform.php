@@ -1,8 +1,18 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\User;
+use Yii;
 
 /**
  * This is the model class for table "tbl_pms_platform".
@@ -16,11 +26,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\modules\pms\models;
-
-use app\models\User;
-use Yii;
-
 class Platform extends \app\components\TActiveRecord
 {
 
@@ -85,14 +90,13 @@ class Platform extends \app\components\TActiveRecord
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-    
+
     public function getProject()
     {
         return $this->hasOne(ProjectPlatform::className(), [
             'type_id' => 'id'
         ]);
     }
-    
 
     public function beforeValidate()
     {
@@ -224,7 +228,7 @@ class Platform extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -259,7 +263,7 @@ class Platform extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -276,7 +280,7 @@ class Platform extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -314,22 +318,23 @@ class Platform extends \app\components\TActiveRecord
         $types = array_keys(self::getTypeOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->description = $faker->text;
-            $model->state_id = $states[rand(0,count($states)-1)];
-            $model->type_id = $states[rand(0,count($types)-1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->type_id = $states[rand(0, count($types) - 1)];
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-        foreach( $data as $item) {
+        foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = $item['title'];
             $model->description = $item['description'];
             $model->state_id = self::STATE_ACTIVE;

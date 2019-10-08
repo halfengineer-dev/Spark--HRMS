@@ -28,16 +28,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 		<div class="issue-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+       </div>
 	</div>
 	<div class=" panel ">
 		<div class=" panel-body ">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'issue-detail-view',
         'model' => $model,
         'options' => [
@@ -72,8 +69,6 @@ echo \app\components\TDetailView::widget([
 
 <?php  echo $model->description;?>
 
-
-
 <?php
 $form = TActiveForm::begin([
 
@@ -95,9 +90,6 @@ echo $form->errorSummary($model);
 
 		</div>
 	</div>
-
-
-
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="issue-panel">

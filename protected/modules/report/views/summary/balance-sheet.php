@@ -1,9 +1,9 @@
 <?php
-use yii\jui\Tabs;
 use app\components\TActiveForm;
-use yii\helpers\Html;
-use yii\helpers\ArrayHelper;
 use app\modules\company\models\Company;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use yii\jui\Tabs;
 
 ?>
 <?php
@@ -24,17 +24,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
 				<div class=" row mb-20">
 							 <?php
         $form = TActiveForm::begin([
-       'method' => "GET"
+            'method' => "GET"
         ]);
         ?>
-     	
-			<div class="col-sm-6">
-					<label>Company</label>
+     	<div class="col-sm-6">
+						<label>Company</label>
             <?php
 
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Company---',
-                
+
                 'class' => 'form-control',
                 'onchange' => 'this.form.submit()'
             ]);
@@ -43,15 +42,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
 		
 <?php TActiveForm::end(); ?>
 <div class="col-sm-6">
-                        <div class="well pull-right extended-summary">
+						<div class="well pull-right extended-summary">
                             Total Expense: <?php echo $total['expense'];?><br>
                             Total Income: <?php echo $total['income'];?><br>
                             Total Invoiced: <?php echo $total['gross'];?><br>
                             Total Projects Projection: <?php echo $total['project'];?><br>
-                        </div>
-                    </div>
-        
-</div>
+						</div>
+					</div>
+
+				</div>
 				
 			<?php
 

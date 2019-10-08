@@ -1,4 +1,5 @@
 <?php
+use app\base\BasePageHeader;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
@@ -6,7 +7,6 @@ use app\modules\pms\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
-use app\base\BasePageHeader;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -27,23 +27,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="task-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
-
-
-		</div>
+      </div>
 	</div>
 		<?php if ($model->project->state_id == Project::STATE_HOLD) {?>
 			<div class="alert alert-danger"
 		style="text-align: center; color: red;">
 		<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state</h3>
-	
-	
-	
 	</div>
 		<?php } ?>
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="col-sm-6">
-		
 		<?php
 if ($model->conclusion != null) {
     ?>
@@ -52,9 +46,10 @@ if ($model->conclusion != null) {
 				<hr />
 						<?php }?>
 						
-		<p><strong>DESCRIPTION : </strong> <?php  echo HtmlPurifier::process($model->description);?></p>
+		<p>
+					<strong>DESCRIPTION : </strong> <?php  echo HtmlPurifier::process($model->description);?></p>
 
-						</div>
+			</div>
 
 			<div class="col-sm-6">
     <?php
@@ -70,7 +65,7 @@ if ($model->conclusion != null) {
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id',true)
+                'value' => $model->getRelatedDataLink('project_id', true)
             ],
             [
                 'attribute' => 'type_id',
@@ -91,7 +86,7 @@ if ($model->conclusion != null) {
                 'attribute' => 'priority_id',
                 'format' => 'raw',
                 'value' => $model->getPriority('priority_id')
-            ], 
+            ],
             [
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
@@ -104,9 +99,8 @@ if ($model->conclusion != null) {
                 'value' => $model->getRelatedDataLink('created_by_id')
             ],
             'test_request_id',
-            'duplicate_id',
+            'duplicate_id'
             // 'conclusion',
-           
         ]
     ])?>
 </div>
@@ -126,38 +120,26 @@ if ($model->conclusion != null) {
 			<?php } ?>	
 			
 </div>
-
-
-
-
 		</div>
 	</div>
+    <?php
 
-
-		<?php
-
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
-
-
-	<div class=" panel ">
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions()
+    ]);
+    ?>
+<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="task-panel">
-
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */
-);
-$this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */
-);
-$this->context->addPanelPage('Commits['.Task::getAllCommits($model->id ,$count = true).']',$model,'commit');
+$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
+$this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
+$this->context->addPanelPage('Commits[' . Task::getAllCommits($model->id, $count = true) . ']', $model, 'commit');
 $this->context->addPanel('Files', 'files', 'File', $model);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
@@ -167,8 +149,7 @@ $this->context->endPanel();
 
 	<div class=" panel ">
 
-
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
-	</div>
+</div>
 

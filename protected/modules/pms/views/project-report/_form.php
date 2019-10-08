@@ -1,8 +1,7 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectReport */
@@ -13,21 +12,16 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					 'layout' => 'horizontal',
-						'id'	=> 'project-report-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        'layout' => 'horizontal',
+        'id' => 'project-report-form'
+    ]);
 
+    echo $form->errorSummary($model);
+    ?>
 
-
-
-
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+        <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		
 
 

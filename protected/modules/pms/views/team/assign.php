@@ -18,69 +18,64 @@ $project = $_GET['id']?>
 			<div class="team-index">
 
 <?=  \app\components\PageHeader::widget(); ?>
-
-
-  </div>
+ </div>
 		
 <?php if (User::hasRole('Manager')) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-plus','id'=>"bulk_delete_team-grid"])?>
 <?php Pjax::begin(['id'=>'team-pjax-grid']); ?>
 
+ <?php
 
-
-
-    <?php
-
-    echo TGridView::widget([
-        'id' => 'team-grid-view',
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
+echo TGridView::widget([
+    'id' => 'team-grid-view',
+    'dataProvider' => $dataProvider,
+    'filterModel' => $searchModel,
+    'tableOptions' => [
+        'class' => 'table table-bordered'
+    ],
+    'columns' => [
+        [
+            'name' => 'check',
+            'class' => 'yii\grid\CheckboxColumn',
+            'visible' => User::hasRole('Manager')
         ],
-        'columns' => [
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::hasRole('Manager')
-            ],
 
-            'id',
-            'full_name',
+        'id',
+        'full_name',
 
-            [
-                'attribute' => 'type_id',
-                'label' => 'Department',
-                'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
-                'value' => function ($data) {
-                    return $data->department;
-                }
-            ],
+        [
+            'attribute' => 'type_id',
+            'label' => 'Department',
+            'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
+            'value' => function ($data) {
+                return $data->department;
+            }
+        ],
 
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
-                'value' => function ($data) {
-                    return $data->getStateBadge();
-                }
-            ],
-            [
-                'header' => '<a>Assigned Tasks</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getTasks()->count();
-                }
-            ],
-            [
-                'header' => '<a>Availability</a>',
-                'format' => 'boolean',
-                'value' => function ($data) {
-                    return $data->getTasks()->count() > 2 ? 0 : 1;
-                }
-            ]
+        [
+            'attribute' => 'state_id',
+            'format' => 'raw',
+            'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+            'value' => function ($data) {
+                return $data->getStateBadge();
+            }
+        ],
+        [
+            'header' => '<a>Assigned Tasks</a>',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getTasks()->count();
+            }
+        ],
+        [
+            'header' => '<a>Availability</a>',
+            'format' => 'boolean',
+            'value' => function ($data) {
+                return $data->getTasks()->count() > 2 ? 0 : 1;
+            }
         ]
-    ]);
-    ?>
+    ]
+]);
+?>
 <?php Pjax::end(); ?>
 </div>
 	</div>

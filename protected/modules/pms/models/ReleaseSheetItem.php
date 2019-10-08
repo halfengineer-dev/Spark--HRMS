@@ -1,14 +1,21 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
+namespace app\modules\pms\models;
+
+use app\models\Feed;
+use app\models\User;
+use app\modules\qa\models\Request;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_release_sheet_item".
@@ -25,17 +32,11 @@
  * @property Project $project
  * @property ReleaseSheet $releaseSheet
  */
-namespace app\modules\pms\models;
-
-use app\models\Feed;
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-use app\modules\qa\models\Request;
-
 class ReleaseSheetItem extends \app\components\TActiveRecord
 {
+
     const TYPE_MEDIUM = 0;
+
     const TYPE_CRITICAL = 1;
 
     public function __toString()
@@ -45,22 +46,19 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-
         return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     public static function getPlatformOptions()
     {
-      
         return ArrayHelper::Map(Platform::findActive()->all(), 'id', 'title');
     }
-    
-    
+
     public static function getTypeOptions()
     {
         return [
             "Medium",
-            "Critical" 
+            "Critical"
         ];
     }
 
@@ -69,7 +67,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-    
 
     const STATE_PENDING = 0;
 
@@ -103,8 +100,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-    
-   
 
     public static function getActionOptions()
     {
@@ -117,9 +112,9 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getReleaseSheetOptions()
     {
-
         return ArrayHelper::Map(ReleaseSheet::find()->all(), 'id', 'date');
     }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -151,7 +146,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                     'project_id',
                     'release_sheet_id',
                     'created_by_id'
-                   
                 ],
                 'required'
             ],
@@ -268,7 +262,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
-    
+
     public function getPlatform()
     {
         return $this->hasOne(Platform::className(), [
@@ -286,22 +280,22 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'id' => 'release_sheet_id'
         ]);
     }
-    
+
     public function scenario()
     {
         $scenario = parent::scenario();
-        
+
         $scenario['update'] = [
-            'comments'   
+            'comments'
         ];
-        
+
         return $scenario;
     }
 
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -328,13 +322,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'ReleaseSheet',
             'id'
         ];
-        
+
         $relations['platform_id'] = [
             'platform',
             'Platform',
             'id'
         ];
-        
+
         return $relations;
     }
 
@@ -362,7 +356,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -380,7 +374,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -392,7 +386,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -404,7 +398,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             }
             // releaseSheet
             $list = $this->releaseSheet;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -441,7 +435,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->project_id = 1;
             $model->platform_id = 1;
             $model->type_id = 0;
@@ -451,70 +445,73 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
-                
-                $model->platform_id = isset($item['platform_id']) ? $item['platform_id'] : 1;
-                
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->state_id = self::STATE_ACTIVE;
-                
-                $model->comment = isset($item['comment']) ? $item['comment'] : \Helper::faker()->text;
-                
-                $model->release_sheet_id = isset($item['release_sheet_id']) ? $item['release_sheet_id'] : 1;
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+
+            $model->platform_id = isset($item['platform_id']) ? $item['platform_id'] : 1;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->comment = isset($item['comment']) ? $item['comment'] : \Helper::faker()->text;
+
+            $model->release_sheet_id = isset($item['release_sheet_id']) ? $item['release_sheet_id'] : 1;
+            $model->save();
+        }
     }
-    
-    public function getProjectTasks($id, $platform_id) {
-        
+
+    public function getProjectTasks($id, $platform_id)
+    {
         $query = Task::find()->where([
             'project_id' => $id
         ]);
-        
+
         $query->andWhere([
             'in',
             'state_id',
-           [ Task::STATE_ASSIGNED,
-            Task::STATE_INPROGRESS]
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
+            ]
         ]);
-       
-         $query->andWhere([
-            'platform_id'=> $platform_id    
+
+        $query->andWhere([
+            'platform_id' => $platform_id
         ]);
 
         if ($query != null) {
-             
+
             $value = '<ul>';
- 
-            foreach ($query->each() as $task ) {
-             
-                $timer_state = $task->getTimerStatus ();
-               
+
+            foreach ($query->each() as $task) {
+
+                $timer_state = $task->getTimerStatus();
+
                 if ($timer_state != null) {
                     $timer = "&nbsp;<span class='label label-success'> Timer Running </span>";
                 } else {
                     $timer = null;
                 }
-                $value .= '<li>' . $task->linkify () . ' (' . $task->getState ( $task->state_id ) . ') - ' . $task->assignTo . $timer . '</li>';
+                $value .= '<li>' . $task->linkify() . ' (' . $task->getState($task->state_id) . ') - ' . $task->assignTo . $timer . '</li>';
             }
-          $value .= '</ul>';
-     
+            $value .= '</ul>';
+
             return $value;
         } else {
             return null;
         }
     }
-    
-    public function getTestingCount() {
+
+    public function getTestingCount()
+    {
         $query = Request::find()->where([
             'project_id' => $this->project_id,
             'platform_id' => $this->platform_id
@@ -526,8 +523,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 Request::STATE_CLOSED,
                 Request::STATE_HOLD
             ]
-            
         ]);
-        return $query->count ();
+        return $query->count();
     }
 }

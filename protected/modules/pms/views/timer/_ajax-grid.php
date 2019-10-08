@@ -1,6 +1,5 @@
 <?php
 use app\components\TGridView;
-use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
  *
@@ -14,7 +13,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'timer-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'timer-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -25,9 +24,9 @@ echo TGridView::widget([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            //'work_time:time',
+            // 'work_time:time',
             'workTime',
-           
+
             [
                 'attribute' => 'task_id',
                 'format' => 'raw',

@@ -574,8 +574,10 @@ class MigrateDataController extends TMigrateDataController
             return;
         }
         Goal::truncate();
-
-        foreach ($data['list'] as $detail) {
+        $count = count($data['list']);
+        Console::startProgress(0, $count, "Reviews");
+        
+        foreach ($data['list'] as $key => $detail) {
             $goal = Goal::findOne([
                 'id' => $detail['id']
             ]);
@@ -630,12 +632,14 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveReviewSelves($detail['reviewSelf']);
                 }
                 $this->getFeedCommentFiles($goal, 'ReviewGoal');
+                Console::updateProgress($key, $count);
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
         }
+        Console::endProgress();
     }
 
     public function actionTestCase()

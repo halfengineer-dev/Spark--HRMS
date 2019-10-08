@@ -70,9 +70,8 @@ body {
 									<td class="centertxt"><?= $model->gst?></td>
 								</tr>
 
-							</table>
-					<!-- rightside table end-->
-					</td>
+							</table> <!-- rightside table end-->
+						</td>
 					</tr>
 					<tr>
 						<td height="45"></td>

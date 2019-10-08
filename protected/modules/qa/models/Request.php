@@ -34,7 +34,6 @@
 namespace app\modules\qa\models;
 
 use app\models\EmailQueue;
-use app\models\File;
 use app\models\User;
 use app\models\UserRole;
 use app\modules\notification\models\Notification;
@@ -450,15 +449,6 @@ class Request extends \app\components\TActiveRecord
             'assign_to_id' => Yii::t('app', 'Assign To'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
-    }
-
-    public function getFiles()
-    {
-        return $this->hasMany(File::className(), [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::className()
-        ]);
     }
 
     /**

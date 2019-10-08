@@ -85,8 +85,6 @@ echo UserAction::widget([
 		</div>
 	</div>
 
-
-
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="client-status-panel">
@@ -94,8 +92,7 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Files', 'files', 'File', $model);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
 				</div>

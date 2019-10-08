@@ -1,8 +1,18 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\Feed;
+use Yii;
 
 /**
  * This is the model class for table "tbl_pms_task_link".
@@ -15,11 +25,6 @@
  * @property Task $linkTask
  * @property Task $task
  */
-namespace app\modules\pms\models;
-
-use app\models\Feed;
-use Yii;
-
 class TaskLink extends \app\components\TActiveRecord
 {
 
@@ -171,7 +176,7 @@ class TaskLink extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -220,7 +225,7 @@ class TaskLink extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -235,7 +240,7 @@ class TaskLink extends \app\components\TActiveRecord
         if ($with_relations) {
             // linkTask
             $list = $this->linkTask;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -247,7 +252,7 @@ class TaskLink extends \app\components\TActiveRecord
             }
             // task
             $list = $this->task;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -284,7 +289,7 @@ class TaskLink extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->task_id = 1;
             $model->link_type_id = 0;
             $model->link_task_id = 1;
@@ -292,22 +297,23 @@ class TaskLink extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->task_id = isset($item['task_id']) ? $item['task_id'] : 1;
-                
-                $model->link_type_id = isset($item['link_type_id']) ? $item['link_type_id'] : 0;
-                
-                $model->link_task_id = isset($item['link_task_id']) ? $item['link_task_id'] : 1;
-               
-                $model->description = isset($item['description']) ? $item['description'] : \Helper::faker()->text;
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->task_id = isset($item['task_id']) ? $item['task_id'] : 1;
+
+            $model->link_type_id = isset($item['link_type_id']) ? $item['link_type_id'] : 0;
+
+            $model->link_task_id = isset($item['link_task_id']) ? $item['link_task_id'] : 1;
+
+            $model->description = isset($item['description']) ? $item['description'] : \Helper::faker()->text;
+            $model->save();
+        }
     }
 }

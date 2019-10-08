@@ -1,47 +1,57 @@
 <?php
-
-use app\components\useraction\UserAction;
+use app\components\TActiveForm;
 use app\modules\comment\widgets\CommentsWidget;
 use yii\helpers\Html;
-use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Timer */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Helpdesk'), 'url' => ['/helpdesk']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Timers'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Helpdesk'),
+    'url' => [
+        '/helpdesk'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Timers'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
-<div class="text-center">
-		<h2>Are you sure you want to delete this item? All related data is deleted</h2></div>
-		<div
-			class="timer-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
+		<div class="text-center">
+			<h2>Are you sure you want to delete this item? All related data is
+				deleted</h2>
 		</div>
+		<div class="timer-view panel-body">
+			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+</div>
 	</div>
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'timer-detail-view',
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'timer-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
             'work_time:datetime',
             [
-			'attribute' => 'helpdesk_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('helpdesk_id'),
-			],
+                'attribute' => 'helpdesk_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('helpdesk_id')
+            ],
             [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			],
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
@@ -49,57 +59,46 @@ $this->params['breadcrumbs'][] = (string)$model;
             'created_on:datetime',
             'stopped_on:datetime',
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
-        ],
-    ]) ?>
-
-
-<?php  ?>
-
-
-
-<?php 
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
+<?php
 $form = TActiveForm::begin([
-					
-						'id'	=> 'timer-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
+
+    'id' => 'timer-form'
+]);
+
+echo $form->errorSummary($model);
 ?>
 
 	 <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+				<div
+					class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'timer-form-submit','class' =>'btn btn-success']) ?>
     </div>
-	</div>
+			</div>
 
     <?php TActiveForm::end(); ?>
 
 		</div>
-</div>
- 
-
-
+	</div>
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="timer-panel">
+		<div class=" panel-body ">
+			<div class="timer-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">

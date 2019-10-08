@@ -65,10 +65,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                 ]
             ]);
             ?>
-
-            
-        </div>
-
+           </div>
 					</div>
 					<div class="col-sm-2">
                         <?php

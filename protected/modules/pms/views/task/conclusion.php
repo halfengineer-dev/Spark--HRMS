@@ -1,12 +1,9 @@
 <?php
-
 use app\components\TActiveForm;
-use yii\helpers\Html;
 use kartik\time\TimePicker;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
-/* @var $model app\models\Task */
-
 /* $this->title = Yii::t('app', 'Add'); */
 
 $this->params['breadcrumbs'][] = [
@@ -25,9 +22,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'conclusion');
 	  <?= \app\components\PageHeader::widget(['title' => 'Conclusion']); ?>
    </div>
 		<div class="panel-body">
-		
-		
-		<header class="panel-heading">
+
+
+			<header class="panel-heading">
                  <?php echo strtoupper('Add '.Yii::$app->controller->action->id); ?>
                </header>
 
@@ -42,42 +39,29 @@ $form = TActiveForm::begin([
 <div class="col-md-8">	    
 	    <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 9 ],'preset' => 'basic' ] );?>
 </div>
-<div class="col-md-4">
-	<div class="row">
+			<div class="col-md-4">
+				<div class="row">
 			 <?php
-echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
-    'options' => [
-        'placeholder' => 'Enter actual time...'
-    ],
-    'pluginOptions' => [
-        'format' => 'HH:ii',
-        'autoclose' => true,
-        'showMeridian' => false,
-        'defaultTime' => date('00:00')
-    ]
-]);
-?> 
+    echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
+        'options' => [
+            'placeholder' => 'Enter actual time...'
+        ],
+        'pluginOptions' => [
+            'format' => 'HH:ii',
+            'autoclose' => true,
+            'showMeridian' => false,
+            'defaultTime' => date('00:00')
+        ]
+    ]);
+    ?> 
 	</div>
-</div>
-<div class="form-group clearfix">
-	<div class="col-md-12 text-right">
+			</div>
+			<div class="form-group clearfix">
+				<div class="col-md-12 text-right">
     <?= Html::submitButton(Yii::t('app', 'Save') , ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary', 'name' => 'save-data', 'value' => 'save'] ) ?>
     </div>
-</div>
+			</div>
 <?php TActiveForm::end(); ?>
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-	</div>
+		</div>
 	</div>
 </div>

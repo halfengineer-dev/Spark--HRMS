@@ -1,8 +1,6 @@
 <?php
 use app\components\TGridView;
-use app\models\User;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -12,11 +10,11 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php 
-if(isset($model)){
+<?php
+if (isset($model)) {
     $searchModel = new \app\modules\pms\models\search\ReleaseSheet();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-    echo Html::a('Add',[
+    echo Html::a('Add', [
         'release-sheet/add',
         'id' => $model->id
     ], [
@@ -28,7 +26,7 @@ if(isset($model)){
 <?php Pjax::begin(['id'=>'release-sheet-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'release-sheet-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -36,20 +34,19 @@ echo TGridView::widget([
             'class' => 'table table-bordered'
         ],
         'columns' => [
-          
+
             [
                 'attribute' => 'id',
-                'filter' =>false
-               
+                'filter' => false
             ],
             [
                 'attribute' => 'date',
-                'filter' =>false
-                ],
+                'filter' => false
+            ],
             [
                 'attribute' => 'type_id',
-                'filter' =>false,
-                //'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'filter' => false,
+                // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->type;
                 }
@@ -57,8 +54,8 @@ echo TGridView::widget([
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
-                'filter' =>false,
-               // 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'filter' => false,
+                // 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
@@ -66,7 +63,7 @@ echo TGridView::widget([
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
-                'filter' =>false,
+                'filter' => false,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
@@ -75,7 +72,7 @@ echo TGridView::widget([
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',
-                 'template' => '{view}',
+                'template' => '{view}'
             ]
         ]
     ]);

@@ -2,7 +2,18 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
+
+namespace app\modules\review\models;
+
+use app\models\User;
+use Yii;
 
 /**
  * This is the model class for table "tbl_review_my".
@@ -30,11 +41,6 @@
  * @property User $createdBy
  * @property Goal $goal
  */
-namespace app\modules\review\models;
-
-use app\models\User;
-use Yii;
-
 class My extends \app\components\TActiveRecord
 {
 
@@ -43,17 +49,17 @@ class My extends \app\components\TActiveRecord
         return (string) $this->performance;
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_PENDING = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_COMPLETED = 1;
 
     const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
+            self::STATE_PENDING => "Pending",
+            self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -67,8 +73,8 @@ class My extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
-            self::STATE_ACTIVE => "success",
+            self::STATE_PENDING => "default",
+            self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
@@ -79,8 +85,8 @@ class My extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
+            self::STATE_PENDING => "Deactivate",
+            self::STATE_COMPLETED => "Activate",
             self::STATE_DELETED => "Delete"
         ];
     }
@@ -279,7 +285,7 @@ class My extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -319,7 +325,7 @@ class My extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -349,7 +355,7 @@ class My extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -361,7 +367,7 @@ class My extends \app\components\TActiveRecord
             }
             // goal
             $list = $this->goal;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -386,7 +392,7 @@ class My extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->performance = $faker->text(10);
             $model->workload = $faker->text(10);
             $model->training_ability = $faker->text(10);
@@ -415,38 +421,38 @@ class My extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->performance = isset($item['performance']) ? $item['performance'] : $faker->text(10);
-            
+
             $model->workload = isset($item['workload']) ? $item['workload'] : $faker->text(10);
-            
+
             $model->training_ability = isset($item['training_ability']) ? $item['training_ability'] : $faker->text(10);
-            
+
             $model->attitude = isset($item['attitude']) ? $item['attitude'] : $faker->text(10);
-            
+
             $model->communication = isset($item['communication']) ? $item['communication'] : $faker->text(10);
-            
+
             $model->punctuality = isset($item['punctuality']) ? $item['punctuality'] : $faker->text(10);
-            
+
             $model->manegerial_ability = isset($item['manegerial_ability']) ? $item['manegerial_ability'] : $faker->text(10);
-            
+
             $model->others = isset($item['others']) ? $item['others'] : $faker->text;
-            
+
             $model->training_required = isset($item['training_required']) ? $item['training_required'] : $faker->text;
-            
+
             $model->data = isset($item['data']) ? $item['data'] : $faker->text;
-            
+
             $model->new_skill = isset($item['new_skill']) ? $item['new_skill'] : $faker->text;
-            
+
             $model->proactive_action = isset($item['proactive_action']) ? $item['proactive_action'] : $faker->text;
-            
+
             $model->manager_review = isset($item['manager_review']) ? $item['manager_review'] : $faker->text;
-            
+
             $model->suggestion = isset($item['suggestion']) ? $item['suggestion'] : $faker->text;
-            $model->state_id = self::STATE_ACTIVE;
-            
+            $model->state_id = self::STATE_PENDING;
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            
+
             $model->goal_id = isset($item['goal_id']) ? $item['goal_id'] : 1;
             $model->save();
         }

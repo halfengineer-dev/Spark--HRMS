@@ -1,28 +1,34 @@
 <?php
 
-use yii\helpers\Html;
-use yii\grid\GridView;
-
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\ProjectReport */
 /* @var $dataProvider yii\data\ActiveDataProvider */
-
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Pms'), 'url' => ['/pms']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Project Reports'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Pms'),
+    'url' => [
+        '/pms'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Project Reports'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ?>
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
-			
-				<div
-					class="project-report-index">
+
+			<div class="project-report-index">
 
 <?=  \app\components\PageHeader::widget(); ?>
 
 
   </div>
-			
+
 		</div>
 		<div class="panel panel-margin">
 			<div class="panel-body">

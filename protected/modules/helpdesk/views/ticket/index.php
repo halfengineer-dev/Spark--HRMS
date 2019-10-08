@@ -44,10 +44,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
     $this->context->endPanel();
 
     ?>
-	
-
-  </div>
-
+	 </div>
 				</div>
 				<div class="panel panel-margin">
 					<div class="panel-body">
@@ -61,5 +58,5 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 		</div>
 	</div>
-	
+
 </div>

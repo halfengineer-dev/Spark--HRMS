@@ -9,6 +9,15 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\pms\models;
+
+use app\models\Department;
+use app\models\EmailQueue;
+use app\models\Feed;
+use app\models\User;
+use app\modules\pms\models\search\ReleaseSheetItem;
+use Yii;
+use yii\data\ActiveDataProvider;
 
 /**
  * This is the model class for table "tbl_pms_release_sheet".
@@ -21,18 +30,6 @@
  * @property User $createdBy
  * @property ReleaseSheetItem[] $releaseSheetItems
  */
-namespace app\modules\pms\models;
-
-use app\models\Feed;
-use app\models\User;
-use app\modules\pms\models\search\ReleaseSheetItem;
-use Yii;
-use yii\data\ActiveDataProvider;
-use app\models\EmailQueue;
-use app\models\Department;
-use app\models\File;
-
-
 class ReleaseSheet extends \app\components\TActiveRecord
 {
 
@@ -197,15 +194,6 @@ class ReleaseSheet extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-    
-    // public function getFiles()
-    // {
-    //     return $this->hasMany(File::className(), [
-    //         'model_id' => 'id'
-    //     ])->andWhere([
-    //         'model_type' => self::className()
-    //     ]);
-    // }
 
     /**
      *
@@ -262,7 +250,9 @@ class ReleaseSheet extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         ReleaseSheetItem::deleteRelatedAll(['release_sheet_id'=>$this->id]);
+        ReleaseSheetItem::deleteRelatedAll([
+            'release_sheet_id' => $this->id
+        ]);
         return true;
     }
 
@@ -275,33 +265,32 @@ class ReleaseSheet extends \app\components\TActiveRecord
 
         return true;
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
         // TODO : start here
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
-   
+
             switch ($this->state_id) {
                 case self::STATE_NOT_RELEASED:
                     break;
                 case self::STATE_RELEASED:
                     $department = Department::findActive();
-                    if(!empty($department)){
-                        $subject = "ReleaseSheet - " . date ( 'Y.m.d' );
-                        foreach ($department->each() as $department){
+                    if (! empty($department)) {
+                        $subject = "ReleaseSheet - " . date('Y.m.d');
+                        foreach ($department->each() as $department) {
                             $to = $department->email;
-                            $response = $this->sendMail ($to,$subject);
+                            $response = $this->sendMail($to, $subject);
                         }
-                    }                   
+                    }
                     if ($response) {
-                        Yii::$app->session->setFlash ( 'success', 'Thank you!!! ReleaseSheet has been sent.' );
+                        Yii::$app->session->setFlash('success', 'Thank you!!! ReleaseSheet has been sent.');
                     }
                     break;
             }
         }
-      
-        
+
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -422,27 +411,28 @@ class ReleaseSheet extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-    
-    public function checkItem($id, $platform_id) {
+
+    public function checkItem($id, $platform_id)
+    {
         $item = ReleaseSheetItem::find()->where([
             'release_sheet_id' => $this->id,
             'project_id' => $id,
             'platform_id' => $platform_id
         ])->one();
-     
+
         if ($item != null) {
             return true;
         } else {
             return false;
         }
     }
-    
+
     public function sendMail($to, $sub)
     {
         $message = \yii::$app->view->renderFile('@app/modules/pms/template/releaseSheet.php', [
             'model' => $this
         ]);
-        
+
         EmailQueue::add([
             'to' => $to,
             'subject' => $sub,

@@ -856,17 +856,36 @@ class Goal extends \app\components\TActiveRecord
 
     public static function getPendingGoals()
     {
-        $searchModel = new \app\modules\review\models\search\Goal();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $subQuery = Goal::find()->select('state_id')->where([
-            'state_id' => Goal::STATE_COMPLETED
-        ]);
-        $dataProvider->query->andWhere([
-            'not',
-            [
-                'g.state_id' => $subQuery
-            ]
+        $query = User::find();
+        $users = User::getActiveUsers();
         
+        $user_id =[];
+        
+        if(!empty($users)){
+            foreach ($users as $key => $user) {
+                $user_id[] = $key;
+            }
+        }
+       
+        $goal_users = self::getCompletedGoals();
+        $goal_user_id = [];
+        if(! empty($goal_users)){
+            foreach ($goal_users->each() as $goal_user) {
+                $goal_user_id[] = $goal_user->user_id;
+            }
+        }
+      
+        $left_user = array_diff($user_id, $goal_user_id);
+        $query->andWhere([
+            'in',
+            'id',
+            $left_user
+        ]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => 't.id DESC'
+            ]
         ]);
         
         return $dataProvider;

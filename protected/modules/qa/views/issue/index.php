@@ -26,9 +26,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 <?=  \app\components\PageHeader::widget(); ?>
 
-
-  </div>
-
+ </div>
 		</div>
 		<div class="panel panel-margin">
 			<div class="panel-body">
