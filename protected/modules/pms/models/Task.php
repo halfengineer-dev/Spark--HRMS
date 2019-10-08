@@ -734,10 +734,10 @@ class Task extends \app\components\TActiveRecord
                     break;
             }
         }
-        if ($this->isNewRecord) {
+     /*    if ($this->isNewRecord) {
             if (isset($this->assign_to_id) && $this->state_id == self::STATE_NEW)
                 $this->state_id = self::STATE_ASSIGNED;
-        }
+        } */
         return true;
     }
 

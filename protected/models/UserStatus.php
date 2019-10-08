@@ -309,14 +309,16 @@ class UserStatus extends \app\components\TActiveRecord
                     break;
             }
         }
-
-        if ($this->isNewRecord) {
-            if ($this->work_time >= 28800) {
-                $this->state_id = UserStatus::STATE_APPROVED;
-            } else {
-                $this->state_id = UserStatus::STATE_REJECTED;
+        if (!defined('MIGRATION_IN_PROGRESS')) {
+            if ($this->isNewRecord) {
+                if ($this->work_time >= 28800) {
+                    $this->state_id = UserStatus::STATE_APPROVED;
+                } else {
+                    $this->state_id = UserStatus::STATE_REJECTED;
+                }
             }
         }
+       
         return true;
     }
 

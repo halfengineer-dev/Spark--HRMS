@@ -172,6 +172,7 @@ $this->context->addPanelUrl('Bugs [' . $model->project->getIssues()
 $this->context->addPanelPage('UnderReview Tasks [' . $model->project->getUnderReview()
     ->count() . ']', $model, 'under-review');
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
+$this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>

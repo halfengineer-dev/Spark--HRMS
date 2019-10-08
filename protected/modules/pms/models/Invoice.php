@@ -33,6 +33,7 @@ use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\models\File;
 
 class Invoice extends \app\components\TActiveRecord
 {
@@ -277,6 +278,15 @@ class Invoice extends \app\components\TActiveRecord
         ]);
     }
 
+    // public function getFiles()
+    // {
+    //     return $this->hasMany(File::className(), [
+    //         'model_id' => 'id'
+    //     ])->andWhere([
+    //         'model_type' => self::className()
+    //     ]);
+    // }
+    
     /**
      *
      * @return \yii\db\ActiveQuery

@@ -194,8 +194,11 @@ if (User::isAdmin()) {
 $this->context->addPanelPage('Attendance', $model, 'userAttendance');
 $this->context->addPanelPage('Projects', $model, 'userProject');
 $this->context->addPanelPage('Tasks', $model, 'userTask');
-$this->context->addPanelPage('Project Status', $model, 'projectStatus');
-$this->context->addPanelPage('User Status', $model, 'userStatus');
+$this->context->addPanel('Project Status', 'PmsProjectStatuses', 'ProjectStatus', $model);
+$this->context->addPanelUrl('User Status', Url::toRoute([
+    'user-status/index',
+    'id' => $model->id
+]));
 $this->context->addPanelPage('Project Feedback', $model, 'projectFeedback');
 $this->context->addPanelPage('Leave Requests', $model, 'userLeaves');
 $this->context->addPanelPage('Documents', $model, 'userDocument');

@@ -36,6 +36,7 @@ use app\modules\gitlab\models\Commit;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\models\File;
 
 class ProjectStatus extends \app\components\TActiveRecord
 {
@@ -306,6 +307,15 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
     }
 
+/*    public function getFiles()
+    {
+        return $this->hasMany(File::className(), [
+            'model_id' => 'id'
+        ])->andWhere([
+            'model_type' => self::className()
+        ]);
+    }*/
+    
     public static function getHasManyRelations()
     {
         $relations = [];

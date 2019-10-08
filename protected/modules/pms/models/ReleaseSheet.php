@@ -30,6 +30,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use app\models\EmailQueue;
 use app\models\Department;
+use app\models\File;
 
 
 class ReleaseSheet extends \app\components\TActiveRecord
@@ -196,6 +197,15 @@ class ReleaseSheet extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
+    
+    // public function getFiles()
+    // {
+    //     return $this->hasMany(File::className(), [
+    //         'model_id' => 'id'
+    //     ])->andWhere([
+    //         'model_type' => self::className()
+    //     ]);
+    // }
 
     /**
      *

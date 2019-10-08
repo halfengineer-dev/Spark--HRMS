@@ -12,7 +12,7 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Mies'),
+    'label' => Yii::t('app', 'Mine'),
     'url' => [
         'index'
     ]
