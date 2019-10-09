@@ -64,8 +64,8 @@ class UserController extends TController
                            
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'roles' => [
+                            '@'
                         ]
                     ],
                     [
