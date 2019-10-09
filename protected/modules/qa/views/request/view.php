@@ -37,10 +37,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="col-sm-6">
-				<p>
-					<strong>DESCRIPTION : </strong>
-				</p>
-			<?php  echo HtmlPurifier::process($model->description);?>
+			<div class="panel-heading panel-bg">
+			<h5><strong>DESCRIPTION : </strong></h5>
+			</div>
+			<div class="panel-body">
+				<?php  echo HtmlPurifier::process($model->description);?>
+			</div>
+			
 			</div>
 			<div class="col-sm-6">
     <?php

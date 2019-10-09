@@ -104,7 +104,7 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 
 		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
 		 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 	
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '--SELECT--']) ?>
 	 <?php }?>		
@@ -112,7 +112,7 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 
 		 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>
 	 
-		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 		 
 	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
 	

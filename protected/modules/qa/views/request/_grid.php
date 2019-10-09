@@ -96,7 +96,6 @@ use yii\widgets\Pjax;
                     return $data->getResultBadge();
                 }
             ],
-            /* 'created_on:datetime',*/
             /* 'update_time:datetime',*/
              [
                 'attribute' => 'assign_to_id',
@@ -112,6 +111,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
+            'created_on:datetime',
             [
                 'attribute' => 'progress_id',
                 'format' => 'raw',

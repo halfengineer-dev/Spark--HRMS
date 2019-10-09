@@ -54,7 +54,7 @@ use app\modules\pms\models\ProjectStatus;
  *
  * @return string
  */
-define('SERVER_URL', 'http://192.168.10.33/');
+define('SERVER_URL', 'http://192.168.10.133/');
 // define('SERVER_URL', 'http://localhost/promis-one_old/');
 define('STATE_CHECK', true);
 define('MIGRATION_IN_PROGRESS', 1);
@@ -70,7 +70,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionIndex()
     {
         self::log(__FUNCTION__);
-        $this->actionDesignation();
+       /*  $this->actionDesignation();
         $this->actionUsers();
         $this->actionAwardType();
         $this->actionWarnings();
@@ -100,7 +100,8 @@ class MigrateDataController extends TMigrateDataController
         $this->actionProjectStatus();
         $this->actionQaDevices();
         $this->actionTemplate();
-        $this->actionEmployeeDocuments();
+        $this->actionEmployeeDocuments(); */
+        $this->actionUpdateProfiles();
     }
 
     public function actionDepartment()
@@ -1818,5 +1819,18 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
         }
+    }
+    
+    public function actionUpdateProfiles()
+    {
+        self::log(__FUNCTION__);   
+        $i = 0;
+        Console::startProgress(0, self::MAX_USERS, "Profile");
+        while ($i < self::MAX_USERS) {
+            $i ++;
+            $this->updateEmployee($i, true);
+            Console::updateProgress($i, self::MAX_USERS);
+        }
+        Console::endProgress();
     }
 }

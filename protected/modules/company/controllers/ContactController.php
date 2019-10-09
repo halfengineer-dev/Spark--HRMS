@@ -51,8 +51,9 @@ class ContactController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1'
+                        'groups' => [
+                            'HR',
+                            'Directors'
                         ]
                     ]
                 ]

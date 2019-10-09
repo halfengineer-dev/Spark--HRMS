@@ -197,11 +197,11 @@ class Project extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_NSY => "default",
-            self::STATE_PLAN => "info",
-            self::STATE_DEV => "success",
-            self::STATE_MAINTANCE => "primary",
+            self::STATE_PLAN => "success",
+            self::STATE_DEV => "primary",
+            self::STATE_MAINTANCE => "info",
             self::STATE_HOLD => "warning",
-            self::STATE_CLOSED => "danger",
+            self::STATE_CLOSED => "success",
             self::STATE_FAILED => "danger",
             self::STATE_ARCHIVED => "warning"
         ];

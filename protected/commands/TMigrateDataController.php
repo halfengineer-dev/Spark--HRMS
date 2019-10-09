@@ -457,7 +457,6 @@ class TMigrateDataController extends TConsoleController
             }
             $this->getFeedCommentFiles($model, 'ProjectTeam');
         }
-        
     }
 
     protected function saveTestRequests($testRequests)
@@ -979,7 +978,7 @@ class TMigrateDataController extends TConsoleController
             $model->created_by_id = $feed['create_user_id'];
 
             if (! $model->save()) {
-                //self::log(__FUNCTION__);
+                // self::log(__FUNCTION__);
                 // self::log(VarDumper::dumpAsString($model));
             }
         }
@@ -2015,6 +2014,38 @@ class TMigrateDataController extends TConsoleController
     {
         if (YII_ENV == 'dev') {
             return parent::log($strings);
+        }
+    }
+
+    protected function updateEmployee($id)
+    {
+        $url = SERVER_URL . "/api/project/profile/id/" . $id;
+        echo $url;
+        $data_json = @file_get_contents($url);
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['detail'])) {
+            return false;
+        }
+        $data = $data['detail'];
+        self::log(__FUNCTION__ . ":Loading User: " . $data['id'] . PHP_EOL);
+        $model = Profile::findOne($data['user_id']);
+        if ($model != null) {
+            self::log(__FUNCTION__ . ":Saved Profile Designation: " . $model->designation_id . PHP_EOL);
+            $d = 1;
+            if (! empty($data['designation'])) {
+                self::log(__FUNCTION__ . ":Loading User: " . $data['designation']['title']. "|||" . $model->id .PHP_EOL);
+                $designation = Designation::find()->where([
+                    'title' => $data['designation']['title']
+                ])->one();
+
+                if ($designation) {
+                    $d = $designation->id;
+                    $model->designation_id = $d;
+                    $model->updateAttributes([
+                        'designation_id'
+                    ]);
+                }
+            }
         }
     }
 }

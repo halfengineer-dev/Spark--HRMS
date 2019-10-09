@@ -42,7 +42,42 @@ use yii\helpers\Url;
       <div class="col-md-10 col-md-offset-1">
          <div class="login-box">
             <div class="row">
-               <div class="col-sm-6 col-xs-12  pull-left">
+              <div class="col-sm-6 col-xs-12  pull-left">
+                <div class="login-wrapper">
+                  <h4 id="profile-name" class="profile-name-card">Login</h4>
+                  <br>
+                  <?php
+                     $form = TActiveForm::begin([
+                         'id' => 'login-form',
+                         'enableAjaxValidation' => false,
+                         'enableClientValidation' => false,
+                         
+                         'options' => [
+                             'class' => 'form-signin'
+                         ]
+                     ]);
+                     ?>
+                  <span id="reauth-email" class="reauth-email"></span>
+                  <?= $form->field ( $model, 'username', $fieldOptions1 )->label ( false )->textInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain username':$model->getAttributeLabel ( 'email' ) ] )?>
+                  <?= $form->field ( $model, 'password', $fieldOptions2 )->label ( false )->passwordInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain password': $model->getAttributeLabel ( 'password' ) ] )?>
+                  <div class="row">
+                     <div class="col-md-6 col-sm-6 col-xs-6">
+                        <div id="remember" class="checkbox">
+                           <?php echo $form->field($model, 'rememberMe')->checkbox();?>
+                        </div>
+                     </div>
+                     <div class="col-md-6 col-sm-6 col-xs-6 text-right">
+                        <a class="forgot-password"
+                           href="<?php echo Url::toRoute(['user/recover'])?>">Forgot
+                        Password? </a>
+                     </div>
+                  </div>
+                  <?=Html::submitButton ( 'Login', [ 'class' => 'btn btn-block btn-signin','id' => 'login','name' => 'login-button' ] )?>
+                  <h4 class="text-center dont-text"></h4>
+                  <?php TActiveForm::end()?>
+              </div>
+               </div>
+               <div class="col-sm-6 col-xs-12  pull-right">
                   <div class="login-bg signup-bg">
                      <div class="content-bottom">
                         <div class="content-bottom">
@@ -69,41 +104,7 @@ use yii\helpers\Url;
                      </div>
                   </div>
                </div>
-               <div class="col-sm-6 col-xs-12  pull-right">
-               	<div class="login-wrapper">
-                  <h4 id="profile-name" class="profile-name-card">Login</h4>
-                  <br>
-                  <?php
-                     $form = TActiveForm::begin([
-                         'id' => 'login-form',
-                         'enableAjaxValidation' => false,
-                         'enableClientValidation' => false,
-                         
-                         'options' => [
-                             'class' => 'form-signin'
-                         ]
-                     ]);
-                     ?>
-                  <span id="reauth-email" class="reauth-email"></span>
-                  <?= $form->field ( $model, 'username', $fieldOptions1 )->label ( false )->textInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain username':$model->getAttributeLabel ( 'email' ) ] )?>
-                  <?= $form->field ( $model, 'password', $fieldOptions2 )->label ( false )->passwordInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain password': $model->getAttributeLabel ( 'password' ) ] )?>
-                  <div class="row">
-                     <div class="col-md-6">
-                        <div id="remember" class="checkbox">
-                           <?php echo $form->field($model, 'rememberMe')->checkbox();?>
-                        </div>
-                     </div>
-                     <div class="col-md-6 text-right">
-                        <a class="forgot-password"
-                           href="<?php echo Url::toRoute(['user/recover'])?>">Forgot
-                        Password? </a>
-                     </div>
-                  </div>
-                  <?=Html::submitButton ( 'Login', [ 'class' => 'btn btn-block btn-signin','id' => 'login','name' => 'login-button' ] )?>
-                  <h4 class="text-center dont-text"></h4>
-                  <?php TActiveForm::end()?>
-              </div>
-               </div>
+               
             </div>
          </div>
       </div>
