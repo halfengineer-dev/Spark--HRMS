@@ -21,39 +21,38 @@ use app\modules\employee\models\Relieve;
 use app\modules\favorite\models\Item;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\massemailer\helpers\EmailImportHelper;
-use app\modules\pms\models\ClientFeedback;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\ProjectStatus;
-use app\modules\pms\models\Task;
-use app\modules\pms\models\Team;
-use app\modules\pms\models\Timer;
-use app\modules\qa\models\Request;
-use app\modules\review\models\Feedback;
-use app\modules\wiki\models\Document;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-use yii\web\NotFoundHttpException;
-use app\modules\review\models\Feedback as ReviewFeedback;
-use app\modules\review\models\Goal as ReviewGoal;
-use app\modules\review\models\My as ReviewMy;
 use app\modules\pms\models\Agreement as PmsAgreement;
 use app\modules\pms\models\Client as PmsClient;
+use app\modules\pms\models\ClientFeedback;
 use app\modules\pms\models\ClientFeedback as PmsClientFeedback;
 use app\modules\pms\models\ClientStatus as PmsClientStatus;
 use app\modules\pms\models\Invoice as PmsInvoice;
 use app\modules\pms\models\Milestone as PmsMilestone;
 use app\modules\pms\models\Platform as PmsPlatform;
+use app\modules\pms\models\Project;
 use app\modules\pms\models\Project as PmsProject;
 use app\modules\pms\models\ProjectPlatform as PmsProjectPlatform;
 use app\modules\pms\models\ProjectStatus as PmsProjectStatus;
 use app\modules\pms\models\ProjectType as PmsProjectType;
 use app\modules\pms\models\ReleaseSheet as PmsReleaseSheet;
 use app\modules\pms\models\ReleaseSheetItem as PmsReleaseSheetItem;
+use app\modules\pms\models\Task;
 use app\modules\pms\models\Task as PmsTask;
 use app\modules\pms\models\TaskType as PmsTaskType;
+use app\modules\pms\models\Team;
 use app\modules\pms\models\Team as PmsTeam;
+use app\modules\pms\models\Timer;
 use app\modules\pms\models\Timer as PmsTimer;
+use app\modules\qa\models\Request;
+use app\modules\review\models\Feedback;
+use app\modules\review\models\Feedback as ReviewFeedback;
+use app\modules\review\models\Goal as ReviewGoal;
+use app\modules\review\models\My as ReviewMy;
+use app\modules\wiki\models\Document;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
+use yii\web\NotFoundHttpException;
 
 /**
  * This is the model class for table "tbl_user".
@@ -967,7 +966,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $json['language'] = $this->language;
         if (! empty($this->profile->profile_image)) {
             $json['profile_file'] = $this->getUrl('image');
-        } 
+        }
         $json['tos'] = $this->tos;
         $json['role_id'] = $this->role_id;
         $json['state_id'] = $this->state_id;
@@ -1556,7 +1555,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function hasRank($rank_id)
     {
-        if ($this->role->rank_id >= $rank_id){
+        if ($this->role->rank_id >= $rank_id) {
             return true;
         }
         return false;
@@ -1567,13 +1566,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         $role = UserRole::findByTitle($name);
 
-        if ($user == null || $role == null)
-        {
+        if ($user == null || $role == null) {
             return false;
         }
 
-        if ($user->role->rank_id >= $role->rank_id)
-        {
+        if ($user->role->rank_id >= $role->rank_id) {
             return true;
         }
         return false;
@@ -1622,35 +1619,96 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getCountMyTasks()
+    public function getMyTasksFormatted()
     {
-        return $this->hasMany(Task::className(), [
-            'assign_to_id' => 'id'
-        ])
-            ->andOnCondition([
-            '>',
-            'state_id',
-            Task::STATE_NEW
-        ])
-            ->andOnCondition([
-            '<',
-            'state_id',
-            Task::STATE_UNDERREVIEW
-        ])
-            ->count();
+        $data = $this->getMyTasks();
+        $html = '';
+        if ($data->count()) {
+            $html .= '<h4> Tasks </h4>';
+            $html .= '<ul>';
+            foreach ($data->each() as $task) {
+                $end_date = strtotime($task->end_date);
+                $badge = $task->getTimerStatus();
+                if ($task->hasAttribute('project_id')) {
+                    if ($end_date <= time()) {
+                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    } else {
+                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    }
+                } else {
+                    if ($end_date <= time()) {
+                        $html .= '<li>' . $task->linkify() . ' ' . $badge . "&nbsp;<span class='label label-danger'> Delayed </span>" . '</li>';
+                    } else {
+                        $html .= '<li>' . $task->linkify() . ' ' . $badge . '</li>';
+                    }
+                }
+            }
+            $html .= '</ul>';
+        }
+        $request = $this->getMyTests();
+        if ($request->count()) {
+            $html .= '<h4> Tasks </h4>';
+            $html .= '<ul>';
+            foreach ($request->each() as $task) {
+                $end_date = strtotime($task->end_date);
+                $badge = $task->getTimerStatus();
+                if ($task->hasAttribute('project_id')) {
+                    if ($end_date <= time()) {
+                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    } else {
+                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    }
+                } else {
+                    if ($end_date <= time()) {
+                        $html .= '<li>' . $task->linkify() . ' ' . $badge . "&nbsp;<span class='label label-danger'> Delayed </span>" . '</li>';
+                    } else {
+                        $html .= '<li>' . $task->linkify() . ' ' . $badge . '</li>';
+                    }
+                }
+            }
+            $html .= '</ul>';
+        }
+        return $html;
     }
 
-    public function getCountMyTests()
+    public function getMyTasks()
+    {
+        $task = Task::find()->where([
+            'in',
+            'state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
+            ]
+        ]);
+
+        $task->andWhere([
+            'assign_to_id' => $this->id
+        ]);
+
+        return $task;
+    }
+
+    public function getCountMyTasks()
+    {
+        return $this->getMyTasks()->count();
+    }
+    
+    public function getMyTests()
     {
         return $this->hasMany(Request::className(), [
             'assign_to_id' => 'id'
         ])
-            ->andOnCondition([
+        ->andOnCondition([
             '>',
             'state_id',
             Request::STATE_CLOSED
-        ])
-            ->count();
+        ]);
+    }
+
+    public function getCountMyTests()
+    {
+        return $this->getMyTests()->count();
     }
 
     public function getTimer()
@@ -2339,14 +2397,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $query;
     }
 
-/*     public function getProjectStatus()
-    {
-        $query = ProjectStatus::find()->where([
-            'created_by_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
-    }
- */
+    /*
+     * public function getProjectStatus()
+     * {
+     * $query = ProjectStatus::find()->where([
+     * 'created_by_id' => \Yii::$app->user->id
+     * ])->orderBy("id desc");
+     * return $query;
+     * }
+     */
     public function getUserFeedback()
     {
         $query = Feedback::find()->where([
@@ -2784,13 +2843,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'created_by_id' => 'id'
         ]);
     }
-    
+
     public function isAllowed($manager = false)
     {
         if (User::isAdmin()) {
             return true;
         }
-        if (User::hasDepartment('HR') || User::hasRole('GeneralManager')){
+        if (User::hasDepartment('HR') || User::hasRole('GeneralManager')) {
             return true;
         }
         return parent::isAllowed();

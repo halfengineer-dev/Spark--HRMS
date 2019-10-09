@@ -1046,5 +1046,18 @@ class Request extends \app\components\TActiveRecord
 
         return parent::isAllowed();
     }
+    
+    public function getTimerStatus()
+    {
+        $timer = Timer::find()->where([
+            'request_id' => $this->id,
+            'state_id' => Timer::STATE_START
+        ])->one();
+        if ($timer != null) {
+            return "<span class='label label-success'>Running</span>";
+        } else {
+            return null;
+        }
+    }
 }
 
