@@ -5,15 +5,16 @@ use app\models\User;
 use app\modules\pms\models\ProjectStatus;
 use yii\base\Exception;
 use yii\console\Controller;
+use app\modules\pms\models\Client;
 
 class ProjectController extends Controller
 {
     public function actionClientState()
     {
-        $clients = User::find();
+        $clients = Client::find();
         foreach ($clients->each() as $client) {
             User::log("Updating client state " . $client);
-            $client->state_id = $client->state_id +1;
+            $client->state_id = $client->state_id -1;
             $client->save();
         }
     }
@@ -23,7 +24,7 @@ class ProjectController extends Controller
     public function actionUpdateState()
     {
         $date = date("Y-m-d", strtotime("-3 day"));
-
+        
         $users = User::findActive();
         foreach ($users->each() as $user) {
             User::log("Updating user status " . $user);
@@ -32,14 +33,14 @@ class ProjectController extends Controller
                     'state_id' => ProjectStatus::STATE_SUBMITTED,
                     'created_by_id' => $user->id
                 ])
-                    ->andWhere([
+                ->andWhere([
                     '<=',
                     'date',
                     $date
                 ])
-                    ->orderBy('id asc')
-                    ->count();
-
+                ->orderBy('id asc')
+                ->count();
+                
                 if ($query >= 2) {
                     ProjectStatus::updateAll([
                         'state_id' => ProjectStatus::STATE_REJECTED
