@@ -89,7 +89,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Task-' . $this->id . ': ' .  $this->title . '  [' . $this->getPriority() . '] ';
+        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $this->getPriority() . '] ';
     }
 
     public static function getProjectOptions()
@@ -947,12 +947,13 @@ class Task extends \app\components\TActiveRecord
         }
     }
 
-    public static function pendingTasks()
+    public static function pendingTasks($user_id = 0)
     {
+        $user_id = $user_id == 0 ? \Yii::$app->user->id : $user_id;
         $projectid = Team::find()->select([
             'project_id'
         ])->where([
-            'user_id' => \Yii::$app->user->id
+            'user_id' => $user_id
         ]);
         $task = self::find()->Where([
             'not in',

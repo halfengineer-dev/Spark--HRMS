@@ -1,19 +1,23 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
+use app\models\UserStatus;
+use app\models\search\User as UserSearchModel;
 use app\models\search\UserStatus as UserStatusModel;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Team;
@@ -21,9 +25,6 @@ use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\models\UserStatus;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -44,7 +45,7 @@ class TeamController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
+                            'mass'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -55,13 +56,16 @@ class TeamController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone',
+                            'clone'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','3','8'
+                            '1',
+                            '2',
+                            '3',
+                            '8'
                         ]
-                        ],
+                    ],
                     [
                         'actions' => [
                             'index',
@@ -98,11 +102,11 @@ class TeamController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new TeamSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -111,11 +115,11 @@ class TeamController extends TController
             $searchModel->project_id = $project->id;
             $params['Team']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -150,15 +154,21 @@ class TeamController extends TController
 
     public function actionTodo()
     {
-        //TODO:Start here
-        $searchModel = new UserStatusModel();
-       $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $searchModel = new UserSearchModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        if (! User::isAdmin() || ! User::hasRole("GeneralManager")) {
+            $dataProvider->query->andWhere([
+                'type_id' => \Yii::$app->user->identity->type_id
+            ]);
+        }
         return $this->render('todo', [
             'searchModel' => $searchModel,
-           'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider
         ]);
     }
-    
 
     /**
      * Displays a single Team model.
@@ -310,38 +320,24 @@ class TeamController extends TController
             'model' => $model
         ]);
     }
+
     public function actionSend()
     {
-        $currentdate = date('Y-m-d');
-        $date = date('Y-m-d', strtotime($currentdate . ' -1 day'));
-        
-        $users_ids = [];
-        $users_ids = User::findActive();
-        
-        $model_ids = [];
-        $models = [];
-        foreach ($users_ids->each() as $user) {
-            
-            $query = UserStatus::find()->alias('t')->where([
-                't.created_by_id' => $user->id
-            ])->orderBy('date desc');         
-            $user_status = $query->one();    
-            if ($user_status)
-                $model_ids[] = $user_status->id;
+        $searchModel = new UserSearchModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        if (! User::isAdmin() || ! User::hasRole("GeneralManager")) {
+            $dataProvider->query->andWhere([
+                'type_id' => \Yii::$app->user->identity->type_id
+            ]);
         }
-        
-        $query1=UserStatus::find()->alias('t')->andWhere([
-            'in',
-            't.id',
-            $model_ids
-        ])->joinWith('createdBy as u')->orderBy('t.created_by_id ASC');
-        $models = $query1->all();
-  
-        $response = UserStatus::todo($models);
+        $model= $dataProvider->getModels();
+        $response = UserStatus::todo($model);
         Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Your todo message has been sent successfully.');
-      return  $this->redirect('todo');
+        return $this->redirect('todo');
     }
-    
 
     /**
      * Truncate an existing Team model.
@@ -404,7 +400,7 @@ class TeamController extends TController
                 break;
             case 'index':
                 {
-                    if ( isset($model->project_id)) {
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
@@ -487,11 +483,12 @@ class TeamController extends TController
                 }
         }
     }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Team::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

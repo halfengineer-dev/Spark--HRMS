@@ -569,7 +569,10 @@ class UserStatus extends \app\components\TActiveRecord
         $date = date('Y-m-d');
         $dept_name = Yii::$app->user->identity->department;
         $from = Yii::$app->user->identity->email;
-        $view = 'todo';
+        $message = \yii::$app->view->renderFile('@app/modules/pms/template/todo.php', [
+            'models' => $models
+        ]);
+        
         $subject = '[To Do List] [' . $dept_name . ' Team] :' . " [ " . $date . " ]";
 
         if ($dept_name == 'HR') {
@@ -584,21 +587,18 @@ class UserStatus extends \app\components\TActiveRecord
         }
 
         foreach ($to_mails as $to) {
-            $response = UserStatus::sendMail($to, $from, $subject, $view, $models);
+            $response = UserStatus::sendMail($to, $from, $subject, $message);
         }
         return $response;
     }
 
-    public static function sendMail($to, $from, $subject, $view, $data = null)
+    public static function sendMail($to, $from, $subject, $message)
     {
         EmailQueue::add([
             'from' => $from,
             'to' => $to,
             'subject' => $subject,
-            'view' => $view,
-            'viewArgs' => [
-                'model' => $data
-            ]
+            'html' => $message
         ], true);
     }
 

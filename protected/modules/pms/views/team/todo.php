@@ -35,29 +35,22 @@ use yii\helpers\Url;
             'class' => 'table table-bordered'
         ],
         'columns' => [
+            'full_name',
             [
-                'attribute' => 'created_by_id',
-                'header' => '<a>User</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->createdBy . $data->getPendingWork();
-                }
-            ],
-            [
-                'attribute' => 'department_id',
+                'attribute' => 'type_id',
                 'header' => '<a>Department</a>',
-                'filter' => User::getDepartmentOptions(),
+                'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->createdBy->department;
+                    return $data->getRelatedDataLink('type_id');
                 }
             ],
             [
-                'attribute' => 'task',
-                'header' => '<a>Task</a>',
+                'attribute' => 'tasks',
+                'header' => '<a>Tasks</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getTasks();
+                    return $data->getMyTasksFormatted();
                 }
             ]
         ]
