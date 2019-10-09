@@ -71,42 +71,42 @@ use yii\helpers\Inflector;
  */
 class Project extends \app\components\TActiveRecord
 {
-
+    
     public $files;
-
+    
     public $platform;
-
+    
     public $total;
-
+    
     const STATE_NSY = 0;
-
+    
     const STATE_PLAN = 1;
-
+    
     const STATE_DEV = 2;
-
+    
     const STATE_MAINTANCE = 3;
-
+    
     const STATE_HOLD = 4;
-
+    
     const STATE_CLOSED = 5;
-
+    
     const STATE_FAILED = 6;
-
+    
     const STATE_ARCHIVED = 7;
-
+    
     const IS_ARCHIVED = 1;
-
+    
     const IS_NOT_ARCHIVED = 0;
-
+    
     const IS_PUBLIC = 0;
-
+    
     const IS_PRIVATE = 1;
-
+    
     public function __toString()
     {
         return 'Project-' . $this->id . ':' . $this->title;
     }
-
+    
     public function addOwner()
     {
         $projectteam = new Team();
@@ -116,65 +116,65 @@ class Project extends \app\components\TActiveRecord
         $projectteam->project_id = $this->id;
         $projectteam->save();
     }
-
+    
     public function isAllowed($manager = false)
     {
         if (User::hasRole("Directors"))
             return true;
-        $query = Team::find()->where([
-            'user_id' => \Yii::$app->user->identity->id
-        ])->andWhere([
-            'project_id' => $this->id
-        ]);
-
-        $count = $query->count();
-        if ($count > 0)
-            return true;
-
-        if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
-            return false;
-
-        return parent::isAllowed();
+            $query = Team::find()->where([
+                'user_id' => \Yii::$app->user->identity->id
+            ])->andWhere([
+                'project_id' => $this->id
+            ]);
+            
+            $count = $query->count();
+            if ($count > 0)
+                return true;
+                
+                if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
+                    return false;
+                    
+                    return parent::isAllowed();
     }
-
+    
     public static function getClientOptions()
     {
         return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
     }
-
+    
     public static function getTypeOptions()
     {
         return ArrayHelper::Map(ProjectType::findActive()->all(), 'id', 'title');
     }
-
+    
     public function getTeamList()
     {
         return Team::find()->where([
             'project_id' => $this->id
         ])->all();
     }
-
+    
     public function getPlatformsSelected()
     {
         return ProjectPlatform::find()->where([
             'project_id' => $this->id
         ]);
     }
-
+    
     public static function getPlatformsOptions($id)
     {
         return ArrayHelper::Map(Platform::find()->joinWith('project as p')
             ->andWhere([
-            'p.project_id' => $id
-        ])
+                'p.project_id' => $id
+            ])
             ->all(), 'id', 'title');
     }
-
+    
     public static function getTrainerOptions()
     {
         return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
-
+    
     public static function getStateOptions()
     {
         return [
@@ -188,13 +188,13 @@ class Project extends \app\components\TActiveRecord
             self::STATE_ARCHIVED => "Archived"
         ];
     }
-
+    
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-
+    
     public function getStateBadge()
     {
         $list = [
@@ -211,7 +211,7 @@ class Project extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    
     public static function getActionOptions()
     {
         return [
@@ -225,12 +225,12 @@ class Project extends \app\components\TActiveRecord
             self::STATE_ARCHIVED => "Archived"
         ];
     }
-
+    
     public static function getCompanyOptions()
     {
         return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
     }
-
+    
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -258,7 +258,7 @@ class Project extends \app\components\TActiveRecord
         } else {}
         return parent::beforeValidate();
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -267,7 +267,7 @@ class Project extends \app\components\TActiveRecord
     {
         return '{{%pms_project}}';
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -412,7 +412,7 @@ class Project extends \app\components\TActiveRecord
             ]
         ];
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -444,14 +444,14 @@ class Project extends \app\components\TActiveRecord
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
-
+    
     public function getFeeds()
     {
         return $this->hasMany(Feed::className(), [
             'project_id' => 'id'
         ]);
     }
-
+    
     public static function getProjectFeeds($id = null)
     {
         $query = Feed::find()->where([
@@ -466,14 +466,14 @@ class Project extends \app\components\TActiveRecord
             ]
         ]);
     }
-
+    
     public function getManager()
     {
         return $this->hasOne(User::className(), [
             'id' => 'manager_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -484,14 +484,14 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     public function getTestRequests()
     {
         return $this->hasMany(Request::className(), [
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -502,7 +502,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -513,7 +513,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -524,7 +524,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -535,7 +535,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -546,7 +546,7 @@ class Project extends \app\components\TActiveRecord
             'id' => 'client_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -557,7 +557,7 @@ class Project extends \app\components\TActiveRecord
             'id' => 'company_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -568,7 +568,7 @@ class Project extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -579,7 +579,7 @@ class Project extends \app\components\TActiveRecord
             'id' => 'type_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -590,7 +590,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -601,7 +601,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -612,7 +612,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -623,7 +623,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -634,20 +634,20 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     public function getTasksCount()
     {
         return $this->hasMany(Task::className(), [
             'project_id' => 'id'
         ])
-            ->andWhere([
+        ->andWhere([
             '!=',
             'type_id',
             Task::TYPE_ISSUE
         ])
-            ->count();
+        ->count();
     }
-
+    
     public function getIssues()
     {
         return $this->hasMany(Task::className(), [
@@ -656,7 +656,7 @@ class Project extends \app\components\TActiveRecord
             'type_id' => Task::TYPE_ISSUE
         ]);
     }
-
+    
     public function getUnderReview()
     {
         return $this->hasMany(Task::className(), [
@@ -665,7 +665,7 @@ class Project extends \app\components\TActiveRecord
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
     }
-
+    
     public function getTeamUsers()
     {
         $data = [];
@@ -681,7 +681,7 @@ class Project extends \app\components\TActiveRecord
         }
         return $data;
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -692,14 +692,14 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     public function getEvents()
     {
         return $this->hasMany(Event::className(), [
             'project_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -710,25 +710,25 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-
+    
     public function getFavorite()
     {
         return $this->hasMany(Item::className(), [
             'project_id' => 'id'
         ]);
     }
-
+    
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        
         $relations['Files'] = [
             'files',
             'File',
             'id',
             'project_id'
         ];
-
+        
         $relations['Agreements'] = [
             'agreements',
             'Agreement',
@@ -802,7 +802,7 @@ class Project extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -821,7 +821,7 @@ class Project extends \app\components\TActiveRecord
             'User',
             'id'
         ];
-
+        
         $relations['manager_id'] = [
             'manager',
             'User',
@@ -834,7 +834,7 @@ class Project extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -876,7 +876,7 @@ class Project extends \app\components\TActiveRecord
         ]);
         return true;
     }
-
+    
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -903,7 +903,7 @@ class Project extends \app\components\TActiveRecord
         if ($with_relations) {
             // agreements
             $list = $this->agreements;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -915,7 +915,7 @@ class Project extends \app\components\TActiveRecord
             }
             // clientFeedbacks
             $list = $this->clientFeedbacks;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -927,7 +927,7 @@ class Project extends \app\components\TActiveRecord
             }
             // clientStatuses
             $list = $this->clientStatuses;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -939,7 +939,7 @@ class Project extends \app\components\TActiveRecord
             }
             // invoices
             $list = $this->invoices;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -951,7 +951,7 @@ class Project extends \app\components\TActiveRecord
             }
             // milestones
             $list = $this->milestones;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -963,7 +963,7 @@ class Project extends \app\components\TActiveRecord
             }
             // client
             $list = $this->client;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -975,7 +975,7 @@ class Project extends \app\components\TActiveRecord
             }
             // company
             $list = $this->company;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -987,7 +987,7 @@ class Project extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -999,7 +999,7 @@ class Project extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1011,7 +1011,7 @@ class Project extends \app\components\TActiveRecord
             }
             // projectPlatforms
             $list = $this->projectPlatforms;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1023,7 +1023,7 @@ class Project extends \app\components\TActiveRecord
             }
             // projectStatuses
             $list = $this->projectStatuses;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1035,7 +1035,7 @@ class Project extends \app\components\TActiveRecord
             }
             // releaseSheetItems
             $list = $this->releaseSheetItems;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1047,7 +1047,7 @@ class Project extends \app\components\TActiveRecord
             }
             // skillProjects
             $list = $this->skillProjects;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1059,7 +1059,7 @@ class Project extends \app\components\TActiveRecord
             }
             // tasks
             $list = $this->tasks;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1071,7 +1071,7 @@ class Project extends \app\components\TActiveRecord
             }
             // teams
             $list = $this->teams;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1084,31 +1084,31 @@ class Project extends \app\components\TActiveRecord
         }
         return $json;
     }
-
+    
     public function getControllerID()
     {
         return '/pms/' . parent::getControllerID();
     }
-
+    
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NSY:
                     if (! $this->isAllowed())
                         return false;
-
-                    break;
+                        
+                        break;
                 case self::STATE_MAINTANCE:
                     $this->actual_end_date = date('Y-m-d H:i:s');
                     if (! $this->isAllowed())
                         return false;
-                    break;
+                        break;
                 case self::STATE_FAILED:
                 case self::STATE_CLOSED:
                     $this->actual_end_date = date('Y-m-d H:i:s');
@@ -1117,22 +1117,22 @@ class Project extends \app\components\TActiveRecord
                             'pms/project/conclusion',
                             'id' => $this->id
                         ])->send();
-                    break;
+                        break;
                 case self::STATE_DEV:
                 case self::STATE_PLAN:
                     $this->actual_start_date = date('Y-m-d H:i:s');
                     break;
             }
         }
-
+        
         return true;
     }
-
+    
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         // $old_manager_id = isset($this->oldAttributes['manager_id']) ? $this->oldAttributes['manager_id'] : $this->manager_id;
-
+        
         if ($insert || $old_state != $this->state_id) {
             $subject = $this->getSubject();
             $content = $this->getContent($old_state);
@@ -1140,18 +1140,18 @@ class Project extends \app\components\TActiveRecord
                 case self::STATE_CLOSED:
                     $this->taskClose();
                     break;
-
+                    
                 case self::STATE_MAINTANCE:
                     break;
-
+                    
                 case self::STATE_HOLD:
                     $this->getProgressTasks();
                     break;
-
+                    
                 case self::STATE_FAILED:
                     $this->taskClose();
                     break;
-
+                    
                 case self::STATE_PLAN:
                 case self::STATE_DEV:
                 default:
@@ -1160,22 +1160,22 @@ class Project extends \app\components\TActiveRecord
             $this->sendMailToTeam($subject, $content);
             $this->updateFeeds($subject);
         }
-
+        
         return parent::afterSave($insert, $changedAttributes);
     }
-
+    
     public function getSubject()
     {
         $subject = '[' . $this . ']' . $this->title . ' moved to state:' . $this->getState();
         return $subject;
     }
-
+    
     public function getContent($old_state)
     {
         $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         return $msg;
     }
-
+    
     public function taskClose()
     {
         $models = Task::find()->where([
@@ -1190,7 +1190,7 @@ class Project extends \app\components\TActiveRecord
             ]);
         }
     }
-
+    
     public function getProgressTasks()
     {
         $models = Task::find()->where([
@@ -1205,7 +1205,7 @@ class Project extends \app\components\TActiveRecord
             ]);
         }
     }
-
+    
     public function getOpenTasksCount()
     {
         $models = Task::find()->where([
@@ -1213,76 +1213,80 @@ class Project extends \app\components\TActiveRecord
         ])->andWhere([
             'state_id' => Task::STATE_INPROGRESS
         ]);
-
+        
         return $models->count();
     }
-
+    
     public function getProgress()
     {
         $total = Milestone::find()->where([
             'project_id' => $this->id
         ])->count();
-
+        
         $completed = Milestone::find()->where([
             'project_id' => $this->id
         ])
-            ->andWhere([
+        ->andWhere([
             'state_id' => Milestone::STATE_COMPLETED
         ])
-            ->count();
+        ->count();
         $progress = 0;
         if (! empty($total)) {
             $progress = ($completed / $total) * 100;
         }
         $this->progress_id = $progress;
     }
-
+    
     public function getPerformance()
     {
         $per = 0;
         $paid_amount = $this->getPaidInvoices();
-
+        
         $total_hr = $this->getTotalTime();
-
+        
         if ($total_hr == 0) {
             $total_hr = 1;
         }
         $per = ($paid_amount / $total_hr) * 10;
-
+        
         return round($per);
     }
-
+    
     public function getReleaseCount()
     {
         $query = self::find()->alias('t')
-            ->where([
+        ->where([
             't.id' => $this->id
         ])
-            ->andwhere([
+        ->andwhere([
             't.state_id' => self::STATE_HOLD
         ]);
         $query->joinWith('releaseSheetItems as rsi');
         $query->join('LEFT JOIN', 'tbl_pms_release_sheet as rs', 'rs.id = rsi.release_sheet_id');
-
+        
         return $query->count();
     }
-
+    
     public function getAllMilestone()
     {
-        $model = Milestone::find()->where([
+        $query = Milestone::find()->where([
             'project_id' => $this->id
-        ])->where([
+        ])->andWhere([
             'not in',
             'state_id',
             [
                 Milestone::STATE_INCOMPLETE
             ]
         ]);
-        if (! empty($model))
-            return $model->sum('amount');
-        return 0;
+        $total = $query->sum('amount');
+        $milestone = $query->one();
+        if (! empty($milestone) && $total > 0) {
+            $total = $total / $milestone->currency->getCurrencyLog();
+        }
+        
+        return round($total);
     }
-
+    
     public function getMilestonesAmount($state = Milestone::STATE_COMPLETED)
     {
         return Milestone::find()->where([
@@ -1290,13 +1294,13 @@ class Project extends \app\components\TActiveRecord
             'state_id' => $state
         ])->sum('amount');
     }
-
+    
     public function getPendingMilestones()
     {
         return Milestone::find()->where([
             'project_id' => $this->id
         ])
-            ->andWhere([
+        ->andWhere([
             'in',
             'state_id',
             [
@@ -1304,24 +1308,24 @@ class Project extends \app\components\TActiveRecord
                 Milestone::STATE_ONGOING
             ]
         ])
-            ->sum('amount');
+        ->sum('amount');
     }
-
+    
     public function getPaidInvoices()
     {
         $query = Invoice::find()->where([
             'project_id' => $this->id,
             'state_id' => Invoice::STATE_PAID
         ]);
-
+        
         $total = $query->sum('amount');
         $invoice = $query->one();
         if (! empty($invoice) && $total > 0) {
-            $total = $total / $invoice->currency->ex_rate;
+            $total = $total / $invoice->currency->getCurrencyLog();
         }
-        return $total;
+        return round($total);
     }
-
+    
     public function getInvoicesTotalExpected()
     {
         $total = 0;
@@ -1331,7 +1335,7 @@ class Project extends \app\components\TActiveRecord
         $query->andWhere([
             'state_id' => Invoice::STATE_SUBMITTED
         ]);
-
+        
         $total = $query->sum('amount');
         $invoice = $query->one();
         if (! empty($invoice) && $total > 0) {
@@ -1339,14 +1343,14 @@ class Project extends \app\components\TActiveRecord
         }
         return $total;
     }
-
+    
     public function getPendingInvoices()
     {
         $query = Invoice::find()->where([
             'project_id' => $this->id
         ])->andWhere([
             'in',
-
+            
             'state_id',
             [
                 Invoice::STATE_SUBMITTED
@@ -1359,32 +1363,32 @@ class Project extends \app\components\TActiveRecord
         }
         return $total;
     }
-
+    
     public function getPendingTasks()
     {
         return Task::find()->where([
             'project_id' => $this->id
         ])
-            ->andWhere([
+        ->andWhere([
             '<=',
             'state_id',
             Task::STATE_UNDERREVIEW
         ])
-            ->count();
+        ->count();
     }
-
+    
     public static function monthlyReport($state = null, $dateAttribute = 'created_on', $company_id = null)
     {
         $date = new \DateTime(date('Y-m'));
-
+        
         $date->modify('-1 year');
-
+        
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $month = $date->format('Y-m');
-
+            
             $query->where([
                 'like',
                 $dateAttribute,
@@ -1409,19 +1413,19 @@ class Project extends \app\components\TActiveRecord
         }
         return $count;
     }
-
+    
     public static function monthlyInprogress($company_id = null)
     {
         $date = new \DateTime(date('Y-m'));
-
+        
         $date->modify('-1 year');
-
+        
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $month = $date->format('Y-m');
-
+            
             $query->where([
                 'like',
                 'actual_start_date',
@@ -1440,17 +1444,17 @@ class Project extends \app\components\TActiveRecord
                     self::STATE_PLAN
                 ]
             ]);
-
+            
             $count[$month] = (int) $query->count();
         }
-
+        
         return $count;
     }
-
+    
     public static function projectData($company_id = null, $new = false, $late = false, $onTime = false, $fail = false)
     {
         $query = self::find()->alias('t');
-
+        
         $date = date('Y-m-d');
         if ($new) {
             $query->where([
@@ -1462,7 +1466,7 @@ class Project extends \app\components\TActiveRecord
                 't.state_id',
                 self::STATE_MAINTANCE
             ]);
-
+            
             $query->andWhere([
                 '<',
                 't.planned_end_date',
@@ -1484,13 +1488,13 @@ class Project extends \app\components\TActiveRecord
                 't.state_id' => self::STATE_FAILED
             ]);
         }
-
+        
         if ($company_id != null) {
             $query->andWhere([
                 "t.company_id" => $company_id
             ]);
         }
-
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -1501,35 +1505,35 @@ class Project extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-
+    
     public static function favoriteProject()
     {
         $model = new Project();
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        
         $subQuery = Item::find()->select('project_id')->where([
             'created_by_id' => \Yii::$app->user->id,
             'state_id' => Item::STATE_ACTIVE,
             'model_type' => get_class($model)
         ]);
-
+        
         $dataProvider->query->andWhere([
             'in',
             't.id',
             $subQuery
         ]);
-
+        
         return $dataProvider;
     }
-
+    
     public static function getManagerOptions()
     {
         return ArrayHelper::Map(User::findActive()->andWhere([
             'role_id' => UserRole::findByRank('1000')->id
         ])->all(), 'id', 'full_name');
     }
-
+    
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
     {
         $teams = Team::find()->where([
@@ -1539,31 +1543,31 @@ class Project extends \app\components\TActiveRecord
             $team->sendMail($sub, $content, $model, $view);
         }
     }
-
+    
     protected function processFeed($insert, $changedAttributes)
     {
         if ($insert)
             $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
-        else {
-            $msg = 'Modified ' . $this->label();
-            foreach ($changedAttributes as $key => $change) {
-                if (! empty($change)) {
-                    if ($key == 'state_id') {
-                        $change = $this->getState();
+            else {
+                $msg = 'Modified ' . $this->label();
+                foreach ($changedAttributes as $key => $change) {
+                    if (! empty($change)) {
+                        if ($key == 'state_id') {
+                            $change = $this->getState();
+                        }
+                        if ($key == 'type_id') {
+                            $change = $this->type;
+                        }
+                        $msg .= " " . Inflector::camel2words($key) . " : $change ,";
                     }
-                    if ($key == 'type_id') {
-                        $change = $this->type;
-                    }
-                    $msg .= " " . Inflector::camel2words($key) . " : $change ,";
                 }
             }
-        }
-
-        if ($this->hasAttribute('id')) {
-            $this->updateFeeds($msg);
-        }
+            
+            if ($this->hasAttribute('id')) {
+                $this->updateFeeds($msg);
+            }
     }
-
+    
     public static function findActive($state_id = 1)
     {
         return Yii::createObject(ActiveQuery::class, [
@@ -1580,7 +1584,7 @@ class Project extends \app\components\TActiveRecord
             ]
         ]);
     }
-
+    
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -1591,23 +1595,23 @@ class Project extends \app\components\TActiveRecord
         $managers = array_keys(self::getManagerOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            
             $model->title = $faker->text(10);
             $model->description = $faker->text;
-
+            
             $model->client_id = $clients[rand(0, count($clients) - 1)];
-
+            
             $model->type_id = $types[rand(0, count($types) - 1)];
-
+            
             $model->is_public = 1;
             $model->is_archived = 1;
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->conclusion = $faker->text;
-
+            
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->company_id = $companies[rand(0, count($companies) - 1)];
-
+            
             $model->progress_id = 1;
             $model->avg_rate = $faker->text(10);
             $model->total_time = $faker->timezone;
@@ -1615,77 +1619,77 @@ class Project extends \app\components\TActiveRecord
             $model->old_project_id = 1;
             $model->manager_id = $managers[rand(0, count($managers) - 1)];
             $model->created_by_id = User::getCurrentUser();
-
+            
             $model->save();
         }
     }
-
+    
     public static function addData($count = 1)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-        foreach ($data as $item) {
-            $model = new self();
-
-            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-
-            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
-
-            $model->client_id = isset($item['client_id']) ? $item['client_id'] : 1;
-
-            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
-
-            $model->is_public = isset($item['is_public']) ? $item['is_public'] : 1;
-
-            $model->is_archived = isset($item['is_archived']) ? $item['is_archived'] : 1;
-
-            $model->planned_start_date = isset($item['planned_start_date']) ? $item['planned_start_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-
-            $model->planned_end_date = isset($item['planned_end_date']) ? $item['planned_end_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-
-            $model->conclusion = isset($item['conclusion']) ? $item['conclusion'] : $faker->text;
-            $model->state_id = self::STATE_ACTIVE;
-
-            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
-
-            $model->progress_id = isset($item['progress_id']) ? $item['progress_id'] : 1;
-
-            $model->avg_rate = isset($item['avg_rate']) ? $item['avg_rate'] : $faker->text(10);
-
-            $model->total_time = isset($item['total_time']) ? $item['total_time'] : $faker->timezone;
-
-            $model->lead_id = isset($item['lead_id']) ? $item['lead_id'] : 1;
-
-            $model->old_project_id = isset($item['old_project_id']) ? $item['old_project_id'] : 1;
-
-            $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
-            $model->save();
-        }
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+                
+                $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+                
+                $model->client_id = isset($item['client_id']) ? $item['client_id'] : 1;
+                
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
+                
+                $model->is_public = isset($item['is_public']) ? $item['is_public'] : 1;
+                
+                $model->is_archived = isset($item['is_archived']) ? $item['is_archived'] : 1;
+                
+                $model->planned_start_date = isset($item['planned_start_date']) ? $item['planned_start_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+                
+                $model->planned_end_date = isset($item['planned_end_date']) ? $item['planned_end_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+                
+                $model->conclusion = isset($item['conclusion']) ? $item['conclusion'] : $faker->text;
+                $model->state_id = self::STATE_ACTIVE;
+                
+                $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+                
+                $model->progress_id = isset($item['progress_id']) ? $item['progress_id'] : 1;
+                
+                $model->avg_rate = isset($item['avg_rate']) ? $item['avg_rate'] : $faker->text(10);
+                
+                $model->total_time = isset($item['total_time']) ? $item['total_time'] : $faker->timezone;
+                
+                $model->lead_id = isset($item['lead_id']) ? $item['lead_id'] : 1;
+                
+                $model->old_project_id = isset($item['old_project_id']) ? $item['old_project_id'] : 1;
+                
+                $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
+                $model->save();
+            }
     }
-
+    
     public function handleReply(Email $email)
     {
         $email = Email::cleanEmailAddress($email->from);
-
+        
         $client = Client::findByEmail($email);
-
+        
         if ($client != null) {
-
+            
             $feedback = new ClientFeedback();
             $feedback->project_id = $this->id;
-
+            
             $feedback->created_by_id = User::getCurrentUser();
             $feedback->content = $email->subject;
-
+            
             if ($feedback->save()) {
-
+                
                 File::add($feedback, $email->getFiles()->all());
             }
             $feedback->save();
         }
     }
-
+    
     public function getTotalTime()
     {
         $projectStatus = ProjectStatus::find()->select('SUM(work_time) as totalTime')->where([
@@ -1699,14 +1703,14 @@ class Project extends \app\components\TActiveRecord
             return 0;
         }
     }
-
+    
     public function getLastReleases($data = false)
     {
         $query = ReleaseSheetItem::find();
         $query->andWhere([
             'project_id' => $this->id
         ]);
-
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -1715,14 +1719,14 @@ class Project extends \app\components\TActiveRecord
                 ]
             ]
         ]);
-
+        
         if ($data) {
             return $dataProvider;
         } else {
             return $dataProvider->getCount();
         }
     }
-
+    
     public function removeTeam($user_id, $role_id = 0)
     {
         $team = Team::find()->where([
@@ -1732,7 +1736,7 @@ class Project extends \app\components\TActiveRecord
         if ($team == null) {
             return true;
         }
-
+        
         if ($team->delete()) {
             $user = User::findIdentity($user_id);
             if ($user) {
@@ -1744,44 +1748,44 @@ class Project extends \app\components\TActiveRecord
         }
         return false;
     }
-
+    
     public function sendMail($to, $sub)
     {
         $message = \yii::$app->view->renderFile('@app/modules/pms/template/projectRemoveTeam.php', [
             'model' => $this
         ]);
-
+        
         EmailQueue::add([
             'to' => $to,
             'subject' => $sub,
             'html' => $message
         ], true);
     }
-
+    
     public function getSkills()
     {
         $list = [];
-
+        
         foreach ($this->skillProjects as $skill) {
-
+            
             $list[$skill->id] = $skill->skill->title;
         }
         return implode(',', $list);
     }
-
+    
     public function deleteZeroHoursMembers()
     {
         $count = 0;
-
+        
         $team_members = Team::getTeamUsers($this->id)->getModels();
-
+        
         if (! empty($team_members)) {
             foreach ($team_members as $team_member) {
-
+                
                 $work_time = $team_member->getWorkTime();
                 $zero_time = 0;
                 $user = User::findIdentity($team_member->user_id);
-
+                
                 if (($work_time == $zero_time || $work_time == null)) {
                     $count += 1;
                     $error = '';
@@ -1793,7 +1797,7 @@ class Project extends \app\components\TActiveRecord
                     }
                 }
             }
-
+            
             if ($count > 0) {
                 Yii::$app->session->setFlash('success', 'Team Members with zero working hours are successfully removed from the project team!');
             } else {
@@ -1801,7 +1805,7 @@ class Project extends \app\components\TActiveRecord
             }
         }
     }
-
+    
     public function getMilestonesTotal()
     {
         $total = 0;
@@ -1814,15 +1818,15 @@ class Project extends \app\components\TActiveRecord
                 $total += $data->sum;
             }
         }
-
+        
         return $total;
     }
-
+    
     public static function getMy()
     {
         $projects = self::find()->alias('t')
-            ->joinWith('teams as u')
-            ->andWhere([
+        ->joinWith('teams as u')
+        ->andWhere([
             'u.user_id' => \Yii::$app->user->id
         ]);
         $projects = self::find()->alias('t')->where([
@@ -1840,7 +1844,7 @@ class Project extends \app\components\TActiveRecord
                 Team::myProjects()
             ]);
         }
-
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $projects,
             'sort' => [
@@ -1851,7 +1855,7 @@ class Project extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-
+    
     public static function getWeeklyProjects($start_date, $end_date, $state_id = null)
     {
         $project = self::find();
@@ -1887,11 +1891,11 @@ class Project extends \app\components\TActiveRecord
         }
         return isset($project) ? (int) $project->count() : 0;
     }
-
+    
     public static function getProjectSummary($date, $state_id = null, $company_id = null)
     {
         $project = self::find();
-
+        
         if ($state_id != null) {
             $project->where([
                 'like',
@@ -1914,7 +1918,7 @@ class Project extends \app\components\TActiveRecord
         }
         return isset($project) ? (int) $project->count() : 0;
     }
-
+    
     public static function getLast12Months()
     {
         $date = new \DateTime(date('Y-m'));
@@ -1926,7 +1930,7 @@ class Project extends \app\components\TActiveRecord
         }
         return $months;
     }
-
+    
     public function getProgressContext()
     {
         $per = $this->progress_id;
@@ -1939,7 +1943,7 @@ class Project extends \app\components\TActiveRecord
         }
         return $context;
     }
-
+    
     public function getContext()
     {
         $per = $this->getPerformance();
