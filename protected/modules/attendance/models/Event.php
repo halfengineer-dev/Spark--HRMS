@@ -399,4 +399,8 @@ class Event extends \app\components\TActiveRecord
             }
         }
     }
+    protected function processFeed($insert, $changedAttributes)
+    {
+        //Skipp for now
+    }
 }
