@@ -63,17 +63,14 @@ class UserStatusController extends TController
                         'ranks' => [
                             '>=100'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
+                    ]
+                ]
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::class,
+                'actions' => [
+                    'delete' => [
+                        'post'
                     ]
                 ]
             ]

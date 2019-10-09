@@ -47,17 +47,14 @@ class DepartmentController extends TController
                         'ranks' => [
                             '>10000'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
+                    ]
+                ]
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::class,
+                'actions' => [
+                    'delete' => [
+                        'post'
                     ]
                 ]
             ]

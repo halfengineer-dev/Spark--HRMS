@@ -51,10 +51,8 @@ class FeedController extends TController
                     [
                         'actions' => [
                             'index',
-                            'view',
                             'update',
                             'delete',
-                            'ajax',
                             'mass',
                             'clear'
                         ],

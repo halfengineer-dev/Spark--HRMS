@@ -3,6 +3,16 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\helpdesk\models;
+
+use app\models\Department;
+use app\models\EmailQueue;
+use app\models\User;
+use app\modules\helpdesk\models\search\Ticket as TicketSearch;
+use app\modules\notification\models\Notification;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -27,24 +37,12 @@
  * @property Type $helpdesk
  * @property TicketType $type
  */
-namespace app\modules\helpdesk\models;
-
-use app\models\Department;
-use app\models\EmailQueue;
-use app\models\User;
-use app\modules\helpdesk\models\search\Ticket as TicketSearch;
-use app\modules\notification\models\Notification;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-
-
 class Ticket extends \app\components\TActiveRecord
 {
 
     public function __toString()
     {
-        return (string) 'Ticket-' . $this->id . ':' .  $this->title;
+        return (string) 'Ticket-' . $this->id . ':' . $this->title;
     }
 
     public static function getHelpdeskOptions()
@@ -135,9 +133,12 @@ class Ticket extends \app\components\TActiveRecord
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
-    public static function getAssignToOptions()
+    public function getAssignToOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        $assignTo= User::findActive()->andWhere([
+            'type_id' => $this->helpdesk_id
+        ])->all();
+        return ArrayHelper::Map($assignTo,'id', 'full_name');
     }
 
     public function beforeValidate()
@@ -158,19 +159,16 @@ class Ticket extends \app\components\TActiveRecord
             if (empty($this->assign_to_id)) {
                 $this->assign_to_id = $this->getManagerId();
             }
-           
         } else {}
-            return parent::beforeValidate();
-        }
-    
+        return parent::beforeValidate();
+    }
 
     public function getManagerId()
     {
         $department = Department::find()->where([
             'id' => $this->helpdesk_id
         ])->one();
-        if ( $department != null )
-        {
+        if ($department != null) {
             return $department->manager_id;
         }
         return self::getCurrentUser();
@@ -392,11 +390,23 @@ class Ticket extends \app\components\TActiveRecord
         ]);
     }
 
-    public function isAllowed()
+    public function isAllowed($manager = false)
     {
-        return true;
+        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        if (Yii::$app->user->identity->hasRole('GeneralManager')) {
+            return true;
+        }
+
+        if ($this->helpdesk->manager_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        return parent::isAllowed();
     }
-    
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -446,18 +456,17 @@ class Ticket extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-     
         if (! parent::beforeSave($insert)) {
             return false;
         }
-       
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_FIXED:
                     if (\Yii::$app->user->id == $this->created_by_id)
                         return true;
-                        break;
+                    break;
                 case self::STATE_NEW:
                     return true;
                     break;
@@ -469,14 +478,13 @@ class Ticket extends \app\components\TActiveRecord
                     break;
                 case self::STATE_UNDERREVIEW:
                     $this->stopTimer();
-                    if (!$this->conclusion)
-                    {
+                    if (! $this->conclusion) {
                         Yii::$app->response->redirect([
                             'helpdesk/ticket/conclusion',
                             'id' => $this->id
                         ])->send();
                     }
-                    
+
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_HOLD:
@@ -490,7 +498,6 @@ class Ticket extends \app\components\TActiveRecord
         }
         // TODO : start here
         return true;
-        
     }
 
     public function getSubject()
@@ -544,7 +551,7 @@ class Ticket extends \app\components\TActiveRecord
         $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
-        
+
         Notification::create([
             'to_user_id' => $this->assignTo->id,
             'created_by_id' => \Yii::$app->user->id,
@@ -719,7 +726,7 @@ class Ticket extends \app\components\TActiveRecord
     {
         return gmdate("H:i:s", $this->actual_time);
     }
-    
+
     public function stopTimer()
     {
         $timers = $this->timers;
@@ -729,18 +736,17 @@ class Ticket extends \app\components\TActiveRecord
             }
         }
     }
-    
+
     public static function getTicket()
     {
-        
         $searchModel = new TicketSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-   
+
         $dataProvider->query->where([
             'state_id' => Ticket::STATE_FIXED,
             'assign_to_id' => \Yii::$app->user->id
         ]);
-       
+
         return $dataProvider;
     }
 
@@ -755,21 +761,22 @@ class Ticket extends \app\components\TActiveRecord
                 Ticket::STATE_INPROGRESS
             ]
         ]);
-        if(!User::isAdmin() && !User::hasRole('Manager')){
+        if (! User::isAdmin() && ! User::hasRole('Manager')) {
             $query->andWhere([
-                'created_by_id'=>\Yii::$app->user->id,
+                'created_by_id' => \Yii::$app->user->id
             ]);
         }
-        
+
         return $query;
     }
+
     public function getTimers()
     {
         return $this->hasMany(Timer::className(), [
             'helpdesk_id' => 'id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -785,37 +792,41 @@ class Ticket extends \app\components\TActiveRecord
     public static function reassign($assign_user_id, $id)
     {
         $tickets = Ticket::find()->where([
-            'assign_to_id' =>  $id
+            'assign_to_id' => $id
         ])->andWhere([
             'not in',
             'state_id',
             Ticket::STATE_FIXED
         ]);
-    
+
         foreach ($tickets->each() as $ticket) {
             $ticket->assign_to_id = $assign_user_id;
             $ticket->save();
-        
-       }
+        }
     }
+
     public static function getMy()
     {
         $query = self::find();
-        if ((!User::isAdmin() || \Yii::$app->user->identity->department->title= "HR"))
-            $query->andWhere(['assign_to_id' => Yii::$app->user->id]);
-            else
-                $query->andWhere(['created_by_id'=> Yii::$app->user->id]);
-                $dataProvider = new ActiveDataProvider( [
-                    'query' => $query,
-                ] );
-                return $dataProvider;
+        if ((! User::isAdmin() || \Yii::$app->user->identity->department->title = "HR"))
+            $query->andWhere([
+                'assign_to_id' => Yii::$app->user->id
+            ]);
+        else
+            $query->andWhere([
+                'created_by_id' => Yii::$app->user->id
+            ]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query
+        ]);
+        return $dataProvider;
     }
-    
+
     public function getEstimatedTime()
     {
         return gmdate("H:i:s", $this->estimated_time);
     }
-    
+
     public function validateTime($attribute, $params)
     {
         $valid = true;
@@ -825,7 +836,7 @@ class Ticket extends \app\components\TActiveRecord
         if (strstr($this->estimated_time, ':')) {
             $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
         }
-        
+
         if ($time2 < $time1) {
             $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
             $valid = false;
