@@ -551,18 +551,7 @@ class UserStatus extends \app\components\TActiveRecord
         return $html;
     }
 
-    public function getPendingWork()
-    {
-        $model = Record::find()->where([
-            'user_id' => $this->created_by_id,
-            'DATE(`day`)' => date('Y-m-d')
-        ])->one();
-        if ($model != null) {
-            $label_class = $model->getStateBadge();
-            return "&nbsp;" . $label_class . "</span>";
-        }
-        return null;
-    }
+  
 
     public static function todo($models)
     {
@@ -575,7 +564,8 @@ class UserStatus extends \app\components\TActiveRecord
         
         $subject = '[To Do List] [' . $dept_name . ' Team] :' . " [ " . $date . " ]";
 
-        if ($dept_name == 'HR') {
+        
+        if ($dept_name == 'HR' || $dept_name == 'IT') {
             $to_mails = [
                 Yii::$app->user->identity->email
             ];
@@ -585,7 +575,6 @@ class UserStatus extends \app\components\TActiveRecord
                 'pc@toxsltech.com'
             ];
         }
-
         foreach ($to_mails as $to) {
             $response = UserStatus::sendMail($to, $from, $subject, $message);
         }

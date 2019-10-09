@@ -439,4 +439,11 @@ class ReleaseSheet extends \app\components\TActiveRecord
             'html' => $message
         ], true);
     }
+
+    public function isAllowed()
+    {
+        if (User::isUser()) {
+            return true;
+        }
+    }
 }
