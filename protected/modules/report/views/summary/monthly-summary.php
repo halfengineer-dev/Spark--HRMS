@@ -22,8 +22,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 		<div class=" panel ">
 			<header class="panel-heading head-border"> <?php echo Yii::t('app','Summary Report');?> </header>
 			<div class="task-index panel-body">
-				<div class="row">
-					<ul class="nav nav-tabs">
+				<ul class="nav nav-tabs">
 						<li><a href="<?php echo Url::toRoute(['index'])?>">Daily Summary</a></li>
 						<li><a class="" href="<?php echo Url::toRoute(['weekly'])?>">Weekly
 								Summary</a></li>
@@ -32,7 +31,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 						<li><a class="" href="<?php echo Url::toRoute(['yearly'])?>">Yearly
 								Summary</a></li>
 					</ul>
-				</div>
+				
 				<div class="row mb-20 mt-20">
             		<?php
             $form = TActiveForm::begin([

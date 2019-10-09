@@ -68,15 +68,20 @@ echo \app\components\TDetailView::widget([
     ])?>
 
 </div>
-	<?php
+	
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+		</div>
+	</div>
+	<div class="panel">
+		<div class="panel-body">
+			<?php
 
+            echo UserAction::widget([
+                'model' => $model,
+                'attribute' => 'state_id',
+                'states' => $model->getStateOptions()
+            ]);
+            ?>
 		</div>
 	</div>
 	<div class=" panel ">

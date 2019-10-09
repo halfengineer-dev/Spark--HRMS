@@ -160,9 +160,20 @@ class TeamController extends TController
         $dataProvider->query->andWhere([
             'state_id' => User::STATE_ACTIVE
         ]);
-        if (! User::isAdmin() || ! User::hasRole("GeneralManager")) {
+        
+        if (\Yii::$app->user->identity->hasRank(10000) && \Yii::$app->user->identity->type_id != '5') {
+            $dataProvider->query->andWhere([
+                'not in',
+                'type_id',
+                ['5','6']
+            ]);
+        } elseif (\Yii::$app->user->identity->hasRank(1000)) {
             $dataProvider->query->andWhere([
                 'type_id' => \Yii::$app->user->identity->type_id
+            ]);
+        } else {
+            $dataProvider->query->andWhere([
+                'id' => \Yii::$app->user->id
             ]);
         }
         return $this->render('todo', [

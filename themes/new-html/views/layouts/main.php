@@ -69,13 +69,8 @@ $this->beginBody()?>
 		<div class="sidebar-left">
 			<!--responsive view logo start-->
 			<div class="logo theme-logo-bg visible-xs-* visible-sm-*">
-				<a href="<?= Url::home();?>"> <img
-					src="<?= $this->theme->getUrl('img/logo.png');?>" width="130px"
-					alt="<?= Yii::$app->name ?>">
-				</a>
-
-
-			</div>
+				<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span></a>
+		</div>
 			<!--responsive view logo end-->
 
 			<div class="sidebar-left-info">
@@ -121,14 +116,14 @@ $this->beginBody()?>
 				<div class='pull-left'>
 					<div class="search-form">
 							 <?php
-        $form = TActiveForm::begin([
-            'layout' => 'inline',
-            'id' => 'search-form',
+					        $form = TActiveForm::begin([
+					            'layout' => 'inline',
+					            'id' => 'search-form',
 
-            'action' => Url::toRoute('/site/search'),
-            'method' => 'get'
-        ]);
-        ?>
+					            'action' => Url::toRoute('/site/search'),
+					            'method' => 'get'
+					        ]);
+					        ?>
 
 								<?php echo Html::input('text','q', Yii::$app->request->getQueryParam('q',''))?>
 

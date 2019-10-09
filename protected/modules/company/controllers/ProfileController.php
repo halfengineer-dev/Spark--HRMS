@@ -52,8 +52,9 @@ class ProfileController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1'
+                        'groups' => [
+                            'HR',
+                            'Directors'
                         ]
                     ]
                 ]

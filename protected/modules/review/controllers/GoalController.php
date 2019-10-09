@@ -674,7 +674,7 @@ class GoalController extends TController
                         // 'visible' => User::isManager(),,
                     ];
                     $this->menu[] = [
-                        'label' => '<span class="glyphicon glyphicon-plus">Add Goal</span>',
+                        'label' => '<span><i class="fa fa-plus"></i> Add Goal</span>',
                         'title' => Yii::t('app', 'Add Goal'),
                         'url' => [
                             'add'

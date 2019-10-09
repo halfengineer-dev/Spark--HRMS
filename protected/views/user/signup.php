@@ -16,7 +16,31 @@ use yii\helpers\Html;
 
       <div class="login-box">
         <div class="row">
-          <div class="col-sm-6 col-xs-12  pull-left">
+            <div class="col-sm-5 col-xs-12 pull-left">
+       
+            <div class="login-wrapper">
+               <h4 id="profile-name" class="profile-name-card"> Sign Up </h4>
+               <br>
+               <?php
+                  $form = TActiveForm::begin([
+                      'id' => 'form-signup',
+                      'options' => [
+                          'class' => 'form-signin'
+                      ]
+                  ]);
+                  ?>
+               <span id="reauth-email" class="reauth-email"></span>
+               <?=$form->field ( $model, 'full_name', [ 'template' => '{input}{error}' ] )->textInput ( [ 'maxlength' => true,'placeholder' => 'Full Name' ] )->label ( false )?>
+               <?=$form->field ( $model, 'email', [ 'template' => '{input}{error}' ] )->textInput ( [ 'maxlength' => true,'placeholder' => 'Email' ] )->label ( false )?>
+               <?=$form->field ( $model, 'password', [ 'template' => '{input}{error}' ] )->passwordInput ( [ 'maxlength' => true,'placeholder' => 'Password' ] )->label ( false )?>
+               <?=$form->field ( $model, 'confirm_password', [ 'template' => '{input}{error}' ] )->passwordInput ( [ 'maxlength' => true,'placeholder' => 'Confirm Password' ] )->label ( false )?>
+               <?=Html::submitButton ( 'Signup', [ 'class' => 'btn btn-lg btn-primary btn-block btn-signin','name' => 'signup-button' ] )?>
+               <!-- /form -->
+               <?php TActiveForm::end(); ?>
+            </div>
+         
+      </div>
+      <div class="col-sm-6 col-xs-12  pull-right">
          <div class="login-bg signup-bg">
             <div class="content-bottom">
                <div class="content-bottom">
@@ -42,30 +66,6 @@ use yii\helpers\Html;
                </div>
             </div>
          </div>
-      </div>
-      <div class="col-sm-5 col-xs-12 pull-right">
-       
-            <div class="login-wrapper">
-               <h4 id="profile-name" class="profile-name-card"> Sign Up </h4>
-               <br>
-               <?php
-                  $form = TActiveForm::begin([
-                      'id' => 'form-signup',
-                      'options' => [
-                          'class' => 'form-signin'
-                      ]
-                  ]);
-                  ?>
-               <span id="reauth-email" class="reauth-email"></span>
-               <?=$form->field ( $model, 'full_name', [ 'template' => '{input}{error}' ] )->textInput ( [ 'maxlength' => true,'placeholder' => 'Full Name' ] )->label ( false )?>
-               <?=$form->field ( $model, 'email', [ 'template' => '{input}{error}' ] )->textInput ( [ 'maxlength' => true,'placeholder' => 'Email' ] )->label ( false )?>
-               <?=$form->field ( $model, 'password', [ 'template' => '{input}{error}' ] )->passwordInput ( [ 'maxlength' => true,'placeholder' => 'Password' ] )->label ( false )?>
-               <?=$form->field ( $model, 'confirm_password', [ 'template' => '{input}{error}' ] )->passwordInput ( [ 'maxlength' => true,'placeholder' => 'Confirm Password' ] )->label ( false )?>
-               <?=Html::submitButton ( 'Signup', [ 'class' => 'btn btn-lg btn-primary btn-block btn-signin','name' => 'signup-button' ] )?>
-               <!-- /form -->
-               <?php TActiveForm::end(); ?>
-            </div>
-         
       </div>
         </div>
       </div>

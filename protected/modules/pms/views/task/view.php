@@ -40,14 +40,21 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="col-sm-6">
 		<?php
 if ($model->conclusion != null) {
-    ?>
-								<p>
-					<strong>CONCLUSION : </strong> <?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+    ?>		<div class="panel-heading panel-bg">
+    			<h5><strong>CONCLUSION : </strong></h5>
+   			 </div>
+   			 <div class="panel-body">
+   			 	 <p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+   			 </div>
+					
 				<hr />
 						<?php }?>
 						
-		<p>
-					<strong>DESCRIPTION : </strong> <?php  echo HtmlPurifier::process($model->description);?></p>
+					
+					<div class="panel-heading panel-bg"><h5><strong>DESCRIPTION : </strong></h5></div>
+					 <div class="panel-body">
+					<p> <?php  echo HtmlPurifier::process($model->description);?></p>
+					 </div>
 
 			</div>
 

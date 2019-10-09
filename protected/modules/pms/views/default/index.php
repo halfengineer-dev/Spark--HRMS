@@ -68,9 +68,6 @@ echo TBaseDashBox::widget([
 	<div class="panel">
 
 		<div class="panel-body">
-			<div class="panel-heading">
-				<span class="tools pull-right"> </span>
-			</div>
 			<div class="col-md-12">
 <?php
 $data = Project::monthly();

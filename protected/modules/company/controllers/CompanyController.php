@@ -57,8 +57,9 @@ class CompanyController extends TController
                             'move'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1'
+                        'groups' => [
+                            'HR',
+                            'Directors'
                         ]
                     ]
                 ]
