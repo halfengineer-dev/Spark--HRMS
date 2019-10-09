@@ -2020,7 +2020,7 @@ class TMigrateDataController extends TConsoleController
     protected function updateEmployee($id)
     {
         $url = SERVER_URL . "/api/project/profile/id/" . $id;
-        echo $url;
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['detail'])) {

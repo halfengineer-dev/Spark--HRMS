@@ -70,9 +70,9 @@ class MigrateDataController extends TMigrateDataController
     public function actionIndex()
     {
         self::log(__FUNCTION__);
-       /*  $this->actionDesignation();
+        $this->actionDesignation();
         $this->actionUsers();
-        $this->actionAwardType();
+      /*  $this->actionAwardType();
         $this->actionWarnings();
         $this->actionUserRelieve();
         $this->actionDepartment();
@@ -1825,11 +1825,13 @@ class MigrateDataController extends TMigrateDataController
     {
         self::log(__FUNCTION__);   
         $i = 0;
-        Console::startProgress(0, self::MAX_USERS, "Profile");
-        while ($i < self::MAX_USERS) {
+        $count = User::find()->count();
+        $query = User::find();
+        Console::startProgress(0,$count, "Profile");
+        foreach ( $query->each() as  $key => $user) {
             $i ++;
-            $this->updateEmployee($i, true);
-            Console::updateProgress($i, self::MAX_USERS);
+            $this->updateEmployee($user->id, true);
+            Console::updateProgress($key, $count);
         }
         Console::endProgress();
     }
