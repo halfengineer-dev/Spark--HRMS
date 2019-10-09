@@ -56,12 +56,10 @@ class ReleaseSheetController extends TController
                             'add',
                             'update',
                             'clone',
-                            'index',
-                            'view',
                             'ajax',
                             'message'
                             
-                        ],
+                        ],                       
                         'allow' => true,
                         'roles' => [
                             '1','2','8','9'
@@ -74,8 +72,7 @@ class ReleaseSheetController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@',
                         ]
                     ]
                 ]
