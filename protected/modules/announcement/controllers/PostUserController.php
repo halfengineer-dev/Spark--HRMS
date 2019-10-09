@@ -52,7 +52,6 @@ class PostUserController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'update',
                             'clone',
@@ -72,16 +71,6 @@ class PostUserController extends TController
                         'allow' => true,
                         'ranks' => [
                             '>=100'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
                         ]
                     ]
                 ]

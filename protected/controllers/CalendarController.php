@@ -59,12 +59,8 @@ class CalendarController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
-                            'add',
-                            'view',
                             'update',
                             'delete',
-                            'ajax'
                         ],
                         'allow' => true,
                         'ranks' => [

@@ -60,11 +60,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	
 
 
-		 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(),['disabled' => true]) ?>
 	 		
 
 
-		<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+		<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
 
 	</div>
 

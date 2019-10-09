@@ -54,16 +54,13 @@ class UserRoleController extends TController
                             '>10000'
                         ]
                     ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
+                ]
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::class,
+                'actions' => [
+                    'delete' => [
+                        'post'
                     ]
                 ]
             ]

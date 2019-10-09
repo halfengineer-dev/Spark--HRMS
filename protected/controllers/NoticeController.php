@@ -51,10 +51,8 @@ class NoticeController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
                             'delete',
-                            'ajax',
                             'mass'
                         ],
                         'allow' => true,

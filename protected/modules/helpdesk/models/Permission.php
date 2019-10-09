@@ -40,31 +40,31 @@ class Permission extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Ticket-' . $this->id . ':' .  $this->title;
+        return (string) 'Ticket-' . $this->id . ':' . $this->title;
     }
 
     public static function getHelpdeskOptions()
     {
-        return ArrayHelper::Map ( Type::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
     }
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map ( TicketType::findActive ()->all (), 'id', 'title' );
+        return ArrayHelper::Map(TicketType::findActive()->all(), 'id', 'title');
     }
 
     const STATE_NEW = 0;
-    
+
     const STATE_ASSIGNED = 1;
-    
+
     const STATE_INPROGRESS = 2;
-    
+
     const STATE_UNDERREVIEW = 3;
-    
+
     const STATE_HOLD = 4;
-    
+
     const STATE_FIXED = 5;
-    
+
     const STATE_REJECTED = 6;
 
     public static function getStateOptions()
@@ -133,7 +133,7 @@ class Permission extends \app\components\TActiveRecord
 
     public static function getAssignToOptions()
     {
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
     }
 
     public function beforeValidate()
@@ -168,7 +168,7 @@ class Permission extends \app\components\TActiveRecord
         ])->one();
         return $department->manager_id;
     }
-    
+
     /**
      *
      * @inheritdoc
@@ -205,7 +205,7 @@ class Permission extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'priority_id',
-                    //'assign_to_id',
+                    // 'assign_to_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -416,14 +416,14 @@ class Permission extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_FIXED:
                     if (\Yii::$app->user->id == $this->created_by_id)
                         return true;
-                        break;
+                    break;
                 case self::STATE_NEW:
                     return true;
                     break;
@@ -449,25 +449,27 @@ class Permission extends \app\components\TActiveRecord
 
         return true;
     }
+
     public function getSubject()
     {
         $subject = '[' . $this . ']' . $this->title . ' State Changed to ' . $this->getState();
         return $subject;
     }
-    
+
     public function getContent($old_state)
     {
         $msg = 'TICKET: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         return $msg;
     }
+
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
-        
+
         if ($insert || $old_state != $this->state_id) {
             $sub = $this->getSubject();
             $content = $this->getContent($old_state);
-            
+
             switch ($this->state_id) {
                 case self::STATE_NEW:
                     break;
@@ -490,18 +492,17 @@ class Permission extends \app\components\TActiveRecord
                     $this->mailSendToAssignUser($sub, $content);
                     break;
             }
- 
         }
         return parent::afterSave($insert, $changedAttributes);
-        
     }
+
     public function userMail($sub)
     {
-        //$sub = 'Permission Based Ticket is Created';
+        // $sub = 'Permission Based Ticket is Created';
         $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
-        
+
         Notification::create([
             'to_user_id' => $this->assignTo->id,
             'created_by_id' => \Yii::$app->user->id,
@@ -509,21 +510,18 @@ class Permission extends \app\components\TActiveRecord
             'title' => $sub,
             'html' => $message
         ], true);
-        
-      
     }
-    
+
     public function mailSendToAssignUser($sub, $content)
     {
-        
         $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
-        
+
         $email = User::find()->where([
-            'id' => $this->created_by_id,
+            'id' => $this->created_by_id
         ])->one();
-        
+
         $to_mail = $email->email;
         EmailQueue::add([
             'from' => yii::$app->user->identity->email,
@@ -532,9 +530,7 @@ class Permission extends \app\components\TActiveRecord
             'html' => $message,
             'model' => $this
         ], true);
-        
-        
-    }   
+    }
 
     public function asJson($with_relations = false)
     {
@@ -665,5 +661,22 @@ class Permission extends \app\components\TActiveRecord
                 self::log($model->getErrorsString());
             }
         }
+    }
+
+    public function isAllowed($manager = false)
+    {
+        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        if (Yii::$app->user->identity->hasRole('GeneralManager')) {
+            return true;
+        }
+
+        if ($this->helpdesk->manager_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        return parent::isAllowed();
     }
 }
