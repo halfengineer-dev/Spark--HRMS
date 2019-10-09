@@ -155,7 +155,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project/my-projects', 'th-list', User::hasRole('Employee') && ! User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::hasRole('Employee')),
-                self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRole('GeneralManager')),
                 self::addMenu(Yii::t('app', 'Release Sheets'), '//pms/release-sheet', 'th-list', User::hasDepartment("PC")),
                 self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasDepartment("PC")),
                 self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasDepartment("PC"))

@@ -36,6 +36,9 @@ class TBaseDashBox extends TDashBox
                 $item['color'] = $this->color[$key];
                 $item['icon'] = $this->icon[$key];
             }
+            if (! isset($item['visible'])) {
+                $item['visible'] = true;
+            }
         }
 
         parent::init();

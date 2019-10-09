@@ -12,8 +12,9 @@ class ProjectController extends Controller
     {
         $clients = User::find();
         foreach ($clients->each() as $client) {
-            
+            User::log("Updating client state " . $client);
             $client->state_id = $client->state_id +1;
+            $client->save();
         }
     }
     /**
