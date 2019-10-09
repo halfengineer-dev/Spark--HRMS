@@ -73,8 +73,8 @@ class TaskController extends TController
                             
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1','2','3','9'
+                        'ranks' => [
+                            '>=100'
                         ]
                     ],
                     [

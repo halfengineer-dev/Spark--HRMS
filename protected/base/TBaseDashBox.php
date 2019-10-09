@@ -11,8 +11,6 @@ use app\components\TDashBox;
 class TBaseDashBox extends TDashBox
 {
 
-    public $items = [];
-    
     public $color = [
         "red",
         "bg-primary",
@@ -21,7 +19,7 @@ class TBaseDashBox extends TDashBox
         "bg-info",
         "bg-gray"
     ];
-    
+
     public $icon = [
         "tasks",
         "tasks",
@@ -30,21 +28,19 @@ class TBaseDashBox extends TDashBox
         "money",
         "file"
     ];
-    
-    public function run()
+
+    public function init()
     {
         foreach ($this->items as $key => &$item) {
-
             if (! isset($item['color'])) {
                 $item['color'] = $this->color[$key];
                 $item['icon'] = $this->icon[$key];
-                //$this->items[] = $item;
             }
-          
         }
-        parent::run();
+
+        parent::init();
     }
-    
+
     public function renderHtml()
     {
         ?>
@@ -52,23 +48,35 @@ class TBaseDashBox extends TDashBox
 <!--state overview start-->
 
 <div class="row state-overview">
-	<?php foreach ( $this->items as $item) {?>
+	<?php
+
+foreach ($this->items as $item) {
+
+            if (! $item['visible'])
+                continue;
+
+            ?>
 	
-	<a href="<?php echo $item['url']?>">
+<a href="<?php echo $item['url']?>">
 		<div class="col-md-3">
-            <div class="<?php echo $item['color']?> widget-overview">
-                <div class="value-view">
-                    <h3><?php echo $item['data']?></h3>
-                </div>
-                <div class="content-view">
-                    <p><?php echo $item['header']?></p>
-                </div>
-					
+			<div class="<?php echo $item['color']?> widget-overview">
+				<div class="value-view">
+					<h3>
+					<?php echo $item['data']?>	
+				</h3>
+				</div>
+				<div class="content-view">
+					<p>
+					<?php echo $item['header']?>
+				</p>
+				</div>
+
 			</div>
 	
-		</div>
-
 	</a>
+</div>
+
+
 <?php }?>
 </div>
 

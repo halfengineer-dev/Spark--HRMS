@@ -47,6 +47,20 @@ class UserStatus extends \app\components\TActiveRecord
         return (string) $this->date;
     }
 
+    public function isAllowed()
+    {
+        if (Yii::$app->user->identity->hasRank(10000))
+            return true;
+
+        if (User::hasDepartment("HR") && \Yii::$app->user->identity->hasRank('100'))
+            return true;
+
+        if ($this->created_by_id == Yii::$app->user->identity->id)
+            return true;
+
+        return parent::isAllowed();
+    }
+
     const STATE_DRAFT = 0;
 
     const STATE_SUBMITTED = 1;
@@ -287,29 +301,29 @@ class UserStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                        if (Yii::$app->user->identity->hasRank("9000")) {
-                            return true;
-                        }                       
-                        if (User::hasDepartment("HR")) {
-                            return true;
-                        }             
+                    if (Yii::$app->user->identity->hasRank("9000")) {
+                        return true;
+                    }
+                    if (User::hasDepartment("HR")) {
+                        return true;
+                    }
                     break;
                 case self::STATE_DRAFT:
                     return false;
                 case self::STATE_REJECTED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                        if (Yii::$app->user->identity->hasRank("9000")) {
-                            return true;
-                        }
-                        if (User::hasDepartment("HR") && !($this->created_by_id == Yii::$app->user->id)) {
-                            return true;
-                        }
+                    if (Yii::$app->user->identity->hasRank("9000")) {
+                        return true;
+                    }
+                    if (User::hasDepartment("HR") && ! ($this->created_by_id == Yii::$app->user->id)) {
+                        return true;
+                    }
                 case self::STATE_SUBMITTED:
                     break;
             }
         }
-        if (!defined('MIGRATION_IN_PROGRESS')) {
+        if (! defined('MIGRATION_IN_PROGRESS')) {
             if ($this->isNewRecord) {
                 if ($this->work_time >= 28800) {
                     $this->state_id = UserStatus::STATE_APPROVED;
@@ -318,7 +332,7 @@ class UserStatus extends \app\components\TActiveRecord
                 }
             }
         }
-       
+
         return true;
     }
 
@@ -545,7 +559,7 @@ class UserStatus extends \app\components\TActiveRecord
         ])->one();
         if ($model != null) {
             $label_class = $model->getStateBadge();
-            return "&nbsp;". $label_class . "</span>";
+            return "&nbsp;" . $label_class . "</span>";
         }
         return null;
     }
@@ -555,7 +569,10 @@ class UserStatus extends \app\components\TActiveRecord
         $date = date('Y-m-d');
         $dept_name = Yii::$app->user->identity->department;
         $from = Yii::$app->user->identity->email;
-        $view = 'todo';
+        $message = \yii::$app->view->renderFile('@app/modules/pms/template/todo.php', [
+            'models' => $models
+        ]);
+        
         $subject = '[To Do List] [' . $dept_name . ' Team] :' . " [ " . $date . " ]";
 
         if ($dept_name == 'HR') {
@@ -570,21 +587,18 @@ class UserStatus extends \app\components\TActiveRecord
         }
 
         foreach ($to_mails as $to) {
-            $response = UserStatus::sendMail($to, $from, $subject, $view, $models);
+            $response = UserStatus::sendMail($to, $from, $subject, $message);
         }
         return $response;
     }
 
-    public static function sendMail($to, $from, $subject, $view, $data = null)
+    public static function sendMail($to, $from, $subject, $message)
     {
         EmailQueue::add([
             'from' => $from,
             'to' => $to,
             'subject' => $subject,
-            'view' => $view,
-            'viewArgs' => [
-                'model' => $data
-            ]
+            'html' => $message
         ], true);
     }
 
