@@ -1560,7 +1560,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return false;
     }
-
+    public static function hasRankGreaterThan($rank_id)
+    {
+        if (Yii::$app->user->identity->role->rank_id >= $rank_id) {
+            return true;
+        }
+        return false;
+    }
     public static function hasRole($name)
     {
         $user = Yii::$app->user->identity;
