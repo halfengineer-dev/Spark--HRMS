@@ -56,8 +56,6 @@ class ReleaseSheetController extends TController
                             'add',
                             'update',
                             'clone',
-                            'index',
-                            'view',
                             'ajax',
                             'message'
                             
