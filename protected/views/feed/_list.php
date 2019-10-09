@@ -23,7 +23,7 @@ if (isset($model->createdBy)) {
 		
 		?>
 			<div id="<?= $model->id;?>" class="mic-info activity"><?= $model->content;?> <?= $object? $object->linkify():'';?> </div>
-			<div class="mic-info">By  <?= $model->createdBy->linkify() ?> 
+			<div class="mic-info">By  <?= $model->createdBy? $model->createdBy->linkify():'' ?> 
 			<?= Yii::$app->formatter->asRelativeTime($model->created_on, 'now');?></div>
 		</div>
 	</div>
