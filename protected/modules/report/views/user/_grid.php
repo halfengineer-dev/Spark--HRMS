@@ -1,8 +1,6 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -17,7 +15,7 @@ use yii\widgets\Pjax;
     <?php
 
     echo TGridView::widget([
-        'id' => 'user-pjax-grid-'.$tab,
+        'id' => 'user-pjax-grid-' . $tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
         'tableOptions' => [
@@ -60,7 +58,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'Role',
                 'value' => function ($data) {
-                return isset($data->role) ? $data->role : "NA";
+                    return isset($data->role) ? $data->role : "NA";
                 }
             ],
             [
@@ -68,15 +66,15 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
-                return $data->getStateBadge();
+                    return $data->getStateBadge();
                 }
-             ],
-             [
-                 'attribute' => 'User Timer',
-                 'value' => function ($data) {
-                 return ($data->getTimer() != null) ? $data->getTimer() : "";
-                 }
-                 ],
+            ],
+            [
+                'attribute' => 'User Timer',
+                'value' => function ($data) {
+                    return ($data->getTimer() != null) ? $data->getTimer() : "";
+                }
+            ],
 
             'created_on:datetime',
             [

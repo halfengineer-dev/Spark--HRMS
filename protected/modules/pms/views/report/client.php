@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\modules\company\models\Company;
 use app\modules\pms\models\Client;
+use app\modules\pms\models\Invoice;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\jui\Tabs;
@@ -27,6 +28,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 			<div class=" row mb-20">
 		 <?php
 $form = TActiveForm::begin([
+    'action' => [
+        '/pms/report/client'
+    ],
     'method' => "GET"
 ]);
 ?>
@@ -55,7 +59,7 @@ echo Tabs::widget([
             'label' => 'Active Clients',
             'content' => $this->render('active-client', [
                 'tab' => 1,
-                'dataProvider' => isset($company_id) ? Client::activeClients(false, $company_id) : Client::activeClients(),
+                'dataProvider' => Client::activeClients($company_id),
                 'searchModel' => $searchModel
             ])
         ],
@@ -63,7 +67,7 @@ echo Tabs::widget([
             'label' => 'Country-wise Client\'s Count',
             'content' => $this->render('country', [
                 'tab' => 2,
-                'dataProvider' => isset($company_id) ? Client::countryCount($company_id) : Client::countryCount()
+                'dataProvider' =>  Client::countryCount($company_id)
             ])
         ],
         [

@@ -9,18 +9,12 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 use app\base\TBaseDashBox;
-use app\components\notice\Notices;
-use app\modules\pms\models\Client;
-use app\modules\pms\models\Milestone;
-use app\modules\workflow\widgets\Workflow;
-use yii\helpers\Url;
-use yii\jui\Tabs;
 use app\components\TActiveForm;
-use yii\helpers\Html;
-use yii\helpers\ArrayHelper;
 use app\modules\company\models\Company;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use yii\jui\Tabs;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Report')
@@ -40,7 +34,7 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => "#",
-            'data' =>$count_unassigned,
+            'data' => $count_unassigned,
             'header' => "User Having N0 Task"
         ]
     ]
@@ -50,11 +44,14 @@ echo TBaseDashBox::widget([
 
 
 	<div class="panel">
-	<header class="panel-heading head-border"> <?php echo Yii::t('app','Assignment');?> </header>
+		<header class="panel-heading head-border"> <?php echo Yii::t('app','Assignment');?> </header>
 		<div class="panel-body">
-		<div class=" row mb-20">
+			<div class=" row mb-20">
 							 <?php
-        $form = TActiveForm::begin([   
+        $form = TActiveForm::begin([
+            'action' => [
+                '/report/user/index'
+            ],
             'method' => "GET"
         ]);
         ?>
@@ -65,7 +62,7 @@ echo TBaseDashBox::widget([
 
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Company---',
-                
+
                 'class' => 'form-control',
                 'onchange' => 'this.form.submit()'
             ]);
@@ -83,21 +80,21 @@ echo TBaseDashBox::widget([
             [
                 'label' => 'Active Users',
                 'content' => $this->render('_grid.php', [
-                    'tab' =>1,
+                    'tab' => 1,
                     'dataProvider' => $active
                 ])
             ],
             [
                 'label' => 'Users Having Tasks',
                 'content' => $this->render('_grid.php', [
-                    'tab' =>2,
+                    'tab' => 2,
                     'dataProvider' => $assignedDataProvider
                 ])
             ],
             [
                 'label' => 'Users Having No Task',
                 'content' => $this->render('_grid.php', [
-                    'tab' =>3,
+                    'tab' => 3,
                     'dataProvider' => $unAssignedDataProvider
                 ])
             ]

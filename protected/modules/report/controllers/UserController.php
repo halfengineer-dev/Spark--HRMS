@@ -169,11 +169,11 @@ class UserController extends TController
         if ($duration != "yearly") {
             $year = isset($year) ? $year . '-01' : date('Y-m-d');
             $data = User::daily(null, null, 'created_on', $year);
-            $deletedUser = User::daily(User::STATE_DELETED, null, 'updated_on', $year);
+            $deletedUser = User::daily(User::STATE_DELETED, null, 'last_visit_time', $year);
         } else {
             $year = isset($year) ? $year . '-01-01' : date('Y-m-d');
             $data = User::monthly(null, null, 'created_on', $year);
-            $deletedUser = User::monthly(User::STATE_DELETED, null, 'updated_on', $year);
+            $deletedUser = User::monthly(User::STATE_DELETED, null, 'last_visit_time', $year);
         }
 
         return $this->render('report', [

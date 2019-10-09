@@ -31,14 +31,14 @@ class Invoice extends InvoiceModel
                     'type_id',
                     'state_id',
                     'milestone_id',
-                    'company_id',
+                    'company_id'
                 ],
                 'integer'
             ],
             [
                 [
                     'client_id',
-                    'created_by_id',
+                    'created_by_id'
                 ],
                 'string'
             ],
@@ -46,9 +46,9 @@ class Invoice extends InvoiceModel
                 'project_id',
                 'integer',
                 'when' => function ($model) {
-                return is_numeric($model->project_id);
+                    return is_numeric($model->project_id);
                 }
-                ],
+            ],
             [
                 [
                     'invoiced_on',
@@ -166,6 +166,30 @@ class Invoice extends InvoiceModel
             ]);
         }
 
+        return $dataProvider;
+    }
+
+    public function searchClient($params)
+    {
+        $query = InvoiceModel::find()->alias("i")
+            ->joinWith("client as cl")
+            ->joinWith("createdBy as cb");
+        $query->select([
+            'SUM(i.amount) as sum'
+        ]);
+        $query->groupBy([
+            'client_id'
+        ]);
+        $query->orderBy('sum DESC');
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
         return $dataProvider;
     }
 }

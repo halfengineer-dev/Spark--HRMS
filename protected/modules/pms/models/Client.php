@@ -575,18 +575,24 @@ class Client extends \app\components\TActiveRecord
     {
         $total = 0;
 
-        $query = Invoice::find()->alias('i')->joinWith('project as p');
+        $query = Invoice::find()->alias('i')->select([
+            'SUM(i.amount) as sum'
+        ]);
+        $query->groupBy([
+            'currency_type_id'
+        ]);
+        //$query->joinWith('project as p');
 
         $query->andWhere([
             'i.state_id' => Invoice::STATE_PAID
         ]);
         $query->andWhere([
-            'p.client_id' => $this->id
+            'client_id' => $this->id
         ]);
 
         foreach ($query->each() as $model) {
             // TODO: currency check missing
-            $total = $total + $model->amount;
+            $total = $total + $model->getExchangedAmount('sum');
         }
 
         return $total;

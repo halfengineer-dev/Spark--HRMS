@@ -2197,12 +2197,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         if ($date !== null) {
             $date = new \DateTime($date);
-            $date->modify('-30 days');
         } else {
             $date = new \DateTime();
-            $date->modify('-30 days');
         }
-
+        
+        $date->modify('-12 months');
+        
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
@@ -2240,12 +2240,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         if ($date !== null) {
             $date = new \DateTime($date);
-            $date->modify('-30 days');
         } else {
             $date = new \DateTime();
-            $date->modify('-30 days');
         }
-
+        
+        $date->modify('-30 days');
+        
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 30; $i ++) {

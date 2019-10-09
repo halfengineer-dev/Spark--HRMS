@@ -91,46 +91,46 @@ class SummaryController extends TController
 
             switch ($key) {
                 case 'Project':
-                    $columns['first'] = Project::getProjectSummary($date,null) . '[ New ]';
-                    $columns['second'] = Project::getProjectSummary($date,Project::STATE_FAILED) . '[ Failed ]';
-                    $columns['third'] = Project::getProjectSummary($date,Project::STATE_CLOSED) . '[ Completed ]';
+                    $columns['first'] = Project::getProjectSummary($date,null) . ' [ New ]';
+                    $columns['second'] = Project::getProjectSummary($date,Project::STATE_FAILED) . ' [ Failed ]';
+                    $columns['third'] = Project::getProjectSummary($date,Project::STATE_CLOSED) . ' [ Completed ]';
                     break;
 
                 case 'User':
-                    $columns['first'] = User::getUserReport($date) . '[ New ]';
-                    $columns['second'] = User::getRemovedUserSummary($date) . '[ Deleted ]';
-                    $columns['third'] = User::getUserReport($date,10) . '[ Trainee ]';
+                    $columns['first'] = User::getUserReport($date) . ' [ New ]';
+                    $columns['second'] = User::getRemovedUserSummary($date) . ' [ Deleted ]';
+                    $columns['third'] = User::getUserReport($date,10) . ' [ Trainee ]';
                     break;
 
                 case 'Status':
-                    $columns['first'] = UserStatus::getDailyWorkTime($date) . '[ Total Working Hours ]';
-                    $columns['second'] = ProjectStatus::getDailyTime($date) . '[ Total Project Status Working Hours ]';
+                    $columns['first'] = UserStatus::getDailyWorkTime($date) . ' [ Total Working Hours ]';
+                    $columns['second'] = ProjectStatus::getDailyTime($date) . ' [ Total Project Status Working Hours ]';
                     $columns['third'] = "";
                     break;
                 case 'Invoice':
-                    $columns['first'] = Invoice::getInvoiceSummary($date) . '[ New Invoices (USD) ]';
-                    $columns['second'] = Invoice::getInvoiceSummary($date, Invoice::STATE_SUBMITTED) . '[ Pending Invoices (USD) ]';
-                    $columns['third'] = Invoice::getInvoiceSummary($date,Invoice::STATE_PAID) . '[ Paid Invoices (USD) ]';
+                    $columns['first'] = Invoice::getInvoiceSummary($date) . ' [ New Invoices (USD) ]';
+                    $columns['second'] = Invoice::getInvoiceSummary($date, Invoice::STATE_SUBMITTED) . ' [ Pending Invoices (USD) ]';
+                    $columns['third'] = Invoice::getInvoiceSummary($date,Invoice::STATE_PAID) . ' [ Paid Invoices (USD) ]';
                     break;
                 case 'Expense':
-                    $columns['first'] = Expense::getExpensesSummary($date) . '[ New Expenses (USD) ]';
-                    $columns['second'] = Expense::getExpensesSummary($date, Expense::STATE_UNPAID) . '[ Pending Expenses (USD) ]';
-                    $columns['third'] = Expense::getExpensesSummary($date, Expense::STATE_PAID) . '[ Paid Expenses (USD) ]';
+                    $columns['first'] = Expense::getExpensesSummary($date) . ' [ New Expenses (USD) ]';
+                    $columns['second'] = Expense::getExpensesSummary($date, Expense::STATE_UNPAID) . ' [ Pending Expenses (USD) ]';
+                    $columns['third'] = Expense::getExpensesSummary($date, Expense::STATE_PAID) . ' [ Paid Expenses (USD) ]';
                     break;
                 case 'Task':
-                    $columns['first'] = Task::getTaskSummary($date) . '[ New ]';
-                    $columns['second'] = Task::getTaskSummary($date,  Task::STATE_INPROGRESS) . '[ InProgress ]';
-                    $columns['third'] = Task::getTaskSummary($date, Task::STATE_UNDERREVIEW) . '[ UnderReview ]';
+                    $columns['first'] = Task::getTaskSummary($date) . ' [ New ]';
+                    $columns['second'] = Task::getTaskSummary($date,  Task::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Task::getTaskSummary($date, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
                     break;
                 case 'Inventory & Assets':
-                    $columns['first'] = Item::getInventorySummary($date) . '[ New Inventory ]';
-                    $columns['second'] = Device::getReportAsset($date) . '[ New Assets ]';
-                    $columns['third'] = Device::getReportAsset($date, Device::STATE_DISCARD) . '[ Discarded Assets ]';
+                    $columns['first'] = Item::getInventorySummary($date) . ' [ New Inventory ]';
+                    $columns['second'] = Device::getReportAsset($date) . ' [ New Assets ]';
+                    $columns['third'] = Device::getReportAsset($date, Device::STATE_DISCARD) . ' [ Discarded Assets ]';
                     break;
                 case 'TestRequest':
-                    $columns['first'] = Request::getTestRequestSummary($date, null) . '[ New ]';
-                    $columns['second'] = Request::getTestRequestSummary($date, Request::STATE_INPROGRESS) . '[ InProgress ]';
-                    $columns['third'] = Request::getTestRequestSummary($date, Request::STATE_COMPLETED) . '[ Completed ]';
+                    $columns['first'] = Request::getTestRequestSummary($date, null) . ' [ New ]';
+                    $columns['second'] = Request::getTestRequestSummary($date, Request::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Request::getTestRequestSummary($date, Request::STATE_COMPLETED) . ' [ Completed ]';
                     break;
             }
             $dataArray[] = $columns;
@@ -176,46 +176,46 @@ class SummaryController extends TController
             
             switch ($key) {
                 case 'Project':
-                    $columns['first'] = Project::getWeeklyProjects($week_start, $week_end) . '[ New ]';
-                    $columns['second'] = Project::getWeeklyProjects($week_start, $week_end, Project::STATE_FAILED) . '[ Failed ]';
-                    $columns['third'] = Project::getWeeklyProjects($week_start, $week_end,Project::STATE_CLOSED) . '[ Completed ]';
+                    $columns['first'] = Project::getWeeklyProjects($week_start, $week_end) . ' [ New ]';
+                    $columns['second'] = Project::getWeeklyProjects($week_start, $week_end, Project::STATE_FAILED) . ' [ Failed ]';
+                    $columns['third'] = Project::getWeeklyProjects($week_start, $week_end,Project::STATE_CLOSED) . ' [ Completed ]';
                     break;
                     
                 case 'User':
-                    $columns['first'] =  User::getWeeklyUserSummary($week_start, $week_end). '[ New ]';
-                    $columns['second'] =  User::getWeeklyRemoved($week_start, $week_end). '[ Deleted ]';
-                    $columns['third'] =  User::getWeeklyUserSummary($week_start, $week_end,10). '[ Trainee ]';
+                    $columns['first'] =  User::getWeeklyUserSummary($week_start, $week_end). ' [ New ]';
+                    $columns['second'] =  User::getWeeklyRemoved($week_start, $week_end). ' [ Deleted ]';
+                    $columns['third'] =  User::getWeeklyUserSummary($week_start, $week_end,10). ' [ Trainee ]';
                     break;
                     
                 case 'Status':
-                    $columns['first'] = UserStatus::getWeeklyWorkTime($week_start, $week_end) . '[ Total Working Hours ]';
-                    $columns['second'] = ProjectStatus::getWeeklyTime($week_start, $week_end) . '[ Total Project Status Working Hours ]';
+                    $columns['first'] = UserStatus::getWeeklyWorkTime($week_start, $week_end) . ' [ Total Working Hours ]';
+                    $columns['second'] = ProjectStatus::getWeeklyTime($week_start, $week_end) . ' [ Total Project Status Working Hours ]';
                     $columns['third'] = "";
                     break;
                 case 'Invoice':
-                    $columns['first'] = Invoice::getWeeklyNew($week_start, $week_end) . '[ New Invoices (USD) ]';
-                    $columns['second'] = Invoice::getWeeklyNew($week_start, $week_end, Invoice::STATE_SUBMITTED) . '[ Pending Invoices (USD) ]';
-                    $columns['third'] = Invoice::getWeeklyNew($week_start, $week_end,Invoice::STATE_PAID) . '[ Paid Invoices (USD) ]';
+                    $columns['first'] = Invoice::getWeeklyNew($week_start, $week_end) . ' [ New Invoices (USD) ]';
+                    $columns['second'] = Invoice::getWeeklyNew($week_start, $week_end, Invoice::STATE_SUBMITTED) . ' [ Pending Invoices (USD) ]';
+                    $columns['third'] = Invoice::getWeeklyNew($week_start, $week_end,Invoice::STATE_PAID) . ' [ Paid Invoices (USD) ]';
                     break;
                 case 'Expense':
-                    $columns['first'] = Expense::getWeeklyNew($week_start, $week_end) . '[ New Expenses (USD) ]';
-                    $columns['second'] = Expense::getWeeklyNew($week_start, $week_end, Expense::STATE_UNPAID) . '[ Pending Expenses (USD) ]';
-                    $columns['third'] = Expense::getWeeklyNew($week_start, $week_end, Expense::STATE_PAID) . '[ Paid Expenses (USD) ]';
+                    $columns['first'] = Expense::getWeeklyNew($week_start, $week_end) . ' [ New Expenses (USD) ]';
+                    $columns['second'] = Expense::getWeeklyNew($week_start, $week_end, Expense::STATE_UNPAID) . ' [ Pending Expenses (USD) ]';
+                    $columns['third'] = Expense::getWeeklyNew($week_start, $week_end, Expense::STATE_PAID) . ' [ Paid Expenses (USD) ]';
                     break;
                 case 'Task':
-                    $columns['first'] = Task::getWeeklyTask($week_start, $week_end) . '[ New ]';
-                    $columns['second'] = Task::getWeeklyTask($week_start, $week_end, Task::STATE_INPROGRESS) . '[ InProgress ]';
-                    $columns['third'] = Task::getWeeklyTask($week_start, $week_end,Task::STATE_UNDERREVIEW) . '[ UnderReview ]';
+                    $columns['first'] = Task::getWeeklyTask($week_start, $week_end) . ' [ New ]';
+                    $columns['second'] = Task::getWeeklyTask($week_start, $week_end, Task::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Task::getWeeklyTask($week_start, $week_end,Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
                     break;
                 case 'Inventory & Assets':
-                    $columns['first'] = Item::getWeeklyInventory($week_start, $week_end) . '[ New Inventory ]';
-                    $columns['second'] = Device::getWeeklyAsset($week_start, $week_end) . '[ New Assets ]';
-                    $columns['third'] = Device::getWeeklyAsset($week_start, $week_end, Device::STATE_DISCARD) . '[ Discarded Assets ]';
+                    $columns['first'] = Item::getWeeklyInventory($week_start, $week_end) . ' [ New Inventory ]';
+                    $columns['second'] = Device::getWeeklyAsset($week_start, $week_end) . ' [ New Assets ]';
+                    $columns['third'] = Device::getWeeklyAsset($week_start, $week_end, Device::STATE_DISCARD) . ' [ Discarded Assets ]';
                     break;
                 case 'TestRequest':
-                    $columns['first'] = Request::getWeeklyTestRequest($week_start, $week_end) . '[ New ]';
-                    $columns['second'] = Request::getWeeklyTestRequest($week_start, $week_end, Request::STATE_INPROGRESS) . '[ InProgress ]';
-                    $columns['third'] = Request::getWeeklyTestRequest($week_start, $week_end, Request::STATE_COMPLETED) . '[ Completed ]';
+                    $columns['first'] = Request::getWeeklyTestRequest($week_start, $week_end) . ' [ New ]';
+                    $columns['second'] = Request::getWeeklyTestRequest($week_start, $week_end, Request::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Request::getWeeklyTestRequest($week_start, $week_end, Request::STATE_COMPLETED) . ' [ Completed ]';
                     break;
             }
             $dataArray[] = $columns;
@@ -259,45 +259,45 @@ class SummaryController extends TController
 
             switch ($key) {
                 case 'Project':
-                    $columns['first'] = Project::getProjectSummary($month) . '[ New ]';
-                    $columns['second'] = Project::getProjectSummary($month, Project::STATE_FAILED) . '[ Failed ]';
-                    $columns['third'] = Project::getProjectSummary($month,Project::STATE_CLOSED) . '[ Completed ]';
+                    $columns['first'] = Project::getProjectSummary($month) . ' [ New ]';
+                    $columns['second'] = Project::getProjectSummary($month, Project::STATE_FAILED) . ' [ Failed ]';
+                    $columns['third'] = Project::getProjectSummary($month,Project::STATE_CLOSED) . ' [ Completed ]';
                     break;
 
                 case 'User':
-                    $columns['first'] = User::getUserReport($month) . '[ New ]';
-                    $columns['second'] = User::getRemovedUserSummary($month) . '[ Deleted ]';
-                    $columns['third'] = User::getUserReport($month,10) . '[ Trainee ]';
+                    $columns['first'] = User::getUserReport($month) . ' [ New ]';
+                    $columns['second'] = User::getRemovedUserSummary($month) . ' [ Deleted ]';
+                    $columns['third'] = User::getUserReport($month,10) . ' [ Trainee ]';
                     break;
                  case 'Status':
-                     $columns['first'] = UserStatus::getMonthlyWorkTime($month) . '[ Total Working Hours ]';
-                     $columns['second'] = ProjectStatus::getMonthlyWorkTime($month) . '[ Total Project Status Working Hours ]';
+                     $columns['first'] = UserStatus::getMonthlyWorkTime($month) . ' [ Total Working Hours ]';
+                     $columns['second'] = ProjectStatus::getMonthlyWorkTime($month) . ' [ Total Project Status Working Hours ]';
                     $columns['third'] = "";
                     break;
                  case 'Invoice':
-                     $columns['first'] = Invoice::getInvoiceSummary($month) . '[ New Invoices (USD) ]';
-                     $columns['second'] = Invoice::getInvoiceSummary($month, Invoice::STATE_SUBMITTED) . '[ Pending Invoices (USD) ]';
-                     $columns['third'] = Invoice::getInvoiceSummary($month,Invoice::STATE_PAID) . '[ Paid Invoices (USD) ]';
+                     $columns['first'] = Invoice::getInvoiceSummary($month) . ' [ New Invoices (USD) ]';
+                     $columns['second'] = Invoice::getInvoiceSummary($month, Invoice::STATE_SUBMITTED) . ' [ Pending Invoices (USD) ]';
+                     $columns['third'] = Invoice::getInvoiceSummary($month,Invoice::STATE_PAID) . ' [ Paid Invoices (USD) ]';
                      break;
                 case 'Expense':
-                    $columns['first'] = Expense::getExpensesSummary($month) . '[ New Expenses (USD) ]';
-                    $columns['second'] = Expense::getExpensesSummary($month, Expense::STATE_UNPAID) . '[ Pending Expenses (USD) ]';
-                    $columns['third'] = Expense::getExpensesSummary($month, Expense::STATE_PAID) . '[ Paid Expenses (USD) ]';
+                    $columns['first'] = Expense::getExpensesSummary($month) . ' [ New Expenses (USD) ]';
+                    $columns['second'] = Expense::getExpensesSummary($month, Expense::STATE_UNPAID) . ' [ Pending Expenses (USD) ]';
+                    $columns['third'] = Expense::getExpensesSummary($month, Expense::STATE_PAID) . ' [ Paid Expenses (USD) ]';
                      break;
                  case 'Task':
-                     $columns['first'] = Task::getTaskSummary($month) . '[ New ]';
-                     $columns['second'] = Task::getTaskSummary($month, Task::STATE_INPROGRESS) . '[ InProgress ]';
-                     $columns['third'] = Task::getTaskSummary($month,Task::STATE_UNDERREVIEW) . '[ UnderReview ]';
+                     $columns['first'] = Task::getTaskSummary($month) . ' [ New ]';
+                     $columns['second'] = Task::getTaskSummary($month, Task::STATE_INPROGRESS) . ' [ InProgress ]';
+                     $columns['third'] = Task::getTaskSummary($month,Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
                      break;
                  case 'Inventory & Assets':
-                     $columns['first'] = Item::getInventorySummary($month) . '[ New Inventory ]';
-                     $columns['second'] = Device::getReportAsset($month) . '[ New Assets ]';
-                     $columns['third'] = Device::getReportAsset($month, Device::STATE_DISCARD) . '[ Discarded Assets ]';
+                     $columns['first'] = Item::getInventorySummary($month) . ' [ New Inventory ]';
+                     $columns['second'] = Device::getReportAsset($month) . ' [ New Assets ]';
+                     $columns['third'] = Device::getReportAsset($month, Device::STATE_DISCARD) . ' [ Discarded Assets ]';
                      break;
                    case 'TestRequest':
-                       $columns['first'] = Request::getTestRequestSummary($month) . '[ New ]';
-                       $columns['second'] = Request::getTestRequestSummary($month, Request::STATE_INPROGRESS) . '[ InProgress ]';
-                       $columns['third'] = Request::getTestRequestSummary($month, Request::STATE_COMPLETED) . '[ Completed ]';
+                       $columns['first'] = Request::getTestRequestSummary($month) . ' [ New ]';
+                       $columns['second'] = Request::getTestRequestSummary($month, Request::STATE_INPROGRESS) . ' [ InProgress ]';
+                       $columns['third'] = Request::getTestRequestSummary($month, Request::STATE_COMPLETED) . ' [ Completed ]';
                      break; 
             }
             $dataArray[] = $columns;

@@ -31,11 +31,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 			<div class="project-index panel-body">
 
 				<div class=" row mb-20">
-							 <?php
-        $form = TActiveForm::begin([
-            'method' => "GET"
-        ]);
-        ?>
+		<?php
+$form = TActiveForm::begin([
+    'action' => ['/pms/report/index','id'=>$client_id],
+    'method' => "GET"
+]);
+?>
      	
 			<div class="col-sm-6">
 						<label>Company</label>
@@ -87,14 +88,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     return $data->getRelatedDataLink('manager_id');
                 }
             ],
-            [
+          /*   [
                 'attribute' => 'type_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('type_id');
                 }
-            ],
+            ], */
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -103,14 +104,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     return $data->getStateBadge();
                 }
             ],
-            'created_on:datetime',
+           /*  'created_on:datetime',
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('company_id');
                 }
-            ],
+            ], */
             [
                 'attribute' => 'progress_id',
                 'value' => function ($data) {
@@ -130,7 +131,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                 }
             ],
             [
-                'header' => '<a>Open Task</a>',
+                'header' => '<a>Open Tasks</a>',
                 'value' => function ($data) {
                     return $data->getOpenTasksCount();
                 }
@@ -149,7 +150,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                 }
             ],
             [
-                'header' => '<a>unPaid (USD)</a>',
+                'header' => '<a>UnPaid (USD)</a>',
                 'filter' => false,
                 'value' => function ($data) {
 

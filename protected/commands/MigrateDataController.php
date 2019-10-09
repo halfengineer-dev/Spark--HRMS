@@ -72,7 +72,7 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         $this->actionDesignation();
         $this->actionUsers();
-      /*  $this->actionAwardType();
+        $this->actionAwardType();
         $this->actionWarnings();
         $this->actionUserRelieve();
         $this->actionDepartment();
@@ -80,9 +80,9 @@ class MigrateDataController extends TMigrateDataController
         $this->actionClients();
         $this->actionProfiles();   
         $this->actionTestCase();
-        $this->actionProjects(); 
+            $this->actionProjects(); 
         $this->actionReleaseSheets();
-        $this->actionProjectAgreements();
+        /*    $this->actionProjectAgreements();
         $this->actionTrainings();
         $this->actionPolls(); 
         $this->actionSkills();

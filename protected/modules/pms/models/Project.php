@@ -76,6 +76,8 @@ class Project extends \app\components\TActiveRecord
 
     public $platform;
 
+    public $total;
+
     const STATE_NSY = 0;
 
     const STATE_PLAN = 1;
@@ -1269,6 +1271,12 @@ class Project extends \app\components\TActiveRecord
     {
         $model = Milestone::find()->where([
             'project_id' => $this->id
+        ])->where([
+            'not in',
+            'state_id',
+            [
+                Milestone::STATE_INCOMPLETE
+            ]
         ]);
         if (! empty($model))
             return $model->sum('amount');
@@ -1289,72 +1297,67 @@ class Project extends \app\components\TActiveRecord
             'project_id' => $this->id
         ])
             ->andWhere([
-            '!=',
+            'in',
             'state_id',
-            Milestone::STATE_COMPLETED
+            [
+                Milestone::STATE_NSY,
+                Milestone::STATE_ONGOING
+            ]
         ])
             ->sum('amount');
     }
 
     public function getPaidInvoices()
     {
-        $paidInvoice = Invoice::find()->select('SUM(amount) as sum')->where([
+        $query = Invoice::find()->where([
             'project_id' => $this->id,
             'state_id' => Invoice::STATE_PAID
         ]);
 
-        if (! empty($paidInvoice))
-            foreach ($paidInvoice->each() as $paid) {
-                if (isset($paid->sum)) {
-                    return $paid->sum;
-                }
-            }
-
-        return 0;
+        $total = $query->sum('amount');
+        $invoice = $query->one();
+        if (! empty($invoice) && $total > 0) {
+            $total = $total / $invoice->currency->ex_rate;
+        }
+        return $total;
     }
 
     public function getInvoicesTotalExpected()
     {
         $total = 0;
-        $query = Invoice::find()->select('SUM(amount) as amount')->where([
+        $query = Invoice::find()->where([
             'project_id' => $this->id
         ]);
         $query->andWhere([
             'state_id' => Invoice::STATE_SUBMITTED
         ]);
 
-        $expectedInvoices = $query;
-        if (! empty($expectedInvoices))
-            foreach ($expectedInvoices->each() as $expectedInvoice) {
-                if (isset($expectedInvoice->amount)) {
-                    $total = $expectedInvoice->amount;
-                    return $total;
-                }
-            }
-
+        $total = $query->sum('amount');
+        $invoice = $query->one();
+        if (! empty($invoice) && $total > 0) {
+            $total = $total / $invoice->currency->ex_rate;
+        }
         return $total;
     }
 
     public function getPendingInvoices()
     {
-        $amount = 0;
-        $result = Invoice::find()->select('SUM(amount) as amount')
-            ->where([
+        $query = Invoice::find()->where([
             'project_id' => $this->id
-        ])
-            ->andWhere([
-            'not',
+        ])->andWhere([
+            'in',
+
+            'state_id',
             [
-                'state_id' => Invoice::STATE_PAID
+                Invoice::STATE_SUBMITTED
             ]
         ]);
-        if (! empty($result))
-            foreach ($result->each() as $data) {
-                if (isset($data->amount)) {
-                    return $data->amount;
-                }
-            }
-        return $amount;
+        $total = $query->sum('amount');
+        $invoice = $query->one();
+        if (! empty($invoice) && $total > 0) {
+            $total = $total / $invoice->currency->ex_rate;
+        }
+        return $total;
     }
 
     public function getPendingTasks()

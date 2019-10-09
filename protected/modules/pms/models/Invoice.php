@@ -448,11 +448,16 @@ class Invoice extends \app\components\TActiveRecord
     {
         $total = 0;
         $results = self::find()->alias('i')
+            ->select([
+            'SUM(`amount`) as sum'
+        ])
             ->joinWith("project as p")
             ->where([
-            '!=',
+            'in',
             'i.state_id',
-            self::STATE_PAID
+            [
+                self::STATE_SUBMITTED
+            ]
         ]);
 
         if ($company_id != null) {
@@ -464,7 +469,7 @@ class Invoice extends \app\components\TActiveRecord
 
             foreach ($results->each() as $result) {
 
-                $total += $result->amount;
+                $total += $result->getExchangedAmount('sum');
             }
         }
 
@@ -475,11 +480,20 @@ class Invoice extends \app\components\TActiveRecord
     {
         $total = 0;
         $results = self::find()->alias('i')
+            ->select([
+            'SUM(`amount`) as sum'
+        ])
             ->joinWith('project as p')
+            ->groupBy([
+            'currency_type_id'
+        ])
             ->where([
-            '!=',
+            'in',
             'i.state_id',
-            self::STATE_PAID
+            [
+                self::STATE_SUBMITTED,
+                self::STATE_PAID
+            ]
         ]);
         if ($company_id != null) {
             $results->andWhere([
@@ -490,7 +504,7 @@ class Invoice extends \app\components\TActiveRecord
 
             foreach ($results->each() as $result) {
 
-                $total += $result->amount;
+                $total += $result->getExchangedAmount('sum');
             }
         }
 
@@ -677,35 +691,28 @@ class Invoice extends \app\components\TActiveRecord
         $models = self::find()->select([
             'SUM(amount) as sum'
         ]);
+
+        $models->andWhere([
+            '>=',
+            'DATE(`created_on`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`created_on`)',
+            $end_date
+        ]);
         if ($state != null) {
+
             $models->andWhere([
-                '>=',
-                'DATE(`paid_on`)',
-                $start_date
-            ])
-                ->andWhere([
-                '<=',
-                'DATE(`paid_on`)',
-                $end_date
-            ])
-                ->andWhere([
                 'state_id' => $state
             ]);
-        } else {
-            $models->andWhere([
-                '>=',
-                'DATE(`created_on`)',
-                $start_date
-            ])->andWhere([
-                '<=',
-                'DATE(`created_on`)',
-                $end_date
-            ]);
         }
-
+        $models->groupBy([
+            'currency_type_id'
+        ]);
         if ($models != null) {
             foreach ($models->each() as $model) {
-                $total += $model->sum;
+                $total += $model->getExchangedAmount('sum');
             }
         }
         return round($total);
@@ -739,7 +746,9 @@ class Invoice extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        $models->distinct('currency_type');
+        $models->groupBy([
+            'currency_type_id'
+        ]);
         if ($models != null) {
             foreach ($models->each() as $model) {
                 $total += $model->getExchangedAmount('sum');
