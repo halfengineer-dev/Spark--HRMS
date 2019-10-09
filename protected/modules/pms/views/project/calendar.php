@@ -177,7 +177,7 @@ echo yii2fullcalendar::widget([
         'ajaxEvents' => Url::to([
             '/timetrack/default/jsoncalendar'
         ]),
-        'eventClick' => new JsExpression($JSEventClick)
+        //'eventClick' => new JsExpression($JSEventClick)
     ]
 ]);
 ?>
