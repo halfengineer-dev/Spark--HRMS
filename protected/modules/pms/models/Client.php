@@ -575,27 +575,28 @@ class Client extends \app\components\TActiveRecord
     {
         $total = 0;
 
-        $query = Invoice::find()->alias('i')->select([
+        $query = Invoice::find()->alias('i');
+        $query->select([
             'SUM(i.amount) as sum'
         ]);
         $query->groupBy([
             'currency_type_id'
-        ]);
+        ]); 
         //$query->joinWith('project as p');
 
-        $query->andWhere([
+        $query->where([
             'i.state_id' => Invoice::STATE_PAID
         ]);
         $query->andWhere([
             'client_id' => $this->id
         ]);
 
-        foreach ($query->each() as $model) {
+         foreach ($query->each() as $model) {
             // TODO: currency check missing
             $total = $total + $model->getExchangedAmount('sum');
-        }
+        } 
 
-        return $total;
+        return $total;//$query->sum('amount');
     }
 
     public static function favoriteClient()

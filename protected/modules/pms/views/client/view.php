@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'client-detail-view',
         'model' => $model,
         'options' => [
@@ -46,10 +46,11 @@ echo \app\components\TDetailView::widget([
             'skype_id',
             'address',
             'country',
-           /*  [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),], */
+            [
+                'attribute' => 'amount',
+                'format' => 'raw',
+                'value' => $model->getTotalSpend(). 'USD',
+            ],
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',

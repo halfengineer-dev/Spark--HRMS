@@ -759,8 +759,6 @@ class Invoice extends \app\components\TActiveRecord
 
     public function getExchangedAmount($attribute = null, $auto = true)
     {
-        $currency = 'USD';
-        $amount = 0;
         if ($attribute == null) {
             if ($this->hasAttribute('amount'))
                 $attribute = 'amount';
@@ -768,20 +766,16 @@ class Invoice extends \app\components\TActiveRecord
 
         $currency_model = null;
 
-        if ($this->hasAttribute('currency_id') && isset($this->currency_id))
-            $currency_model = Currency::getByType($this->currency_id);
+        if ($this->hasAttribute('currency_type_id') && isset($this->currency_type_id))
+            $currency_model = Currency::getByType($this->currency_type_id);
 
         if ($currency_model == null) {
-            $currency_model = Currency::getByName($currency);
+            $currency_model = Currency::getByName('USD');
         }
-        $currency = $currency_model->name;
 
         $amount = isset($this->$attribute) ? $this->$attribute : 0;
 
-        if ($auto && $currency !== 'USD') {
-            $amount = $amount / $currency_model->getCurrencyLog();
-            $currency = 'USD';
-        }
+        $amount = ($amount / $currency_model->getCurrencyLog());
 
         return round($amount);
     }

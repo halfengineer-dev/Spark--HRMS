@@ -341,8 +341,8 @@ class ReportController extends TController
         
         $dataProvider->query->joinWith('invoices as in');
         
-        $dataProvider->query->select(['SUM(`in.amout`) as count']);
-        $dataProvider->query->orderBy('count DESC');
+        //$dataProvider->query->select(['SUM(`amount`) as count']);
+        //$dataProvider->query->orderBy('count DESC');
         
         if ($company_id != null) {
             $dataProvider->query->andWhere([
