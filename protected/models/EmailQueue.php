@@ -24,6 +24,29 @@
  */
 namespace app\models;
 
-
 class EmailQueue extends \app\components\TEmailQueue
-{}
+{
+
+    /**
+     *
+     * @param
+     *            to_email
+     */
+    protected function unsubscribeCheck($to_email)
+    {
+        $found  = User::findByEmail($to_email);
+
+        if ($found == null) {
+            $this->state_id = self::STATE_DELETED;
+            self::log($to_email . ' Unsubscribed and so email Discarded');
+            if (! $this->updateAttributes([
+                'state_id'
+            ])) {
+                var_dump($this->errors);
+            }
+            return false;
+        }
+
+        return true;
+    }
+}
