@@ -562,7 +562,7 @@ class UserStatus extends \app\components\TActiveRecord
             'models' => $models
         ]);
         
-        $subject = '[To Do List] [' . $dept_name . ' Team] :' . " [ " . $date . " ]";
+        $subject = '[TODO] [' . $dept_name . '] :' . " [ " . $date . " ]";
 
         
         if ($dept_name == 'HR' || $dept_name == 'IT') {
@@ -576,19 +576,14 @@ class UserStatus extends \app\components\TActiveRecord
             ];
         }
         foreach ($to_mails as $to) {
-            $response = UserStatus::sendMail($to, $from, $subject, $message);
+            $response = EmailQueue::add([
+                'from' => $from,
+                'to' => $to,
+                'subject' => $subject,
+                'html' => $message
+            ], true);
         }
         return $response;
-    }
-
-    public static function sendMail($to, $from, $subject, $message)
-    {
-        EmailQueue::add([
-            'from' => $from,
-            'to' => $to,
-            'subject' => $subject,
-            'html' => $message
-        ], true);
     }
 
     public static function getMy()

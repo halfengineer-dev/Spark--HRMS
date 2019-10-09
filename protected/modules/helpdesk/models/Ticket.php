@@ -502,13 +502,14 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = '[' . $this . ']' . $this->title . ' State Changed to ' . $this->getState();
+        $subject = '[Ticket-' . $this->id . ']' . $this->title . ' State Changed to ' . $this->getState();
         return $subject;
     }
 
     public function getContent($old_state)
     {
-        $msg = 'TICKET: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        $msg .= $this->linkify();
         return $msg;
     }
 
