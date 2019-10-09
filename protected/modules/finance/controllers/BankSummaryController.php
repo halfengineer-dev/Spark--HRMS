@@ -58,17 +58,6 @@ class BankSummaryController extends TController
                             'HR',
                             'Directors'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

@@ -34,8 +34,8 @@ class Module extends TModule
         return self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::isAdmin(), [
             self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isAdmin()),
             self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'lock', User::hasRole('Employee')),
-            self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
+            //self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
+            //self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
             self::addMenu(\Yii::t('app', 'Permissions'), '//helpdesk/permission', 'lock', User::hasRole('Employee'))
         ]);
     }

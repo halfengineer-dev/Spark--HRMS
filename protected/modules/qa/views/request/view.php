@@ -153,11 +153,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelUrl('Bugs [' . $model->project->getIssues()
-    ->count() . ']', Url::toRoute([
-    '/pms/task/issue',
-    'id' => $model->project_id
-]));
+$this->context->addPanel('Bugs', 'issues', 'Issue', $model);
 $this->context->addPanelPage('UnderReview Tasks [' . $model->project->getUnderReview()
     ->count() . ']', $model, 'under-review');
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);

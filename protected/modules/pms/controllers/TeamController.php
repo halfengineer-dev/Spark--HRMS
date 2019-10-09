@@ -25,6 +25,7 @@ use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -134,7 +135,7 @@ class TeamController extends TController
 
     public function actionProjectStatus()
     {
-        $searchModel = new \app\modules\pms\models\search\ProjectStatus();
+        $searchModel = new ProjectStatusSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         return $this->render('project-status', [
             'searchModel' => $searchModel,

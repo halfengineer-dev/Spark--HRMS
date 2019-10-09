@@ -23,6 +23,7 @@ use app\modules\qa\models\search\Issue as IssueSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Url;
 
 /**
  * IssueController implements the CRUD actions for Issue model.
@@ -387,10 +388,7 @@ class IssueController extends TController
                         $this->menu['task'] = [
                             'label' => '<span class="glyphicon glyphicon-plus">Convert to Task</span>',
                             'title' => Yii::t('app', 'Convert to task'),
-                            'url' => [
-                                '/pms/task/add',
-                                'id' => isset($model->testRequest->project)? $model->testRequest->project->id: ""
-                            ]
+                            'url' => Url::toRoute(['/pms/task/add','id'=>null,'bug'=>$model->id]),
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['delete'] = [

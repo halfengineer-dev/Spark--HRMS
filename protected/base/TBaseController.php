@@ -146,7 +146,9 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income-type', 'money', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Asset'), '//asset/type/index', 'bars', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'QA'), '//qa/type', 'question', User::hasRole('Employee')),
-                self::addMenu(Yii::t('app', 'Vendor'), '//finance/vendor-type', 'question', User::isAdmin())
+                self::addMenu(Yii::t('app', 'Vendor'), '//finance/vendor-type', 'question', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
             ])
         ];
         if (TModule::isAllowed('pms')) {
@@ -168,13 +170,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Bugs'), '//qa/issue', 'lock', User::hasRole('Employee'))
             ]);
         }
-        if (yii::$app->hasModule('gitlab')) {
-            $nav_left['it'] = self::addMenu(Yii::t('app', 'IT'), '#', 'key ', User::isAdmin(), [
-                self::addMenu(Yii::t('app', 'Home'), '//asset', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Devices'), '//asset/device', 'th-list', User::isManager()),
-                self::addMenu(Yii::t('app', 'Connections'), '//asset/connection', 'plug', User::isManager()),
-                self::addMenu(Yii::t('app', 'Providers'), '//asset/provider', 'link', User::isManager())
-            ]);
+        if (yii::$app->hasModule('asset')) {
+                $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', User::hasDepartment("PC"), [

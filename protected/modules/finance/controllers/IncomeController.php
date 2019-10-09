@@ -58,17 +58,6 @@ class IncomeController extends TController
                             'Marketing',
                             'Directors'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

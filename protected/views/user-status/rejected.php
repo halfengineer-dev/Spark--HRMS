@@ -42,7 +42,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <?php Pjax::begin(['id'=>'user-status-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'user-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -66,12 +66,13 @@ echo TGridView::widget([
             'extraTime',
             'finalTime',
             [
-                'attribute' => 'User',
+                'attribute' => 'created_by_id',
+                'header' => 'User',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('created_by_id');
+                    return $data->getRelatedDataLink('created_by_id');
                 }
-                ],
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

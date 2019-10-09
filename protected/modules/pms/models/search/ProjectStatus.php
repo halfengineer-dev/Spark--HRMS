@@ -5,9 +5,7 @@
  */
 namespace app\modules\pms\models\search;
 
-use app\models\User;
 use app\modules\pms\models\ProjectStatus as ProjectStatusModel;
-use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 
@@ -29,7 +27,7 @@ class ProjectStatus extends ProjectStatusModel
                     'id',
                     'work_time',
                     'state_id',
-                    'type_id',
+                    'type_id'
                 ],
                 'integer'
             ],
@@ -43,9 +41,9 @@ class ProjectStatus extends ProjectStatusModel
                 'project_id',
                 'integer',
                 'when' => function ($model) {
-                return is_numeric($model->project_id);
+                    return is_numeric($model->project_id);
                 }
-                ],
+            ],
             [
                 [
                     'date',
@@ -87,17 +85,23 @@ class ProjectStatus extends ProjectStatusModel
         $query = ProjectStatusModel::find()->alias('t')
             ->joinWith('project as p')
             ->joinWith('createdBy as c');
-        if (Yii::$app->controller->action->id == 'rejected') {
-            $query = $query->andWhere([
-                't.state_id' => ProjectStatusModel::STATE_REJECTED
+
+        if (\Yii::$app->user->identity->hasRank(100000)) {}
+        elseif (\Yii::$app->user->identity->hasRank(10000) && \Yii::$app->user->identity->type_id != '5') {
+            $query->andWhere([
+                'not in',
+                'c.type_id',
+                ['5','6']
             ]);
-        }
-        
-        if (! User::isAdmin() && empty($this->project_id)) {
+        } elseif (\Yii::$app->user->identity->hasRank(1000)) {
+            $query->andWhere([
+                'c.type_id' => \Yii::$app->user->identity->type_id
+            ]);
+        } else {
             $query->andWhere([
                 't.created_by_id' => \Yii::$app->user->id
             ]);
-        } 
+        }
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
