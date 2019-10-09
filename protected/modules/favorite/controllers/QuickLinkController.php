@@ -61,17 +61,6 @@ class QuickLinkController extends TController
                         'ranks' => [
                             '>=100'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

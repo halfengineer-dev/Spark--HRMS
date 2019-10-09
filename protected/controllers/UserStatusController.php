@@ -315,7 +315,9 @@ class UserStatusController extends TController
     public function actionRejected()
     {
         $searchModel = new UserStatusSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $params = Yii::$app->request->queryParams;
+        $params['UserStatus']['state_id'] = UserStatus::STATE_REJECTED;
+        $dataProvider = $searchModel->search($params);
         return $this->render('rejected', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

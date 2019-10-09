@@ -92,9 +92,9 @@ class Ticket extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_NEW => "default",
-            self::STATE_ASSIGNED => "info",
+            self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
-            self::STATE_UNDERREVIEW => "success",
+            self::STATE_UNDERREVIEW => "default",
             self::STATE_HOLD => "warning",
             self::STATE_FIXED => "success",
             self::STATE_REJECTED => "danger"

@@ -53,6 +53,14 @@ use yii\widgets\Pjax;
             'extraTime',
             'finalTime',
             [
+                'attribute' => 'created_by_id',
+                'header' => 'User',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+            [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,

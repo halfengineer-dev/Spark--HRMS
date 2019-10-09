@@ -3,6 +3,14 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\helpdesk\models;
+
+use app\models\Department;
+use app\models\EmailQueue;
+use app\models\User;
+use app\modules\notification\models\Notification;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_helpdesk_permission".
@@ -26,15 +34,6 @@
  * @property Type $helpdesk
  * @property TicketType $type
  */
-namespace app\modules\helpdesk\models;
-
-use app\models\Department;
-use app\models\EmailQueue;
-use app\models\User;
-use app\modules\notification\models\Notification;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Permission extends \app\components\TActiveRecord
 {
 
@@ -90,9 +89,9 @@ class Permission extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_NEW => "default",
-            self::STATE_ASSIGNED => "info",
+            self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
-            self::STATE_UNDERREVIEW => "success",
+            self::STATE_UNDERREVIEW => "default",
             self::STATE_HOLD => "warning",
             self::STATE_FIXED => "success",
             self::STATE_REJECTED => "danger"
@@ -452,7 +451,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = '[ Permission-' . $this->id. ']' . $this->title . ' State Changed to ' . $this->getState();
+        $subject = '[ Permission-' . $this->id . ']' . $this->title . ' State Changed to ' . $this->getState();
         return $subject;
     }
 

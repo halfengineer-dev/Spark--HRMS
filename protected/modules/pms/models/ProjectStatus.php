@@ -90,8 +90,8 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_DRAFT => "default",
-            self::STATE_SUBMITTED => "primary",
-            self::STATE_APPROVED => "success",
+            self::STATE_SUBMITTED => "success",
+            self::STATE_APPROVED => "primary",
             self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
@@ -429,7 +429,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 ]);
 
                 if ($timers->count() > 0) {
-                    $this->work_done .= $task->getRelatedDataLink('title') . ' [' . $task->created_on . ' ] [' . $task->getPriority($task->priority_id) . ' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
+                    $this->work_done .= $task->linkify() . ' [' . $task->created_on . ' ] [' . $task->getPriority($task->priority_id) . ' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
                     if (! empty($commits)) {
                         foreach ($commits as $commit) {
                             $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->url . "<br/><br/>";

@@ -82,13 +82,19 @@ class UserStatus extends UserStatusModel
     public function search($params)
     {
         $query = UserStatusModel::find()->alias("t")->joinWith('createdBy as u');
-        if (Yii::$app->controller->action->id == 'rejected') {
-            $query = $query->andWhere([
-                't.state_id' => UserStatusModel::STATE_REJECTED
+      
+        if (\Yii::$app->user->identity->hasRank(100000) || \Yii::$app->user->identity->type_id == '5') {}
+        elseif (\Yii::$app->user->identity->hasRank(10000)) {
+            $query->andWhere([
+                'not in',
+                'u.type_id',
+                ['5','6']
             ]);
-        }
-
-        if (! User::isAdmin()) {
+        } elseif (\Yii::$app->user->identity->hasRank(1000)) {
+            $query->andWhere([
+                'u.type_id' => \Yii::$app->user->identity->type_id
+            ]);
+        } else {
             $query->andWhere([
                 't.created_by_id' => \Yii::$app->user->id
             ]);
