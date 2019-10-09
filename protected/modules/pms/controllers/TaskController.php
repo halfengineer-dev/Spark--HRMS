@@ -57,8 +57,7 @@ class TaskController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone',
-                           
+                            'clone'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -69,8 +68,7 @@ class TaskController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone',
-                            
+                            'clone'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -112,7 +110,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
@@ -135,22 +133,21 @@ class TaskController extends TController
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
-                'menu'=> $this->menu['add'],
+                'menu' => $this->menu['add']
             ]);
         }
-        
+
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
 
     public function actionIssue($id)
     {
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
- 
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -167,12 +164,11 @@ class TaskController extends TController
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('issues', [
                 'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider,
-                
+                'dataProvider' => $dataProvider
             ]);
         }
     }
-        
+
     /**
      * Displays a single Task model.
      *
@@ -194,7 +190,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id =null,$ticket_id=null,$permission_id=null, $type = 2)
+    public function actionAdd($id = null, $ticket_id = null, $permission_id = null, $type = 2)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -204,7 +200,7 @@ class TaskController extends TController
         $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = $type;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if ($project == null) {
@@ -213,21 +209,21 @@ class TaskController extends TController
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
         }
-        if($ticket_id !=null){
-            $ticket= Ticket::findOne($ticket_id);
+        if ($ticket_id != null) {
+            $ticket = Ticket::findOne($ticket_id);
             if ($ticket == null) {
                 throw new NotFoundHttpException('The requested Ticket does not exist.');
             }
-            $model->title= $ticket->title;
-            $model->description= $ticket->description;     
+            $model->title = $ticket->title;
+            $model->description = $ticket->description;
         }
-        if($permission_id !=null){
+        if ($permission_id != null) {
             $permission = Permission::findOne($ticket_id);
             if ($permission == null) {
                 throw new NotFoundHttpException('The requested Ticket does not exist.');
             }
-            $model->title= $permission->title;
-            $model->description= $permission->description;
+            $model->title = $permission->title;
+            $model->description = $permission->description;
         }
         $model->checkRelatedData([
             'assign_to_id' => User::class,
@@ -244,12 +240,10 @@ class TaskController extends TController
         if ($model->load($post)) {
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
-            if(!$model->save()){
-                print_r($model->getErrors());
-               die();
-            }
+            if ($model->save()) {
 
-            return $this->redirect($model->getUrl());
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -279,8 +273,9 @@ class TaskController extends TController
             $model->start_date = date('Y-m-d H:i:s', strtotime($model->start_date));
             $model->end_date = date('Y-m-d H:i:s', strtotime($model->end_date));
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
-            $model->save();
-            return $this->redirect($model->getUrl());
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -389,14 +384,14 @@ class TaskController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Task::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Task model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -468,7 +463,6 @@ class TaskController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         ];
-                        
                     }
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
@@ -561,7 +555,7 @@ class TaskController extends TController
                     'view',
                     'id' => $id
                 ]);
-            } 
+            }
         }
 
         return $this->render('conclusion', [

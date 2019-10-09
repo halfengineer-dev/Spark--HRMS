@@ -44,7 +44,7 @@ class TicketController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
+                            'mass'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -97,7 +97,6 @@ class TicketController extends TController
      *
      * @return mixed
      */
- 
     public function actionIndex()
     {
         $searchModel = new TicketSearch();
@@ -115,7 +114,7 @@ class TicketController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
@@ -190,8 +189,8 @@ class TicketController extends TController
         $model = new Ticket();
         $model->loadDefaultValues();
         $model->state_id = Ticket::STATE_NEW;
-      //  $model->estimated_time = 0;
-      //  $model->actual_time = 0;
+        // $model->estimated_time = 0;
+        // $model->actual_time = 0;
         $model->start_date = date('Y-m-d H:i:s');
         $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         if (is_numeric($id)) {
@@ -201,7 +200,6 @@ class TicketController extends TController
             throw new NotFoundHttpException('The requested type does not exist.');
         }
         $model->helpdesk_id = $id;
-
 
         $model->checkRelatedData([
             'assign_to_id' => User::class,
@@ -218,12 +216,9 @@ class TicketController extends TController
         if ($model->load($post)) {
             $model->actual_time = isset($post['Ticket']['actual_time']) ? $post['Ticket']['actual_time'] : '0';
             $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
-            if(!$model->save()){
-                print_r($model->getErrors());
-                die();
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
             }
-            
-            return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -261,7 +256,7 @@ class TicketController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $model->estimated_time = $model->getEstimatedTime();
 
         $post = \yii::$app->request->post();
@@ -387,7 +382,7 @@ class TicketController extends TController
         }
         return $response;
     }
-    
+
     public function actionConclusion($id)
     {
         $model = $this->findModel($id);
@@ -408,12 +403,12 @@ class TicketController extends TController
                 ]);
             }
         }
-        
+
         return $this->render('conclusion', [
             'model' => $model
         ]);
     }
-    
+
     /**
      * Finds the Ticket model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -535,13 +530,17 @@ class TicketController extends TController
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus">Add to Task</span>',
                             'title' => Yii::t('app', 'Add to Task'),
-                            'url' => Url::toRoute(['/pms/task/add','id'=>null,'ticket_id'=>$model->id]),
+                            'url' => Url::toRoute([
+                                '/pms/task/add',
+                                'id' => null,
+                                'ticket_id' => $model->id
+                            ]),
                             'visible' => User::hasRole('Manager')
                         ];
                         $this->menu['reassign'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
                             'title' => Yii::t('app', 'Reassign'),
-                            'url' => $model->getUrl('reassign'),
+                            'url' => $model->getUrl('reassign')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

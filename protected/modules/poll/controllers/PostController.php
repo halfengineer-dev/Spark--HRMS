@@ -239,18 +239,13 @@ class PostController extends TController
                     $new->state_id = PollUser::STATE_ACTIVE;
                     $new->poll_id = $id;
                     $new->user_id = $sessionId;
-                    if (! $new->save()) {
-                        print_r($new->getErrors());
-                    }
+                    $new->save();
                     if (! empty($announcementCategory && $user != null)) {
                         $postUser->user_id = $sessionId;
                         $postUser->announcement_id = $announcemnt->id;
                         $postUser->state_id = PostUser::STATE_ACTIVE;
                         $postUser->department_id = $user->type_id;
-                        if (! $postUser->save()) {
-                            print_r($new->getErrors());
-                            die();
-                        }
+                        $postUser->save();
                     }
                 }
                 return $this->redirect([
