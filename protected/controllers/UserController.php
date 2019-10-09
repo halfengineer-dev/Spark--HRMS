@@ -59,8 +59,9 @@ class UserController extends TController
                             'image-manager',
                             'image-upload',
                             'theme-param',
-                            'ajax',
-                            'image'
+                            'image',
+                            'ajax'
+                           
                         ],
                         'allow' => true,
                         'ranks' => [
