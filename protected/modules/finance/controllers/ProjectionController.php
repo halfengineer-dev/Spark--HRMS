@@ -58,17 +58,6 @@ class ProjectionController extends TController
                             'Marketing',
                             'Directors'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

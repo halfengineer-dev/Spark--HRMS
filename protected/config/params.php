@@ -13,10 +13,10 @@ return [
     'youtube' => 'https://www.youtube.com/watch?v=mnqcVy3S1a4',
     'google' => 'https://plus.google.com/112315441761171420277',
     'user.passwordResetTokenExpire' => 3600,
-    'user.passwordchangeExpireDays' => 90, // days
+    'user.passwordchangeExpireDays' => 180, // days
     'hr_email'  => 'hr@toxsltech.com',
     'it_email'  => 'it@toxsltech.com',
     //'leaveRequestEmail'=>'support@toxsltech.com',
     //'domain' => 'promis.one',
-    //'extBaseUrl' => 'https://promis.one/'
+    'extBaseUrl' => 'http://192.168.10.33/'
 ];

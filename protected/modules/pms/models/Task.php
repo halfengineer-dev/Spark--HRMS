@@ -163,7 +163,7 @@ class Task extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_NEW => "default",
-            self::STATE_ASSIGNED => "info",
+            self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
             self::STATE_UNDERREVIEW => "default",
             self::STATE_FIXED => "success",
@@ -202,6 +202,11 @@ class Task extends \app\components\TActiveRecord
         if (User::hasRole('Employee')) {
             return [
                 self::STATE_UNDERREVIEW => "In-Review"
+            ];
+        }
+        if (User::hasDepartment('QA')) {
+            return [
+                self::STATE_FIXED => "Fixed"
             ];
         }
     }

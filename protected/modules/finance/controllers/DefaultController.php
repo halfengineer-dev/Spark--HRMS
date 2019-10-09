@@ -35,17 +35,6 @@ class DefaultController extends TController
                         'ranks' => [
                             '>10000'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'index'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

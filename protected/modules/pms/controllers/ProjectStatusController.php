@@ -327,7 +327,9 @@ class ProjectStatusController extends TController
     public function actionRejected()
     {
         $searchModel = new ProjectStatusSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $params = Yii::$app->request->queryParams;
+        $params['ProjectStatus']['state_id'] = ProjectStatus::STATE_REJECTED;
+        $dataProvider = $searchModel->search($params);
         $this->updateMenuItems();
         return $this->render('rejected', [
             'searchModel' => $searchModel,

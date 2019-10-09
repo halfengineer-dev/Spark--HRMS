@@ -26,7 +26,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'project-status-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'project-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -62,6 +62,7 @@ echo TGridView::widget([
             /* 'created_on:datetime',*/
             [
                 'attribute' => 'created_by_id',
+                'header' => 'User',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');

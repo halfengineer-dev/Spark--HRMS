@@ -25,6 +25,7 @@ use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Permission;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\qa\models\Issue;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -190,7 +191,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id = null, $ticket_id = null, $permission_id = null, $type = 2)
+    public function actionAdd($id = null, $ticket_id = null, $permission_id = null, $type = 2, $bug=null)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -224,6 +225,16 @@ class TaskController extends TController
             }
             $model->title = $permission->title;
             $model->description = $permission->description;
+        }
+        if($bug !=null){
+            $issue = Issue::findOne($bug);
+            if ($issue == null) {
+                throw new NotFoundHttpException('The requested Issue does not exist.');
+            }
+            $model->title= $issue->title;
+            $model->description= $issue->description;
+            $model->test_request_id= $issue->test_request_id;
+            $model->project_id= $issue->testRequest->project->id;
         }
         $model->checkRelatedData([
             'assign_to_id' => User::class,

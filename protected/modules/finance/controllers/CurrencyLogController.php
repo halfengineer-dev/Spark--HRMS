@@ -57,17 +57,6 @@ class CurrencyLogController extends TController
                             'Marketing',
                             'Directors'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

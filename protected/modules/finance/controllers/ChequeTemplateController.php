@@ -63,17 +63,6 @@ class ChequeTemplateController extends TController
                             'Directors',
                             'HR'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]
