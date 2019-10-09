@@ -782,7 +782,7 @@ class Record extends \app\components\TActiveRecord
     }
     
     
-    public function searchAttendance($company_id = 0, $params)
+    public function searchAttendance($company_id = 0, $params=null)
     {
         $query = Record::find()->alias('a')
         ->joinWith('user as u')
@@ -800,7 +800,7 @@ class Record extends \app\components\TActiveRecord
         ]);
         
         
-        if (! ($this->load($params))) {
+        if (! ($this->load($params) && $params !=null)) {
             return $dataProvider;
         }
         

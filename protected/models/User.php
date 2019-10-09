@@ -2854,4 +2854,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return parent::isAllowed();
     }
+    public function getPendingWork()
+    {
+        $model = Record::find()->where([
+            'user_id' => $this->created_by_id,
+            'DATE(`day`)' => date('Y-m-d')
+        ])->one();
+        if ($model != null) {
+            $label_class = $model->getStateBadge();
+            return "&nbsp;" . $label_class . "</span>";
+        }
+        return null;
+    }
 }

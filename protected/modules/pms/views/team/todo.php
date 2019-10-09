@@ -35,7 +35,14 @@ use yii\helpers\Url;
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            'full_name',
+            [
+                'attribute' => 'full_name',
+                'header' => '<a>User</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->full_name . $data->getPendingWork();
+                }
+                ],
             [
                 'attribute' => 'type_id',
                 'header' => '<a>Department</a>',

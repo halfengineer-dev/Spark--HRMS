@@ -68,7 +68,7 @@ class ReleaseSheetController extends TController
                     ],
                     [
                         'actions' => [
-
+                            'index',
                             'view'
                         ],
                         'allow' => true,
