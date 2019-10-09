@@ -52,7 +52,7 @@ class ReportController extends TController
                         'allow' => true,
                         'groups' => [
                             'Marketing',
-                            'Project Coordinator'
+                            'PC'
                         ]
                     ],
                     [
