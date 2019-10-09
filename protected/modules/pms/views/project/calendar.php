@@ -20,6 +20,8 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+
+
 $y = Yii::$app->request->getQueryParam('y', date('Y'));
 
 $query = Invoice::find()->where([
@@ -140,11 +142,11 @@ foreach ($projects->each() as $model) {
     <?php
     // echo $this->render('_search', ['model' => $searchModel]);
     // $url = Url::toRoute(['/interview/view']);
-    $JSEventClick = <<<EOF
-    function(calEvent, jsEvent, view) {
-     window.location.href = calEvent.url;
-    }
-    EOF;
+   // $JSEventClick = <<<EOF
+   // function(calEvent, jsEvent, view) {
+   //  window.location.href = calEvent.url;
+   // }
+   // EOF;
     ?>
 
 
@@ -179,8 +181,6 @@ echo yii2fullcalendar::widget([
     ]
 ]);
 ?>
-
-		
 		
 	</div>
 
