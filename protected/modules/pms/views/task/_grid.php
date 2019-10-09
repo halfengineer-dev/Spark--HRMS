@@ -33,14 +33,19 @@ if (User::isAdmin()) {
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
+        
         'rowOptions' => function ($model, $index, $widget, $grid) {
             if (($model->isDelayed()))
                 return [
+                    'data-id' => $model->id,
+                    'style' => $this->enableRowClick ? "cursor:pointer;" : '',
                     'class' => 'lesshour',
                     'data-url' => $model->getUrl()
                 ];
             else
                 return [
+                    'data-id' => $model->id,
+                    'style' => $this->enableRowClick ? "cursor:pointer;" : '',
                     'class' => 'normal',
                     'data-url' => $model->getUrl()
                 ];
