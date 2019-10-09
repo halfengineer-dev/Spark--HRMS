@@ -200,7 +200,7 @@ abstract class TBaseController extends Controller
         }
 
         if (yii::$app->hasModule('hris')) {
-            $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::hasRole('Manager'), [
+            $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::hasRole('Employee'), [
                 self::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Template'), '//employee/template', 'lock', User::isAdmin()),
@@ -229,7 +229,7 @@ abstract class TBaseController extends Controller
 
         if (TModule::isAllowed('review'))
             $nav_left['review'] = \app\modules\review\Module::subNav();
-        if (yii::$app->hasModule('payroll'))
+        if (TModule::isAllowed('payroll'))
             $nav_left['payroll'] = \app\modules\payroll\Module::subNav();
         if (yii::$app->hasModule('training'))
             $nav_left['training'] = \app\modules\training\Module::subNav();

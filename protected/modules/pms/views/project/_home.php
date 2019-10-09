@@ -62,7 +62,8 @@ use yii\widgets\Pjax;
                             ]),
 
                             'data' => $model->getMilestonesTotal(),
-                            'header' => 'Total'
+                            'header' => 'Total',
+                            'visible' => User::hasRole('PC'),
                         ],
                         [
                             'url' => Url::toRoute([
@@ -70,7 +71,8 @@ use yii\widgets\Pjax;
                             ]),
 
                             'data' => $model->getPaidInvoices(),
-                            'header' => 'Paid'
+                            'header' => 'Paid',
+                            'visible' => User::hasRole('PC'),
                         ],
                         [
                             'url' => Url::toRoute([
@@ -78,7 +80,8 @@ use yii\widgets\Pjax;
                             ]),
 
                             'data' => $model->getInvoicesTotalExpected(),
-                            'header' => 'Expected'
+                            'header' => 'Expected',
+                            'visible' => User::hasRole('PC'),
                         ]
                     ]
                 ]);

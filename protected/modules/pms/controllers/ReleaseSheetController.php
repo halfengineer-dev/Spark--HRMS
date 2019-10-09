@@ -44,27 +44,28 @@ class ReleaseSheetController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                             'mass'
+                            'mass',
+                            'view'
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>10000'
+                            '>=10000'
                         ]
                     ],
                     [
                         'actions' => [
                             'add',
                             'update',
+                            'view',
                             'clone',
                             'ajax',
                             'message'
-                            
-                        ],                       
-                        'allow' => true,
-                        'roles' => [
-                            '1','2','8','9'
-                        ]
                         ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>5000'
+                        ]
+                    ],
                     [
                         'actions' => [
 
@@ -72,7 +73,7 @@ class ReleaseSheetController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '@',
+                            '@'
                         ]
                     ]
                 ]
@@ -214,7 +215,6 @@ class ReleaseSheetController extends TController
             'id' => $releaseId->project_id
         ])->one();
 
-    
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -239,7 +239,7 @@ class ReleaseSheetController extends TController
         $releaseId = ReleaseSheetItem::find()->where([
             'release_sheet_id' => $id
         ])->one();
-        
+
         $project = Project::find()->where([
             'id' => $releaseId->project_id
         ])->one();
@@ -263,19 +263,19 @@ class ReleaseSheetController extends TController
             'project' => $project
         ]);
     }
-    
-    public function actionMessage($id) {
-        
+
+    public function actionMessage($id)
+    {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         $department = Department::findActive();
-        if(!empty($department)){
-            $subject = "ReleaseSheet - " . date ( 'Y.m.d' );
-            foreach ($department->each() as $department){
+        if (! empty($department)) {
+            $subject = "ReleaseSheet - " . date('Y.m.d');
+            foreach ($department->each() as $department) {
                 $to = $department->email;
-                $model->sendMail ($to,$subject);
+                $model->sendMail($to, $subject);
             }
-            Yii::$app->session->setFlash ( 'success', 'Thank you!!! ReleaseSheet has been sent.' );
+            Yii::$app->session->setFlash('success', 'Thank you!!! ReleaseSheet has been sent.');
         }
         return $this->render('view', [
             'model' => $model
@@ -396,7 +396,6 @@ class ReleaseSheetController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                   
                 }
                 break;
 
