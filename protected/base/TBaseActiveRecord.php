@@ -117,27 +117,29 @@ class TBaseActiveRecord extends ActiveRecord
 
     public static function favorite()
     {
+        $query = get_called_class()::find()->alias('t');
+
+        $subQuery = Item::find()->alias('f')->select('f.model_id')->where([
+            'f.created_by_id' => \Yii::$app->user->id,
+            'f.state_id' => Item::STATE_ACTIVE,
+            'f.model_type' => get_called_class()
+        ]);
+
+        $query->andWhere([
+            'in',
+            't.id',
+            $subQuery
+        ]);
+        
+        
         $dataProvider = new ActiveDataProvider([
-            'query' => get_called_class()::find(),
+            'query' => $query,
             'sort' => [
                 'defaultOrder' => [
                     'id' => SORT_DESC
                 ]
             ]
         ]);
-
-        $subQuery = Item::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Item::STATE_ACTIVE,
-            'model_type' => get_called_class()
-        ]);
-
-        $dataProvider->query->andWhere([
-            'in',
-            't.id',
-            $subQuery
-        ]);
-
         return $dataProvider;
     }
 
@@ -150,6 +152,7 @@ class TBaseActiveRecord extends ActiveRecord
             'created_by_id' => \Yii::$app->user->id
         ]);
     }
+
     public static function log($strings)
     {
         if (php_sapi_name() == "cli") {
