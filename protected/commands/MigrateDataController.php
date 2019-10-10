@@ -70,7 +70,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionIndex()
     {
         self::log(__FUNCTION__);
-        $this->actionDesignation();
+        /*   $this->actionDesignation();
         $this->actionUsers();
         $this->actionAwardType();
         $this->actionWarnings();
@@ -82,7 +82,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionTestCase();
             $this->actionProjects(); 
         $this->actionReleaseSheets();
-        /*    $this->actionProjectAgreements();
+          $this->actionProjectAgreements();
         $this->actionTrainings();
         $this->actionPolls(); 
         $this->actionSkills();
@@ -95,12 +95,13 @@ class MigrateDataController extends TMigrateDataController
         $this->actionAttendance();
         $this->actionHolidays();
         $this->actionLeaveRequest();
-        // $this->actionAnnoucements();
+        $this->actionAnnoucements();
         $this->actionUserStatus();
         $this->actionProjectStatus();
         $this->actionQaDevices();
         $this->actionTemplate();
         $this->actionEmployeeDocuments(); */
+        $this->actionTemplate();
         $this->actionUpdateProfiles();
     }
 
