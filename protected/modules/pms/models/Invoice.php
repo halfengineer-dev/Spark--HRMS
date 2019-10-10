@@ -460,7 +460,7 @@ class Invoice extends \app\components\TActiveRecord
         return $query;
     }
 
-    public static function getExpextedTotal($company_id = null, $projectsQuery = null)
+    public static function getExpextedTotal($company_id = null, $manager_id = null)
     {
         $total = 0;
         $query = self::find()->alias('i')
@@ -470,6 +470,7 @@ class Invoice extends \app\components\TActiveRecord
             ->groupBy([
             'currency_type_id'
         ])
+            ->joinWith("project as p")
             ->where([
             'in',
             'i.state_id',
@@ -480,14 +481,12 @@ class Invoice extends \app\components\TActiveRecord
 
         if ($company_id != null) {
             $query->andWhere([
-                'p.company_id' => $company_id
+                'i.company_id' => $company_id
             ]);
         }
-        if ($projectsQuery) {
-            $query->where([
-                'in',
-                'i.project_id',
-                $projectsQuery->scalar()
+        if ($manager_id) {
+            $query->andWhere([
+                'p.manager_id' => $manager_id
             ]);
         }
         foreach ($query->each() as $result) {
@@ -498,13 +497,14 @@ class Invoice extends \app\components\TActiveRecord
         return $total;
     }
 
-    public static function getProjectedTotal($company_id = null, $projectsQuery = null)
+    public static function getProjectedTotal($company_id = null, $manager_id = null)
     {
         $total = 0;
         $query = self::find()->alias('i')
             ->select([
             'SUM(`amount`) as sum'
         ])
+            ->joinWith('project as p')
             ->groupBy([
             'currency_type_id'
         ])
@@ -518,14 +518,12 @@ class Invoice extends \app\components\TActiveRecord
         ]);
         if ($company_id != null) {
             $query->andWhere([
-                'p.company_id' => $company_id
+                'i.company_id' => $company_id
             ]);
         }
-        if ($projectsQuery) {
-            $query->where([
-                'in',
-                'i.project_id',
-                $projectsQuery->scalar()
+        if ($manager_id) {
+            $query->andWhere([
+                'p.manager_id' => $manager_id
             ]);
         }
 

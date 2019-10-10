@@ -28,6 +28,7 @@ use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
+use app\modules\pms\models\Client;
 
 class ReportController extends TController
 {
@@ -101,6 +102,9 @@ class ReportController extends TController
                 'id' => SORT_DESC
             ]
         ];
+        
+        $dataProvider->pagination->pageSize=100;
+        
         if ($company_id != null) {
             $dataProvider->query->andWhere([
                 't.company_id' => $company_id
