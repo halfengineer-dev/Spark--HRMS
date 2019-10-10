@@ -1,8 +1,26 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\qa\models;
+
+use app\models\EmailQueue;
+use app\models\User;
+use app\models\UserRole;
+use app\modules\notification\models\Notification;
+use app\modules\pms\models\Platform;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_qa_request".
@@ -31,19 +49,6 @@
  * @property TestPlan $testPlan
  * @property Type $type
  */
-namespace app\modules\qa\models;
-
-use app\models\EmailQueue;
-use app\models\User;
-use app\models\UserRole;
-use app\modules\notification\models\Notification;
-use app\modules\pms\models\Platform;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\Task;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-
 class Request extends \app\components\TActiveRecord
 {
 
@@ -567,17 +572,17 @@ class Request extends \app\components\TActiveRecord
                         return false;
                     break;
                 case self::STATE_INPROGRESS:
-                    $this->start_date = date("Y-m-d H:i:s");
+                    $this->start_date = date("Y-m-d");
                     break;
                 case self::STATE_INREVIEW:
                     if (! $this->isAllowed())
                         return false;
 
-                    $this->end_date = date('Y-m-d H:i:s');
+                    $this->end_date = date('Y-m-d');
                     break;
 
                 case self::STATE_HOLD:
-                    $this->start_date = date("Y-m-d H:i:s");
+                    $this->start_date = date("Y-m-d");
                     break;
                 case self::STATE_CLOSED:
                     // $this->end_date = date("Y-m-d H:i:s");
@@ -1047,7 +1052,7 @@ class Request extends \app\components\TActiveRecord
 
         return parent::isAllowed();
     }
-    
+
     public function getTimerStatus()
     {
         $timer = Timer::find()->where([
@@ -1060,5 +1065,26 @@ class Request extends \app\components\TActiveRecord
             return null;
         }
     }
+    public static function getMy($user_id = null)
+    {
+        if ($user_id == null) {
+            $user_id = \Yii::$app->user->id;
+        }
+        $request = self::find()->Where([
+            'not in',
+            'state_id',
+            [
+                self::STATE_CLOSED
+            ]
+        ]);
+        if (! User::isAdmin()) {
+            $request->andWhere([
+                'assign_to_id' => $user_id
+            ]);
+        }
+        
+        return $request;
+    }
+    
 }
 

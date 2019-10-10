@@ -23,14 +23,23 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 <div class="wrapper">
 	<div class="user-index">
+
+		<div class="panel">
+			<div class="panel-body">
+				<div class="page-head">
+					<h1 class="pull-left"><?php echo Yii::t('app','Helpdesk');?> </h1>
+				</div>
+				<div class="text-right">
+				<?php echo Html::a('',Url::toRoute(['select']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?></div>
+			</div>
+		</div>
 		<div class=" panel ">
 
 			<div class="ticket-index">
 
 
 				<div class="panel-body">
-					<div class="text-right">
-				<?php echo Html::a('',Url::toRoute(['select']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?></div>
+
 
 					<div class="content-section clearfix">
 				<?php
