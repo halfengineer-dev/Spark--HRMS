@@ -28,7 +28,6 @@ use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
-use app\modules\pms\models\Client;
 
 class ReportController extends TController
 {

@@ -203,7 +203,7 @@ class Invoice extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'description',
+                    'description'
                 ],
                 'string'
             ],
@@ -255,7 +255,7 @@ class Invoice extends \app\components\TActiveRecord
                     'transaction'
                 ],
                 'trim'
-            ],
+            ]
         ];
     }
 
@@ -460,14 +460,16 @@ class Invoice extends \app\components\TActiveRecord
         return $query;
     }
 
-    public static function getExpextedTotal($company_id = null)
+    public static function getExpextedTotal($company_id = null, $projectsQuery = null)
     {
         $total = 0;
-        $results = self::find()->alias('i')
+        $query = self::find()->alias('i')
             ->select([
             'SUM(`amount`) as sum'
         ])
-            ->joinWith("project as p")
+            ->groupBy([
+            'currency_type_id'
+        ])
             ->where([
             'in',
             'i.state_id',
@@ -477,29 +479,32 @@ class Invoice extends \app\components\TActiveRecord
         ]);
 
         if ($company_id != null) {
-            $results->andWhere([
+            $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-        if (! empty($results)) {
+        if ($projectsQuery) {
+            $query->where([
+                'in',
+                'i.project_id',
+                $projectsQuery->scalar()
+            ]);
+        }
+        foreach ($query->each() as $result) {
 
-            foreach ($results->each() as $result) {
-
-                $total += $result->getExchangedAmount('sum');
-            }
+            $total += $result->getExchangedAmount('sum');
         }
 
         return $total;
     }
 
-    public static function getProjectedTotal($company_id = null)
+    public static function getProjectedTotal($company_id = null, $projectsQuery = null)
     {
         $total = 0;
-        $results = self::find()->alias('i')
+        $query = self::find()->alias('i')
             ->select([
             'SUM(`amount`) as sum'
         ])
-            ->joinWith('project as p')
             ->groupBy([
             'currency_type_id'
         ])
@@ -512,16 +517,21 @@ class Invoice extends \app\components\TActiveRecord
             ]
         ]);
         if ($company_id != null) {
-            $results->andWhere([
+            $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-        if (! empty($results)) {
+        if ($projectsQuery) {
+            $query->where([
+                'in',
+                'i.project_id',
+                $projectsQuery->scalar()
+            ]);
+        }
 
-            foreach ($results->each() as $result) {
+        foreach ($query->each() as $result) {
 
-                $total += $result->getExchangedAmount('sum');
-            }
+            $total += $result->getExchangedAmount('sum');
         }
 
         return $total;
