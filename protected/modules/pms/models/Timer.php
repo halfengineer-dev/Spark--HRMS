@@ -544,4 +544,8 @@ class Timer extends \app\components\TActiveRecord
 
         return $timer;
     }
+    protected function processFeed($insert, $changedAttributes)
+    {
+        //Skipp for now
+    }
 }
