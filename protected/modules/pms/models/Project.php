@@ -1544,29 +1544,29 @@ class Project extends \app\components\TActiveRecord
         }
     }
     
-    protected function processFeed($insert, $changedAttributes)
-    {
-        if ($insert)
-            $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
-            else {
-                $msg = 'Modified ' . $this->label();
-                foreach ($changedAttributes as $key => $change) {
-                    if (! empty($change)) {
-                        if ($key == 'state_id') {
-                            $change = $this->getState();
-                        }
-                        if ($key == 'type_id') {
-                            $change = $this->type;
-                        }
-                        $msg .= " " . Inflector::camel2words($key) . " : $change ,";
-                    }
-                }
-            }
+//     protected function processFeed($insert, $changedAttributes)
+//     {
+//         if ($insert)
+//             $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
+//             else {
+//                 $msg = 'Modified ' . $this->label();
+//                 foreach ($changedAttributes as $key => $change) {
+//                     if (! empty($change)) {
+//                         if ($key == 'state_id') {
+//                             $change = $this->getState();
+//                         }
+//                         if ($key == 'type_id') {
+//                             $change = $this->type;
+//                         }
+//                         $msg .= " " . Inflector::camel2words($key) . " : $change ,";
+//                     }
+//                 }
+//             }
             
-            if ($this->hasAttribute('id')) {
-                $this->updateFeeds($msg);
-            }
-    }
+//             if ($this->hasAttribute('id')) {
+//                 $this->updateFeeds($msg);
+//             }
+//     }
     
     public static function findActive($state_id = 1)
     {

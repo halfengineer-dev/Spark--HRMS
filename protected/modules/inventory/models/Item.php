@@ -370,15 +370,14 @@ class Item extends \app\components\TActiveRecord
             $email = User::find()->where([
                 'id' => $this->created_by_id
             ])->one();
-            $to_mail = $email->email;
             EmailQueue::add([
-                'to' => $to_mail,
+                'to' => $email->email,
                 'subject' => $sub,
                 'html' => $message,
                 'model' => $this
             ], true);
-            $this->processFeed($insert, $changedAttributes);
         }
+        return parent::afterSave($insert, $changedAttributes);
     }
 
     public function asJson($with_relations = false)
@@ -546,14 +545,14 @@ class Item extends \app\components\TActiveRecord
 
         return isset($inventory) ? (int) $inventory->count() : 0;
     }
-    
+
     public static function getInventorySummary($date)
-    {     
+    {
         $inventory = self::find()->where([
             'like',
             'created_on',
             $date
-        ]);       
+        ]);
         return isset($inventory) ? (int) $inventory->count() : 0;
     }
 }

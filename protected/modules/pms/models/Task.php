@@ -1163,29 +1163,29 @@ class Task extends \app\components\TActiveRecord
         return self::monthly($state, null, $dateAttribute, $company_id);
     }
 
-    protected function processFeed($insert, $changedAttributes)
-    {
-        if ($insert)
-            $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
-        else {
-            $msg = 'Modified ' . $this->label();
-            foreach ($changedAttributes as $key => $change) {
-                if (! empty($change)) {
-                    if ($key == 'state_id') {
-                        $change = $this->getState();
-                    }
-                    if ($key == 'type_id') {
-                        $change = $this->getType();
-                    }
-                    $msg .= " " . Inflector::camel2words($key) . " : $change ,";
-                }
-            }
-        }
+//     protected function processFeed($insert, $changedAttributes)
+//     {
+//         if ($insert)
+//             $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
+//         else {
+//             $msg = 'Modified ' . $this->label();
+//             foreach ($changedAttributes as $key => $change) {
+//                 if (! empty($change)) {
+//                     if ($key == 'state_id') {
+//                         $change = $this->getState();
+//                     }
+//                     if ($key == 'type_id') {
+//                         $change = $this->getType();
+//                     }
+//                     $msg .= " " . Inflector::camel2words($key) . " : $change ,";
+//                 }
+//             }
+//         }
 
-        if ($this->hasAttribute('id')) {
-            $this->updateFeeds($msg);
-        }
-    }
+//         if ($this->hasAttribute('id')) {
+//             $this->updateFeeds($msg);
+//         }
+//     }
 
     public function validateTime($attribute, $params)
     {
