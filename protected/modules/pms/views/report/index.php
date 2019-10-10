@@ -56,8 +56,8 @@ $form = TActiveForm::begin([
 
 							<h4>Total Amount</h4>     
                     
-                    Projected Invoices ( USD ): <?php echo Invoice::getProjectedTotal($company_id, $dataProvider->query);?><br>
-                    Expected Invoices ( USD ):<?php echo Invoice::getExpextedTotal($company_id,$dataProvider->query);?><br>
+                    Projected Invoices ( USD ): <?php echo Invoice::getProjectedTotal($company_id, $searchModel->manager_id);?><br>
+                    Expected Invoices ( USD ):<?php echo Invoice::getExpextedTotal($company_id,$searchModel->manager_id);?><br>
 
 						</div>
 					</div>
