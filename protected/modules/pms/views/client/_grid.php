@@ -38,8 +38,8 @@ use yii\widgets\Pjax;
             /* 'alternate_email:email',*/
             /* 'company_name',*/
             /* 'skype_id',*/
-            'address',
-            /* 'country',*/
+            /*'address',*/
+             'country',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
