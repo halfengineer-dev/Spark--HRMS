@@ -24,7 +24,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 			<div class="issue-index">
 
-<?=  \app\components\PageHeader::widget(); ?>
+<?=  \app\components\PageHeader::widget(['title' => 'Bugs']); ?>
 
  </div>
 		</div>

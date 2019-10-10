@@ -79,7 +79,7 @@ if (User::isAdmin()) {
 <?php TActiveForm::end(); ?>
         
 </div>
-<?php Pjax::begin(['id'=>'record-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'record-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([

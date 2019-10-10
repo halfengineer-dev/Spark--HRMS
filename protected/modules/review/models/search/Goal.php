@@ -85,13 +85,24 @@ class Goal extends GoalModel
         ->joinWith('user as u')
         ->joinWith('manager as m')
         ->joinWith('createdBy as cb');
-        
+     /*    
         if(!User::isAdmin() && User::hasRole("Manager")){
             $query->andWhere([
                 'g.manager_id' => \Yii::$app->user->id
             ]); 
+        } */
+        if (\Yii::$app->user->identity->hasRank(10000)) {}
+         elseif (\Yii::$app->user->identity->hasRank(1000)) {
+            $query->andWhere([
+                'g.manager_id' => \Yii::$app->user->id
+            ]);
+        } else {
+            $query->andWhere([
+                'g.created_by_id' => \Yii::$app->user->id
+            ]);
         }
-       
+        //echo $query->createCommand()->getRawSql();die();
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [

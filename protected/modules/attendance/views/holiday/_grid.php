@@ -27,7 +27,7 @@ if (User::isAdmin()) {
     ]);
 }
 ?>
-<?php Pjax::begin(['id'=>'holiday-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'holiday-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'holiday-grid-view',
         'dataProvider' => $dataProvider,

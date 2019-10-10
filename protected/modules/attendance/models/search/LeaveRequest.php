@@ -9,7 +9,6 @@ use app\modules\attendance\models\LeaveRequest as LeaveRequestModel;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\models\User;
 
 /**
  * LeaveRequest represents the model behind the search form about `app\modules\attendance\models\LeaveRequest`.
@@ -71,15 +70,17 @@ class LeaveRequest extends LeaveRequestModel
      */
     public function search($params)
     {
-        $query = LeaveRequestModel::find()->alias('l')
-            ->joinWith('createdBy as u');
-        
-            if(!User::isAdmin() && !(\Yii::$app->user->identity->department->title=="HR")){
-                $query->where([
-                    'l.created_by_id' => Yii::$app->user->id
-                ]);
-            }
-           
+        $query = LeaveRequestModel::find()->alias('l')->joinWith('createdBy as u');
+
+        if (\Yii::$app->user->identity->hasRank(100000) || \Yii::$app->user->identity->type_id == '5') {} elseif (\Yii::$app->user->identity->hasRank(1000)) {
+            $query->andWhere([
+                'u.type_id' => \Yii::$app->user->identity->type_id
+            ]);
+        } else {
+            $query->andWhere([
+                'l.created_by_id' => Yii::$app->user->id
+            ]);
+        }
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -130,19 +131,19 @@ class LeaveRequest extends LeaveRequestModel
             'l.created_on',
             $this->created_on
         ]);
-            
-            if (is_numeric($this->created_by_id)) {
-                $query->andFilterWhere([
-                    'u.id' => $this->created_by_id
-                ]);
-            } else {
-                $query->andFilterWhere([
-                    'like',
-                    'u.full_name',
-                    $this->created_by_id
-                ]);
-            }
-            
+
+        if (is_numeric($this->created_by_id)) {
+            $query->andFilterWhere([
+                'u.id' => $this->created_by_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'u.full_name',
+                $this->created_by_id
+            ]);
+        }
+
         return $dataProvider;
     }
 }

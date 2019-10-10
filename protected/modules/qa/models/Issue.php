@@ -402,4 +402,15 @@ class Issue extends \app\components\TActiveRecord
                 }
             }
     }
+    
+    public function isAllowed()
+    {
+        if (User::hasDepartment("QA"))
+            return true;
+            
+            if (User::hasRankGreaterThan(100))
+                return true;
+            
+                    return parent::isAllowed();
+    }
 }

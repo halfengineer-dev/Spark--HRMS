@@ -11,6 +11,7 @@
  */
 namespace app\base;
 
+use app\models\File;
 use app\models\User;
 use app\modules\favorite\models\Item;
 use app\modules\workflow\models\Type as WorkflowType;
@@ -18,6 +19,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
+use yii\web\UploadedFile;
 
 /**
  * This is the generic model class
@@ -119,7 +121,9 @@ class TBaseActiveRecord extends ActiveRecord
     {
         $query = get_called_class()::find()->alias('t');
 
-        $subQuery = Item::find()->alias('f')->select('f.model_id')->where([
+        $subQuery = Item::find()->alias('f')
+            ->select('f.model_id')
+            ->where([
             'f.created_by_id' => \Yii::$app->user->id,
             'f.state_id' => Item::STATE_ACTIVE,
             'f.model_type' => get_called_class()
@@ -130,8 +134,7 @@ class TBaseActiveRecord extends ActiveRecord
             't.id',
             $subQuery
         ]);
-        
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -151,6 +154,17 @@ class TBaseActiveRecord extends ActiveRecord
             'state_id' => Item::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
         ]);
+    }
+
+    public function saveUploadedFileModel($model, $attribute = 'image_file', $old = null)
+    {
+        $uploaded_file = UploadedFile::getInstance($model, $attribute);
+        if ($uploaded_file != null) {
+            $file = File::add($model, $uploaded_file);
+            $model->$attribute = basename($file->getFullPath());
+            return true;
+        }
+        return false;
     }
 
     public static function log($strings)

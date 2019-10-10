@@ -23,7 +23,7 @@ use yii\widgets\Pjax;
         ]);
     }
     ?>
-<?php Pjax::begin(['id'=>'invoice-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'invoice-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([

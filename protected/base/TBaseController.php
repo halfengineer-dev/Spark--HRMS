@@ -104,17 +104,21 @@ abstract class TBaseController extends Controller
         $nav_left = [
             'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'dashboard', true),
             'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::hasRole('Employee'), [
-                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//user-status/rejected', 'ban', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status', 'check-square', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Daily Status'), '//user-status', 'check-square-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/?my=true', 'calendar-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest()))
+            ]),
+            'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
+                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//user-status/rejected', 'ban', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Team TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Team Goal'), '//review/goal/team-review', 'flag', User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest()))
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', (! User::isGuest()))
             ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isAdmin(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isAdmin()),
@@ -211,18 +215,18 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('finance')) {
-            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'key ', User::isAdmin(), [
-                self::addMenu(Yii::t('app', 'Home'), '//finance', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Expense'), '//finance/expense', 'lock', User::isAdmin()),
+            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'key ', User::hasDepartment("HR") && User::hasRole('Manager'), [
+                self::addMenu(Yii::t('app', 'Home'), '//finance', 'lock',  User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Expense'), '//finance/expense', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::isAdmin())
+                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'lock',  User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::hasDepartment("HR") && User::hasRole('Manager'))
             ]);
         }
 

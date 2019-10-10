@@ -87,10 +87,15 @@ class LeaveRequestController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($my=false)
     {
         $searchModel = new LeaveRequestSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        if($my){
+            $dataProvider->query->andWhere([
+                'l.created_by_id' => Yii::$app->user->id
+            ]);
+        }
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,

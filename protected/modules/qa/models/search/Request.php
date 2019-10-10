@@ -26,8 +26,8 @@ class Request extends RequestModel
             [
                 [
                     'id',
-                    'project_id',
                     'state_id',
+                    'type_id',
                     'priority_id',
                     'progress_id'
                 ],
@@ -37,7 +37,6 @@ class Request extends RequestModel
                 [
                     'platform_id',
                     'test_plan_id',
-                    'type_id',
                     'created_by_id',
                     'assign_to_id'
                 ],
@@ -61,7 +60,8 @@ class Request extends RequestModel
                     'end_date',
                     'result',
                     'created_on',
-                    'update_time'
+                    'update_time',
+                    'project_id'
                 ],
                 'safe'
             ]
@@ -94,7 +94,6 @@ class Request extends RequestModel
     {
         $query = RequestModel::find()->alias("r")
             ->joinWith('project as p')
-            ->joinWith('type as tp')
             ->joinWith('createdBy as cb')
             ->joinWith('assignTo as at');
 
@@ -126,6 +125,7 @@ class Request extends RequestModel
             'r.platform_id' => $this->platform_id,
             'r.test_plan_id' => $this->test_plan_id,
             'r.state_id' => $this->state_id,
+            'r.type_id' => $this->type_id,
             'r.priority_id' => $this->priority_id,
             'r.progress_id' => $this->progress_id
         ]);
@@ -189,11 +189,6 @@ class Request extends RequestModel
             'like',
             'at.full_name',
             $this->assign_to_id
-        ])
-            ->andFilterWhere([
-            'like',
-            'tp.title',
-            $this->type_id
         ])
             ->andFilterWhere([
             'like',

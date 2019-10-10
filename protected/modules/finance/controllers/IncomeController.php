@@ -56,7 +56,8 @@ class IncomeController extends TController
                         'allow' => true,
                         'groups' => [
                             'Marketing',
-                            'Directors'
+                            'Directors',
+                            'HR'
                         ]
                     ]
                 ]

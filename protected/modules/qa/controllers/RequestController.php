@@ -53,13 +53,22 @@ class RequestController extends TController
                     ],
                     [
                         'actions' => [
-                            'clone',
+                            'update-result',
+                            'reassign'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=9000',
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'update-result',
                             'reassign'
                         ],
                         'allow' => true,
                         'groups' => [
-                            'QA'
+                            'QA',
                         ]
                     ],
                     [
@@ -68,7 +77,8 @@ class RequestController extends TController
                             'add',
                             'update',
                             'view',
-                            'ajax'
+                            'ajax',
+                            'clone'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -194,7 +204,7 @@ class RequestController extends TController
         $tasks = $model->getUnderReviewTasks(true);
         if ($tasks != null) {
             foreach ($tasks as $task) {
-                $model->description .= $task->linkify();
+                $model->description .= $task->linkify() . '<br/>';
             }
         }
 

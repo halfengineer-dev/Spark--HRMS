@@ -56,7 +56,7 @@ class Feedback extends \app\components\TActiveRecord
     {
         return (string) $this->month_year;
     }
-
+/* 
     public function isAllowed()
     {
         if ($this->goal->user_id == Yii::$app->user->identity->id && Yii::$app->controller->action->id == 'view')
@@ -66,8 +66,18 @@ class Feedback extends \app\components\TActiveRecord
             return $this->goal->user_id != Yii::$app->user->identity->id;
 
         return parent::isAllowed();
+    } */
+    public function isAllowed()
+    {
+        if(User::hasDepartment('HR') && User::hasRole('Manager')){
+            return true;
+        }
+        if ($this->hasAttribute('manager_id')) {
+            return ($this->manager_id == Yii::$app->user->id);
+        }
+        
+        return parent::isAllowed();
     }
-
     public static function getTypeOptions()
     {
         return [

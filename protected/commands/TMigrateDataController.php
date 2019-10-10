@@ -140,7 +140,7 @@ class TMigrateDataController extends TConsoleController
             $model->email = empty($client['contact_email']) ? 'invalid@nomeail.com' : $client['contact_email'];
             $model->phone = empty($client['contact_phone']) ? 'none' : $client['contact_phone'];
             $model->address = empty($client['address']) ? 'unknown' : $client['address'];
-            $model->created_on = $client['create_time'];
+            $model->created_on = (!isset ($client['create_time']) ? $client['create_time'] : date('Y-m-d'));
             $model->created_by_id = $client['create_user_id'];
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
