@@ -88,7 +88,19 @@ class ReportController extends TController
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        $dataProvider->query->andWhere([
+            'not in',
+            't.state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ]);
+        $dataProvider->sort = [
+            'defaultOrder' => [
+                'state_id' => SORT_ASC
+            ]
+        ];
         if ($company_id != null) {
             $dataProvider->query->andWhere([
                 't.company_id' => $company_id
@@ -98,13 +110,17 @@ class ReportController extends TController
             $dataProvider->query->andWhere([
                 'in',
                 't.client_id',
-                ['1']
+                [
+                    '1'
+                ]
             ]);
         } else {
             $dataProvider->query->andWhere([
                 'not in',
                 't.client_id',
-                ['1']
+                [
+                    '1'
+                ]
             ]);
         }
         return $this->render('index', [
@@ -338,12 +354,12 @@ class ReportController extends TController
     {
         $searchModel = new ClientSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $dataProvider->query->joinWith('invoices as in');
-        
-        //$dataProvider->query->select(['SUM(`amount`) as count']);
-        //$dataProvider->query->orderBy('count DESC');
-        
+
+        // $dataProvider->query->select(['SUM(`amount`) as count']);
+        // $dataProvider->query->orderBy('count DESC');
+
         if ($company_id != null) {
             $dataProvider->query->andWhere([
                 'company_id' => $company_id
