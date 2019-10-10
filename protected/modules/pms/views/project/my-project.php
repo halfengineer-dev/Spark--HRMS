@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			<div class="panel-body">
 				<div class="content-section clearfix">
 					<header class="panel-heading head-border"> <?php echo Yii::t('app','Projects'); ?></header>
-		<?php Pjax::begin(['id'=>'project-pjax-grid']); ?>
+		<?php Pjax::begin(['id'=>'project-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([

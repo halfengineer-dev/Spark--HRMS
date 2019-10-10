@@ -3,6 +3,7 @@ use app\components\TGridView;
 use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use app\modules\pms\models\Task;
 /**
  *
  * @var yii\web\View $this
@@ -57,7 +58,7 @@ use yii\helpers\Url;
                 'header' => '<a>Tasks</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getMyTasksFormatted();
+                return Task::getMyTasksFormatted($data->id);
                 }
             ]
         ]

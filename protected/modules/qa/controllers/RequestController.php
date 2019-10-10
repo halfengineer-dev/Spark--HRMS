@@ -175,7 +175,7 @@ class RequestController extends TController
         $model = new Request();
         $model->loadDefaultValues();
         $model->state_id = Request::STATE_REJECTED;
-        $model->start_date = date('Y-m-d H:i:s');
+        $model->start_date = date('Y-m-d');
         $model->end_date = date('Y-m-d', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = 1;

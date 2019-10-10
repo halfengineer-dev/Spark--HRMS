@@ -11,11 +11,11 @@
  */
 namespace app\base;
 
-use app\models\File;
 use app\models\User;
-use app\modules\comment\models\Comment;
+use app\modules\favorite\models\Item;
 use app\modules\workflow\models\Type as WorkflowType;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
 
@@ -71,39 +71,6 @@ class TBaseActiveRecord extends ActiveRecord
         return Yii::$app->formatter->asDate(time(), 'long');
     }
 
-    public function getFiles()
-    {
-        return $this->hasMany(File::className(), [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::className()
-        ]);
-    }
-
-    public function getComments()
-    {
-        return $this->hasMany(Comment::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => get_class($this)
-        ]);
-    }
-
-    public static function listData($data, $key = 'id', $func = null)
-    {
-        $result = [];
-        foreach ($data as $element) {
-            if ($func instanceof \Closure) {
-                $result[$key] = $element->$func();
-            } elseif ($element->hasProperty($func)) {
-                $result[$key] = $element->func;
-            } else {
-                $result[$key] = $element;
-            }
-        }
-        return $result;
-    }
-
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -128,15 +95,6 @@ class TBaseActiveRecord extends ActiveRecord
         self::log("beforeStateChange from :$old_state_id  to :$state_id");
     }
 
-    public static function log($strings)
-    {
-        if (php_sapi_name() == "cli") {
-            echo $strings . PHP_EOL;
-        } else {
-            Yii::debug($strings);
-        }
-    }
-
     public function afterStateChange($old_state_id, $state_id)
     {
         self::log("afterStateChange from :$$old_state_id  to :$state_id");
@@ -157,32 +115,39 @@ class TBaseActiveRecord extends ActiveRecord
         return parent::afterDelete();
     }
 
-    public static function massDelete($action = 'delete')
+    public static function favorite()
     {
-        $Ids = \Yii::$app->request->post('ids', []);
-        $response['status'] = 'OK';
-        if (! empty($Ids)) {
-            try {
-                foreach ($Ids as $Id) {
-                    $model = self::findOne($Id);
-                    if (! empty($model) && ($model instanceof ActiveRecord)) {
-                        if ($action == 'delete') {
-                            if (($model instanceof User) && ($model->id == \Yii::$app->user->id)) {
-                                throw new \Exception('Could not delete');
-                            } else {
-                                $model->delete();
-                            }
-                        } else {
-                            throw new \Exception('Delete Action not performed');
-                        }
-                    }
-                }
-            } catch (\Exception $e) {
-                $response['status'] = 'NOK';
-                $response['error'] = $e->getMessage();
-            }
-        }
-        \Yii::$app->response->format = 'json';
-        return $response;
+        $dataProvider = new ActiveDataProvider([
+            'query' => get_called_class()::find(),
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+
+        $subQuery = Item::find()->select('model_id')->where([
+            'created_by_id' => \Yii::$app->user->id,
+            'state_id' => Item::STATE_ACTIVE,
+            'model_type' => get_called_class()
+        ]);
+
+        $dataProvider->query->andWhere([
+            'in',
+            't.id',
+            $subQuery
+        ]);
+
+        return $dataProvider;
+    }
+
+    public function getIsFavorite()
+    {
+        return Item::findOne([
+            'model_type' => get_called_class(),
+            'model_id' => $this->id,
+            'state_id' => Item::STATE_ACTIVE,
+            'created_by_id' => \Yii::$app->user->id
+        ]);
     }
 }

@@ -3,6 +3,11 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\qa\models;
+
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_qa_issue".
@@ -18,12 +23,6 @@
  * @property Request $testRequest
  * @property User $createdBy
  */
-namespace app\modules\qa\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Issue extends \app\components\TActiveRecord
 {
 
@@ -91,7 +90,10 @@ class Issue extends \app\components\TActiveRecord
 
     public static function getTestRequestOptions()
     {
-        return ArrayHelper::Map(Request::find()->all(), 'id', 'title');
+        $request = Request::find()->andWhere([
+            'assign_to_id' => \Yii::$app->user->id
+        ])->all();      
+        return ArrayHelper::Map($request, 'id', 'title');
     }
 
     public function beforeValidate()

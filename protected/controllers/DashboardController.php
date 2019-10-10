@@ -139,7 +139,7 @@ class DashboardController extends TController
                 [
                     'label' => 'Tasks',
                     'content' => $this->renderPartial('@app/modules/pms/views/task/_grid.php', [
-                        'dataProvider' => Task::getMy(),
+                        'dataProvider' => Task::getMyProvider(),
                         'searchModel' => $searchModelTask
                     ])
                 ],
@@ -170,7 +170,7 @@ class DashboardController extends TController
                 [
                     'label' => 'Tasks',
                     'content' => $this->renderPartial('@app/modules/pms/views/task/_grid.php', [
-                        'dataProvider' => Task::getMy(),
+                        'dataProvider' => Task::getMyProvider(),
                         'searchModel' => $searchModelTask
                     ])
                 ],

@@ -976,24 +976,77 @@ class Task extends \app\components\TActiveRecord
         return $task;
     }
 
-    public static function getMy()
+    public static function getMyTasksFormatted($user_id)
     {
+        $data = self::getMy($user_id);
+        $html = '';
+        if ($data->count()) {
+            $html .= '<h4> Tasks </h4>';
+            $html .= '<ul>';
+            foreach ($data->each() as $task) {
+                $badge = $task->getTimerStatus();
+                if ($task->hasAttribute('project_id')) {
+                    if ($task->isDelayed()) {
+                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    } else {
+                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    }
+                }
+            }
+            $html .= '</ul>';
+        }
+        $request = Request::getMy($user_id);
+        if ($request->count()) {
+            $html .= '<h4> Tasks </h4>';
+            $html .= '<ul>';
+            foreach ($request->each() as $task) {
+                $badge = $task->getTimerStatus();
+                if ($task->hasAttribute('project_id')) {
+                    if ($task->isDelayed()) {
+                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    } else {
+                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                    }
+                }
+            }
+            $html .= '</ul>';
+        }
+        return $html;
+    }
+
+    public static function getMy($user_id = null)
+    {
+        if ($user_id == null) {
+            $user_id = \Yii::$app->user->id;
+        }
         $task = self::find()->Where([
-            'not in',
+            'in',
             'state_id',
             [
-                self::STATE_CLOSED,
-                self::STATE_FIXED
+               // self::STATE_HOLD,
+                self::STATE_INPROGRESS,
+                self::STATE_ASSIGNED,
+                self::STATE_NEW
             ]
         ]);
         if (! User::isAdmin()) {
             $task->andWhere([
-                'assign_to_id' => \Yii::$app->user->id
+                'assign_to_id' => $user_id
             ]);
         }
 
+        return $task;
+    }
+
+    public static function getMyProvider($user_id = null)
+    {
         $dataProvider = new ActiveDataProvider([
-            'query' => $task
+            'query' => self::getMy($user_id),
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
         return $dataProvider;
     }
@@ -1163,30 +1216,29 @@ class Task extends \app\components\TActiveRecord
         return self::monthly($state, null, $dateAttribute, $company_id);
     }
 
-//     protected function processFeed($insert, $changedAttributes)
-//     {
-//         if ($insert)
-//             $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
-//         else {
-//             $msg = 'Modified ' . $this->label();
-//             foreach ($changedAttributes as $key => $change) {
-//                 if (! empty($change)) {
-//                     if ($key == 'state_id') {
-//                         $change = $this->getState();
-//                     }
-//                     if ($key == 'type_id') {
-//                         $change = $this->getType();
-//                     }
-//                     $msg .= " " . Inflector::camel2words($key) . " : $change ,";
-//                 }
-//             }
-//         }
+    // protected function processFeed($insert, $changedAttributes)
+    // {
+    // if ($insert)
+    // $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
+    // else {
+    // $msg = 'Modified ' . $this->label();
+    // foreach ($changedAttributes as $key => $change) {
+    // if (! empty($change)) {
+    // if ($key == 'state_id') {
+    // $change = $this->getState();
+    // }
+    // if ($key == 'type_id') {
+    // $change = $this->getType();
+    // }
+    // $msg .= " " . Inflector::camel2words($key) . " : $change ,";
+    // }
+    // }
+    // }
 
-//         if ($this->hasAttribute('id')) {
-//             $this->updateFeeds($msg);
-//         }
-//     }
-
+    // if ($this->hasAttribute('id')) {
+    // $this->updateFeeds($msg);
+    // }
+    // }
     public function validateTime($attribute, $params)
     {
         $valid = true;
@@ -1234,11 +1286,8 @@ class Task extends \app\components\TActiveRecord
 
     public function isDelayed()
     {
-        $start_date = $this->start_date;
-        $end_date = $this->end_date;
-        $begin = strtotime($start_date);
-        $now = time() - (1 * 24 * 60 * 60);
-        $end = strtotime($end_date);
+        $now = strtotime(date('Y-m-d'));
+        $end = strtotime($this->end_date);
         if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW)
             return true;
 
@@ -1258,27 +1307,6 @@ class Task extends \app\components\TActiveRecord
             'title' => $sub,
             'html' => $message
         ], true);
-    }
-
-    public static function favoriteTask()
-    {
-        $model = new Task();
-        $searchModel = new TaskSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $subQuery = Item::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Item::STATE_ACTIVE,
-            'model_type' => get_class($model)
-        ]);
-
-        $dataProvider->query->andWhere([
-            'in',
-            't.id',
-            $subQuery
-        ]);
-
-        return $dataProvider;
     }
 
     public static function reassign($assign_user_id, $id)

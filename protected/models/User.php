@@ -1560,6 +1560,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return false;
     }
+
     public static function hasRankGreaterThan($rank_id)
     {
         if (Yii::$app->user->identity->role->rank_id >= $rank_id) {
@@ -1567,6 +1568,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return false;
     }
+
     public static function hasRole($name)
     {
         $user = Yii::$app->user->identity;
@@ -1615,97 +1617,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ], true);
     }
 
-    public function getIsFavorite()
-    {
-        return Item::findOne([
-            'model_type' => get_class($this),
-            'model_id' => $this->id,
-            'state_id' => Item::STATE_ACTIVE,
-            'created_by_id' => \Yii::$app->user->id
-        ]);
-    }
 
-    public function getMyTasksFormatted()
-    {
-        $data = $this->getMyTasks();
-        $html = '';
-        if ($data->count()) {
-            $html .= '<h4> Tasks </h4>';
-            $html .= '<ul>';
-            foreach ($data->each() as $task) {
-                $end_date = strtotime($task->end_date);
-                $badge = $task->getTimerStatus();
-                if ($task->hasAttribute('project_id')) {
-                    if ($end_date <= time()) {
-                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
-                    } else {
-                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
-                    }
-                } else {
-                    if ($end_date <= time()) {
-                        $html .= '<li>' . $task->linkify() . ' ' . $badge . "&nbsp;<span class='label label-danger'> Delayed </span>" . '</li>';
-                    } else {
-                        $html .= '<li>' . $task->linkify() . ' ' . $badge . '</li>';
-                    }
-                }
-            }
-            $html .= '</ul>';
-        }
-        $request = $this->getMyTests();
-        if ($request->count()) {
-            $html .= '<h4> Tasks </h4>';
-            $html .= '<ul>';
-            foreach ($request->each() as $task) {
-                $end_date = strtotime($task->end_date);
-                $badge = $task->getTimerStatus();
-                if ($task->hasAttribute('project_id')) {
-                    if ($end_date <= time()) {
-                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
-                    } else {
-                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
-                    }
-                } else {
-                    if ($end_date <= time()) {
-                        $html .= '<li>' . $task->linkify() . ' ' . $badge . "&nbsp;<span class='label label-danger'> Delayed </span>" . '</li>';
-                    } else {
-                        $html .= '<li>' . $task->linkify() . ' ' . $badge . '</li>';
-                    }
-                }
-            }
-            $html .= '</ul>';
-        }
-        return $html;
-    }
 
-    public function getMyTasks()
-    {
-        $task = Task::find()->where([
-            'in',
-            'state_id',
-            [
-                Task::STATE_ASSIGNED,
-                Task::STATE_INPROGRESS
-            ]
-        ]);
-
-        $task->andWhere([
-            'assign_to_id' => $this->id
-        ]);
-
-        return $task;
-    }
-
-    public function getCountMyTasks()
-    {
-        return $this->getMyTasks()->count();
-    }
-    
     public function getMyTests()
     {
         return $this->hasMany(Request::className(), [
             'assign_to_id' => 'id'
-        ])
-        ->andOnCondition([
+        ])->andOnCondition([
             '>',
             'state_id',
             Request::STATE_CLOSED
@@ -2206,9 +2124,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         } else {
             $date = new \DateTime();
         }
-        
+
         $date->modify('-12 months');
-        
+
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
@@ -2249,9 +2167,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         } else {
             $date = new \DateTime();
         }
-        
+
         $date->modify('-30 days');
-        
+
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 30; $i ++) {
@@ -2860,6 +2778,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return parent::isAllowed();
     }
+
     public function getPendingWork()
     {
         $model = Record::find()->where([
@@ -2871,5 +2790,23 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return "&nbsp;" . $label_class . "</span>";
         }
         return null;
+    }
+
+    public static function getUsersByRank($l = 0, $h = 100000)
+    {
+        $query = User::find()->alias('u')
+            ->where([
+            'u.state_id' => User::STATE_ACTIVE
+        ])
+            ->joinWith('role as r')
+            ->andFilterWhere([
+            'between',
+            'r.rank_id',
+            $l,
+            $h
+        ])
+            ->orderBy('u.full_name ASC');
+
+        return $query;
     }
 }

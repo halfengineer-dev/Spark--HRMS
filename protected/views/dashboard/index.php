@@ -1,23 +1,19 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 use app\base\TBaseDashBox;
-use app\components\notice\Notices;
-use app\models\Feed;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
-use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\Task;
-use app\modules\workflow\widgets\Workflow;
 use yii\helpers\Url;
 use yii\jui\Tabs;
 
@@ -35,7 +31,7 @@ echo TBaseDashBox::widget([
                 '/pms/task/index'
             ]),
 
-            'data' => Task::getMy()->getCount(),
+            'data' => Task::getMy()->count(),
             'header' => "Pending Tasks"
         ],
         [
@@ -88,19 +84,19 @@ echo TBaseDashBox::widget([
 				<?php
 
     echo Tabs::widget([
-    'items' => $type,
-    'options' => [
-    'tag' => 'div'
-    ],
-    'itemOptions' => [
-    'tag' => 'div'
-    ],
-    'headerOptions' => [
-    'class' => 'my-class'
-    ],
-    'clientOptions' => [
-    'collapsible' => false
-    ]
+        'items' => $type,
+        'options' => [
+            'tag' => 'div'
+        ],
+        'itemOptions' => [
+            'tag' => 'div'
+        ],
+        'headerOptions' => [
+            'class' => 'my-class'
+        ],
+        'clientOptions' => [
+            'collapsible' => false
+        ]
     ]);
 
     ?>

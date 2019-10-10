@@ -18,16 +18,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'conclusion');
 
 <div class="wrapper">
 	<div class="panel panel-info">
-		<div class="panel-heading">
-	  <?= \app\components\PageHeader::widget(['title' => 'Conclusion']); ?>
-   </div>
-		<div class="panel-body">
-
-
-			<header class="panel-heading">
+	<div class="panel-body">
+		<?= \app\components\PageHeader::widget(['title' => 'Conclusion']); ?>
+	</div>
+	</div>
+	 <div class="panel">
+	 <header class="panel-heading">
                  <?php echo strtoupper('Add '.Yii::$app->controller->action->id); ?>
-               </header>
-
+     </header>
+	
+     
+<div class="panel-body">
 <?php
 $form = TActiveForm::begin([
     'id' => 'task-form',
@@ -37,7 +38,7 @@ $form = TActiveForm::begin([
 
 
 <div class="col-md-8">	    
-	    <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 9 ],'preset' => 'basic' ] );?>
+	    <?php echo  $form->field($model, 'conclusion')->textarea(['rows' => '6']);?>
 </div>
 			<div class="col-md-4">
 				<div class="row">
