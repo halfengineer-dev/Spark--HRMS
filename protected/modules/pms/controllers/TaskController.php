@@ -90,17 +90,7 @@ class TaskController extends TController
                             '>=100'
                         ]
                     ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
-                    ]
+                    
                 ]
             ]
         ];

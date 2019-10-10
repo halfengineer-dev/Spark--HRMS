@@ -64,17 +64,7 @@ class ClientController extends TController
                             '1','2','8','9'
                         ]
                     ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
-                    ]
+                    
                 ]
             ]
         ];

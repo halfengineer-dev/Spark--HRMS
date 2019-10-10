@@ -14,19 +14,18 @@ namespace app\modules\pms\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Milestone;
-use yii\helpers\Url;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -69,17 +68,7 @@ class InvoiceController extends TController
                             '1','2','8','9'
                         ]
                     ],
-                    [
-                        'actions' => [
-                            
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
-                    ]
+                    
                 ]
             ]
         ];

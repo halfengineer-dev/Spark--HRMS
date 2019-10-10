@@ -62,17 +62,6 @@ class ProjectReportController extends TController
                             'Marketing'
                         ]
                     ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
-                    ]
                 ]
             ]
         ];
