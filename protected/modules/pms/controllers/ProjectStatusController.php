@@ -71,18 +71,10 @@ class ProjectStatusController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=100'
+                            '@'
                         ]
                     ],
-                    [
-                        'actions' => [
-                            'view'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isSelf();
-                        }
-                    ]
+                   
                 ]
             ]
         ];
