@@ -48,6 +48,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
+            'priority_id',
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',

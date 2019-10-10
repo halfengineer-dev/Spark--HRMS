@@ -52,6 +52,14 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                return $data->getPriority();
+                }
+                ],
+            [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {

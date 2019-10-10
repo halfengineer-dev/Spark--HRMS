@@ -172,7 +172,8 @@ class Invoice extends \app\components\TActiveRecord
                     'project_id',
                     'amount',
                     'invoiced_on',
-                    'created_by_id'
+                    'created_by_id',
+                    'transaction'
                 ],
                 'required'
             ],
@@ -202,9 +203,16 @@ class Invoice extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'description'
+                    'description',
                 ],
                 'string'
+            ],
+            [
+                [
+                    'transaction'
+                ],
+                'string',
+                'max' => 255
             ],
             [
                 [
@@ -241,7 +249,13 @@ class Invoice extends \app\components\TActiveRecord
                 ],
                 'in',
                 'range' => array_keys(self::getStateOptions())
-            ]
+            ],
+            [
+                [
+                    'transaction'
+                ],
+                'trim'
+            ],
         ];
     }
 
@@ -259,6 +273,7 @@ class Invoice extends \app\components\TActiveRecord
             // 'service_tax' => Yii::t('app', 'Service Tax'),
             'invoiced_on' => Yii::t('app', 'Invoiced On'),
             'paid_on' => Yii::t('app', 'Paid On'),
+            'transaction' => Yii::t('app', 'Transaction'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'description' => Yii::t('app', 'Description'),
@@ -382,6 +397,7 @@ class Invoice extends \app\components\TActiveRecord
         // $json['service_tax'] = $this->service_tax;
         $json['invoiced_on'] = $this->invoiced_on;
         $json['paid_on'] = $this->paid_on;
+        $json['transaction'] = $this->transaction;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['description'] = $this->description;
@@ -644,6 +660,7 @@ class Invoice extends \app\components\TActiveRecord
             // $model->service_tax = \Helper::faker()->text(10);
             $model->invoiced_on = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->paid_on = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->transaction = $faker->text(10);
             $model->project_id = $project[rand(0, count($project) - 1)];
             $model->milestone_id = $milestone[rand(0, count($milestone) - 1)];
 

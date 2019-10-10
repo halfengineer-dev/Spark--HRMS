@@ -20,6 +20,7 @@ use yii\helpers\Html;
 
     // echo $form->errorSummary($model);
     ?>
+   
       <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		
 
@@ -38,7 +39,7 @@ use yii\helpers\Html;
 
 		 <?php echo $form->field($model, 'test_request_id')->dropDownList($model->getTestRequestOptions(), ['prompt' => '']) ?>
 	 		
-
+         <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
 
 	   <div class="form-group">
 		<div

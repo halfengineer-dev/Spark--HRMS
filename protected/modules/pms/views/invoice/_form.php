@@ -73,6 +73,8 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
 		 <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
 		 
 		 <?php echo $form->field($model, 'gst')->textInput() ?>
+		 
+		 <?php echo $form->field($model, 'transaction')->textInput(['maxlength' => 255]) ?>
 		
 		  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 		  	

@@ -70,6 +70,11 @@ echo \app\components\TDetailView::widget([
             'value' => $model->getRelatedDataLink('test_request_id')
         ],
         [
+            'attribute' => 'priority_id',
+            'format' => 'raw',
+            'value' => $model->getPriority()
+        ],
+        [
             'attribute' => 'created_by_id',
             'format' => 'raw',
             'value' => $model->getRelatedDataLink('created_by_id')

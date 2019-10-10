@@ -3,6 +3,7 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+
 namespace app\modules\qa\models;
 
 use app\models\User;
@@ -23,14 +24,15 @@ use yii\helpers\ArrayHelper;
  * @property Request $testRequest
  * @property User $createdBy
  */
+
 class Issue extends \app\components\TActiveRecord
 {
-
+    
     public function __toString()
     {
         return (string) $this->title;
     }
-
+    
     public static function getTypeOptions()
     {
         return [
@@ -39,19 +41,19 @@ class Issue extends \app\components\TActiveRecord
             "TYPE3"
         ];
     }
-
+    
     public function getType()
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-
+    
     const STATE_INACTIVE = 0;
-
+    
     const STATE_ACTIVE = 1;
-
+    
     const STATE_DELETED = 2;
-
+    
     public static function getStateOptions()
     {
         return [
@@ -60,13 +62,13 @@ class Issue extends \app\components\TActiveRecord
             self::STATE_DELETED => "Deleted"
         ];
     }
-
+    
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-
+    
     public function getStateBadge()
     {
         $list = [
@@ -78,7 +80,7 @@ class Issue extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    
     public static function getActionOptions()
     {
         return [
@@ -87,15 +89,36 @@ class Issue extends \app\components\TActiveRecord
             self::STATE_DELETED => "Delete"
         ];
     }
-
+    
+    const PRIORITY_MEDIUM = 0;
+    
+    const PRIORITY_LOW = 1;
+    
+    const PRIORITY_HIGH = 2;
+    
+    const PRIORITY_CRITICAL = 3;
+    
+    public static function getPriorityOptions()
+    {
+        return [
+            self::PRIORITY_MEDIUM => "Medium",
+            self::PRIORITY_LOW => "Low",
+            self::PRIORITY_HIGH => "High",
+            self::PRIORITY_CRITICAL => "Critical"
+        ];
+    }
+    
+    public function getPriority()
+    {
+        $list = self::getPriorityOptions();
+        return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
+    }
+    
     public static function getTestRequestOptions()
     {
-        $request = Request::find()->andWhere([
-            'assign_to_id' => \Yii::$app->user->id
-        ])->all();      
-        return ArrayHelper::Map($request, 'id', 'title');
+        return ArrayHelper::Map(Request::find()->all(), 'id', 'title');
     }
-
+    
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -108,7 +131,7 @@ class Issue extends \app\components\TActiveRecord
         } else {}
         return parent::beforeValidate();
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -117,7 +140,7 @@ class Issue extends \app\components\TActiveRecord
     {
         return '{{%qa_issue}}';
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -144,7 +167,8 @@ class Issue extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'test_request_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'priority_id'
                 ],
                 'integer'
             ],
@@ -205,7 +229,7 @@ class Issue extends \app\components\TActiveRecord
             ]
         ];
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -216,6 +240,7 @@ class Issue extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
             'description' => Yii::t('app', 'Description'),
+            'priority_id' => Yii::t('app', 'Priority'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'test_request_id' => Yii::t('app', 'Test Request'),
@@ -223,7 +248,7 @@ class Issue extends \app\components\TActiveRecord
             'created_on' => Yii::t('app', 'Created On')
         ];
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -234,7 +259,7 @@ class Issue extends \app\components\TActiveRecord
             'id' => 'test_request_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -245,11 +270,11 @@ class Issue extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-
+    
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -257,7 +282,7 @@ class Issue extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -273,7 +298,7 @@ class Issue extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -282,23 +307,24 @@ class Issue extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-
+    
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
-
+        
         return true;
     }
-
+    
     public function asJson($with_relations = false)
     {
         $json = [];
         $json['id'] = $this->id;
         $json['title'] = $this->title;
         $json['description'] = $this->description;
+        $json['progress_id'] = $this->progress_id;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['test_request_id'] = $this->test_request_id;
@@ -307,7 +333,7 @@ class Issue extends \app\components\TActiveRecord
         if ($with_relations) {
             // testRequest
             $list = $this->testRequest;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -319,7 +345,7 @@ class Issue extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -332,47 +358,48 @@ class Issue extends \app\components\TActiveRecord
         }
         return $json;
     }
-
+    
     public function getControllerID()
     {
         return '/qa/' . parent::getControllerID();
     }
-
+    
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            
             $model->title = $faker->text(10);
             $model->description = $faker->text;
+            $model->priority_id = 1;
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states))];
             $model->test_request_id = 1;
             $model->save();
         }
     }
-
+    
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-        foreach ($data as $item) {
-            $model = new self();
-
-            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-
-            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
-
-            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            $model->state_id = self::STATE_ACTIVE;
-
-            $model->test_request_id = isset($item['test_request_id']) ? $item['test_request_id'] : 1;
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+                
+                $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+                
+                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+                $model->state_id = self::STATE_ACTIVE;
+                
+                $model->test_request_id = isset($item['test_request_id']) ? $item['test_request_id'] : 1;
+                if (! $model->save()) {
+                    self::log($model->getErrorsString());
+                }
             }
-        }
     }
 }

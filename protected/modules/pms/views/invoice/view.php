@@ -58,6 +58,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'paid_on:datetime',
             'amountCurrency',
             'gst',
+            'transaction',
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()

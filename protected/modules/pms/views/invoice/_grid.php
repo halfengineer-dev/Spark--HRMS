@@ -43,6 +43,7 @@ use yii\widgets\Pjax;
 
             'id',
             'amountCurrency',
+            'transaction',
            /* [
                 'attribute' => 'currency_type_id',
                 'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,

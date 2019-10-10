@@ -201,6 +201,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_issue` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
   `description` text COLLATE utf8_unicode_ci,
+  `priority_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL,
   `test_request_id` int(11) NOT NULL,
