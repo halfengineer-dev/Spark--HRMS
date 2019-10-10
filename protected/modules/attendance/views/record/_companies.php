@@ -117,7 +117,7 @@ $form = TActiveForm::begin([
 
 
 </div>
-<?php Pjax::begin(['id'=>'record-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'record-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([

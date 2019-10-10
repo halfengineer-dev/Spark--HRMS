@@ -24,7 +24,7 @@ if (User::isAdmin()) {
     ]);
 }
 ?>
-<?php Pjax::begin(['id'=>'machine-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'machine-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([

@@ -361,11 +361,7 @@ class GoalController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
-        if (! User::isAdmin()) {
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-        }
-
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -478,11 +474,11 @@ class GoalController extends TController
 
     public function actionTeamReview($id = null)
     {
-        $model = new Goal();
+    
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-        $this->updateMenuItems($model);
+        $this->updateMenuItems();
 
         return $this->render('team-review', [
             'searchModel' => $searchModel,

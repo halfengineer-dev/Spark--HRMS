@@ -331,23 +331,6 @@ class TDefaultData
                 'description' => 'Select Activity to review the activities performed on the task.'
             ]
         ]);
-        SupportType::addData([
-            [
-                'title' => 'General'
-            ],
-            [
-                'title' => 'Login/signup Problem'
-            ],
-            [
-                'title' => 'Task Management'
-            ],
-            [
-                'title' => 'Invoices'
-            ],
-            [
-                'title' => 'Any other Problems'
-            ]
-        ]);
 
         HelpDeskType::addData([
             [

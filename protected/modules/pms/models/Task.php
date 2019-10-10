@@ -199,7 +199,7 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_HOLD => "Hold"
             ];
         }
-        if (User::hasRole('Employee')) {
+        if (User::hasRole('Employee') && !User::hasDepartment('QA')) {
             return [
                 self::STATE_UNDERREVIEW => "In-Review"
             ];

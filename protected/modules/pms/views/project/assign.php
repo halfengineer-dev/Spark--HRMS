@@ -29,7 +29,7 @@ use yii\widgets\Pjax;
 		
 <?php if (User::hasRole('Manager')) echo Html::a('Add User',"#",['class'=>'btn btn-info','id'=>"bulk_delete_team-grid"])?>
 <?php if (User::hasRole('Manager')) echo Html::a('Done',($model->getUrl('view',$model->id)),['class'=>'btn btn-danger pull-right'])?>
-<?php Pjax::begin(['id'=>'team-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'team-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
     echo TGridView::widget([
         'id' => 'team-grid-view',

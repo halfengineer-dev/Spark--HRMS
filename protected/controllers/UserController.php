@@ -343,7 +343,7 @@ class UserController extends TController
             else
                 $model->password = $password;
             $model->profile_file = $old_image;
-            $model->saveUploadedFile($model, 'profile_file');
+            $model->saveUploadedFileModel($model, 'profile_file');
             if ($model->save())
                 return $this->redirect([
                     'view',

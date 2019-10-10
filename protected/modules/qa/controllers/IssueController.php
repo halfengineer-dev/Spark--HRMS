@@ -58,6 +58,18 @@ class IssueController extends TController
                             'clone'
                         ],
                         'allow' => true,
+                        'ranks' => [
+                            '>=9000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'update',
+                            'clone'
+                        ],
+                        'allow' => true,
                         'groups' => [
                             'QA'
                         ]

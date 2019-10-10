@@ -4,6 +4,26 @@
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+
+namespace app\modules\review\models;
+
+use app\models\EmailQueue;
+use app\models\User;
+use app\models\UserRole;
+use app\models\UserStatus;
+use app\modules\attendance\models\Record;
+use app\modules\favorite\models\Item;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
+use app\modules\pms\models\Team;
+use app\modules\qa\models\Request;
+use app\modules\review\models\search\Goal as GoalSearch;
+use app\modules\support\models\Ticket;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\db\Query;
+use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_review_goal".
  *
@@ -28,25 +48,6 @@
  * @property User $user
  * @property My[] $mies
  */
-namespace app\modules\review\models;
-
-use app\models\EmailQueue;
-use app\models\User;
-use app\models\UserRole;
-use app\models\UserStatus;
-use app\modules\attendance\models\Record;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\Task;
-use app\modules\pms\models\Team;
-use app\modules\qa\models\Request;
-use app\modules\support\models\Ticket;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\db\Query;
-use yii\helpers\ArrayHelper;
-use app\modules\favorite\models\Item;
-use app\modules\review\models\search\Goal as GoalSearch;
-
 class Goal extends \app\components\TActiveRecord
 {
 
@@ -75,12 +76,16 @@ class Goal extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (Yii::$app->user->identity->id == $this->user_id)
+        if(User::hasDepartment('HR') && User::hasRole('Manager')){
             return true;
-           
-            return parent::isAllowed();
+        }
+        if ($this->hasAttribute('manager_id')) {
+            return ($this->manager_id == Yii::$app->user->id);
+        }
+
+        return parent::isAllowed();
     }
-    
+
     public static function getStateOptions()
     {
         return [
@@ -200,7 +205,7 @@ class Goal extends \app\components\TActiveRecord
                     'manager_id',
                     'user_id',
                     'created_on',
-                    'final_rating',       
+                    'final_rating'
                 ],
                 'required'
             ],
@@ -210,7 +215,7 @@ class Goal extends \app\components\TActiveRecord
                     'end_date',
                     'created_on',
                     'primary_targets',
-                    'secondary_targets',
+                    'secondary_targets'
                 ],
                 'safe'
             ],
@@ -220,7 +225,6 @@ class Goal extends \app\components\TActiveRecord
                     'secondary_targets',
                     'other_targets',
                     'comments'
-                
                 ],
                 'string'
             ],
@@ -257,7 +261,6 @@ class Goal extends \app\components\TActiveRecord
                 ],
                 'required',
                 'on' => 'target'
-            
             ],
             [
                 [
@@ -265,7 +268,6 @@ class Goal extends \app\components\TActiveRecord
                 ],
                 'required',
                 'on' => 'final'
-            
             ],
             [
                 [
@@ -299,14 +301,12 @@ class Goal extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
-            
             ],
             [
                 [
                     'user_id'
                 ],
                 'checkReviewGoal'
-            
             ],
             [
                 [
@@ -334,18 +334,17 @@ class Goal extends \app\components\TActiveRecord
     public function scenarios()
     {
         $scenarios = parent::scenarios();
-        
+
         $scenarios['final'] = [
             'comments',
             'final_rating'
-        
         ];
-        
+
         $scenarios['target'] = [
             'secondary_targets',
             'primary_targets'
         ];
-        
+
         return $scenarios;
     }
 
@@ -383,7 +382,7 @@ class Goal extends \app\components\TActiveRecord
                 self::STATE_INREVIEW
             ]
         ]);
-        
+
         if (! $this->isNewRecord) {
             $query->andWhere([
                 'not',
@@ -392,7 +391,7 @@ class Goal extends \app\components\TActiveRecord
                 ]
             ]);
         }
-        
+
         $model_count = $query->count();
         if ($model_count > 0) {
             $this->addError($attribute, 'You already have new or in-review goal for this user. So you cannot add a new goal.');
@@ -464,7 +463,7 @@ class Goal extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Feedbacks'] = [
             'feedbacks',
             'Feedback',
@@ -522,16 +521,16 @@ class Goal extends \app\components\TActiveRecord
     }
 
     public function beforeSave($insert)
-    { 
+    {
         if (! parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        
+
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
-                
+
                 case self::STATE_DEFINED:
                     if (! User::isManager()) {
                         return false;
@@ -565,7 +564,7 @@ class Goal extends \app\components\TActiveRecord
     public function getEndDate()
     {
         if ($this->start_date != null && $this->type_id != null) {
-            
+
             if ($this->type_id == self::TYPE_MONTHLY) {
                 $this->end_date = date('Y-m-d', strtotime("+1 month" . $this->start_date));
             } elseif ($this->type_id == self::TYPE_QUARTERLY) {
@@ -578,14 +577,14 @@ class Goal extends \app\components\TActiveRecord
                 $this->end_date = date('Y-m-d', strtotime("+1 month" . date('Y-m-d')));
             }
         }
-        
+
         return $this->end_date;
     }
 
     public function getUpdateData($month = null)
     {
         $data = array();
-        
+
         $goal = $this->id;
         if ($goal != null && $this->createdBy != null) {
             $user = $this->createdBy;
@@ -628,14 +627,12 @@ class Goal extends \app\components\TActiveRecord
                 Record::STATE_LEAVE,
                 Record::STATE_WEEKLY_OFF,
                 Record::STATE_OFFICIAL_OFF
-            
             ]
         ]);
         $dataProvider = new ActiveDataProvider([
             'query' => $query
-        
         ]);
-        
+
         if ($count)
             return $dataProvider->getCount();
         else
@@ -653,7 +650,6 @@ class Goal extends \app\components\TActiveRecord
             'state_id' => [
                 Project::STATE_MAINTANCE,
                 Project::STATE_CLOSED
-            
             ]
         ])
             ->andFilterWhere([
@@ -679,13 +675,13 @@ class Goal extends \app\components\TActiveRecord
             $start_date,
             $end_date
         ]);
-        
+
         if (! empty($query)) {
-            
+
             foreach ($query->each() as $result) {
-                
+
                 if ($result->getTotalTime() != 0) {
-                    
+
                     $total += strtotime($result->getTotalTime());
                     $count ++;
                 }
@@ -693,7 +689,7 @@ class Goal extends \app\components\TActiveRecord
             if (! $count == 0)
                 $avg = date('h:i:s', $total / $count);
         }
-        
+
         return $avg;
     }
 
@@ -731,7 +727,7 @@ class Goal extends \app\components\TActiveRecord
                 }
             }
         }
-        
+
         return $leaves_count;
     }
 
@@ -746,7 +742,7 @@ class Goal extends \app\components\TActiveRecord
                 Record::STATE_UNAPPROVED_HD
             ]
         ]);
-        
+
         if ($range) {
             $query->andFilterWhere([
                 'between',
@@ -760,7 +756,7 @@ class Goal extends \app\components\TActiveRecord
                 'YEAR(`day`)' => $year
             ]);
         }
-        
+
         if (! empty($query)) {
             $absentees = $query->each();
             foreach ($absentees as $absent) {
@@ -771,7 +767,7 @@ class Goal extends \app\components\TActiveRecord
                 }
             }
         }
-        
+
         return $absent_count;
     }
 
@@ -799,7 +795,7 @@ class Goal extends \app\components\TActiveRecord
             ->andwhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
-          
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -819,13 +815,12 @@ class Goal extends \app\components\TActiveRecord
             '<',
             't.end_date',
             date('Y-m-d')
-        
         ])
             ->joinWith('user as u')
             ->andwhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -848,9 +843,9 @@ class Goal extends \app\components\TActiveRecord
             ->andwhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
-        
+
         $model = ArrayHelper::Map($query->all(), 'id', 'title');
-        
+
         return $model;
     }
 
@@ -858,23 +853,23 @@ class Goal extends \app\components\TActiveRecord
     {
         $query = User::find();
         $users = User::getActiveUsers();
-        
-        $user_id =[];
-        
-        if(!empty($users)){
+
+        $user_id = [];
+
+        if (! empty($users)) {
             foreach ($users as $key => $user) {
                 $user_id[] = $key;
             }
         }
-       
+
         $goal_users = self::getCompletedGoals();
         $goal_user_id = [];
-        if(! empty($goal_users)){
+        if (! empty($goal_users)) {
             foreach ($goal_users->each() as $goal_user) {
                 $goal_user_id[] = $goal_user->user_id;
             }
         }
-      
+
         $left_user = array_diff($user_id, $goal_user_id);
         $query->andWhere([
             'in',
@@ -887,7 +882,7 @@ class Goal extends \app\components\TActiveRecord
                 'defaultOrder' => 't.id DESC'
             ]
         ]);
-        
+
         return $dataProvider;
     }
 
@@ -902,7 +897,7 @@ class Goal extends \app\components\TActiveRecord
     public function getCompletedTasks($start_date, $end_date, $model_type)
     {
         $query = new Query();
-        
+
         if ($model_type == 'Task') {
             $query = Task::find()->where([
                 'assign_to_id' => $this->user_id
@@ -921,7 +916,7 @@ class Goal extends \app\components\TActiveRecord
                 $end_date
             ]);
         }
-        
+
         if ($model_type == 'Request') {
             $query = Request::find()->where([
                 'assign_to_id' => $this->user_id
@@ -930,7 +925,6 @@ class Goal extends \app\components\TActiveRecord
                 'state_id' => [
                     Request::STATE_CLOSED
                 ]
-            
             ])
                 ->andFilterWhere([
                 'between',
@@ -939,7 +933,7 @@ class Goal extends \app\components\TActiveRecord
                 $end_date
             ]);
         }
-        
+
         if ($model_type == 'Ticket') {
             $query = Ticket::find()->where([
                 'user_id' => $this->user_id
@@ -1003,7 +997,6 @@ class Goal extends \app\components\TActiveRecord
                 Record::STATE_LEAVE,
                 Record::STATE_WEEKLY_OFF,
                 Record::STATE_OFFICIAL_OFF
-            
             ]
         ])
             ->all();
@@ -1011,7 +1004,7 @@ class Goal extends \app\components\TActiveRecord
         $sent = UserStatus::find()->where([
             'created_by_id' => $id
         ])->all();
-        
+
         $diff = array_diff($present, $sent);
         return count($diff);
     }
@@ -1037,7 +1030,7 @@ class Goal extends \app\components\TActiveRecord
         if ($with_relations) {
             // feedbacks
             $list = $this->feedbacks;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1049,7 +1042,7 @@ class Goal extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1061,7 +1054,7 @@ class Goal extends \app\components\TActiveRecord
             }
             // manager
             $list = $this->manager;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1073,7 +1066,7 @@ class Goal extends \app\components\TActiveRecord
             }
             // user
             $list = $this->user;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1085,7 +1078,7 @@ class Goal extends \app\components\TActiveRecord
             }
             // mies
             $list = $this->mies;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -1110,7 +1103,7 @@ class Goal extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->end_date = $faker->date($format = 'Y-m-d', $max = 'now');
@@ -1134,28 +1127,28 @@ class Goal extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->start_date = isset($item['start_date']) ? $item['start_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->end_date = isset($item['end_date']) ? $item['end_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->primary_targets = isset($item['primary_targets']) ? $item['primary_targets'] : $faker->text;
-            
+
             $model->secondary_targets = isset($item['secondary_targets']) ? $item['secondary_targets'] : $faker->text;
-            
+
             $model->other_targets = isset($item['other_targets']) ? $item['other_targets'] : $faker->text;
-            
+
             $model->final_rating = isset($item['final_rating']) ? $item['final_rating'] : $faker->text(10);
-            
+
             $model->comments = isset($item['comments']) ? $item['comments'] : $faker->text;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            
+
             $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
-            
+
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
             $model->save();
         }
@@ -1165,39 +1158,40 @@ class Goal extends \app\components\TActiveRecord
     {
         // Replace spaces with underscores and makes the string lowercase
         $string = str_replace(" ", "_", $string);
-        
+
         $string = str_replace("..", ".", $string);
         $string = strtolower($string);
-        
+
         // Match any character that is not in our whitelist
         preg_match_all("/[^0-9^a-z^_^.]/", $string, $matches);
-        
+
         // Loop through the matches with foreach
         foreach ($matches[0] as $value) {
             $string = str_replace($value, "", $string);
         }
         return $string;
     }
+
     public static function favoriteGoal()
     {
-        $model= new Goal();
+        $model = new Goal();
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
-        
-        $subQuery = Item::find()->alias('f')->select('model_id')->where([
+
+        $subQuery = Item::find()->alias('f')
+            ->select('model_id')
+            ->where([
             'f.created_by_id' => \Yii::$app->user->id,
             'f.state_id' => Item::STATE_ACTIVE,
             'f.model_type' => get_class($model)
         ]);
-        
+
         $dataProvider->query->andWhere([
             'in',
             'g.id',
             $subQuery
-            
         ]);
-  
+
         return $dataProvider;
     }
 }

@@ -56,7 +56,8 @@ class ProjectionController extends TController
                         'allow' => true,
                         'groups' => [
                             'Marketing',
-                            'Directors'
+                            'Directors',
+                            'HR'
                         ]
                     ]
                 ]

@@ -13,6 +13,8 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
@@ -20,16 +22,15 @@ use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * ProjectStatusController implements the CRUD actions for ProjectStatus model.
  */
 class ProjectStatusController extends TController
 {
+
     const ALLOWED_PENIDNG_STATUS_COUNT = 5;
-    
+
     public function behaviors()
     {
         return [
@@ -105,7 +106,11 @@ class ProjectStatusController extends TController
             $searchModel->project_id = $project->id;
             $params['ProjectStatus']['project_id'] = $project->id;
         }
-       $dataProvider = $searchModel->search($params);
+        $dataProvider = $searchModel->search($params);
+
+        $dataProvider->query->andWhere([
+            't.created_by_id' => \Yii::$app->user->id
+        ]);
 
         $this->updateMenuItems($searchModel);
 
@@ -157,7 +162,7 @@ class ProjectStatusController extends TController
         if (($statusCount <= self::ALLOWED_PENIDNG_STATUS_COUNT) && $statusCount > 0) {
             if ($statusCount < self::ALLOWED_PENIDNG_STATUS_COUNT)
                 \Yii::$app->session->setFlash('error', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
-                if ($statusCount == self::ALLOWED_PENIDNG_STATUS_COUNT)
+            if ($statusCount == self::ALLOWED_PENIDNG_STATUS_COUNT)
                 $model->addError('project_id', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
         }
         if (is_numeric($id)) {
@@ -496,7 +501,7 @@ class ProjectStatusController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = ProjectStatus::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

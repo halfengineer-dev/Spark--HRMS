@@ -103,6 +103,9 @@ class UserStatusController extends TController
             ]);
         }
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            't.created_by_id' => \Yii::$app->user->id
+        ]);
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,

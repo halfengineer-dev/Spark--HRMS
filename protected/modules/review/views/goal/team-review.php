@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Team Review');
 			<div class="panel-body">
 				<div class="content-section clearfix">
 				
-<?php Pjax::begin(['id'=>'goal-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'goal-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'goal-grid-view',
         'dataProvider' => $dataProvider,

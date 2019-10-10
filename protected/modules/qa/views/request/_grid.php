@@ -14,7 +14,7 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_request-grid"])?>
-<?php Pjax::begin(['id'=>'request-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'request-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([
@@ -76,6 +76,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('type_id');
                 }

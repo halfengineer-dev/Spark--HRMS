@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				</ul>
 
 			</div>
-<?php Pjax::begin(['id'=>'project-platform-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'project-platform-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
 
 <?php $dataProvider = Task::getAllCommits($model->id);?>
     <?php

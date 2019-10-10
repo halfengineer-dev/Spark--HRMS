@@ -26,23 +26,30 @@ class Issue extends IssueModel
                 [
                     'id',
                     'type_id',
-                    'state_id',
-                    'test_request_id'
+                    'state_id'
                 ],
                 'integer'
             ],
             [
                 [
                     'created_by_id',
-                    'priority_id',
+                    'priority_id'
                 ],
                 'string'
             ],
             [
+                'test_request_id',
+                'integer',
+                'when' => function ($model) {
+                return is_numeric($model->test_request_id);
+                }
+                ],
+            [
                 [
                     'title',
                     'description',
-                    'created_on'
+                    'created_on',
+                    'test_request_id'
                 ],
                 'safe'
             ]
@@ -73,7 +80,9 @@ class Issue extends IssueModel
      */
     public function search($params)
     {
-        $query = IssueModel::find()->alias('i')->joinWith('createdBy as cb');
+        $query = IssueModel::find()->alias('i')
+        ->joinWith('createdBy as cb')
+        ->joinWith('testRequest as tr');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -91,7 +100,6 @@ class Issue extends IssueModel
         $query->andFilterWhere([
             'i.type_id' => $this->type_id,
             'i.state_id' => $this->state_id,
-            'i.test_request_id' => $this->test_request_id,
             'i.priority_id' => $this->priority_id,
         ]);
 
@@ -120,6 +128,18 @@ class Issue extends IssueModel
             'cb.full_name',
             $this->created_by_id
         ]);
+        
+            if (is_numeric($this->test_request_id)) {
+                $query->andFilterWhere([
+                    'tr.id' => $this->test_request_id
+                ]);
+            } else {
+                $query->andFilterWhere([
+                    'like',
+                    'tr.title',
+                    $this->test_request_id
+                ]);
+            }
 
         return $dataProvider;
     }

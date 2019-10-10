@@ -152,7 +152,7 @@ class Request extends \app\components\TActiveRecord
 
     public static function getActionOptions()
     {
-        if (User::hasRole('GeneralManager')) {
+        if (User::hasRankGreaterThan(9000)) {
             return [
                 self::STATE_REJECTED => "Reject",
                 self::STATE_ASSIGNED => "Assign",
@@ -250,9 +250,12 @@ class Request extends \app\components\TActiveRecord
         ]);
     }
 
-    public static function getAssignedOptions()
+    public function getAssignedOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        $assignTo= User::findActive()->andWhere([
+            'type_id' => '9'
+        ])->all();
+        return ArrayHelper::Map($assignTo,'id', 'full_name');
     }
 
     public function beforeValidate()

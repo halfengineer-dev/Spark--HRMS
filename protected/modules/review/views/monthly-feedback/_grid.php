@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_monthly-feedback-grid"])?>
-<?php Pjax::begin(['id'=>'monthly-feedback-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'monthly-feedback-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'monthly-feedback-grid-view',
         'dataProvider' => $dataProvider,

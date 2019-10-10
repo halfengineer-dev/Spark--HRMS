@@ -197,9 +197,7 @@ $config['modules']['emailreader'] = [
 $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'
 ];
-$config['modules']['support'] = [
-    'class' => 'app\modules\support\Module'
-];
+
 $config['modules']['wiki'] = [
     'class' => 'app\modules\wiki\Module'
 ];

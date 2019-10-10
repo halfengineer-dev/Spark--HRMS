@@ -141,15 +141,10 @@ class ChequeController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post)) {
+        if ($model->load($post) && $model->save()) {
             $model->updateContent();
-            $image = UploadedFile::getInstance($model, 'image_file');
-            if (! empty($image)) {
-                $image->saveAs(UPLOAD_PATH . $image->baseName . '.' . $image->extension);
-                $model->image_file = $image->baseName . '.' . $image->extension;
-                $model->save();
-                return $this->redirect($model->getUrl());
-            }
+            $model->saveUploadedFileModel($model, 'image_file');
+            return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
