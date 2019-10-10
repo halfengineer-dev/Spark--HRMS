@@ -65,7 +65,7 @@ $form = TActiveForm::begin([
 </div>
 
 				<div class="content-section clearfix">
-		<?php Pjax::begin(['id'=>'project-pjax-grid']); ?>
+		<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'project-pjax-grid']); ?>
     <?php
 
     echo TGridView::widget([

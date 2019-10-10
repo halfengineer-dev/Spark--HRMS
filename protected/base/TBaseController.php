@@ -158,9 +158,14 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project/my-projects', 'th-list', User::hasRole('Employee') && ! User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRole('GeneralManager')),
-                self::addMenu(Yii::t('app', 'Release Sheets'), '//pms/release-sheet', 'th-list', User::hasDepartment("PC")),
-                self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasDepartment("PC")),
-                self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasDepartment("PC"))
+                self::addMenu(Yii::t('app', 'Release Sheets'), '//pms/release-sheet', 'th-list', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
+                
+                
             ]);
         }
         if (TModule::isAllowed('qa')) {
@@ -174,13 +179,13 @@ abstract class TBaseController extends Controller
                 $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
         if (yii::$app->hasModule('report')) {
-            $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', User::hasDepartment("PC"), [
-                self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasDepartment("PC")),
-                self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasDepartment("PC")),
+            $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', User::hasRankGreaterThan(9000), [
+                self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::hasDepartment("PC")),
-                self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::hasDepartment("PC")),
+                self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/report/project', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),

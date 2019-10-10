@@ -83,20 +83,18 @@ class Project extends ProjectModel
      */
     public function search($params)
     {
-       
         $query = ProjectModel::find()->alias('t')
-            ->joinWith('createdBy as u')
+            //->joinWith('createdBy as u')
             ->joinWith('type as ty')
-            ->joinWith('company as c')
-            ->joinWith('manager as m');
+            ->joinWith('company as c');
+            //->joinWith('manager as m');
 
-        if (! User::isAdmin() && !User::hasRole('Manager')) {
+        if (! User::isAdmin() && ! User::hasRole('Manager')) {
             $query->andWhere([
                 'in',
                 't.id',
                 Team::myProjects()
             ]);
-            
         }
 
         if (! \Yii::$app->user->identity->hasRank("100000")) {
@@ -109,7 +107,7 @@ class Project extends ProjectModel
                 self::STATE_FAILED
             ]);
         }
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -118,8 +116,7 @@ class Project extends ProjectModel
                 ]
             ]
         ]);
-        if (! ($this->load($params) /* && $this->validate() */
-        )) {
+        if (! ($this->load($params) /* && $this->validate() */)) {
             return $dataProvider;
         }
 
@@ -131,8 +128,6 @@ class Project extends ProjectModel
             't.state_id' => $this->state_id,
             't.progress_id' => $this->progress_id
         ]);
-
-      
 
         $query->andFilterWhere([
             'like',
@@ -150,16 +145,14 @@ class Project extends ProjectModel
             $this->company_id
         ])
             ->andFilterWhere([
-            'like',
-            'm.full_name',
-            $this->manager_id
+            'manager_id' => $this->manager_id
         ])
             ->andFilterWhere([
             'like',
             't.planned_end_date',
             $this->planned_end_date
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'ty.title',
             $this->type_id
@@ -174,13 +167,12 @@ class Project extends ProjectModel
             't.avg_rate',
             $this->avg_rate
         ])
-            ->
-        andFilterWhere([
+            ->andFilterWhere([
             'like',
             't.created_on',
             $this->created_on
         ]);
-        
+
         return $dataProvider;
     }
 }

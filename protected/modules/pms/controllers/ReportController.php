@@ -98,7 +98,8 @@ class ReportController extends TController
         ]);
         $dataProvider->sort = [
             'defaultOrder' => [
-                'state_id' => SORT_ASC
+                'state_id' => SORT_ASC,
+                'id' => SORT_DESC
             ]
         ];
         if ($company_id != null) {
