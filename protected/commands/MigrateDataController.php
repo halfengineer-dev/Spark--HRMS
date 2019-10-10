@@ -95,7 +95,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionAttendance();
         $this->actionHolidays();
         $this->actionLeaveRequest();
-        // $this->actionAnnoucements();
+        $this->actionAnnoucements();
         $this->actionUserStatus();
         $this->actionProjectStatus();
         $this->actionQaDevices();
