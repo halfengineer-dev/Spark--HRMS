@@ -150,4 +150,12 @@ class TBaseActiveRecord extends ActiveRecord
             'created_by_id' => \Yii::$app->user->id
         ]);
     }
+    public static function log($strings)
+    {
+        if (php_sapi_name() == "cli") {
+            echo $strings . PHP_EOL;
+        } else {
+            Yii::debug($strings);
+        }
+    }
 }
