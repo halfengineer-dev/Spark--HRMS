@@ -5,29 +5,52 @@
  */
 namespace app\modules\qa\models\search;
 
-use Yii;
+use app\modules\qa\models\Issue as IssueModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\qa\models\Issue as IssueModel;
 
 /**
  * Issue represents the model behind the search form about `app\modules\qa\models\Issue`.
  */
 class Issue extends IssueModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'test_request_id'], 'integer'],
-            [['created_by_id'], 'string'],
-            [['title', 'description', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'type_id',
+                    'state_id',
+                    'test_request_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_by_id',
+                    'priority_id',
+                ],
+                'string'
+            ],
+            [
+                [
+                    'title',
+                    'description',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -35,9 +58,12 @@ class Issue extends IssueModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -49,16 +75,16 @@ class Issue extends IssueModel
     {
         $query = IssueModel::find()->alias('i')->joinWith('createdBy as cb');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
@@ -66,13 +92,34 @@ class Issue extends IssueModel
             'i.type_id' => $this->type_id,
             'i.state_id' => $this->state_id,
             'i.test_request_id' => $this->test_request_id,
+            'i.priority_id' => $this->priority_id,
         ]);
 
-        $query->andFilterWhere(['like', 'i.id', $this->id])
-            ->andFilterWhere(['like', 'i.title', $this->title])
-            ->andFilterWhere(['like', 'i.description', $this->description])
-            ->andFilterWhere(['like', 'i.created_on', $this->created_on])
-            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
+        $query->andFilterWhere([
+            'like',
+            'i.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.description',
+            $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.created_on',
+            $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ]);
 
         return $dataProvider;
     }

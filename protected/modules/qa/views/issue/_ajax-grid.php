@@ -53,6 +53,13 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('test_request_id');
                 }
             ],
+            [
+                'attribute' => 'priority_id',
+                'format' => 'html',
+                'value' => function ($data) {
+                return $data->getPriority();
+                }
+                ],
              [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

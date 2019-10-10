@@ -179,6 +179,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   `gst` int(11) DEFAULT NULL,
   `invoiced_on` date NOT NULL,
   `paid_on` datetime DEFAULT NULL,
+  `transaction` varchar(255) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `description` text COLLATE utf8_unicode_ci,

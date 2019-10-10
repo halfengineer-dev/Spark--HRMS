@@ -60,6 +60,7 @@ if (! empty($menu))
                             }
                         ], */
                             'amountCurrency',
+                            'transaction',
                         /* 'gst',*/
                         [
                             'attribute' => 'type_id',
