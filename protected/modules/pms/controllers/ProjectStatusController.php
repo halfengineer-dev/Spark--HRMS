@@ -70,7 +70,7 @@ class ProjectStatusController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
+                        'roles' => [
                             '@'
                         ]
                     ],
