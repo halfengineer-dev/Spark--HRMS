@@ -1,15 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
-
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\qa\controllers;
 
 use app\components\TActiveForm;
@@ -21,9 +20,9 @@ use app\modules\qa\models\Issue;
 use app\modules\qa\models\Request;
 use app\modules\qa\models\search\Issue as IssueSearch;
 use Yii;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 
 /**
  * IssueController implements the CRUD actions for Issue model.
@@ -125,23 +124,19 @@ class IssueController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id=null)
     {
         $model = new Issue();
         $model->loadDefaultValues();
         $model->state_id = Issue::STATE_ACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+        if (is_numeric($id)) {
+            $request = Request::findOne($id);
+            if ($request == null) {
+                throw new NotFoundHttpException('The requested post does not exist.');
+            }
+            $model->test_request_id = $id;
+        }
 
         $model->checkRelatedData([
             'test_request_id' => Request::class,
@@ -250,7 +245,7 @@ class IssueController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Issue::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -319,14 +314,16 @@ class IssueController extends TController
                 break;
             case 'index':
                 {
-                 /*    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'Add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -388,7 +385,11 @@ class IssueController extends TController
                         $this->menu['task'] = [
                             'label' => '<span class="glyphicon glyphicon-plus">Convert to Task</span>',
                             'title' => Yii::t('app', 'Convert to task'),
-                            'url' => Url::toRoute(['/pms/task/add','id'=>null,'bug'=>$model->id]),
+                            'url' => Url::toRoute([
+                                '/pms/task/add',
+                                'id' => null,
+                                'bug' => $model->id
+                            ])
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['delete'] = [

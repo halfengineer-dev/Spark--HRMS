@@ -37,7 +37,7 @@ use yii\helpers\Html;
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'test_request_id')->dropDownList($model->getTestRequestOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'test_request_id')->dropDownList($model->getTestRequestOptions(), ['prompt' => '']) ?>
 	 		
          <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
 

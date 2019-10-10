@@ -17,7 +17,6 @@ if (YII_ENV == 'dev') {
 
     // remove the following lines when in production mode
     defined('YII_DEBUG') or define('YII_DEBUG', true);
-    //defined('FILE_MODE') or define('FILE_MODE', 0777);
 }
 
 defined('FILE_MODE') or define('FILE_MODE', 0755);

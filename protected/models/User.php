@@ -1553,9 +1553,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $requests->count();
     }
 
-    public function hasRank($rank_id)
+    public function hasRank($l = 0, $h = 100000)
     {
-        if ($this->role->rank_id >= $rank_id) {
+        if ($this->role->rank_id >= $l && $this->role->rank_id <= $h) {
             return true;
         }
         return false;
@@ -1616,8 +1616,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]
         ], true);
     }
-
-
 
     public function getMyTests()
     {
