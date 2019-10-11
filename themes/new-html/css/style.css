@@ -12,9 +12,19 @@
 body {
 	background-color: #f0f0f0;
 	font-weight: 400;
-	font-family:'Roboto-Regular';
+	font-family:'Roboto-Regular' !important;
 	font-size: 14px;
     line-height: 1.8;
+    display: flex;
+    flex-direction: column;
+
+}
+html, body {
+    width: 100%;
+    height: 100%;
+}
+.main_wrapper {
+   flex: 1 0 auto;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -24,7 +34,10 @@ h1, h2, h3, h4, h5, h6 {
 	color: inherit;
 	text-rendering: optimizelegibility
 }
-
+.pt-50
+{
+	padding-top: 50px;
+}
 .panel-header:hover {
 	color: #1fae66 !important;
 }
@@ -38,6 +51,22 @@ h1, h2, h3, h4, h5, h6 {
 	padding-top: 22px;
 }
 
+.footer_bottom_ul {
+    list-style-type: none;
+    padding: 0px;
+    display: table;
+    margin-top: 10px;
+    margin-right: auto;
+    margin-bottom: 10px;
+    margin-left: auto;
+}
+.footer_bottom_ul li {
+    display: inline;
+}
+.footer_bottom_ul li a {
+    color: #fff;
+    margin: 0 12px;
+}
 img {
 	max-width: 100%
 }
@@ -1293,13 +1322,6 @@ div.tagsinput span.tag a {
 	max-width: none
 }
 
-.body {
-	float: left;
-	width: 100%;
-	overflow: hidden;
-	background-repeat: no-repeat;
-	background-position: right top;
-}
 
 .nav-width {
 	width: 200px;
@@ -1860,24 +1882,24 @@ a.sh-pricing-button-style8:hover span, a.sh-pricing-button-style9:hover span,
 }
 
 .price-plan.section {
-	padding-bottom: 40px;
+	padding: 50px 0px;
 }
 
 .back-top {
 	background: none repeat scroll 0 0 #1FAE66;
-	bottom: -30px;
-	color: #FFFFFF;
-	font-size: 32px;
-	font-weight: bold;
-	height: 43px;
-	opacity: 0;
-	padding: 5px 0 0;
-	position: fixed;
-	right: 0;
-	text-align: center;
-	text-decoration: none;
-	width: 48px;
-	z-index: 9999
+    bottom: -30px;
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: bold;
+    height: 48px;
+    opacity: 0;
+   	position: fixed;
+    right: 0;
+    text-align: center;
+    text-decoration: none;
+    width: 48px;
+    z-index: 9999;
+    line-height: 48px;
 }
 
 .back-top.visible:hover {
@@ -3816,7 +3838,6 @@ header .top-nav .panel-header .logo {
 
 header .top-nav .panel-header .logo a, .logo a {
 	display: inline-block;
-	width: 131px;
 	font-size: 24px;
 	font-weight: 700;
 	padding: 0 0;
@@ -4031,9 +4052,7 @@ body.sticky-menu-active header {
 	line-height: 126px
 }
 
-.front-layout header .top-nav .panel-header .logo a {
-	width: 150px;
-}
+
 
 .front-layout header .top-nav .panel-header .logo img {
 	max-width: 50px;
@@ -4385,16 +4404,14 @@ img.fix-width {
 }
 
 footer#footer {
-	background: #333 !important;
-	padding: 50px 0 0;
+	background:#1b1b1b !important;
 	color: #fff;
 }
 
 .copyright {
-	padding: 50px 0 10px;
+	padding:20px 0 20px;
 	font-size: 15px;
-	margin-top: 40px;
-	border-top: 1px solid #c9c8c824;
+	
 }
 
 @media screen and (min-width: 1200px) {
@@ -4491,6 +4508,7 @@ footer#footer {
 }
 
 @media screen and (max-width:767px) {
+	
 	.login-box
 	{
 		padding: 15px 0px !important;
@@ -4532,9 +4550,8 @@ footer#footer {
 		border-top: 1px solid #eeeeee;
 	}
 	.copyright {
-		padding: 20px 0 10px;
-		margin-top: 12px;
-	}
+	 padding: 20px 0 20px;
+    }
 	.content-bottom p.style {
 		margin-left: 40px !important;
 	}
@@ -4723,6 +4740,10 @@ footer#footer {
 
 }
 @media screen and (max-width:500px) {
+	.footer_bottom_ul li {
+    display: block !important;
+}
+
 	.content-bottom p.style {
 		margin-left: 40px !important;
 	}
@@ -4966,28 +4987,13 @@ footer#footer {
 	width: 130px;
 }
 
-.hk_footer_links ul li:before {
-	display: none;
-}
 
-.hk_footer_links ul li a p {
-	color: #fff;
-	line-height: 20px;
-}
 
 .post-img {
 	margin-top: 5px;
 }
 
-.hk_footer_links ul li a {
-	margin-bottom: 10px;
-	display: block;
-	padding-bottom: 10px;
-}
 
-.hk_footer {
-	padding-top: 29px;
-}
 
 .noborder {
 	border-bottom: 0 !important;
@@ -5003,9 +5009,6 @@ footer#footer {
 	color: #fff;
 }
 
-.hk_footer ul li a {
-	color: white;
-}
 
 .bg_utube {
 	background: #c4302b;
@@ -5154,11 +5157,15 @@ ul {
 }
 
 section.features-section {
-	padding: 30px 0;
+	padding: 50px 0;
 }
-
-.main_wrapper {
-	min-height: 400px;
+.contact-main.section
+{	
+	padding-top: 30px;
+}
+.mt-0
+{
+	margin-top: 0px;
 }
 
 .cx-section {
@@ -5203,7 +5210,7 @@ article.blog-post {
 }
 
 .logo {
-	padding: 15px 0;
+	margin-top: 8px;
 }
 
 .single-contact-option {
@@ -5654,15 +5661,7 @@ svg {
 		max-height: 100px;
 		margin-right: 5px;
 	}
-	.hk_footer_links ul li a p {
-		margin-top: 10px;
-	}
-	.hk_footer_widgets {
-		margin-top: 30px;
-	}
-	#footer-list, .hk_footer {
-		padding-top: 0px;
-	}
+	
 }
 
 .slide_ul li {
@@ -5705,4 +5704,8 @@ svg {
 /*end*/
 .pd-0 {
 	padding: 0px 0px;
+}
+.mb-0
+{
+	margin-bottom: 0;
 }
