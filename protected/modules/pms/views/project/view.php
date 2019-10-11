@@ -101,13 +101,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-
+                        if (User::hasDepartment('PC')) {
                         $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
                             ->count() . ']', Url::toRoute([
                             'milestone/index',
                             'id' => $model->id
                         ]));
-
+                        }
                         $this->context->addPanelUrl('Platforms [' . $model->getPlatformsSelected()
                             ->count() . ']', Url::toRoute([
                             'project-platform/index',
@@ -153,6 +153,4 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	</div>
 	</div>
-
-
-
+</div>

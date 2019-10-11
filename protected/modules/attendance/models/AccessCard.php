@@ -2,7 +2,18 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
+namespace app\modules\attendance\models;
+
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_attendance_access_card".
@@ -18,12 +29,6 @@
  * @property integer $create_user_id === Related data ===
  * @property User $user
  */
-namespace app\modules\attendance\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class AccessCard extends \app\components\TActiveRecord
 {
 
@@ -363,10 +368,15 @@ class AccessCard extends \app\components\TActiveRecord
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
 
             $model->create_user_id = isset($item['create_user_id']) ? $item['create_user_id'] : 1;
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
-            }
+            $model->save();
         }
     }
    
+    public function isAllowed()
+    {
+        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+            return true;
+        }
+        return parent::isAllowed();
+    }
 }

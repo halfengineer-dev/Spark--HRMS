@@ -35,7 +35,7 @@ class Timer extends \app\components\TActiveRecord
 
     public static function getRequestOptions()
     {
-         return ArrayHelper::Map ( Request::find()->all (), 'id', 'title' );
+       return self::listData(Request::findActive()->all());
     }
 
     public static function getTypeOptions()

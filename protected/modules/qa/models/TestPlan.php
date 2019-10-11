@@ -34,7 +34,7 @@ class TestPlan extends \app\components\TActiveRecord
 
     public static function getPlatformOptions()
     {
-        return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
+        return self::listData(Platform::findActive()->all());
     }
 
     public function getPlatform()
@@ -45,7 +45,7 @@ class TestPlan extends \app\components\TActiveRecord
 
     public static function getTestCaseTypeOptions()
     {
-        return ArrayHelper::Map(TestCaseType::findActive()->all(), 'id', 'title');
+       return self::listData(TestCaseType::findActive()->all());
     }
 
     public function getTestCaseType()
@@ -56,7 +56,7 @@ class TestPlan extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
+        return self::listData(Type::findActive()->all());
     }
 
     public function getType()

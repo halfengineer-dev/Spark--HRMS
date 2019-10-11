@@ -40,7 +40,7 @@ class Vendor extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(VendorType::findActive()->all(), 'id', 'title');
+        return self::listData(VendorType::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;

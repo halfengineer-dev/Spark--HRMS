@@ -48,12 +48,12 @@ class Cheque extends \app\components\TActiveRecord
 
     public static function getExpenseOptions()
     {
-         return ArrayHelper::Map (Expense::find()->all (), 'id', 'title' );
+        return self::listData(Expense::findActive()->all());
     }
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map (ChequeTemplate::find()->all (), 'id', 'title' );
+        return self::listData(ChequeTemplate::findActive()->all());
     }
 
     public function getType()
@@ -106,7 +106,7 @@ class Cheque extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-         return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+       return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()

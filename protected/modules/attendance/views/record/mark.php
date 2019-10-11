@@ -109,14 +109,14 @@ echo TGridView::widget([
             'attribute' => 'in_time',
             //'format' => 'time',
             'value' => function ($data) {
-                return ($data->in_time == null) ? $data->in_time : "";
+                return ($data->in_time != null) ? $data->in_time : "";
             }
         ],
         [
             'attribute' => 'out_time',
            // 'format' => 'time',
             'value' => function ($data) {
-            return ($data->out_time == null) ? $data->out_time : "";
+            return ($data->out_time != null) ? $data->out_time : "";
             }
         ],
         'is_verified:boolean',

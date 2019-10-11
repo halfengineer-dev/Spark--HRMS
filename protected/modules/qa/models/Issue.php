@@ -116,7 +116,8 @@ class Issue extends \app\components\TActiveRecord
     
     public static function getTestRequestOptions()
     {
-        return ArrayHelper::Map(Request::find()->all(), 'id', 'title');
+       
+        return self::listData(Request::findActive()->all());
     }
     
     public function beforeValidate()

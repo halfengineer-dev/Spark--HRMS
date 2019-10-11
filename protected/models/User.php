@@ -182,14 +182,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getDepartmentOptions()
     {
-        return ArrayHelper::Map(Department::findActive()->cache(1)->all(), 'id', 'title');
+        return ArrayHelper::Map(Department::findActive()->cache()->all(), 'id', 'title');
     }
 
     public function getDepartment()
     {
         return $this->hasOne(Department::className(), [
             'id' => 'type_id'
-        ])->cache(1);
+        ])->cache();
     }
 
     public static function getActiveUsers()

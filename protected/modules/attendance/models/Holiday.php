@@ -2,8 +2,19 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 
+namespace app\modules\attendance\models;
+
+use app\models\Feed;
+use app\models\User;
+use Yii;
 /**
  * This is the model class for table "tbl_attendance_holiday".
  *
@@ -14,12 +25,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\modules\attendance\models;
-
-use app\models\Feed;
-use app\models\User;
-use Yii;
-
 class Holiday extends \app\components\TActiveRecord
 {
 
@@ -234,5 +239,12 @@ class Holiday extends \app\components\TActiveRecord
             $model->is_working = $faker->boolean;
             $model->save();
         }
+    }
+    public function isAllowed($manager = false)
+    {
+        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+            return true;
+        }
+        return parent::isAllowed();
     }
 }

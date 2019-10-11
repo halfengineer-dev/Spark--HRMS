@@ -726,7 +726,17 @@ class UserController extends TController
                         ],
                         'visible' => User::isManager()
                     );
-
+                if ($model != null) {
+                    $this->menu['add-access-card'] = array(
+                        'label' => '<span class="glyphicon glyphicon-plus">Access Card</span>',
+                        'title' => Yii::t('app', 'Add Access Card'),
+                        'url' => [
+                            '/attendance/access-card/add',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::hasDepartment('HR') && User::hasRole('Manager')
+                    );
+                }
                 if ($model != null)
                     $this->menu['changepassword'] = array(
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',

@@ -47,7 +47,6 @@ class RecordController extends Controller
         try {
             
             if ($date != null) {
-                //  $date = date('Y-m-d', $date);
                 $attendance_events = Event::find()->where([
                     'date'=>$date
                 ])->all();

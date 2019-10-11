@@ -29,14 +29,14 @@ class UserRole extends \app\components\TActiveRecord
     {
         return static::find()->where([
             'title' => $title
-        ])->cache(10)->one();
+        ])->cache()->one();
     }
 
     public static function findByRank($id)
     {
         return static::find()->where([
             'rank_id' => $id
-        ])->cache(10)->one();
+        ])->cache()->one();
     }
 
     public function getRank()

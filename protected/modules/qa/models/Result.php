@@ -74,7 +74,7 @@ class Result extends \app\components\TActiveRecord
 
     public static function getTestRequestOptions()
     {
-        return ArrayHelper::Map(Request::find()->all(), 'id', 'title');
+      return self::listData(Request::findActive()->all());
     }
 
     public function getTestRequest()
@@ -85,7 +85,7 @@ class Result extends \app\components\TActiveRecord
 
     public static function getTestCaseOptions()
     {
-        return ArrayHelper::Map(TestCase::findActive()->all(), 'id', 'title');
+       return self::listData(TestCase::findActive()->all());
     }
 
     public function beforeValidate()

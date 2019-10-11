@@ -278,12 +278,24 @@ class Request extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
             }
+            if (empty($this->assign_to_id)) {
+                $this->assign_to_id = $this->getManagerId();
+            }
         } else {
             $this->update_time = date('Y-m-d H:i:s');
         }
         return parent::beforeValidate();
     }
 
+    public function getManagerId()
+    {
+        $manager = $this->project->manager;
+
+        if ($manager != null) {
+            return $manager->id;
+        }
+        return self::getCurrentUser();
+    }
     /**
      *
      * @inheritdoc

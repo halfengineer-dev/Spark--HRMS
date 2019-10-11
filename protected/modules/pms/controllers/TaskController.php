@@ -108,7 +108,7 @@ class TaskController extends TController
         }
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
-        if (\yii::$app->request->isAjax ) {
+        if (\yii::$app->request->isAjax && $id != null) {
             $dataProvider->query->andWhere([
                 '!=',
                 't.type_id',

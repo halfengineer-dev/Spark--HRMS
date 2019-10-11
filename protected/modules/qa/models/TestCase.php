@@ -61,12 +61,12 @@ class TestCase extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map ( TestCaseType::findActive ()->all (), 'id', 'title' );
+        return self::listData(TestCaseType::findActive()->all());
     }
 
     public static function getPlatformOptions()
     {
-        return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
+      return self::listData(Platform::findActive()->all());
     }
 
     public function getPlatform()

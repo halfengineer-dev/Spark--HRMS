@@ -9,6 +9,13 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\attendance\models;
+
+use app\models\EmailQueue;
+use app\models\User;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\db\Expression;
 
 /**
  * This is the model class for table "tbl_attendance_leave_request".
@@ -25,14 +32,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\modules\attendance\models;
-
-use app\models\EmailQueue;
-use app\models\User;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\db\Expression;
-
 class LeaveRequest extends \app\components\TActiveRecord
 {
 

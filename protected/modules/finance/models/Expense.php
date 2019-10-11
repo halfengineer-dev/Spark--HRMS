@@ -1,8 +1,22 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\finance\models;
+
+use app\models\Feed;
+use app\models\User;
+use app\modules\company\models\Company;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_finance_expense".
@@ -28,15 +42,6 @@
  * @property Company $company
  * @property Currency $currency
  */
-namespace app\modules\finance\models;
-
-use app\models\Feed;
-use app\models\User;
-use app\modules\company\models\Company;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-
 class Expense extends \app\components\TActiveRecord
 {
 
@@ -49,7 +54,7 @@ class Expense extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-        return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
+       return self::listData(Currency::findActive()->all());
     }
 
     const PAYMENT_CASH = 1;
@@ -75,7 +80,7 @@ class Expense extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(ExpenseType::findActive()->all(), 'id', 'title');
+      return self::listData(ExpenseType::findActive()->all());
     }
 
     const STATE_UNPAID = 0;
@@ -126,7 +131,7 @@ class Expense extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+       return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()

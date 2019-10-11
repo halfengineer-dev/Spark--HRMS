@@ -36,12 +36,12 @@ class Order extends \app\components\TActiveRecord
 
     public static function getInventoryItemOptions()
     {
-         return ArrayHelper::Map ( Item::find ()->all (), 'id', 'title' );
+        return self::listData(Item::findActive()->all());
     }
 
     public static function getVendorOptions()
     {
-        return ArrayHelper::Map ( Vendor::find ()->all (), 'id', 'title' );
+       return self::listData(Vendor::findActive()->all());
     }
 
     public function getVendor()

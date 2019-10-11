@@ -872,4 +872,12 @@ class Record extends \app\components\TActiveRecord
         return $dataProvider;
     }
     
+    public function isAllowed()
+    {
+        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+            return true;
+        }
+        return parent::isAllowed();
+    }
+    
 }

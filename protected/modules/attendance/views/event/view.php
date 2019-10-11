@@ -44,7 +44,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			],
             'date:date',
             'time:time',
-            'machine_event_id',
+            [
+                'attribute' => 'machine_event_id',
+                'format'=>'raw',
+                'value' => $model->machineEvent,
+            ],
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',

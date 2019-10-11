@@ -169,21 +169,21 @@ $form = TActiveForm::begin([
                 'attribute' => 'in_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->in_time;
+                return $data->getInTimeOptions();
                 }
             ],
             [
                 'attribute' => 'out_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->out_time;
+                return $data->getOutTimeOptions();
                 }
             ],
             [
                 'attribute' => 'total_working_hours',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->total_working_hours;
+                return $data->getTotalTime();
                 }
             ],
             'is_verified:boolean',

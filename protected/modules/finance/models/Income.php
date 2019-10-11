@@ -40,12 +40,12 @@ class Income extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-        return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
+       return self::listData(Currency::findActive()->all());
     }
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(IncomeType::findActive()->all(), 'id', 'title');
+        return self::listData(IncomeType::findActive()->all());
     }
 
     const STATE_UNPAID = 0;
@@ -92,7 +92,7 @@ class Income extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+        return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()

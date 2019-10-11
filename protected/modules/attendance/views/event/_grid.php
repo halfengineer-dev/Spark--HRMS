@@ -55,7 +55,7 @@ if (User::isAdmin()) {
                 'attribute' => 'machine_event_id',
                 'filter' => isset($searchModel) ? $searchModel->getMachineEventOptions() : null,
                 'value' => function ($data) {
-                return $data->getMachineEvent();
+                return $data->machineEvent;
                 }
             ],
             [

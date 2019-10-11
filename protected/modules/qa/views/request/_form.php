@@ -91,7 +91,7 @@ echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
 	 		
 
 
-		 <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
 	 			</div>
 
 	<div class="form-group">

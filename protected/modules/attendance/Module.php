@@ -21,14 +21,14 @@ class Module extends TModule
     // public $defaultRoute = 'attendance';
     public static function subNav()
     {
-        return self::addMenu(\Yii::t('app', 'Attendance'), '#', 'key ', Module::isAdmin(), [
-            self::addMenu(\Yii::t('app', 'Home'), '//attendance/', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Access-Card'), '//attendance/access-card', 'file', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Records'), '//attendance/record', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Machine'), '//attendance/machine', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::isAdmin())
+        return self::addMenu(\Yii::t('app', 'Attendance'), '#', 'key ', User::hasDepartment("HR") && User::hasRole('Manager'), [
+            self::addMenu(\Yii::t('app', 'Home'), '//attendance/', 'lock', User::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Access-Card'), '//attendance/access-card', 'file', User::hasDepartment("HR") && User::hasRole('Manager')),
+            self::addMenu(\Yii::t('app', 'Events'), '//attendance/event', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+            self::addMenu(\Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+            self::addMenu(\Yii::t('app', 'Records'), '//attendance/record', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+            self::addMenu(\Yii::t('app', 'Machine'), '//attendance/machine', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+            self::addMenu(\Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::hasDepartment("HR") && User::hasRole('Manager'))
         ]);
     }
 

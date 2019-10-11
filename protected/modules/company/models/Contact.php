@@ -91,7 +91,7 @@ class Contact extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-         return ArrayHelper::Map ( Company::findActive ()->all (), 'id', 'title' );
+        return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()

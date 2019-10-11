@@ -78,7 +78,7 @@ class Post extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
+        return self::listData(Type::findActive()->all());
     }
 
     public function beforeValidate()

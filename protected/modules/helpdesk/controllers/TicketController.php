@@ -395,6 +395,7 @@ class TicketController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
+$model->state_id = Ticket::STATE_UNDERREVIEW;
             $model->actual_time = strtotime($post['Ticket']['actual_time']) - strtotime("TODAY");
             if ($model->save()) {
                 return $this->redirect([

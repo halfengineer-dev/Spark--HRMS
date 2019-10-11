@@ -120,8 +120,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Team Goal'), '//review/goal/team-review', 'flag', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', (! User::isGuest()))
             ]),
-            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::isAdmin(), [
-                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::isAdmin()),
+            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasDepartment("HR") && User::hasRole('Manager'), [
+                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'feed', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isAdmin()),
@@ -132,8 +132,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Logger'), '//logger/log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'envelope', (! User::isGuest()))
+                self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (User::isAdmin())),
+                self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'envelope', (User::isAdmin()))
             ]),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::isAdmin(), [
                 self::addMenu(Yii::t('app', 'Users'), '//user-role', 'user', User::isAdmin()),
@@ -152,7 +152,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'QA'), '//qa/type', 'question', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor-type', 'question', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Types'), '//helpdesk/type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Types'), '//helpdesk/type', 'lock', User::isAdmin())
             ])
         ];
         if (TModule::isAllowed('pms')) {
@@ -167,9 +167,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
-                
-                
+                self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000))
             ]);
         }
         if (TModule::isAllowed('qa')) {
@@ -211,6 +209,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Template'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Announcement'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'User Exit'), '//employee/relieve', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Category'), '//announcement/category', 'lock',User::isAdmin())
             ]);
         }
@@ -242,10 +241,10 @@ abstract class TBaseController extends Controller
             $nav_left['training'] = \app\modules\training\Module::subNav();
         if (yii::$app->hasModule('wiki'))
             $nav_left['wiki'] = \app\modules\wiki\Module::subNav();
- /*        if (yii::$app->hasModule('fileshare'))
-            $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav(); */
-        if (yii::$app->hasModule('help'))
-            $nav_left['help'] = \app\modules\help\Module::subNav();
+        // if (yii::$app->hasModule('fileshare'))
+        // $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
+        // if (yii::$app->hasModule('help'))
+        // $nav_left['help'] = \app\modules\help\Module::subNav();
         if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
 

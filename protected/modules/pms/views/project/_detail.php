@@ -59,7 +59,7 @@ use app\models\User;
                 [
                     'attribute' => 'client_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('client_id'),
+                    'value' => $model->getRelatedDataLink('client_id', true),
                     'visible' => User::hasRole("Manager")
                 ],
             

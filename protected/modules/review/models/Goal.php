@@ -842,8 +842,7 @@ class Goal extends \app\components\TActiveRecord
             'u.state_id' => User::STATE_ACTIVE
         ]);
 
-        $model = ArrayHelper::Map($query->all(), 'id', 'title');
-
+        $model = self::listData($query->all());
         return $model;
     }
 

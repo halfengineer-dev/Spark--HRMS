@@ -40,12 +40,12 @@ class Type extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+       return self::listData(User::findActive()->all());
     }
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map ( TicketType::findActive ()->all (), 'id', 'title' );
+       return self::listData(TicketType::findActive()->all());
     }
 
     public function getType()

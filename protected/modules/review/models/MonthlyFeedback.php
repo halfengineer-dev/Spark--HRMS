@@ -38,8 +38,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-       
-        return ArrayHelper::Map ( User::findActive ()->all (), 'id', 'full_name' );
+       return self::listData(User::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;
@@ -101,8 +100,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
 
     public static function getDepartmentOptions()
     {
-      
-         return ArrayHelper::Map ( Department::findActive ()->all (), 'id', 'title' );
+      return self::listData(Department::findActive()->all());
     }
 
     public function beforeValidate()

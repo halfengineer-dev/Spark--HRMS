@@ -32,7 +32,7 @@ class TicketType extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
+       return self::listData(Type::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;

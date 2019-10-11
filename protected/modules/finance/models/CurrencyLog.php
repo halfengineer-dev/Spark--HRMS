@@ -29,7 +29,7 @@ class CurrencyLog extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-        return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
+        return self::listData(Currency::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;

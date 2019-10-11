@@ -36,7 +36,7 @@ class BankSummary extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-        return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
+       return self::listData(Currency::findActive()->all());
     }
 
     public static function getTypeOptions()
@@ -98,7 +98,7 @@ class BankSummary extends \app\components\TActiveRecord
 
     public static function getBankAccountOptions()
     {
-        return ArrayHelper::Map(CompanyBank::findActive()->all(), 'id', 'title');
+        return self::listData(CompanyBank::findActive()->all());
     }
 
     public function beforeValidate()

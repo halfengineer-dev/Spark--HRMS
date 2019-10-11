@@ -48,11 +48,11 @@ class SkillProject extends \app\components\TActiveRecord
         ])
             ->column();
 
-        return ArrayHelper::Map(\app\modules\skill\models\Skill::findActive()->where([
+        return self::listData(Skill::findActive()->where([
             'not in',
             'id',
             $selected_skill
-        ])->all(), 'id', 'title');
+        ])->all());
     }
 
     public function beforeValidate()

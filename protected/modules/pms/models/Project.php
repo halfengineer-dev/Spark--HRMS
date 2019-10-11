@@ -135,12 +135,12 @@ class Project extends \app\components\TActiveRecord
 
     public static function getClientOptions()
     {
-        return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
+        return self::listData(Client::findActive()->all());
     }
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(ProjectType::findActive()->all(), 'id', 'title');
+        return self::listData(ProjectType::findActive()->all());
     }
 
     public function getTeamList()
@@ -159,16 +159,8 @@ class Project extends \app\components\TActiveRecord
 
     public static function getPlatformsOptions($id)
     {
-        return ArrayHelper::Map(Platform::find()->joinWith('project as p')
-            ->andWhere([
-            'p.project_id' => $id
-        ])
-            ->all(), 'id', 'title');
-    }
 
-    public static function getTrainerOptions()
-    {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return self::listData(Platform::find()->joinWith('project as p')->andWhere([ 'p.project_id' => $id ])->all());
     }
 
     public static function getStateOptions()
@@ -224,7 +216,7 @@ class Project extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+        return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()

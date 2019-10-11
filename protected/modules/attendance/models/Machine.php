@@ -9,6 +9,12 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+namespace app\modules\attendance\models;
+
+use app\models\User;
+use app\modules\company\models\Company;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_attendance_machine".
@@ -26,13 +32,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\modules\attendance\models;
-
-use app\models\User;
-use app\modules\company\models\Company;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Machine extends \app\components\TActiveRecord
 {
 
@@ -383,5 +382,13 @@ class Machine extends \app\components\TActiveRecord
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }
+    }
+
+    public function isAllowed()
+    {
+        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+            return true;
+        }
+        return parent::isAllowed();
     }
 }

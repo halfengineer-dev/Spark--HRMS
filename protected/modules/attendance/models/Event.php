@@ -10,6 +10,13 @@
  *
  */
 
+
+namespace app\modules\attendance\models;
+
+use app\models\Feed;
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_attendance_event".
  *
@@ -25,13 +32,6 @@
  * @property User $createdBy
  * @property User $user
  */
-namespace app\modules\attendance\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-use app\models\Feed;
-
 class Event extends \app\components\TActiveRecord
 {
     

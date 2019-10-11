@@ -36,7 +36,7 @@ class Projection extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-        return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
+        return self::listData(Currency::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;
@@ -83,7 +83,7 @@ class Projection extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+       return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()
@@ -461,7 +461,7 @@ class Projection extends \app\components\TActiveRecord
     {
         $model = self::find()->orderBy(['id' => SORT_DESC ])->one();
         if( $model != null ){
-            $this->date = date('Y-m');
+            $this->date = $model->date;
             $this->income  = $model->income;
             $this->expense = $model->expense;
             $this->currency_id = $model->currency_id;

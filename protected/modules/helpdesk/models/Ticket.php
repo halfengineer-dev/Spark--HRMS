@@ -47,12 +47,12 @@ class Ticket extends \app\components\TActiveRecord
 
     public static function getHelpdeskOptions()
     {
-        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
+        return self::listData(Type::findActive()->all());
     }
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(TicketType::findActive()->all(), 'id', 'title');
+       return self::listData(TicketType::findActive()->all());
     }
 
     const STATE_NEW = 0;
@@ -138,7 +138,8 @@ class Ticket extends \app\components\TActiveRecord
         $assignTo= User::findActive()->andWhere([
             'type_id' => $this->helpdesk_id
         ])->all();
-        return ArrayHelper::Map($assignTo,'id', 'full_name');
+     
+        return self::listData($assignTo);
     }
 
     public function beforeValidate()
