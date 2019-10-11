@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_quick-link-grid"])?>
-<?php Pjax::begin(['id'=>'quick-link-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'quick-link-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'quick-link-grid-view',
         'dataProvider' => $dataProvider,

@@ -3,7 +3,11 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\finance\models;
 
+use app\models\Feed;
+use app\models\User;
+use Yii;
 /**
  * This is the model class for table "tbl_finance_expense_type".
  *
@@ -15,12 +19,6 @@
  * @property Expense[] $expenses
  * @property User $createdBy
  */
-namespace app\modules\finance\models;
-
-use app\models\Feed;
-use app\models\User;
-use Yii;
-
 class ExpenseType extends \app\components\TActiveRecord
 {
 

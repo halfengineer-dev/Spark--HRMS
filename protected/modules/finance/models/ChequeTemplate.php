@@ -3,7 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\finance\models;
 
+use Yii;
+use app\models\Feed;
+use app\models\User;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_finance_cheque_template".
  *
@@ -17,13 +22,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\modules\finance\models;
-
-use Yii;
-use app\models\Feed;
-use app\models\User;
-use yii\helpers\ArrayHelper;
-
 class ChequeTemplate extends \app\components\TActiveRecord
 {
 

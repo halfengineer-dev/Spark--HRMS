@@ -65,17 +65,6 @@ class LeaveRequestController extends TController
                         'ranks' => [
                             '>=100'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

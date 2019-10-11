@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
@@ -46,9 +46,9 @@ class SkillProjectController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -56,33 +56,24 @@ class SkillProjectController extends TController
                             'add',
                             'view',
                             'update',
-                            'clone',
-
+                            'clone'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','8','9'
+                            '1',
+                            '2',
+                            '8',
+                            '9'
                         ]
                     ],
                     [
                         'actions' => [
-                            'ajax'
-                            
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                           '>=100'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-
+                            'ajax',
                             'view'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
+                        'ranks' => [
+                            '@'
                         ]
                     ]
                 ]
@@ -95,11 +86,11 @@ class SkillProjectController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new SkillProjectSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -108,11 +99,11 @@ class SkillProjectController extends TController
             $searchModel->project_id = $project->id;
             $params['SkillProject']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -190,7 +181,6 @@ class SkillProjectController extends TController
                     'id' => $id
                 ]);
             }
-            
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -283,14 +273,14 @@ class SkillProjectController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = SkillProject::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing SkillProject model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -352,7 +342,7 @@ class SkillProjectController extends TController
                 break;
             case 'index':
                 {
-                    if ( isset($model->project_id)) {
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),

@@ -3,7 +3,10 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\finance\models;
 
+use Yii;
+use yii\helpers\VarDumper;
 /**
  * This is the model class for table "tbl_finance_currency".
  *
@@ -20,11 +23,6 @@
  * @property Income[] $incomes
  * @property Projection[] $projections
  */
-namespace app\modules\finance\models;
-
-use Yii;
-use yii\helpers\VarDumper;
-
 class Currency extends \app\components\TActiveRecord
 {
 

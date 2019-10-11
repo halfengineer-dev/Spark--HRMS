@@ -3,7 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\qa\models;
 
+use app\models\User;
+use app\modules\pms\models\Platform;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_qa_test_plan".
  *
@@ -19,13 +24,6 @@
  * @property Request[] $requests
  * @property User $createdBy
  */
-namespace app\modules\qa\models;
-
-use app\models\User;
-use app\modules\pms\models\Platform;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class TestPlan extends \app\components\TActiveRecord
 {
 

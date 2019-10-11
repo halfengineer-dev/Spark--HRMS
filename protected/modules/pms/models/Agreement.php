@@ -16,7 +16,6 @@ use app\models\User;
 use app\modules\favorite\models\Item;
 use app\modules\pms\models\search\Agreement as AgreementSearch;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_agreement".
@@ -119,7 +118,7 @@ class Agreement extends \app\components\TActiveRecord
 
     public static function getClientOptions()
     {
-        return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
+        return self::listData(Client::findActive()->all());
     }
 
     public function beforeValidate()

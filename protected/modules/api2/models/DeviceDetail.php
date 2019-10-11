@@ -1,5 +1,9 @@
 <?php
+namespace app\modules\api2\models;
 
+use app\models\User;
+use Yii;
+use yii\web\HttpException;
 /**
  * This is the model class for table "tbl_api_device_detail".
  *
@@ -15,12 +19,6 @@
  * === Related data ===
  * @property User $createdBy
  */
-namespace app\modules\api2\models;
-
-use app\models\User;
-use Yii;
-use yii\web\HttpException;
-
 class DeviceDetail extends \app\components\TActiveRecord
 {
 

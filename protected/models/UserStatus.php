@@ -9,7 +9,15 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\models;
 
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
+use app\modules\employee\models\Profile;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
+use Yii;
+use yii\data\ActiveDataProvider;
 /**
  * This is the model class for table "tbl_user_status".
  *
@@ -27,16 +35,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\models;
-
-use app\modules\attendance\models\LeaveRequest;
-use app\modules\attendance\models\Record;
-use app\modules\employee\models\Profile;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\Task;
-use Yii;
-use yii\data\ActiveDataProvider;
-
 class UserStatus extends \app\components\TActiveRecord
 {
 

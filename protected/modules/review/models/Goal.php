@@ -3,8 +3,6 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-
-
 namespace app\modules\review\models;
 
 use app\models\EmailQueue;
@@ -76,7 +74,7 @@ class Goal extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if(User::hasDepartment('HR') && User::hasRole('Manager')){
+        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
             return true;
         }
         if ($this->hasAttribute('manager_id')) {
@@ -146,14 +144,14 @@ class Goal extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return ArrayHelper::Map(User::findActive()->where([
+        return self::listData(User::findActive()->where([
             'role_id' => UserRole::findByTitle('Manager')
-        ])->all(), 'id', 'full_name');
+        ])->all());
     }
 
     public static function getUserOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return self::listData(User::findActive()->all());
     }
 
     public function beforeValidate()

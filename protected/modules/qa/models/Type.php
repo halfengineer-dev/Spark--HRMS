@@ -3,7 +3,9 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\qa\models;
 
+use Yii;
 /**
  * This is the model class for table "tbl_qa_type".
  *
@@ -14,10 +16,6 @@
  * @property string $created_on === Related data ===
  * @property Request[] $requests
  */
-namespace app\modules\qa\models;
-
-use Yii;
-
 class Type extends \app\components\TActiveRecord
 {
 

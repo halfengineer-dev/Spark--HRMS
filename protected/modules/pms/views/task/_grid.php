@@ -89,13 +89,13 @@ if (User::isAdmin()) {
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
-            // [
-            // 'attribute' => '<a>Assigned By<a>',
-            // 'format' => 'raw',
-            // 'value' => function ($data) {
-            // return $data->getRelatedDataLink('created_by_id');
-            // }
-            // ],
+            [
+                'header' => '<a>Timer Status</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getTimerStatus();
+                }
+            ],
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',

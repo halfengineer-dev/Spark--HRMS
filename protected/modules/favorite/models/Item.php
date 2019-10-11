@@ -9,24 +9,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
- 
-
-/**
-* This is the model class for table "tbl_favorite_item".
-*
-    * @property integer $id
-    * @property integer $project_id
-    * @property string $model_type
-    * @property integer $model_id
-    * @property integer $state_id
-    * @property string $created_on
-    * @property integer $created_by_id
-
-* === Related data ===
-    * @property User $createdBy
-    */
-
-namespace app\modules\favorite\models;
+ namespace app\modules\favorite\models;
 
 use Yii;
 use app\models\Feed;
@@ -36,6 +19,20 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
 use app\modules\pms\models\Project;
 
+/**
+ * This is the model class for table "tbl_favorite_item".
+ *
+ * @property integer $id
+ * @property integer $project_id
+ * @property string $model_type
+ * @property integer $model_id
+ * @property integer $state_id
+ * @property string $created_on
+ * @property integer $created_by_id
+ 
+ * === Related data ===
+ * @property User $createdBy
+ */
 class Item extends \app\components\TActiveRecord
 {
 	public  function __toString()

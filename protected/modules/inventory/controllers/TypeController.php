@@ -44,9 +44,9 @@ class TypeController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -61,17 +61,6 @@ class TypeController extends TController
                         'groups' => [
                             'HR',
                             'Director'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
                         ]
                     ]
                 ]

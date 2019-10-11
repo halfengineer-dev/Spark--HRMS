@@ -3,7 +3,10 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\poll\models;
 
+use app\models\User;
+use Yii;
 /**
  * This is the model class for table "tbl_poll_response".
  *
@@ -17,11 +20,6 @@
  * @property User $createdBy
  * @property Post $question
  */
-namespace app\modules\poll\models;
-
-use app\models\User;
-use Yii;
-
 class Response extends \app\components\TActiveRecord
 {
 

@@ -46,9 +46,9 @@ class ItemController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -63,17 +63,6 @@ class ItemController extends TController
                         'groups' => [
                             'HR',
                             'Director'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
                         ]
                     ]
                 ]

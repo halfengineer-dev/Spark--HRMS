@@ -3,7 +3,11 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\qa\models;
 
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_qa_result".
  *
@@ -18,12 +22,6 @@
  * @property TestCase $testCase
  * @property User $createdBy
  */
-namespace app\modules\qa\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Result extends \app\components\TActiveRecord
 {
 

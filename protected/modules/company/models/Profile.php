@@ -3,34 +3,30 @@
 *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
 *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
 */
- 
-
-/**
-* This is the model class for table "tbl_company_profile".
-*
-    * @property integer $id
-    * @property string $domain
-    * @property string $website
-    * @property string $landline_no
-    * @property string $mobile_no
-    * @property string $hr_email
-    * @property string $description
-    * @property integer $type_id
-    * @property integer $state_id
-    * @property string $created_on
-    * @property integer $company_id
-    * @property integer $created_by_id
-
-* === Related data ===
-    * @property Company $company
-    * @property User $createdBy
-    */
-
-namespace app\modules\company\models;
+ namespace app\modules\company\models;
 
 use app\models\User;
 use Yii;
-
+/**
+ * This is the model class for table "tbl_company_profile".
+ *
+ * @property integer $id
+ * @property string $domain
+ * @property string $website
+ * @property string $landline_no
+ * @property string $mobile_no
+ * @property string $hr_email
+ * @property string $description
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property string $created_on
+ * @property integer $company_id
+ * @property integer $created_by_id
+ 
+ * === Related data ===
+ * @property Company $company
+ * @property User $createdBy
+ */
 class Profile extends \app\components\TActiveRecord
 {
 	public  function __toString()

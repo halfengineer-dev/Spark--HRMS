@@ -44,9 +44,9 @@ class QuickLinkController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Directors'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -59,7 +59,7 @@ class QuickLinkController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=100'
+                            '@'
                         ]
                     ]
                 ]

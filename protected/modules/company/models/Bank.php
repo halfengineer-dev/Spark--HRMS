@@ -3,34 +3,31 @@
 *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
 *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
 */
- 
-
-/**
-* This is the model class for table "tbl_company_bank".
-*
-    * @property integer $id
-    * @property string $title
-    * @property string $debit_account_no
-    * @property string $swift_code
-    * @property string $ifsc_code
-    * @property string $branch
-    * @property string $address
-    * @property integer $type_id
-    * @property integer $state_id
-    * @property string $created_on
-    * @property integer $company_id
-    * @property integer $created_by_id
-
-* === Related data ===
-    * @property Company $company
-    * @property User $createdBy
-    */
-
-namespace app\modules\company\models;
+ namespace app\modules\company\models;
 
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
+/**
+ * This is the model class for table "tbl_company_bank".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property string $debit_account_no
+ * @property string $swift_code
+ * @property string $ifsc_code
+ * @property string $branch
+ * @property string $address
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property string $created_on
+ * @property integer $company_id
+ * @property integer $created_by_id
+ 
+ * === Related data ===
+ * @property Company $company
+ * @property User $createdBy
+ */
 
 class Bank extends \app\components\TActiveRecord
 {

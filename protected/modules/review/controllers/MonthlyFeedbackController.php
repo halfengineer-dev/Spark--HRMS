@@ -64,17 +64,6 @@ class MonthlyFeedbackController extends TController
                             'Directors',
                             'Project Coordinator'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

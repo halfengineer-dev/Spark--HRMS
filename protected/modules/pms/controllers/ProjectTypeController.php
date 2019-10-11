@@ -53,17 +53,6 @@ class ProjectTypeController extends TController
                         'ranks' => [
                             '>10000'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

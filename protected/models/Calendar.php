@@ -5,6 +5,9 @@
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+namespace app\models;
+
+use Yii;
 /**
  * This is the model class for table "tbl_calendar".
  *
@@ -19,10 +22,6 @@
  * @property integer $created_by_id
  *
  */
-namespace app\models;
-
-use Yii;
-
 class Calendar extends \app\components\TActiveRecord {
 	public function __toString() {
 		return ( string ) $this->day_time;

@@ -92,16 +92,6 @@ class GoalController extends TController
                         'roles' => [
                             '@'
                         ]
-                    ],
-                    [
-                        'actions' => [
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

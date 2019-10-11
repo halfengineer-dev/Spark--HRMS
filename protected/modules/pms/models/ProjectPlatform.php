@@ -13,7 +13,6 @@ namespace app\modules\pms\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project_platform".
@@ -39,12 +38,12 @@ class ProjectPlatform extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(Platform::findActive()->all(), 'id', 'title');
+        return self::listData(Platform::findActive()->all());
     }
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return self::listData(Project::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;

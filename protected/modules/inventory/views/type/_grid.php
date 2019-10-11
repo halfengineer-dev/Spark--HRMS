@@ -13,7 +13,7 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_type-grid"])?>
-<?php Pjax::begin(['id'=>'type-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'type-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
 echo TGridView::widget([

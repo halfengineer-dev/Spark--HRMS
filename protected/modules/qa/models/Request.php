@@ -20,7 +20,6 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_qa_request".
@@ -59,7 +58,7 @@ class Request extends \app\components\TActiveRecord
 
     public static function getPlatformOptions()
     {
-        return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
+        return self::listData(Platform::find()->all());
     }
 
     public function getPlatforms()
@@ -77,12 +76,12 @@ class Request extends \app\components\TActiveRecord
 
     public static function getTestPlanOptions()
     {
-        return ArrayHelper::Map(TestPlan::findActive()->all(), 'id', 'title');
+        return self::listData(TestPlan::findActive()->all());
     }
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return self::listData(Project::findActive()->all());
     }
 
     public function getProject()
@@ -94,7 +93,7 @@ class Request extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(Type::findActive()->all(), 'id', 'title');
+        return self::listData(Type::findActive()->all());
     }
 
     const STATE_REJECTED = 0;
@@ -238,9 +237,9 @@ class Request extends \app\components\TActiveRecord
 
     public static function getAssignToOptions()
     {
-        return ArrayHelper::Map(User::findActive()->andWhere([
+        return self::listData(User::findActive()->andWhere([
             'role_id' => UserRole::findByRank('1000')->id
-        ])->all(), 'id', 'full_name');
+        ])->all());
     }
 
     public function getAssignTo()
@@ -252,10 +251,10 @@ class Request extends \app\components\TActiveRecord
 
     public function getAssignedOptions()
     {
-        $assignTo= User::findActive()->andWhere([
+        $assignTo = User::findActive()->andWhere([
             'type_id' => '9'
         ])->all();
-        return ArrayHelper::Map($assignTo,'id', 'full_name');
+        return self::listData($assignTo);
     }
 
     public function beforeValidate()
@@ -1068,6 +1067,7 @@ class Request extends \app\components\TActiveRecord
             return null;
         }
     }
+
     public static function getMy($user_id = null)
     {
         if ($user_id == null) {
@@ -1085,9 +1085,8 @@ class Request extends \app\components\TActiveRecord
                 'assign_to_id' => $user_id
             ]);
         }
-        
+
         return $request;
     }
-    
 }
 

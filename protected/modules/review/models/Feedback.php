@@ -3,7 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\review\models;
 
+use app\models\Department;
+use app\models\User;
+use app\models\UserRole;
+use Yii;
 /**
  * This is the model class for table "tbl_review_feedback".
  *
@@ -33,14 +38,6 @@
  * @property User $createdBy
  * @property Goal $goal
  */
-namespace app\modules\review\models;
-
-use app\models\Department;
-use app\models\User;
-use app\models\UserRole;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Feedback extends \app\components\TActiveRecord
 {
 
@@ -56,28 +53,31 @@ class Feedback extends \app\components\TActiveRecord
     {
         return (string) $this->month_year;
     }
-/* 
+
+    /*
+     * public function isAllowed()
+     * {
+     * if ($this->goal->user_id == Yii::$app->user->identity->id && Yii::$app->controller->action->id == 'view')
+     * return true;
+     *
+     * if (Yii::$app->controller->action->id == 'update')
+     * return $this->goal->user_id != Yii::$app->user->identity->id;
+     *
+     * return parent::isAllowed();
+     * }
+     */
     public function isAllowed()
     {
-        if ($this->goal->user_id == Yii::$app->user->identity->id && Yii::$app->controller->action->id == 'view')
-            return true;
-
-        if (Yii::$app->controller->action->id == 'update')
-            return $this->goal->user_id != Yii::$app->user->identity->id;
-
-        return parent::isAllowed();
-    } */
-    public function isAllowed()
-    {
-        if(User::hasDepartment('HR') && User::hasRole('Manager')){
+        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
             return true;
         }
         if ($this->hasAttribute('manager_id')) {
             return ($this->manager_id == Yii::$app->user->id);
         }
-        
+
         return parent::isAllowed();
     }
+
     public static function getTypeOptions()
     {
         return [
@@ -138,15 +138,15 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getGoalOptions()
     {
-        return ArrayHelper::Map(Goal::find()->all(), 'id', 'title');
+        return self::listData(Goal::find()->all());
     }
 
     public static function getManagerOptions()
     {
-        return ArrayHelper::Map(User::findActive()->where([
+        return self::listData(User::findActive()->where([
 
             'role_id' => UserRole::findByTitle('Manager')
-        ])->all(), 'id', 'full_name');
+        ])->all());
     }
 
     public function getManager()
@@ -157,7 +157,7 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getDepartmentOptions()
     {
-        return ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
+        return self::listData(Department::findActive()->all());
     }
 
     public function getDepartment()

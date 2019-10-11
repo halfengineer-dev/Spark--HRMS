@@ -5,6 +5,13 @@
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+namespace app\models;
+
+use app\modules\pms\models\Project;
+use Yii;
+use yii\data\ActiveDataProvider;
+use app\modules\pms\models\Team;
+use yii\helpers\VarDumper;
 /**
  * This is the model class for table "tbl_feed".
  *
@@ -20,14 +27,6 @@
  * @property User $createdBy
  * @property Project $Project
  */
-namespace app\models;
-
-use app\modules\pms\models\Project;
-use Yii;
-use yii\data\ActiveDataProvider;
-use app\modules\pms\models\Team;
-use yii\helpers\VarDumper;
-
 class Feed extends \app\components\TActiveRecord
 {
 

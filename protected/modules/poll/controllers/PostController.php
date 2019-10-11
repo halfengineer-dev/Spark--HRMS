@@ -51,9 +51,9 @@ class PostController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -74,22 +74,12 @@ class PostController extends TController
                     ],
                     [
                         'actions' => [
-                            'response'
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                            '>=100'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-
+                            'response',
                             'view'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
+                        'ranks' => [
+                            '@'
                         ]
                     ]
                 ]

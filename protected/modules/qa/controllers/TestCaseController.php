@@ -66,13 +66,11 @@ class TestCaseController extends TController
                     ],
                     [
                         'actions' => [
-
                             'view'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

@@ -3,7 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\models;
 
+use app\modules\announcement\models\PostUser;
+use app\modules\training\models\Session as TrainingSession;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_department".
  *
@@ -16,13 +21,6 @@
  * @property User $manager
  * @property TrainingSession[] $trainingSessions
  */
-namespace app\models;
-
-use app\modules\announcement\models\PostUser;
-use app\modules\training\models\Session as TrainingSession;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Department extends \app\components\TActiveRecord
 {
 

@@ -3,23 +3,20 @@
 *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
 *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
 */
- 
-
-/**
-* This is the model class for table "tbl_qa_module".
-*
-    * @property integer $id
-    * @property string $title
-    * @property string $description
-    * @property integer $type_id
-    * @property integer $state_id
-    * @property integer $created_by_id
-    * @property string $created_on
-*/
-
-namespace app\modules\qa\models;
+ namespace app\modules\qa\models;
 
 use Yii;
+/**
+ * This is the model class for table "tbl_qa_module".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property string $description
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property integer $created_by_id
+ * @property string $created_on
+ */
 
 class Module extends \app\components\TActiveRecord
 {
