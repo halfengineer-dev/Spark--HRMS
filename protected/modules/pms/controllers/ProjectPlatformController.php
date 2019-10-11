@@ -46,9 +46,9 @@ class ProjectPlatformController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -68,19 +68,8 @@ class ProjectPlatformController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::hasRole('Employee');
-                        }
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
+                        'roles' =>[
+                            '@'
                         ]
                     ]
                 ]

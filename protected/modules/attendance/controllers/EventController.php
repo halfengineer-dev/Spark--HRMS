@@ -70,8 +70,7 @@ class EventController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

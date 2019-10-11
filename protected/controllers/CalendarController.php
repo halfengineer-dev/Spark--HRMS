@@ -53,8 +53,8 @@ class CalendarController extends TController
                             'review'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'roles' => [
+                            '@'
                         ]
                     ],
                     [

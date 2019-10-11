@@ -168,11 +168,6 @@ class Project extends \app\components\TActiveRecord
             ->all(), 'id', 'title');
     }
 
-    public static function getTrainerOptions()
-    {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
-    }
-
     public static function getStateOptions()
     {
         return [

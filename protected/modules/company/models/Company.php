@@ -3,6 +3,19 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\company\models;
+
+use app\models\User;
+use app\modules\asset\models\Device as AssetDevice;
+use app\modules\company\models\search\Company as CompanySearch;
+use app\modules\employee\models\Profile as EmployeeProfile;
+use app\modules\favorite\models\Item;
+use app\modules\finance\models\Expense as FinanceExpense;
+use app\modules\finance\models\Income as FinanceIncome;
+use app\modules\finance\models\Projection as FinanceProjection;
+use app\modules\pms\models\Client as PmsClient;
+use app\modules\pms\models\Project as PmsProject;
+use Yii;
 
 /**
  * This is the model class for table "tbl_company".
@@ -30,21 +43,6 @@
  * @property PmsClient[] $pmsClients
  * @property PmsProject[] $pmsProjects
  */
-namespace app\modules\company\models;
-
-use app\models\User;
-use app\modules\asset\models\Device as AssetDevice;
-use app\modules\company\models\search\Company as CompanySearch;
-use app\modules\employee\models\Profile as EmployeeProfile;
-use app\modules\favorite\models\Item;
-use app\modules\finance\models\Expense as FinanceExpense;
-use app\modules\finance\models\Income as FinanceIncome;
-use app\modules\finance\models\Projection as FinanceProjection;
-use app\modules\pms\models\Client as PmsClient;
-use app\modules\pms\models\Project as PmsProject;
-use Yii;
-
-
 class Company extends \app\components\TActiveRecord
 {
 

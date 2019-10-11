@@ -61,19 +61,8 @@ class TimerController extends TController
                             'stop'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

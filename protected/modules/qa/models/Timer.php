@@ -3,6 +3,13 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\qa\models;
+
+use app\models\User;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_qa_timer".
@@ -18,14 +25,6 @@
  * @property User $createdBy
  * @property Request $request
  */
-namespace app\modules\qa\models;
-
-use app\models\User;
-use app\modules\pms\models\Task;
-use app\modules\qa\models\Request;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Timer extends \app\components\TActiveRecord
 {
 

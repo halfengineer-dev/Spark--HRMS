@@ -9,7 +9,14 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+namespace app\modules\finance\models;
 
+use Yii;
+use app\models\Feed;
+use app\modules\company\models\Company;
+use app\models\User;
+use app\modules\finance\models\Expense;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_finance_cheque".
  *
@@ -31,15 +38,6 @@
  * @property User $createdBy
  * @property FinanceExpense $expense
  */
-namespace app\modules\finance\models;
-
-use Yii;
-use app\models\Feed;
-use app\modules\company\models\Company;
-use app\models\User;
-use app\modules\finance\models\Expense;
-use yii\helpers\ArrayHelper;
-
 class Cheque extends \app\components\TActiveRecord
 {
 

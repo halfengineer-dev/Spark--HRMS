@@ -3,6 +3,10 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\poll\models;
+
+use app\models\User;
+use Yii;
 
 /**
  * This is the model class for table "tbl_poll_type".
@@ -14,11 +18,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\modules\poll\models;
-
-use app\models\User;
-use Yii;
-
 class Type extends \app\components\TActiveRecord
 {
 

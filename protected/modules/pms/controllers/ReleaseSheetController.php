@@ -45,18 +45,16 @@ class ReleaseSheetController extends TController
                             'clear',
                             'delete',
                             'mass',
-                            'view'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
                             'add',
                             'update',
-                            'view',
                             'clone',
                             'ajax',
                             'message'

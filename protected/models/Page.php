@@ -5,6 +5,9 @@
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+namespace app\models;
+
+use Yii;
 /**
  * This is the model class for table "tbl_page".
  *
@@ -18,10 +21,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\models;
-
-use Yii;
-
 class Page extends \app\components\TActiveRecord
 {
 

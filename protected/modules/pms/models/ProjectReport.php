@@ -3,7 +3,10 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\pms\models;
 
+use app\models\User;
+use Yii;
 /**
  * This is the model class for table "tbl_pms_project_report".
  *
@@ -17,16 +20,11 @@
  * @property string $demo_links
  * @property integer $project_id
  * @property string $created_on
- * @property integer $created_by_id 
+ * @property integer $created_by_id
  * === Related data ===
  * @property User $createdBy
  * @property Project $project
  */
-namespace app\modules\pms\models;
-
-use app\models\User;
-use Yii;
-
 class ProjectReport extends \app\components\TActiveRecord
 {
 

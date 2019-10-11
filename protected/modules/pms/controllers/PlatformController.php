@@ -44,9 +44,9 @@ class PlatformController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -66,8 +66,8 @@ class PlatformController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'roles' => [
+                            '@'
                         ]
                     ],
                     

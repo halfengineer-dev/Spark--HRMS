@@ -46,9 +46,9 @@ class IssueController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -80,18 +80,8 @@ class IssueController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'view'
-                        ],
-                        'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]
@@ -136,7 +126,7 @@ class IssueController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id=null)
+    public function actionAdd($id = null)
     {
         $model = new Issue();
         $model->loadDefaultValues();
@@ -401,8 +391,8 @@ class IssueController extends TController
                                 '/pms/task/add',
                                 'id' => null,
                                 'bug' => $model->id
-                            ])
-                            // 'visible' => User::isAdmin ()
+                            ]),
+                            'visible' => User::hasRankGreaterThan(9000)
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

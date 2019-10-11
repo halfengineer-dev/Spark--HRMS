@@ -37,7 +37,7 @@ class SkillProject extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::find()->all(), 'id', 'title');
+        return self::listData(Project::find()->all());
     }
 
     public static function getSkillOptions($id)

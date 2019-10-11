@@ -46,13 +46,12 @@ class MilestoneController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'update',
                             'clone'
@@ -64,23 +63,24 @@ class MilestoneController extends TController
                     ],
                     [
                         'actions' => [
-                            'view',
-                            'ajax'
+                            'add',
+                            'update',
+                            'clone'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'groups' => [
+                            'Marketing'
                         ]
                     ],
                     [
                         'actions' => [
-
-                            'view'
+                            'index',
+                            'view',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

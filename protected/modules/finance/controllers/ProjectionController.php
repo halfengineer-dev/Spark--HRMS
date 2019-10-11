@@ -40,8 +40,8 @@ class ProjectionController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
+                        'groups' => [
+                            'Directors'
                         ]
                     ],
                     [

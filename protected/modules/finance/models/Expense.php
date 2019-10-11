@@ -1,8 +1,22 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+namespace app\modules\finance\models;
+
+use app\models\Feed;
+use app\models\User;
+use app\modules\company\models\Company;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_finance_expense".
@@ -28,15 +42,6 @@
  * @property Company $company
  * @property Currency $currency
  */
-namespace app\modules\finance\models;
-
-use app\models\Feed;
-use app\models\User;
-use app\modules\company\models\Company;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-
 class Expense extends \app\components\TActiveRecord
 {
 
@@ -51,13 +56,13 @@ class Expense extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
     }
-   
+
     const PAYMENT_CASH = 1;
-    
+
     const PAYMENT_CHEQUE = 2;
-    
+
     const PAYMENT_ONLINE = 3;
-    
+
     public static function getCheckOptions()
     {
         return [
@@ -629,7 +634,7 @@ class Expense extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function getTotalExpense($id = null, $searchAttribute = null,$company_id = null)
+    public static function getTotalExpense($id = null, $searchAttribute = null, $company_id = null)
     {
         $count = [];
         $query = self::find();
@@ -640,11 +645,10 @@ class Expense extends \app\components\TActiveRecord
                 'type_id' => $id
             ]);
         }
-        if ( $company_id != null ){
+        if ($company_id != null) {
             $query->andWhere([
                 'company_id' => $company_id
             ]);
-           
         }
         if ($searchAttribute != null) {
 
@@ -669,7 +673,7 @@ class Expense extends \app\components\TActiveRecord
         return $total;
     }
 
-    public function getExpenseAmount($duration, $state = -1,$company_id=null)
+    public function getExpenseAmount($duration, $state = - 1, $company_id = null)
     {
         $year = date('Y', strtotime($this->day));
         $month = date('Y-m', strtotime($this->day));
@@ -705,7 +709,7 @@ class Expense extends \app\components\TActiveRecord
                 self::STATE_CANCELLED
             ]);
         }
-        if($company_id != null){
+        if ($company_id != null) {
             $query->andWhere([
                 'company_id' => $company_id
             ]);
@@ -789,8 +793,8 @@ class Expense extends \app\components\TActiveRecord
             'created_on',
             $this->created_on
         ]);
-        if (! empty($request)) {         
-            if ( isset($request['duration']) && $request['duration'] == 'monthly') {
+        if (! empty($request)) {
+            if (isset($request['duration']) && $request['duration'] == 'monthly') {
                 $date = new \DateTime($year);
                 $query->andWhere([
                     'DATE_FORMAT(`day`,"%Y-%m")' => $date->format('Y-m')
@@ -800,14 +804,14 @@ class Expense extends \app\components\TActiveRecord
                     'YEAR(`day`)' => $year
                 ]);
             }
-            
+
             if (isset($request['company_id']) && $request['company_id'] != null) {
                 $query->andWhere([
                     'company_id' => $request['company_id']
                 ]);
             }
         }
-    
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -880,12 +884,12 @@ class Expense extends \app\components\TActiveRecord
             ]);
         }
 
-        if ($company_id != null) { 
+        if ($company_id != null) {
             $models->andWhere([
                 'company_id' => $company_id
             ]);
         }
-        
+
         $models->distinct('currency_id');
         if ($models != null) {
             foreach ($models->each() as $model) {

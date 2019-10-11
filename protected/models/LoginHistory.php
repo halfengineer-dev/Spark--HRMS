@@ -5,6 +5,10 @@
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 
+namespace app\models;
+
+use Yii;
+use yii\helpers\VarDumper;
 /**
  * This is the model class for table "tbl_login_history".
  *
@@ -19,11 +23,6 @@
  * @property string $created_on === Related data ===
  * @property User $user
  */
-namespace app\models;
-
-use Yii;
-use yii\helpers\VarDumper;
-
 class LoginHistory extends \app\components\TActiveRecord {
     protected function processFeed($insert, $changedAttributes)
     {

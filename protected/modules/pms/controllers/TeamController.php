@@ -49,9 +49,9 @@ class TeamController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -79,18 +79,16 @@ class TeamController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=100'
+                            '>=1000'
                         ]
                     ],
                     [
                         'actions' => [
-
-                            'view'
+                            'todo',
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

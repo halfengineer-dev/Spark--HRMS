@@ -15,7 +15,6 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\qa\models\Request;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_release_sheet_item".
@@ -46,12 +45,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return self::listData(Project::findActive()->all());
     }
 
     public static function getPlatformOptions()
     {
-        return ArrayHelper::Map(Platform::findActive()->all(), 'id', 'title');
+        return self::listData(Platform::findActive()->all());
     }
 
     public static function getTypeOptions()
@@ -112,7 +111,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public static function getReleaseSheetOptions()
     {
-        return ArrayHelper::Map(ReleaseSheet::find()->all(), 'id', 'date');
+        return self::listData(ReleaseSheet::find()->all());
     }
 
     public function beforeValidate()

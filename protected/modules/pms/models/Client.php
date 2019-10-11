@@ -17,7 +17,6 @@ use app\modules\favorite\models\Item;
 use app\modules\pms\models\search\Client as ClientSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -100,7 +99,7 @@ class Client extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+        return self::listData(Company::findActive()->all());
     }
 
     public function getCompany()
@@ -581,8 +580,8 @@ class Client extends \app\components\TActiveRecord
         ]);
         $query->groupBy([
             'currency_type_id'
-        ]); 
-        //$query->joinWith('project as p');
+        ]);
+        // $query->joinWith('project as p');
 
         $query->where([
             'i.state_id' => Invoice::STATE_PAID
@@ -591,12 +590,12 @@ class Client extends \app\components\TActiveRecord
             'client_id' => $this->id
         ]);
 
-         foreach ($query->each() as $model) {
+        foreach ($query->each() as $model) {
             // TODO: currency check missing
             $total = $total + $model->getExchangedAmount('sum');
-        } 
+        }
 
-        return $total;//$query->sum('amount');
+        return $total; // $query->sum('amount');
     }
 
     public static function favoriteClient()

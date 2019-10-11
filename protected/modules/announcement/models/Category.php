@@ -10,6 +10,10 @@
  *
  */
 
+namespace app\modules\announcement\models;
+
+use app\models\User;
+use Yii;
 /**
  * This is the model class for table "tbl_announcement_category".
  *
@@ -22,11 +26,6 @@
  * @property User $createdBy
  * @property Post[] $posts
  */
-namespace app\modules\announcement\models;
-
-use app\models\User;
-use Yii;
-
 class Category extends \app\components\TActiveRecord
 {
 

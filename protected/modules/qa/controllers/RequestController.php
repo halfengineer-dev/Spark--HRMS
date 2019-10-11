@@ -81,18 +81,8 @@ class RequestController extends TController
                             'clone'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'view'
-                        ],
-                        'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

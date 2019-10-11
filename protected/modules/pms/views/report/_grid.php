@@ -11,7 +11,7 @@ use yii\widgets\Pjax;
 
 ?>
 
-<?php Pjax::begin(['id'=>'project-pjax-grid-'.$tab]); ?>
+<?php Pjax::begin(['enablePushState'=>false,'enableReplaceState'=>false , 'id'=>'project-pjax-grid-'.$tab]); ?>
     <?php
 
     echo TGridView::widget([

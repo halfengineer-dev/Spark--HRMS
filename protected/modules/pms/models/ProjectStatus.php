@@ -16,7 +16,6 @@ use app\models\User;
 use app\modules\gitlab\models\Commit;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -126,7 +125,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return self::listData(Project::findActive()->all());
     }
 
     public function beforeValidate()

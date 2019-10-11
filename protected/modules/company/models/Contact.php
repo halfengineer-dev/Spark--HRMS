@@ -3,7 +3,11 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\company\models;
 
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_company_contact".
  *
@@ -20,12 +24,6 @@
  * @property Company $company
  * @property User $createdBy
  */
-namespace app\modules\company\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Contact extends \app\components\TActiveRecord
 {
 

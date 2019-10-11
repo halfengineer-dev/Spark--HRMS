@@ -23,7 +23,7 @@ use yii\widgets\Pjax;
         ]);
     }
     ?>
-<?php Pjax::begin(['id'=>'client-feedback-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'client-feedback-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
 echo TGridView::widget([

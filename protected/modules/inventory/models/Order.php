@@ -3,7 +3,13 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\inventory\models;
 
+use app\models\Feed;
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
+use app\modules\finance\models\Vendor;
 /**
  * This is the model class for table "tbl_inventory_order".
  *
@@ -20,14 +26,6 @@
  * @property User $createdBy
  * @property Item $inventoryItem
  */
-namespace app\modules\inventory\models;
-
-use app\models\Feed;
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-use app\modules\finance\models\Vendor;
-
 class Order extends \app\components\TActiveRecord
 {
 

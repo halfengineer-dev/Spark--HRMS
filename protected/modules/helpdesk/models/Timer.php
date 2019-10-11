@@ -9,7 +9,11 @@
 * the property of ToXSL Technologies Pvt. Ltd. and its partners.
 * Unauthorized copying of this file, via any medium is strictly prohibited.
 */
+namespace app\modules\helpdesk\models;
 
+use Yii;
+use app\models\User;
+use app\modules\pms\models\Task;
 /**
  * This is the model class for table "tbl_helpdesk_timer".
  *
@@ -24,12 +28,6 @@
  * @property User $createdBy
  * @property Ticket $ticket
  */
-namespace app\modules\helpdesk\models;
-
-use Yii;
-use app\models\User;
-use app\modules\pms\models\Task;
-
 class Timer extends \app\components\TActiveRecord
 {
 

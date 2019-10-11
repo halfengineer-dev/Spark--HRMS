@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_contact-grid"])?>
-<?php Pjax::begin(['id'=>'contact-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'contact-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'contact-grid-view',
         'dataProvider' => $dataProvider,

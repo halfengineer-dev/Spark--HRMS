@@ -61,17 +61,6 @@ class TestPlanController extends TController
                         'groups' => [
                             'QA'
                         ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
                     ]
                 ]
             ]

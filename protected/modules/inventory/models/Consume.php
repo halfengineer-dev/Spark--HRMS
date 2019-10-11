@@ -3,32 +3,29 @@
 *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
 *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
 */
- 
-
-/**
-* This is the model class for table "tbl_inventory_consume".
-*
-    * @property integer $id
-    * @property integer $inventory_item_id
-    * @property integer $quantity
-    * @property string $description
-    * @property integer $type_id
-    * @property integer $state_id
-    * @property integer $created_by_id
-    * @property string $created_on
-
-* === Related data ===
-    * @property User $createdBy
-    * @property Item $inventoryItem
-    */
-
-namespace app\modules\inventory\models;
+ namespace app\modules\inventory\models;
 
 use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;
 
+/**
+ * This is the model class for table "tbl_inventory_consume".
+ *
+ * @property integer $id
+ * @property integer $inventory_item_id
+ * @property integer $quantity
+ * @property string $description
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property integer $created_by_id
+ * @property string $created_on
+ 
+ * === Related data ===
+ * @property User $createdBy
+ * @property Item $inventoryItem
+ */
 class Consume extends \app\components\TActiveRecord
 {
 	public  function __toString()

@@ -1,10 +1,9 @@
 <?php
-
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\finance\models\search\Expense $searchModel
@@ -20,35 +19,49 @@ if (! empty($menu))
 
 
 <?php Pjax::begin(['id'=>'expense-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'expense-ajax-grid-view',
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'expense-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
             'title',
             [
-				'attribute' => 'currency_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('currency_id');  },
-				],
+                'attribute' => 'currency_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('currency_id');
+                }
+            ],
             'amount',
             'day:date',
             'due_date:date',
-            'check_id',
+            [
+                'attribute' => 'check_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->check;
+                }
+            ],
             /* ['attribute' => 'bill_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->bill_file);  },],*/
             /* ['attribute' => 'check_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->check_file);  },],*/
             /* 'check_no',*/
             [
-				'attribute' => 'type_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
-				],
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('type_id');
+                }
+            ],
             /* [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],*/
@@ -65,8 +78,12 @@ if (! empty($menu))
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 

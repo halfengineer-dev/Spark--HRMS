@@ -3,31 +3,28 @@
 *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
 *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
 */
- 
-
-/**
-* This is the model class for table "tbl_qa_device".
-*
-    * @property integer $id
-    * @property string $title
-    * @property integer $platform_id
-    * @property string $version
-    * @property string $description
-    * @property integer $state_id
-    * @property integer $type_id
-    * @property integer $created_by_id
-    * @property string $created_on
-
-* === Related data ===
-    * @property User $createdBy
-    */
-
-namespace app\modules\qa\models;
+ namespace app\modules\qa\models;
 
 use app\models\User;
 use app\modules\pms\models\Platform;
 use Yii;
 use yii\helpers\ArrayHelper;
+/**
+ * This is the model class for table "tbl_qa_device".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property integer $platform_id
+ * @property string $version
+ * @property string $description
+ * @property integer $state_id
+ * @property integer $type_id
+ * @property integer $created_by_id
+ * @property string $created_on
+ 
+ * === Related data ===
+ * @property User $createdBy
+ */
 
 class Device extends \app\components\TActiveRecord
 {
