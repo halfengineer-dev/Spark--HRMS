@@ -37,9 +37,9 @@ class Department extends \app\components\TActiveRecord
 
     public static function findByTitle($title)
     {
-        return static::findOne([
+        return static::find()->where([
             'title' => $title
-        ]);
+        ])->cache(100)->one();
     }
     public static function getStateOptions()
     {

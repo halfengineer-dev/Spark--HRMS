@@ -7,6 +7,7 @@ namespace app\models;
 
 use Yii;
 use app\modules\rbac\models\Rule;
+
 /**
  * This is the model class for table "tbl_user_role".
  *
@@ -26,16 +27,16 @@ class UserRole extends \app\components\TActiveRecord
 
     public static function findByTitle($title)
     {
-        return static::findOne([
+        return static::find()->where([
             'title' => $title
-        ]);
+        ])->cache(10)->one();
     }
 
     public static function findByRank($id)
     {
-        return static::findOne([
+        return static::find()->where([
             'rank_id' => $id
-        ]);
+        ])->cache(10)->one();
     }
 
     public function getRank()

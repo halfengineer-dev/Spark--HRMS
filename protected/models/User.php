@@ -182,19 +182,19 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getDepartmentOptions()
     {
-        return ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
+        return ArrayHelper::Map(Department::findActive()->cache(1)->all(), 'id', 'title');
     }
 
     public function getDepartment()
     {
         return $this->hasOne(Department::className(), [
             'id' => 'type_id'
-        ]);
+        ])->cache(1);
     }
 
     public static function getActiveUsers()
     {
-        return ArrayHelper::Map(User::findActive()->orderBy('full_name ASC')->all(), 'id', 'full_name');
+        return self::listData(User::findActive()->orderBy('full_name ASC')->cache(1)->all());
     }
 
     public static function getUsers($role_id = 1)
@@ -210,6 +210,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 ->orderBy('full_name ASC')
                 ->all(), 'id', 'full_name');
         }
+        return [];
     }
 
     public function beforeValidate()

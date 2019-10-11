@@ -273,17 +273,10 @@ class Feed extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
-    public function afterSave($insert, $changedAttributes)
+    protected function processFeed($insert, $changedAttributes)
     {
-        return true; // return parent::afterSave ($insert, $changedAttributes);
+        
     }
-
-    public function beforeDelete()
-    {
-        return true;
-    }
-
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -348,16 +341,17 @@ class Feed extends \app\components\TActiveRecord
 
     public static function getRecentFeeds($project_id = null, $page = null)
     {
+        $query = Feed::find()->cache(1);
+        
         if (\Yii::$app->user->identity->role_id == User::ROLE_ADMIN) {
             if ($project_id != null)
-                $query = Feed::find()->where([
+                $query->where([
                     'project_id' => $project_id
                 ]);
-            else
-                $query = Feed::find();
+          
         } else {
             if ($project_id != null) {
-                $query = Feed::find()->where([
+                $query->where([
                     'project_id' => $project_id
                 ]);
             } else {
@@ -366,7 +360,7 @@ class Feed extends \app\components\TActiveRecord
                 ])->where([
                     'user_id' => \Yii::$app->user->id
                 ]);
-                $query = Feed::find()->where([
+                $query->where([
                     'created_by_id' => \Yii::$app->user->id
                 ])->orWhere([
                     'in',
