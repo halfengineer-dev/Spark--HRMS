@@ -31,15 +31,9 @@ use yii\widgets\Pjax;
                 'visible' => User::isAdmin()
             ],
             'id',
-            [
-                'attribute' => 'name',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return (string) $data;
-                }
-            ],
+            'name',
             'size:shortSize',
-            //'key',
+             //'key',
              'model_type',
              'model_id',
             'project_id',

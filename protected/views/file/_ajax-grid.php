@@ -29,15 +29,9 @@ use yii\widgets\Pjax;
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            [
-                'attribute' => 'name',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return (string) $data;
-                }
-            ],
+            'name',
             'size:shortSize',
-            'key',
+            //'key',
             // 'model_type',
             // 'model_id',
             /*
