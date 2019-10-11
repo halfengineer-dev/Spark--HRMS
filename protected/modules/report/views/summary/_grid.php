@@ -7,51 +7,59 @@ use yii\grid\GridView;
 		<div class=" panel "></div>
 		<div class="panel panel-margin">
 			<div class="panel-body">
-			<div class="table-responsive">
+				<div class="table-responsive">
 			
 			<?php
 
 echo GridView::widget([
     'id' => 'export-grid-view',
     'dataProvider' => $items,
+    'showFooter' => true,
     'columns' => [
         [
             'header' => '<a>Time</a>',
             'value' => 'time'
         ],
         [
+            'class' => 'app\components\TSumColumn',
             'header' => '<a>Expense (USD)</a>',
             'value' => 'expense'
         ],
         [
+            'class' => 'app\components\TSumColumn',
             'header' => '<a>Income (USD)</a>',
             'value' => 'income'
         ],
         [
+            'class' => 'app\components\TSumColumn',
             'header' => '<a>Total Invoiced (USD)</a>',
             'value' => 'gross_income'
         ],
         [
+            'class' => 'app\components\TSumColumn',
             'header' => '<a>New Projects</a>',
             'value' => 'new_project'
         ],
         [
+            'class' => 'app\components\TSumColumn',
             'header' => '<a>Projected Projects</a>',
             'value' => 'projected_projects'
         ],
         [
+            'class' => 'app\components\TSumColumn',
             'header' => '<a>Projected Income</a>',
             'value' => 'projected_income'
         ],
         [
+            'class' => 'app\components\TSumColumn',
             'header' => '<a>Projected Expenses</a>',
             'value' => 'projected_expenses'
         ]
-    ],
+    ]
 ]);
 ?>
 </div>
-<div class="content-section clearfix"></div>
+				<div class="content-section clearfix"></div>
 
 
 			</div>

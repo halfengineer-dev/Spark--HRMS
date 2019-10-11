@@ -3,6 +3,10 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\finance\models;
+
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_finance_currency_log".
@@ -15,11 +19,6 @@
  * @property string $created_on === Related data ===
  * @property Currency $currency
  */
-namespace app\modules\finance\models;
-
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class CurrencyLog extends \app\components\TActiveRecord
 {
 
@@ -299,9 +298,7 @@ class CurrencyLog extends \app\components\TActiveRecord
             $model->state_id = self::STATE_ACTIVE;
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
-            }
+            $model->save();
         }
     }
 }

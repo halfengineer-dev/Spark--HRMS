@@ -70,7 +70,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionIndex()
     {
         self::log(__FUNCTION__);
-        /*   $this->actionDesignation();
+        $this->actionDesignation();
         $this->actionUsers();
         $this->actionAwardType();
         $this->actionWarnings();
@@ -100,7 +100,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionProjectStatus();
         $this->actionQaDevices();
         $this->actionTemplate();
-        $this->actionEmployeeDocuments(); */
+        $this->actionEmployeeDocuments(); 
         $this->actionTemplate();
         $this->actionUpdateProfiles();
     }
@@ -276,7 +276,7 @@ class MigrateDataController extends TMigrateDataController
     public function actionProjects()
     {
         self::log(__FUNCTION__);
-        $i = 0;
+        $i = 1180;
         Console::startProgress(0, self::MAX_PROJECTS, 'Projects');
         while ($i < self::MAX_PROJECTS) {
             $i ++;

@@ -13,9 +13,7 @@ namespace app\modules\pms\models;
 
 use app\models\User;
 use app\modules\company\models\Company;
-use app\modules\favorite\models\Item;
 use app\modules\finance\models\Currency;
-use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
@@ -30,6 +28,7 @@ use yii\helpers\ArrayHelper;
  * @property integer $service_tax
  * @property string $invoiced_on
  * @property string $paid_on
+ * @property string $transaction
  * @property integer $type_id
  * @property integer $state_id
  * @property string $description
@@ -111,16 +110,16 @@ class Invoice extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    /*
-     * public static function getActionOptions()
-     * {
-     * return [
-     * self::STATE_INACTIVE => "Deactivate",
-     * self::STATE_ACTIVE => "Activate",
-     * self::STATE_DELETED => "Delete"
-     * ];
-     * }
-     */
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_DRAFT => "Pending",
+            self::STATE_SUBMITTED => "Submit",
+            self::STATE_PAID => "Paid",
+            self::STATE_CANCELLED => "Cancel"
+        ];
+    }
+
     public static function getTypeOptions()
     {
         return [
@@ -172,8 +171,7 @@ class Invoice extends \app\components\TActiveRecord
                     'project_id',
                     'amount',
                     'invoiced_on',
-                    'created_by_id',
-                    'transaction'
+                    'created_by_id'
                 ],
                 'required'
             ],
@@ -197,6 +195,7 @@ class Invoice extends \app\components\TActiveRecord
                     'created_on',
                     'gst',
                     'milestone_id',
+                    'transaction',
                     'sum'
                 ],
                 'safe'
@@ -444,211 +443,6 @@ class Invoice extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getControllerID()
-    {
-        return '/pms/' . parent::getControllerID();
-    }
-
-    public static function getPendingInvoices()
-    {
-        $query = self::find()->where([
-            '!=',
-            'state_id',
-            self::STATE_PAID
-        ])->count();
-
-        return $query;
-    }
-
-    public static function getExpextedTotal($company_id = null, $manager_id = null)
-    {
-        $total = 0;
-        $query = self::find()->alias('i')
-            ->select([
-            'SUM(`amount`) as sum'
-        ])
-            ->groupBy([
-            'currency_type_id'
-        ])
-            ->joinWith("project as p")
-            ->where([
-            'in',
-            'i.state_id',
-            [
-                self::STATE_SUBMITTED
-            ]
-        ]);
-
-        if ($company_id != null) {
-            $query->andWhere([
-                'i.company_id' => $company_id
-            ]);
-        }
-        if ($manager_id) {
-            $query->andWhere([
-                'p.manager_id' => $manager_id
-            ]);
-        }
-        foreach ($query->each() as $result) {
-
-            $total += $result->getExchangedAmount('sum');
-        }
-
-        return $total;
-    }
-
-    public static function getProjectedTotal($company_id = null, $manager_id = null)
-    {
-        $total = 0;
-        $query = self::find()->alias('i')
-            ->select([
-            'SUM(`amount`) as sum'
-        ])
-            ->joinWith('project as p')
-            ->groupBy([
-            'currency_type_id'
-        ])
-            ->where([
-            'in',
-            'i.state_id',
-            [
-                self::STATE_SUBMITTED,
-                self::STATE_PAID
-            ]
-        ]);
-        if ($company_id != null) {
-            $query->andWhere([
-                'i.company_id' => $company_id
-            ]);
-        }
-        if ($manager_id) {
-            $query->andWhere([
-                'p.manager_id' => $manager_id
-            ]);
-        }
-
-        foreach ($query->each() as $result) {
-
-            $total += $result->getExchangedAmount('sum');
-        }
-
-        return $total;
-    }
-
-    public static function getPaid($id = null)
-    {
-        if ($id != null) {
-            $data = self::find()->select('amount')
-                ->where([
-                'project_id' => $id,
-                'state_id' => self::STATE_PAID
-            ])
-                ->sum();
-
-            $total = $data->getExchangedAmount('sum');
-            return $total;
-        }
-        $query = self::find()->select('amount')
-            ->where([
-            'project_id' => $id,
-            'state_id' => self::STATE_PAID
-        ])
-            ->all();
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        return $dataProvider;
-    }
-
-    public static function getDailyExpected($date, $company_id = null)
-    {
-        $total = 0;
-        $query = self::find()->alias('i');
-        $query->andWhere([
-            'DATE(`i`.`invoiced_on`)' => $date
-        ]);
-        $query->andWhere([
-            'i.state_id' => self::STATE_SUBMITTED
-        ]);
-        if ($company_id != null) {
-            $query->joinWith('project as p');
-            $query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
-
-        $query->sum('amount');
-        if ($query != null) {
-            foreach ($query->each() as $model) {
-                $total += $model->amount;
-            }
-        }
-        return round($total);
-    }
-
-    public static function getDailyAmount($date, $company_id = null)
-    {
-        $total = 0;
-        if ($date == null) {
-            $date = date('Y-m-d');
-        }
-        $query = self::find()->alias('i');
-        $query->andWhere([
-            'DATE(`i`.`paid_on`)' => $date
-        ]);
-        $query->andWhere([
-            'i.state_id' => self::STATE_PAID
-        ]);
-        if ($company_id != null) {
-            $query->joinWith('project as p');
-            $query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
-
-        $query->sum('amount');
-        if ($query != null) {
-            foreach ($query->each() as $model) {
-                $total += $model->amount;
-            }
-        }
-        return round($total);
-    }
-
-    public function last7DaysPaid($dates, $company_id = null)
-    {
-        $total = 0;
-        $query = self::find()->alias('i');
-
-        $query->andWhere([
-            'i.state_id' => self::STATE_PAID
-        ]);
-        $query->andWhere([
-            'in',
-            'DATE(`paid_on`)',
-            $dates
-        ]);
-        $query->sum('amount');
-        if ($company_id != null) {
-            $query->joinWith('project as p');
-            $query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
-
-        if ($query != null) {
-            foreach ($query->each() as $model) {
-                $total += $model->amount;
-            }
-        }
-        return round($total);
-    }
-
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -685,25 +479,165 @@ class Invoice extends \app\components\TActiveRecord
         }
     }
 
-    public static function favoriteInvoice()
+    public function getControllerID()
     {
-        $model = new Invoice();
-        $searchModel = new InvoiceSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return '/pms/' . parent::getControllerID();
+    }
 
-        $subQuery = Item::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Item::STATE_ACTIVE,
-            'model_type' => get_class($model)
-        ]);
+    public static function getPendingInvoices()
+    {
+        $query = self::find()->where([
+            '!=',
+            'state_id',
+            self::STATE_PAID
+        ])->count();
 
-        $dataProvider->query->andWhere([
+        return $query;
+    }
+
+    public static function getExpextedTotal($company_id = null, $manager_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('i')
+            ->joinWith("project as p")
+            ->where([
             'in',
-            'i.id',
-            $subQuery
+            'i.state_id',
+            [
+                self::STATE_SUBMITTED
+            ]
         ]);
 
+        if ($company_id != null) {
+            $query->andWhere([
+                'i.company_id' => $company_id
+            ]);
+        }
+        if ($manager_id) {
+            $query->andWhere([
+                'p.manager_id' => $manager_id
+            ]);
+        }
+        foreach ($query->each() as $result) {
+
+            $total += $result->currency->getExchanged($result->amount);
+        }
+
+        return $total;
+    }
+
+    public static function getPaid($id = null)
+    {
+        if ($id != null) {
+            $data = self::find()->select('amount')
+                ->where([
+                'project_id' => $id,
+                'state_id' => self::STATE_PAID
+            ])
+                ->sum();
+
+            return $data;
+        }
+        $query = self::find()->select('amount')
+            ->where([
+            'project_id' => $id,
+            'state_id' => self::STATE_PAID
+        ])
+            ->all();
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
         return $dataProvider;
+    }
+
+    public static function getDailyExpected($date, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('i');
+        $query->andWhere([
+            'DATE(`i`.`invoiced_on`)' => $date
+        ]);
+        $query->andWhere([
+            'i.state_id' => self::STATE_SUBMITTED
+        ]);
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                $total += $model->currency->getExchanged($model->amount);
+            }
+        }
+        return round($total);
+    }
+
+    public static function getDailyAmount($date, $company_id = null)
+    {
+        $total = 0;
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $query = self::find()->alias('i');
+        $query->andWhere([
+            'DATE(`i`.`paid_on`)' => $date
+        ]);
+        $query->andWhere([
+            'i.state_id' => self::STATE_PAID
+        ]);
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        foreach ($query->each() as $model) {
+            if ($model->currency != null) {
+                $total += $model->currency->getExchanged($model->amount);
+            }
+        }
+
+        return $total;
+    }
+
+    public function last7DaysPaid($dates, $company_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('i');
+
+        $query->andWhere([
+            'i.state_id' => self::STATE_PAID
+        ]);
+        $query->andWhere([
+            'in',
+            'DATE(`paid_on`)',
+            $dates
+        ]);
+        $query->sum('amount');
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+                if ($model->currency != null) {
+                    $total += $model->currency->getExchanged($model->amount);
+                }
+            }
+        }
+        return $total;
     }
 
     public static function getWeeklyNew($start_date, $end_date, $state = null)
@@ -713,17 +647,12 @@ class Invoice extends \app\components\TActiveRecord
             $start_date = date('Y-m-d', strtotime('monday this week'));
             $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
-        $models = self::find()->select([
-            'SUM(amount) as sum'
-        ]);
+        $models = self::find();
 
         $models->andWhere([
-            '>=',
+            'between',
             'DATE(`created_on`)',
-            $start_date
-        ])->andWhere([
-            '<=',
-            'DATE(`created_on`)',
+            $start_date,
             $end_date
         ]);
         if ($state != null) {
@@ -732,12 +661,11 @@ class Invoice extends \app\components\TActiveRecord
                 'state_id' => $state
             ]);
         }
-        $models->groupBy([
-            'currency_type_id'
-        ]);
         if ($models != null) {
             foreach ($models->each() as $model) {
-                $total += $model->getExchangedAmount('sum');
+                if ($model->currency != null) {
+                    $total += $model->currency->getExchanged($model->amount);
+                }
             }
         }
         return round($total);
@@ -747,9 +675,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         $total = 0;
 
-        $models = self::find()->alias('i')->select([
-            'SUM(i.amount) as sum'
-        ]);
+        $models = self::find()->alias('i');
         if ($state != null) {
             $models->where([
                 'like',
@@ -771,42 +697,19 @@ class Invoice extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        $models->groupBy([
-            'currency_type_id'
-        ]);
         if ($models != null) {
             foreach ($models->each() as $model) {
-                $total += $model->getExchangedAmount('sum');
+                if ($model->currency != null) {
+                    $total += $model->currency->getExchanged($model->amount);
+                }
             }
         }
-        return round($total);
-    }
-
-    public function getExchangedAmount($attribute = null, $auto = true)
-    {
-        if ($attribute == null) {
-            if ($this->hasAttribute('amount'))
-                $attribute = 'amount';
-        }
-
-        $currency_model = null;
-
-        if ($this->hasAttribute('currency_type_id') && isset($this->currency_type_id))
-            $currency_model = Currency::getByType($this->currency_type_id);
-
-        if ($currency_model == null) {
-            $currency_model = Currency::getByName('USD');
-        }
-
-        $amount = isset($this->$attribute) ? $this->$attribute : 0;
-
-        $amount = ($amount / $currency_model->getCurrencyLog());
-
-        return round($amount);
+        return $total;
     }
 
     public function getAmountCurrency()
     {
-        return $this->amount . " [" . $this->currency->name . ']';
+        return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
+        // return $this->amount . ' [' . $this->currency->name . ']';
     }
 }

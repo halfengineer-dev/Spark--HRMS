@@ -32,12 +32,8 @@ use yii\widgets\Pjax;
 
             'id',
             'title',
-            [
-				'attribute' => 'currency_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('currency_id');  },
-				],
-            'amount',
+
+            'amountCurrency',
             'day:date',
             'due_date:date',
             'check_id',
@@ -51,21 +47,21 @@ use yii\widgets\Pjax;
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
 				],
-            /* [
+             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],*/
+			'value' => function ($data) { return $data->getStateBadge();  },],
             /* 'description:html',*/
-            /* [
+             [
 				'attribute' => 'company_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
-				],*/
-            /* 'created_on:datetime',*/
-            /* [
+				],
+             'created_on:datetime',
+             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+				],
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
         ],

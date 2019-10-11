@@ -1242,10 +1242,11 @@ class Project extends \app\components\TActiveRecord
 
         $total_hr = $this->getTotalTime();
 
-        if ($total_hr == 0) {
-            $total_hr = 1;
+        $per = 100;
+        if ($total_hr != 0) {
+
+            $per = ($paid_amount / $total_hr) * 10;
         }
-        $per = ($paid_amount / $total_hr) * 10;
 
         return round($per);
     }
@@ -1265,98 +1266,96 @@ class Project extends \app\components\TActiveRecord
         return $query->count();
     }
 
-    public function getAllMilestone()
+    public function getMilestonesTotal()
     {
-        $query = Milestone::find()->where([
-            'project_id' => $this->id
-        ])->andWhere([
-            'not in',
-            'state_id',
-            [
-                Milestone::STATE_INCOMPLETE
-            ]
+        return $this->getMilestonesAmountWithStates([
+            Milestone::STATE_NSY,
+            Milestone::STATE_ONGOING,
+            Milestone::STATE_COMPLETED
         ]);
-        $total = $query->sum('amount');
-        $milestone = $query->one();
-        if (! empty($milestone) && $total > 0) {
-            $total = $total / $milestone->currency->getCurrencyLog();
-        }
-
-        return round($total);
     }
 
-    public function getMilestonesAmount($state = Milestone::STATE_COMPLETED)
+    public function getMilestonesAmountWithStates($states = [
+        Milestone::STATE_COMPLETED
+    ])
     {
-        return Milestone::find()->where([
-            'project_id' => $this->id,
-            'state_id' => $state
-        ])->sum('amount');
+        $query = $this->getMilestones();
+        $query->andWhere([
+            'in',
+            'state_id',
+            $states
+        ]);
+
+        $total = $query->sum('amount');
+
+        return $total;
     }
 
     public function getPendingMilestones()
     {
-        return Milestone::find()->where([
-            'project_id' => $this->id
-        ])
-            ->andWhere([
-            'in',
-            'state_id',
-            [
-                Milestone::STATE_NSY,
-                Milestone::STATE_ONGOING
-            ]
-        ])
-            ->sum('amount');
+        return $this->getMilestonesAmountWithStates([
+            Milestone::STATE_NSY,
+            Milestone::STATE_ONGOING
+        ]);
     }
 
     public function getPaidInvoices()
     {
-        $query = Invoice::find()->where([
-            'project_id' => $this->id,
-            'state_id' => Invoice::STATE_PAID
+        $query = $this->getInvoices();
+        $query->andWhere([
+            'in',
+            'state_id',
+            [
+                Invoice::STATE_PAID
+            ]
         ]);
 
-        $total = $query->sum('amount');
-        $invoice = $query->one();
-        if (! empty($invoice) && $total > 0) {
-            $total = $total / $invoice->currency->ex_rate;
+        $total = 0;
+        foreach ($query->each() as $invoice) {
+            $total += $invoice->currency->getExchanged($invoice->amount);
         }
-        return round($total);
+
+        return $total;
     }
 
-    public function getInvoicesTotalExpected()
+    public function getInvoicesTotal()
     {
-        $total = 0;
-        $query = Invoice::find()->where([
-            'project_id' => $this->id,
-            'state_id' => Invoice::STATE_SUBMITTED
+        $query = $this->getInvoices();
+        $query->andWhere([
+            'in',
+            'state_id',
+            [
+                Invoice::STATE_PAID,
+                Invoice::STATE_SUBMITTED
+            ]
         ]);
 
-        $total = $query->sum('amount');
-        $invoice = $query->one();
-        if (! empty($invoice) && $total > 0) {
-            $total = $total / $invoice->currency->ex_rate;
+        $total = 0;
+        foreach ($query->each() as $invoice) {
+
+            $total += $invoice->currency->getExchanged($invoice->amount);
         }
+
         return $total;
     }
 
     public function getPendingInvoices()
     {
-        $query = Invoice::find()->where([
-            'project_id' => $this->id
-        ])->andWhere([
+        $query = $this->getInvoices();
+        $query->andWhere([
             'in',
-
             'state_id',
             [
                 Invoice::STATE_SUBMITTED
             ]
         ]);
-        $total = $query->sum('amount');
-        $invoice = $query->one();
-        if (! empty($invoice) && $total > 0) {
-            $total = $total / $invoice->currency->ex_rate;
+
+        $total = 0;
+        foreach ($query->each() as $invoice) {
+
+            $total += $invoice->currency->getExchanged($invoice->amount);
         }
+
         return $total;
     }
 
@@ -1802,22 +1801,6 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-    public function getMilestonesTotal()
-    {
-        $total = 0;
-        $query = Milestone::find()->select('sum(amount) as sum');
-        $query->andWhere([
-            'project_id' => $this->id
-        ]);
-        if ($query) {
-            foreach ($query->each() as $data) {
-                $total += $data->sum;
-            }
-        }
-
-        return $total;
-    }
-
     public static function getMy()
     {
         $projects = self::find()->alias('t')
@@ -1913,18 +1896,6 @@ class Project extends \app\components\TActiveRecord
             ]);
         }
         return isset($project) ? (int) $project->count() : 0;
-    }
-
-    public static function getLast12Months()
-    {
-        $date = new \DateTime(date('Y-m'));
-        $date->modify('-1 year');
-        $months = [];
-        for ($i = 0; $i < 12; $i ++) {
-            $date->modify('+1 months');
-            $months[] = $date->format('Y-m');
-        }
-        return $months;
     }
 
     public function getProgressContext()

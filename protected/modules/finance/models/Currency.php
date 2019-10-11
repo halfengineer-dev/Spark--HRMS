@@ -23,7 +23,6 @@
 namespace app\modules\finance\models;
 
 use Yii;
-use yii\helpers\VarDumper;
 
 class Currency extends \app\components\TActiveRecord
 {
@@ -254,11 +253,22 @@ class Currency extends \app\components\TActiveRecord
 
     public function getCurrencyLog()
     {
-        return CurrencyLog::find()->select('ex_rate')
-            ->where([
+        return $this->getCurrentRate();
+    }
+
+    public function getCurrentRate()
+    {
+        $log = CurrencyLog::find()->where([
             'currency_id' => $this->id
-        ])
-            ->scalar();
+        ])->one();
+
+        if ($log == null) {
+            $log = $this->checkRateNow();
+            if ($log == null) {
+                return 1;
+            }
+        }
+        return $log->ex_rate;
     }
 
     public static function getHasManyRelations()
@@ -493,28 +503,35 @@ class Currency extends \app\components\TActiveRecord
     {
         $all = Currency::getActiveCurrencies();
         foreach ($all as $c) {
-            $name = $c->name;
-            $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
-
-            $response = @file_get_contents($url);
-
-            if ($response == null){
-                continue;
-            }
-                
-            $data = json_decode($response, true);
-
-            if (isset($data['USD_' . $name])) {
-
-                $new_model = new CurrencyLog();
-                $new_model->currency_id = $c->id;
-
-                $new_model->ex_rate = $data['USD_' . $name];
-                $new_model->state_id = self::STATE_ACTIVE;
-
-                $new_model->save();
-            }
+            $c->checkRateNow();
         }
+    }
+
+    protected function checkRateNow()
+    {
+        $name = $this->name;
+        $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
+
+        $response = @file_get_contents($url);
+
+        if ($response == null) {
+            return null;
+        }
+
+        $data = json_decode($response, true);
+
+        if (isset($data['USD_' . $name])) {
+
+            $new_model = new CurrencyLog();
+            $new_model->currency_id = $this->id;
+
+            $new_model->ex_rate = $data['USD_' . $name];
+            $new_model->state_id = self::STATE_ACTIVE;
+
+            $new_model->save();
+            return $new_model;
+        }
+        return null;
     }
 
     public static function getCurrencySymbol($currencyCode, $locale = 'en_US')
@@ -566,5 +583,30 @@ class Currency extends \app\components\TActiveRecord
             }
         }
         return $all;
+    }
+    public function getExchangedWithCurrency($amount, $type = 'USD')
+    {
+        return $this->getExchanged($amount, $type, true);
+    }
+    public function getExchanged($amount, $type = 'USD', $showName = false)
+    {
+        $xchanged = $amount;
+        $currency_model = Currency::getByType($type);
+
+        if ($currency_model->id != $this->id) {
+            $ex_rate = $this->getCurrencyLog();
+            if ($currency_model->name != 'USD') {
+                $new_rate = $currency_model->getCurrencyLog();
+                $ex_rate = $ex_rate / $new_rate;
+            }
+            $xchanged = $amount / $ex_rate;
+        }
+        self::log ( $amount . ' ' . $this->name. ' Exchangeds to :' . $xchanged . ' ' .$currency_model->name );
+        
+        if ( $showName )
+        {
+            return round($xchanged) . ' [' .$currency_model->name . ']';
+        }
+        return round($xchanged);
     }
 }

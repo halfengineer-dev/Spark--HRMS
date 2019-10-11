@@ -153,3 +153,4 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	</div>
 	</div>
+</div>

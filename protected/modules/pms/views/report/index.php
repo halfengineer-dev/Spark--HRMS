@@ -3,7 +3,6 @@ use app\components\TActiveForm;
 use app\components\TGridView;
 use app\models\User;
 use app\modules\company\models\Company;
-use app\modules\pms\models\Invoice;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
@@ -33,7 +32,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 				<div class=" row mb-20">
 		<?php
 $form = TActiveForm::begin([
-    'action' => ['/pms/report/index','id'=>$client_id],
+    'action' => [
+        '/pms/report/index',
+        'id' => $client_id
+    ],
     'method' => "GET"
 ]);
 ?>
@@ -50,18 +52,7 @@ $form = TActiveForm::begin([
         </div>
 		
 <?php TActiveForm::end(); ?>
-<?php if($client_id == null){?>
-<div class="col-sm-6">
-						<div class="well pull-right extended-summary">
-
-							<h4>Total Amount</h4>     
-                    
-                    Projected Invoices ( USD ): <?php echo Invoice::getProjectedTotal($company_id, $searchModel->manager_id);?><br>
-                    Expected Invoices ( USD ):<?php echo Invoice::getExpextedTotal($company_id,$searchModel->manager_id);?><br>
-
-						</div>
-					</div>
-    <?php }?>    
+  
 </div>
 
 				<div class="content-section clearfix">
@@ -78,13 +69,14 @@ $form = TActiveForm::begin([
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
+        'showFooter' => (! $client_id || User::hasRankGreaterThan(10000)),
         'columns' => [
             'id',
             'title',
             [
                 'attribute' => 'manager_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getManagerOptions(): null,
+                'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('manager_id');
                 }
@@ -143,28 +135,32 @@ $form = TActiveForm::begin([
                 'filter' => false
             ],
             [
+                'class' => 'app\components\TSumColumn',
                 'header' => '<a>All (USD)</a>',
                 'filter' => false,
                 'value' => function ($data) {
 
-                    return $data->getAllMilestone();
+                    return $data->getMilestonesTotal();
                 }
             ],
             [
+                'class' => 'app\components\TSumColumn',
                 'header' => '<a>UnPaid (USD)</a>',
                 'filter' => false,
                 'value' => function ($data) {
 
-                    return $data->getAllMilestone() - $data->getPaidInvoices();
+                    return $data->getMilestonesTotal() - $data->getPaidInvoices();
                 }
             ],
             [
+                'class' => 'app\components\TSumColumn',
                 'header' => '<a>Expected (USD)</a>',
                 'filter' => false,
                 'value' => function ($data) {
 
                     return $data->getPendingInvoices();
-                }
+                },
+                'footer' => 0
             ],
             [
                 'header' => '<a>Releases</a>',

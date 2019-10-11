@@ -51,13 +51,13 @@ class Expense extends \app\components\TActiveRecord
     {
         return ArrayHelper::Map(Currency::findActive()->all(), 'id', 'name');
     }
-   
+
     const PAYMENT_CASH = 1;
-    
+
     const PAYMENT_CHEQUE = 2;
-    
+
     const PAYMENT_ONLINE = 3;
-    
+
     public static function getCheckOptions()
     {
         return [
@@ -629,7 +629,7 @@ class Expense extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function getTotalExpense($id = null, $searchAttribute = null,$company_id = null)
+    public static function getTotalExpense($id = null, $searchAttribute = null, $company_id = null)
     {
         $count = [];
         $query = self::find();
@@ -640,11 +640,10 @@ class Expense extends \app\components\TActiveRecord
                 'type_id' => $id
             ]);
         }
-        if ( $company_id != null ){
+        if ($company_id != null) {
             $query->andWhere([
                 'company_id' => $company_id
             ]);
-           
         }
         if ($searchAttribute != null) {
 
@@ -669,11 +668,11 @@ class Expense extends \app\components\TActiveRecord
         return $total;
     }
 
-    public function getExpenseAmount($duration, $state = -1,$company_id=null)
+    public function getExpenseAmount($duration, $state = - 1, $company_id = null)
     {
         $year = date('Y', strtotime($this->day));
         $month = date('Y-m', strtotime($this->day));
-        $total = 0;
+
         $query = self::find();
 
         if ($duration == self::TYPE_YEARLY)
@@ -705,35 +704,19 @@ class Expense extends \app\components\TActiveRecord
                 self::STATE_CANCELLED
             ]);
         }
-        if($company_id != null){
+        if ($company_id != null) {
             $query->andWhere([
                 'company_id' => $company_id
             ]);
         }
-        $total = self::getTotal($query);
 
-        return round($total);
+        return $query->sun('amount');
     }
 
-    public $subtotal;
-
-    /**
-     * total ammount
-     *
-     * @param
-     *            query
-     *            
-     */
-    protected static function getTotal($query)
+    public function getAmountCurrency()
     {
-        $query->select('SUM(amount) as subtotal');
-        $query->groupBy('currency_id');
-        $total = 0;
-
-        foreach ($query->each() as $group) {
-            $total += $group->subtotal;
-        }
-        return $total;
+        return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
+        // return $this->amount . ' [' . $this->currency->name . ']';
     }
 
     public function searchAmountYear($year)
@@ -789,8 +772,8 @@ class Expense extends \app\components\TActiveRecord
             'created_on',
             $this->created_on
         ]);
-        if (! empty($request)) {         
-            if ( isset($request['duration']) && $request['duration'] == 'monthly') {
+        if (! empty($request)) {
+            if (isset($request['duration']) && $request['duration'] == 'monthly') {
                 $date = new \DateTime($year);
                 $query->andWhere([
                     'DATE_FORMAT(`day`,"%Y-%m")' => $date->format('Y-m')
@@ -800,14 +783,14 @@ class Expense extends \app\components\TActiveRecord
                     'YEAR(`day`)' => $year
                 ]);
             }
-            
+
             if (isset($request['company_id']) && $request['company_id'] != null) {
                 $query->andWhere([
                     'company_id' => $request['company_id']
                 ]);
             }
         }
-    
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -826,15 +809,11 @@ class Expense extends \app\components\TActiveRecord
             $start_date = date('Y-m-d', strtotime('monday this week'));
             $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
-        $models = self::find()->select([
-            'SUM(amount) as sum'
-        ])
-            ->andWhere([
+        $models = self::find()->andWhere([
             '>=',
             'DATE(`day`)',
             $start_date
-        ])
-            ->andWhere([
+        ])->andWhere([
             '<=',
             'DATE(`day`)',
             $end_date
@@ -850,20 +829,20 @@ class Expense extends \app\components\TActiveRecord
                 self::STATE_CANCELLED
             ]);
         }
-        if ($models != null) {
-            foreach ($models->each() as $model) {
-                $total += $model->sum;
+
+        foreach ($models->each() as $model) {
+            if ($model->currency != null) {
+                $total += $model->currency->getExchanged($model->amount);
             }
         }
-        return round($total);
+
+        return $total;
     }
 
     public static function getExpensesSummary($date, $state = null, $company_id = null)
     {
         $total = 0;
-        $models = self::find()->select([
-            'SUM(amount) as sum'
-        ]);
+        $models = self::find();
         if ($state != null) {
             $models->andWhere([
                 'state_id' => $state
@@ -880,54 +859,17 @@ class Expense extends \app\components\TActiveRecord
             ]);
         }
 
-        if ($company_id != null) { 
+        if ($company_id != null) {
             $models->andWhere([
                 'company_id' => $company_id
             ]);
         }
-        
-        $models->distinct('currency_id');
+
         if ($models != null) {
             foreach ($models->each() as $model) {
-                $total += $model->getExchangedAmount('sum');
+                $total += $model->currency->getExchanged($model->amount);
             }
         }
-        return round($total);
-    }
-
-    public function getExchangedAmount($attribute = null, $auto = true)
-    {
-        $currency = 'USD';
-        $amount = 0;
-        if ($attribute == null) {
-            if ($this->hasAttribute('amount'))
-                $attribute = 'amount';
-            if ($this->hasAttribute('ammount'))
-                $attribute = 'ammount';
-        }
-
-        $currency_model = null;
-        if ($this->hasAttribute('currency_type') && isset($this->currency_type))
-            $currency_model = Currency::getByType($this->currency_type);
-
-        if ($this->hasAttribute('currency') && isset($this->currency))
-            $currency_model = Currency::getByType($this->currency);
-
-        if ($this->hasAttribute('currency_id') && isset($this->currency_id))
-            $currency_model = Currency::getByType($this->currency_id);
-
-        if ($currency_model == null) {
-            $currency_model = Currency::getByName($currency);
-        }
-        $currency = $currency_model->name;
-
-        $amount = isset($this->$attribute) ? $this->$attribute : 0;
-
-        if ($auto && $currency !== 'USD') {
-            $amount = $amount / $currency_model->ex_rate;
-            $currency = 'USD';
-        }
-
-        return round($amount);
+        return $total;
     }
 }

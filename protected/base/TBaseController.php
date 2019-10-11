@@ -217,6 +217,7 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('finance')) {
             $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'key ', User::hasDepartment("HR") && User::hasRole('Manager'), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'lock',  User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Expense'), '//finance/expense', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),

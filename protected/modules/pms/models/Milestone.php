@@ -526,7 +526,37 @@ class Milestone extends \app\components\TActiveRecord
         }
         return $currency . $amount;
     }
-
+    public static function getProjectedTotal($company_id = null, $manager_id = null)
+    {
+        $total = 0;
+        $query = self::find()->alias('i')
+        ->joinWith('project as p')
+        ->where([
+            'in',
+            'i.state_id',
+            [
+                self::STATE_ONGOING,
+                self::STATE_NSY
+            ]
+        ]);
+        if ($company_id != null) {
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        if ($manager_id) {
+            $query->andWhere([
+                'p.manager_id' => $manager_id
+            ]);
+        }
+        
+        foreach ($query->each() as $result) {
+            
+            $total += $result->currency->getExchanged($result->amount);
+        }
+        
+        return $total;
+    }
     public static function getNewMilestones($date, $company_id = null)
     {
         $total = 0;
@@ -580,7 +610,8 @@ class Milestone extends \app\components\TActiveRecord
 
     public function getAmountCurrency()
     {
-        return $this->amount . "[ " . $this->currency->name . ']';
+        return Yii::$app->formatter->asCurrency($this->amount,$this->currency->name);
+        //return $this->amount . ' [' . $this->currency->name . ']';
     }
 
     public function isAllowed()

@@ -61,7 +61,7 @@ use yii\widgets\Pjax;
                                 '/pms/milestone/index'
                             ]),
 
-                            'data' => $model->getMilestonesTotal(),
+                            'data' => $model->getMilestonesTotal() . ' USD',
                             'header' => 'Total',
                             'visible' => User::hasRankGreaterThan(9000),
                         ],
@@ -70,7 +70,7 @@ use yii\widgets\Pjax;
                                 '/pms/invoice/index'
                             ]),
 
-                            'data' => $model->getPaidInvoices(),
+                            'data' => $model->getPaidInvoices() . ' USD',
                             'header' => 'Paid',
                             'visible' => User::hasRankGreaterThan(9000),
                         ],
@@ -79,7 +79,7 @@ use yii\widgets\Pjax;
                                 '/pms/invoice/index'
                             ]),
 
-                            'data' => $model->getInvoicesTotalExpected(),
+                            'data' => $model->getPendingInvoices() . ' USD',
                             'header' => 'Expected',
                             'visible' => User::hasRankGreaterThan(9000),
                         ]

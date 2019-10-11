@@ -2482,9 +2482,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $user = Yii::$app->ldap->search()
                 ->users()
                 ->find("$username");
+            self::log("Searching user : $username");
             if ($user->exists) {
                 $ac = $user->getUserAccountControlObject();
-
+                self::log('getUserAccountControlObject  : ' . $this->getStateBadge() );
                 // Mark the account as enabled (normal).
                 if ($state_id != User::STATE_ACTIVE) {
                     $ac->accountIsLocked();
