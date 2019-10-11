@@ -1610,7 +1610,7 @@ class Project extends \app\components\TActiveRecord
     public function getTotalTime()
     {
         $query = $this->getProjectStatuses();
-        return $query->sum('work_time');
+        return $query->sum('work_time')/3600;
     }
 
     public function getLastReleases($data = false)
