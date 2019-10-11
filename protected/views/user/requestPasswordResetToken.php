@@ -26,9 +26,9 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 </div>
 <?php endif; ?>
 
-<div class="container">
+<div class="container-fluid">
 		<div class="row">
-            <div class="col-md-6 col-md-offset-3">
+            <div class="col-sm-6 col-md-4 col-md-offset-4 col-sm-offset-3">
                 <div class="login-box">
                     <div class="row">
                         <div class="col-sm-12 text-center">
