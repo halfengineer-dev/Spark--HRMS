@@ -4,7 +4,6 @@
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 use app\components\TDashBox;
-use app\modules\employee\models\Profile;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\Income;
 use app\modules\finance\models\Projection;
@@ -30,7 +29,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/finance/expense/index'
             ]),
-            
+
             'data' => Expense::find()->count(),
             'header' => Expense::label(2)
         ],
@@ -38,7 +37,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/finance/income/index'
             ]),
-            
+
             'data' => Income::find()->count(),
             'header' => Income::label(2)
         ],
@@ -46,7 +45,7 @@ echo TDashBox::widget([
             'url' => Url::toRoute([
                 '/finance/projection/index'
             ]),
-            
+
             'data' => Projection::find()->count(),
             'header' => Projection::label(2)
         ]
@@ -65,104 +64,38 @@ echo TDashBox::widget([
 				<span class="tools pull-right"> </span>
 			</div>
 
-			<div class="col-md-6">
-						<?php
-    $data = Expense::monthly();
-    echo Highcharts::widget([
-        'options' => [
-            'credits' => array(
-                'enabled' => false
-            ),
-            
-            'title' => [
-                'text' => 'Monthly Expenses'
-            ],
-            'chart' => [
-                'type' => 'spline'
-            ],
-            'xAxis' => [
-                'categories' => array_keys($data)
-            ],
-            'yAxis' => [
-                'title' => [
-                    'text' => 'Count'
-                ]
-            ],
-            'series' => [
-                [
-                    'name' => 'Expense',
-                    'data' => array_values($data)
-                ]
-            
-            ]
-        ]
-    ]);
-    ?>
-	</div>
-			<div class="col-md-6">
-			<?php
+	<?php
 $data = Expense::monthly();
-
-?>
-<?php
 echo Highcharts::widget([
-    'scripts' => [
-        'highcharts-3d',
-        'modules/exporting'
-    ],
-    
     'options' => [
         'credits' => array(
             'enabled' => false
         ),
-        'chart' => [
-            'plotBackgroundColor' => null,
-            'plotBorderWidth' => null,
-            'plotShadow' => false,
-            'type' => 'pie'
-        ],
+
         'title' => [
-            'text' => 'Statistics'
+            'text' => 'Monthly Expenses'
         ],
-        'tooltip' => [
-            'valueSuffix' => ''
+        'chart' => [
+            'type' => 'spline'
         ],
-        'plotOptions' => [
-            'pie' => [
-                'allowPointSelect' => true,
-                'cursor' => 'pointer',
-                'dataLabels' => [
-                    'enabled' => true
-                ],
-                // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
-                'showInLegend' => true
+        'xAxis' => [
+            'categories' => array_keys($data)
+        ],
+        'yAxis' => [
+            'title' => [
+                'text' => 'Count'
             ]
-        ],
-        
-        'htmlOptions' => [
-            'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
         ],
         'series' => [
             [
-                'name' => 'Total Count',
-                'colorByPoint' => true,
-                
-                'data' => [
-                    
-                    [
-                        'name' => 'Expenses',
-                        'color' => '#0096ff',
-                        'y' => (int) $data,
-                        'selected' => true
-                    ]
-                ]
+                'name' => 'Expense',
+                'data' => array_values($data)
             ]
         ]
     ]
 ]);
 ?>
-					
-							</div>
+	
 		</div>
 
 	</div>
@@ -176,12 +109,12 @@ echo Highcharts::widget([
     // $dataProvider->pagination->pageSize = 5;
     ?>
 				<?php
-    
+
     echo $this->render('/income/_grid', [
         'dataProvider' => $dataProvider,
         'searchModel' => $searchModel
     ]);
-    
+
     ?>
 
 

@@ -41,17 +41,17 @@ echo GridView::widget([
             'value' => 'new_project'
         ],
         [
-            'class' => 'app\components\TSumColumn',
+            //'class' => 'app\components\TSumColumn',
             'header' => '<a>Projected Projects</a>',
             'value' => 'projected_projects'
         ],
         [
-            'class' => 'app\components\TSumColumn',
+            //'class' => 'app\components\TSumColumn',
             'header' => '<a>Projected Income</a>',
             'value' => 'projected_income'
         ],
         [
-            'class' => 'app\components\TSumColumn',
+            //'class' => 'app\components\TSumColumn',
             'header' => '<a>Projected Expenses</a>',
             'value' => 'projected_expenses'
         ]

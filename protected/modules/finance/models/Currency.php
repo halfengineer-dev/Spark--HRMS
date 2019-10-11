@@ -258,9 +258,11 @@ class Currency extends \app\components\TActiveRecord
 
     public function getCurrentRate()
     {
-        $log = CurrencyLog::find()->where([
+        $log = CurrencyLog::find()->cache()
+            ->where([
             'currency_id' => $this->id
-        ])->one();
+        ])
+            ->one();
 
         if ($log == null) {
             $log = $this->checkRateNow();
@@ -470,26 +472,21 @@ class Currency extends \app\components\TActiveRecord
     public static function getByType($type)
     {
         if (is_numeric($type)) {
-            $modelold = self::find()->where([
-                'id' => $type
-                // 'state_id' => self::STATE_PUBLISHED
-            ])->one();
-            $type = $modelold->name;
+            $modelold = self::find()->cache()
+                ->where([
+                'id' => $type,
+                'state_id' => self::STATE_ACTIVE
+            ])
+                ->one();
+            return $modelold;
         }
 
-        $model = self::find()->cache(1)
-            ->where([
-            'name' => $type,
-            'state_id' => self::STATE_ACTIVE
-        ])
-            ->one();
-
-        return $model;
+        return self::getByName($type);
     }
 
     public static function getByName($name = 'USD')
     {
-        $model = self::find()->cache(3600)
+        $model = self::find()->cache()
             ->where([
             'name' => $name,
             'state_id' => self::STATE_ACTIVE
@@ -584,10 +581,12 @@ class Currency extends \app\components\TActiveRecord
         }
         return $all;
     }
+
     public function getExchangedWithCurrency($amount, $type = 'USD')
     {
         return $this->getExchanged($amount, $type, true);
     }
+
     public function getExchanged($amount, $type = 'USD', $showName = false)
     {
         $xchanged = $amount;
@@ -601,11 +600,10 @@ class Currency extends \app\components\TActiveRecord
             }
             $xchanged = $amount / $ex_rate;
         }
-        self::log ( $amount . ' ' . $this->name. ' Exchangeds to :' . $xchanged . ' ' .$currency_model->name );
-        
-        if ( $showName )
-        {
-            return round($xchanged) . ' [' .$currency_model->name . ']';
+        self::log($amount . ' ' . $this->name . ' Exchangeds to :' . $xchanged . ' ' . $currency_model->name);
+
+        if ($showName) {
+            return round($xchanged) . ' [' . $currency_model->name . ']';
         }
         return round($xchanged);
     }

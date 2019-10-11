@@ -49,15 +49,18 @@ echo Highcharts::widget([
             ],
             [
                 'name' => 'Projected Projects',
-                'data' => array_values($projected_projects)
+                'data' => array_values($projected_projects),
+                'dashStyle' => 'Dot'
             ],
             [
                 'name' => 'Projected Income',
-                'data' => array_values($projected_income)
+                'data' => array_values($projected_income),
+                'dashStyle' => 'Dot'
             ],
             [
                 'name' => 'Projected Expenses',
-                'data' => array_values($projected_expenses)
+                'data' => array_values($projected_expenses),
+                'dashStyle' => 'Dot'
             ]
         ]
     ]

@@ -303,7 +303,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         return $this->hasOne(Currency::className(), [
             'id' => 'currency_type_id'
-        ]);
+        ])->cache();
     }
 
     /**

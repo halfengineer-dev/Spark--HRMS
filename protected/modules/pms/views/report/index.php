@@ -138,6 +138,7 @@ $form = TActiveForm::begin([
                 'class' => 'app\components\TSumColumn',
                 'header' => '<a>All (USD)</a>',
                 'filter' => false,
+                'visible' => (! $client_id),
                 'value' => function ($data) {
 
                     return $data->getMilestonesTotal();
@@ -147,6 +148,7 @@ $form = TActiveForm::begin([
                 'class' => 'app\components\TSumColumn',
                 'header' => '<a>UnPaid (USD)</a>',
                 'filter' => false,
+                'visible' => (! $client_id),
                 'value' => function ($data) {
 
                     return $data->getMilestonesTotal() - $data->getPaidInvoices();
@@ -156,6 +158,7 @@ $form = TActiveForm::begin([
                 'class' => 'app\components\TSumColumn',
                 'header' => '<a>Expected (USD)</a>',
                 'filter' => false,
+                'visible' => (! $client_id),
                 'value' => function ($data) {
 
                     return $data->getPendingInvoices();
@@ -169,7 +172,7 @@ $form = TActiveForm::begin([
                     return $data->getReleaseCount();
                 }
             ],
-            User::hasRole('Manager') ? [
+            User::hasRankGreaterThan(9000) ? [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
             ] : [

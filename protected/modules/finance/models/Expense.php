@@ -624,14 +624,13 @@ class Expense extends \app\components\TActiveRecord
                     $state
                 ]);
             }
-            $count[$month] = self::getTotal($query);
+            $count[$month] = self::getTotalAmount($query);
         }
         return $count;
     }
 
     public static function getTotalExpense($id = null, $searchAttribute = null, $company_id = null)
     {
-        $count = [];
         $query = self::find();
 
         if ($id != null) {
@@ -653,20 +652,9 @@ class Expense extends \app\components\TActiveRecord
                 $searchAttribute
             ]);
         }
-        $count = self::getTotal($query);
-
-        return $count;
+        return self::getTotalAmount($query);
     }
 
-    public static function getTotalAmount($provider, $fieldName)
-    {
-        $total = 0;
-        foreach ($provider as $item) {
-            $total += $item[$fieldName];
-        }
-
-        return $total;
-    }
 
     public function getExpenseAmount($duration, $state = - 1, $company_id = null)
     {
@@ -830,18 +818,21 @@ class Expense extends \app\components\TActiveRecord
             ]);
         }
 
+        return self::getTotalAmount($models);
+    }
+    public static function getTotalAmount($models)
+    {
+        $total = 0;
         foreach ($models->each() as $model) {
             if ($model->currency != null) {
                 $total += $model->currency->getExchanged($model->amount);
             }
         }
-
         return $total;
     }
 
     public static function getExpensesSummary($date, $state = null, $company_id = null)
     {
-        $total = 0;
         $models = self::find();
         if ($state != null) {
             $models->andWhere([
@@ -865,11 +856,6 @@ class Expense extends \app\components\TActiveRecord
             ]);
         }
 
-        if ($models != null) {
-            foreach ($models->each() as $model) {
-                $total += $model->currency->getExchanged($model->amount);
-            }
-        }
-        return $total;
+        return self::getTotalAmount($models);
     }
 }

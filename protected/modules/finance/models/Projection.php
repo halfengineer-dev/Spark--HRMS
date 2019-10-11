@@ -461,7 +461,7 @@ class Projection extends \app\components\TActiveRecord
     {
         $model = self::find()->orderBy(['id' => SORT_DESC ])->one();
         if( $model != null ){
-            $this->date = $model->date;
+            $this->date = date('Y-m');
             $this->income  = $model->income;
             $this->expense = $model->expense;
             $this->currency_id = $model->currency_id;
@@ -474,24 +474,15 @@ class Projection extends \app\components\TActiveRecord
         
         $month = date('Y-m', strtotime($this->date));
      
-        $date = new Projection();
+
         $date = Projection::find()->where([
             'like',
             'date',
             $month,
         ]);
-        
-        if( !$this->isNewRecord ){
-            $date = Projection::find()->where([
-            '!=',
-            'id',
-            $this->id
-        ]);
-        }
+ 
         if( $date->one() != null ){
             $this->addError('date','Project Projection is already added for this month and year.');
-        }else{
-            return true;
         }
     }
     public static function getProjectionAmount($date, $attribute){
@@ -501,53 +492,18 @@ class Projection extends \app\components\TActiveRecord
             'date',
             $date,
         ])->one();
+        
         if( $model != null ){
             if( $attribute == "project" ){
-                $amount = $model->getExchangedAmount("project");
+                $amount =  $model->currency->getExchanged($model->expense);
+                $amount = $amount * 2;
             }
-            elseif( $attribute == "income" ){
-                $amount = $model->getExchangedAmount("income");
-            }
-            elseif( $attribute == "expense" ){
-                $amount = $model->getExchangedAmount("expense");
+            else{
+                $amount = $model->currency->getExchanged($model->$attribute);
             }
         }
         
         return $amount;
     }
-    public function getExchangedAmount($attribute = null, $auto = true)
-    {
-        $currency = 'USD';
-        $amount = 0;
-        if ($attribute == null) {
-            if ($this->hasAttribute('amount'))
-                $attribute = 'amount';
-                if ($this->hasAttribute('ammount'))
-                    $attribute = 'ammount';
-        }
-        
-        $currency_model = null;
-        if ($this->hasAttribute('currency_type') && isset($this->currency_type))
-            $currency_model = Currency::getByType($this->currency_type);
-            
-            if ($this->hasAttribute('currency') && isset($this->currency))
-                $currency_model = Currency::getByType($this->currency);
-                
-                if ($this->hasAttribute('currency_id') && isset($this->currency_id))
-                    $currency_model = Currency::getByType($this->currency_id);
-                    
-                    if ($currency_model == null) {
-                        $currency_model = Currency::getByName($currency);
-                    }
-                    $currency = $currency_model->name;
-                    
-                    $amount = isset($this->$attribute) ? $this->$attribute : 0;
-                    
-                    if ($auto && $currency !== 'USD') {
-                        $amount = $amount / $currency_model->ex_rate;
-                        $currency = 'USD';
-                    }
-                    
-                    return round($amount);
-    }
+
 }

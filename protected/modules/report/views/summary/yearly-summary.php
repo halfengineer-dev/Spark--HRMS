@@ -42,7 +42,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 			 <?php
     echo DatePicker::widget([
         'name' => 'date',
-        'value' => $date,
+        'value' => date('Y-m-d'),
         'dateFormat' => 'yyyy',
         'options' => [
             'autoclose' => true,
@@ -68,7 +68,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 				<div class="row">
 					<div class="col-md-12">
 						<strong>
-							<p>Data from  : <?php echo $year.'-01-01 to : '.$year.'-'.date('12-31'); ?></p>
+							<p>Data from  : <?php echo $year.'-01-01 to : '.$year.'-12-31'; ?></p>
 						</strong>
 					</div>
 				</div>

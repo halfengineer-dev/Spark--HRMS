@@ -3,13 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-use app\components\TDashBox;
+use app\base\TBaseDashBox;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\Income;
 use app\modules\finance\models\Projection;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
-use app\base\TBaseDashBox;
 
 /* @var $this yii\web\View */
 $this->params['breadcrumbs'][] = [

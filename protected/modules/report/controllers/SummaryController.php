@@ -63,14 +63,10 @@ class SummaryController extends TController
         ];
     }
 
-    public function actionIndex()
+    public function actionIndex($date = null)
     {
-        $date = date('Y-m-d');
-
-        $request = Yii::$app->request->get('date');
-
-        if (isset($request)) {
-            $date = $request;
+        if (! isset($date)) {
+            $date = date('Y-m-d');
         }
 
         $models = [
@@ -141,22 +137,19 @@ class SummaryController extends TController
         ]);
     }
 
-    public function actionWeekly($date= null)
+    public function actionWeekly($date = null)
     {
-        $date = date('Y-m-d');
-        $request = Yii::$app->request->get('date');
-
-        if (isset($request) && $request != null) {
-            $date = $request;
-            $year = date('Y', strtotime($request));
-            $week_no = date('W', strtotime($request));
-
-            $week_start = date('Y-m-d', strtotime($year . 'W' . $week_no));
-        } else {
-            $week_start = date('Y-m-d', strtotime('monday this week'));
+        if (! isset($date)) {
+            $date = date('Y-m-d');
         }
 
-        $week_end = date('Y-m-d', strtotime('+6 days' . $week_start));
+        $week_no = (int) date('W', strtotime($date));
+
+        $year = date('Y', strtotime($date));
+
+        $week_start = date('Y-m-d', strtotime($year . 'W' . $week_no));
+        $week_no ++;
+        $week_end = date('Y-m-d', strtotime($year . 'W' . $week_no));
 
         $models = [
             'Project' => 'Project',
@@ -229,14 +222,9 @@ class SummaryController extends TController
         ]);
     }
 
-    public function actionMonthly()
+    public function actionMonthly($month = null)
     {
-        $request = Yii::$app->request->get('date');
-
-        if (isset($request) && $request != null) {
-            $date = new \DateTime($request);
-            $month = $date->format('Y-m');
-        } else {
+        if (! isset($month)) {
             $month = date('Y-m');
         }
 
@@ -308,16 +296,10 @@ class SummaryController extends TController
         ]);
     }
 
-    public function actionYearly()
+    public function actionYearly($year = null)
     {
-        $request = Yii::$app->request->get('date');
-
-        if (isset($request) && $request != null) {
-            $date = new \DateTime($request . '-01-01');
-            $year = $date->format('Y');
-        } else {
+        if (! isset($year)) {
             $year = date('Y');
-            $date = date('Y-m-d');
         }
         $models = [
             'Project' => 'Project',
@@ -337,53 +319,52 @@ class SummaryController extends TController
 
             switch ($key) {
                 case 'Project':
-                    $columns['first'] = Project::getProjectSummary($year) . '[ New ]';
-                    $columns['second'] = Project::getProjectSummary($year, Project::STATE_FAILED) . '[ Failed ]';
-                    $columns['third'] = Project::getProjectSummary($year, Project::STATE_CLOSED) . '[ Completed ]';
+                    $columns['first'] = Project::getProjectSummary($year) . ' [ New ]';
+                    $columns['second'] = Project::getProjectSummary($year, Project::STATE_FAILED) . ' [ Failed ]';
+                    $columns['third'] = Project::getProjectSummary($year, Project::STATE_CLOSED) . ' [ Completed ]';
                     break;
 
                 case 'User':
-                    $columns['first'] = User::getUserReport($year) . '[ New ]';
-                    $columns['second'] = User::getRemovedUserSummary($year) . '[ Deleted ]';
-                    $columns['third'] = User::getUserReport($year, 10) . '[ Trainee ]';
+                    $columns['first'] = User::getUserReport($year) . ' [ New ]';
+                    $columns['second'] = User::getRemovedUserSummary($year) . ' [ Deleted ]';
+                    $columns['third'] = User::getUserReport($year, 10) . ' [ Trainee ]';
                     break;
                 case 'Status':
-                    $columns['first'] = UserStatus::getYearlyWorkTime($year) . '[ Total Working Hours ]';
-                    $columns['second'] = ProjectStatus::getYearlyWorkTime($year) . '[ Total Project Status Working Hours ]';
+                    $columns['first'] = UserStatus::getYearlyWorkTime($year) . ' [ Total Working Hours ]';
+                    $columns['second'] = ProjectStatus::getYearlyWorkTime($year) . ' [ Total Project Status Working Hours ]';
                     $columns['third'] = "";
                     break;
                 case 'Invoice':
-                    $columns['first'] = Invoice::getInvoiceSummary($year) . '[ New Invoices (USD) ]';
-                    $columns['second'] = Invoice::getInvoiceSummary($year, Invoice::STATE_SUBMITTED) . '[ Pending Invoices (USD) ]';
-                    $columns['third'] = Invoice::getInvoiceSummary($year, Invoice::STATE_PAID) . '[ Paid Invoices (USD) ]';
+                    $columns['first'] = Invoice::getInvoiceSummary($year) . ' [ New Invoices (USD) ]';
+                    $columns['second'] = Invoice::getInvoiceSummary($year, Invoice::STATE_SUBMITTED) . ' [ Pending Invoices (USD) ]';
+                    $columns['third'] = Invoice::getInvoiceSummary($year, Invoice::STATE_PAID) . ' [ Paid Invoices (USD) ]';
                     break;
                 case 'Expense':
-                    $columns['first'] = Expense::getExpensesSummary($year) . '[ New Expenses (USD) ]';
-                    $columns['second'] = Expense::getExpensesSummary($year, Expense::STATE_UNPAID) . '[ Pending Expenses (USD) ]';
-                    $columns['third'] = Expense::getExpensesSummary($year, Expense::STATE_PAID) . '[ Paid Expenses (USD) ]';
+                    $columns['first'] = Expense::getExpensesSummary($year) . ' [ New Expenses (USD) ]';
+                    $columns['second'] = Expense::getExpensesSummary($year, Expense::STATE_UNPAID) . ' [ Pending Expenses (USD) ]';
+                    $columns['third'] = Expense::getExpensesSummary($year, Expense::STATE_PAID) . ' [ Paid Expenses (USD) ]';
                     break;
                 case 'Task':
-                    $columns['first'] = Task::getTaskSummary($year) . '[ New ]';
-                    $columns['second'] = Task::getTaskSummary($year, Task::STATE_INPROGRESS) . '[ InProgress ]';
-                    $columns['third'] = Task::getTaskSummary($year, Task::STATE_UNDERREVIEW) . '[ UnderReview ]';
+                    $columns['first'] = Task::getTaskSummary($year) . ' [ New ]';
+                    $columns['second'] = Task::getTaskSummary($year, Task::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Task::getTaskSummary($year, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
                     break;
                 case 'Inventory & Assets':
-                    $columns['first'] = Item::getInventorySummary($year) . '[ New Inventory ]';
-                    $columns['second'] = Device::getReportAsset($year) . '[ New Assets ]';
-                    $columns['third'] = Device::getReportAsset($year, Device::STATE_DISCARD) . '[ Discarded Assets ]';
+                    $columns['first'] = Item::getInventorySummary($year) . ' [ New Inventory ]';
+                    $columns['second'] = Device::getReportAsset($year) . ' [ New Assets ]';
+                    $columns['third'] = Device::getReportAsset($year, Device::STATE_DISCARD) . ' [ Discarded Assets ]';
                     break;
                 case 'TestRequest':
-                    $columns['first'] = Request::getTestRequestSummary($year) . '[ New ]';
-                    $columns['second'] = Request::getTestRequestSummary($year, Request::STATE_INPROGRESS) . '[ InProgress ]';
-                    $columns['third'] = Request::getTestRequestSummary($year, Request::STATE_COMPLETED) . '[ Completed ]';
+                    $columns['first'] = Request::getTestRequestSummary($year) . ' [ New ]';
+                    $columns['second'] = Request::getTestRequestSummary($year, Request::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Request::getTestRequestSummary($year, Request::STATE_COMPLETED) . ' [ Completed ]';
                     break;
             }
             $dataArray[] = $columns;
         }
         return $this->render('yearly-summary', [
             'items' => $dataArray,
-            'year' => $year,
-            'date' => $date
+            'year' => $year
         ]);
     }
 
@@ -401,11 +382,6 @@ class SummaryController extends TController
 
     public function actionBalanceSheet($company_id = null)
     {
-        $total_array = [];
-        $total_expense = 0;
-        $total_gross = 0;
-        $total_income = 0;
-        $total_project_amount = 0;
         $asc_months = self::getLast12Months();
         $dataArray = [];
         $columns = [];
@@ -436,19 +412,10 @@ class SummaryController extends TController
             $projected_projects[$key] = $columns['projected_projects'];
             $projected_income[$key] = $columns['projected_income'];
             $projected_expenses[$key] = $columns['projected_expenses'];
-
-            $total_expense += $columns['expense'];
-            $total_gross += $columns['gross_income'];
-            $total_income += $columns['income'];
-            $total_project_amount += $columns['new_project'];
         }
         $dataProvider = new ArrayDataProvider([
             'allModels' => $dataArray
         ]);
-        $total_array['expense'] = $total_expense;
-        $total_array['gross'] = $total_gross;
-        $total_array['income'] = $total_income;
-        $total_array['project'] = $total_project_amount;
 
         return $this->render('balance-sheet', [
             'items' => $dataProvider,
@@ -459,7 +426,6 @@ class SummaryController extends TController
             'projected_projects' => $projected_projects,
             'projected_income' => $projected_income,
             'projected_expenses' => $projected_expenses,
-            'total' => $total_array,
             'company_id' => $company_id
         ]);
     }
