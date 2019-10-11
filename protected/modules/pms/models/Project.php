@@ -1728,13 +1728,12 @@ class Project extends \app\components\TActiveRecord
                 self::STATE_DEV
             ]
         ]);
-        if (! User::isAdmin() && ! User::hasRole('Manager')) {
-            $projects->andWhere([
-                'in',
-                't.id',
-                Team::myProjects()
-            ]);
-        }
+
+        $projects->andWhere([
+            'in',
+            't.id',
+            Team::myProjects()
+        ]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $projects,

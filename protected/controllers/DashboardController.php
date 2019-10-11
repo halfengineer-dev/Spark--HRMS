@@ -30,6 +30,7 @@ use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\ProjectStatus;
 use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
+use yii\helpers\ArrayHelper;
 
 class DashboardController extends TController
 {
@@ -78,7 +79,7 @@ class DashboardController extends TController
 
     public function actionIndex()
     {
-        if (!\Yii::$app->user->identity->checkPasswordDuration()){
+        if (! \Yii::$app->user->identity->checkPasswordDuration()) {
             \Yii::$app->session->setFlash('error', 'You must change your password');
             return $this->redirect(\Yii::$app->user->identity->getUrl('changepassword'));
         }
@@ -212,21 +213,11 @@ class DashboardController extends TController
                 ])
             ]
         ];
-        $type = $this->mergeArrays($item, $items);
+        $type = ArrayHelper::merge($item, $items);
 
         return $this->render('index', [
             'type' => $type
         ]);
-    }
-
-    public function mergeArrays($arr1, $arr2)
-    {
-        // merges TWO (2) arrays without adding indexing.
-        $myArr = $arr1;
-        foreach ($arr2 as $arrayItem) {
-            $myArr[] = $arrayItem;
-        }
-        return $myArr;
     }
 
     public function actionAdmin()

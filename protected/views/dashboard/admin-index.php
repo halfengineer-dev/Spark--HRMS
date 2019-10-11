@@ -79,12 +79,20 @@ echo TBaseDashBox::widget([
 		<div class="panel-body">
 			<div class="content-section clearfix">
 				<?php
+//     $this->context->startPanel();
+
+//     $this->context->addPanelUrl('Tasks [' . Task::getMy()->count() . ']', Url::toRoute([
+//         '/pms/task/index'
+//     ]));
+
+//     $this->context->endPanel();
+
     echo Tabs::widget([
         'items' => [
             [
                 'label' => 'Projects',
                 'content' => $this->render('@app/modules/pms/views/project/_grid.php', [
-                    'dataProvider' => $dataProvider,
+                    'dataProvider' => Project::getMy(),
                     'searchModel' => $searchModel
                 ])
             ],
@@ -115,7 +123,7 @@ echo TBaseDashBox::widget([
                     'dataProvider' => ReleaseSheet::getToday(),
                     'searchModel' => $searchModelProject
                 ])
-            ], 
+            ],
             [
                 'label' => 'Recent Activities',
                 'content' => $this->render('feeds.php', [
