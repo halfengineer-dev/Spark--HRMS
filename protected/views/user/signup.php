@@ -10,13 +10,13 @@ use yii\helpers\Html;
 // $this->title = 'Signup';
 ?>
 
-<div class="container">
-   <div class="row">
+<div class="container-fluid">
+   <div class="row pt-50">
     <div class="col-md-10 col-md-offset-1">
 
       <div class="login-box">
         <div class="row">
-            <div class="col-sm-5 col-xs-12 pull-left">
+            <div class="col-sm-4 col-xs-12 col-md-4 pull-right">
        
             <div class="login-wrapper">
                <h4 id="profile-name" class="profile-name-card"> Sign Up </h4>
@@ -40,7 +40,7 @@ use yii\helpers\Html;
             </div>
          
       </div>
-      <div class="col-sm-6 col-xs-12  pull-right">
+      <div class="col-sm-6 col-xs-12 col-md-6  pull-left">
          <div class="login-bg signup-bg">
             <div class="content-bottom">
                <div class="content-bottom">
