@@ -1,3 +1,6 @@
+<?php
+use app\modules\pms\models\Task;
+?>
 
 <?= $this->render ( 'header.php' );?>
 
@@ -24,7 +27,7 @@
 		    ?>
 			<tr>
      			<td><?php echo $user->full_name; ?></td>
-     			<td><?php echo $user->getMyTasksFormatted(); ?></td>
+     			<td><?php echo Task::getMyTasksFormatted($user->id);?></td>
   			</tr>
   			<?php } ?>
 		</tbody>
