@@ -15,17 +15,17 @@ use yii\widgets\Pjax;
 			<div class="activity-table">
 				<ul class="list-group">
 					<?php
-    Pjax::begin([
+   /*  Pjax::begin([
         'id' => 'feed-list-view-project',
         'enablePushState' => false,
         'enableReplaceState' => false
-    ]);
+    ]); */
     echo ListView::widget([
         'dataProvider' => Feed::getRecentFeeds($model->id, true),
         'layout' => "{summary}\n\n{items}",
         'itemView' => '//feed/_list'
     ]);
-    Pjax::end();
+    //Pjax::end();
     ?>	
 				</ul>
 			</div>

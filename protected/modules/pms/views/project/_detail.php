@@ -7,7 +7,6 @@ use app\models\User;
 	<div class=" panel-body ">
 
 		<div class=" row ">
-			<div class="clearfix"></div>
 		<?php if( $model->description != null || $model->conclusion != null){?>
 		
 			<div class="col-md-6">
@@ -95,10 +94,11 @@ use app\models\User;
                 ]
             ]
         ])?>
-  
-				</div>
+
 			</div>
 		</div>
 	</div>
 	<br>
 </div>
+
+			<div class="clearfix"></div>

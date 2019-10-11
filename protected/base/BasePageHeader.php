@@ -45,7 +45,9 @@ class BasePageHeader extends TBaseWidget
 
             $this->subtitle = Inflector::camel2words(Yii::$app->controller->action->id);
         }
-        $this->renderHtml();
+        if ($this->visible) {
+            $this->renderHtml();
+        }
     }
 
     public function renderHtml()
@@ -57,7 +59,7 @@ class BasePageHeader extends TBaseWidget
 	<h1><?php echo \yii\helpers\Html::encode($this->title);?></h1>
 	
 	<div class="row">
-	<div class="col-sm-4 mt15">
+		<div class="col-sm-4 mt15">
            <?php if ($this->model != null) echo $this->model->getStateBadge();?>
             <?php 
             if (yii::$app->hasModule('favorite')){
@@ -73,11 +75,11 @@ class BasePageHeader extends TBaseWidget
 		
 		       <?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 				
-		</div>
+			</div>
 			<?php endif;?>
 		</div>
-		</div>
 	</div>
+</div>
 <!-- panel-menu -->
 
 

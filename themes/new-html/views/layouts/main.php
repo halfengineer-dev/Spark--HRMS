@@ -166,7 +166,10 @@
                   <?= Announcements::widget() ?>			
                   <?= FlashMessage::widget(['type'=>'toster','position'=>'bottom-right'])?> 
                </div>
+               <!--content section start-->
                <?=$content;?>
+               <!--content section end-->
+               <div class="clearfix"></div>
             </section>
             <!--footer section start-->
             <footer>
@@ -198,69 +201,7 @@
          		setHeight();
          	});
          
-         
-             function onShowNotification () {
-                 console.log('notification is shown!');
-             }
-         
-             function onCloseNotification () {
-                 console.log('notification is closed!');
-             }
-         
-             function onClickNotification () {
-                 console.log('notification was clicked!');
-             }
-         
-             function onErrorNotification () {
-                 console.error('Error showing notification. You may need to request permission.');
-             }
-         
-             function onPermissionGranted () {
-                 console.log('Permission has been granted by the user');
-                 //doNotification("OK");
-             }
-         
-             function onPermissionDenied () {
-                 console.warn('Permission has been denied by the user');
-             }
-         
-             function doNotification (bodyText) {
-                var myNotification = new Notify('jiTalent Notice' , {
-                     body: bodyText,
-                     tag: 'My unique id',
-                     notifyShow: onShowNotification,
-                     notifyClose: onCloseNotification,
-                     notifyClick: onClickNotification,
-                     notifyError: onErrorNotification,
-                     timeout: 5
-                 });
-         
-                 myNotification.show(); 
-                 console.log('notification was :' +bodyText);
-             }
-         
-             if (!Notify.needsPermission) {
-             } else if (Notify.isSupported()) {
-                 Notify.requestPermission(onPermissionGranted, onPermissionDenied);
-             }
-             
-            
-             function update() {
-         
-                 $.getJSON('<?php echo Url::to(['/api/user/notifications']);?>', { get_param: 'value' }, function(data) {
-         
-                 	if ( data.notification ) 
-                 	{
-                 		doNotification( (data.interviews - old.interviews) + 'new Interviews');
-                 	
-                 	}
-                 });
-             }
-         
-         
-         
-             update();
-             setInterval(update, 10000);
+
          	$(document).delegate('#stop-btn','click',function(){
          		var id = $('#model-id').val();
          		 $.ajax({
