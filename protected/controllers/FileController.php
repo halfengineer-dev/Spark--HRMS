@@ -92,11 +92,13 @@ class FileController extends TController
                             'files',
                             'connector',
                             'input',
-                            'ckeditor'
+                            'ckeditor',
+                            'files',
+                            'view'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'roles' => [
+                            '@'
                             ]
                         ],
                         [
@@ -106,19 +108,8 @@ class FileController extends TController
                                 'delete'
                             ],
                             'allow' => true,
-                            'matchCallback' => function () {
-                                return User::isAdmin();
-                            }
-                        ],
-                        [
-                            'actions' => [
-                                'files',
-                                'view'
-                            ],
-                            'allow' => true,
-                            'roles' => [
-                                '?',
-                                '*'
+                            'groups' => [
+                                'Directors'
                             ]
                         ]
                     ]

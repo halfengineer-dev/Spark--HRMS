@@ -44,8 +44,8 @@ class FeedController extends TController
                             'more'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'roles' => [
+                            '@'
                         ]
                     ],
                     [

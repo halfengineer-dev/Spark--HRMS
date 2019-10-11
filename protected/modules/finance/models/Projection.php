@@ -3,7 +3,13 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\finance\models;
 
+use app\models\Feed;
+use app\models\User;
+use app\modules\company\models\Company;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_finance_projection".
  *
@@ -20,14 +26,6 @@
  * @property User $createdBy
  * @property Currency $currency
  */
-namespace app\modules\finance\models;
-
-use app\models\Feed;
-use app\models\User;
-use app\modules\company\models\Company;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Projection extends \app\components\TActiveRecord
 {
 

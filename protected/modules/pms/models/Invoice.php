@@ -16,7 +16,6 @@ use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_invoice".
@@ -58,27 +57,27 @@ class Invoice extends \app\components\TActiveRecord
 
     public static function getMilestoneOptions()
     {
-        return ArrayHelper::Map(Milestone::find()->all(), 'id', 'title');
+        return self::listData(Milestone::find()->all());
     }
 
     public static function getClientOptions()
     {
-        return ArrayHelper::Map(Client::findActive()->all(), 'id', 'name');
+        return self::listData(Client::findActive()->all());
     }
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+        return self::listData(Company::findActive()->all());
     }
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::find()->all(), 'id', 'title');
+        return self::listData(Project::find()->all());
     }
 
     public static function getCurrencyOptions()
     {
-        return ArrayHelper::Map(Currency::findActive()->distinct()->all(), 'id', 'symbol');
+        return self::listData(Currency::findActive()->distinct()->all());
     }
 
     public static function getStateOptions()
@@ -711,5 +710,14 @@ class Invoice extends \app\components\TActiveRecord
     {
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
         // return $this->amount . ' [' . $this->currency->name . ']';
+    }
+    
+    public function isAllowed()
+    {
+        if (User::hasRankGreaterThan(9000)) {
+            return true;
+        }
+        
+        return parent::isAllowed();
     }
 }

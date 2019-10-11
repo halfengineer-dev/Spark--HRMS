@@ -70,8 +70,7 @@ class HolidayController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

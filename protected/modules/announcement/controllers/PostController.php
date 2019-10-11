@@ -72,7 +72,7 @@ class PostController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=100'
+                            '@'
                         ]
                     ]
                 ]

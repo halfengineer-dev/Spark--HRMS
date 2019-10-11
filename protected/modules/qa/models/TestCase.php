@@ -3,6 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\qa\models;
+
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
+use app\modules\pms\models\Platform;
 
 /**
  * This is the model class for table "tbl_qa_test_case".
@@ -21,13 +27,6 @@
  * @property User $createdBy
  * @property TestCaseType $type
  */
-namespace app\modules\qa\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-use app\modules\pms\models\Platform;
-
 class TestCase extends \app\components\TActiveRecord
 {
 

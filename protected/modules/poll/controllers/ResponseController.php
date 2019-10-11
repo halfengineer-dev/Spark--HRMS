@@ -45,14 +45,13 @@ class ResponseController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
                             'index',
-                            'view',
                             'update',
                             'ajax'
                         ],
@@ -64,22 +63,12 @@ class ResponseController extends TController
                     [
                         'actions' => [
                             'add',
-                            'update'
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                            '>=100'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-
+                            'update',
                             'view'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

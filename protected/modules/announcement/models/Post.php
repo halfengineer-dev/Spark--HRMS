@@ -9,7 +9,15 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+namespace app\modules\announcement\models;
 
+use function Imagine\Gd\Layers\count;
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use app\modules\company\models\Company;
+use app\models\EmailQueue;
 /**
  * This is the model class for table "tbl_announcement_post".
  *
@@ -27,16 +35,6 @@
  * @property Category $type
  * @property PostUser[] $postUsers
  */
-namespace app\modules\announcement\models;
-
-use function Imagine\Gd\Layers\count;
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
-use app\modules\company\models\Company;
-use app\models\EmailQueue;
-
 class Post extends \app\components\TActiveRecord
 {
 
@@ -47,7 +45,7 @@ class Post extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(Category::findActive()->all(), 'id', 'title');
+        return self::listData(Category::findActive()->all());
     }
 
     const STATE_DRAFT = 0;
@@ -94,7 +92,7 @@ class Post extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-        return ArrayHelper::Map(Company::findActive()->all(), 'id', 'title');
+       return self::listData(Company::findActive()->all());
     }
 
     public function getCompany()

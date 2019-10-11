@@ -69,7 +69,7 @@ class Event extends \app\components\TActiveRecord
 
     public static function getMachineEventOptions()
     {
-        return ArrayHelper::Map(Machine::findActive()->all(), 'id', 'title');
+        return self::listData(Machine::findActive()->all());
     }
 
     public function getMachineEvent()
@@ -113,7 +113,7 @@ class Event extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return ArrayHelper::Map (User::findActive ()->all (), 'id', 'full_name' );
+       return self::listData(User::findActive()->all());
     }
 
     public function beforeValidate()

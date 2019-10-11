@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_bank-grid"])?>
-<?php Pjax::begin(['id'=>'bank-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'bank-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'bank-grid-view',
         'dataProvider' => $dataProvider,

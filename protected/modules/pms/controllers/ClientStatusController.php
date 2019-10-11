@@ -45,9 +45,9 @@ class ClientStatusController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -61,17 +61,6 @@ class ClientStatusController extends TController
                         'allow' => true,
                         'roles' => [
                             '1','2','8','9'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
                         ]
                     ]
                 ]

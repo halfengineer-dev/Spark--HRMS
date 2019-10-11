@@ -9,7 +9,11 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+namespace app\modules\finance\models;
 
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_finance_vendor".
  *
@@ -26,12 +30,6 @@
  * @property User $createdBy
  * @property VendorType $type
  */
-namespace app\modules\finance\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Vendor extends \app\components\TActiveRecord
 {
 

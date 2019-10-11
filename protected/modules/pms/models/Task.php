@@ -13,17 +13,13 @@ namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
-use app\modules\favorite\models\Item;
 use app\modules\gitlab\models\Commit;
 use app\modules\notification\models\Notification;
-use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\helpers\Inflector;
 use yii\helpers\Url;
 
 /**
@@ -94,12 +90,12 @@ class Task extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return self::listData(Project::findActive()->all());
     }
 
     public static function getTypeOptions()
     {
-        return ArrayHelper::Map(TaskType::findActive()->all(), 'id', 'title');
+        return self::listData(TaskType::findActive()->all());
     }
 
     public static function getStateWorkflow()
@@ -199,7 +195,7 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_HOLD => "Hold"
             ];
         }
-        if (User::hasRole('Employee') && !User::hasDepartment('QA')) {
+        if (User::hasRole('Employee') && ! User::hasDepartment('QA')) {
             return [
                 self::STATE_UNDERREVIEW => "In-Review"
             ];
@@ -213,7 +209,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getPlatformOptions()
     {
-        return ArrayHelper::Map(Platform::find()->all(), 'id', 'title');
+        return self::listData(Platform::find()->all());
     }
 
     public function getPlatform()
@@ -232,7 +228,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getMilestoneOptions()
     {
-        return ArrayHelper::Map($this->project->getMilestoneOptions(), 'id', 'title');
+        return self::listData($this->project->getMilestoneOptions());
     }
 
     public function getMilestone()
@@ -244,7 +240,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getDuplicateOptions()
     {
-        return ArrayHelper::Map($this->project->getTasks(), 'id', 'full_name');
+        return self::listData($this->project->getTasks());
     }
 
     public function getDuplicate()
@@ -272,11 +268,11 @@ class Task extends \app\components\TActiveRecord
 
     public static function getAssignToOptions($id)
     {
-        return ArrayHelper::Map(User::findActive()->joinwith('team')
+        return self::listData(User::findActive()->joinwith('team')
             ->where([
             'project_id' => $id
         ])
-            ->all(), 'id', 'full_name');
+            ->all());
     }
 
     public function beforeValidate()
@@ -778,10 +774,11 @@ class Task extends \app\components\TActiveRecord
             'state_id' => Timer::STATE_START
         ])->one();
         if ($timer != null) {
-            return "<span class='label label-success'>Running</span>";
-        } else {
-            return null;
+            return Html::tag('span', 'Running', [
+                'class' => 'label label-success'
+            ]);
         }
+        return false;
     }
 
     public function getSubject()
@@ -1023,7 +1020,7 @@ class Task extends \app\components\TActiveRecord
             'in',
             'state_id',
             [
-               // self::STATE_HOLD,
+                // self::STATE_HOLD,
                 self::STATE_INPROGRESS,
                 self::STATE_ASSIGNED,
                 self::STATE_NEW

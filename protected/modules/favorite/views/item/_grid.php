@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_favorite-grid"])?>
-<?php Pjax::begin(['id'=>'favorite-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'favorite-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'favorite-grid-view',
         'dataProvider' => $dataProvider,

@@ -3,6 +3,12 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\review\models;
+
+use app\models\Department;
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_review_monthly_feedback".
@@ -22,13 +28,6 @@
  * @property Department $department
  * @property User $user
  */
-namespace app\modules\review\models;
-
-use app\models\Department;
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class MonthlyFeedback extends \app\components\TActiveRecord
 {
 

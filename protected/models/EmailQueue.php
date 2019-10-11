@@ -4,7 +4,7 @@
  * Company: ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-
+namespace app\models;
 /**
  * This is the model class for table "tbl_email_queue".
  *
@@ -22,8 +22,6 @@
  * @property integer $project_id
  *
  */
-namespace app\models;
-
 class EmailQueue extends \app\components\TEmailQueue
 {
 

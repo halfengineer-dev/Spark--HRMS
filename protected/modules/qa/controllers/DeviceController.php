@@ -44,9 +44,9 @@ class DeviceController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -60,17 +60,6 @@ class DeviceController extends TController
                         'allow' => true,
                         'groups' => [
                             'QA'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
                         ]
                     ]
                 ]

@@ -69,8 +69,7 @@ class AccessCardController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                           '@'
                         ]
                     ]
                 ]

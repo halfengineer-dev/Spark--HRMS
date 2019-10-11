@@ -57,8 +57,8 @@ class MyController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                           '>=100'
+                        'roles' => [
+                           '@'
                         ]
                     ],
                     [
@@ -70,16 +70,6 @@ class MyController extends TController
                             'HR',
                             'Directors',
                             'Project Coordinator'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
                         ]
                     ]
                 ]

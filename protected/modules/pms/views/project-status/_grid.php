@@ -23,7 +23,7 @@ if (User::isAdmin()) {
     ]);
 }
 ?>
-<?php Pjax::begin(['id'=>'project-status-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'project-status-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([

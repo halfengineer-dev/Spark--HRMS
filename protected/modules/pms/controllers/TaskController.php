@@ -58,22 +58,12 @@ class TaskController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone'
+                            'clone',
+                            'fix-underreview'
                         ],
                         'allow' => true,
                         'groups' => [
                             'QA'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'add',
-                            'update',
-                            'clone'
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                            '>=100'
                         ]
                     ],
                     [
@@ -83,13 +73,16 @@ class TaskController extends TController
                             'more',
                             'conclusion',
                             'ajax',
-                            'issue'
+                            'issue',
+                            'add',
+                            'update',
+                            'clone'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'roles' => [
+                            '@'
                         ]
-                    ],
+                    ]
                     
                 ]
             ]

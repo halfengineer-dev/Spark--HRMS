@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_branch-grid"])?>
-<?php Pjax::begin(['id'=>'branch-pjax-grid']); ?>
+<?php Pjax::begin(['id'=>'branch-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'branch-grid-view',
         'dataProvider' => $dataProvider,

@@ -81,7 +81,7 @@ class Record extends \app\components\TActiveRecord
     
     public static function getUserOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+       return self::listData(User::findActive()->all());
     }
     
     public static function getTypeOptions()

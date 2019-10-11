@@ -9,6 +9,11 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+namespace app\modules\finance\models;
+
+use app\models\User;
+use Yii;
+
 
 /**
  * This is the model class for table "tbl_finance_vendor_type".
@@ -21,12 +26,6 @@
  * @property Vendor[] $vendors
  * @property User $createdBy
  */
-namespace app\modules\finance\models;
-
-use app\models\User;
-use Yii;
-
-
 class VendorType extends \app\components\TActiveRecord
 {
 

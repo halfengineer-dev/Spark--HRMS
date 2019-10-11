@@ -9,7 +9,13 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+namespace app\modules\announcement\models;
 
+use Yii;
+use app\models\Feed;
+use app\models\User;
+use app\models\Department;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_announcement_post_user".
  *
@@ -26,14 +32,6 @@
  * @property Department $department
  * @property User $user
  */
-namespace app\modules\announcement\models;
-
-use Yii;
-use app\models\Feed;
-use app\models\User;
-use app\models\Department;
-use yii\helpers\ArrayHelper;
-
 class PostUser extends \app\components\TActiveRecord
 {
 
@@ -44,17 +42,17 @@ class PostUser extends \app\components\TActiveRecord
 
     public static function getAnnouncementOptions()
     {
-        return ArrayHelper::Map(Post::findActive()->all(), 'id', 'title');
+        return self::listData(Category::findActive()->all());
     }
 
     public static function getUserOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+       return self::listData(User::findActive()->all());
     }
 
     public static function getDepartmentOptions()
     {
-        return ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
+       return self::listData(Department::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;

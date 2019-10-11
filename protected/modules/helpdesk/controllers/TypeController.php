@@ -56,13 +56,11 @@ class TypeController extends TController
                     ],
                     [
                         'actions' => [
-
                             'view'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]

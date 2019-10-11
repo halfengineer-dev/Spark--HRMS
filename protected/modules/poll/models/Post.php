@@ -3,7 +3,11 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\poll\models;
 
+use app\models\User;
+use Yii;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_poll_post".
  *
@@ -22,12 +26,6 @@
  * @property Type $type
  * @property Response[] $responses
  */
-namespace app\modules\poll\models;
-
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-
 class Post extends \app\components\TActiveRecord
 {
 

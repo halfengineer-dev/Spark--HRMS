@@ -3,7 +3,10 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\models;
 
+use Yii;
+use app\modules\rbac\models\Rule;
 /**
  * This is the model class for table "tbl_user_role".
  *
@@ -13,11 +16,6 @@
  * @property integer $state_id
  * @property string $created_on
  */
-namespace app\models;
-
-use Yii;
-use app\modules\rbac\models\Rule;
-
 class UserRole extends \app\components\TActiveRecord
 {
 

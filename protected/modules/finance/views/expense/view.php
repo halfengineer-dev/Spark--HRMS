@@ -54,7 +54,11 @@ echo \app\components\TDetailView::widget([
             'amount',
             'day:date',
             'due_date:date',
-            'check_id',
+            [
+                'attribute' => 'check_id',
+                'format' => 'raw',
+                'value' => $model->check
+            ],
             'bill_file',
             'check_file',
             'check_no',

@@ -15,7 +15,6 @@ use app\models\EmailQueue;
 use app\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_team".
@@ -39,12 +38,12 @@ class Team extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
+        return self::listData(Project::findActive()->all());
     }
 
     public static function getUserOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return self::listData(User::findActive()->all());
     }
 
     public static function getRoleOptions()

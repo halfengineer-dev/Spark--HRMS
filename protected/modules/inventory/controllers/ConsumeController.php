@@ -9,7 +9,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
- 
 namespace app\modules\inventory\controllers;
 
 use app\components\TActiveForm;
@@ -46,9 +45,9 @@ class ConsumeController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                        return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -57,23 +56,12 @@ class ConsumeController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [
                             'HR',
                             'Director'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
                         ]
                     ]
                 ]
@@ -123,7 +111,7 @@ class ConsumeController extends TController
         $model = new Consume();
         $model->loadDefaultValues();
         $model->state_id = Consume::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -133,7 +121,7 @@ class ConsumeController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'inventory_item_id' => Item::class
@@ -162,7 +150,7 @@ class ConsumeController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -180,34 +168,33 @@ class ConsumeController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Consume();
         $model->loadDefaultValues();
-        $model->state_id = Consume::STATE_ACTIVE;     
-        
-        $model->inventory_item_id  = $old->inventory_item_id;
-        
-        $model->quantity  = $old->quantity;
-        
-        $model->description  = $old->description;
-        
-        $model->type_id  = $old->type_id;
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+        $model->state_id = Consume::STATE_ACTIVE;
+
+        $model->inventory_item_id = $old->inventory_item_id;
+
+        $model->quantity = $old->quantity;
+
+        $model->description = $old->description;
+
+        $model->type_id = $old->type_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing Consume model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -218,7 +205,7 @@ class ConsumeController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -263,7 +250,7 @@ class ConsumeController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the Consume model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -275,10 +262,10 @@ class ConsumeController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Consume::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -288,7 +275,7 @@ class ConsumeController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -356,7 +343,7 @@ class ConsumeController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

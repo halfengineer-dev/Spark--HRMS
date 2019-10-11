@@ -1,15 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
-
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\poll\controllers;
 
 use app\components\TActiveForm;
@@ -46,17 +45,16 @@ class PollUserController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
                             'index',
                             'view',
                             'clone',
-                            'ajax',
-                  
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -65,13 +63,11 @@ class PollUserController extends TController
                     ],
                     [
                         'actions' => [
-
                             'view'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '?',
-                            '*'
+                            '@'
                         ]
                     ]
                 ]
@@ -253,12 +249,12 @@ class PollUserController extends TController
             'index'
         ]);
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = PollUser::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -305,14 +301,14 @@ class PollUserController extends TController
                 break;
             case 'index':
                 {
-//                     $this->menu['add'] = [
-//                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
-//                         'title' => Yii::t('app', 'Add'),
-//                         'url' => [
-//                             'add'
-//                         ]
-//                         // 'visible' => User::isAdmin ()
-//                     ];
+                    // $this->menu['add'] = [
+                    // 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                    // 'title' => Yii::t('app', 'Add'),
+                    // 'url' => [
+                    // 'add'
+                    // ]
+                    // // 'visible' => User::isAdmin ()
+                    // ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -359,18 +355,18 @@ class PollUserController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-//                         $this->menu['clone'] = array(
-//                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
-//                             'title' => Yii::t('app', 'Clone'),
-//                             'url' => $model->getUrl('clone')
-//                             // 'visible' => User::isAdmin ()
-//                         );
-//                         $this->menu['update'] = [
-//                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
-//                             'title' => Yii::t('app', 'Update'),
-//                             'url' => $model->getUrl('update')
-//                             // 'visible' => User::isAdmin ()
-//                         ];
+                        // $this->menu['clone'] = array(
+                        // 'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                        // 'title' => Yii::t('app', 'Clone'),
+                        // 'url' => $model->getUrl('clone')
+                        // // 'visible' => User::isAdmin ()
+                        // );
+                        // $this->menu['update'] = [
+                        // 'label' => '<span class="glyphicon glyphicon-pencil"></span>',
+                        // 'title' => Yii::t('app', 'Update'),
+                        // 'url' => $model->getUrl('update')
+                        // // 'visible' => User::isAdmin ()
+                        // ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),

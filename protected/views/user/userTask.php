@@ -59,6 +59,7 @@ use yii\data\ActiveDataProvider;
             'end_date:date',
             [
                 'header' => '<a>Timer Status</a>',
+                'format'=> 'raw',
                 'value' => function ($data) {
                     return ($data->getTimerStatus() != null) ? $data->getTimerStatus() : "";
                 }

@@ -3,6 +3,16 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\inventory\models;
+
+use app\models\EmailQueue;
+use app\models\Feed;
+use app\models\User;
+use app\modules\company\models\Company;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
+use app\modules\favorite\models\Item as FavoriteItem;
 
 /**
  * This is the model class for table "tbl_inventory_item".
@@ -22,17 +32,6 @@
  * @property Type $type
  * @property Order[] $orders
  */
-namespace app\modules\inventory\models;
-
-use app\models\EmailQueue;
-use app\models\Feed;
-use app\models\User;
-use app\modules\company\models\Company;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\ArrayHelper;
-use app\modules\favorite\models\Item as FavoriteItem;
-
 class Item extends \app\components\TActiveRecord
 {
 

@@ -55,9 +55,9 @@ class ItemController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Directors'
+                        ]
                     ],
                     [
                         'actions' => [

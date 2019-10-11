@@ -1789,7 +1789,14 @@ a {
 	height: 29px;
 	max-height: 29px;
 }
-
+.nav-stacked > li + li {
+    margin-top: 0px;
+   
+}
+ul.nav li
+{
+	 margin-bottom: 0 !important;
+}
 .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active,
 	.nav-tabs>li.active, .nav-tabs>li.active, .nav-tabs>li.active {
 	border: 1px solid #4caf50;

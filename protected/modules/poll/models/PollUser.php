@@ -3,7 +3,10 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  */
+namespace app\modules\poll\models;
 
+use app\models\User;
+use Yii;
 /**
  * This is the model class for table "tbl_poll_user".
  *
@@ -18,11 +21,6 @@
  * @property PollPost $poll
  * @property User $user
  */
-namespace app\modules\poll\models;
-
-use app\models\User;
-use Yii;
-
 class PollUser extends \app\components\TActiveRecord
 {
 

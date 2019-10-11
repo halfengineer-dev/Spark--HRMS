@@ -9,7 +9,12 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+namespace app\modules\favorite\models;
 
+use Yii;
+use app\models\Feed;
+use app\models\User;
+use yii\helpers\ArrayHelper;
 /**
  * This is the model class for table "tbl_favorite_quick_link".
  *
@@ -23,13 +28,6 @@
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
-namespace app\modules\favorite\models;
-
-use Yii;
-use app\models\Feed;
-use app\models\User;
-use yii\helpers\ArrayHelper;
-
 class QuickLink extends \app\components\TActiveRecord
 {
 

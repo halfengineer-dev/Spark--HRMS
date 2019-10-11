@@ -60,8 +60,8 @@ class UserStatusController extends TController
                             'rejected'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'roles' => [
+                            '@'
                         ]
                     ]
                 ]
