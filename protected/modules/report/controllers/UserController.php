@@ -21,6 +21,8 @@ use app\models\search\UserStatus as UserStatusModel;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -66,16 +68,11 @@ class UserController extends TController
     public function actionAssignment($company_id = null)
     {
         $searchModel = new UserSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $count_assigned = 0;
         $count_unassigned = 0;
         $active_arr = [];
         $notassignProvider = [];
         $assignedProvider = [];
-        $get = Yii::$app->request->get();
-        if (! empty($get)) {
-            $company_id = isset($get['company_id']) ? $get['company_id'] : null;
-        }
 
         $query = User::find()->alias('u')
             ->andWhere([
@@ -97,18 +94,12 @@ class UserController extends TController
             ]
         ]);
 
-        $countactive = $activeProvider->getCount();
+        foreach ($active_arr as $user) {
+            $countMyTasks = Task::getMy($user->id)->count();
+            $countMyTestRequests = Request::getMy($user->id)->count();
+            if ($countMyTasks == 0 && $countMyTestRequests == 0) {
 
-        if (! empty($active_arr)) {
-            foreach ($active_arr as $user) {
-                $countMyTasks = $user->countMyTasks;
-                $countMyTestRequests = $user->countMyTests;
-                if ($countMyTasks == 0 && $countMyTestRequests == 0) {
-                    $count_unassigned ++;
-                    $notassignProvider[] = $user;
-                } else {
-                    $count_assigned ++;
-                }
+                $notassignProvider[] = $user;
             }
         }
 
@@ -145,8 +136,8 @@ class UserController extends TController
         return $this->render('index', [
             'active' => $activeProvider,
             'searchModel' => $searchModel,
-            'count_unassigned' => $count_unassigned,
-            'count_assigned' => $count_assigned,
+            'count_unassigned' => count($notassignProvider),
+            'count_assigned' => count($assignedProvider),
             'unAssignedDataProvider' => $unAssignedDataProvider,
             'assignedDataProvider' => $assignedDataProvider,
             'company_id' => $company_id

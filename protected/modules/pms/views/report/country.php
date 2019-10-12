@@ -21,14 +21,7 @@ use yii\widgets\Pjax;
         ],
         'columns' => [
             'country',
-            // ,'count'
-            [
-                'attribute' => 'Count',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getTotalClients();
-                }
-            ]
+             'count',
         ]
     ]);
     ?>

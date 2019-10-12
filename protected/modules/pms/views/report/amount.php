@@ -25,11 +25,12 @@ use yii\widgets\Pjax;
             'email',
             'phone',
             'country',
+            'totalSpend',
             [
                 'attribute' => 'Spend amount ($)',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getTotalSpend();
+                return $data->getTotalSpend();
                 }
             ]
         ]

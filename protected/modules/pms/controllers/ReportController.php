@@ -356,21 +356,8 @@ class ReportController extends TController
     public function actionClient($company_id = null)
     {
         $searchModel = new ClientSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $dataProvider->query->joinWith('invoices as in');
-
-        // $dataProvider->query->select(['SUM(`amount`) as count']);
-        // $dataProvider->query->orderBy('count DESC');
-
-        if ($company_id != null) {
-            $dataProvider->query->andWhere([
-                'company_id' => $company_id
-            ]);
-        }
         return $this->render('client', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
             'company_id' => $company_id
         ]);
     }

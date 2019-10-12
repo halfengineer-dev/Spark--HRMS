@@ -59,7 +59,7 @@ echo Tabs::widget([
             'label' => 'Active Clients',
             'content' => $this->render('active-client', [
                 'tab' => 1,
-                'dataProvider' => Client::activeClients($company_id),
+                'dataProvider' => Client::activeClients(false,$company_id),
                 'searchModel' => $searchModel
             ])
         ],
@@ -74,7 +74,7 @@ echo Tabs::widget([
             'label' => 'Amount Spent Wise',
             'content' => $this->render('amount', [
                 'tab' => 3,
-                'dataProvider' => $dataProvider,
+                'dataProvider' => Client::amountCount($company_id),
                 'searchModel' => $searchModel
             ])
         ]

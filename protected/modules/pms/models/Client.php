@@ -13,8 +13,6 @@ namespace app\modules\pms\models;
 
 use app\models\User;
 use app\modules\company\models\Company;
-use app\modules\favorite\models\Item;
-use app\modules\pms\models\search\Client as ClientSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 
@@ -159,7 +157,8 @@ class Client extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'count'
                 ],
                 'safe'
             ],
@@ -289,7 +288,7 @@ class Client extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -300,7 +299,7 @@ class Client extends \app\components\TActiveRecord
     {
         return $this->hasMany(Invoice::className(), [
             'client_id' => 'id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -311,7 +310,7 @@ class Client extends \app\components\TActiveRecord
     {
         return $this->hasMany(Project::className(), [
             'client_id' => 'id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()
@@ -499,7 +498,7 @@ class Client extends \app\components\TActiveRecord
 
     public static function activeClients($count = false, $company_id = null)
     {
-        $query = self::find();
+        $query = self::find()->cache();
         $query->andWhere([
             'state_id' => self::STATE_ACTIVE
         ]);
@@ -526,14 +525,40 @@ class Client extends \app\components\TActiveRecord
 
     public function getTotalClients()
     {
-        $query = Client::find();
+        $query = Client::find()->cache();
         $query->andWhere([
             'country' => $this->country
         ]);
-        $count = $query->count();
-        return $count;
+        return $query->count();
     }
-
+    public static function amountCount($company_id = null)
+    {
+        
+        $query = self::find()->alias('c');
+        //$query->joinWith('invoices as in');
+        //$query->select(['*','SUM(`in`.`amount`) as count']);
+        //$query->orderBy('count DESC');
+        //$query->groupBy(['c.id']);
+        
+        if ($company_id != null) {
+            $query->andWhere([
+                'company_id' => $company_id
+            ]);
+        }
+        //$query->orderBy('count DESC');
+        
+        //echo $query->createCommand()->rawSql;exit;
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query
+            // 'sort' => [
+            // 'defaultOrder' => [
+            // 'country' => SORT_DESC
+            // ]
+            // ]
+        ]);
+        
+        return $dataProvider;
+    }
     public static function countryCount($company_id = null)
     {
         $query = self::find()->select([
@@ -549,15 +574,6 @@ class Client extends \app\components\TActiveRecord
         }
         $query->orderBy('count DESC');
 
-        /*
-         * $query->andWhere([
-         * 'not',
-         * [
-         * 'country' => null
-         * ]
-         * ]);
-         */
-
         $dataProvider = new ActiveDataProvider([
             'query' => $query
             // 'sort' => [
@@ -572,50 +588,12 @@ class Client extends \app\components\TActiveRecord
 
     public function getTotalSpend()
     {
-        $total = 0;
-
-        $query = Invoice::find()->alias('i');
-        $query->select([
-            'SUM(i.amount) as sum'
-        ]);
-        $query->groupBy([
-            'currency_type_id'
-        ]);
-        // $query->joinWith('project as p');
+        $query = $this->getInvoices();
 
         $query->where([
-            'i.state_id' => Invoice::STATE_PAID
+            'state_id' => Invoice::STATE_PAID
         ]);
-        $query->andWhere([
-            'client_id' => $this->id
-        ]);
-
-        foreach ($query->each() as $model) {
-            // TODO: currency check missing
-            $total = $total + $model->getExchangedAmount('sum');
-        }
-
-        return $total; // $query->sum('amount');
+        return Invoice::getTotalAmount($query);
     }
 
-    public static function favoriteClient()
-    {
-        $model = new Client();
-        $searchModel = new ClientSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $subQuery = Item::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Item::STATE_ACTIVE,
-            'model_type' => get_class($model)
-        ]);
-
-        $dataProvider->query->andWhere([
-            'in',
-            'id',
-            $subQuery
-        ]);
-
-        return $dataProvider;
-    }
 }
