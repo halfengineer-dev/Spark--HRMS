@@ -68,7 +68,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="panel">
 		<div class="panel-body">
 			<div class="row">
-				<div class="col-md-6">
+				<div class="col-md-12">
 					<div class="panel">
 						<div class="panel-heading">
 							<h4 class="my-0">Work Done</h4>
@@ -78,21 +78,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                         <?php
                         echo $model->work_done;
                         ?>
-                </p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-6">
-					<div class="panel">
-						<div class="panel-heading">
-							<h4 class="my-0">Work Pending</h4>
-						</div>
-						<div class="panel-body bg-grey-clr">
-							<p>
-                    <?php
-
-                    echo $model->work_pending;
-                    ?>
                 </p>
 						</div>
 					</div>
