@@ -63,7 +63,7 @@ echo TGridView::widget([
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
 				],*/
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

@@ -58,7 +58,7 @@ use yii\widgets\Pjax;
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
             /* 'expired_date:datetime',*/
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
 				'attribute' => 'assign_to_id',
 				'format'=>'raw',

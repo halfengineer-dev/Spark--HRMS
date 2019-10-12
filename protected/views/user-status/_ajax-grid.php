@@ -54,7 +54,7 @@ echo TGridView::widget([
                     return $data->getType();
                 }
             ], */
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
                 'header' => "User",
                 'attribute' => 'created_by_id',

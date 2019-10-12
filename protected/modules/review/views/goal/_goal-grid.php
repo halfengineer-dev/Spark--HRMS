@@ -73,7 +73,7 @@ use yii\widgets\Pjax;
             /* 'login_error_count',*/
             /* 'activation_key',*/
             /* 'timezone',*/
-           /*  'created_on:datetime', */
+            'created_on:datetime',
             /* 'updated_on:datetime',*/
             /* [
 			'attribute' => 'created_by_id', 

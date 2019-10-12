@@ -40,7 +40,7 @@ if (! empty($menu))
             /* [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],*/
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             /* [
 				'attribute' => 'company_id',
 				'format'=>'raw',

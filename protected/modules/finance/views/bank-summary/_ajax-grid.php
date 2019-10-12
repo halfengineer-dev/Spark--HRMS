@@ -47,7 +47,7 @@ if (! empty($menu))
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('bank_account_id');  },
 				],*/
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

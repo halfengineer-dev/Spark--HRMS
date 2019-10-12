@@ -65,7 +65,7 @@ use app\models\User;
                         return $data->getStateBadge();
                         }
                         ],
-                        /* 'created_on:datetime',*/
+                         'created_on:datetime',
                         [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>'

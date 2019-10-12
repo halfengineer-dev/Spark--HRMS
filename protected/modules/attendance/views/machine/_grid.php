@@ -65,7 +65,7 @@ if (User::isAdmin()) {
             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 			'value' => function ($data) { return $data->getStateBadge();  },],*/
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

@@ -80,7 +80,7 @@ if (User::isAdmin()) {
                     return $data->getStateBadge();
                 }
             ],
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

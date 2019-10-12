@@ -52,7 +52,7 @@ if (User::isAdmin()) {
             ],
             /* 'description:html',*/
             /* 'planned_start_date:date',*/
-            /* 'planned_end_date:date',*/
+            'planned_end_date:date',
             /* 'actual_start_date:datetime',*/
             /* 'actual_end_date:datetime',*/
             [
@@ -63,13 +63,7 @@ if (User::isAdmin()) {
                     return $data->getStateBadge();
                 }
             ],
-            [
-                'attribute' => 'currency_type',
-                'value' => function ($data) {
-                    return $data->currency;
-                }
-            ],
-            'amount',
+            'amountCurrency',
              'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

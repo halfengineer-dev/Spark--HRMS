@@ -38,7 +38,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
 
             [
                 'class' => 'app\components\TActionColumn',

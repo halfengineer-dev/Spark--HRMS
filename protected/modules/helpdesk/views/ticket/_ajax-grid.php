@@ -65,7 +65,7 @@ echo TGridView::widget([
             /* 'end_date:datetime',*/
                 'EstimatedTime',
             'ActualTime',
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             /* [
 				'attribute' => 'assign_to_id',
 				'format'=>'raw',

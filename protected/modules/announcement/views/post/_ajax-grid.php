@@ -42,7 +42,7 @@ if (! empty($menu))
 			'value' => function ($data) { return $data->getStateBadge();  },],
             /* 'end_time:datetime',*/
             /* 'company_id',*/
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
