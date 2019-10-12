@@ -26,7 +26,7 @@ class Milestone extends MilestoneModel
                 [
                     'id',
                     'state_id',
-                    'currency_type',
+                    'currency_type_id',
                     'amount'
                 ],
                 'integer'
@@ -130,7 +130,7 @@ class Milestone extends MilestoneModel
             ->andFilterWhere([
             'like',
             'c.name',
-            $this->currency_type
+            $this->currency_type_id
         ])
             ->andFilterWhere([
             'like',

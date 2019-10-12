@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use kartik\time\TimePicker;
 use yii\helpers\Html;
+use app\base\BasePageHeader;
 
 /* @var $this yii\web\View */
 
@@ -19,16 +20,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'conclusion');
 
 <div class="wrapper">
 	<div class="panel panel-info">
-		<div class="panel-heading">
-	  <?= \app\components\PageHeader::widget(['title' => 'Conclusion']); ?>
+	<div class="panel-body">
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
+	</div>
    </div>
-		<div class="panel-body">
-
-
+		<div class="panel">
 			<header class="panel-heading">
                  <?php echo strtoupper('Add '.Yii::$app->controller->action->id); ?>
                </header>
 
+<div class="panel-body">
 <?php
 $form = TActiveForm::begin([
     'id' => 'ticket-form',
@@ -63,7 +64,6 @@ $form = TActiveForm::begin([
     </div>
 			</div>
 <?php TActiveForm::end(); ?>
-		
+		</div>
 	</div>
 	</div>
-</div>

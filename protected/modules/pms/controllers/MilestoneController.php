@@ -240,7 +240,7 @@ class MilestoneController extends TController
 
         $model->actual_end_date = $old->actual_end_date;
 
-        $model->currency_type = $old->currency_type;
+        $model->currency_type_id = $old->currency_type_id;
 
         $model->amount = $old->amount;
 

@@ -67,7 +67,7 @@ if (! empty($menu))
                             }
                         ],
                         /* [
-                            'attribute' => 'currency_type',
+                            'attribute' => 'currency_type_id',
                             'value' => function ($data) {
                                 return $data->currency;
                             }

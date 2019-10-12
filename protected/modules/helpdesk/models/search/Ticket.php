@@ -28,7 +28,7 @@ class Ticket extends TicketModel
                     'state_id',
                     'priority_id',
                     'estimated_time',
-                    'actual_time',
+                    'created_on',
                     'created_by_id'
                 ],
                 'integer'
@@ -48,7 +48,8 @@ class Ticket extends TicketModel
                     'conclusion',
                     'start_date',
                     'end_date',
-                    'created_on'
+                    'created_on',
+                    'actual_time'
                 ],
                 'safe'
             ]
@@ -123,7 +124,7 @@ class Ticket extends TicketModel
             'r.state_id' => $this->state_id,
             'r.priority_id' => $this->priority_id,
             'r.estimated_time' => $this->estimated_time,
-            'r.actual_time' => $this->actual_time,
+            'r.created_on' => $this->created_on,
             'r.created_by_id' => $this->created_by_id
         ]);
 
@@ -176,6 +177,11 @@ class Ticket extends TicketModel
             'like',
             'r.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.actual_time',
+                $this->actual_time
         ]);
 
         return $dataProvider;

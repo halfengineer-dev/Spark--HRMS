@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             /*'description:html',*/
             'amount',
             [
-                'attribute' => 'currency_type',
+                'attribute' => 'currency_type_id',
                 'value' => $model->currency
             ],
             [

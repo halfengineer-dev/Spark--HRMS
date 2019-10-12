@@ -264,8 +264,6 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->start_date = date('Y-m-d H:i:s', strtotime($model->start_date));
-            $model->end_date = date('Y-m-d H:i:s', strtotime($model->end_date));
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
             if ($model->save()) {
                 return $this->redirect($model->getUrl());

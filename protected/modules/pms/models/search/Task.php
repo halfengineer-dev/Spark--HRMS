@@ -123,7 +123,7 @@ class Task extends TaskModel
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
-                    'id' => SORT_DESC
+                    'state_id' => SORT_ASC
                 ]
             ]
         ]);

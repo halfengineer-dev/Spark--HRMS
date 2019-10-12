@@ -52,12 +52,12 @@ class Invoice extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Invoice-' . $this->id;
+        return (string) 'Invoice-' . $this->id . ':' . $this->project;
     }
-
-    public static function getMilestoneOptions()
+ 
+    public function getMilestoneOptions()
     {
-        return self::listData(Milestone::find()->all());
+        return self::listData($this->project->milestones);
     }
 
     public static function getClientOptions()
@@ -170,7 +170,8 @@ class Invoice extends \app\components\TActiveRecord
                     'project_id',
                     'amount',
                     'invoiced_on',
-                    'created_by_id'
+                    'created_by_id',
+                    'currency_type_id'
                 ],
                 'required'
             ],

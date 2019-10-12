@@ -48,7 +48,7 @@ class TicketController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -214,10 +214,9 @@ class TicketController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->actual_time = isset($post['Ticket']['actual_time']) ? $post['Ticket']['actual_time'] : '0';
             $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
             if ($model->save()) {
-                return $this->redirect($model->getUrl());
+                return $this->goBack($model->getUrl());
             }
         }
         $this->updateMenuItems();
@@ -265,11 +264,10 @@ class TicketController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->start_date = date('Y-m-d H:i:s', strtotime($model->start_date));
-            $model->end_date = date('Y-m-d H:i:s', strtotime($model->end_date));
             $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
-            $model->save();
-            return $this->redirect($model->getUrl());
+            if ($model->save()) {
+                return $this->goBack($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -395,13 +393,10 @@ class TicketController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-$model->state_id = Ticket::STATE_UNDERREVIEW;
+            $model->state_id = Ticket::STATE_UNDERREVIEW;
             $model->actual_time = strtotime($post['Ticket']['actual_time']) - strtotime("TODAY");
             if ($model->save()) {
-                return $this->redirect([
-                    'view',
-                    'id' => $id
-                ]);
+                return $this->goBack($model->getUrl());
             }
         }
 

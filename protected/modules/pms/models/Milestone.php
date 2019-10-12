@@ -27,7 +27,7 @@ use Yii;
  * @property string $actual_start_date
  * @property string $actual_end_date
  * @property integer $state_id
- * @property integer $currency_type
+ * @property integer $currency_type_id
  * @property integer $amount
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
@@ -36,27 +36,27 @@ use Yii;
  */
 class Milestone extends \app\components\TActiveRecord
 {
-
+    
     const STATE_NSY = 0;
-
+    
     const STATE_COMPLETED = 1;
-
+    
     const STATE_INCOMPLETE = 2;
-
+    
     const STATE_ONGOING = 3;
-
+    
     public $sum;
-
+    
     public function __toString()
     {
         return (string) $this->title;
     }
-
+    
     public static function getProjectOptions()
     {
         return self::listData(Project::findActive()->all());
     }
-
+    
     public static function getStateOptions()
     {
         return [
@@ -66,13 +66,13 @@ class Milestone extends \app\components\TActiveRecord
             self::STATE_INCOMPLETE => "Failed"
         ];
     }
-
+    
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-
+    
     public function getStateBadge()
     {
         $list = [
@@ -85,7 +85,7 @@ class Milestone extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    
     public static function getActionOptions()
     {
         return [
@@ -95,7 +95,7 @@ class Milestone extends \app\components\TActiveRecord
             self::STATE_INCOMPLETE => "Fail"
         ];
     }
-
+    
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -120,7 +120,7 @@ class Milestone extends \app\components\TActiveRecord
         } else {}
         return parent::beforeValidate();
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -129,7 +129,7 @@ class Milestone extends \app\components\TActiveRecord
     {
         return '{{%pms_milestone}}';
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -150,7 +150,7 @@ class Milestone extends \app\components\TActiveRecord
                 [
                     'project_id',
                     'state_id',
-                    'currency_type',
+                    'currency_type_id',
                     'amount',
                     'created_by_id'
                 ],
@@ -201,13 +201,13 @@ class Milestone extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'currency_type'
+                    'currency_type_id'
                 ],
                 'exist',
                 'skipOnError' => true,
                 'targetClass' => Currency::className(),
                 'targetAttribute' => [
-                    'currency_type' => 'id'
+                    'currency_type_id' => 'id'
                 ]
             ],
             [
@@ -236,7 +236,7 @@ class Milestone extends \app\components\TActiveRecord
             ]
         ];
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -253,13 +253,13 @@ class Milestone extends \app\components\TActiveRecord
             'actual_start_date' => Yii::t('app', 'Actual Start Date'),
             'actual_end_date' => Yii::t('app', 'Actual End Date'),
             'state_id' => Yii::t('app', 'State'),
-            'currency_type' => Yii::t('app', 'Currency Type'),
+            'currency_type_id' => Yii::t('app', 'Currency Type'),
             'amount' => Yii::t('app', 'Amount'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -270,12 +270,12 @@ class Milestone extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ])->cache();
     }
-
+    
     public static function getCurrencyOptions()
     {
         return self::listData(Currency::findActive()->cache()->all());
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -283,10 +283,10 @@ class Milestone extends \app\components\TActiveRecord
     public function getCurrency()
     {
         return $this->hasOne(Currency::className(), [
-            'id' => 'currency_type'
+            'id' => 'currency_type_id'
         ])->cache();
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -297,11 +297,11 @@ class Milestone extends \app\components\TActiveRecord
             'id' => 'project_id'
         ])->cache();
     }
-
+    
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -309,7 +309,7 @@ class Milestone extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -318,7 +318,7 @@ class Milestone extends \app\components\TActiveRecord
             'User',
             'id'
         ];
-        $relations['currency_type'] = [
+        $relations['currency_type_id'] = [
             'currency',
             'Currency',
             'id'
@@ -330,7 +330,7 @@ class Milestone extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -341,14 +341,14 @@ class Milestone extends \app\components\TActiveRecord
         $json['planned_start_date'] = $this->planned_start_date;
         $json['planned_end_date'] = $this->planned_end_date;
         $json['state_id'] = $this->state_id;
-        $json['currency_type'] = $this->currency_type;
+        $json['currency_type_id'] = $this->currency_type_id;
         $json['amount'] = $this->amount;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -360,7 +360,7 @@ class Milestone extends \app\components\TActiveRecord
             }
             // currency
             $list = $this->currency;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -372,7 +372,7 @@ class Milestone extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -385,7 +385,7 @@ class Milestone extends \app\components\TActiveRecord
         }
         return $json;
     }
-
+    
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -394,38 +394,38 @@ class Milestone extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-
+    
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NSY:
                     if (! $this->isAllowed())
                         return false;
-                    break;
+                        break;
                 case self::STATE_COMPLETED:
                     $this->actual_end_date = date('Y-m-d H:i:s');
                     if (! $this->isAllowed())
                         return false;
-                    break;
+                        break;
                 case self::STATE_ONGOING:
                     $this->actual_start_date = date('Y-m-d H:i:s');
                     break;
             }
         }
-
+        
         if (empty($this->state_id) && $this->isNewRecord) {
             $this->state_id = self::STATE_NSY;
         }
-
+        
         return true;
     }
-
+    
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
@@ -451,24 +451,24 @@ class Milestone extends \app\components\TActiveRecord
         }
         return parent::afterSave($insert, $changedAttributes);
     }
-
+    
     public function getSubject()
     {
         $subject = 'Milestone: [' . $this->id . ']' . $this->title . $this->getState();
         return $subject;
     }
-
+    
     public function getContent($old_state)
     {
         $msg = 'Milestone: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         return $msg;
     }
-
+    
     public function getControllerID()
     {
         return '/pms/' . parent::getControllerID();
     }
-
+    
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -476,40 +476,40 @@ class Milestone extends \app\components\TActiveRecord
         $projects = array_keys(self::getProjectOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            
             $model->title = $faker->text(10);
             $model->project_id = $projects[rand(0, count($projects) - 1)];
             $model->description = $faker->text;
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->state_id = $states[rand(0, count($states) - 1)];
-            $model->currency_type = 1;
+            $model->currency_type_id = 1;
             $model->amount = $faker->randomDigit;
             $model->created_by_id = User::getCurrentUser();
             $model->save();
         }
     }
-
+    
     public static function addData($count = 1)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-        foreach ($data as $item) {
-            $model = new self();
-
-            $model->title = $faker->text(10);
-            $model->project_id = 1;
-            $model->description = $faker->text;
-            $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
-            $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
-            $model->state_id = self::STATE_ACTIVE;
-            $model->currency_type = $faker->text(10);
-            $model->amount = $faker->text(10);
-            $model->save();
-        }
+            foreach ($data as $item) {
+                $model = new self();
+                
+                $model->title = $faker->text(10);
+                $model->project_id = 1;
+                $model->description = $faker->text;
+                $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
+                $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+                $model->state_id = self::STATE_ACTIVE;
+                $model->currency_type_id = $faker->text(10);
+                $model->amount = $faker->text(10);
+                $model->save();
+            }
     }
-
+    
     public static function totalAmount($id)
     {
         $query = Milestone::find()->where([
@@ -524,12 +524,12 @@ class Milestone extends \app\components\TActiveRecord
         ]);
         return self::getTotalAmount($query);
     }
-
+    
     public static function getProjectedTotal($company_id = null, $manager_id = null)
     {
         $query = self::find()->alias('t')->cache();
         $query->joinWith('project as p')
-            ->where([
+        ->where([
             'in',
             't.state_id',
             [
@@ -547,20 +547,20 @@ class Milestone extends \app\components\TActiveRecord
                 'p.manager_id' => $manager_id
             ]);
         }
-
+        
         return self::getTotalAmount($query);
     }
-
+    
     public static function getTotalAmount($query)
     {
         $total = 0;
         foreach ($query->each() as $result) {
-
+            
             $total += $result->currency->getExchanged($result->amount);
         }
         return $total;
     }
-
+    
     public static function getNewMilestones($date, $company_id = null)
     {
         $query = self::find()->alias('t')->cache();
@@ -576,7 +576,7 @@ class Milestone extends \app\components\TActiveRecord
             '(`t`.`created_on`)',
             $date
         ]);
-
+        
         if ($company_id != null) {
             $query->joinWith('project as p');
             $query->andWhere([
@@ -585,7 +585,7 @@ class Milestone extends \app\components\TActiveRecord
         }
         return self::getTotalAmount($query);
     }
-
+    
     public static function getCompletedMilestoneAmount($date, $company_id = null)
     {
         $query = self::find()->alias('t')->cache();
@@ -602,22 +602,22 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-
+        
         return self::getTotalAmount($query);
     }
-
+    
     public function getAmountCurrency()
     {
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
         // return $this->amount . ' [' . $this->currency->name . ']';
     }
-
+    
     public function isAllowed()
     {
         if (Yii::$app->user->identity->hasRank('100000')) {
             return true;
         }
-
+        
         if (Yii::$app->user->identity->hasRole("Manager")) {
             return true;
         }
