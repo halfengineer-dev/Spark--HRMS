@@ -27,8 +27,7 @@ use yii\helpers\Html;
 		 <?php echo $form->field($model, 'amount')->textInput() ?>	
 </div>
 			<div class="col-sm-6">
- <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '---SELECT---' , 'disabled' => true]) ?>
-
+ <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
 </div>
 		</div>
 
@@ -70,8 +69,6 @@ echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
 	</div>
 	<div class="col-md-3">
 
-		 <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
-		 
 		 <?php echo $form->field($model, 'gst')->textInput() ?>
 		 
 		 <?php echo $form->field($model, 'transaction')->textInput(['maxlength' => 255]) ?>

@@ -53,7 +53,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
             ],
-            'currency_type',
+            'currency_type_id',
             'amount',
             'created_on:datetime',
             [

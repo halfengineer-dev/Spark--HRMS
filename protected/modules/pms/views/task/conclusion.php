@@ -1,4 +1,5 @@
 <?php
+use app\base\BasePageHeader;
 use app\components\TActiveForm;
 use kartik\time\TimePicker;
 use yii\helpers\Html;
@@ -19,7 +20,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'conclusion');
 <div class="wrapper">
 	<div class="panel panel-info">
 	<div class="panel-body">
-		<?= \app\components\PageHeader::widget(['title' => 'Conclusion']); ?>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
 	 <div class="panel">

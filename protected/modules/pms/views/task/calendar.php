@@ -92,8 +92,7 @@ foreach ($query->each() as $model) {
 <?=  \app\components\PageHeader::widget(); ?>
 
     <?php
-    // echo $this->render('_search', ['model' => $searchModel]);
-    // $url = Url::toRoute(['/interview/view']);
+
     $JSEventClick = <<<EOF
     function(calEvent, jsEvent, view) {
      window.location.href = calEvent.url;

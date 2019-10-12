@@ -4,6 +4,7 @@ use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
+use app\base\BasePageHeader;
 /**
  *
  * @var yii\web\View $this
@@ -15,7 +16,7 @@ use yii\widgets\Pjax;
 	<div class=" panel ">
 
 		<div class="platform-view panel-body">
-		<?=  \app\components\PageHeader::widget(["title" => "Manage Users"]); ?>
+				<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
 	<div id="success-message" class="alert alert-info "

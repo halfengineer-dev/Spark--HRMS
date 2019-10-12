@@ -151,6 +151,9 @@ class Ticket extends \app\components\TActiveRecord
             if (empty($this->end_date)) {
                 $this->end_date = date('Y-m-d');
             }
+            if (empty($this->actual_time)) {
+                $this->actual_time = 0;
+            }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
@@ -196,10 +199,9 @@ class Ticket extends \app\components\TActiveRecord
                     'title',
                     'helpdesk_id',
                     'estimated_time',
-                    'actual_time',
-                    // 'assign_to_id',
                     'created_by_id',
-                    'type_id'
+                    'type_id',
+                    'created_on'
                 ],
                 'required'
             ],
@@ -304,6 +306,14 @@ class Ticket extends \app\components\TActiveRecord
                     'conclusion'
                 ],
                 'trim'
+            ],
+            [
+                'end_date',
+                'compare',
+                'compareAttribute' => 'start_date',
+                'operator' => '>=',
+                'message' => "End date can not be less than Start date.",
+                'type' => 'date'
             ],
             [
                 [

@@ -708,6 +708,7 @@ class Task extends \app\components\TActiveRecord
                             'pms/task/conclusion',
                             'id' => $this->id
                         ])->send();
+                        return false;
                     }
 
                     $this->end_date = date('Y-m-d H:i:s');
