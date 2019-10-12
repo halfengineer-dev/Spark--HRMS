@@ -59,18 +59,13 @@ echo \app\components\TDetailView::widget([
         ]
     ])?>
 
-
-<?php  ?>
-
-
-
 		</div>
 	</div>
 
 <div class="panel">
     <div class="panel-body">
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
         <div class="panel">
             <div class="panel-heading">
                 <h4 class="my-0">Work Done</h4>
@@ -84,7 +79,7 @@ echo \app\components\TDetailView::widget([
             </div>
         </div>
     </div>
-    <div class="col-md-4">
+    <div class="col-md-6">
         <div class="panel">
             <div class="panel-heading">
                 <h4 class="my-0">Extra Work</h4>
@@ -95,21 +90,6 @@ echo \app\components\TDetailView::widget([
 
     					echo $model->extra_work;
     				?>
-                </p>
-            </div>
-        </div>
-    </div>
-     <div class="col-md-4">
-        <div class="panel">
-            <div class="panel-heading">
-                <h4 class="my-0">Work Pending</h4>
-            </div>
-            <div class="panel-body bg-grey-clr">
-                <p>
-                   <?php
-
-    echo $model->work_pending;
-    ?>
                 </p>
             </div>
         </div>

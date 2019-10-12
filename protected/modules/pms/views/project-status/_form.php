@@ -22,12 +22,13 @@ use yii\helpers\Html;
     echo $form->errorSummary($model);
 
     ?>
-   <div class="col-md-6">
-   
+   <div class="col-md-12">
+   	<div class="row">
+			<div class="col-md-6">
      <?php //echo  $form->field($model, 'release_info')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'release_info')->textarea(['rows' => 6]); ?>
 	 		
 	 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => true]) ?>
-	 
+		</div><div class="col-md-3">
 	 <?php
 echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -42,7 +43,8 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
         'changeYear' => false
     ]
 ])?>
-	 		
+	 	</div>
+			<div class="col-md-3">
 	   <?php
     echo $form->field($model, 'work_time')->widget(TimePicker::className(), [
         'pluginOptions' => [
@@ -53,17 +55,19 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
             'startDate' => date('Y-m-d')
         ]
     ]);
-	 ?>
-	 
+    ?>
+	 </div>
+		</div>
 	  <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
      <?php }?>
+ 
+	 <?php echo  $form->field($model, 'work_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'mini' ] ); //$form->field($model, 'work_done')->textarea(['rows' => 6]); ?>
+	 	  
+
      
 	 	</div> 
 	 	 	 	
-	 	 	 		 <div class="col-md-6"> 
-	 <?php echo  $form->field($model, 'work_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_done')->textarea(['rows' => 6]); ?>
-	 	  
-	 	  </div>
+	 	 	 		 
     
 	   <?php //echo  $form->field($model, 'work_pending')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_pending')->textarea(['rows' => 6]); */ ?>
 	   
@@ -74,7 +78,8 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 	 		
 
 	<div class="form-group">
-		<div class="col-md-3 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+		<div
+			class="col-md-3 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-status-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
