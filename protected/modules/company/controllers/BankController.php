@@ -11,17 +11,17 @@
  */
 namespace app\modules\company\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\User;
 use app\modules\company\models\Bank;
 use app\modules\company\models\Company;
 use app\modules\company\models\search\Bank as BankSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
+use Yii;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
+use yii\web\NotFoundHttpException;
 
 /**
  * BankController implements the CRUD actions for Bank model.

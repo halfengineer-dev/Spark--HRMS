@@ -1,14 +1,14 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
@@ -46,11 +46,11 @@ class InvoiceController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -65,10 +65,12 @@ class InvoiceController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','8','9'
+                            '1',
+                            '2',
+                            '8',
+                            '9'
                         ]
-                    ],
-                    
+                    ]
                 ]
             ]
         ];
@@ -79,11 +81,11 @@ class InvoiceController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new InvoiceSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -92,11 +94,11 @@ class InvoiceController extends TController
             $searchModel->project_id = $project->id;
             $params['Invoice']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -140,24 +142,23 @@ class InvoiceController extends TController
         $model = new Invoice();
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_DRAFT;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            
+
             $model->project_id = $id;
             $model->client_id = $project->client_id;
             $model->company_id = $project->company_id;
             $ctype = Milestone::find()->where([
                 'project_id' => $id
             ])->one();
-             
         }
         if ($ctype != null)
             $model->currency_type_id = $ctype->currency_type;
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'currency_type_id' => Currency::class,
@@ -169,13 +170,13 @@ class InvoiceController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-       
+
         if ($model->load($post) && $model->save()) {
-            
+
             $sub = 'New Invoice';
             $content = 'A New Invoice has been created';
             $model->project->sendMailToTeam($sub, $content);
-            
+
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -194,7 +195,7 @@ class InvoiceController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -219,34 +220,34 @@ class InvoiceController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Invoice();
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_DRAFT;
-        
+
         $model->amount = $old->amount;
-        
+
         $model->currency_type_id = $old->currency_type_id;
-        
+
         $model->gst = $old->gst;
-        
+
         $model->invoiced_on = $old->invoiced_on;
-        
+
         $model->paid_on = $old->paid_on;
-        
+
         $model->type_id = $old->type_id;
         $model->state_id = $old->state_id;
-        
+
         $model->description = $old->description;
-        
+
         $model->project_id = $old->project_id;
-        
+
         $model->milestone_id = $old->milestone_id;
-        
+
         $model->client_id = $old->client_id;
-        
+
         $model->company_id = $old->company_id;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -271,7 +272,7 @@ class InvoiceController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -287,13 +288,13 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        
+
         $mpdf = new TPdfWriter();
-        
+
         $mpdf->WriteHTML($this->renderPartial('template', [
             'model' => $model
         ]));
-        
+
         $mpdf->Output($model . '.pdf', 'D');
     }
 
@@ -330,10 +331,10 @@ class InvoiceController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Invoice::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -343,7 +344,7 @@ class InvoiceController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -357,7 +358,7 @@ class InvoiceController extends TController
                 break;
             case 'index':
                 {
-                    if ( isset($model->project_id)) {
+                    if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),
@@ -411,7 +412,7 @@ class InvoiceController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
@@ -450,11 +451,12 @@ class InvoiceController extends TController
                 }
         }
     }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Invoice::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

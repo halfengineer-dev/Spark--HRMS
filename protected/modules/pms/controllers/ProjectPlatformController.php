@@ -47,7 +47,7 @@ class ProjectPlatformController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -59,7 +59,10 @@ class ProjectPlatformController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','8','9'
+                            '1',
+                            '2',
+                            '8',
+                            '9'
                         ]
                     ],
                     [
@@ -68,7 +71,7 @@ class ProjectPlatformController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' =>[
+                        'roles' => [
                             '@'
                         ]
                     ]
@@ -391,7 +394,7 @@ class ProjectPlatformController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Platform::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

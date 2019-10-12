@@ -14,14 +14,13 @@ namespace app\modules\favorite\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\User;
-
 
 /**
  * Default controller for the `favorite` module
  */
 class DefaultController extends TController
 {
+
     public function behaviors()
     {
         return [
@@ -44,8 +43,10 @@ class DefaultController extends TController
             ]
         ];
     }
+
     /**
      * Renders the index view for the module
+     *
      * @return string
      */
     public function actionIndex()

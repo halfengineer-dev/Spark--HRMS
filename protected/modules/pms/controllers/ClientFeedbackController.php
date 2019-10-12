@@ -46,7 +46,7 @@ class ClientFeedbackController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -60,7 +60,10 @@ class ClientFeedbackController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','8','9'
+                            '1',
+                            '2',
+                            '8',
+                            '9'
                         ]
                     ]
                 ]
@@ -400,7 +403,7 @@ class ClientFeedbackController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = ClientFeedback::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

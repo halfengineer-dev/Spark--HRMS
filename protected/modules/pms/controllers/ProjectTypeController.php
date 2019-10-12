@@ -47,7 +47,7 @@ class ProjectTypeController extends TController
                             'update',
                             'clone',
                             'view',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -231,7 +231,7 @@ class ProjectTypeController extends TController
             'index'
         ]);
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';

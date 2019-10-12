@@ -14,7 +14,6 @@ namespace app\modules\finance\models;
 use app\models\User;
 use Yii;
 
-
 /**
  * This is the model class for table "tbl_finance_vendor_type".
  *
@@ -233,7 +232,9 @@ class VendorType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Vendor::deleteRelatedAll(['type_id'=>$this->id]);
+        Vendor::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return true;
     }
 

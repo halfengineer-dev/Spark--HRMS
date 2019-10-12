@@ -43,6 +43,7 @@ if (User::isAdmin()) {
 
             'id',
             'title',
+            'code',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -55,6 +56,7 @@ if (User::isAdmin()) {
             'planned_end_date:date',
             /* 'actual_start_date:datetime',*/
             /* 'actual_end_date:datetime',*/
+
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

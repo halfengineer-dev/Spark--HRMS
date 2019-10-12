@@ -2,11 +2,18 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\pms\models;
 
 use app\models\User;
 use Yii;
+
 /**
  * This is the model class for table "tbl_pms_project_report".
  *
@@ -20,8 +27,7 @@ use Yii;
  * @property string $demo_links
  * @property integer $project_id
  * @property string $created_on
- * @property integer $created_by_id
- * === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  * @property Project $project
  */
@@ -262,7 +268,7 @@ class ProjectReport extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -302,7 +308,7 @@ class ProjectReport extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -323,7 +329,7 @@ class ProjectReport extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -335,7 +341,7 @@ class ProjectReport extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -360,7 +366,7 @@ class ProjectReport extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->content = $faker->text;
             $model->learnings = $faker->text;
@@ -380,20 +386,20 @@ class ProjectReport extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->content = isset($item['content']) ? $item['content'] : $faker->text;
-            
+
             $model->learnings = isset($item['learnings']) ? $item['learnings'] : $faker->text;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->show_in_portfolio = isset($item['show_in_portfolio']) ? $item['show_in_portfolio'] : $faker->boolean;
-            
+
             $model->demo_links = isset($item['demo_links']) ? $item['demo_links'] : $faker->text;
-            
+
             $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
             $model->save();
         }

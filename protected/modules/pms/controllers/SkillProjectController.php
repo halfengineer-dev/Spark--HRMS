@@ -13,16 +13,16 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\SkillProject;
 use app\modules\pms\models\search\SkillProject as SkillProjectSearch;
+use app\modules\skill\models\Skill;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\skill\models\Skill;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * SkillProjectController implements the CRUD actions for SkillProject model.
@@ -47,7 +47,7 @@ class SkillProjectController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [

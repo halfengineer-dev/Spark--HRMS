@@ -1,21 +1,27 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\finance\controllers;
 
 use app\components\TActiveForm;
-use app\components\TController;
-use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\finance\models\CurrencyLog;
 use app\modules\finance\models\search\CurrencyLog as CurrencyLogSearch;
+use app\modules\finance\models\search\CurrencyLog as TController;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\web\NotFoundHttpException as AccessControl;
 
 /**
  * CurrencyLogController implements the CRUD actions for CurrencyLog model.

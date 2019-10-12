@@ -46,7 +46,7 @@ class ProjectReportController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -61,7 +61,7 @@ class ProjectReportController extends TController
                         'groups' => [
                             'Marketing'
                         ]
-                    ],
+                    ]
                 ]
             ]
         ];

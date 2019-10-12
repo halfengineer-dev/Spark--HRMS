@@ -52,7 +52,7 @@ class AgreementController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -419,7 +419,7 @@ class AgreementController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Agreement::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

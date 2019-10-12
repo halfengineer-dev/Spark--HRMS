@@ -1,13 +1,19 @@
 <?php
 /**
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author    : Shiv Charan Panjeta < shiv@toxsl.com >
-*/
- namespace app\modules\company\models;
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
+namespace app\modules\company\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_company_bank".
  *
@@ -22,58 +28,65 @@ use yii\helpers\ArrayHelper;
  * @property integer $state_id
  * @property string $created_on
  * @property integer $company_id
- * @property integer $created_by_id
- 
- * === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property Company $company
  * @property User $createdBy
  */
-
 class Bank extends \app\components\TActiveRecord
 {
-	public  function __toString()
-	{
-		return (string)$this->title;
-	}
-public static function getTypeOptions()
-	{
-		return ["Current","Old"];
-				}
 
-	 	public function getType()
-	{
-		$list = self::getTypeOptions();
-		return isset($list [$this->type_id])?$list [$this->type_id]:'Not Defined';
+    public function __toString()
+    {
+        return (string) $this->title;
+    }
 
-	}
-	
-	const STATE_INACTIVE   = 0;
-	const STATE_ACTIVE     = 1;
-	const STATE_DELETED    = 2;
+    public static function getTypeOptions()
+    {
+        return [
+            "Current",
+            "Old"
+        ];
+    }
 
-	public static function getStateOptions()
-	{
-		return [
-		    self::STATE_INACTIVE 	   => "New" ,
-		    self::STATE_ACTIVE         => "Active",
-		    self::STATE_DELETED        => "Deleted"
-		];
-	}
-	public function getState()
-	{
-		$list = self::getStateOptions();
-		return isset($list [$this->state_id])?$list [$this->state_id]:'Not Defined';
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
 
-	}
-	public function getStateBadge()
-	{
-		$list = [
-		    self::STATE_INACTIVE       => "success" ,
-		    self::STATE_ACTIVE         => "primary",
-		    self::STATE_DELETED        => "info"
-		];
-		return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'label label-' . $list[$this->state_id]]):'Not Defined';
-	}
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "success",
+            self::STATE_ACTIVE => "primary",
+            self::STATE_DELETED => "info"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
     public static function getActionOptions()
     {
         return [
@@ -83,177 +96,267 @@ public static function getTypeOptions()
         ];
     }
 
-		public static function getCompanyOptions()
-	{
-			return self::listData(Company::findActive()->all());
-	}
+    public static function getCompanyOptions()
+    {
+        return self::listData(Company::findActive()->all());
+    }
 
-				public function beforeValidate()
-	{
-		if($this->isNewRecord)
-		{
-				if ( empty( $this->created_on )){ $this->created_on = date( 'Y-m-d H:i:s');}
-				if ( empty( $this->created_by_id )){ $this->created_by_id = Yii::$app->user->id;}
-			}else{
-					}
-		return parent::beforeValidate();
-	}
-
-
-	/**
-	* @inheritdoc
-	*/
-	public static function tableName()
-	{
-		return '{{%company_bank}}';
-	}
-
-	/**
-	* @inheritdoc
-	*/
-	public function rules()
-	{
-		return [
-            [['title', 'debit_account_no', 'swift_code', 'ifsc_code', 'branch', 'address', 'created_on', 'company_id', 'created_by_id'], 'required'],
-            [['type_id', 'state_id', 'company_id', 'created_by_id'], 'integer'],
-            [['created_on'], 'safe'],
-            [['title', 'debit_account_no', 'swift_code', 'ifsc_code', 'branch', 'address'], 'string', 'max' => 255],
-            [['company_id'], 'exist', 'skipOnError' => true, 'targetClass' => Company::className(), 'targetAttribute' => ['company_id' => 'id']],
-            [['created_by_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by_id' => 'id']],
-            [['title', 'debit_account_no', 'swift_code', 'ifsc_code', 'branch', 'address'], 'trim'],
-            [['type_id'], 'in', 'range' => array_keys (self::getTypeOptions())],
-            [['state_id'], 'in', 'range' => array_keys(self::getStateOptions())]
-        ];
-	}
-
-	/**
-	* @inheritdoc
-	*/
-
-
-	public function attributeLabels()
-	{
-		return [
-				    'id' => Yii::t('app', 'ID'),
-				    'title' => Yii::t('app', 'Title'),
-				    'debit_account_no' => Yii::t('app', 'Debit Account No'),
-				    'swift_code' => Yii::t('app', 'Swift Code'),
-				    'ifsc_code' => Yii::t('app', 'Ifsc Code'),
-				    'branch' => Yii::t('app', 'Branch'),
-				    'address' => Yii::t('app', 'Address'),
-				    'type_id' => Yii::t('app', 'Type'),
-				    'state_id' => Yii::t('app', 'State'),
-				    'created_on' => Yii::t('app', 'Created On'),
-				    'company_id' => Yii::t('app', 'Company'),
-				    'created_by_id' => Yii::t('app', 'Created By'),
-				];
-	}
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = Yii::$app->user->id;
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%company_bank}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'title',
+                    'debit_account_no',
+                    'swift_code',
+                    'ifsc_code',
+                    'branch',
+                    'address',
+                    'created_on',
+                    'company_id',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'type_id',
+                    'state_id',
+                    'company_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'title',
+                    'debit_account_no',
+                    'swift_code',
+                    'ifsc_code',
+                    'branch',
+                    'address'
+                ],
+                'string',
+                'max' => 255
+            ],
+            [
+                [
+                    'company_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Company::className(),
+                'targetAttribute' => [
+                    'company_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'title',
+                    'debit_account_no',
+                    'swift_code',
+                    'ifsc_code',
+                    'branch',
+                    'address'
+                ],
+                'trim'
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'title' => Yii::t('app', 'Title'),
+            'debit_account_no' => Yii::t('app', 'Debit Account No'),
+            'swift_code' => Yii::t('app', 'Swift Code'),
+            'ifsc_code' => Yii::t('app', 'Ifsc Code'),
+            'branch' => Yii::t('app', 'Branch'),
+            'address' => Yii::t('app', 'Address'),
+            'type_id' => Yii::t('app', 'Type'),
+            'state_id' => Yii::t('app', 'State'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'company_id' => Yii::t('app', 'Company'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCompany()
     {
-    	return $this->hasOne(Company::className(), ['id' => 'company_id']);
+        return $this->hasOne(Company::className(), [
+            'id' => 'company_id'
+        ]);
     }
 
     /**
-    * @return \yii\db\ActiveQuery
-    */
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCreatedBy()
     {
-    	return $this->hasOne(User::className(), ['id' => 'created_by_id']);
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
     }
+
     public static function getHasManyRelations()
     {
-    	$relations = [];
+        $relations = [];
 
-    	$relations['id'] = [
+        $relations['id'] = [
             'feeds',
             'Feed',
             'model_id'
         ];
-		return $relations;
-	}
+        return $relations;
+    }
+
     public static function getHasOneRelations()
     {
-    	$relations = [];
-		$relations['company_id'] = ['company','Company','id'];
-		$relations['created_by_id'] = ['createdBy','User','id'];
-		return $relations;
-	}
+        $relations = [];
+        $relations['company_id'] = [
+            'company',
+            'Company',
+            'id'
+        ];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        return $relations;
+    }
 
-	public function beforeDelete() {
-	    if (! parent::beforeDelete()) {
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
             return false;
         }
-        //TODO : start here
-		return true;
-	}
-	
-  	public function beforeSave($insert)
+        // TODO : start here
+        return true;
+    }
+
+    public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        //TODO : start here
-        
+        // TODO : start here
+
         return true;
     }
-    public function asJson($with_relations=false)
-	{
-		$json = [];
-			$json['id'] 	= $this->id;
-			$json['title'] 	= $this->title;
-			$json['debit_account_no'] 	= $this->debit_account_no;
-			$json['swift_code'] 	= $this->swift_code;
-			$json['ifsc_code'] 	= $this->ifsc_code;
-			$json['branch'] 	= $this->branch;
-			$json['address'] 	= $this->address;
-			$json['type_id'] 	= $this->type_id;
-			$json['state_id'] 	= $this->state_id;
-			$json['created_on'] 	= $this->created_on;
-			$json['company_id'] 	= $this->company_id;
-			$json['created_by_id'] 	= $this->created_by_id;
-			if ($with_relations)
-		    {
-				// company
-				$list = $this->company;
 
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['company'] 	= $relationData;
-				}
-				else
-				{
-					$json['Company'] 	= $list;
-				}
-				// createdBy
-				$list = $this->createdBy;
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['title'] = $this->title;
+        $json['debit_account_no'] = $this->debit_account_no;
+        $json['swift_code'] = $this->swift_code;
+        $json['ifsc_code'] = $this->ifsc_code;
+        $json['branch'] = $this->branch;
+        $json['address'] = $this->address;
+        $json['type_id'] = $this->type_id;
+        $json['state_id'] = $this->state_id;
+        $json['created_on'] = $this->created_on;
+        $json['company_id'] = $this->company_id;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // company
+            $list = $this->company;
 
-				if ( is_array($list))
-				{
-					$relationData = [];
-					foreach( $list as $item)
-					{
-						$relationData [] 	= $item->asJson();
-					}
-					$json['createdBy'] 	= $relationData;
-				}
-				else
-				{
-					$json['CreatedBy'] 	= $list;
-				}
-			}
-		return $json;
-	}
-	
-		public function getUrl($action = 'view', $id = null)
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['company'] = $relationData;
+            } else {
+                $json['Company'] = $list;
+            }
+            // createdBy
+            $list = $this->createdBy;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['CreatedBy'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public function getUrl($action = 'view', $id = null)
     {
         $params = [
             '/company/' . $this->getControllerID() . '/' . $action
@@ -269,52 +372,52 @@ public static function getTypeOptions()
             $params['title'] = (string) $this;
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
-		
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
-						$model->title = $faker->text(10);
-			$model->debit_account_no = $faker->text(10);
-			$model->swift_code = $faker->text(10);
-			$model->ifsc_code = $faker->text(10);
-			$model->branch = $faker->text(10);
-			$model->address = $faker->text(10);
-			$model->type_id = 0;
-			$model->state_id = 0;
-			$model->company_id = 1;
-        	$model->save();
+
+            $model->title = $faker->text(10);
+            $model->debit_account_no = $faker->text(10);
+            $model->swift_code = $faker->text(10);
+            $model->ifsc_code = $faker->text(10);
+            $model->branch = $faker->text(10);
+            $model->address = $faker->text(10);
+            $model->type_id = 0;
+            $model->state_id = 0;
+            $model->company_id = 1;
+            $model->save();
         }
-	}
-	
-	public static function addData($data)
-	{
-	    $faker = \Faker\Factory::create();
-	    if (self::find()->count() != 0)
-	        return;
-	        foreach ($data as $item) {
-	            $model = new self();
-	            
-	            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-	            
-	            $model->debit_account_no = isset($item['debit_account_no']) ? $item['debit_account_no'] : $faker->text(10);
-	            
-	            $model->swift_code = isset($item['swift_code']) ? $item['swift_code'] : $faker->text(10);
-	            
-	            $model->ifsc_code = isset($item['ifsc_code']) ? $item['ifsc_code'] : $faker->text(10);
-	            
-	            $model->branch = isset($item['branch']) ? $item['branch'] : $faker->text(10);
-	            
-	            $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
-	            
-	            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-	            $model->state_id = self::STATE_ACTIVE;
-	            
-	            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
-	            $model->save();
-	        }
-	}
+    }
+
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
+            $model->debit_account_no = isset($item['debit_account_no']) ? $item['debit_account_no'] : $faker->text(10);
+
+            $model->swift_code = isset($item['swift_code']) ? $item['swift_code'] : $faker->text(10);
+
+            $model->ifsc_code = isset($item['ifsc_code']) ? $item['ifsc_code'] : $faker->text(10);
+
+            $model->branch = isset($item['branch']) ? $item['branch'] : $faker->text(10);
+
+            $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+            $model->save();
+        }
+    }
 }

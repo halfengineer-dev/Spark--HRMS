@@ -1,13 +1,19 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\qa\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_qa_result".
  *
@@ -74,7 +80,7 @@ class Result extends \app\components\TActiveRecord
 
     public static function getTestRequestOptions()
     {
-      return self::listData(Request::findActive()->all());
+        return self::listData(Request::findActive()->all());
     }
 
     public function getTestRequest()
@@ -85,7 +91,7 @@ class Result extends \app\components\TActiveRecord
 
     public static function getTestCaseOptions()
     {
-       return self::listData(TestCase::findActive()->all());
+        return self::listData(TestCase::findActive()->all());
     }
 
     public function beforeValidate()
@@ -243,7 +249,7 @@ class Result extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -283,7 +289,7 @@ class Result extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -304,7 +310,7 @@ class Result extends \app\components\TActiveRecord
         if ($with_relations) {
             // testCase
             $list = $this->testCase;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -316,7 +322,7 @@ class Result extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -353,7 +359,7 @@ class Result extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->state_id = 0;
             $model->comment = $faker->text;
             $model->image_file = $faker->text(10);

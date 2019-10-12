@@ -89,7 +89,7 @@ class Record extends RecordModel
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
-                    'id' => SORT_DESC
+                    'day' => SORT_DESC
                 ]
             ]
         ]);

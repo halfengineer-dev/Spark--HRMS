@@ -16,22 +16,22 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
+use app\models\search\User as UserSearch;
+use app\modules\company\models\search\Company as CompanySearch;
 use app\modules\favorite\models\Item;
 use app\modules\favorite\models\search\Item as FavoriteItemSearch;
+use app\modules\inventory\models\search\Item as ItemSearch;
+use app\modules\pms\models\search\Agreement as AgreementSearch;
+use app\modules\pms\models\search\Client as ClientSearch;
+use app\modules\pms\models\search\Invoice as InvoiceSearch;
+use app\modules\pms\models\search\Project as ProjectSearch;
+use app\modules\pms\models\search\Task as TaskSearch;
+use app\modules\review\models\search\Goal as GoalSearch;
+use app\modules\training\models\search\Session as SessionSearch;
+use app\modules\wiki\models\search\Document as DocumentSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\search\Project as ProjectSearch;
-use app\modules\pms\models\search\Task as TaskSearch;
-use app\models\search\User as UserSearch;
-use app\modules\training\models\search\Session as SessionSearch;
-use app\modules\pms\models\search\Client as ClientSearch;
-use app\modules\pms\models\search\Invoice as InvoiceSearch;
-use app\modules\review\models\search\Goal as GoalSearch;
-use app\modules\pms\models\search\Agreement as AgreementSearch;
-use app\modules\inventory\models\search\Item as ItemSearch;
-use app\modules\company\models\search\Company as CompanySearch;
-use app\modules\wiki\models\search\Document as DocumentSearch;
 
 /**
  * FavoriteController implements the CRUD actions for Item model.
@@ -102,7 +102,7 @@ class ItemController extends TController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'projectModel'=> $projectModel,
+            'projectModel' => $projectModel,
             'taskModel' => $taskModel,
             'userModel' => $userModel,
             'sesssionModel' => $sessionModel,
@@ -145,7 +145,7 @@ class ItemController extends TController
             'count' => 0
         ];
         $post = \yii::$app->request->post();
-        if(!empty($post['model'] && $post['id'] )){
+        if (! empty($post['model'] && $post['id'])) {
             $type = $post['model'];
             $modelClass = trim($type, '"');
             $id = $post['id'];
@@ -282,7 +282,7 @@ class ItemController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the Item model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -322,7 +322,7 @@ class ItemController extends TController
                 break;
             case 'index':
                 {
-                    
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

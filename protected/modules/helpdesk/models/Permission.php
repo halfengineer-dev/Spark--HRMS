@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\helpdesk\models;
 
@@ -10,7 +16,6 @@ use app\models\EmailQueue;
 use app\models\User;
 use app\modules\notification\models\Notification;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_helpdesk_permission".
@@ -44,12 +49,12 @@ class Permission extends \app\components\TActiveRecord
 
     public static function getHelpdeskOptions()
     {
-       return self::listData(Type::findActive()->all());
+        return self::listData(Type::findActive()->all());
     }
 
     public static function getTypeOptions()
     {
-       return self::listData(TicketType::findActive()->all());
+        return self::listData(TicketType::findActive()->all());
     }
 
     const STATE_NEW = 0;
@@ -132,7 +137,7 @@ class Permission extends \app\components\TActiveRecord
 
     public static function getAssignToOptions()
     {
-       return self::listData(User::findActive()->all());
+        return self::listData(User::findActive()->all());
     }
 
     public function beforeValidate()

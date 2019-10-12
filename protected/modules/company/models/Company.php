@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\company\models;
 
@@ -58,11 +64,11 @@ class Company extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
-    const ALL_COMPANY  = 0;
-    
-    const MAIN_COMPANY  = 1;
-    
+
+    const ALL_COMPANY = 0;
+
+    const MAIN_COMPANY = 1;
+
     const OZVID_COMPANY = 3;
 
     public static function getStateOptions()
@@ -205,9 +211,9 @@ class Company extends \app\components\TActiveRecord
                     'legal_name'
                 ],
                 'trim'
-            ],           
+            ],
             [
-                
+
                 'legal_name',
                 'match',
                 'pattern' => "/^(?:[\d,\/().]*[a-zA-Z][a-zA-Z\d,\/()\s&_.]*)?$/",

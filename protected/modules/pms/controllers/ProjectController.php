@@ -55,11 +55,11 @@ class ProjectController extends TController
                             'archived',
                             'delete',
                             'mass',
-                            'mark-fixed',
+                            'mark-fixed'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -67,17 +67,19 @@ class ProjectController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',                          
+                            'update',
                             'ajax',
                             'calendar',
                             'tasks',
-                            'clone',                                     
+                            'clone',
                             'message',
                             'conclusion'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','9'
+                            '1',
+                            '2',
+                            '9'
                         ]
                     ],
                     [
@@ -92,12 +94,14 @@ class ProjectController extends TController
                     ],
                     [
                         'actions' => [
-                            'close-all', 
-                            'view',
+                            'close-all',
+                            'view'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','9'
+                            '1',
+                            '2',
+                            '9'
                         ]
                     ],
                     [
@@ -112,8 +116,7 @@ class ProjectController extends TController
                         'roles' => [
                             '@'
                         ]
-                    ],
-                    
+                    ]
                 ]
             ]
         ];
@@ -708,8 +711,8 @@ class ProjectController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ],
-                        //'visible' => User::hasRole("Project Coordinator")
+                        ]
+                        // 'visible' => User::hasRole("Project Coordinator")
                     ];
                     $this->menu['calendar'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span>',
@@ -786,7 +789,7 @@ class ProjectController extends TController
                                 'clone',
                                 'id' => $model->id
                             ],
-                           'visible' => User::hasRole("Project Coordinator")
+                            'visible' => User::hasRole("Project Coordinator")
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
@@ -804,14 +807,14 @@ class ProjectController extends TController
                             'label' => '<span class="glyphicon glyphicon-cloud"></span>',
                             'title' => Yii::t('app', 'Archived'),
                             'url' => $model->getUrl('archived'),
-                             'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
 
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }

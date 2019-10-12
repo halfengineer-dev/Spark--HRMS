@@ -2,7 +2,6 @@
 use app\components\TActiveForm;
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\helpers\Url;
 ?>
 
 <div class="wrapper">
@@ -22,8 +21,7 @@ use yii\helpers\Url;
 
 <?php
 $form = TActiveForm::begin([
-    'id' => 'mark-record-form',
-    'method' => 'get'
+    'id' => 'mark-record-form'
 ]);
 ?>
 
@@ -47,17 +45,20 @@ $form = TActiveForm::begin([
         ->label(false);
 
     echo '&nbsp; &nbsp';
-    echo  Html::submitButton(Yii::t('app', 'Mark'), ['id'=> 'mark-record-form-submit','class' => 'btn btn-success']);
+    echo Html::submitButton(Yii::t('app', 'Mark'), [
+        'id' => 'mark-record-form-submit',
+        'class' => 'btn btn-success'
+    ]);
     echo '&nbsp';
 
-    echo Html::button('Sync', [
+    echo Html::submitButton('Sync', [
         'class' => 'btn-success btn btn-sm',
         'id' => 'mark-record-form-submit',
         'name' => 'sync',
-        'type' => 'submit'
+        'type' => 'submit',
     ]);
     echo '&nbsp';
-    echo Html::button('Mark Holiday', [
+    echo Html::submitButton('Mark Holiday', [
         'class' => 'btn-success btn btn-sm',
         'id' => 'mark-record-form-submit',
         'name' => 'mark_holiday ',
@@ -75,7 +76,7 @@ $form = TActiveForm::begin([
 
 echo TGridView::widget([
     'id' => 'mark-grid-view',
-    'dataProvider' =>  $model->searchAttendance ($model->company_id ),
+    'dataProvider' => $model->searchAttendance($model->company_id, Yii::$app->request->queryParams),
     'filterModel' => $searchModel,
     'layout' => '{summary}{items}{pager}',
     'tableOptions' => [
@@ -107,16 +108,16 @@ echo TGridView::widget([
         ],
         [
             'attribute' => 'in_time',
-            //'format' => 'time',
+            // 'format' => 'time',
             'value' => function ($data) {
                 return ($data->in_time != null) ? $data->in_time : "";
             }
         ],
         [
             'attribute' => 'out_time',
-           // 'format' => 'time',
+            // 'format' => 'time',
             'value' => function ($data) {
-            return ($data->out_time != null) ? $data->out_time : "";
+                return ($data->out_time != null) ? $data->out_time : "";
             }
         ],
         'is_verified:boolean',
@@ -127,7 +128,7 @@ echo TGridView::widget([
         ]
     ]
 ]);
-    ?>
+?>
 
 			</div>
 			</div>

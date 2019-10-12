@@ -1,14 +1,19 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\review\models;
 
 use app\models\Department;
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_review_monthly_feedback".
@@ -38,7 +43,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-       return self::listData(User::findActive()->all());
+        return self::listData(User::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;
@@ -100,7 +105,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
 
     public static function getDepartmentOptions()
     {
-      return self::listData(Department::findActive()->all());
+        return self::listData(Department::findActive()->all());
     }
 
     public function beforeValidate()
@@ -252,17 +257,18 @@ class MonthlyFeedback extends \app\components\TActiveRecord
             'id' => 'user_id'
         ]);
     }
+
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
         ]);
     }
-    
+
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -307,7 +313,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -329,7 +335,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
         if ($with_relations) {
             // department
             $list = $this->department;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -341,7 +347,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
             }
             // user
             $list = $this->user;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -366,7 +372,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->skill = $faker->text(10);
             $model->hardwork = $faker->text(10);
             $model->performance = $faker->text(10);
@@ -387,22 +393,22 @@ class MonthlyFeedback extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->skill = isset($item['skill']) ? $item['skill'] : $faker->text(10);
-            
+
             $model->hardwork = isset($item['hardwork']) ? $item['hardwork'] : $faker->text(10);
-            
+
             $model->performance = isset($item['performance']) ? $item['performance'] : $faker->text(10);
-            
+
             $model->overall_rating = isset($item['overall_rating']) ? $item['overall_rating'] : $faker->text(10);
-            
+
             $model->comment = isset($item['comment']) ? $item['comment'] : $faker->text;
-            
+
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            
+
             $model->department_id = isset($item['department_id']) ? $item['department_id'] : 1;
             $model->save();
         }

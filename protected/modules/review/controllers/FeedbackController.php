@@ -46,7 +46,7 @@ class FeedbackController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -93,7 +93,7 @@ class FeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new FeedbackSearch();
         $params = Yii::$app->request->queryParams;
@@ -116,7 +116,7 @@ class FeedbackController extends TController
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider,
+                'dataProvider' => $dataProvider
             ]);
         }
         return $this->render('index', [

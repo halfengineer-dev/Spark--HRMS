@@ -14,7 +14,6 @@ namespace app\modules\finance\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\User;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\search\Expense as ExpenseSearch;
 use Yii;
@@ -48,19 +47,17 @@ class ReportController extends TController
     /**
      * Lists all Expenses Summary.
      */
-    public function actionIndex($duration = "yearly",$company_id= null)
+    public function actionIndex($duration = "yearly", $company_id = null)
     {
         $model = new Expense();
         $searchModel = new ExpenseSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $types = Expense::getTypeOptions();
         $get = Yii::$app->request->get();
-        if(!empty($get)){
-            $company_id= isset($get['company_id'])?$get['company_id']:null;
-            $year = isset($get['year'])?$get['year']:null;
+        if (! empty($get)) {
+            $company_id = isset($get['company_id']) ? $get['company_id'] : null;
+            $year = isset($get['year']) ? $get['year'] : null;
         }
-        
-      
 
         if ($duration != "yearly") {
             $year = isset($year) ? $year . '-01' : date('Y-m-d');
@@ -79,7 +76,7 @@ class ReportController extends TController
         if (! empty($types)) {
             foreach ($types as $type => $value) {
                 $data['name'] = $value;
-                $data['y'] = Expense::getTotalExpense($type, $searchAttribute,$company_id);
+                $data['y'] = Expense::getTotalExpense($type, $searchAttribute, $company_id);
                 $data['selected'] = true;
                 $record[] = $data;
             }

@@ -1,13 +1,19 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\company\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_company_branch".
  *
@@ -91,7 +97,7 @@ class Branch extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-       return self::listData(Company::findActive()->all());
+        return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()
@@ -254,7 +260,7 @@ class Branch extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -294,7 +300,7 @@ class Branch extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -314,7 +320,7 @@ class Branch extends \app\components\TActiveRecord
         if ($with_relations) {
             // company
             $list = $this->company;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -326,7 +332,7 @@ class Branch extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -351,7 +357,7 @@ class Branch extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->open_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->address = $faker->text(10);
@@ -370,18 +376,18 @@ class Branch extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->open_date = isset($item['open_date']) ? $item['open_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
-            
+
             $model->country = isset($item['country']) ? $item['country'] : $faker->text(10);
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
             $model->save();
         }

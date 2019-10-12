@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\finance\models;
 
@@ -9,7 +15,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_finance_income".
  *
@@ -32,7 +38,6 @@ use yii\helpers\ArrayHelper;
 class Income extends \app\components\TActiveRecord
 {
 
-
     public function __toString()
     {
         return (string) $this->title;
@@ -40,7 +45,7 @@ class Income extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-       return self::listData(Currency::findActive()->all());
+        return self::listData(Currency::findActive()->all());
     }
 
     public static function getTypeOptions()
@@ -533,16 +538,17 @@ class Income extends \app\components\TActiveRecord
         }
         return $count;
     }
-    
+
     public $subtotal;
-    
+
     /**
      * total ammount
+     *
      * @param
      *            query
- 
+     *            
      */
-    protected static function getTotal($query )
+    protected static function getTotal($query)
     {
         $query->select('SUM(amount) as subtotal');
         $query->groupBy('currency_id');

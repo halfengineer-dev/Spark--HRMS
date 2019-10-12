@@ -13,6 +13,9 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\Department;
 use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheet;
@@ -21,9 +24,6 @@ use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\models\Department;
 
 /**
  * ReleaseSheetController implements the CRUD actions for ReleaseSheet model.
@@ -44,11 +44,11 @@ class ReleaseSheetController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [

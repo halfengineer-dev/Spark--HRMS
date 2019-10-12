@@ -23,6 +23,7 @@ use yii\helpers\Html;
 
 <div class="col-md-9">
 
+	     <?php echo $form->field($model, 'code')->textInput() ?>
 	
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
 	 	
@@ -37,6 +38,8 @@ use yii\helpers\Html;
 	 <?php }?>		
 			<?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
 	 		<?php echo $form->field($model, 'amount')->textInput() ?>
+	 		<?php echo $form->field($model, 'is_extended')->checkbox()  ?>
+	 		
 	 		 <?php
     echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
         'options' => [

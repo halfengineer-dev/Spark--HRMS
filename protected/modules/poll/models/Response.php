@@ -1,12 +1,19 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\poll\models;
 
 use app\models\User;
 use Yii;
+
 /**
  * This is the model class for table "tbl_poll_response".
  *
@@ -88,7 +95,7 @@ class Response extends \app\components\TActiveRecord
     public static function getQuestionOptions($question_id)
     {
         $question = Post::findOne($question_id);
-        
+
         $responseArray = [];
         if (! empty($question)) {
             ! empty($question->option_1) ? $responseArray[1] = $question->option_1 : "";
@@ -112,14 +119,14 @@ class Response extends \app\components\TActiveRecord
             'question_id' => $question_id,
             'answer' => $answer_id
         ])->count();
-        
+
         $totalAnswers = Response::find()->where([
             'question_id' => $question_id
         ])->count();
         if (! empty($totalAnswers)) {
-            
+
             $average = $answersCount * 100 / $totalAnswers;
-            
+
             return round($average);
         } else
             return 0;
@@ -260,7 +267,7 @@ class Response extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -300,7 +307,7 @@ class Response extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -317,7 +324,7 @@ class Response extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -329,7 +336,7 @@ class Response extends \app\components\TActiveRecord
             }
             // question
             $list = $this->question;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -366,7 +373,7 @@ class Response extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->answer = $faker->randomDigit(2);
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->type_id = 0;
@@ -383,7 +390,7 @@ class Response extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->answer = isset($item['answer']) ? $item['answer'] : $faker->randomDigit(2);
             $model->state_id = self::STATE_ACTIVE;
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;

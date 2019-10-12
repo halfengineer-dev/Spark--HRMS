@@ -9,14 +9,14 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\review\controllers;
 
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use \app\modules\review\models\search\Goal as GoalSearch;
 use app\modules\review\models\Goal;
+use app\modules\review\models\search\Goal as GoalSearch;
+
 /**
  * Default controller for the `review` module
  */
@@ -59,10 +59,10 @@ class DefaultController extends TController
         $dataProvider->query->andWhere([
             '<=',
             'g.state_id',
-            Goal::STATE_DEFINED 
+            Goal::STATE_DEFINED
         ]);
         $dataProvider->pagination->pageSize = 5;
-        return $this->render('index',[
+        return $this->render('index', [
             'dataProvider' => $dataProvider,
             'searchModel' => $searchModel
         ]);

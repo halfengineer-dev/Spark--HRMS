@@ -11,16 +11,16 @@
  */
 namespace app\modules\favorite\controllers;
 
-use Yii;
-use app\modules\favorite\models\QuickLink;
-use app\modules\favorite\models\search\QuickLink as QuickLinkSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
+use app\modules\favorite\models\QuickLink;
+use app\modules\favorite\models\search\QuickLink as QuickLinkSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * QuickLinkController implements the CRUD actions for QuickLink model.
@@ -55,7 +55,7 @@ class QuickLinkController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -186,7 +186,7 @@ class QuickLinkController extends TController
         $model->explore_option = $old->explore_option;
 
         $model->type_id = $old->type_id;
-    
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -256,7 +256,7 @@ class QuickLinkController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the QuickLink model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

@@ -13,7 +13,7 @@ namespace app\modules\helpdesk\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_helpdesk_type".
  *
@@ -40,12 +40,12 @@ class Type extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-       return self::listData(User::findActive()->all());
+        return self::listData(User::findActive()->all());
     }
 
     public static function getTypeOptions()
     {
-       return self::listData(TicketType::findActive()->all());
+        return self::listData(TicketType::findActive()->all());
     }
 
     public function getType()
@@ -150,7 +150,7 @@ class Type extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'type_id',
+                    'type_id'
                 ],
                 'safe'
             ],
@@ -330,9 +330,15 @@ class Type extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Permission::deleteRelatedAll(['helpdesk_id'=>$this->id]);
-         Ticket::deleteRelatedAll(['helpdesk_id'=>$this->id]);
-         TicketType::deleteRelatedAll(['type_id'=>$this->id]);
+        Permission::deleteRelatedAll([
+            'helpdesk_id' => $this->id
+        ]);
+        Ticket::deleteRelatedAll([
+            'helpdesk_id' => $this->id
+        ]);
+        TicketType::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return true;
     }
 
@@ -447,7 +453,7 @@ class Type extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-        $i=5;
+        $i = 5;
         foreach ($data as $item) {
             $model = new self();
             $model->id = $i;
@@ -462,7 +468,7 @@ class Type extends \app\components\TActiveRecord
             if (! $model->save()) {
                 self::log($model->getErrorsString());
             }
-            $i++;
+            $i ++;
         }
     }
 }
