@@ -2,6 +2,7 @@
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -49,7 +50,14 @@ if (! empty($menu))
                         'planned_end_date:date',
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
-                        'amountCurrency',
+                        [
+                            'attribute' => 'amount',
+                            'format' => 'raw',
+                            'visible' => User::hasRankGreaterThan(10000),
+                            'value' => function ($data) {
+                                return $data->amountCurrency;
+                            }
+                        ],
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',

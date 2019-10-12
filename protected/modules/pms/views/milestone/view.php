@@ -1,4 +1,5 @@
 <?php
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
@@ -33,7 +34,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="col-md-6">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'milestone-detail-view',
         'model' => $model,
         'options' => [
@@ -45,13 +46,19 @@ echo \app\components\TDetailView::widget([
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id')
+                'value' => $model->getRelatedDataLink('project_id',true)
             ],
             /*'description:html',*/
             'amount',
             [
                 'attribute' => 'currency_type',
                 'value' => $model->currency
+            ],
+            [
+                'attribute' => 'amount',
+                'format' => 'raw',
+                'visible' => User::hasRankGreaterThan(10000),
+                'value' => $model->amountCurrency
             ],
             'planned_start_date:date',
             'planned_end_date:date',

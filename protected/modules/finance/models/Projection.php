@@ -10,6 +10,7 @@ use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_finance_projection".
  *
@@ -83,7 +84,7 @@ class Projection extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-       return self::listData(Company::findActive()->all());
+        return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()
@@ -135,7 +136,7 @@ class Projection extends \app\components\TActiveRecord
                 [
                     'date'
                 ],
-                'validateDate'
+                'unique'
             ],
             [
                 [
@@ -246,7 +247,7 @@ class Projection extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -300,7 +301,7 @@ class Projection extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -319,7 +320,7 @@ class Projection extends \app\components\TActiveRecord
         if ($with_relations) {
             // company
             $list = $this->company;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -331,7 +332,7 @@ class Projection extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -343,7 +344,7 @@ class Projection extends \app\components\TActiveRecord
             }
             // currency
             $list = $this->currency;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -380,7 +381,7 @@ class Projection extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->income = $faker->text(10);
             $model->expense = $faker->text(10);
@@ -390,24 +391,26 @@ class Projection extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-                $model->income = isset($item['income']) ? $item['income'] :  $faker->text(10);
-                $model->expense = isset($item['expense']) ? $item['expense'] :$faker->text(10);
-                $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
-                $model->state_id = self::STATE_ACTIVE;
-                $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
-                
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->income = isset($item['income']) ? $item['income'] : $faker->text(10);
+            $model->expense = isset($item['expense']) ? $item['expense'] : $faker->text(10);
+            $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
+            $model->state_id = self::STATE_ACTIVE;
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+
+            $model->save();
+        }
     }
+
     /**
      * Get Ammount reaned in each month
      *
@@ -419,21 +422,21 @@ class Projection extends \app\components\TActiveRecord
     public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on')
     {
         $date = new \DateTime(date('Y-m'));
-        
+
         $date->modify('-1 year');
-        
+
         $count = [];
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $month = $date->format('Y-m');
-            
+
             $query->where([
                 'like',
                 'created_on',
                 $month
             ]);
-          
+
             if ($state !== null) {
                 $state = is_array($state) ? $state : [
                     $state
@@ -444,7 +447,7 @@ class Projection extends \app\components\TActiveRecord
                     $state
                 ]);
             }
-            $query->select('SUM(' . $created_by_id.  ') as subtotal');
+            $query->select('SUM(' . $created_by_id . ') as subtotal');
             $query->groupBy('currency_id');
             $total = 0;
             foreach ($query->each() as $group) {
@@ -454,56 +457,42 @@ class Projection extends \app\components\TActiveRecord
         }
         return $count;
     }
-    
+
     public $subtotal;
-    
+
     public function setPrevProjection()
     {
-        $model = self::find()->orderBy(['id' => SORT_DESC ])->one();
-        if( $model != null ){
-            $this->date = $model->date;
-            $this->income  = $model->income;
+        $model = self::find()->orderBy([
+            'id' => SORT_DESC
+        ])->one();
+        if ($model != null) {
+            $this->date = date('Y-m-d', strtotime('+1 month', strtotime($model->date)));
+            $this->income = $model->income;
             $this->expense = $model->expense;
             $this->currency_id = $model->currency_id;
             $this->company_id = $model->company_id;
         }
         return $this;
     }
-    
-    public function validateDate(){
-        
-        $month = date('Y-m', strtotime($this->date));
-     
 
-        $date = Projection::find()->where([
-            'like',
-            'date',
-            $month,
-        ]);
- 
-        if( $date->one() != null ){
-            $this->addError('date','Project Projection is already added for this month and year.');
-        }
-    }
-    public static function getProjectionAmount($date, $attribute){
+    public static function getProjectionAmount($date, $attribute)
+    {
         $amount = 0;
-        $model =  self::find()->where([
+        $model = self::find()->where([
             'like',
             'date',
-            $date,
+            $date
         ])->one();
-        
-        if( $model != null ){
-            if( $attribute == "project" ){
-                $amount =  $model->currency->getExchanged($model->expense);
+
+        if ($model != null) {
+            if ($attribute == "project") {
+                $amount = $model->currency->getExchanged($model->expense);
                 $amount = $amount * 2;
-            }
-            else{
+            } else {
                 $amount = $model->currency->getExchanged($model->$attribute);
             }
         }
-        
+
         return $amount;
     }
-
 }

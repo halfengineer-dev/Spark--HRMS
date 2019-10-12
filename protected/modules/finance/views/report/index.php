@@ -130,7 +130,7 @@ echo Highcharts::widget([
 				<div class="content-section clearfix">
 				<?php Pjax::begin(['id'=>'expense-pjax-grid']); ?>
     <?php
-    $dataProvider = isset($model) ? $model->searchAmountYear($year) : $dataProvider;
+    $dataProvider =  $dataProvider;
     echo TGridView::widget([
         'id' => 'expense-grid-view',
         'dataProvider' => $dataProvider,

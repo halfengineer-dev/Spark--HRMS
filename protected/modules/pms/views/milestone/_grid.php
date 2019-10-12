@@ -63,8 +63,15 @@ if (User::isAdmin()) {
                     return $data->getStateBadge();
                 }
             ],
-            'amountCurrency',
-             'created_on:datetime',
+            [
+                'attribute' => 'amount',
+                'format' => 'raw',
+                'visible' => User::hasRankGreaterThan(10000),
+                'value' => function ($data) {
+                    return $data->amountCurrency;
+                }
+            ],
+            'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

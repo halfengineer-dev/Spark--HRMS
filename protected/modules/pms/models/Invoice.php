@@ -654,7 +654,7 @@ class Invoice extends \app\components\TActiveRecord
             $start_date,
             $end_date
         ]);
-        if ($state != null) {
+        if ($state !== null) {
 
             $models->andWhere([
                 'state_id' => $state
@@ -675,7 +675,7 @@ class Invoice extends \app\components\TActiveRecord
         $total = 0;
 
         $models = self::find()->alias('i');
-        if ($state != null) {
+        if ($state !== null) {
             $models->where([
                 'like',
                 'i.paid_on',

@@ -74,7 +74,7 @@ class Record extends RecordModel
             ->joinWith('user as u')
             ->joinWith('createdBy as cb');
 
-        if ($state != null) {
+        if ($state !== null) {
             $query = $query->andWhere([
                 'a.state_id' => $state
             ]);
