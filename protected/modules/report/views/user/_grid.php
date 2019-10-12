@@ -1,6 +1,7 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
+use app\modules\pms\models\Task;
 use yii\widgets\Pjax;
 /**
  *
@@ -34,7 +35,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'Task Count',
                 'value' => function ($data) {
-                    return isset($data->countMyTasks) ? $data->countMyTasks : "NA";
+                    return  Task::getMy($data->id)->count();
                 }
             ],
             [
@@ -71,6 +72,7 @@ use yii\widgets\Pjax;
             ],
             [
                 'attribute' => 'User Timer',
+                'format' => 'raw',
                 'value' => function ($data) {
                     return ($data->getTimer() != null) ? $data->getTimer() : "";
                 }
