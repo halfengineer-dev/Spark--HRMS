@@ -39,7 +39,7 @@ class Department extends \app\components\TActiveRecord
     {
         return static::find()->where([
             'title' => $title
-        ])->cache(100)->one();
+        ])->cache()->one();
     }
     public static function getStateOptions()
     {
@@ -81,7 +81,7 @@ class Department extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return ArrayHelper::Map(User::findActive()->all(), 'id', 'full_name');
+        return ArrayHelper::Map(User::getUsersByRank(1000), 'id', 'full_name');
     }
 
     public function beforeValidate()

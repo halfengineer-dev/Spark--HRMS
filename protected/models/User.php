@@ -2794,7 +2794,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getUsersByRank($l = 0, $h = 100000)
     {
-        $query = User::find()->alias('u')
+        $query = User::find()->alias('u')->cache()
             ->where([
             'u.state_id' => User::STATE_ACTIVE
         ])

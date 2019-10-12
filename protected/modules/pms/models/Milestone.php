@@ -268,12 +268,12 @@ class Milestone extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     public static function getCurrencyOptions()
     {
-        return self::listData(Currency::findActive()->all());
+        return self::listData(Currency::findActive()->cache()->all());
     }
 
     /**
@@ -284,7 +284,7 @@ class Milestone extends \app\components\TActiveRecord
     {
         return $this->hasOne(Currency::className(), [
             'id' => 'currency_type'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -295,7 +295,7 @@ class Milestone extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()
@@ -514,7 +514,7 @@ class Milestone extends \app\components\TActiveRecord
     {
         $query = Milestone::find()->where([
             'project_id' => $id
-        ]);
+        ])->cache();
         $query->where([
             'not in',
             'state_id',
@@ -527,8 +527,8 @@ class Milestone extends \app\components\TActiveRecord
 
     public static function getProjectedTotal($company_id = null, $manager_id = null)
     {
-        $query = self::find()->alias('t')
-            ->joinWith('project as p')
+        $query = self::find()->alias('t')->cache();
+        $query->joinWith('project as p')
             ->where([
             'in',
             't.state_id',
@@ -563,7 +563,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public static function getNewMilestones($date, $company_id = null)
     {
-        $query = self::find()->alias('t');
+        $query = self::find()->alias('t')->cache();
         $query->where([
             'not in',
             't.state_id',
@@ -588,7 +588,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public static function getCompletedMilestoneAmount($date, $company_id = null)
     {
-        $query = self::find()->alias('t');
+        $query = self::find()->alias('t')->cache();
         $query->andWhere([
             'DATE(`t`.`actual_end_date`)' => $date
         ]);

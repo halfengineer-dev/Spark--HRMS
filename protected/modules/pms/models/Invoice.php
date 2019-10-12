@@ -292,7 +292,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -314,7 +314,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         return $this->hasOne(Client::className(), [
             'id' => 'client_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -325,7 +325,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()
@@ -496,8 +496,8 @@ class Invoice extends \app\components\TActiveRecord
 
     public static function getExpextedTotal($company_id = null, $manager_id = null)
     {
-        $total = 0;
         $query = self::find()->alias('i')
+            ->cache()
             ->joinWith("project as p")
             ->where([
             'in',
@@ -517,12 +517,7 @@ class Invoice extends \app\components\TActiveRecord
                 'p.manager_id' => $manager_id
             ]);
         }
-        foreach ($query->each() as $result) {
-
-            $total += $result->currency->getExchanged($result->amount);
-        }
-
-        return $total;
+        return self::getTotalAmount($query);
     }
 
     public static function getPaid($id = null)
@@ -556,8 +551,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public static function getDailyExpected($date, $company_id = null)
     {
-        $total = 0;
-        $query = self::find()->alias('i');
+        $query = self::find()->alias('i')->cache();
         $query->andWhere([
             'DATE(`i`.`invoiced_on`)' => $date
         ]);
@@ -571,17 +565,11 @@ class Invoice extends \app\components\TActiveRecord
             ]);
         }
 
-        if ($query != null) {
-            foreach ($query->each() as $model) {
-                $total += $model->currency->getExchanged($model->amount);
-            }
-        }
-        return round($total);
+        return self::getTotalAmount($query);
     }
 
     public static function getDailyAmount($date, $company_id = null)
     {
-        $total = 0;
         if ($date == null) {
             $date = date('Y-m-d');
         }
@@ -599,19 +587,12 @@ class Invoice extends \app\components\TActiveRecord
             ]);
         }
 
-        foreach ($query->each() as $model) {
-            if ($model->currency != null) {
-                $total += $model->currency->getExchanged($model->amount);
-            }
-        }
-
-        return $total;
+        return self::getTotalAmount($query);
     }
 
     public function last7DaysPaid($dates, $company_id = null)
     {
-        $total = 0;
-        $query = self::find()->alias('i');
+        $query = self::find()->alias('i')->cache();
 
         $query->andWhere([
             'i.state_id' => self::STATE_PAID
@@ -629,26 +610,18 @@ class Invoice extends \app\components\TActiveRecord
             ]);
         }
 
-        if ($query != null) {
-            foreach ($query->each() as $model) {
-                if ($model->currency != null) {
-                    $total += $model->currency->getExchanged($model->amount);
-                }
-            }
-        }
-        return $total;
+        return self::getTotalAmount($query);
     }
 
     public static function getWeeklyNew($start_date, $end_date, $state = null)
     {
-        $total = 0;
         if ($start_date == null || $end_date == null) {
             $start_date = date('Y-m-d', strtotime('monday this week'));
             $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
-        $models = self::find();
+        $query = self::find()->cache();
 
-        $models->andWhere([
+        $query->andWhere([
             'between',
             'DATE(`created_on`)',
             $start_date,
@@ -656,27 +629,18 @@ class Invoice extends \app\components\TActiveRecord
         ]);
         if ($state !== null) {
 
-            $models->andWhere([
+            $query->andWhere([
                 'state_id' => $state
             ]);
         }
-        if ($models != null) {
-            foreach ($models->each() as $model) {
-                if ($model->currency != null) {
-                    $total += $model->currency->getExchanged($model->amount);
-                }
-            }
-        }
-        return round($total);
+        return self::getTotalAmount($query);
     }
 
     public static function getInvoiceSummary($date, $state = null, $company_id = null)
     {
-        $total = 0;
-
-        $models = self::find()->alias('i');
+        $query = self::find()->alias('i')->cache();
         if ($state !== null) {
-            $models->where([
+            $query->where([
                 'like',
                 'i.paid_on',
                 $date
@@ -684,24 +648,28 @@ class Invoice extends \app\components\TActiveRecord
                 'i.state_id' => $state
             ]);
         } else {
-            $models->where([
+            $query->where([
                 'like',
                 'i.created_on',
                 $date
             ]);
         }
         if ($company_id != null) {
-            $models->joinWith('project as p');
-            $models->andWhere([
+            $query->joinWith('project as p');
+            $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-        if ($models != null) {
-            foreach ($models->each() as $model) {
-                if ($model->currency != null) {
-                    $total += $model->currency->getExchanged($model->amount);
-                }
-            }
+
+        return self::getTotalAmount($query);
+    }
+
+    public static function getTotalAmount($query)
+    {
+        $total = 0;
+        foreach ($query->each() as $result) {
+
+            $total += $result->currency->getExchanged($result->amount);
         }
         return $total;
     }
@@ -711,13 +679,13 @@ class Invoice extends \app\components\TActiveRecord
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
         // return $this->amount . ' [' . $this->currency->name . ']';
     }
-    
+
     public function isAllowed()
     {
         if (User::hasRankGreaterThan(9000)) {
             return true;
         }
-        
+
         return parent::isAllowed();
     }
 }

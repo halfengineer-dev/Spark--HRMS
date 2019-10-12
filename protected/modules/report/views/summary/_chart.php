@@ -33,34 +33,41 @@ echo Highcharts::widget([
             [
                 'name' => 'Projected Projects',
                 'data' => array_values($projected_projects),
-                'dashStyle' => 'Dot'
+                'dashStyle' => 'Dot',
+                'color' =>'blue'
             ],
             [
                 'name' => 'Projected Income',
                 'data' => array_values($projected_income),
-                'dashStyle' => 'Dot'
+                'dashStyle' => 'Dot',
+                'color' =>'orange'
             ],
             [
                 'name' => 'Projected Expenses',
                 'data' => array_values($projected_expenses),
-                'dashStyle' => 'Dot'
+                'dashStyle' => 'Dot',
+                'color' =>'red'
             ],
             [
                 'name' => 'Projects',
-                'data' => array_values($new_project)
+                'data' => array_values($new_project),
+                'color' =>'blue'
             ],
 
             [
                 'name' => 'Total Invoiced',
-                'data' => array_values($gross_income)
+                'data' => array_values($gross_income),
+                'color' =>'orange'
             ],
             [
                 'name' => 'Income',
-                'data' => array_values($income)
+                'data' => array_values($income),
+                'color' =>'green'
             ],
             [
                 'name' => 'Expense',
-                'data' => array_values($expense)
+                'data' => array_values($expense),
+                'color' =>'red'
             ],
 
         ]

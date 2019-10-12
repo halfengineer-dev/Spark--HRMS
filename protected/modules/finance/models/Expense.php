@@ -349,7 +349,7 @@ class Expense extends \app\components\TActiveRecord
     {
         return $this->hasOne(ExpenseType::className(), [
             'id' => 'type_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -360,7 +360,7 @@ class Expense extends \app\components\TActiveRecord
     {
         return $this->hasOne(Company::className(), [
             'id' => 'company_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -371,7 +371,7 @@ class Expense extends \app\components\TActiveRecord
     {
         return $this->hasOne(Currency::className(), [
             'id' => 'currency_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()
@@ -600,7 +600,7 @@ class Expense extends \app\components\TActiveRecord
         $date->modify('-1 year');
 
         $count = [];
-        $query = self::find();
+        $query = self::find()->cache();
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $month = $date->format('Y-m');
@@ -634,7 +634,7 @@ class Expense extends \app\components\TActiveRecord
 
     public static function getTotalExpense($id = null, $searchAttribute = null, $company_id = null)
     {
-        $query = self::find();
+        $query = self::find()->cache();
 
         if ($id != null) {
 
@@ -662,7 +662,7 @@ class Expense extends \app\components\TActiveRecord
     {
         $month = date($duration == self::TYPE_YEARLY ? 'Y' : 'Y-m', strtotime($this->day));
 
-        $query = self::find();
+        $query = self::find()->cache();
 
         $query->andWhere([
             'like',
@@ -706,7 +706,8 @@ class Expense extends \app\components\TActiveRecord
             $start_date = date('Y-m-d', strtotime('monday this week'));
             $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
-        $query = self::find()->andWhere([
+        $query = self::find()->cache();
+        $query->andWhere([
             'between',
             'DATE(`day`)',
             $start_date,
