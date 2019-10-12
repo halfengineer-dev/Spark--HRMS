@@ -22,7 +22,6 @@ use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -1236,18 +1235,13 @@ class Project extends \app\components\TActiveRecord
         Milestone::STATE_COMPLETED
     ])
     {
-        $query = $this->getMilestones()->cache();
+        $query = $this->getMilestones();
         $query->andWhere([
             'in',
             'state_id',
             $states
         ]);
-        $total = 0;
-        foreach ($query->each() as $milestone) {
-            $total += $milestone->currency->getExchanged($milestone->amount);
-        }
-
-        return $total;
+        return Milestone::getTotalAmount($query);
     }
 
     public function getPendingMilestones()
@@ -1269,12 +1263,7 @@ class Project extends \app\components\TActiveRecord
             $states
         ]);
 
-        $total = 0;
-        foreach ($query->each() as $invoice) {
-            $total += $invoice->currency->getExchanged($invoice->amount);
-        }
-
-        return $total;
+        return Invoice::getTotalAmount($query);
     }
 
     public function getPaidInvoices()

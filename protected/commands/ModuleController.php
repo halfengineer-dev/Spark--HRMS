@@ -57,6 +57,7 @@ class ModuleController extends TConsoleController
                 $path = Yii::$app->basePath . '/modules/' . $module . '/migrations';
                 
                 if (is_dir($path)) {
+					self::log('Run migration on  module:' . $path);
                     try {
                         Yii::$app->runAction("migrate", [
                             'migrationPath' => $path,
@@ -66,6 +67,7 @@ class ModuleController extends TConsoleController
                         self::log($ex->getMessage());
                         self::log($ex->getTraceAsString());
                     }
+					self::log('done:' . $path);
                 }
             }
         }

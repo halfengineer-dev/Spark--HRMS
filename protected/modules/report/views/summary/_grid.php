@@ -15,7 +15,7 @@ echo GridView::widget([
     'id' => 'export-grid-view',
     'dataProvider' => $items,
     'showFooter' => true,
-    'footerRowOptions'=>['style'=>'font-weight:bold;text-decoration: underline;'],
+    'footerRowOptions'=>['style'=>'font-weight:bold;color:#ff44ff;font-size:150%'],
     'columns' => [
         [
             'header' => '<a>Time</a>',

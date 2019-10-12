@@ -70,6 +70,7 @@ $form = TActiveForm::begin([
             'class' => 'table table-bordered'
         ],
         'showFooter' => (! $client_id || User::hasRankGreaterThan(10000)),
+        'footerRowOptions'=>['style'=>'font-weight:bold;color:#7744ff;font-size:150%'],
         'columns' => [
             'id',
             'title',
