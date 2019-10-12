@@ -14,7 +14,6 @@ namespace app\modules\pms\models;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_milestone".
@@ -513,27 +512,26 @@ class Milestone extends \app\components\TActiveRecord
 
     public static function totalAmount($id)
     {
-        $currency = null;
-        $amount = 0;
-        $milestones = Milestone::findActive()->where([
+        $query = Milestone::find()->where([
             'project_id' => $id
         ]);
-        if ($milestones != null) {
-            foreach ($milestones->each() as $milestone) {
-                $currency = $milestone->currency->symbol;
-                $amount += $milestone->amount;
-            }
-        }
-        return $currency . $amount;
+        $query->where([
+            'not in',
+            'state_id',
+            [
+                self::STATE_INCOMPLETE
+            ]
+        ]);
+        return self::getTotalAmount($query);
     }
+
     public static function getProjectedTotal($company_id = null, $manager_id = null)
     {
-        $total = 0;
-        $query = self::find()->alias('i')
-        ->joinWith('project as p')
-        ->where([
+        $query = self::find()->alias('t')
+            ->joinWith('project as p')
+            ->where([
             'in',
-            'i.state_id',
+            't.state_id',
             [
                 self::STATE_ONGOING,
                 self::STATE_NSY
@@ -549,18 +547,30 @@ class Milestone extends \app\components\TActiveRecord
                 'p.manager_id' => $manager_id
             ]);
         }
-        
-        foreach ($query->each() as $result) {
-            
-            $total += $result->currency->getExchanged($result->amount);
-        }
-        
-        return $total;
+
+        return self::getTotalAmount($query);
     }
-    public static function getNewMilestones($date, $company_id = null)
+
+    public static function getTotalAmount($query)
     {
         $total = 0;
+        foreach ($query->each() as $result) {
+
+            $total += $result->currency->getExchanged($result->amount);
+        }
+        return $total;
+    }
+
+    public static function getNewMilestones($date, $company_id = null)
+    {
         $query = self::find()->alias('t');
+        $query->where([
+            'not in',
+            't.state_id',
+            [
+                self::STATE_INCOMPLETE
+            ]
+        ]);
         $query->andWhere([
             'like',
             '(`t`.`created_on`)',
@@ -573,18 +583,11 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        $query->sum('amount');
-        if ($query != null) {
-            foreach ($query->each() as $model) {
-                $total += $model->amount;
-            }
-        }
-        return round($total);
+        return self::getTotalAmount($query);
     }
 
     public static function getCompletedMilestoneAmount($date, $company_id = null)
     {
-        $total = 0;
         $query = self::find()->alias('t');
         $query->andWhere([
             'DATE(`t`.`actual_end_date`)' => $date
@@ -600,18 +603,13 @@ class Milestone extends \app\components\TActiveRecord
             ]);
         }
 
-        if ($query != null) {
-            foreach ($query->each() as $model) {
-                $total += $model->amount;
-            }
-        }
-        return round($total);
+        return self::getTotalAmount($query);
     }
 
     public function getAmountCurrency()
     {
-        return Yii::$app->formatter->asCurrency($this->amount,$this->currency->name);
-        //return $this->amount . ' [' . $this->currency->name . ']';
+        return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
+        // return $this->amount . ' [' . $this->currency->name . ']';
     }
 
     public function isAllowed()
