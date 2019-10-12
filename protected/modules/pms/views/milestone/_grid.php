@@ -70,7 +70,7 @@ if (User::isAdmin()) {
                 }
             ],
             'amount',
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

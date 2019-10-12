@@ -63,7 +63,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
 
             [
                 'class' => 'app\components\TActionColumn',

@@ -59,7 +59,7 @@ use yii\widgets\Pjax;
            /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
             
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'header' => 'User',

@@ -79,7 +79,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                     return $data->getType();
                 }
             ], */
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
