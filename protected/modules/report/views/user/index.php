@@ -81,21 +81,24 @@ echo TBaseDashBox::widget([
                 'label' => 'Active Users [' . ($count_assigned + $count_unassigned) . ']',
                 'content' => $this->render('_grid.php', [
                     'tab' => 1,
-                    'dataProvider' => $active
+                    'dataProvider' => $active,
+                    'searchModel' => $searchModel,
                 ])
             ],
             [
                 'label' => 'Users Having Tasks[' . $count_assigned . ']',
                 'content' => $this->render('_grid.php', [
                     'tab' => 2,
-                    'dataProvider' => $assignedDataProvider
+                    'dataProvider' => $assignedDataProvider,
+                    'searchModel' => $searchModel,
                 ])
             ],
             [
                 'label' => 'Users Having No Task [' . $count_unassigned . ']',
                 'content' => $this->render('_grid.php', [
                     'tab' => 3,
-                    'dataProvider' => $unAssignedDataProvider
+                    'dataProvider' => $unAssignedDataProvider,
+                    'searchModel' => $searchModel,
                 ])
             ]
         ]

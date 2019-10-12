@@ -18,7 +18,7 @@ use yii\widgets\Pjax;
     echo TGridView::widget([
         'id' => 'user-pjax-grid-' . $tab,
         'dataProvider' => $dataProvider,
-        // 'filterModel' => $searchModel,
+        //'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
