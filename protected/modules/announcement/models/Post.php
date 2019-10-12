@@ -12,12 +12,12 @@
 namespace app\modules\announcement\models;
 
 use function Imagine\Gd\Layers\count;
-use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
-use app\modules\company\models\Company;
 use app\models\EmailQueue;
+use app\models\User;
+use app\modules\company\models\Company;
+use Yii;
+use yii\helpers\Html;
+
 /**
  * This is the model class for table "tbl_announcement_post".
  *
@@ -40,7 +40,7 @@ class Post extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->id . '-' .$this->title;
+        return (string) $this->id . '-' . $this->title;
     }
 
     public static function getTypeOptions()
@@ -92,7 +92,7 @@ class Post extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-       return self::listData(Company::findActive()->all());
+        return self::listData(Company::findActive()->all());
     }
 
     public function getCompany()
@@ -252,7 +252,7 @@ class Post extends \app\components\TActiveRecord
             'id' => 'company_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -315,7 +315,9 @@ class Post extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         PostUser::deleteRelatedAll(['announcement_id'=>$this->id]);
+        PostUser::deleteRelatedAll([
+            'announcement_id' => $this->id
+        ]);
         return true;
     }
 
@@ -415,10 +417,12 @@ class Post extends \app\components\TActiveRecord
     {
         return '/announcement/' . parent::getControllerID();
     }
+
     public function isAllowed()
     {
         return true;
     }
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
@@ -462,21 +466,21 @@ class Post extends \app\components\TActiveRecord
             }
         }
     }
-    
+
     public function isVisible()
     {
-        if(!empty($this->postUsers)){
-         foreach ($this->postUsers as $user){
-             if ($user->user_id == null || User::hasRole("Directors")) {
-                 return true;
-             }elseif($user->user_id ==  \Yii::$app->user->id){
-                 return true;
-             }
+        if (! empty($this->postUsers)) {
+            foreach ($this->postUsers as $user) {
+                if ($user->user_id == null || User::hasRole("Directors")) {
+                    return true;
+                } elseif ($user->user_id == \Yii::$app->user->id) {
+                    return true;
+                }
             }
         }
         return false;
     }
-    
+
     public static function addAnnouncement($title, $content)
     {
         $model = new Post();

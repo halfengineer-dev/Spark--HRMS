@@ -1,8 +1,8 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
-use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -38,6 +38,7 @@ if (! empty($menu))
 
                         'id',
                         'title',
+                        'code',
                       /*   [
                             'attribute' => 'project_id',
                             'format' => 'raw',
@@ -51,6 +52,7 @@ if (! empty($menu))
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
                         [
+
                             'attribute' => 'amount',
                             'format' => 'raw',
                             'visible' => User::hasRankGreaterThan(10000),
@@ -66,6 +68,7 @@ if (! empty($menu))
                                 return $data->getStateBadge();
                             }
                         ],
+                       
                         /* [
                             'attribute' => 'currency_type_id',
                             'value' => function ($data) {

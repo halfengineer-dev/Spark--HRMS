@@ -4,6 +4,7 @@ namespace app\modules\api2\models;
 use app\models\User;
 use Yii;
 use yii\web\HttpException;
+
 /**
  * This is the model class for table "tbl_api_device_detail".
  *
@@ -14,9 +15,7 @@ use yii\web\HttpException;
  * @property integer $type_id
  * @property string $created_on
  * @property string $updated_on
- * @property integer $created_by_id
- 
- * === Related data ===
+ * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  */
 class DeviceDetail extends \app\components\TActiveRecord
@@ -58,6 +57,7 @@ class DeviceDetail extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public static function tableName()
@@ -66,6 +66,7 @@ class DeviceDetail extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -82,7 +83,7 @@ class DeviceDetail extends \app\components\TActiveRecord
             [
                 [
                     'type_id',
-                    'created_by_id',                    
+                    'created_by_id',
                     'device_type'
                 ],
                 'integer'
@@ -97,8 +98,7 @@ class DeviceDetail extends \app\components\TActiveRecord
             [
                 [
                     'device_token',
-                    'device_name',
-
+                    'device_name'
                 ],
                 'string',
                 'max' => 256
@@ -122,7 +122,7 @@ class DeviceDetail extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-       
+
             [
                 [
                     'type_id'
@@ -134,6 +134,7 @@ class DeviceDetail extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -196,7 +197,7 @@ class DeviceDetail extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -209,11 +210,11 @@ class DeviceDetail extends \app\components\TActiveRecord
         }
         return $json;
     }
-    
+
     public function appData($model)
     {
         $this->deleteOldAppData(Yii::$app->user->identity->id);
-        
+
         $deviceDetail = new DeviceDetail();
         $deviceDetail->created_by_id = Yii::$app->user->identity->id;
         $deviceDetail->device_token = $model->device_token;
@@ -224,7 +225,7 @@ class DeviceDetail extends \app\components\TActiveRecord
         }
         throw new HttpException(500, Yii::t('app', 'token not save'));
     }
-    
+
     public function deleteOldAppData($id)
     {
         DeviceDetail::deleteAll([

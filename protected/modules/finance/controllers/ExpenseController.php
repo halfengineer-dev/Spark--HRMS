@@ -1,12 +1,20 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\finance\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
@@ -14,11 +22,8 @@ use app\modules\finance\models\Expense;
 use app\modules\finance\models\ExpenseType;
 use app\modules\finance\models\search\Expense as ExpenseSearch;
 use Yii;
-
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * ExpenseController implements the CRUD actions for Expense model.
@@ -53,7 +58,7 @@ class ExpenseController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'clone',
+                            'clone'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -109,7 +114,7 @@ class ExpenseController extends TController
         $model->loadDefaultValues();
         $model->state_id = Expense::STATE_UNPAID;
         $model->check_id = Expense::PAYMENT_CASH;
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'type_id' => ExpenseType::class,
@@ -140,7 +145,7 @@ class ExpenseController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -165,7 +170,7 @@ class ExpenseController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -188,55 +193,53 @@ class ExpenseController extends TController
         }
         return $response;
     }
-    
-    
+
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Expense();
         $model->loadDefaultValues();
         $model->state_id = Expense::STATE_UNPAID;
-        
-        $model->title  = $old->title;
-        
-        $model->currency_id  = $old->currency_id;
-        
-        $model->amount  = $old->amount;
-        
-        $model->day  = $old->day;
-        
-        $model->due_date  = $old->due_date;
-        
-        $model->check_id  = $old->check_id;
-        
-        $model->bill_file  = $old->bill_file;
-        
-        $model->check_file  = $old->check_file;
-        
-        $model->check_no  = $old->check_no;
-        
-        $model->type_id  = $old->type_id;
 
-        $model->description  = $old->description;
-        
-        $model->company_id  = $old->company_id;
-     
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+        $model->title = $old->title;
+
+        $model->currency_id = $old->currency_id;
+
+        $model->amount = $old->amount;
+
+        $model->day = $old->day;
+
+        $model->due_date = $old->due_date;
+
+        $model->check_id = $old->check_id;
+
+        $model->bill_file = $old->bill_file;
+
+        $model->check_file = $old->check_file;
+
+        $model->check_no = $old->check_no;
+
+        $model->type_id = $old->type_id;
+
+        $model->description = $old->description;
+
+        $model->company_id = $old->company_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Truncate an existing Expense model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -270,10 +273,10 @@ class ExpenseController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Expense::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -283,7 +286,7 @@ class ExpenseController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -339,7 +342,7 @@ class ExpenseController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

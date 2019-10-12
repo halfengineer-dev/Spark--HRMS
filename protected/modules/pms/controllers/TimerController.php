@@ -13,6 +13,8 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
@@ -20,8 +22,6 @@ use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * TimerController implements the CRUD actions for Timer model.
@@ -46,7 +46,7 @@ class TimerController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -194,7 +194,7 @@ class TimerController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Timer::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

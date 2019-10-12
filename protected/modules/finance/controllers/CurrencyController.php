@@ -1,20 +1,26 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\finance\controllers;
 
-use Yii;
-use app\modules\finance\models\Currency;
-use app\modules\finance\models\search\Currency as CurrencySearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
+use app\modules\finance\models\Currency;
+use app\modules\finance\models\search\Currency as CurrencySearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * CurrencyController implements the CRUD actions for Currency model.
@@ -49,7 +55,7 @@ class CurrencyController extends TController
                             'add',
                             'view',
                             'update',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -192,7 +198,7 @@ class CurrencyController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing Currency model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

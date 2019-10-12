@@ -683,7 +683,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasRankGreaterThan(9000)) {
+        if (User::hasRankGreaterThan(10000)) {
             return true;
         }
 

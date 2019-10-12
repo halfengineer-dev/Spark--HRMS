@@ -13,6 +13,8 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheet;
@@ -21,8 +23,6 @@ use app\modules\pms\models\search\ReleaseSheetItem as ReleaseSheetItemSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * ReleaseSheetItemController implements the CRUD actions for ReleaseSheetItem model.
@@ -47,7 +47,7 @@ class ReleaseSheetItemController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -58,7 +58,10 @@ class ReleaseSheetItemController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','8','9'
+                            '1',
+                            '2',
+                            '8',
+                            '9'
                         ]
                     ],
                     [
@@ -250,7 +253,7 @@ class ReleaseSheetItemController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = ReleaseSheetItem::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

@@ -1,13 +1,19 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\helpdesk\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_helpdesk_ticket_type".
  *
@@ -32,7 +38,7 @@ class TicketType extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-       return self::listData(Type::findActive()->all());
+        return self::listData(Type::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;
@@ -282,8 +288,12 @@ class TicketType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Permission::deleteRelatedAll(['type_id'=>$this->id]);
-         Ticket::deleteRelatedAll(['type_id'=>$this->id]);
+        Permission::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
+        Ticket::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return true;
     }
 

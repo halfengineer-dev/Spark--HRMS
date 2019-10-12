@@ -56,8 +56,7 @@ $form = TActiveForm::begin([
                     'export',
                     'id' => $model->company_id,
                     'export' => 1
-                ],
-                'method' => "GET"
+                ]
             ]);
             ?>
     
@@ -71,7 +70,7 @@ $form = TActiveForm::begin([
                 echo DatePicker::widget([
                     'name' => 'date',
                     'attribute' => 'date',
-                    'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
+                    'value' => date('Y-m'),
                     'dateFormat' => 'yyyy-MM',
                     'options' => [
                         'autoclose' => true,

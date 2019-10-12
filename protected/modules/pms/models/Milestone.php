@@ -142,7 +142,8 @@ class Milestone extends \app\components\TActiveRecord
                     'title',
                     'project_id',
                     'created_by_id',
-                    'description'
+                    'description',
+                    'code'
                 ],
                 'required'
             ],
@@ -152,7 +153,9 @@ class Milestone extends \app\components\TActiveRecord
                     'state_id',
                     'currency_type_id',
                     'amount',
-                    'created_by_id'
+                    'created_by_id',
+                    'code',
+                    'is_extended'
                 ],
                 'integer'
             ],
@@ -255,6 +258,8 @@ class Milestone extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'currency_type_id' => Yii::t('app', 'Currency Type'),
             'amount' => Yii::t('app', 'Amount'),
+            'code' => Yii::t('app', 'Milestone No.'),
+            'is_extended' => Yii::t('app', 'Is_Extended'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
@@ -343,6 +348,8 @@ class Milestone extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['currency_type_id'] = $this->currency_type_id;
         $json['amount'] = $this->amount;
+        $json['code'] = $this->code;
+        $json['is_extended'] = $this->is_extended;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
@@ -478,6 +485,7 @@ class Milestone extends \app\components\TActiveRecord
             $model = new self();
             
             $model->title = $faker->text(10);
+            $model->code = 1;
             $model->project_id = $projects[rand(0, count($projects) - 1)];
             $model->description = $faker->text;
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
@@ -485,6 +493,7 @@ class Milestone extends \app\components\TActiveRecord
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->currency_type_id = 1;
             $model->amount = $faker->randomDigit;
+            $model->is_extended = 1;
             $model->created_by_id = User::getCurrentUser();
             $model->save();
         }
@@ -495,19 +504,21 @@ class Milestone extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->title = $faker->text(10);
-                $model->project_id = 1;
-                $model->description = $faker->text;
-                $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
-                $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
-                $model->state_id = self::STATE_ACTIVE;
-                $model->currency_type_id = $faker->text(10);
-                $model->amount = $faker->text(10);
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = $faker->text(10);
+            $model->code = 1;
+            $model->project_id = 1;
+            $model->description = $faker->text;
+            $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->state_id = self::STATE_ACTIVE;
+            $model->currency_type = $faker->text(10);
+            $model->amount = $faker->text(10);
+            $model->is_extended = 1;
+            $model->save();
+        }
     }
     
     public static function totalAmount($id)
@@ -614,11 +625,14 @@ class Milestone extends \app\components\TActiveRecord
     
     public function isAllowed()
     {
-        if (Yii::$app->user->identity->hasRank('100000')) {
-            return true;
+        $teamMembers = $this->project->teams;
+
+        foreach ($teamMembers as $teamMember) {
+            if ($teamMember['user_id'] == \Yii::$app->user->identity->id) {
+                return true;
+            }
         }
-        
-        if (Yii::$app->user->identity->hasRole("Manager")) {
+        if (User::hasRankGreaterThan('9000')) {
             return true;
         }
         return parent::isAllowed();

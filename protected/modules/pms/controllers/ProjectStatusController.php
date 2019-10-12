@@ -48,7 +48,7 @@ class ProjectStatusController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -73,8 +73,7 @@ class ProjectStatusController extends TController
                         'roles' => [
                             '@'
                         ]
-                    ],
-                   
+                    ]
                 ]
             ]
         ];
@@ -209,8 +208,6 @@ class ProjectStatusController extends TController
                 ])->one();
                 if ($today_status != null) {
                     $today_status->work_done = $post['ProjectStatus']['work_done'];
-                    $today_status->work_pending = $post['ProjectStatus']['work_pending'];
-
                     return $this->redirect([
                         'update',
                         'id' => $today_status->id

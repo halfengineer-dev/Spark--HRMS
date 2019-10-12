@@ -11,16 +11,16 @@
  */
 namespace app\modules\pms\controllers;
 
-use Yii;
-use app\modules\pms\models\Platform;
-use app\modules\pms\models\search\Platform as PlatformSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
+use app\modules\pms\models\Platform;
+use app\modules\pms\models\search\Platform as PlatformSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * PlatformController implements the CRUD actions for Platform model.
@@ -45,7 +45,7 @@ class PlatformController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -57,7 +57,10 @@ class PlatformController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','8','9'
+                            '1',
+                            '2',
+                            '8',
+                            '9'
                         ]
                     ],
                     [
@@ -69,8 +72,7 @@ class PlatformController extends TController
                         'roles' => [
                             '@'
                         ]
-                    ],
-                    
+                    ]
                 ]
             ]
         ];
@@ -197,7 +199,7 @@ class PlatformController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Platform::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -339,7 +341,7 @@ class PlatformController extends TController
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }

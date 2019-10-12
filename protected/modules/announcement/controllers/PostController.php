@@ -23,7 +23,6 @@ use app\modules\announcement\models\search\Post as PostSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\data\ActiveDataProvider;
 
 /**
  * PostController implements the CRUD actions for Post model.
@@ -122,7 +121,7 @@ class PostController extends TController
      */
     public function actionView($id)
     {
-        $model = $this->findModel($id,false);
+        $model = $this->findModel($id, false);
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -172,7 +171,7 @@ class PostController extends TController
                     $deptIds = $post['PostUser']['department_id'];
                 }
                 if ($model->save()) {
-                    if(!empty($deptIds)){
+                    if (! empty($deptIds)) {
                         foreach ($deptIds as $id) {
                             $users = User::findActive()->where([
                                 'type_id' => $id
@@ -189,14 +188,13 @@ class PostController extends TController
                                 }
                             }
                         }
-                    }else{
+                    } else {
                         $postUser = new PostUser();
                         $postUser->loadDefaultValues();
                         $postUser->announcement_id = $model->id;
                         $postUser->state_id = PostUser::STATE_ACTIVE;
                         $postUser->save();
                     }
-                  
                 }
             }
             return $this->redirect($model->getUrl());
@@ -242,30 +240,28 @@ class PostController extends TController
                 if ($model->save()) {
                     PostUser::updateAll([
                         'state_id' => PostUser::STATE_DELETED
-                    ],
-                        [
-                           'announcement_id' => $model->id
-                        ]
-                    );
-                    
-                    if(!empty($deptIds)){
-                    foreach ($deptIds as $id) {
-                        $users = User::findActive()->where([
-                            'type_id' => $id
-                        ]);
-                        if ($users != null) {
-                            foreach ($users->each() as $user) {
-                                $postUser = new PostUser();
-                                $postUser->loadDefaultValues();
-                                $postUser->user_id = $user->id;
-                                $postUser->department_id = $user->type_id;
-                                $postUser->announcement_id = $model->id;
-                                $postUser->state_id = PostUser::STATE_ACTIVE;
-                                $postUser->save();
+                    ], [
+                        'announcement_id' => $model->id
+                    ]);
+
+                    if (! empty($deptIds)) {
+                        foreach ($deptIds as $id) {
+                            $users = User::findActive()->where([
+                                'type_id' => $id
+                            ]);
+                            if ($users != null) {
+                                foreach ($users->each() as $user) {
+                                    $postUser = new PostUser();
+                                    $postUser->loadDefaultValues();
+                                    $postUser->user_id = $user->id;
+                                    $postUser->department_id = $user->type_id;
+                                    $postUser->announcement_id = $model->id;
+                                    $postUser->state_id = PostUser::STATE_ACTIVE;
+                                    $postUser->save();
+                                }
                             }
                         }
-                    }
-                    }else{
+                    } else {
                         $postUser = new PostUser();
                         $postUser->loadDefaultValues();
                         $postUser->announcement_id = $model->id;
@@ -496,5 +492,4 @@ class PostController extends TController
                 }
         }
     }
-
 }

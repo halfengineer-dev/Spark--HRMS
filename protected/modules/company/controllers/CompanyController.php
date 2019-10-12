@@ -11,21 +11,21 @@
  */
 namespace app\modules\company\controllers;
 
-use Yii;
 use Imagine\Image\ManipulatorInterface;
-use app\modules\company\models\Company;
-use app\modules\employee\models\Profile;
-use app\modules\company\models\search\Company as CompanySearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use yii\web\UploadedFile;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use yii\imagine\Image;
 use app\models\File;
+use app\models\User;
+use app\modules\company\models\Company;
+use app\modules\company\models\search\Company as CompanySearch;
+use app\modules\employee\models\Profile;
+use Yii;
+use yii\imagine\Image;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
+use yii\web\UploadedFile;
 
 /**
  * CompanyController implements the CRUD actions for Company model.

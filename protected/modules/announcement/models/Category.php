@@ -9,11 +9,11 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\announcement\models;
 
 use app\models\User;
 use Yii;
+
 /**
  * This is the model class for table "tbl_announcement_category".
  *
@@ -39,7 +39,7 @@ class Category extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
+
     const TYPE_CRITICAL = 4;
 
     public static function getStateOptions()
@@ -243,7 +243,9 @@ class Category extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Post::deleteRelatedAll(['type_id'=>$this->id]);
+        Post::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return true;
     }
 
@@ -327,6 +329,7 @@ class Category extends \app\components\TActiveRecord
             }
         }
     }
+
     public static function findByTitle($title)
     {
         return static::findOne([

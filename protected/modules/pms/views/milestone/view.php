@@ -2,6 +2,7 @@
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Milestone */
 
@@ -42,6 +43,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
+            'code',
             // 'title',
             [
                 'attribute' => 'project_id',
@@ -49,10 +51,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getRelatedDataLink('project_id',true)
             ],
             /*'description:html',*/
-            'amount',
             [
-                'attribute' => 'currency_type_id',
-                'value' => $model->currency
+                'attribute' => 'amount',
+                'value' => $model->amountCurrency,
+                'visible' => User::hasRankGreaterThan(9000)
             ],
             [
                 'attribute' => 'amount',
@@ -64,6 +66,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'planned_end_date:date',
             'actual_start_date:datetime',
             'actual_end_date:datetime',
+            'is_extended:boolean',
             /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
@@ -86,11 +89,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 	<div class="panel">
 		<?php
-
 echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
+    'states' => $model->getStateOptions(),
+    'visible' => User::hasRankGreaterThan(9000)
 ]);
 ?>
 

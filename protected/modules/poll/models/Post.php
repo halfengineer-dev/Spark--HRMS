@@ -1,13 +1,19 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\poll\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_poll_post".
  *
@@ -250,7 +256,7 @@ class Post extends \app\components\TActiveRecord
             'question_id' => 'id'
         ]);
     }
-    
+
     public function getUsers()
     {
         return $this->hasMany(PollUser::className(), [
@@ -261,7 +267,7 @@ class Post extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Responses'] = [
             'responses',
             'Response',
@@ -301,7 +307,7 @@ class Post extends \app\components\TActiveRecord
         Response::deleteRelatedAll([
             'question_id' => $this->id
         ]);
-        
+
         PollUser::deleteRelatedAll([
             'poll_id' => $this->id
         ]);
@@ -314,7 +320,7 @@ class Post extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -335,7 +341,7 @@ class Post extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -347,7 +353,7 @@ class Post extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -359,7 +365,7 @@ class Post extends \app\components\TActiveRecord
             }
             // responses
             $list = $this->responses;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -397,18 +403,18 @@ class Post extends \app\components\TActiveRecord
         $types = array_keys(self::getTypeOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->question = $faker->text(10);
             $model->option_1 = $faker->text(10);
             $model->option_2 = $faker->text(10);
             $model->option_3 = $faker->text(10);
             $model->option_4 = $faker->text(10);
             $model->option_5 = $faker->text(10);
-            
+
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->type_id = $types[rand(0, count($types) - 1)];
             $model->created_by_id = User::getCurrentUser();
-            
+
             $model->save();
         }
     }
@@ -420,7 +426,7 @@ class Post extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->question = isset($item['question']) ? $item['question'] : $faker->text(10);
             $model->option_1 = isset($item['option_1']) ? $item['option_1'] : $faker->text(10);
             $model->option_2 = isset($item['option_2']) ? $item['option_2'] : $faker->text(10);
@@ -429,17 +435,20 @@ class Post extends \app\components\TActiveRecord
             $model->option_5 = isset($item['option_5']) ? $item['option_5'] : $faker->text(10);
             $model->state_id = self::STATE_ACTIVE;
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 1;
-            
+
             $model->save();
         }
     }
-    public function closed() {
+
+    public function closed()
+    {
         if ($this->state_id == self::STATE_DELETED) {
             return true;
         } else {
             return false;
         }
     }
+
     public function getResponse()
     {
         return $this->hasMany(Response::className(), [

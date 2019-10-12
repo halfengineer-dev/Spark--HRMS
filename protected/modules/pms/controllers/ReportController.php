@@ -101,9 +101,9 @@ class ReportController extends TController
                 'id' => SORT_DESC
             ]
         ];
-        
-        $dataProvider->pagination->pageSize=100;
-        
+
+        $dataProvider->pagination->pageSize = 100;
+
         if ($company_id != null) {
             $dataProvider->query->andWhere([
                 't.company_id' => $company_id

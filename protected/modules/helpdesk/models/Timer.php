@@ -1,19 +1,20 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\helpdesk\models;
 
-use Yii;
 use app\models\User;
 use app\modules\pms\models\Task;
+use Yii;
+
 /**
  * This is the model class for table "tbl_helpdesk_timer".
  *
@@ -235,7 +236,7 @@ class Timer extends \app\components\TActiveRecord
             'id' => 'helpdesk_id'
         ]);
     }
-    
+
     public function getTasks()
     {
         return $this->hasMany(Task::className(), [

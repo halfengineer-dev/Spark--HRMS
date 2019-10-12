@@ -48,7 +48,7 @@ class PermissionController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -59,7 +59,7 @@ class PermissionController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -124,11 +124,11 @@ class PermissionController extends TController
         if (is_numeric($id)) {
             $permission = Type::findOne($id);
         }
-        if (!isset($permission)){
+        if (! isset($permission)) {
             throw new NotFoundHttpException('The requested type does not exist.');
-        } 
+        }
         $model->helpdesk_id = $id;
-       
+
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);
@@ -207,7 +207,7 @@ class PermissionController extends TController
         $model->helpdesk_id = $old->helpdesk_id;
 
         $model->type_id = $old->type_id;
-        
+
         $model->state_id = $old->state_id;
 
         $model->conclusion = $old->conclusion;
@@ -279,7 +279,7 @@ class PermissionController extends TController
             'index'
         ]);
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
@@ -330,14 +330,16 @@ class PermissionController extends TController
                 break;
             case 'index':
                 {
-                   /*  $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'Add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -393,7 +395,11 @@ class PermissionController extends TController
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus">Add to Task</span>',
                             'title' => Yii::t('app', 'Add to Task'),
-                            'url' => Url::toRoute(['/pms/task/add','id'=>null,'ticket_id'=>$model->id])
+                            'url' => Url::toRoute([
+                                '/pms/task/add',
+                                'id' => null,
+                                'ticket_id' => $model->id
+                            ])
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['update'] = [

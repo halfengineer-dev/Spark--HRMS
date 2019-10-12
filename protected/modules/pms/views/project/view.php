@@ -140,7 +140,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-
+                            $this->context->addPanelUrl('Milestone [' . $model->getMilestones()
+                                ->count() . ']', Url::toRoute([
+                                    'milestone/index',
+                                    'id' => $model->id
+                                ]));
                         $this->context->endPanel();
                         ?>
 			</div>

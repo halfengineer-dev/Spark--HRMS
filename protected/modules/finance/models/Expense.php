@@ -765,4 +765,14 @@ class Expense extends \app\components\TActiveRecord
 
         return self::getTotalAmount($query);
     }
+    
+    public function isAllowed()
+    {
+       
+        if (User::hasDepartment('HR')) {
+            return true;
+        }
+        
+        return parent::isAllowed();
+    }
 }

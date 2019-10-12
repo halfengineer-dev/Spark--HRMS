@@ -47,25 +47,30 @@ class MilestoneController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
                         'actions' => [
                             'add',
                             'update',
-                            'clone'
+                            'clone',
+                            'index'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '1','2','8','9'
+                            '1',
+                            '2',
+                            '8',
+                            '9'
                         ]
                     ],
                     [
                         'actions' => [
                             'add',
                             'update',
-                            'clone'
+                            'clone',
+                            'index'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -74,13 +79,14 @@ class MilestoneController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'view',
-                            'ajax'
+                            'ajax',
+                            'index'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '@'
+                            '@',
+                            '3'
                         ]
                     ]
                 ]
@@ -152,11 +158,10 @@ class MilestoneController extends TController
         $model->state_id = Milestone::STATE_NSY;
 
         if (is_numeric($id)) {
-            $user = Project::findOne($id);
-            if ($user == null) {
+            $project = Project::findOne($id);
+            if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-
             $model->project_id = $id;
         }
 
@@ -405,8 +410,8 @@ class MilestoneController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                         'visible' => User::hasRankGreaterThan(9000)
                     ];
                     if ($model != null) {
 
@@ -437,7 +442,7 @@ class MilestoneController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Milestone::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

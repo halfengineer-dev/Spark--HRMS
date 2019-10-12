@@ -11,16 +11,16 @@
  */
 namespace app\modules\finance\controllers;
 
-use Yii;
-use app\modules\finance\models\ChequeTemplate;
-use app\modules\finance\models\search\ChequeTemplate as ChequeTemplateSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
+use app\modules\finance\models\ChequeTemplate;
+use app\modules\finance\models\search\ChequeTemplate as ChequeTemplateSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * ChequeTemplateController implements the CRUD actions for ChequeTemplate model.
@@ -55,7 +55,7 @@ class ChequeTemplateController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -187,7 +187,7 @@ class ChequeTemplateController extends TController
         $model->content = $old->content;
 
         $model->type_id = $old->type_id;
-        
+
         $model->state_id = $old->state_id;
 
         $post = \yii::$app->request->post();
@@ -237,7 +237,7 @@ class ChequeTemplateController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Truncate an existing ChequeTemplate model.
      * If truncate is successful, the browser will be redirected to the 'index' page.

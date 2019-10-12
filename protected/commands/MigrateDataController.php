@@ -1142,6 +1142,7 @@ class MigrateDataController extends TMigrateDataController
             try {
 
                 if (! $device->save()) {
+                    
                     self::log(VarDumper::dumpAsString($device));
                     continue;
                 }

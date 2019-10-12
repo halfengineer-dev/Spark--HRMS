@@ -1,15 +1,19 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\qa\models;
 
 use app\models\User;
 use app\modules\pms\models\Task;
-use app\modules\qa\models\Request;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_qa_timer".
@@ -35,7 +39,7 @@ class Timer extends \app\components\TActiveRecord
 
     public static function getRequestOptions()
     {
-       return self::listData(Request::findActive()->all());
+        return self::listData(Request::findActive()->all());
     }
 
     public static function getTypeOptions()
@@ -360,7 +364,6 @@ class Timer extends \app\components\TActiveRecord
 
     public static function start($model)
     {
-      
         $timer_models = self::find()->where([
             'state_id' => self::STATE_START,
             'request_id' => $model->id
@@ -395,7 +398,7 @@ class Timer extends \app\components\TActiveRecord
         $request_model = Request::find()->andWhere([
             'id' => $model->id
         ])->one();
-     
+
         if ($request_model->state_id != Request::STATE_INPROGRESS) {
             $request_model->state_id = Request::STATE_INPROGRESS;
             $request_model->save();
@@ -447,7 +450,7 @@ class Timer extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-    
+
     public static function getTotalWorkTime($model)
     {
         $work_time = 0;
@@ -469,18 +472,19 @@ class Timer extends \app\components\TActiveRecord
     {
         return gmdate("H:i:s", $this->work_time);
     }
-    
+
     public static function getCurrentTimer()
     {
         $timer = self::find()->where([
             'created_by_id' => Yii::$app->user->id,
             'state_id' => self::STATE_START
         ])->one();
-        
+
         return $timer;
     }
+
     protected function processFeed($insert, $changedAttributes)
     {
-        //Skipp for now
+        // Skipp for now
     }
 }

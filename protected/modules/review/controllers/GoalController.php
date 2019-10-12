@@ -17,15 +17,16 @@ use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
+use app\models\search\User as UserSearch;
 use app\modules\attendance\models\Event;
 use app\modules\review\models\Goal;
+use app\modules\review\models\search\Feedback as FeedbackSearch;
 use app\modules\review\models\search\Goal as GoalSearch;
+use app\modules\review\models\search\My as MySearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\review\models\search\Feedback as FeedbackSearch;
-use app\modules\review\models\search\My as MySearch;
-use app\models\search\User as UserSearch;
+
 /**
  * GoalController implements the CRUD actions for Goal model.
  */
@@ -118,16 +119,16 @@ class GoalController extends TController
     {
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $searchModelFeedback = new FeedbackSearch();
         $dataProviderFeedback = $searchModelFeedback->search(Yii::$app->request->queryParams);
-        
+
         $searchModelMy = new MySearch();
         $dataProviderMy = $searchModelMy->search(Yii::$app->request->queryParams);
-        
+
         $userModel = new UserSearch();
         $dataProviderUser = $searchModelMy->search(Yii::$app->request->queryParams);
-        
+
         $this->updateMenuItems();
 
         return $this->render('manage', [
@@ -139,7 +140,6 @@ class GoalController extends TController
             'dataProviderMy' => $dataProviderMy,
             'userModel' => $userModel,
             'dataProviderUser' => $dataProviderUser
-            
         ]);
     }
 
@@ -351,7 +351,7 @@ class GoalController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -464,7 +464,6 @@ class GoalController extends TController
 
     public function actionTeamReview($id = null)
     {
-    
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 

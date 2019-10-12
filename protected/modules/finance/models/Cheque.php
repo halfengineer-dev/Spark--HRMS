@@ -11,12 +11,10 @@
  */
 namespace app\modules\finance\models;
 
-use Yii;
-use app\models\Feed;
-use app\modules\company\models\Company;
 use app\models\User;
-use app\modules\finance\models\Expense;
-use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
+use Yii;
+
 /**
  * This is the model class for table "tbl_finance_cheque".
  *
@@ -106,7 +104,7 @@ class Cheque extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-       return self::listData(Company::findActive()->all());
+        return self::listData(Company::findActive()->all());
     }
 
     public function beforeValidate()
@@ -136,9 +134,9 @@ class Cheque extends \app\components\TActiveRecord
             }
             return $name;
         }, $template->content);
-            return $this->content;
+        return $this->content;
     }
-    
+
     /**
      *
      * @inheritdoc
@@ -490,33 +488,34 @@ class Cheque extends \app\components\TActiveRecord
             }
         }
     }
+
     public function getUrl($action = 'view', $id = null)
     {
         $params = [
-           "finance/". $this->getControllerID() . '/' . $action
+            "finance/" . $this->getControllerID() . '/' . $action
         ];
         if ($id != null) {
             if (is_array($id))
                 $params = array_merge($params, $id);
-                else
-                    $params['id'] = $id;
+            else
+                $params['id'] = $id;
         } elseif ($this->hasAttribute('id')) {
             $params['id'] = $this->id;
         }
         $params['title'] = (string) $this;
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
-    
+
     public function getImageUrl($thumbnail = false)
     {
         $params = [
-            "finance/". $this->getControllerID() . '/image'
+            "finance/" . $this->getControllerID() . '/image'
         ];
         $params['id'] = $this->id;
-        
+
         if ($thumbnail)
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 100;
-            
-            return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
 }

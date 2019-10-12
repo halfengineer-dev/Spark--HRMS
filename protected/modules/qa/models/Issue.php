@@ -1,14 +1,18 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\modules\qa\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_qa_issue".
@@ -24,15 +28,14 @@ use yii\helpers\ArrayHelper;
  * @property Request $testRequest
  * @property User $createdBy
  */
-
 class Issue extends \app\components\TActiveRecord
 {
-    
+
     public function __toString()
     {
         return (string) $this->title;
     }
-    
+
     public static function getTypeOptions()
     {
         return [
@@ -41,19 +44,19 @@ class Issue extends \app\components\TActiveRecord
             "TYPE3"
         ];
     }
-    
+
     public function getType()
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-    
+
     const STATE_INACTIVE = 0;
-    
+
     const STATE_ACTIVE = 1;
-    
+
     const STATE_DELETED = 2;
-    
+
     public static function getStateOptions()
     {
         return [
@@ -62,13 +65,13 @@ class Issue extends \app\components\TActiveRecord
             self::STATE_DELETED => "Deleted"
         ];
     }
-    
+
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-    
+
     public function getStateBadge()
     {
         $list = [
@@ -80,7 +83,7 @@ class Issue extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-    
+
     public static function getActionOptions()
     {
         return [
@@ -89,15 +92,15 @@ class Issue extends \app\components\TActiveRecord
             self::STATE_DELETED => "Delete"
         ];
     }
-    
+
     const PRIORITY_MEDIUM = 0;
-    
+
     const PRIORITY_LOW = 1;
-    
+
     const PRIORITY_HIGH = 2;
-    
+
     const PRIORITY_CRITICAL = 3;
-    
+
     public static function getPriorityOptions()
     {
         return [
@@ -107,19 +110,18 @@ class Issue extends \app\components\TActiveRecord
             self::PRIORITY_CRITICAL => "Critical"
         ];
     }
-    
+
     public function getPriority()
     {
         $list = self::getPriorityOptions();
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
-    
+
     public static function getTestRequestOptions()
     {
-       
         return self::listData(Request::findActive()->all());
     }
-    
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -132,7 +134,7 @@ class Issue extends \app\components\TActiveRecord
         } else {}
         return parent::beforeValidate();
     }
-    
+
     /**
      *
      * @inheritdoc
@@ -141,7 +143,7 @@ class Issue extends \app\components\TActiveRecord
     {
         return '{{%qa_issue}}';
     }
-    
+
     /**
      *
      * @inheritdoc
@@ -230,7 +232,7 @@ class Issue extends \app\components\TActiveRecord
             ]
         ];
     }
-    
+
     /**
      *
      * @inheritdoc
@@ -249,7 +251,7 @@ class Issue extends \app\components\TActiveRecord
             'created_on' => Yii::t('app', 'Created On')
         ];
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -260,7 +262,7 @@ class Issue extends \app\components\TActiveRecord
             'id' => 'test_request_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -271,11 +273,11 @@ class Issue extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-    
+
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -283,7 +285,7 @@ class Issue extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-    
+
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -299,7 +301,7 @@ class Issue extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-    
+
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -308,17 +310,17 @@ class Issue extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-    
+
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
-    
+
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -334,7 +336,7 @@ class Issue extends \app\components\TActiveRecord
         if ($with_relations) {
             // testRequest
             $list = $this->testRequest;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -346,7 +348,7 @@ class Issue extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -359,19 +361,19 @@ class Issue extends \app\components\TActiveRecord
         }
         return $json;
     }
-    
+
     public function getControllerID()
     {
         return '/qa/' . parent::getControllerID();
     }
-    
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->description = $faker->text;
             $model->priority_id = 1;
@@ -381,37 +383,37 @@ class Issue extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-                
-                $model->description = isset($item['description']) ? $item['description'] : $faker->text;
-                
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->state_id = self::STATE_ACTIVE;
-                
-                $model->test_request_id = isset($item['test_request_id']) ? $item['test_request_id'] : 1;
-                if (! $model->save()) {
-                    self::log($model->getErrorsString());
-                }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->test_request_id = isset($item['test_request_id']) ? $item['test_request_id'] : 1;
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
             }
+        }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment("QA"))
             return true;
-            
-            if (User::hasRankGreaterThan(100))
-                return true;
-            
-                    return parent::isAllowed();
+
+        if (User::hasRankGreaterThan(100))
+            return true;
+
+        return parent::isAllowed();
     }
 }

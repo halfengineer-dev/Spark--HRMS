@@ -21,11 +21,11 @@ use app\models\search\User as UserSearchModel;
 use app\models\search\UserStatus as UserStatusModel;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Team;
+use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -50,7 +50,7 @@ class TeamController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -84,7 +84,7 @@ class TeamController extends TController
                     ],
                     [
                         'actions' => [
-                            'todo',
+                            'todo'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -158,12 +158,15 @@ class TeamController extends TController
         $dataProvider->query->andWhere([
             'state_id' => User::STATE_ACTIVE
         ]);
-        
+
         if (\Yii::$app->user->identity->hasRank(10000) && \Yii::$app->user->identity->type_id != '5') {
             $dataProvider->query->andWhere([
                 'not in',
                 'type_id',
-                ['5','6']
+                [
+                    '5',
+                    '6'
+                ]
             ]);
         } elseif (\Yii::$app->user->identity->hasRank(1000)) {
             $dataProvider->query->andWhere([
@@ -343,7 +346,7 @@ class TeamController extends TController
                 'type_id' => \Yii::$app->user->identity->type_id
             ]);
         }
-        $model= $dataProvider->getModels();
+        $model = $dataProvider->getModels();
         $response = UserStatus::todo($model);
         Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Your todo message has been sent successfully.');
         return $this->redirect('todo');

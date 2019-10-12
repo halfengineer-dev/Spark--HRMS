@@ -1,13 +1,18 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\company\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_company_identity".
@@ -272,7 +277,7 @@ class Identity extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -312,7 +317,7 @@ class Identity extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -336,7 +341,7 @@ class Identity extends \app\components\TActiveRecord
         if ($with_relations) {
             // company
             $list = $this->company;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -348,7 +353,7 @@ class Identity extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -373,7 +378,7 @@ class Identity extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->registration_no = $faker->text(10);
             $model->registration_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->pan = $faker->text(10);
@@ -396,26 +401,26 @@ class Identity extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->registration_no = isset($item['registration_no']) ? $item['registration_no'] : $faker->text(10);
-            
+
             $model->registration_date = isset($item['registration_date']) ? $item['registration_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->pan = isset($item['pan']) ? $item['pan'] : $faker->text(10);
-            
+
             $model->gst = isset($item['gst']) ? $item['gst'] : $faker->text(10);
-            
+
             $model->pf_no = isset($item['pf_no']) ? $item['pf_no'] : $faker->text(10);
-            
+
             $model->esi = isset($item['esi']) ? $item['esi'] : $faker->text(10);
-            
+
             $model->domain = isset($item['domain']) ? $item['domain'] : $faker->text(10);
-            
+
             $model->website = isset($item['website']) ? $item['website'] : $faker->text(10);
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
             $model->save();
         }

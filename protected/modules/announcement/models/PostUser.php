@@ -11,11 +11,10 @@
  */
 namespace app\modules\announcement\models;
 
-use Yii;
-use app\models\Feed;
-use app\models\User;
 use app\models\Department;
-use yii\helpers\ArrayHelper;
+use app\models\User;
+use Yii;
+
 /**
  * This is the model class for table "tbl_announcement_post_user".
  *
@@ -47,12 +46,12 @@ class PostUser extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-       return self::listData(User::findActive()->all());
+        return self::listData(User::findActive()->all());
     }
 
     public static function getDepartmentOptions()
     {
-       return self::listData(Department::findActive()->all());
+        return self::listData(Department::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;
@@ -60,7 +59,7 @@ class PostUser extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
+
     public static function getStateOptions()
     {
         return [

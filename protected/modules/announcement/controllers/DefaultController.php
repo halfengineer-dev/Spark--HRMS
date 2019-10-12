@@ -14,7 +14,6 @@ namespace app\modules\announcement\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\User;
 
 /**
  * Default controller for the `announcement` module

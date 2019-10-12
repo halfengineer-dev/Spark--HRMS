@@ -13,6 +13,8 @@ namespace app\modules\announcement\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\Department;
 use app\models\User;
 use app\modules\announcement\models\Post;
@@ -21,8 +23,6 @@ use app\modules\announcement\models\search\PostUser as PostUserSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * PostUserController implements the CRUD actions for PostUser model.

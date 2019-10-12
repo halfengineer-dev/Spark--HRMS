@@ -11,10 +11,9 @@
  */
 namespace app\modules\favorite\models;
 
-use Yii;
-use app\models\Feed;
 use app\models\User;
-use yii\helpers\ArrayHelper;
+use Yii;
+
 /**
  * This is the model class for table "tbl_favorite_quick_link".
  *
@@ -58,13 +57,13 @@ class QuickLink extends \app\components\TActiveRecord
             "EXTERNAL"
         ];
     }
-    
+
     public function getExplore()
     {
         $list = self::getExploreOptions();
         return isset($list[$this->explore_option]) ? $list[$this->explore_option] : 'Not Defined';
     }
-    
+
     const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;
@@ -354,7 +353,7 @@ class QuickLink extends \app\components\TActiveRecord
             }
         }
     }
-    
+
     public static function getQuickLinks()
     {
         $quick = QuickLink::find()->where([

@@ -1,13 +1,19 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\company\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_company_contact".
  *
@@ -264,7 +270,7 @@ class Contact extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['feeds'] = [
             'feeds',
             'Feed',
@@ -304,7 +310,7 @@ class Contact extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -324,7 +330,7 @@ class Contact extends \app\components\TActiveRecord
         if ($with_relations) {
             // company
             $list = $this->company;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -336,7 +342,7 @@ class Contact extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -361,7 +367,7 @@ class Contact extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->name = $faker->text(10);
             $model->landline_no = $faker->text(10);
             $model->mobile_no = $faker->text(10);
@@ -380,18 +386,18 @@ class Contact extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->name = isset($item['name']) ? $item['name'] : $faker->text(10);
-            
+
             $model->landline_no = isset($item['landline_no']) ? $item['landline_no'] : $faker->text(10);
-            
+
             $model->mobile_no = isset($item['mobile_no']) ? $item['mobile_no'] : $faker->text(10);
-            
+
             $model->email = isset($item['email']) ? $item['email'] : $faker->email;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
             $model->save();
         }

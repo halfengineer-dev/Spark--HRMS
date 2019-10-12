@@ -1,13 +1,20 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\finance\models;
 
 use app\models\Feed;
 use app\models\User;
 use Yii;
+
 /**
  * This is the model class for table "tbl_finance_expense_type".
  *
@@ -194,7 +201,7 @@ class ExpenseType extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Expenses'] = [
             'expenses',
             'Expense',
@@ -235,7 +242,9 @@ class ExpenseType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-         Expense::deleteRelatedAll(['type_id'=>$this->id]);
+        Expense::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return true;
     }
 
@@ -245,7 +254,7 @@ class ExpenseType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -260,7 +269,7 @@ class ExpenseType extends \app\components\TActiveRecord
         if ($with_relations) {
             // expenses
             $list = $this->expenses;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -272,7 +281,7 @@ class ExpenseType extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -309,24 +318,25 @@ class ExpenseType extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->state_id = 0;
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->title = isset($item['title']) ? $item['title'] :  $faker->text(10);
-                $model->state_id = self::STATE_ACTIVE;
-                
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->save();
+        }
     }
 }

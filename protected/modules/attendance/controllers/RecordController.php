@@ -15,6 +15,7 @@ use app\components\TActiveForm;
 use app\components\TController;
 use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\attendance\models\Holiday;
@@ -26,7 +27,6 @@ use app\modules\employee\models\Profile;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessRule;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -89,7 +89,7 @@ class RecordController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($cid = null)
+    public function actionIndex()
     {
         $model = new Record();
         $searchModel = new RecordSearch();
@@ -97,11 +97,9 @@ class RecordController extends TController
         $companies = Company::findActive()->all();
         $this->updateMenuItems();
         if (! empty($companies)) {
-            $get = Yii::$app->request->get('id');
-            $model->company_id = $get;
-
-            if (empty($get)) {
-                $model->company_id = 1;
+            $model->company_id = Yii::$app->request->get('id');
+            if ($model->company_id == null) {
+                $model->company_id = Company::MAIN_COMPANY;
             }
             return $this->render('companies', [
                 'model' => $model,
@@ -568,7 +566,7 @@ class RecordController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                       
+
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
@@ -610,7 +608,8 @@ class RecordController extends TController
                 'in',
                 'id',
                 $user_ids
-            ])->andWhere([
+            ])
+                ->andWhere([
                 '!=',
                 'role_id',
                 User::ROLE_ADMIN
@@ -744,24 +743,24 @@ class RecordController extends TController
 
     public function actionExport($id = null)
     {
-        $this->updateMenuItems('export');
         $month = date('m', strtotime("last month"));
         $year = date('Y', strtotime("last month"));
-
-        $get = Yii::$app->request->get();
-
-        if (isset($get['date'])) {
-            $ndate = $get['date'] . '-01';
+        $post = \yii::$app->request->post('date');
+        if ($post != null) {
+            $ndate = $post . '-01';
             $month = date('m', strtotime($ndate));
             $year = date('Y', strtotime($ndate));
         }
 
-        $users = User::findActive();
+        $users = User::findActive()->andWhere([
+            'not in',
+            'role_id',
+           [ User::ROLE_ADMIN]
+        ]);
         $result = [];
         $data = [];
         $user_ids = [];
         if ($id) {
-            $company = Company::findOne($id);
             $profile = Profile::findActive()->andWhere([
                 'company_id' => $id
             ]);
@@ -775,11 +774,13 @@ class RecordController extends TController
                 'in',
                 'id',
                 $user_ids
-            ])->andWhere([
+            ])
+                ->andWhere([
                 '!=',
                 'role_id',
                 User::ROLE_ADMIN
-            ])->orderBy([
+            ])
+                ->orderBy([
                 'full_name' => SORT_ASC
             ]);
         }
@@ -804,17 +805,10 @@ class RecordController extends TController
                 if ($state == "P") {
                     $attendance = $user->getAttendanceModel($i, $month, $year);
                     if ($attendance != null && $attendance->isDelayed()) {
-
-                        $start = date_create($attendance->getTotalTime());
-                        $end = date_create("09:30:00");
-                        $diff = date_diff($end, $start);
-
+                        $diff = date_diff(date_create("09:30:00"), date_create(($attendance->getTotalTime() != 0 ?$attendance->getTotalTime():"00:00:00" )));
                         $hours = $diff->h !== 0 ? $diff->h . " hour(s) " : null;
                         $mins = $diff->i !== 0 ? $diff->i . " mins" : null;
-
-                        $time = $hours . $mins;
-
-                        $mark = " ( " . $time . " less )";
+                        $mark = " ( " . $hours . $mins . " less )";
                     }
                 }
                 $result[$i] = $state . $mark;
@@ -849,7 +843,7 @@ class RecordController extends TController
             $data[] = $result;
         }
         $searchModel = [];
-
+        $this->updateMenuItems('export');
         return $this->render('export', [
             'items' => $data,
             'searchModel' => $searchModel
@@ -868,28 +862,28 @@ class RecordController extends TController
     {
         $model = new Record();
         $searchModel = new RecordSearch();
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        $get = Yii::$app->request->get();
-        if (isset($get['sync'])) {
+        $params = \Yii::$app->request->queryParams;
+        $post = Yii::$app->request->post();
+
+        if (isset($post['sync'])) {
             return $this->redirect([
                 'sync-attendence',
-                'date' => strtotime($get['Record']['day'])
+                'date' => strtotime($post['Record']['day'])
             ]);
         }
-        if (\yii::$app->request->isAjax && $model->load($get)) {
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
 
-        if (! empty($get)) {
-            $model->company_id = $get['cid'];
+        if ($cid != null) {
+            $model->company_id = $cid;
         } else {
-            $model->company_id = 1;
+            $model->company_id = Company::MAIN_COMPANY;
         }
-        if (isset($get['Record']['day'])) {
-            $date = $get['Record']['day'];
-            $model->day = $date;
-            $model->setAttribute('day', $date);
+        if (isset($post['Record']['day'])) {
+            $date = $post['Record']['day'];
+            $params['Record']['day'] = $date;
         }
         if ($user_id != null) {
             $user = User::findOne($user_id);
@@ -905,18 +899,20 @@ class RecordController extends TController
                     $user = User::find()->where([
                         'id' => $user->resume_id,
                         'state_id' => User::STATE_ACTIVE
-                    ])->andWhere([
+                    ])
+                        ->andWhere([
                         '!=',
                         'role_id',
                         User::ROLE_ADMIN
-                    ]);
+                    ])
+                        ->one();
                     if (! empty($user)) {
                         Record::mark($date, $user);
                     }
                 }
             }
         }
-        
+        $dataProvider = $searchModel->search($params);
         return $this->render('mark', [
             'model' => $model,
             'date' => $date,

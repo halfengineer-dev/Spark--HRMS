@@ -1,7 +1,13 @@
 <?php
 /**
+ *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 namespace app\modules\poll\models;
 
@@ -182,7 +188,7 @@ class Type extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -208,7 +214,9 @@ class Type extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        Post::deleteRelatedAll(['type_id' => $this->id]);
+        Post::deleteRelatedAll([
+            'type_id' => $this->id
+        ]);
         return true;
     }
 
@@ -218,7 +226,7 @@ class Type extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -233,7 +241,7 @@ class Type extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -270,24 +278,25 @@ class Type extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
-            $model->state_id = $states[rand(0, count($states)-1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
             $model->created_by_id = User::getCurrentUser();
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->title = isset($item['title']) ? $item['title'] :  $faker->text(10);
-                $model->state_id = self::STATE_ACTIVE;
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+            $model->state_id = self::STATE_ACTIVE;
+            $model->save();
+        }
     }
 }

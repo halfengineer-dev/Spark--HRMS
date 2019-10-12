@@ -9,7 +9,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
- 
 namespace app\modules\inventory\controllers;
 
 use app\components\TActiveForm;
@@ -47,7 +46,7 @@ class ItemController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -57,7 +56,7 @@ class ItemController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -112,7 +111,7 @@ class ItemController extends TController
         $model = new Item();
         $model->loadDefaultValues();
         $model->state_id = Item::STATE_ACTIVE;
-        
+
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
@@ -122,7 +121,7 @@ class ItemController extends TController
          * throw new NotFoundHttpException('The requested resume does not exist.');
          * }
          */
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'type_id' => Type::class
@@ -151,7 +150,7 @@ class ItemController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -165,45 +164,46 @@ class ItemController extends TController
             'model' => $model
         ]);
     }
+
     /**
      * Clone an existing Item model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Item();
         $model->loadDefaultValues();
         $model->state_id = Item::STATE_ACTIVE;
-        
-        $model->title  = $old->title;
-        
-        $model->min_threshold  = $old->min_threshold;
-        
-        $model->max_threshold  = $old->max_threshold;
-        
-        $model->type_id  = $old->type_id;      
-        
-        $model->current_stock  = $old->current_stock;
-        
-        $model->company_id  = $old->company_id;     
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+
+        $model->title = $old->title;
+
+        $model->min_threshold = $old->min_threshold;
+
+        $model->max_threshold = $old->max_threshold;
+
+        $model->type_id = $old->type_id;
+
+        $model->current_stock = $old->current_stock;
+
+        $model->company_id = $old->company_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
 
     /**
@@ -216,7 +216,7 @@ class ItemController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -261,7 +261,7 @@ class ItemController extends TController
         }
         return $response;
     }
-    
+
     /**
      * Finds the Item model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -273,10 +273,10 @@ class ItemController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Item::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -286,7 +286,7 @@ class ItemController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -354,7 +354,7 @@ class ItemController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {

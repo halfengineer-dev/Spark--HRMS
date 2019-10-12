@@ -11,17 +11,17 @@
  */
 namespace app\modules\company\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\company\models\Contact;
 use app\modules\company\models\search\Contact as ContactSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
+use Yii;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
+use yii\web\NotFoundHttpException;
 
 /**
  * ContactController implements the CRUD actions for Contact model.

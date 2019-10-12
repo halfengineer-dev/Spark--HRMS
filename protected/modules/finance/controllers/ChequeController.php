@@ -26,7 +26,6 @@ use Yii;
 use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\web\UploadedFile;
 
 /**
  * ChequeController implements the CRUD actions for Cheque model.
