@@ -1014,7 +1014,7 @@ class Task extends \app\components\TActiveRecord
 
     public static function getMy($user_id = null)
     {
-        if ($user_id == null) {
+        if ($user_id === null) {
             $user_id = \Yii::$app->user->id;
         }
         $task = self::find()->Where([
@@ -1027,11 +1027,10 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_NEW
             ]
         ]);
-        if (! User::isAdmin()) {
-            $task->andWhere([
-                'assign_to_id' => $user_id
-            ]);
-        }
+
+        $task->andWhere([
+            'assign_to_id' => $user_id
+        ]);
 
         return $task;
     }

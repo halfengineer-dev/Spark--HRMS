@@ -296,6 +296,7 @@ class Request extends \app\components\TActiveRecord
         }
         return self::getCurrentUser();
     }
+
     /**
      *
      * @inheritdoc
@@ -1092,11 +1093,9 @@ class Request extends \app\components\TActiveRecord
                 self::STATE_CLOSED
             ]
         ]);
-        if (! User::isAdmin()) {
-            $request->andWhere([
-                'assign_to_id' => $user_id
-            ]);
-        }
+        $request->andWhere([
+            'assign_to_id' => $user_id
+        ]);
 
         return $request;
     }
