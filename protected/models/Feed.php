@@ -232,7 +232,7 @@ class Feed extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::class, [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -243,7 +243,7 @@ class Feed extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ]);
+        ])->cache();
     }
 
     public function getModel()
@@ -341,7 +341,7 @@ class Feed extends \app\components\TActiveRecord
 
     public static function getRecentFeeds($project_id = null, $page = null)
     {
-        $query = Feed::find()->cache(1);
+        $query = Feed::find()->cache();
         
         if (\Yii::$app->user->identity->role_id == User::ROLE_ADMIN) {
             if ($project_id != null)
