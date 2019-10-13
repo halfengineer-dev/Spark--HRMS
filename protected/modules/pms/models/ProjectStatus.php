@@ -52,7 +52,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->hasRank(10000))
             return true;
 
-        if (User::hasDepartment("HR") && \Yii::$app->user->identity->hasRank('100'))
+        if (User::hasDepartment("HR"))
             return true;
 
         if ($this->project->manager_id == Yii::$app->user->identity->id)
@@ -364,7 +364,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
- 
+
                     break;
                 case self::STATE_DRAFT:
                     return false;
@@ -381,63 +381,40 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function todayProjectWorkTime()
     {
-        $work_time = 0;
-        $time = 0;
-        $date = date('Y-m-d');
-        $query = Task::find()->where([
-            'project_id' => $this->project_id
+        $timers = Timer::find()->where([
+            'created_by_id' => Yii::$app->user->id
         ]);
-        $query->andWhere([
-            'assign_to_id' => Yii::$app->user->id
+
+        $timers->andWhere([
+            'like',
+            'DATE(`created_on`)',
+            date('Y-m-d')
         ]);
-        $query->orderBy([
-            'state_id' => SORT_DESC
-        ]);
-        $tasks = $query;
 
-        if ($tasks != null) {
+        $work_time = $timers->sum('work_time');
 
-            foreach ($tasks->each() as $task) {
+        if ($timers->count() > 0) {
 
-                $commits = Commit::find()->where([
-                    'task_id' => $task->id,
-                    'DATE(created_on)' => $date
-                ])->all();
+            $tasks = [];
+            foreach ($timers->each() as $timer) {
 
-                $timers = Timer::find()->where([
-                    'created_by_id' => Yii::$app->user->id
-                ]);
-                $timers->andWhere([
-                    'task_id' => $task->id
-                ]);
-                $timers->andWhere([
-                    'like',
-                    'DATE(`created_on`)',
-                    date('Y-m-d')
-                ]);
-
-                if ($timers->count() > 0) {
-                    $this->work_done .= $task->linkify() . ' [' . $task->created_on . ' ] [' . $task->getPriority($task->priority_id) . ' ] [' . $task->getState($task->state_id) . ']' . "<br/>";
-                    if (! empty($commits)) {
-                        foreach ($commits as $commit) {
-                            $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->url . "<br/><br/>";
-                        }
-                    } else {
-                        $this->work_done .= "<br/>" . "No commit found." . "<br/>";
-                    }
-                    foreach ($timers->each() as $timer) {
-
-                        if ($timer->state_id != Timer::STATE_STOP) {
-                            $timer->stopTimer();
-                        }
-                        $time = ($work_time + $timer->work_time);
-                        $work_time = $time;
-                    }
+                if ($timer->state_id != Timer::STATE_STOP) {
+                    $timer->stopTimer();
                 }
+                $tasks[] = $timer->task;
             }
-            $work_time = gmdate("H:i:s", $work_time);
         }
+        foreach ($tasks as $task) {
 
+            $this->work_done .= $task->linkify() . ' [' . $task->created_on . ' ] [' . $task->getPriority() . ' ] [' . $task->getState() . ']' . "<br/>";
+            if (! empty($task->commits)) {
+                foreach ($task->commits as $commit) {
+                    $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->linkify() . "<br/><br/>";
+                }
+            } else {
+                $this->work_done .= "<br/>" . "No commit found." . "<br/>";
+            }
+        }
         return $work_time;
     }
 

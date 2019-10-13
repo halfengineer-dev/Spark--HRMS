@@ -226,7 +226,7 @@ class Task extends \app\components\TActiveRecord
         ]);
     }
 
-    public static function getMilestoneOptions()
+    public function getMilestoneOptions()
     {
         return self::listData($this->project->getMilestoneOptions());
     }
@@ -238,7 +238,7 @@ class Task extends \app\components\TActiveRecord
         ]);
     }
 
-    public static function getDuplicateOptions()
+    public function getDuplicateOptions()
     {
         return self::listData($this->project->getTasks());
     }

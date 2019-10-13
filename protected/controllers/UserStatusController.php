@@ -144,24 +144,21 @@ class UserStatusController extends TController
      */
     public function actionAdd()
     {
-        $model = new UserStatus();
-        $date = date('Y-m-d');
-        $model->loadDefaultValues();
-        $model->date = $date;
-        $model->extra_time = 0;
-        $model->state_id = UserStatus::STATE_SUBMITTED;
         $today_status = UserStatus::findOne([
             'date' => date('Y-m-d'),
             'created_by_id' => Yii::$app->user->id
         ]);
 
         if ($today_status != null) {
-            $status_id = $today_status->id;
-            $this->redirect([
-                'update',
-                'id' => $status_id
-            ]);
+            return $this->redirect($today_status->getUrl('update'));
         }
+        $model = new UserStatus();
+        $date = date('Y-m-d');
+        $model->loadDefaultValues();
+        $model->date = $date;
+        $model->extra_time = 0;
+        $model->state_id = UserStatus::STATE_SUBMITTED;
+
         $model->work_done = "";
         $model->work_pending = "";
         $model->work_time = "00:00:00";

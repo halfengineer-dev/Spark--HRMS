@@ -213,8 +213,9 @@ class ProjectStatusController extends TController
                         'id' => $today_status->id
                     ]);
                 }
-                $model->save();
-                return $this->goBack($model->getUrl());
+                if ($model->save()) {
+                    return $this->goBack($model->getUrl());
+                }
             }
         }
         $this->updateMenuItems();
@@ -242,8 +243,9 @@ class ProjectStatusController extends TController
         }
         if ($model->load($post)) {
             $model->work_time = strtotime($post['ProjectStatus']['work_time']) - strtotime("Today");
-            $model->save();
-            return $this->redirect($model->getUrl());
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [

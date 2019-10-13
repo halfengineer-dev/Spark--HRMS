@@ -12,7 +12,6 @@
 namespace app\models;
 
 use app\modules\attendance\models\LeaveRequest;
-use app\modules\attendance\models\Record;
 use app\modules\employee\models\Profile;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
@@ -51,7 +50,7 @@ class UserStatus extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->hasRank(10000))
             return true;
 
-        if (User::hasDepartment("HR") && \Yii::$app->user->identity->hasRank('100'))
+        if (User::hasDepartment("HR") )
             return true;
 
         if ($this->created_by_id == Yii::$app->user->identity->id)
@@ -300,14 +299,14 @@ class UserStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                    if (! Yii::$app->user->identity->hasRank("9000") && ! User::hasDepartment("HR")) {
+                    if (!(Yii::$app->user->identity->hasRank(10000) ||  User::hasDepartment("HR"))) {
                         return false;
                     }
                     break;
                 case self::STATE_DRAFT:
                     return false;
                 case self::STATE_REJECTED:
-                    if (! Yii::$app->user->identity->hasRank("9000") && ! User::hasDepartment("HR")) {
+                    if (!(Yii::$app->user->identity->hasRank(10000) ||  User::hasDepartment("HR"))) {
                         return false;
                     }
                     break;
