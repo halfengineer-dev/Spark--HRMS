@@ -178,7 +178,7 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('asset')) {
-                $nav_left['asset'] = \app\modules\asset\Module::subNav();
+            $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
         if (yii::$app->hasModule('report')) {
             $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', User::hasRankGreaterThan(9000), [
@@ -210,21 +210,21 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Template'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Announcement'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'User Exit'), '//employee/relieve', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Category'), '//announcement/category', 'lock',User::isAdmin())
+                self::addMenu(Yii::t('app', 'Category'), '//announcement/category', 'lock', User::isAdmin())
             ]);
         }
         if (yii::$app->hasModule('finance')) {
             $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'key ', User::hasDepartment("HR") && User::hasRole('Manager'), [
-                self::addMenu(Yii::t('app', 'Home'), '//finance', 'lock',  User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Expense'), '//finance/expense', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Home'), '//finance', 'lock', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Expense'), '//finance/expense', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock',User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'lock',  User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::hasDepartment("HR") && User::hasRole('Manager'))
             ]);
@@ -261,16 +261,24 @@ abstract class TBaseController extends Controller
                 $nav_left['workflow'] = \app\modules\workflow\Module::subNav();
         }
 
-//         if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
-//             // VarDumper::dump($nav_left[$this->module->id]['items']);
-//             $this->nav_left = $nav_left[$this->module->id]['items'];
-//             if (! empty($this->nav_left)) {
-//                 $this->nav_left[] = self::addMenu(Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
-//                 return $this->nav_left;
-//             }
-//         }
+        // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
+        // // VarDumper::dump($nav_left[$this->module->id]['items']);
+        // $this->nav_left = $nav_left[$this->module->id]['items'];
+        // if (! empty($this->nav_left)) {
+        // $this->nav_left[] = self::addMenu(Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
+        // return $this->nav_left;
+        // }
+        // }
 
         $this->nav_left = $nav_left;
         return $this->nav_left;
+    }
+
+    public function render($view, $params = [])
+    {
+        if (\yii::$app->request->isAjax) {
+            return parent::renderAjax($view, $params);
+        }
+        return parent::render($view, $params);
     }
 }

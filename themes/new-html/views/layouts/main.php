@@ -92,11 +92,11 @@
                             'layout' => 'inline',
                             'id' => 'search-form',
                         
-                            'action' => Url::toRoute('/site/search'),
+                            'action' => Url::toRoute('/search'),
                             'method' => 'get'
                         ]);
                         ?>
-                     <?php echo Html::input('text','q', Yii::$app->request->getQueryParam('q',''))?>
+                     <?php echo Html::input('text','q', Yii::$app->request->getQueryParam('q'))?>
                      <?php   TActiveForm::end();  ?>
                   </div>
                </div>

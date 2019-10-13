@@ -5,29 +5,49 @@
  */
 namespace app\models\search;
 
-use Yii;
+use app\models\Department as DepartmentModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\models\Department as DepartmentModel;
 
 /**
  * Department represents the model behind the search form about `app\models\Department`.
  */
 class Department extends DepartmentModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'state_id'], 'integer'],
-            [['manager_id'], 'string'],
-            [['title', 'email', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'state_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'manager_id'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'title',
+                    'email',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -35,9 +55,12 @@ class Department extends DepartmentModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -49,16 +72,16 @@ class Department extends DepartmentModel
     {
         $query = DepartmentModel::find()->alias('d')->joinWith('manager as m');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
@@ -66,11 +89,31 @@ class Department extends DepartmentModel
             'd.state_id' => $this->state_id
         ]);
 
-        $query->andFilterWhere(['like', 'd.id', $this->id])
-            ->andFilterWhere(['like', 'd.title', $this->title])
-            ->andFilterWhere(['like', 'd.email', $this->email])
-            ->andFilterWhere(['like', 'd.created_on', $this->created_on])
-            ->andFilterWhere(['like', 'm.full_name', $this->manager_id]);
+        $query->andFilterWhere([
+            'like',
+            'd.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'd.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'd.email',
+            $this->email
+        ])
+            ->andFilterWhere([
+            'like',
+            'd.created_on',
+            $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'm.full_name',
+            $this->manager_id
+        ]);
 
         return $dataProvider;
     }
