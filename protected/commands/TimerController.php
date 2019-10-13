@@ -9,7 +9,7 @@ namespace app\commands;
 use app\components\Settings;
 use app\components\TConsoleController;
 use app\models\User;
-use app\modules\announcement\models\Post;
+use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\backup\helpers\MysqlBackup;
 use app\modules\employee\models\Profile;
 use app\modules\massemailer\models\EmailQueue;
@@ -71,33 +71,21 @@ class TimerController extends TConsoleController
      */
     
     public function actionBirthdayPost() {
+        self::log(__FUNCTION__);
+        $cur_mnth_date = '-'.date('m-d');
         
-        $today_bday = [];
-        $date = date('Y-m-d');
-        $cur_mnth_date = date('m-d');
-        
-        $users = User::findAll(['state_id' => User::STATE_ACTIVE]);
+        $query = Profile::find();
+        $query->where(['like',
+            'date_of_birth',$cur_mnth_date
+        ]);
      
-        foreach ($users as $user) {
-      
-            if(isset($user->profile)){
-                if($user->profile->state_id == Profile::STATE_ACTIVE){
-                    
-                    $birth_date = $user->profile->date_of_birth;
-                    $bday = date('m-d',strtotime($birth_date));
-                    
-                    if($bday == $cur_mnth_date) {
-                        $today_bday[] = $user->profile;
-                    }
-                }
-            }
-           
-        }
+        $today_bday = $query->all();
        
         if(!empty($today_bday)){
             $title   = "Happy Birthday ".implode(',',$today_bday).' !';
-            $content = "Today is the Birthday of ".implode(',',$today_bday);
-            Post::addAnnouncement($title, $content);
+            $content = "Happy Birthday to  ".implode(',',$today_bday);
+            AnnouncementPost::addAnnouncement($title, $content);
+            self::log($title);
         }
     }
 }

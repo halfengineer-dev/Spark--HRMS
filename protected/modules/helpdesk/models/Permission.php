@@ -77,9 +77,9 @@ class Permission extends \app\components\TActiveRecord
             self::STATE_NEW => "New",
             self::STATE_ASSIGNED => "Assigned",
             self::STATE_INPROGRESS => "InProgress",
-            self::STATE_UNDERREVIEW => "UnderReview",
+            self::STATE_UNDERREVIEW => "Completed",
             self::STATE_HOLD => "Hold",
-            self::STATE_FIXED => "Fixed",
+            self::STATE_FIXED => "Closed",
             self::STATE_REJECTED => "Rejected"
         ];
     }
@@ -167,10 +167,17 @@ class Permission extends \app\components\TActiveRecord
 
     public function getManagerId()
     {
+        if ( $this->helpdesk->manager->isActive())
+        {
+            return $this->helpdesk->manager_id;
+        }
         $department = Department::find()->where([
-            'id' => $this->helpdesk_id
+            'title' => $this->helpdesk->title
         ])->one();
-        return $department->manager_id;
+        if ($department != null) {
+            return $department->manager_id;
+        }
+        return self::getCurrentUser();
     }
 
     /**
@@ -425,29 +432,21 @@ class Permission extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_FIXED:
-                    if (\Yii::$app->user->id == $this->created_by_id)
-                        return true;
                     break;
                 case self::STATE_NEW:
-                    return true;
                     break;
                 case self::STATE_ASSIGNED:
-                    return true;
                     break;
                 case self::STATE_INPROGRESS:
-                    return true;
                     break;
                 case self::STATE_UNDERREVIEW:
-                    return true;
+
                     break;
                 case self::STATE_HOLD:
-                    return true;
                     break;
                 case self::STATE_REJECTED:
-                    return true;
                     break;
             }
-            return false;
         }
         // TODO : start here
 
@@ -670,15 +669,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
-            return true;
-        }
-
-        if (Yii::$app->user->identity->hasRole('GeneralManager')) {
-            return true;
-        }
-
-        if ($this->helpdesk->manager_id == Yii::$app->user->id) {
+        if (User::hasDepartment('IT')) {
             return true;
         }
 

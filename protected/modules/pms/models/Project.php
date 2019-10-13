@@ -149,17 +149,9 @@ class Project extends \app\components\TActiveRecord
         ])->all();
     }
 
-    public function getPlatformsSelected()
+    public function getPlatformsOptions()
     {
-        return ProjectPlatform::find()->where([
-            'project_id' => $this->id
-        ]);
-    }
-
-    public static function getPlatformsOptions($id)
-    {
-
-        return self::listData(Platform::find()->joinWith('project as p')->andWhere([ 'p.project_id' => $id ])->all());
+        return self::listData(Platform::find()->joinWith('project as p')->andWhere([ 'p.project_id' => $this->id ])->all());
     }
 
     public static function getStateOptions()
@@ -1060,23 +1052,25 @@ class Project extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NSY:
-                    if (! $this->isAllowed())
+                    if (! User::isAdmin())
                         return false;
 
                     break;
                 case self::STATE_MAINTANCE:
                     $this->actual_end_date = date('Y-m-d H:i:s');
-                    if (! $this->isAllowed())
-                        return false;
                     break;
                 case self::STATE_FAILED:
                 case self::STATE_CLOSED:
-                    $this->actual_end_date = date('Y-m-d H:i:s');
-                    if (! ($this->conclusion))
+                    
+                    if ( empty($this->conclusion))
+                    {
                         Yii::$app->response->redirect([
                             'pms/project/conclusion',
                             'id' => $this->id
                         ])->send();
+                        return false;
+                    }
+                    $this->actual_end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_DEV:
                 case self::STATE_PLAN:

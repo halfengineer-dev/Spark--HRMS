@@ -364,25 +364,14 @@ class ProjectStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                    if (Yii::$app->user->identity->hasRank("9000")) {
-                        return true;
-                    }
-
-                    if (User::hasDepartment("HR")) {
-                        return true;
-                    }
+ 
                     break;
                 case self::STATE_DRAFT:
                     return false;
                 case self::STATE_REJECTED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                    if (Yii::$app->user->identity->hasRank("9000")) {
-                        return true;
-                    }
-                    if (User::hasDepartment("HR") && ! ($this->created_by_id == Yii::$app->user->id)) {
-                        return true;
-                    }
+
                 case self::STATE_SUBMITTED:
                     break;
             }

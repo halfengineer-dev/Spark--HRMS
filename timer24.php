@@ -18,6 +18,7 @@ function cmd($application, $cmd)
     try {
         $application->runAction($cmd);
     } catch (\Exception $ex) {
+        dlog('Command Failed:' . $cmd);
         dlog($ex->getMessage());
         dlog($ex->getTraceAsString());
     }
@@ -25,12 +26,22 @@ function cmd($application, $cmd)
 
 cmd($application, 'timer/expire');
 cmd($application, 'timer/today');
+
+// PMS module
 cmd($application, 'pms/project/update');
 cmd($application, 'pms/project/update-state');
+
+// Attendance
 cmd($application, 'attendance/record/sync-attendence');
 cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
-cmd($application, 'helpdesk/ticket/check-ticket');
+
+// Helpdesk
+cmd($application, 'helpdesk/timer/reminder');
+cmd($application, 'helpdesk/timer/expire-tickets');
+cmd($application, 'helpdesk/timer/expire-permissions');
+
+
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'timer/birthday-post');
 cmd($application, 'training/session/reminder');

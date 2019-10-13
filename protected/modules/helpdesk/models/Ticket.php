@@ -82,7 +82,7 @@ class Ticket extends \app\components\TActiveRecord
             self::STATE_INPROGRESS => "InProgress",
             self::STATE_UNDERREVIEW => "UnderReview",
             self::STATE_HOLD => "Hold",
-            self::STATE_FIXED => "Fixed",
+            self::STATE_FIXED => "Completed",
             self::STATE_REJECTED => "Rejected"
         ];
     }
@@ -174,8 +174,12 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getManagerId()
     {
+        if ( $this->helpdesk->manager->isActive())
+        {
+            return $this->helpdesk->manager_id;
+        }
         $department = Department::find()->where([
-            'id' => $this->helpdesk_id
+            'title' => $this->helpdesk->title
         ])->one();
         if ($department != null) {
             return $department->manager_id;
@@ -408,11 +412,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
-            return true;
-        }
-
-        if (Yii::$app->user->identity->hasRole('GeneralManager')) {
+        if (User::hasDepartment('IT')) {
             return true;
         }
 
@@ -480,37 +480,32 @@ class Ticket extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_FIXED:
-                    if (\Yii::$app->user->id == $this->created_by_id)
-                        return true;
                     break;
                 case self::STATE_NEW:
-                    return true;
+                    return false;
                     break;
                 case self::STATE_ASSIGNED:
-                    return true;
+
                     break;
                 case self::STATE_INPROGRESS:
-                    return true;
+
                     break;
                 case self::STATE_UNDERREVIEW:
                     $this->stopTimer();
-                    if (! $this->conclusion) {
-                        Yii::$app->response->redirect([
-                            'helpdesk/ticket/conclusion',
-                            'id' => $this->id
-                        ])->send();
+                    if (empty($this->conclusion)) {
+                        Yii::$app->response->redirect($this->getUrl('conclusion'))->send();
+                        return false;
                     }
 
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_HOLD:
-                    return true;
+
                     break;
                 case self::STATE_REJECTED:
-                    return true;
+
                     break;
             }
-            return false;
         }
         // TODO : start here
         return true;

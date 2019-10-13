@@ -32,13 +32,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="col-sm-6">
+			<?php if ( isset($model->conclusion)){?>
 				<p>
-					<strong>Ticket Code: </strong>
-		<?= date('Y', strtotime($model->created_on)).":". $model->id?>
-		</p>
-				<p>
-					<strong>CONCLUSION : </strong> <?php echo $model->conclusion;?>  </p>
+					<strong>CONCLUSION : </strong> <?php echo nl2br($model->conclusion);?>  </p>
 				<hr />
+				<?php }?>
 						<?php  echo HtmlPurifier::process($model->description);?>
 		</div>
 
@@ -46,7 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'ticket-detail-view',
         'model' => $model,
         'options' => [
@@ -105,7 +103,7 @@ if (Yii::$app->user->id == $model->assign_to_id) {
 		<div class="panel">
        <?php
 
-echo UserAction::widget([
+    echo UserAction::widget([
         'model' => $model,
         'attribute' => 'state_id',
         'states' => $model->getStateOptions()

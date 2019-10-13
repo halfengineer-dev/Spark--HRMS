@@ -108,7 +108,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-                        $this->context->addPanelUrl('Platforms [' . $model->getPlatformsSelected()
+                        $this->context->addPanelUrl('Platforms [' . $model->getProjectPlatforms()
                             ->count() . ']', Url::toRoute([
                             'project-platform/index',
                             'id' => $model->id

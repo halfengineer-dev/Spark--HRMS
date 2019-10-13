@@ -47,6 +47,7 @@ use yii\data\ActiveDataProvider;
  * @property User $createdBy
  * @property TestPlan $testPlan
  * @property Type $type
+ * @property Project $project
  */
 class Request extends \app\components\TActiveRecord
 {
@@ -56,7 +57,7 @@ class Request extends \app\components\TActiveRecord
         return 'TR-' . $this->id . ':' . $this->title;
     }
 
-    public static function getPlatformOptions()
+    public  function getPlatformOptions()
     {
         return self::listData(Platform::find()->all());
     }
@@ -576,28 +577,22 @@ class Request extends \app\components\TActiveRecord
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
+            if ($old_state == self::STATE_CLOSED) {
+                return false;
+            }
             switch ($this->state_id) {
                 case self::STATE_REJECTED:
-                    if ($old_state == self::STATE_CLOSED) {
-                        return false;
-                    }
                     break;
-                case self::STATE_ASSIGNED:
-                    if ($old_state == self::STATE_CLOSED)
-                        return false;
+                case self::STATE_ASSIGNED: 
                     break;
                 case self::STATE_INPROGRESS:
                     $this->start_date = date("Y-m-d");
                     break;
                 case self::STATE_INREVIEW:
-                    if (! $this->isAllowed())
-                        return false;
-
                     $this->end_date = date('Y-m-d');
                     break;
-
                 case self::STATE_HOLD:
-                    $this->start_date = date("Y-m-d");
+                    //$this->start_date = date("Y-m-d");
                     break;
                 case self::STATE_CLOSED:
                     // $this->end_date = date("Y-m-d H:i:s");
@@ -670,8 +665,14 @@ class Request extends \app\components\TActiveRecord
             'model' => $this
         ]);
         $to_mail = $this->assignTo->email;
-        EmailQueue::sendEmailToAdmins([
+        EmailQueue::add([
             'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], true);
+        EmailQueue::add([
+            'to' => $this->project->manager->email,
             'subject' => $sub,
             'html' => $message,
             'model' => $this

@@ -13,6 +13,7 @@ namespace app\modules\helpdesk\models;
 
 use app\models\User;
 use Yii;
+use app\models\EmailQueue;
 
 /**
  * This is the model class for table "tbl_helpdesk_type".
@@ -40,7 +41,7 @@ class Type extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return self::listData(User::findActive()->all());
+        return self::listData(User::getUsersByRank(1000));
     }
 
     public static function getTypeOptions()
@@ -453,10 +454,9 @@ class Type extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-        $i = 5;
+
         foreach ($data as $item) {
             $model = new self();
-            $model->id = $i;
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
 
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
@@ -465,10 +465,82 @@ class Type extends \app\components\TActiveRecord
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
-            }
-            $i ++;
+            $model->save();
+  
+        }
+    }
+    public function remindTickets()
+    {
+        $query = Ticket::find()->where([
+            'in',
+            'state_id',
+            [
+                Ticket::STATE_NEW,
+                Ticket::STATE_ASSIGNED,
+                Ticket::STATE_INPROGRESS
+            ]
+        ]);
+        $query->andWhere([
+            'helpdesk_id' => $this->id
+        ]);
+        
+        $query->andWhere([
+            'DATE(`created_on`)' => date('Y-m-d', strtotime('-1 days'))
+        ]);
+
+        
+        if ($query->count() > 0) {
+
+            
+            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticketList.php', [
+                'tickets' => $query->all()
+            ]);
+
+            $sub = '[Tickets] :' . "List of tickets not considered yet.";
+            
+            EmailQueue::add([
+                'to' => $this->manager->email,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+
+        }
+    }
+    public function remindPermissions()
+    {
+        $query = Permission::find()->where([
+            'in',
+            'state_id',
+            [
+                Ticket::STATE_NEW,
+                Ticket::STATE_ASSIGNED,
+                Ticket::STATE_INPROGRESS
+            ]
+        ]);
+        $query->andWhere([
+            'helpdesk_id' => $this->id
+        ]);
+        
+        $query->andWhere([
+            'DATE(`created_on`)' => date('Y-m-d', strtotime('-1 days'))
+        ]);
+        
+        
+        if ($query->count() > 0) {
+            
+            
+            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticketList.php', [
+                'tickets' => $query->all()
+            ]);
+            
+            $sub = '[Tickets] :' . "List of tickets not considered yet.";
+            
+            EmailQueue::add([
+                'to' => $this->manager->email,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+            
         }
     }
 }

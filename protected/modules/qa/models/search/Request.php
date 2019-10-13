@@ -112,6 +112,7 @@ class Request extends RequestModel
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
+                    'state_id' => SORT_ASC,
                     'id' => SORT_DESC
                 ]
             ]

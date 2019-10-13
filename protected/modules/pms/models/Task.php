@@ -685,51 +685,42 @@ class Task extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NEW:
-                    if ($old_state != self::STATE_ASSIGNED) {
+                    if (!User::isAdmin()) {
                         return false;
                     }
                     break;
                 case self::STATE_ASSIGNED:
                     $this->conclusion = null;
-                    if ($old_state != self::STATE_NEW)
-                        return false;
+                    
                     break;
                 case self::STATE_INPROGRESS:
-                    // $this->start_date = date("Y-m-d H:i:s");
+                    $this->start_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_UNDERREVIEW:
                     if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRole("Manager"))) {
-                        $this->addError('state_id', '<br/> You cannot mark the task under-review as there is no commit on the task.');
+                        $this->addError('state_id', 'You cannot mark the task under-review as there is no commit on the task.');
                         return false;
                     }
                     $this->stopTimer();
-                    if (! $this->conclusion) {
-                        Yii::$app->response->redirect([
-                            'pms/task/conclusion',
-                            'id' => $this->id
-                        ])->send();
+                    if (empty($this->conclusion)) {
+                        Yii::$app->response->redirect($this->getUrl('conclusion'))->send();
                         return false;
                     }
 
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
-                    $this->end_date = date("Y-m-d H:i:s");
+                    //$this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_HOLD:
-                    $this->end_date = date("Y-m-d H:i:s");
+                    //$this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_CLOSED:
-                    $this->end_date = date("Y-m-d H:i:s");
+                    //$this->end_date = date("Y-m-d H:i:s");
                     break;
             }
         }
-        /*
-         * if ($this->isNewRecord) {
-         * if (isset($this->assign_to_id) && $this->state_id == self::STATE_NEW)
-         * $this->state_id = self::STATE_ASSIGNED;
-         * }
-         */
+
         return true;
     }
 

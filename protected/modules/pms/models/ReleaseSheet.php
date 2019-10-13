@@ -277,16 +277,24 @@ class ReleaseSheet extends \app\components\TActiveRecord
                     break;
                 case self::STATE_RELEASED:
                     $department = Department::findActive();
-                    if (! empty($department)) {
-                        $subject = "ReleaseSheet - " . date('Y.m.d');
-                        foreach ($department->each() as $department) {
-                            $to = $department->email;
-                            $response = $this->sendMail($to, $subject);
-                        }
+
+                    $subject = "ReleaseSheet - " . date('Y.m.d');
+                    $message = \yii::$app->view->renderFile('@app/modules/pms/template/releaseSheet.php', [
+                        'model' => $this
+                    ]);
+
+                    foreach ($department->each() as $department) {
+                        $to = $department->email;
+
+                        EmailQueue::add([
+                            'to' => $to,
+                            'subject' => $subject,
+                            'html' => $message
+                        ], true);
                     }
-                    if ($response) {
-                        Yii::$app->session->setFlash('success', 'Thank you!!! ReleaseSheet has been sent.');
-                    }
+
+                    Yii::$app->session->setFlash('success', 'Thank you!!! ReleaseSheet has been sent.');
+
                     break;
             }
         }
@@ -425,19 +433,6 @@ class ReleaseSheet extends \app\components\TActiveRecord
         } else {
             return false;
         }
-    }
-
-    public function sendMail($to, $sub)
-    {
-        $message = \yii::$app->view->renderFile('@app/modules/pms/template/releaseSheet.php', [
-            'model' => $this
-        ]);
-
-        EmailQueue::add([
-            'to' => $to,
-            'subject' => $sub,
-            'html' => $message
-        ], true);
     }
 
     public function isAllowed()

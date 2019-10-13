@@ -40,9 +40,7 @@ class TBaseActiveRecord extends ActiveRecord
 
         if ($this instanceof User) {
 
-            if ($this->hasAttribute('id')) {
-                return ($this->id == Yii::$app->user->id);
-            }
+            return ($this->id == Yii::$app->user->id);
         }
         if ($this->hasAttribute('created_by_id')) {
             return ($this->created_by_id == Yii::$app->user->id);
@@ -50,6 +48,12 @@ class TBaseActiveRecord extends ActiveRecord
 
         if ($this->hasAttribute('user_id')) {
             return ($this->user_id == Yii::$app->user->id);
+        }
+        if ($this->hasAttribute('manager_id')) {
+            return ($this->manager_id == Yii::$app->user->id);
+        }
+        if ($this->hasAttribute('assign_to_id')) {
+            return ($this->assign_to_id == Yii::$app->user->id);
         }
 
         return false;

@@ -39,7 +39,7 @@ $form = TActiveForm::begin([
 
 
 <div class="col-md-8">	    
-	    <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 9 ],'preset' => 'basic' ] );?>
+	    <?php echo  $form->field($model, 'conclusion')->textarea();?>
 </div>
 			<div class="col-md-4">
 				<div class="row">
