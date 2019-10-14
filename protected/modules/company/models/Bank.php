@@ -44,7 +44,8 @@ class Bank extends \app\components\TActiveRecord
     {
         return [
             "Current",
-            "Old"
+            "Saving",
+            "CreditCard"
         ];
     }
 
@@ -230,9 +231,9 @@ class Bank extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
-            'debit_account_no' => Yii::t('app', 'Debit Account No'),
-            'swift_code' => Yii::t('app', 'Swift Code'),
-            'ifsc_code' => Yii::t('app', 'Ifsc Code'),
+            'debit_account_no' => Yii::t('app', 'Current Account No'),
+            'swift_code' => Yii::t('app', 'SWIFT Code'),
+            'ifsc_code' => Yii::t('app', 'IFSC Code'),
             'branch' => Yii::t('app', 'Branch'),
             'address' => Yii::t('app', 'Address'),
             'type_id' => Yii::t('app', 'Type'),
