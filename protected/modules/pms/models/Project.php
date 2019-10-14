@@ -112,19 +112,29 @@ class Project extends \app\components\TActiveRecord
         $projectteam->save();
     }
 
-    public function isAllowed($manager = false)
+    public function isInTeam()
     {
-        if (User::hasRole("Directors"))
-            return true;
         $query = Team::find()->where([
             'user_id' => \Yii::$app->user->identity->id
         ])->andWhere([
             'project_id' => $this->id
         ]);
-
         $count = $query->count();
-        if ($count > 0)
+        if ($count > 0) {
             return true;
+        }
+
+        return false;
+    }
+
+    public function isAllowed($manager = false)
+    {
+        if (User::hasRole("Directors"))
+            return true;
+
+        if ($this->isInTeam()) {
+            return true;
+        }
 
         if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
             return false;
@@ -151,7 +161,11 @@ class Project extends \app\components\TActiveRecord
 
     public function getPlatformsOptions()
     {
-        return self::listData(Platform::find()->joinWith('project as p')->andWhere([ 'p.project_id' => $this->id ])->all());
+        return self::listData(Platform::find()->joinWith('project as p')
+            ->andWhere([
+            'p.project_id' => $this->id
+        ])
+            ->all());
     }
 
     public static function getStateOptions()
@@ -1061,9 +1075,8 @@ class Project extends \app\components\TActiveRecord
                     break;
                 case self::STATE_FAILED:
                 case self::STATE_CLOSED:
-                    
-                    if ( empty($this->conclusion))
-                    {
+
+                    if (empty($this->conclusion)) {
                         Yii::$app->response->redirect([
                             'pms/project/conclusion',
                             'id' => $this->id
@@ -1594,7 +1607,7 @@ class Project extends \app\components\TActiveRecord
     {
         $query = $this->getProjectStatuses();
         $sec = $query->sum('work_time');
-        $hours = $sec/3600;
+        $hours = $sec / 3600;
         return round($hours);
     }
 

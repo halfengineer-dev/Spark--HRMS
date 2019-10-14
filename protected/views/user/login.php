@@ -38,12 +38,11 @@ use yii\helpers\Url;
 <?php endif;
    ?>
 <div class="container-fluid">
-   <div class="row  pt-50">
-      <div class="col-md-8 col-md-offset-2">
-         <div class="login-box">
-            <div class="row">
-              <div class="col-sm-4 col-xs-12 col-md-4 pull-right">
-                <div class="login-wrapper">
+   <div class="row pt-50">
+      <div class="col-md-10 col-md-offset-1 col-lg-8 col-lg-offset-2 py-100">
+          <div class="row">
+              <div class="col-md-6 col-sm-6 col-xs-12 pull-right">
+                <div class="login-box">
                   <h4 id="profile-name" class="profile-name-card">Login</h4>
                   <br>
                   <?php
@@ -77,8 +76,10 @@ use yii\helpers\Url;
                   <?php TActiveForm::end()?>
               </div>
                </div>
-               <div class="col-sm-6  col-md-6 col-xs-12  pull-left">
-                  <div class="login-bg signup-bg">
+               <div class="col-md-6 col-sm-6 col-xs-12 pull-left">
+                  <div class="login-bg">
+                  
+                    <h2> <span class="login-title">Welcome To</span> <br>All-In-One Project Management Information System</h2>
                      <div class="content-bottom">
                         <div class="content-bottom">
                            <h4>
@@ -106,7 +107,7 @@ use yii\helpers\Url;
                </div>
                
             </div>
-         </div>
+         
       </div>
    </div>
 </div>

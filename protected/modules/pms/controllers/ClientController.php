@@ -62,9 +62,7 @@ class ClientController extends TController
                         'allow' => true,
                         'roles' => [
                             '1',
-                            '2',
-                            '8',
-                            '9'
+                            '2'
                         ]
                     ]
                 ]

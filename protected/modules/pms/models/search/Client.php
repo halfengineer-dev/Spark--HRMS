@@ -83,12 +83,12 @@ class Client extends ClientModel
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-//              'sort' => [
-//                 'defaultOrder' => [
-//                     'id' => SORT_DESC,
-//                     'state_id' => SORT_ASC
-//                 ]
-//             ] 
+             'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC,
+                    'state_id' => SORT_ASC
+                ]
+            ] 
         ]);
         
         if (! ($this->load($params) && $this->validate())) {
