@@ -166,9 +166,8 @@ class ProjectStatusController extends TController
         }
         $model->work_time = "00:00";
         $work_time = $model->todayProjectWorkTime();
-
-        if ($work_time != "00:00:00") {
-            $model->work_time = $work_time;
+        if ($work_time != null && $work_time != "00:00:00") {
+            $model->work_time = gmdate("H:i:s", $work_time);
         }
 
         $model->checkRelatedData([

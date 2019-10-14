@@ -541,6 +541,7 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
+            $model->state_id=Task::STATE_UNDERREVIEW;
             $model->actual_time = strtotime($post['Task']['actual_time']) - strtotime("TODAY");
             if ($model->save()) {
                 return $this->redirect([

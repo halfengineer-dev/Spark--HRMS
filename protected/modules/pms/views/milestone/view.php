@@ -2,7 +2,6 @@
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Milestone */
 
