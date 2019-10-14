@@ -12,13 +12,11 @@ use yii\helpers\Html;
 
 <div class="container-fluid">
    <div class="row pt-50">
-    <div class="col-md-10 col-md-offset-1">
-
-      <div class="login-box">
+    <div class="col-md-10 col-md-offset-1 py-100">
         <div class="row">
-            <div class="col-sm-4 col-xs-12 col-md-4 pull-right">
+            <div class="col-md-6 col-sm-6 col-xs-12 pull-right">
        
-            <div class="login-wrapper">
+            <div class="login-box">
                <h4 id="profile-name" class="profile-name-card"> Sign Up </h4>
                <br>
                <?php
@@ -40,7 +38,7 @@ use yii\helpers\Html;
             </div>
          
       </div>
-      <div class="col-sm-6 col-xs-12 col-md-6  pull-left">
+      <div class="col-md-6 col-sm-6 col-xs-12  pull-left">
          <div class="login-bg signup-bg">
             <div class="content-bottom">
                <div class="content-bottom">
@@ -68,11 +66,8 @@ use yii\helpers\Html;
          </div>
       </div>
         </div>
-      </div>
-
-     
-      
-     
+    
+   
    </div>
  </div>
 </div>
