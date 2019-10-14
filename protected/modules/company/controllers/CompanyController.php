@@ -165,9 +165,8 @@ class CompanyController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            $image = UploadedFile::getInstance($model, 'logo_file');
 
-            $attachment = File::add($model, $image);
+            $attachment = $model->saveUploadedFileModel($model,'logo_file');
             if ($attachment != null) {
                 $model->logo_file = $attachment->id;
                 $model->updateAttributes([
