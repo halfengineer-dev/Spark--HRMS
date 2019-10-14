@@ -63,19 +63,19 @@ echo TGridView::widget([
             ],
             /* 'start_date:datetime',*/
             /* 'end_date:datetime',*/
-                'EstimatedTime',
-            'ActualTime',
+             //   'EstimatedTime',
+            //'ActualTime',
              'created_on:datetime',
-            /* [
+             [
 				'attribute' => 'assign_to_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('assign_to_id');  },
-				],*/
-            /* [
+				],
+             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+				],
 
             [
                 'class' => 'app\components\TActionColumn',

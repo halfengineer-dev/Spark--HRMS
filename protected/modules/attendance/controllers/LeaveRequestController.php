@@ -62,8 +62,8 @@ class LeaveRequestController extends TController
                             'monthwise-attendance'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=100'
+                        'roles' => [
+                            '@'
                         ]
                     ]
                 ]

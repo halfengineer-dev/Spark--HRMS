@@ -2802,7 +2802,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'u.state_id' => User::STATE_ACTIVE
         ])
             ->joinWith('role as r')
-            ->andFilterWhere([
+            ->andWhere([
             'between',
             'r.rank_id',
             $l,

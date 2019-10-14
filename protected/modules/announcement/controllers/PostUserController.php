@@ -69,7 +69,7 @@ class PostUserController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
+                        'roles' => [
                             '@'
                         ]
                     ]

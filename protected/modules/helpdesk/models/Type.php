@@ -14,6 +14,7 @@ namespace app\modules\helpdesk\models;
 use app\models\User;
 use Yii;
 use app\models\EmailQueue;
+use app\models\Department;
 
 /**
  * This is the model class for table "tbl_helpdesk_type".
@@ -46,13 +47,13 @@ class Type extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return self::listData(TicketType::findActive()->all());
+        return self::listData(Department::findActive()->all());
     }
-
     public function getType()
     {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+        return $this->hasOne(Department::className(), [
+            'id' => 'type_id'
+        ]);
     }
 
     const STATE_INACTIVE = 0;
