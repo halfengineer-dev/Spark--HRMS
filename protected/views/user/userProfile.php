@@ -52,6 +52,11 @@
 			'value' => isset($model->profile)?$model->profile->getGenderType():"",
 			],
             [
+                'attribute' => 'date_of_birth',
+                'label' => 'DOB',
+                'value' => isset($model->profile)?$model->profile->date_of_birth:"",
+            ],
+            [
 			'attribute' => 'matrial_type_id',
             'label' => 'Marital Status	',
 			'value' => isset($model->profile)?$model->profile->getMatrialType():"",

@@ -381,42 +381,42 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function todayProjectWorkTime()
     {
-        $timers = Timer::find()->where([
-            'created_by_id' => Yii::$app->user->id
+        $query = Timer::find()->alias('m')
+            ->joinWith('task as t')
+            ->where([
+            'm.created_by_id' => Yii::$app->user->id,
+            't.project_id' => $this->project_id
         ]);
 
-        $timers->andWhere([
+        $query->andWhere([
             'like',
-            'DATE(`created_on`)',
+            'DATE(`m`.`created_on`)',
             date('Y-m-d')
         ]);
 
-        $work_time = $timers->sum('work_time');
-        if ($timers->count() > 0) {
+        $tasks = [];
+        $work_time = $query->sum('m.work_time');
 
-            $tasks = [];
-            foreach ($timers->each() as $timer) {
+        foreach ($query->each() as $timer) {
 
-                if ($timer->state_id != Timer::STATE_STOP) {
-                    $timer->stopTimer();
-                }
-                $tasks[] = $timer->task;
+            if ($timer->state_id != Timer::STATE_STOP) {
+                $timer->stopTimer();
             }
-            
-            
-            foreach ($tasks as $task) {
-                
-                $this->work_done .= $task->linkify() . ' [' . $task->created_on . ' ] [' . $task->getPriority() . ' ] [' . $task->getState() . ']' . "<br/>";
-                if (! empty($task->commits)) {
-                    foreach ($task->commits as $commit) {
-                        $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->linkify() . "<br/><br/>";
-                    }
-                } else {
-                    $this->work_done .= "<br/>" . "No commit found." . "<br/>";
+            $tasks[$timer->task->id] = $timer->task;
+        }
+
+        foreach ($tasks as $task) {
+
+            $this->work_done .= $task->linkify() . ' [' . $task->created_on . ' ] [' . $task->getPriority() . ' ] [' . $task->getState() . ']' . "<br/>";
+            if (! empty($task->commits)) {
+                foreach ($task->commits as $commit) {
+                    $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->linkify() . "<br/><br/>";
                 }
+            } else {
+                $this->work_done .= "<br/>" . "No commit found." . "<br/>";
             }
         }
- 
+
         return $work_time;
     }
 

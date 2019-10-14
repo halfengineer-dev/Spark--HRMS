@@ -1,8 +1,7 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Department */
@@ -13,15 +12,14 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					 'layout' => 'horizontal',
-						'id'	=> 'department-form',
-						]);
-						
-						
-//echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        'layout' => 'horizontal',
+        'id' => 'department-form'
+    ]);
+
+    // echo $form->errorSummary($model);
+    ?>
 
 
 

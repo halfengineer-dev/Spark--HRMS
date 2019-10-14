@@ -27,11 +27,11 @@ if (! empty($menu))
 			</div>
 		</div>
 		<div class="col-sm-12">
-<?php Pjax::begin(['id'=>'leave-request-pjax-ajax-grid-'.$month,'enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php Pjax::begin(['id'=>'leave-request-pjax-ajax-grid', 'enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([
-        'id' => 'leave-request-ajax-grid-view-' . $month,
+        'id' => 'leave-request-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [

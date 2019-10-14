@@ -164,7 +164,7 @@
                <div class="wrapper pb0"><?= ShadowWidget::widget ()?>
                   <?= Workflow::widget()?>
                   <?= Announcements::widget() ?>			
-                  <?= FlashMessage::widget(['type'=>'toster','position'=>'bottom-right'])?> 
+                  <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
                </div>
                <!--content section start-->
                <?=$content;?>

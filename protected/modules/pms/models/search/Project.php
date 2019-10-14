@@ -97,7 +97,7 @@ class Project extends ProjectModel
             ]);
         }
 
-        if (! \Yii::$app->user->identity->hasRank("100000")) {
+        if (! User::hasRankGreaterThan(100000)) {
             $query->andWhere([
                 'is_archived' => self::IS_NOT_ARCHIVED
             ]);
