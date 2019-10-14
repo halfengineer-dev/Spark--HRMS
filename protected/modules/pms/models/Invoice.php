@@ -54,7 +54,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         return (string) 'Invoice-' . $this->id . ':' . $this->project;
     }
- 
+
     public function getMilestoneOptions()
     {
         return self::listData($this->project->milestones);
@@ -688,5 +688,23 @@ class Invoice extends \app\components\TActiveRecord
         }
 
         return parent::isAllowed();
+    }
+
+    public function getTaxAmount($currency = true)
+    {
+        $amount = $this->amount * $this->gst / 100;
+        if ($currency) {
+            $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name);
+        }
+        return $amount;
+    }
+
+    public function getAmountWithTax($currency = true)
+    {
+        $amount = $this->amount + $this->getTaxAmount(false);
+        if ($currency) {
+            $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name);
+        }
+        return $amount;
     }
 }

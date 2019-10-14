@@ -47,8 +47,7 @@ body {
 							<p></p>
 						</td>
 						<td align="right" width="60%">
-							<p>ToXSL Technologies Pvt Ltd C-127, 4th floor, Phase 8,
-								Industrial Area, Sector 72, Mohali, Punjab</p>
+							<p><?php echo $model->project->company->address?></p>
 						</td>
 					</tr>
 					<tr>
@@ -94,7 +93,7 @@ body {
 									<td align="center" style="vertical-align: top; height: 400px;"><?= $model->getRelatedDataLink('project_id')?></td>
 									<td align="center" style="vertical-align: top; height: 400px;"><?= $model->description?></td>
 									<td align="right" style="vertical-align: top; height: 400px;"
-										colspan="10"> <?= $model->amount ."[".$model->currency->name ."]"?></td>
+										colspan="10"> <?= $model->amountCurrency?></td>
 								</tr>
 
 							</table>
@@ -104,35 +103,17 @@ body {
 									<th style="text-align: right;" align="right">Sub Total</th>
 
 									<th style="text-align: right;" align="right">
-										 <?= $model->amount ."[".$model->currency->name ."]"?></th>
+										 <?= $model->amountCurrency?></th>
 								</tr>
 								<tr>
 									<th style="text-align: right;" align="right">GST (<?= $model->gst . '%'?>)</th>
-									<th style="text-align: right;" align="right"><?php
-
-        if (! empty($model->gst)) {
-            $amount = $model->amount;
-            $tax = $model->gst;
-            $percent = ($amount / 100) * $tax;
-            echo $percent;
-        }
-        ?></th>
+									<th style="text-align: right;" align="right"><?php      echo $model->getTaxAmount(); ?></th>
 
 								</tr>
 								<tr>
 									<th style="text-align: right;" align="right">Total Due</th>
 									<th style="text-align: right;" align="right">
-									<?php
-
-        if (! empty($model->amount)) {
-            $amount = $model->amount;
-            $tax = $model->gst;
-            $percent = ($amount / 100) * $tax;
-            $add = $amount + $percent;
-
-            echo "<b>" . $model->currency->name . ' ' . $add . "</b>";
-        }
-        ?></th>
+									<?php      echo $model->getAmountWithTax(); ?></th>
 								</tr>
 
 							</table>
