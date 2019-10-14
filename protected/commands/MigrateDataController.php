@@ -48,6 +48,8 @@ use yii\helpers\Console;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use app\modules\pms\models\ProjectStatus;
+use app\modules\asset\models\Log;
+use app\modules\asset\models\Information;
 
 /**
  * Import data from another server
@@ -1127,6 +1129,7 @@ class MigrateDataController extends TMigrateDataController
             $device->loadDefaultValues();
             $device->setAttributes($detail);
             $device->id = $detail['id'];
+            $device->description = isset ($detail['description']) ? $detail['description'] : ' ' ;
             $device->created_on = $detail['create_time'];
             $device->company_id = isset($detail['company']) ? $detail['company']['id'] : 1;
             $device->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
@@ -1139,10 +1142,47 @@ class MigrateDataController extends TMigrateDataController
             }
             $device->type_id = $detail['type_id'];
 
-            try {
+           try {
 
-                if (! $device->save()) {
+                if ($device->save()) {
                     
+                    $log = new Log();
+                    
+                    $log->user_id = $detail['assigned_user_id'];
+                    $log->description = $detail['title'];
+                    $log->start_date = $detail['create_time'];
+                    $log->device_id = $device->id;
+                    $log->state_id = ( $device->state_id == Device::STATE_INUSE ) ? Log::STATE_ACTIVE : Log::STATE_DELETED;
+                    $log->end_date  = $detail['update_time'];
+                    $log->created_on = $detail['create_time'];
+                    $log->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+                    $user = User::findOne($log->created_by_id);
+                    if ($user == null) {
+                        $log->created_by_id = 3;
+                    }
+                    VarDumper::dump($log);
+                    if(!$log->save()){
+                        VarDumper::dump($log->getErrorsString());die;
+                    }
+                    
+                    
+                    $info = new Information();
+                    
+                    $info->device_id = $device->id;
+                    $info->type_id = (!empty ($detail['ip_address']) ? Information::TYPE_IP : (!empty($detail['mac_address']) ? Information::TYPE_MAC : Information::TYPE_OTHER));
+                    $info->value = isset ($detail['ip_address']) ? $detail['ip_address'] : isset ($detail['mac_address']) ?  $detail['mac_address']  :  '' ;
+                    $info->state_id = ( $device->state_id == Device::STATE_INUSE ) ? Information::STATE_ACTIVE : Information::STATE_DELETED;
+                    $info->created_on = $detail['create_time'];
+                    $info->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+                    $user = User::findOne($info->created_by_id);
+                    if ($user == null) {
+                        $info->created_by_id = 3;
+                    }
+                    if (isset($info->updated_on) && $info->updated_on == "0000-00-00 00:00:00") {
+                        $info->updated_on = null;
+                    }
+                    
+                    $info->save();
                     self::log(VarDumper::dumpAsString($device));
                     continue;
                 }
@@ -1151,7 +1191,6 @@ class MigrateDataController extends TMigrateDataController
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
-                // return false;
             }
         }
     }
