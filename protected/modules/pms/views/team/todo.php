@@ -1,9 +1,9 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
+use app\modules\pms\models\Task;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use app\modules\pms\models\Task;
 /**
  *
  * @var yii\web\View $this
@@ -30,6 +30,7 @@ use app\modules\pms\models\Task;
 
     echo TGridView::widget([
         'id' => 'team-grid-view',
+        'enableRowClick' => false,
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
@@ -41,9 +42,9 @@ use app\modules\pms\models\Task;
                 'header' => '<a>User</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->full_name . $data->getPendingWork();
+                return $data->full_name . $data->getIsPresent();
                 }
-                ],
+            ],
             [
                 'attribute' => 'type_id',
                 'header' => '<a>Department</a>',
@@ -58,7 +59,7 @@ use app\modules\pms\models\Task;
                 'header' => '<a>Tasks</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return Task::getMyTasksFormatted($data->id);
+                    return Task::getMyTasksFormatted($data->id);
                 }
             ]
         ]

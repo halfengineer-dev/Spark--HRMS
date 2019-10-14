@@ -114,6 +114,11 @@ class Record extends \app\components\TActiveRecord
         ];
     }
 
+    public function getIsPresent()
+    {
+        return ($this->state_id ==  self::STATE_PRESENT);
+    }
+
     public function getState()
     {
         $list = self::getStateOptions();
@@ -457,7 +462,7 @@ class Record extends \app\components\TActiveRecord
         }
     }
 
-    public function getInTimeOptions($date=null)
+    public function getInTimeOptions($date = null)
     {
         $date = ($date != null) ? $date : $this->day;
         $event = Event::find()->where([
@@ -471,8 +476,9 @@ class Record extends \app\components\TActiveRecord
             "08:00:00"
         ])
             ->orderBy('time ASC')
-            //echo $event->createCommand()->getRawSql();die();
-            ->one();
+            ->
+        // echo $event->createCommand()->getRawSql();die();
+        one();
 
         if ($event != null) {
             return date('h:i a', strtotime($event->time));
@@ -671,7 +677,7 @@ class Record extends \app\components\TActiveRecord
         $presentUser = [];
         $activeUsers = [];
         $date = $date != null ? $date : date('Y-m-d');
-        
+
         // update previoud day attendance
         $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
         if (date('l', strtotime($previousDate)) != "Sunday") {

@@ -131,83 +131,18 @@ echo BasePageHeader::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanelPage('Profile', $model, 'userProfile');
-$this->context->addPanelUrl('Details', Url::toRoute([
-    '/employee/identity/index',
-    'id' => $model->id
-]));
-if (User::isAdmin()) {
-    $this->context->addPanelUrl('Family', Url::toRoute([
-        '/employee/family/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Address', Url::toRoute([
-        '/employee/address/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Education', Url::toRoute([
-        '/employee/education/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Attributes', Url::toRoute([
-        '/employee/attributes/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Fitness', Url::toRoute([
-        '/employee/fitness/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Bank Details', Url::toRoute([
-        '/employee/bank/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Work History', Url::toRoute([
-        '/employee/work-history/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('References', Url::toRoute([
-        '/employee/reference/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Achievements', Url::toRoute([
-        '/employee/award/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Warning', Url::toRoute([
-        '/employee/warning/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Review Feedbacks', Url::toRoute([
-        '/review/feedback/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelPage('Login History', $model, 'loginHistory');
-    $this->context->addPanelPage('Performance', $model, 'userPerformance');
-    $this->context->addPanelUrl('Salary History', Url::toRoute([
-        '/employee/package/index',
-        'id' => $model->id
-    ]));
-    $this->context->addPanelUrl('Exit Application', Url::toRoute([
-        '/employee/relieve/index',
-        'id' => $model->id
-    ]));
-}
-$this->context->addPanelPage('Attendance', $model, 'userAttendance');
-$this->context->addPanelPage('Projects', $model, 'userProject');
-$this->context->addPanelPage('Tasks', $model, 'userTask');
-$this->context->addPanel('Project Status', 'PmsProjectStatuses', 'ProjectStatus', $model);
-$this->context->addPanelUrl('User Status', Url::toRoute([
-    'user-status/index',
-    'id' => $model->id
-]));
-$this->context->addPanelPage('Project Feedback', $model, 'projectFeedback');
-$this->context->addPanelPage('Leave Requests', $model, 'userLeaves');
-$this->context->addPanelPage('Documents', $model, 'userDocument');
-$this->context->addPanelPage('Files', $model, 'userFile');
-$this->context->addPanelPage('Tickets', $model, 'userTicket');
-$this->context->addPanelUrl('User Skills', Url::toRoute([
-    '/employee/skill/index',
-    'id' => $model->id
-]));
+$this->context->addPanel('Attendance', 'attendanceRecords', 'Record', $model);
+$this->context->addPanel('Projects', 'projects', 'Project', $model);
+$this->context->addPanel('Tasks', 'tasks', 'Task', $model);
+$this->context->addPanel('Project Status', 'pmsProjectStatuses', 'ProjectStatus', $model);
+$this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model);
+$this->context->addPanel('Project Feedback', 'pmsClientFeedbacks', 'ClientFeedback', $model);
+$this->context->addPanel('Leave Requests', 'attendanceLeaveRequests', 'LeaveRequest', $model);
+$this->context->addPanel('Documents', 'wikiDocuments', 'Document', $model);
+$this->context->addPanel('Files', 'userFiles', 'File', $model);
+$this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
+$this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
+$this->context->addPanel('User Feedback', 'reviewFeedbacks', 'Feedback', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->endPanel();
 ?>

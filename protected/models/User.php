@@ -12,18 +12,17 @@
 namespace app\models;
 
 use app\modules\attendance\models\Event;
-use app\modules\attendance\models\LeaveRequest;
-use app\modules\attendance\models\Record;
+use app\modules\attendance\models\LeaveRequest as AttendanceLeaveRequest;
+use app\modules\attendance\models\Record as AttendanceRecord;
 use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\employee\models\Package;
-use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\favorite\models\Item;
-use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\models\Ticket as HelpdeskTicket;
+use app\modules\helpdesk\models\Permission as HelpdeskPermission;
 use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\pms\models\Agreement as PmsAgreement;
 use app\modules\pms\models\Client as PmsClient;
-use app\modules\pms\models\ClientFeedback;
 use app\modules\pms\models\ClientFeedback as PmsClientFeedback;
 use app\modules\pms\models\ClientStatus as PmsClientStatus;
 use app\modules\pms\models\Invoice as PmsInvoice;
@@ -44,15 +43,20 @@ use app\modules\pms\models\Team as PmsTeam;
 use app\modules\pms\models\Timer;
 use app\modules\pms\models\Timer as PmsTimer;
 use app\modules\qa\models\Request;
-use app\modules\review\models\Feedback;
 use app\modules\review\models\Feedback as ReviewFeedback;
 use app\modules\review\models\Goal as ReviewGoal;
 use app\modules\review\models\My as ReviewMy;
-use app\modules\wiki\models\Document;
+use app\modules\wiki\models\Document as WikiDocument;
+use app\models\File as UserFiles;
+use app\models\UserStatus as UserStatus;
+use app\models\LoginHistory as LoginHistory;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\attendance\models\Record;
+use app\modules\employee\models\Profile;
+use app\modules\helpdesk\models\Ticket;
 
 /**
  * This is the model class for table "tbl_user".
@@ -92,6 +96,16 @@ use yii\web\NotFoundHttpException;
  * @property Page[] $pages
  * @property Rule[] $rules
  * @property Template[] $templates
+ * @property HelpdeskTicket[] $helpdeskTickets
+ * @property HelpdeskPermission[] $helpdeskPermissions
+ * @property UserStatus[] $userStatuses
+ * @property PmsProjectStatus[] $pmsProjectStatuses
+ * @property PmsTask[] $pmsTasks
+ * @property PmsProject[] $pmsProjects
+ * @property PmsClientFeedback[] $pmsClientFeedbacks
+ * @property AttendanceRecord[] $attendanceRecords
+ * @property AttendanceLeaveRequest[] $attendanceLeaveRequests
+ * @property WikiDocument[] $wikiDocuments
  */
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
 {
@@ -1311,15 +1325,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getUserFiles()
-    {
-        return $this->hasMany(File::className(), [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::className()
-        ]);
-    }
-
     public function sendRegistrationMailtoUser()
     {
         $view = 'sendPassword';
@@ -2314,85 +2319,67 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $query;
     }
 
-    public function getUserStatus()
+    public function getUserStatuses()
     {
-        $query = UserStatus::find()->where([
-            'created_by_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(UserStatus::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 
-    /*
-     * public function getProjectStatus()
-     * {
-     * $query = ProjectStatus::find()->where([
-     * 'created_by_id' => \Yii::$app->user->id
-     * ])->orderBy("id desc");
-     * return $query;
-     * }
-     */
-    public function getUserFeedback()
+    public function getAttendanceRecords()
     {
-        $query = Feedback::find()->where([
-            'created_by_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(AttendanceRecord::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 
-    public function getAttendanceRecord()
+    public function getAttendanceRecords0()
     {
-        $query = Record::find()->where([
-            'user_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(AttendanceRecord::className(), [
+            'user_id' => 'id'
+        ]);
     }
 
-    public function getUserLeaves()
+    public function getAttendanceLeaveRequests()
     {
-        $query = LeaveRequest::find()->where([
-            'created_by_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(AttendanceLeaveRequest::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 
-    public function getProjectFeedback()
+    public function getHelpdeskPermissions()
     {
-        $query = ClientFeedback::find()->where([
-            'created_by_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(HelpdeskPermission::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 
-    public function getUserTicket()
+    public function getHelpdeskTickets()
     {
-        $query = Ticket::find()->where([
-            'assign_to_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(HelpdeskTicket::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 
-    public function getUserDocument()
+    public function getWikiDocuments()
     {
-        $query = Document::find()->where([
-            'created_by_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(WikiDocument::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 
-    public function getUserFile()
+    public function getUserFiles()
     {
-        $query = File::find()->where([
-            'created_by_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(UserFiles::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 
     public function getLoginHistory()
     {
-        $query = LoginHistory::find()->where([
-            'user_id' => \Yii::$app->user->id
-        ])->orderBy("id desc");
-        return $query;
+        return $this->hasMany(LoginHistory::className(), [
+            'user_id' => 'id'
+        ]);
     }
 
     public function getHourlyRate()
@@ -2781,17 +2768,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return parent::isAllowed();
     }
 
-    public function getPendingWork()
+    public function getIsPresent($badge = true)
     {
         $model = Record::find()->where([
             'user_id' => $this->created_by_id,
             'DATE(`day`)' => date('Y-m-d')
         ])->one();
-        if ($model != null) {
-            $label_class = $model->getStateBadge();
-            return "&nbsp;" . $label_class . "</span>";
+        if ($model == null) {
+
+            return false;
         }
-        return null;
+
+        if ($badge) {
+            return $model->getStateBadge();
+        }
+        return $model->isPresent;
     }
 
     public static function getUsersByRank($l = 0, $h = 100000)

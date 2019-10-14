@@ -174,8 +174,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getManagerId()
     {
-        if ( $this->helpdesk->manager->isActive())
-        {
+        if ($this->helpdesk->manager->isActive()) {
             return $this->helpdesk->manager_id;
         }
         $department = Department::find()->where([
@@ -412,7 +411,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if (User::hasDepartment('IT')) {
+        if (User::hasRankGreaterThan(10000)) {
             return true;
         }
 
@@ -493,7 +492,8 @@ class Ticket extends \app\components\TActiveRecord
                 case self::STATE_UNDERREVIEW:
                     $this->stopTimer();
                     if (empty($this->conclusion)) {
-                        Yii::$app->response->redirect($this->getUrl('conclusion'))->send();
+                        Yii::$app->response->redirect($this->getUrl('conclusion'))
+                            ->send();
                         return false;
                     }
 
