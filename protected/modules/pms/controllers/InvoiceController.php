@@ -157,7 +157,7 @@ class InvoiceController extends TController
             ])->one();
         }
         if ($ctype != null)
-            $model->currency_type_id = $ctype->currency_type;
+            $model->currency_type_id = $ctype->currency_type_id;
 
         $model->checkRelatedData([
             'created_by_id' => User::class,

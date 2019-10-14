@@ -514,7 +514,7 @@ class Milestone extends \app\components\TActiveRecord
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->state_id = self::STATE_ACTIVE;
-            $model->currency_type = $faker->text(10);
+            $model->currency_type_id = $faker->text(10);
             $model->amount = $faker->text(10);
             $model->is_extended = 1;
             $model->save();

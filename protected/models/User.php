@@ -194,7 +194,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getActiveUsers()
     {
-        return self::listData(User::findActive()->orderBy('full_name ASC')->cache(1)->all());
+        return self::listData(User::findActive()->orderBy('full_name ASC')
+            ->cache(1)
+            ->all());
     }
 
     public static function getUsers($role_id = 1)
@@ -2486,7 +2488,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             self::log("Searching user : $username");
             if ($user->exists) {
                 $ac = $user->getUserAccountControlObject();
-                self::log('getUserAccountControlObject  : ' . $this->getStateBadge() );
+                self::log('getUserAccountControlObject  : ' . $this->getStateBadge());
                 // Mark the account as enabled (normal).
                 if ($state_id != User::STATE_ACTIVE) {
                     $ac->accountIsLocked();
@@ -2794,7 +2796,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getUsersByRank($l = 0, $h = 100000)
     {
-        $query = User::find()->alias('u')->cache()
+        $query = User::find()->alias('u')
+            ->cache()
             ->where([
             'u.state_id' => User::STATE_ACTIVE
         ])
@@ -2808,5 +2811,26 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ->orderBy('u.full_name ASC');
 
         return $query;
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_DELETED:
+                case self::STATE_ACTIVE:
+                    if (! User::isAdmin()) {
+                        return false;
+                    }
+                    break;
+            }
+        }
+
+        return true;
     }
 }
