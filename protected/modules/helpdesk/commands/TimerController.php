@@ -2,10 +2,9 @@
 namespace app\modules\helpdesk\commands;
 
 use app\components\TConsoleController;
+use app\models\EmailQueue;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
-use app\modules\helpdesk\models\Permission;
-use app\models\EmailQueue;
 
 class TimerController extends TConsoleController
 {

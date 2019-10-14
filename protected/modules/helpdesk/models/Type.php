@@ -533,7 +533,7 @@ class Type extends \app\components\TActiveRecord
                 'tickets' => $query->all()
             ]);
             
-            $sub = '[Tickets] :' . "List of tickets not considered yet.";
+            $sub = '[Tickets] :' . "List of Permissions not considered yet.";
             
             EmailQueue::add([
                 'to' => $this->manager->email,
