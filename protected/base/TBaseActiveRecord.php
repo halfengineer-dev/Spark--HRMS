@@ -165,7 +165,7 @@ class TBaseActiveRecord extends ActiveRecord
         $uploaded_file = UploadedFile::getInstance($model, $attribute);
         if ($uploaded_file != null) {
             $file = File::add($model, $uploaded_file);
-            $model->$attribute = basename($file->getFullPath());
+            $model->$attribute = $file->key;
             return true;
         }
         return false;
