@@ -336,12 +336,14 @@ class Team extends \app\components\TActiveRecord
             ]);
         }
 
-        EmailQueue::add([
-            'model' => $this->project,
-            'to' => $this->user->email,
-            'subject' => $sub,
-            'html' => $html
-        ], true);
+        if ($this->user->isActive()) {
+            EmailQueue::add([
+                'model' => $this->project,
+                'to' => $this->user->email,
+                'subject' => $sub,
+                'html' => $html
+            ], true);
+        }
     }
 
     public static function getTeamUsers($id, $count = null)
