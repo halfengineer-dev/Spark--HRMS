@@ -113,7 +113,7 @@ class ProfileController extends TController
 
         if (is_numeric($id)) {
             $company = Company::findOne($id);
-            if ($company = null) {
+            if ($company == null) {
                 throw new NotFoundHttpException('The requested resume does not exist.');
             }
             $model->company_id = $company->id;
