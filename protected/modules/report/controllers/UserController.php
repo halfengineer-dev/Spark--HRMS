@@ -147,7 +147,25 @@ class UserController extends TController
     public function actionReport($duration = 'yearly', $company_id = null, $year = null)
     {
 
+        if ($duration != "yearly") {
+            $year = isset($year) ? $year : date('Y-m');
+            $users = User::daily(null, null, 'created_on', $year);
+            $deletedUsers = User::daily([
+                User::STATE_DELETED,
+                User::STATE_BANNED
+            ], null, 'last_visit_time', $year);
+        } else {
+            $year = isset($year) ? $year : date('Y');
+            $users = User::monthly(null, null, 'created_on', $year);
+            $deletedUsers = User::monthly([
+                User::STATE_DELETED,
+                User::STATE_BANNED
+            ], null, 'last_visit_time', $year);
+        }
+
         return $this->render('report', [
+            'users' => $users,
+            'deletedUsers' =>$deletedUsers,
             'duration' => $duration,
             'year' => $year,
             'company_id' => $company_id

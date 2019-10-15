@@ -2074,7 +2074,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($year !== null) {
             $query->andWhere([
                 'like',
-                $dateAttribute,
+                'u.'.$dateAttribute,
                 $year
             ]);
         }

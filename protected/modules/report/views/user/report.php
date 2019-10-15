@@ -70,7 +70,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
 <?php
 echo DatePicker::widget([
     'name' => 'year',
-    'value' => $year,
+    'value' => date('Y-m-d'),
     'dateFormat' => ($duration == 'yearly') ? 'yyyy' : 'yyyy-MM',
     'options' => [
         'autoclose' => true,
@@ -95,21 +95,7 @@ echo DatePicker::widget([
 </div>
   <?php
 
-if ($duration != "yearly") {
-    $year = isset($year) ? $year : date('Y-m');
-    $users = User::daily(null, null, 'created_on', $year);
-    $deletedUsers = User::daily([
-        User::STATE_DELETED,
-        User::STATE_BANNED
-    ], null, 'last_visit_time', $year);
-} else {
-    $year = isset($year) ? $year : date('Y');
-    $users = User::monthly(null, null, 'created_on', $year);
-    $deletedUsers = User::monthly([
-        User::STATE_DELETED,
-        User::STATE_BANNED
-    ], null, 'last_visit_time', $year);
-}
+
 echo Highcharts::widget([
     'options' => [
         'credits' => array(
