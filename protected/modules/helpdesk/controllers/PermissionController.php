@@ -59,7 +59,8 @@ class PermissionController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax'
+                            'ajax',
+                            'reassign',
                         ],
                         'allow' => true,
                         'roles' => [
@@ -235,6 +236,7 @@ class PermissionController extends TController
             'model' => $model
         ]);
     }
+    
 
     /**
      * Deletes an existing Permission model.
@@ -289,6 +291,23 @@ class PermissionController extends TController
             $response['status'] = 'OK';
         }
         return $response;
+    }
+    
+    public function actionReassign($id)
+    {
+        $model = $this->findModel($id);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems();
+        return $this->render('reassign', [
+            'model' => $model
+        ]);
     }
 
     /**
@@ -399,6 +418,11 @@ class PermissionController extends TController
                                 'ticket_id' => $model->id
                             ])
                             // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['reassign'] = [
+                            'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                            'title' => Yii::t('app', 'Reassign'),
+                            'url' => $model->getUrl('reassign')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',

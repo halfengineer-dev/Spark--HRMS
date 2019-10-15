@@ -44,7 +44,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Ticket-' . $this->id . ':' . $this->title;
+        return (string) 'Permission-' . $this->id . ':' . $this->title;
     }
 
     public static function getHelpdeskOptions()
@@ -135,9 +135,13 @@ class Permission extends \app\components\TActiveRecord
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
-    public static function getAssignToOptions()
+    public function getAssignToOptions()
     {
-        return self::listData(User::findActive()->all());
+        $assignTo = User::findActive()->andWhere([
+            'type_id' => $this->helpdesk_id
+        ])->all();
+        
+        return self::listData($assignTo);
     }
 
     public function beforeValidate()
