@@ -1,19 +1,26 @@
 <?php
 use app\components\TGridView;
+use yii\helpers\Html;
+use yii\helpers\Url;
+
+use app\models\User;
+
+use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
- * @var app\models\search\Page $searchModel
+ * @var app\models\search\Department $searchModel
  */
 
 ?>
-<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'Page-pjax-ajax-grid']); ?>
+<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_department-grid"])?>
+<?php Pjax::begin(['id'=>'department-pjax-grid']); ?>
     <?php
-    
+
     echo TGridView::widget([
-        'id' => 'page-ajax-grid-view',
+        'id' => 'department-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
@@ -21,10 +28,30 @@ use yii\widgets\Pjax;
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
+
             'id',
             'title',
-            /* 'description:html',*/
+            'email:email',
+            [
+                'attribute' => 'manager_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('manager_id');
+                }
+            ],
+
+            [
+                'attribute' => 'users',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getUsers()->count();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -33,23 +60,9 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-            [
-                'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ],
+
             'created_on:datetime',
-            /* 'updated_on:datetime',*/
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('created_by_id');
-                }
-            ],
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
@@ -58,4 +71,31 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
+<script> 
+$('#bulk_delete_department-grid').click(function(e) {
+	e.preventDefault();
+	 var keys = $('#department-grid-view').yiiGridView('getSelectedRows');
 
+	 if ( keys != '' ) {
+		var ok = confirm("Do you really want to delete these items?");
+
+		if( ok ) {
+			$.ajax({
+				url  : '<?php echo Url::toRoute(['department/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
+				type : "POST",
+				data : {
+					ids : keys,
+				},
+				success : function( response ) {
+					if ( response.status == "OK" ) {
+						 $.pjax.reload({container: '#department-pjax-grid'});
+					}
+				}
+		     });
+		}
+	 } else {
+		alert('Please select items to delete');
+	 }
+});
+
+</script>

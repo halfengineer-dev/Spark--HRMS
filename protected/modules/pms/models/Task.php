@@ -737,24 +737,21 @@ class Task extends \app\components\TActiveRecord
                 case self::STATE_ASSIGNED:
                     $sub = 'New Task Assigned : ' . $this->id . $this->title;
                     $this->assignTaskMail($sub);
-                    $this->project->sendMailToTeam($sub, $content);
                     break;
                 case self::STATE_INPROGRESS:
-                    $this->project->sendMailToTeam($sub, $content);
                     break;
                 case self::STATE_UNDERREVIEW:
-                    $this->project->sendMailToTeam($sub, $content);
                     break;
                 case self::STATE_FIXED:
-                    $this->project->sendMailToTeam($sub, $content);
                     break;
                 case self::STATE_HOLD:
-                    $this->project->sendMailToTeam($sub, $content);
                     break;
                 case self::STATE_CLOSED:
-                    $this->project->sendMailToTeam($sub, $content);
                     break;
             }
+            
+            $this->project->sendMailToTeam($sub, $content);
+            $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
