@@ -412,4 +412,20 @@ class File extends \app\components\TActiveRecord
         }
         return parent::isAllowed();
     }
+
+    public static function findByKey($id)
+    {
+        if (is_numeric($id)) {
+            $model = self::findOne($id);
+        } else {
+            $model = self::find()->where([
+                'key' => $id
+            ]);
+        }
+        if ($model == null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+
+        return $model;
+    }
 }

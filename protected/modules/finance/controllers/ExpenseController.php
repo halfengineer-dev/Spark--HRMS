@@ -15,6 +15,7 @@ use app\components\TActiveForm;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\File;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
@@ -25,7 +26,6 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use app\models\File;
 
 /**
  * ExpenseController implements the CRUD actions for Expense model.
@@ -209,7 +209,6 @@ class ExpenseController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
         $status = Expense::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
