@@ -247,6 +247,7 @@ class TMigrateDataController extends TConsoleController
             $model->state_id = $milestone['state_id'];
             $model->created_on = $milestone['create_time'];
             $model->created_by_id = $milestone['create_user_id'];
+            $model->currency_type_id = $milestone['currency_type'];
 
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
@@ -269,7 +270,7 @@ class TMigrateDataController extends TConsoleController
             }
             if (! empty($milestone['currency'])) {
                 $c = $this->saveCurrency($milestone['currency']);
-                $model->currency_type = $c->id;
+                $model->currency_type_id = $c->id;
             }
 
             if (! $model->save()) {

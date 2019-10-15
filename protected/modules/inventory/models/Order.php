@@ -13,9 +13,9 @@ namespace app\modules\inventory\models;
 
 use app\models\Feed;
 use app\models\User;
-use Yii;
-use yii\helpers\ArrayHelper;
 use app\modules\finance\models\Vendor;
+use Yii;
+
 /**
  * This is the model class for table "tbl_inventory_order".
  *
@@ -47,7 +47,7 @@ class Order extends \app\components\TActiveRecord
 
     public static function getVendorOptions()
     {
-       return self::listData(Vendor::findActive()->all());
+        return self::listData(Vendor::findActive()->all());
     }
 
     public function getVendor()
@@ -60,7 +60,7 @@ class Order extends \app\components\TActiveRecord
     {
         return [
             "Telephonic",
-            "Online",
+            "Online"
         ];
     }
 
@@ -272,7 +272,7 @@ class Order extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -321,7 +321,7 @@ class Order extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -341,7 +341,7 @@ class Order extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -353,7 +353,7 @@ class Order extends \app\components\TActiveRecord
             }
             // inventoryItem
             $list = $this->inventoryItem;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -367,21 +367,9 @@ class Order extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/inventory/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/inventory/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -390,7 +378,7 @@ class Order extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->detail = $faker->text(10);
             $model->inventory_item_id = 1;
             $model->vendor_id = 1;
@@ -401,22 +389,23 @@ class Order extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                $model->detail = isset($item['detail']) ? $item['detail'] : $faker->text(10);
-                $model->inventory_item_id = isset($item['inventory_item_id']) ? $item['inventory_item_id'] : 1;
-                $model->vendor_id = isset($item['vendor_id']) ? $item['vendor_id'] :  1;
-                $model->quantity = isset($item['quantity']) ? $item['quantity'] : $faker->text(10);
-                $model->expected_date = isset($item['expected_date']) ? $item['expected_date'] :  $faker->date($format = 'Y-m-d', $max = 'now');
-                $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-                $model->state_id = self::STATE_ACTIVE;
-               
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+            $model->detail = isset($item['detail']) ? $item['detail'] : $faker->text(10);
+            $model->inventory_item_id = isset($item['inventory_item_id']) ? $item['inventory_item_id'] : 1;
+            $model->vendor_id = isset($item['vendor_id']) ? $item['vendor_id'] : 1;
+            $model->quantity = isset($item['quantity']) ? $item['quantity'] : $faker->text(10);
+            $model->expected_date = isset($item['expected_date']) ? $item['expected_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->save();
+        }
     }
 }
