@@ -60,7 +60,7 @@ class PermissionController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'reassign',
+                            'reassign'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -82,13 +82,6 @@ class PermissionController extends TController
         $searchModel = new PermissionSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
-        $this->updateMenuItems();
-        if (\yii::$app->request->isAjax) {
-            return $this->renderAjax('_ajax-grid', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider
-            ]);
-        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -236,7 +229,6 @@ class PermissionController extends TController
             'model' => $model
         ]);
     }
-    
 
     /**
      * Deletes an existing Permission model.
@@ -292,7 +284,7 @@ class PermissionController extends TController
         }
         return $response;
     }
-    
+
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
