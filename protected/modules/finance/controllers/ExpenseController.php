@@ -24,6 +24,8 @@ use app\modules\finance\models\search\Expense as ExpenseSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\web\UploadedFile;
+use app\models\File;
 
 /**
  * ExpenseController implements the CRUD actions for Expense model.
@@ -127,6 +129,22 @@ class ExpenseController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
+            $image = UploadedFile::getInstance($model, 'bill_file');
+            $checkFile = UploadedFile::getInstance($model, 'check_file');
+            $attachment = File::add($model, $image);
+            $checkFileAttachment = File::add($model, $checkFile);
+            if ($attachment != null) {
+                $model->bill_file = $attachment->id;
+                $model->updateAttributes([
+                    'bill_file'
+                ]);
+            }
+            if ($checkFileAttachment != null) {
+                $model->check_file = $checkFileAttachment->id;
+                $model->updateAttributes([
+                    'check_file'
+                ]);
+            }
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
@@ -145,13 +163,18 @@ class ExpenseController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        $old_image = $model->bill_file;
+        $oldCheckFile = $model->check_file;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
+            $model->bill_file = $old_image;
+            $model->check_file = $oldCheckFile;
+            $model->saveUploadedFileModel($model, 'bill_file');
+            $model->saveUploadedFileModel($model, 'check_file');
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);

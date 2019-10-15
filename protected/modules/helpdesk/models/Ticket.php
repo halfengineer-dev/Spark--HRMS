@@ -140,11 +140,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getAssignToOptions()
     {
-        $assignTo = User::findActive()->andWhere([
-            'type_id' => $this->helpdesk_id
-        ])->all();
-
-        return self::listData($assignTo);
+        return self::listData($this->helpdesk->type->users);
     }
 
     public function beforeValidate()

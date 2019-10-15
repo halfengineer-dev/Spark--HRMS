@@ -137,11 +137,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function getAssignToOptions()
     {
-        $assignTo = User::findActive()->andWhere([
-            'type_id' => $this->helpdesk_id
-        ])->all();
-        
-        return self::listData($assignTo);
+        return self::listData($this->helpdesk->type->users);
     }
 
     public function beforeValidate()
@@ -171,8 +167,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function getManagerId()
     {
-        if ( $this->helpdesk->manager->isActive())
-        {
+        if ($this->helpdesk->manager->isActive()) {
             return $this->helpdesk->manager_id;
         }
         $department = Department::find()->where([
