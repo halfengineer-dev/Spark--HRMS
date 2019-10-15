@@ -54,7 +54,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         return (string) 'Invoice-' . $this->id . ':' . $this->project;
     }
- 
+
     public function getMilestoneOptions()
     {
         return self::listData($this->project->milestones);
@@ -83,8 +83,8 @@ class Invoice extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_DRAFT => "Pending",
-            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_DRAFT => "Draft",
+            self::STATE_SUBMITTED => "Pending",
             self::STATE_PAID => "Paid",
             self::STATE_CANCELLED => "Cancelled"
         ];
@@ -100,8 +100,8 @@ class Invoice extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_DRAFT => "primary",
-            self::STATE_SUBMITTED => "success",
-            self::STATE_PAID => "info",
+            self::STATE_SUBMITTED => "warning",
+            self::STATE_PAID => "success",
             self::STATE_CANCELLED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
@@ -112,7 +112,7 @@ class Invoice extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_DRAFT => "Pending",
+            self::STATE_DRAFT => "New",
             self::STATE_SUBMITTED => "Submit",
             self::STATE_PAID => "Paid",
             self::STATE_CANCELLED => "Cancel"
@@ -688,5 +688,23 @@ class Invoice extends \app\components\TActiveRecord
         }
 
         return parent::isAllowed();
+    }
+
+    public function getTaxAmount($currency = true)
+    {
+        $amount = $this->amount * $this->gst / 100;
+        if ($currency) {
+            $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name);
+        }
+        return $amount;
+    }
+
+    public function getAmountWithTax($currency = true)
+    {
+        $amount = $this->amount + $this->getTaxAmount(false);
+        if ($currency) {
+            $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name);
+        }
+        return $amount;
     }
 }

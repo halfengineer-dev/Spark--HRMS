@@ -47,9 +47,9 @@ echo Html::button('OK', [
 </div>
              <?php TActiveForm::end(); ?>
         <a
-							href="<?php echo Url::toRoute(['download-pdf','date'=>$date])?>"
-							class="btn btn-success vd_btn btn-xs text-success vd_bg-green pull-right"> <i
-							class="fa fa-download append-icon text-success"></i> PDF
+							href="<?php echo Url::toRoute(['download-pdf','date'=>$date,'id'=> $company->id])?>"
+							class="btn btn-success vd_btn btn-xs text-success vd_bg-green pull-right">
+							<i class="fa fa-download append-icon text-success"></i> PDF
 						</a>
 					</div>
 				</div>
@@ -64,7 +64,7 @@ echo Html::button('OK', [
 								<table align="center" width="100%" border="1" cellspacing="0"
 									cellpadding="5px" class="table table-bordered">
 									<tr bgcolor="#ccc">
-										<td colspan="6" class="text-center"><b> <?php echo $company_name; ?> </b></td>
+										<td colspan="6" class="text-center"><b> <?php echo $company->legal_name; ?> </b></td>
 									</tr>
 									<tr bgcolor="#ccc">
 										<td colspan="6" class="text-center"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
@@ -79,7 +79,7 @@ echo Html::button('OK', [
 									</tr>
 			<?php
 
-foreach ($users as $user) {
+foreach ($users->each() as $user) {
     if ($user->role_id != 0) {
         $leave_request = LeaveRequest::isOnLeave($user->id, $date);
 
@@ -96,7 +96,7 @@ foreach ($users as $user) {
         }
         ?>
 			<tr>
-			
+
 										<td><?php echo $user->id; ?></td>
 										<td><?php echo $user->full_name; ?></td>
 										<td><?php echo $leave; ?></td>
@@ -106,8 +106,7 @@ foreach ($users as $user) {
 									</tr>
 									
 			<?php
-
-}
+    }
 }
 
 ?>

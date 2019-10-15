@@ -403,7 +403,7 @@ td a.btn {
 }
 
 .side-navigation .child-list>li.active>a {
-	color: #4caf50;
+	color:#1fae66;
 	/* background-color: rgba(0,0,0,0.2); */
 }
 
@@ -886,7 +886,7 @@ h5.left-nav-title {
 
 .green, .info-number .green {
 	color: #fff;
-	background-color: #4caf50 !important;
+	background-color: #1fae66 !important;
 }
 
 .bg-danger, .info-number .bg-danger, .bg-danger:hover, .bg-danger:focus
@@ -1351,7 +1351,7 @@ a.btn-view-all {
 }
 
 .state-overview .purple {
-	background: #4caf50;
+	background:#1fae66;
 	color: #fff;
 }
 
@@ -1406,7 +1406,7 @@ a.btn-view-all {
     text color
 --------------------------------*/
 .green-color, .text-success {
-	color: #4caf50;
+	color:#1fae66;
 }
 
 .purple-color, .text-primary {
@@ -1799,10 +1799,10 @@ ul.nav li
 }
 .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active,
 	.nav-tabs>li.active, .nav-tabs>li.active, .nav-tabs>li.active {
-	border: 1px solid #4caf50;
-	border-top: 4px solid #4caf50;
+	border: 1px solid#1fae66;
+	border-top: 4px solid#1fae66;
 	color: #212121;
-	border-top: 3px solid #4caf50;
+	border-top: 3px solid#1fae66;
 }
 
 .grid-view .summary {
@@ -1877,7 +1877,7 @@ ul.nav li
 }
 
 .bg-yellow {
-	background-color: #4caf50 !important;
+	background-color:#1fae66 !important;
 }
 
 .panel .panel-title {
@@ -2017,11 +2017,11 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 .state-overview .white .value h1, .state-overview .white .value p {
 	margin: 0;
 	padding: 0;
-	color: #4caf50;
+	color:#1fae66;
 }
 
 .state-overview .white .symbol i {
-	color: #4caf50;
+	color:#1fae66;
 	font-size: 25px;
 }
 
@@ -2052,7 +2052,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .custom-nav-tabs .nav-tabs li a {
-	background: #4caf50 !important;
+	background:#1fae66 !important;
 	color: #fff;
 }
 
@@ -2066,7 +2066,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 	-moz-border-right-colors: none;
 	-moz-border-top-colors: none;
 	background: transparent !important;
-	border-color: #4caf50 #4caf50 transparent;
+	border-color:#1fae66#1fae66 transparent;
 	border-image: none;
 	border-style: solid;
 	border-width: 3px 1px 1px 1px;
@@ -2142,7 +2142,7 @@ body, .dark-logo-bg {
 	.weather-widget .weather-info .degree::after, .side-navigation>li.nav-active>a,
 	.side-navigation>li>a:hover, .side-navigation>li>a:active,
 	.side-navigation>li.nav-active>a::after {
-	color: #4caf50;
+	color: #1fae66;
 }
 
 .r-close-btn:hover {
@@ -2166,7 +2166,7 @@ body, .dark-logo-bg {
 }
 
 body, .theme-logo-bg {
-	background: #222;
+	background: #222 !important;
 }
 
 .logo.theme-logo-bg a {
@@ -2316,7 +2316,7 @@ body, .theme-logo-bg {
 	text-transform: uppercase;
 	font-weight: 400;
 	line-height: 100%;
-	background: #4caf50;
+	background:#1fae66;
 	border-radius: 2px 2px 0 0;
 }
 
@@ -2370,8 +2370,8 @@ body, .theme-logo-bg {
 .input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
 	.btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled]
 	{
-	background-color: #4caf50;
-	border-color: #4caf50;
+	background-color:#1fae66;
+	border-color:#1fae66;
 }
 
 .ui-widget-header {
@@ -2417,7 +2417,7 @@ body, .theme-logo-bg {
 .ui-tabs .ui-tabs-nav li, .nav-tabs li {
 	margin: 1px -0.1em 0 0;
 	border-left-color: #fff !important;
-	border-top-color: #4caf50 !important;
+	border-top-color:#1fae66 !important;
 }
 
 .list-inline>li {
@@ -2466,7 +2466,7 @@ table.table.table-bordered ul li {
 }
 
 .green .symbol i {
-	color: #4caf50;
+	color:#1fae66;
 }
 
 .gray .symbol i {
@@ -2490,7 +2490,7 @@ table.table.table-bordered ul li {
 }
 
 .detail-view td a {
-	color: #4caf50;
+	color:#1fae66;
 }
 
 .d-flex {
@@ -2551,7 +2551,7 @@ table.table.table-bordered ul li {
 }
 
 .announcement-list .items i {
-	color: #4caf50;
+	color:#1fae66;
 }
 
 .my-0 {
@@ -2604,7 +2604,7 @@ table.table.table-bordered ul li {
 }
 
 .closing a:hover {
-	color: #4caf50 !important;
+	color:#1fae66 !important;
 }
 
 .badge.notiCount-quickLink-container {
@@ -2676,7 +2676,7 @@ table.table.table-bordered ul li {
 }
 
 .profile-panel {
-	border-top: 3px solid #4caf50;
+	border-top: 3px solid#1fae66;
 	border-radius: 5px;
 }
 
@@ -2720,7 +2720,7 @@ table.table.table-bordered ul li {
 {
 	font-size: 12px;
     font-weight: 500;
-   color: #4caf50;
+   color:#1fae66;
 }
 div#comments .menu-text a.label
 {
@@ -2743,6 +2743,15 @@ div#comments .menu-text a.label
 {
 	background: #ddd;
     color: #3f3933;
+}
+
+.btn-success {
+    color: #fff;
+    background-color: #1fae66;
+    border-color: #1fae66;
+}
+.label-success {
+    background-color: #1fae66;
 }
 @media screen and (max-width: 1400px) and (min-width:991px) {
 	.widget-overview h3 {

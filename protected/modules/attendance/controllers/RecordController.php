@@ -581,9 +581,7 @@ class RecordController extends TController
     public function actionSheet($id = null)
     {
         $model = new Record();
-
         $date = date('Y-m-d');
-        $user_ids = [];
         $users = User::findActive()->orderBy([
             'full_name' => SORT_ASC
         ])->all();
@@ -595,32 +593,15 @@ class RecordController extends TController
         $get = \yii::$app->request->get();
         if ($id) {
             $company = Company::findOne($id);
-            $profile = Profile::findActive()->andWhere([
-                'company_id' => $id
-            ]);
+            $users = User::find()->alias('u')->joinWith('profile as p')->andWhere([
+                'u.state_id' => User::STATE_ACTIVE,
+                'p.company_id' => $id,
+                
+            ])
+            ->andWhere(['not in', 'u.role_id' ,['1']]);
 
-            if (! empty($profile)) {
-                foreach ($profile->each() as $user) {
-                    $user_ids[] = $user->resume_id;
-                }
-            }
-            $users = User::findActive()->andWhere([
-                'in',
-                'id',
-                $user_ids
-            ])
-                ->andWhere([
-                '!=',
-                'role_id',
-                User::ROLE_ADMIN
-            ])
-                ->orderBy([
-                'full_name' => SORT_ASC
-            ])
-                ->all();
         }
 
-        $fileName = 'Attendance Sheet';
         if (\yii::$app->request->isAjax && $model->load($get)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
@@ -629,34 +610,31 @@ class RecordController extends TController
             $date = $get['Record']['day'];
         }
 
-        return $this->render('template', [
+        return $this->render('sheet', [
             'date' => $date,
             'users' => $users,
-            'company_name' => $company->title,
+            'company' => $company,
             'model' => $model
         ]);
     }
-
-    public function actionDownloadPdf($date)
+    
+    public function actionDownloadPdf($date,$id)
     {
-        $model = new Record();
-        // $date = date('Y-m-d');
-        $users = User::findActive(User::STATE_ACTIVE)->orderBy([
-            'full_name' => SORT_ASC
-        ])->all();
-        $company = Company::findOne([
-            'state_id' => Company::STATE_ACTIVE
-        ]);
-
+        $company = Company::findOne($id);
+        $users = User::find()->alias('u')->joinWith('profile as p')->andWhere([
+            'u.state_id' => User::STATE_ACTIVE,
+            'p.company_id' => $id,
+            
+        ])
+        ->andWhere(['not in', 'u.role_id' ,['1']]);
         $mpdf = new TPdfWriter();
         $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
             'date' => $date,
             'users' => $users,
-            'company_name' => $company->title,
-            'model' => $model
+            'company' => $company,
         ]));
-
-        $mpdf->Output('MyPDF.pdf', 'D');
+        $filename = 'Atendance Sheet' . date('Y-m-d') . '.pdf';
+        $mpdf->Output($filename, 'D');
     }
 
     public function actionToday($id = null, $email = null)

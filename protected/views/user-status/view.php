@@ -6,13 +6,6 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserStatus */
-
-$this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', ''),
-    'url' => [
-        '/'
-    ]
-];
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'User Status'),
     'url' => [

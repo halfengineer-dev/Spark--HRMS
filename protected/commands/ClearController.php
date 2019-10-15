@@ -16,6 +16,7 @@ use app\components\TConsoleController;
 
 class ClearController extends TConsoleController
 {
+
     public function actionIndex()
     {
         $this->actionRuntime();
@@ -80,7 +81,7 @@ class ClearController extends TConsoleController
     public function actionDb($dontSkip = 0)
     {
         self::log('clean db dontSkip:' . $dontSkip);
-        
+
         if (YII_ENV == 'prod')
             return;
 
@@ -108,7 +109,7 @@ class ClearController extends TConsoleController
         FileHelper::removeDirectory(UPLOAD_PATH);
     }
 
-    public function actionEmailQueue()
+    public function actionEmailQueue($m = 12)
     {
         $query = EmailQueue::find()->where([
             'state_id' => EmailQueue::STATE_SENT
@@ -116,7 +117,7 @@ class ClearController extends TConsoleController
             ->andWhere([
             '<',
             'date_sent',
-            date('Y-m-d H:i:s', strtotime("-1 year"))
+            date('Y-m-d H:i:s', strtotime("-$m months"))
         ])
             ->orderBy('id asc');
 
@@ -129,6 +130,9 @@ class ClearController extends TConsoleController
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
             }
+        }
+        if ($m == 0) {
+            EmailQueue::truncate();
         }
     }
 

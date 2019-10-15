@@ -98,23 +98,19 @@ class BranchController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd( $id = null)
     {
         $model = new Branch();
         $model->loadDefaultValues();
         $model->state_id = Branch::STATE_ACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+        if (is_numeric($id)) {
+            $company = Company::findOne($id);
+            if ($company == null) {
+                throw new NotFoundHttpException('The requested resume does not exist.');
+            }
+            $model->company_id = $company->id;
+        }
 
         $model->checkRelatedData([
             'company_id' => Company::class,

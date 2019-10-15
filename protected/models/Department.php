@@ -8,7 +8,7 @@ namespace app\models;
 use app\modules\announcement\models\PostUser;
 use app\modules\training\models\Session as TrainingSession;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_department".
  *
@@ -39,8 +39,11 @@ class Department extends \app\components\TActiveRecord
     {
         return static::find()->where([
             'title' => $title
-        ])->cache()->one();
+        ])
+            ->cache()
+            ->one();
     }
+
     public static function getStateOptions()
     {
         return [
@@ -49,8 +52,6 @@ class Department extends \app\components\TActiveRecord
             self::STATE_DELETED => "Deleted"
         ];
     }
-    
-    
 
     public function getState()
     {
@@ -81,7 +82,9 @@ class Department extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return ArrayHelper::Map(User::getUsersByRank(1000), 'id', 'full_name');
+        $query = User::getUsersByRank(1000);
+        $users = $query->all();
+        return self::listData($users);
     }
 
     public function beforeValidate()
@@ -169,8 +172,8 @@ class Department extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'title',
-                    //'email'
+                    'title'
+                    // 'email'
                 ],
                 'unique'
             ],
@@ -227,7 +230,7 @@ class Department extends \app\components\TActiveRecord
             'department_id' => 'id'
         ]);
     }
-    
+
     public function getUsers()
     {
         return $this->hasMany(User::className(), [
@@ -238,7 +241,7 @@ class Department extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['TrainingSessions'] = [
             'trainingSessions',
             'TrainingSession',
@@ -285,7 +288,7 @@ class Department extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -301,7 +304,7 @@ class Department extends \app\components\TActiveRecord
         if ($with_relations) {
             // manager
             $list = $this->manager;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -313,7 +316,7 @@ class Department extends \app\components\TActiveRecord
             }
             // trainingSessions
             $list = $this->trainingSessions;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -334,11 +337,11 @@ class Department extends \app\components\TActiveRecord
         $manager = array_keys(self::getManagerOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->email = $faker->email;
-            $model->state_id = $states[rand(0, count($states)-1)];
-            $model->manager_id = $manager[rand(0, count($manager)-1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->manager_id = $manager[rand(0, count($manager) - 1)];
             $model->save();
         }
     }
@@ -348,15 +351,15 @@ class Department extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
-            foreach ($data as $item) {
-                $model = new self();
-                
-                $model->title = isset($item['title']) ? $item['title'] :  $faker->text(10);
-                $model->email = isset($item['email']) ? $item['email'] : $faker->email;
-                $model->state_id = self::STATE_ACTIVE;
-                $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
-                
-                $model->save();
-            }
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+            $model->email = isset($item['email']) ? $item['email'] : $faker->email;
+            $model->state_id = self::STATE_ACTIVE;
+            $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
+
+            $model->save();
+        }
     }
 }

@@ -596,4 +596,13 @@ class Client extends \app\components\TActiveRecord
         return Invoice::getTotalAmount($query);
     }
 
+    public function isAllowed()
+    {
+        if (User::hasRankGreaterThan(10000)) {
+            return true;
+        }
+        
+        return parent::isAllowed();
+    }
+    
 }

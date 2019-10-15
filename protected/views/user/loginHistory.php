@@ -6,10 +6,10 @@ use app\models\User;
 
 ?>
 
-<div class=" panel ">
-	<div class=" panel-body ">
+<div class="panel">
+	<div class="panel-body">
 
-		<div class=" row ">
+		<div class="row">
 				<div class="clearfix"></div>
 
   <?php Pjax::begin(['id'=>'login-history-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>

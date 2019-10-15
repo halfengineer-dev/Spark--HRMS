@@ -70,7 +70,7 @@ class PostController extends TController
                             'close'
                         ],
                         'allow' => true,
-                        'ranks' => [
+                        'roles' => [
                             '@'
                         ]
                     ]

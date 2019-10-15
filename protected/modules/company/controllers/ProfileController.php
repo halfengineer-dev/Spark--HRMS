@@ -105,21 +105,19 @@ class ProfileController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd( $id)
     {
         $model = new Profile();
         $model->loadDefaultValues();
         $model->state_id = Profile::STATE_ACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
+        if (is_numeric($id)) {
+            $company = Company::findOne($id);
+            if ($company == null) {
+                throw new NotFoundHttpException('The requested resume does not exist.');
+            }
+            $model->company_id = $company->id;
+        }
 
         $model->checkRelatedData([
             'company_id' => Company::class,

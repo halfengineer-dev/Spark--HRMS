@@ -38,8 +38,8 @@ $form = TActiveForm::begin([
 	 				'options' => [ 'class' => 'form-control' ],
 	 				'clientOptions' =>
 	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
+			'minDate' => '2012-01-01',
+            'maxDate' => date('Y-m-d'),
 			'changeMonth' => true,'changeYear' => true ] ]) ?>
 	 		
 
@@ -52,22 +52,22 @@ $form = TActiveForm::begin([
 	 		
 
 
-		 <?php /*echo $form->field($model, 'pf_no')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'pf_no')->textInput(['maxlength' => 255])  ?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'esi')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'esi')->textInput(['maxlength' => 255])  ?>
 	 		
 
 	</div>
 	<div class="col-md-6">
 
 		
-		 <?php /*echo $form->field($model, 'domain')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'domain')->textInput(['maxlength' => 255])  ?>
 	 		
 
 
-		 <?php /*echo $form->field($model, 'website')->textInput(['maxlength' => 255]) */ ?>
+		 <?php echo $form->field($model, 'website')->textInput(['maxlength' => 255])  ?>
 	 		
 
 
