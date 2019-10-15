@@ -47,4 +47,9 @@ cmd($application, 'timer/birthday-post');
 cmd($application, 'training/session/reminder');
 cmd($application, 'clear/email-queue');
 
+
+//Finance 
+cmd($application, 'finance/currency/sync');
+
+
 cmd($application, 'backup/timer');
