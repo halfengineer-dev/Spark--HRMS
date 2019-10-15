@@ -1105,7 +1105,7 @@ class Project extends \app\components\TActiveRecord
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_CLOSED:
-                    $this->taskClose();
+                    $this->closeTasks();
                     break;
 
                 case self::STATE_MAINTANCE:
@@ -1116,7 +1116,7 @@ class Project extends \app\components\TActiveRecord
                     break;
 
                 case self::STATE_FAILED:
-                    $this->taskClose();
+                    $this->closeTasks();
                     break;
 
                 case self::STATE_PLAN:
@@ -1125,7 +1125,7 @@ class Project extends \app\components\TActiveRecord
                     break;
             }
             $this->sendMailToTeam($subject, $content);
-            $this->updateFeeds($subject);
+            $this->updateHistory($subject);
         }
 
         return parent::afterSave($insert, $changedAttributes);
@@ -1143,18 +1143,12 @@ class Project extends \app\components\TActiveRecord
         return $msg;
     }
 
-    public function taskClose()
+    public function closeTasks()
     {
-        $models = Task::find()->where([
-            'project_id' => $this->id
-        ]);
-        foreach ($models->each() as $model) {
+        foreach ($this->getTasks()->each() as $model) {
             $model->state_id = Task::STATE_CLOSED;
             $model->conclusion = "Task is Completed";
-            $model->updateAttributes([
-                'state_id',
-                'conclusion'
-            ]);
+            $model->save();
         }
     }
 

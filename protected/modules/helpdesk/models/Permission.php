@@ -167,8 +167,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function getManagerId()
     {
-        if ( $this->helpdesk->manager->isActive())
-        {
+        if ($this->helpdesk->manager->isActive()) {
             return $this->helpdesk->manager_id;
         }
         $department = Department::find()->where([
@@ -481,21 +480,18 @@ class Permission extends \app\components\TActiveRecord
                     $this->userMail($sub);
                     break;
                 case self::STATE_INPROGRESS:
-                    $this->mailSendToAssignUser($sub, $content);
                     break;
                 case self::STATE_UNDERREVIEW:
-                    $this->mailSendToAssignUser($sub, $content);
                     break;
                 case self::STATE_HOLD:
-                    $this->mailSendToAssignUser($sub, $content);
                     break;
                 case self::STATE_FIXED:
-                    $this->mailSendToAssignUser($sub, $content);
                     break;
                 case self::STATE_REJECTED:
-                    $this->mailSendToAssignUser($sub, $content);
                     break;
             }
+            $this->mailSendToAssignUser($sub, $content);
+            $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
