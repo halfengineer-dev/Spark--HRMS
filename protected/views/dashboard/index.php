@@ -39,7 +39,7 @@ echo TBaseDashBox::widget([
                 '/pms/project/index'
             ]),
 
-            'data' => Project::getMy()->count,
+            'data' => Project::getMy()->count(),
             'header' => "Projects"
         ],
         [
@@ -64,7 +64,7 @@ echo TBaseDashBox::widget([
 ?>
 
 	<div class="panel">
-		<div class="panel-body">
+		<div class="panel-body">   'url' => Url::toRoute('/pms/release-sheet')
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
@@ -83,21 +83,6 @@ echo TBaseDashBox::widget([
 			<div class="content-section clearfix">
 				<?php
 
-    echo Tabs::widget([
-        'items' => $type,
-        'options' => [
-            'tag' => 'div'
-        ],
-        'itemOptions' => [
-            'tag' => 'div'
-        ],
-        'headerOptions' => [
-            'class' => 'my-class'
-        ],
-        'clientOptions' => [
-            'collapsible' => false
-        ]
-    ]);
 
     ?>
 

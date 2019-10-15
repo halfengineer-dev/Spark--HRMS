@@ -355,17 +355,12 @@ class Feed extends \app\components\TActiveRecord
                     'project_id' => $project_id
                 ]);
             } else {
-                $project = Team::find()->select([
-                    'project_id'
-                ])->where([
-                    'user_id' => \Yii::$app->user->id
-                ]);
                 $query->where([
                     'created_by_id' => \Yii::$app->user->id
                 ])->orWhere([
                     'in',
                     'project_id',
-                    $project
+                    Project::getMy()->select('id')
                 ]);
             }
         }
