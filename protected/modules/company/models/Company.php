@@ -13,9 +13,7 @@ namespace app\modules\company\models;
 
 use app\models\User;
 use app\modules\asset\models\Device as AssetDevice;
-use app\modules\company\models\search\Company as CompanySearch;
 use app\modules\employee\models\Profile as EmployeeProfile;
-use app\modules\favorite\models\Item;
 use app\modules\finance\models\Expense as FinanceExpense;
 use app\modules\finance\models\Income as FinanceIncome;
 use app\modules\finance\models\Projection as FinanceProjection;
@@ -755,27 +753,6 @@ class Company extends \app\components\TActiveRecord
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->save();
         }
-    }
-
-    public static function favoriteCompany()
-    {
-        $model = new Company();
-        $searchModel = new CompanySearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $subQuery = Item::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Item::STATE_ACTIVE,
-            'model_type' => get_class($model)
-        ]);
-
-        $dataProvider->query->andWhere([
-            'in',
-            'id',
-            $subQuery
-        ]);
-
-        return $dataProvider;
     }
 
     public function getImageUrl($thumbnail = false)

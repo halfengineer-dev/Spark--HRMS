@@ -1,7 +1,8 @@
 <?php
+use app\base\BasePageHeader;
+use app\models\File;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Expense */
 
@@ -28,16 +29,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-			<div class="col-md-6">
-				<p>
-					<strong>DESCRIPTION: </strong>
-		<?php  echo $model->description;?> </p>
-			</div>
-
-			<div class="col-md-6">
+			<div class="row">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'expense-detail-view',
         'model' => $model,
         'options' => [
@@ -59,8 +54,16 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->check
             ],
-            'bill_file',
-            'check_file',
+            [
+                'attribute' => 'bill_file',
+                'format' => 'raw',
+                'value' => File::findByKey($model->bill_file)->linkify()
+            ],
+            [
+                'attribute' => 'check_file',
+                'format' => 'raw',
+                'value' => File::findByKey($model->check_file)->linkify()
+            ],
             'check_no',
             [
                 'attribute' => 'type_id',
@@ -87,9 +90,15 @@ echo \app\components\TDetailView::widget([
     ])?>
 
 </div>
+		</div>
+		<div class=" panel-body ">
+			<div class="row">
+				<p>
+					<strong>DESCRIPTION: </strong>
+		<?php  echo $model->description;?> </p>
+			</div>
 
-
-		<?php
+			<?php
 
 echo UserAction::widget([
     'model' => $model,

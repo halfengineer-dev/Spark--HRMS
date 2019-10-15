@@ -59,7 +59,7 @@ echo $form->field($model, 'valid_till')->widget(yii\jui\DatePicker::class, [
     ],
     'clientOptions' => [
         'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'maxDate' => date('Y-m-d', strtotime('+1 year')),
         'changeMonth' => true,
         'changeYear' => true
     ]

@@ -319,8 +319,8 @@ class Expense extends \app\components\TActiveRecord
             'due_date' => Yii::t('app', 'Due Date'),
             'check_id' => Yii::t('app', 'Payment Type'),
             'bill_file' => Yii::t('app', 'Bill File'),
-            'check_file' => Yii::t('app', 'Check File'),
-            'check_no' => Yii::t('app', 'Check No'),
+            'check_file' => Yii::t('app', 'Cheque File'),
+            'check_no' => Yii::t('app', 'Cheque No'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'description' => Yii::t('app', 'Description'),
@@ -518,9 +518,21 @@ class Expense extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getControllerID()
+    public function getUrl($action = 'view', $id = null)
     {
-        return '/finance/' . parent::getControllerID();
+        $params = [
+            '/finance/' . $this->getControllerID() . '/' . $action
+        ];
+        if ($id != null)
+            $params['id'] = $id;
+        else
+            $params['id'] = $this->id;
+        // add the title parameter to the URL
+        if ($this->hasAttribute('title'))
+            $params['title'] = $this->title;
+        else
+            $params['title'] = (string) $this;
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
 
     public static function addTestData($count = 1)
@@ -753,13 +765,14 @@ class Expense extends \app\components\TActiveRecord
 
         return self::getTotalAmount($query);
     }
-
+    
     public function isAllowed()
     {
+       
         if (User::hasDepartment('HR')) {
             return true;
         }
-
+        
         return parent::isAllowed();
     }
 }

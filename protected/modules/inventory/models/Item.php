@@ -15,9 +15,7 @@ use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
-use app\modules\favorite\models\Item as FavoriteItem;
 use Yii;
-use yii\data\ActiveDataProvider;
 
 /**
  * This is the model class for table "tbl_inventory_item".
@@ -450,9 +448,21 @@ class Item extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getControllerID()
+    public function getUrl($action = 'view', $id = null)
     {
-        return '/inventory/' . parent::getControllerID();
+        $params = [
+            '/inventory/' . $this->getControllerID() . '/' . $action
+        ];
+        if ($id != null)
+            $params['id'] = $id;
+        else
+            $params['id'] = $this->id;
+        // add the title parameter to the URL
+        if ($this->hasAttribute('title'))
+            $params['title'] = $this->title;
+        else
+            $params['title'] = (string) $this;
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
     }
 
     public static function addTestData($count = 1)
@@ -491,34 +501,6 @@ class Item extends \app\components\TActiveRecord
         }
     }
 
-    public static function favoriteItems()
-    {
-        $model = new FavoriteItem();
-        $query = self::find();
-
-        $subQuery = FavoriteItem::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => FavoriteItem::STATE_ACTIVE,
-            'model_type' => get_class($model)
-        ]);
-
-        $query->andWhere([
-            'in',
-            'id',
-            $subQuery
-        ]);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        return $dataProvider;
-    }
-
     public static function getWeeklyInventory($start_date, $end_date)
     {
         if ($start_date == null || $end_date == null) {
@@ -526,12 +508,9 @@ class Item extends \app\components\TActiveRecord
             $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
         $inventory = self::find()->where([
-            '>=',
+            'between',
             'DATE(`created_on`)',
-            $start_date
-        ])->andWhere([
-            '<=',
-            'DATE(`created_on`)',
+            $start_date,
             $end_date
         ]);
 

@@ -13,8 +13,6 @@ namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
-use app\modules\favorite\models\Item;
-use app\modules\pms\models\search\Agreement as AgreementSearch;
 use Yii;
 
 /**
@@ -466,26 +464,5 @@ class Agreement extends \app\components\TActiveRecord
             $model->project_id = 1;
             $model->save();
         }
-    }
-
-    public static function favoriteAgreement()
-    {
-        $model = new Agreement();
-        $searchModel = new AgreementSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $subQuery = Item::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Item::STATE_ACTIVE,
-            'model_type' => get_class($model)
-        ]);
-
-        $dataProvider->query->andWhere([
-            'in',
-            'id',
-            $subQuery
-        ]);
-
-        return $dataProvider;
     }
 }

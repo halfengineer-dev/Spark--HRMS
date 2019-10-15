@@ -1653,34 +1653,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return null;
         }
     }
-
-    public static function favoriteUser()
-    {
-        $model = new User();
-        $query = self::find();
-        $subQuery = Item::find()->select('model_id')->where([
-            'created_by_id' => \Yii::$app->user->id,
-            'state_id' => Item::STATE_ACTIVE,
-            'model_type' => get_class($model)
-        ]);
-
-        $query->andWhere([
-            'in',
-            'id',
-            $subQuery
-        ]);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        return $dataProvider;
-    }
-
+    
     public function getTodayTimer()
     {
         return $this->hasOne(Timer::className(), [
