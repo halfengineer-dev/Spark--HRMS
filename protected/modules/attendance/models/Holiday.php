@@ -9,12 +9,12 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\attendance\models;
 
 use app\models\Feed;
 use app\models\User;
 use Yii;
+
 /**
  * This is the model class for table "tbl_attendance_holiday".
  *
@@ -137,7 +137,7 @@ class Holiday extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -181,7 +181,7 @@ class Holiday extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -196,7 +196,7 @@ class Holiday extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -210,21 +210,9 @@ class Holiday extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/attendance/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/attendance/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -233,13 +221,14 @@ class Holiday extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->day = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->title = $faker->text(10);
             $model->is_working = $faker->boolean;
             $model->save();
         }
     }
+
     public function isAllowed($manager = false)
     {
         if (User::hasDepartment('HR') && User::hasRole('Manager')) {

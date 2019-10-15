@@ -14,7 +14,6 @@ namespace app\modules\attendance\models;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_attendance_machine".
@@ -42,7 +41,7 @@ class Machine extends \app\components\TActiveRecord
 
     public static function getCompanyOptions()
     {
-       return self::listData(Company::findActive()->all());
+        return self::listData(Company::findActive()->all());
     }
 
     public function getCompany()
@@ -51,7 +50,6 @@ class Machine extends \app\components\TActiveRecord
             'id' => 'company_id'
         ]);
     }
-
 
     public static function getTypeOptions()
     {

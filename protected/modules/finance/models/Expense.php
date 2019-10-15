@@ -518,21 +518,9 @@ class Expense extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/finance/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/finance/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -765,14 +753,13 @@ class Expense extends \app\components\TActiveRecord
 
         return self::getTotalAmount($query);
     }
-    
+
     public function isAllowed()
     {
-       
         if (User::hasDepartment('HR')) {
             return true;
         }
-        
+
         return parent::isAllowed();
     }
 }
