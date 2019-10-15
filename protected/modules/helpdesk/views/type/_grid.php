@@ -42,13 +42,13 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('manager_id');
                 }
             ],
-         /*    [
+             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getType();
+                    return $data->type;
                 }
-            ], */
+            ], 
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

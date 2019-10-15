@@ -42,7 +42,7 @@ echo TGridView::widget([
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getType();
+                    return $data->type;
                 }
             ],
             [
