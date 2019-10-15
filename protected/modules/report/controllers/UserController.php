@@ -144,34 +144,10 @@ class UserController extends TController
         ]);
     }
 
-    public function actionReport($duration = 'yearly', $company_id = null)
+    public function actionReport($duration = 'yearly', $company_id = null, $year = null)
     {
-        $searchModel = new UserSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $dataProvider->query->andWhere([
-            'state_id' => User::STATE_ACTIVE
-        ]);
-        $get = Yii::$app->request->get();
-        if (! empty($get)) {
-            $company_id = isset($get['company_id']) ? $get['company_id'] : null;
-            $year = isset($get['year']) ? $get['year'] : date('Y-m-d');
-        }
-
-        if ($duration != "yearly") {
-            $year = isset($year) ? $year . '-01' : date('Y-m-d');
-            $data = User::daily(null, null, 'created_on', $year);
-            $deletedUser = User::daily(User::STATE_DELETED, null, 'last_visit_time', $year);
-        } else {
-            $year = isset($year) ? $year . '-01-01' : date('Y-m-d');
-            $data = User::monthly(null, null, 'created_on', $year);
-            $deletedUser = User::monthly(User::STATE_DELETED, null, 'last_visit_time', $year);
-        }
 
         return $this->render('report', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'data' => $data,
-            'deletedUser' => $deletedUser,
             'duration' => $duration,
             'year' => $year,
             'company_id' => $company_id

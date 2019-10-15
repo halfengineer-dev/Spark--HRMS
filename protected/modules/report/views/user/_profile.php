@@ -1,8 +1,6 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -68,20 +66,23 @@ use yii\widgets\Pjax;
                 'attribute' => 'Current Salary',
                 'value' => function ($data) {
                     return $data->lastSalary() != null ? $data->lastSalary()->gross : null;
-                }
+                },
+                'visible' => User::isAdmin()
             ],
             [
                 'attribute' => 'CTC',
                 'value' => function ($data) {
                     return $data->lastSalary() != null ? $data->lastSalary()->ctc : null;
-                }
+                },
+                'visible' => User::isAdmin()
             ],
 
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',
                 'template' => '{view} {update} {delete}',
-                'header' => '<a>Actions</a>'
+                'header' => '<a>Actions</a>',
+                'visible' => User::isAdmin()
             ]
         ]
     ]);

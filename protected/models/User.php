@@ -11,15 +11,18 @@
  */
 namespace app\models;
 
+use app\models\File as UserFiles;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\LeaveRequest as AttendanceLeaveRequest;
+use app\modules\attendance\models\Record;
 use app\modules\attendance\models\Record as AttendanceRecord;
 use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\employee\models\Package;
+use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
-use app\modules\favorite\models\Item;
-use app\modules\helpdesk\models\Ticket as HelpdeskTicket;
 use app\modules\helpdesk\models\Permission as HelpdeskPermission;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\models\Ticket as HelpdeskTicket;
 use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\pms\models\Agreement as PmsAgreement;
 use app\modules\pms\models\Client as PmsClient;
@@ -47,16 +50,10 @@ use app\modules\review\models\Feedback as ReviewFeedback;
 use app\modules\review\models\Goal as ReviewGoal;
 use app\modules\review\models\My as ReviewMy;
 use app\modules\wiki\models\Document as WikiDocument;
-use app\models\File as UserFiles;
-use app\models\UserStatus as UserStatus;
-use app\models\LoginHistory as LoginHistory;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\attendance\models\Record;
-use app\modules\employee\models\Profile;
-use app\modules\helpdesk\models\Ticket;
 
 /**
  * This is the model class for table "tbl_user".
@@ -2058,7 +2055,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function userReport($state = null, $dateAttribute = 'created_on', $year = null, $company_id = null)
     {
-        $request = Yii::$app->request->get();
         $query = self::find()->alias('u');
 
         $dataProvider = new ActiveDataProvider([
@@ -2077,22 +2073,18 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         if ($year !== null) {
             $query->andWhere([
-                'Year(u.' . $dateAttribute . ')' => $year
+                'like',
+                $dateAttribute,
+                $year
             ]);
         }
-        if (! empty($request)) {
-            if (isset($request['duration']) && $request['duration'] == 'monthly') {
-                $date = new \DateTime($year);
-                $query->andWhere([
-                    'DATE_FORMAT(u.' . $dateAttribute . ',"%Y-%m")' => $date->format('Y-m')
-                ]);
-            }
-        }
+
         if ($company_id != null) {
             $query->joinWith('profile as p')->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
+        //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 

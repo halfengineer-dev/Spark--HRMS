@@ -95,6 +95,21 @@ echo DatePicker::widget([
 </div>
   <?php
 
+if ($duration != "yearly") {
+    $year = isset($year) ? $year : date('Y-m');
+    $users = User::daily(null, null, 'created_on', $year);
+    $deletedUsers = User::daily([
+        User::STATE_DELETED,
+        User::STATE_BANNED
+    ], null, 'last_visit_time', $year);
+} else {
+    $year = isset($year) ? $year : date('Y');
+    $users = User::monthly(null, null, 'created_on', $year);
+    $deletedUsers = User::monthly([
+        User::STATE_DELETED,
+        User::STATE_BANNED
+    ], null, 'last_visit_time', $year);
+}
 echo Highcharts::widget([
     'options' => [
         'credits' => array(
@@ -108,7 +123,7 @@ echo Highcharts::widget([
             'type' => 'spline'
         ],
         'xAxis' => [
-            'categories' => array_keys($data)
+            'categories' => array_keys($users)
         ],
         'yAxis' => [
             'title' => [
@@ -118,49 +133,50 @@ echo Highcharts::widget([
         'series' => [
             [
                 'name' => 'New Users',
-                'data' => array_values($data)
+                'data' => array_values($users)
             ],
             [
                 'name' => 'Deleted Users',
-                'data' => array_values($deletedUser)
+                'data' => array_values($deletedUsers)
             ]
         ]
     ]
 ]);
 
+$active = User::userReport(User::STATE_ACTIVE, 'created_on', $year, $company_id);
+$inactive = User::userReport(User::STATE_INACTIVE, 'last_visit_time', $year, $company_id);
+$banned = User::userReport(User::STATE_BANNED, 'last_visit_time', $year, $company_id);
+$deleted = User::userReport(User::STATE_DELETED, 'last_visit_time', $year, $company_id);
+
 // Todo:start here
 echo Tabs::widget([
     'items' => [
         [
-            'label' => 'Active',
+            'label' => 'Active [' . $active->query->count() . ']',
             'content' => $this->render('/user/_profile.php', [
                 'tab' => 1,
-                'dataProvider' => User::userReport(User::STATE_ACTIVE, 'created_on', $year, $company_id),
-                'searchModel' => $searchModel
+                'dataProvider' => $active
             ])
         ],
         [
-            'label' => 'InActive',
+            'label' => 'InActive [' . $inactive->query->count() . ']',
             'content' => $this->render('/user/_profile.php', [
                 'tab' => 2,
-                'dataProvider' => User::userReport(User::STATE_INACTIVE, 'updated_on', $year, $company_id),
-                'searchModel' => $searchModel
+                'dataProvider' => $inactive
             ])
         ],
         [
-            'label' => 'Banned',
+            'label' => 'Banned [' . $banned->query->count() . ']',
             'content' => $this->render('/user/_profile.php', [
                 'tab' => 3,
-                'dataProvider' => User::userReport(User::STATE_BANNED, 'updated_on', $year, $company_id),
-                'searchModel' => $searchModel
+                'dataProvider' => $banned
             ])
         ],
         [
-            'label' => 'Removed',
+            'label' => 'Removed [' . $deleted->query->count() . ']',
             'content' => $this->render('/user/_profile.php', [
                 'tab' => 4,
-                'dataProvider' => User::userReport(User::STATE_DELETED, 'updated_on', $year, $company_id),
-                'searchModel' => $searchModel
+                'dataProvider' => $deleted
             ])
         ]
     ]
