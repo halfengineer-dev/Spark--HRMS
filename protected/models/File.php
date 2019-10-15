@@ -11,8 +11,8 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
+use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use phpDocumentor\Reflection\DocBlock\Tags\Param;
 
 /**
  * This is the model class for table "tbl_file".
