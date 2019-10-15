@@ -11,8 +11,8 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
+use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use phpDocumentor\Reflection\DocBlock\Tags\Param;
 
 /**
  * This is the model class for table "tbl_file".
@@ -411,5 +411,21 @@ class File extends \app\components\TActiveRecord
             return true;
         }
         return parent::isAllowed();
+    }
+
+    public static function findByKey($id)
+    {
+        if (is_numeric($id)) {
+            $model = self::findOne($id);
+        } else {
+            $model = self::find()->where([
+                'key' => $id
+            ]);
+        }
+        if ($model == null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+
+        return $model;
     }
 }

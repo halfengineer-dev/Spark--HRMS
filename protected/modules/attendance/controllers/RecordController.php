@@ -78,6 +78,15 @@ class RecordController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'ajax',
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@',
+                        ]
                     ]
                 ]
             ]

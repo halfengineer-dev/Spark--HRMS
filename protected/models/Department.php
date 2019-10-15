@@ -235,6 +235,8 @@ class Department extends \app\components\TActiveRecord
     {
         return $this->hasMany(User::className(), [
             'type_id' => 'id'
+        ])->andWhere([
+            'state_id' => User::STATE_ACTIVE
         ]);
     }
 

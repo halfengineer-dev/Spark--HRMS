@@ -100,15 +100,8 @@ class TicketController extends TController
     public function actionIndex()
     {
         $searchModel = new TicketSearch();
-        $params = Yii::$app->request->queryParams;
-        $dataProvider = $searchModel->search($params);
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $this->updateMenuItems();
-        if (\yii::$app->request->isAjax) {
-            return $this->renderAjax('_ajax-grid', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider
-            ]);
-        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

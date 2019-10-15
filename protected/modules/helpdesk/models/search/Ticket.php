@@ -26,7 +26,6 @@ class Ticket extends TicketModel
                 [
                     'id',
                     'state_id',
-                    'priority_id',
                     'estimated_time',
                     'created_on',
                     'created_by_id'
@@ -37,7 +36,8 @@ class Ticket extends TicketModel
                 [
                     'helpdesk_id',
                     'type_id',
-                    'assign_to_id'
+                    'assign_to_id',
+                    'priority_id',
                 ],
                 'string'
             ],
