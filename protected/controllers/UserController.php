@@ -60,8 +60,7 @@ class UserController extends TController
                             'image-upload',
                             'theme-param',
                             'ajax',
-                            'image',
-                           
+                            'image'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -72,6 +71,7 @@ class UserController extends TController
                         'actions' => [
                             'mass',
                             'shadow',
+                            'final-delete',
                             'delete',
                             'clear'
                         ],
@@ -96,7 +96,7 @@ class UserController extends TController
                     [
                         'actions' => [
                             'login',
-                            'signup',
+                            // 'signup',
                             'recover',
                             'resetpassword',
                             'profileImage',
@@ -365,6 +365,32 @@ class UserController extends TController
      * @param integer $id
      * @return mixed
      */
+    public function actionFinalDelete($id)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        if (\Yii::$app->request->isPost) {
+            $model->delete();
+            if (\Yii::$app->request->isAjax) {
+                return true;
+            }
+            \Yii::$app->getSession()->setFlash('success', \Yii::t('app', 'File Deleted Successfully.'));
+            return $this->redirect([
+                'index'
+            ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Deletes an existing User model.
+     * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
@@ -482,7 +508,6 @@ class UserController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
         $status = User::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -752,10 +777,7 @@ class UserController extends TController
                     $this->menu['update'] = array(
                         'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                         'title' => Yii::t('app', 'Update'),
-                        'url' => [
-                            'update',
-                            'id' => $model->id
-                        ],
+                        'url' => $model->getUrl('update'),
 
                         'visible' => User::isManager()
                     );
@@ -769,13 +791,10 @@ class UserController extends TController
                     'visible' => User::isManager()
                 );
                 if ($model != null)
-                    $this->menu['delete'] = array(
+                    $this->menu['final-delete'] = array(
                         'label' => '<span class="glyphicon glyphicon-trash"></span>',
-                        'title' => Yii::t('app', 'Delete'),
-                        'url' => [
-                            'delete',
-                            'id' => $model->id
-                        ],
+                        'title' => Yii::t('app', 'Final Delete'),
+                        'url' => $model->getUrl('final-delete'),
 
                         'visible' => User::isAdmin()
                     );
