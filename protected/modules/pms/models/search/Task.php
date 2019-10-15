@@ -177,6 +177,11 @@ class Task extends TaskModel
             'like',
             'a.full_name',
             $this->assign_to_id
+        ])
+            ->andFilterWhere([
+            'like',
+            't.created_on',
+            $this->created_on
         ]);
         if (is_numeric($this->project_id)) {
             $query->andFilterWhere([

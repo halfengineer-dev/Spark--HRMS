@@ -158,6 +158,11 @@ class UserStatus extends UserStatusModel
             'like',
             't.extra_work',
             $this->extra_work
+        ])
+            ->andFilterWhere([
+            'like',
+            't.created_on',
+            $this->created_on
         ]);
         $query->andFilterWhere([
             'u.type_id' => $this->department_id
