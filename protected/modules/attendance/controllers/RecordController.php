@@ -81,11 +81,11 @@ class RecordController extends TController
                     ],
                     [
                         'actions' => [
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '@',
+                            '@'
                         ]
                     ]
                 ]
@@ -144,22 +144,11 @@ class RecordController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd()
     {
         $model = new Record();
         $model->loadDefaultValues();
         $model->state_id = Record::STATE_PRESENT;
-
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
-
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'user_id' => User::class
@@ -602,13 +591,19 @@ class RecordController extends TController
         $get = \yii::$app->request->get();
         if ($id) {
             $company = Company::findOne($id);
-            $users = User::find()->alias('u')->joinWith('profile as p')->andWhere([
+            $users = User::find()->alias('u')
+                ->joinWith('profile as p')
+                ->andWhere([
                 'u.state_id' => User::STATE_ACTIVE,
-                'p.company_id' => $id,
-                
+                'p.company_id' => $id
             ])
-            ->andWhere(['not in', 'u.role_id' ,['1']]);
-
+                ->andWhere([
+                'not in',
+                'u.role_id',
+                [
+                    '1'
+                ]
+            ]);
         }
 
         if (\yii::$app->request->isAjax && $model->load($get)) {
@@ -626,21 +621,28 @@ class RecordController extends TController
             'model' => $model
         ]);
     }
-    
-    public function actionDownloadPdf($date,$id)
+
+    public function actionDownloadPdf($date, $id)
     {
         $company = Company::findOne($id);
-        $users = User::find()->alias('u')->joinWith('profile as p')->andWhere([
+        $users = User::find()->alias('u')
+            ->joinWith('profile as p')
+            ->andWhere([
             'u.state_id' => User::STATE_ACTIVE,
-            'p.company_id' => $id,
-            
+            'p.company_id' => $id
         ])
-        ->andWhere(['not in', 'u.role_id' ,['1']]);
+            ->andWhere([
+            'not in',
+            'u.role_id',
+            [
+                '1'
+            ]
+        ]);
         $mpdf = new TPdfWriter();
         $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
             'date' => $date,
             'users' => $users,
-            'company' => $company,
+            'company' => $company
         ]));
         $filename = 'Atendance Sheet' . date('Y-m-d') . '.pdf';
         $mpdf->Output($filename, 'D');
@@ -653,11 +655,7 @@ class RecordController extends TController
             $id = Company::findActive()->one();
         }
         $model->day = date('Y-m-d');
-        if (isset($_GET['Attendance']['day'])) {
-            $model->day = $_GET['Attendance']['day'];
-        }
         $output = $this->previewReport($model->day, $id, true, $email);
-
         return $this->render('today-report', [
             'model' => $model,
             'output' => $output,
@@ -665,21 +663,24 @@ class RecordController extends TController
         ]);
     }
 
-    public function previewReport($date = null, $company_id, $ret = false, $email = null)
+    public function previewReport($date = null, $company_id = 1, $ret = false, $email = null)
     {
-        $company_name = null;
-        $company = Company::findActive()->andWhere([
-            'id' => $company_id
-        ])->one();
-
-        if ($company != null) {
-            $company_name = $company->title;
-        }
-        if ($date != null) {
-            $day = $date;
-        } else {
-            $day = date('Y-m-d');
-        }
+        $company = Company::findOne($company_id);
+        $day = ($date != null) ? $date : date('Y-m-d');
+        $subQuery = User::find()->alias('u')
+            ->joinWith('profile as p')
+            ->andWhere([
+            'u.state_id' => User::STATE_ACTIVE,
+            'p.company_id' => $company_id
+        ])
+            ->andWhere([
+            'not in',
+            'u.role_id',
+            [
+                '1'
+            ]
+        ])
+            ->select('u.id');
         $users = Record::find()->alias('r')
             ->joinWith('user as u')
             ->where([
@@ -692,6 +693,11 @@ class RecordController extends TController
                 Record::STATE_PRESENT
             ]
         ])
+            ->andWhere([
+            'in',
+            'r.user_id',
+            $subQuery
+        ])
             ->orderBy([
             'u.full_name' => SORT_ASC
         ]);
@@ -699,13 +705,13 @@ class RecordController extends TController
         $data = [
             'date' => $day,
             'users' => $users,
-            'company_name' => $company->title
+            'company' => $company
         ];
 
         $output = $this->renderPartial('today', [
             'date' => $date,
             'users' => $users,
-            'company_name' => $company->title
+            'company' => $company
         ]);
 
         if ($email) {
@@ -742,7 +748,9 @@ class RecordController extends TController
         $users = User::findActive()->andWhere([
             'not in',
             'role_id',
-           [ User::ROLE_ADMIN]
+            [
+                User::ROLE_ADMIN
+            ]
         ]);
         $result = [];
         $data = [];
@@ -792,7 +800,7 @@ class RecordController extends TController
                 if ($state == "P") {
                     $attendance = $user->getAttendanceModel($i, $month, $year);
                     if ($attendance != null && $attendance->isDelayed()) {
-                        $diff = date_diff(date_create("09:30:00"), date_create(($attendance->getTotalTime() != 0 ?$attendance->getTotalTime():"00:00:00" )));
+                        $diff = date_diff(date_create("09:30:00"), date_create(($attendance->getTotalTime() != 0 ? $attendance->getTotalTime() : "00:00:00")));
                         $hours = $diff->h !== 0 ? $diff->h . " hour(s) " : null;
                         $mins = $diff->i !== 0 ? $diff->i . " mins" : null;
                         $mark = " ( " . $hours . $mins . " less )";
@@ -855,7 +863,7 @@ class RecordController extends TController
         if (isset($post['sync'])) {
             return $this->redirect([
                 'sync-attendence',
-                'date' => strtotime($post['Record']['day'])
+                'date' => $post['Record']['day']
             ]);
         }
         if (\yii::$app->request->isAjax && $model->load($post)) {

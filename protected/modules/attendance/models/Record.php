@@ -15,7 +15,6 @@ use app\models\Feed;
 use app\models\User;
 use app\models\UserStatus;
 use app\modules\company\models\Company;
-use app\modules\employee\models\Profile;
 use Yii;
 use yii\data\ActiveDataProvider;
 
@@ -664,7 +663,7 @@ class Record extends \app\components\TActiveRecord
         $data = [];
         $presentUser = [];
         $activeUsers = [];
-        $date = $date != null ? $date : date('Y-m-d');
+        $date = $date != null ? date('Y-m-d', strtotime($date)) : date('Y-m-d');
 
         // update previoud day attendance
         $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
@@ -689,7 +688,7 @@ class Record extends \app\components\TActiveRecord
             'date' => $date
         ])->all();
 
-        if (count($attendance_events) > 0) {
+        if ($attendance_events != null) {
 
             foreach ($attendance_events as $attendance_event) {
                 $user = AccessCard::find()->where([
@@ -812,29 +811,32 @@ class Record extends \app\components\TActiveRecord
             ]
         ]);
 
-        if (! ($this->load($params) && $params != null)) {
-            return $dataProvider;
-        }
-
         $company = Company::findOne($company_id);
-        $user_ids = [];
 
         if ($company != null) {
-            $users = Profile::findActive()->andWhere([
-                'company_id' => $company_id
+            $users = User::find()->alias('u')
+                ->joinWith('profile as p')
+                ->andWhere([
+                'u.state_id' => User::STATE_ACTIVE,
+                'p.company_id' => $company_id
+            ])
+                ->andWhere([
+                'not in',
+                'u.role_id',
+                [
+                    '1'
+                ]
             ]);
-
-            if (! empty($users)) {
-                foreach ($users->each() as $user) {
-                    $user_ids[] = $user->resume_id;
-                }
-            }
+            $users->select('u.id');
 
             $query->andWhere([
                 'in',
                 'a.user_id',
-                $user_ids
+                $users
             ]);
+        }
+        if (! ($this->load($params) && $params != null)) {
+            return $dataProvider;
         }
 
         $query->andFilterWhere([

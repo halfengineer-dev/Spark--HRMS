@@ -33,37 +33,7 @@ class Item extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title();
-    }
-
-    public static function getProjectOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getProject()
-    {
-        $list = self::getProjectOptions();
-        return isset($list[$this->project_id]) ? $list[$this->project_id] : 'Not Defined';
-    }
-
-    public static function getModelOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getModel()
-    {
-        $list = self::getModelOptions();
-        return isset($list[$this->model_id]) ? $list[$this->model_id] : 'Not Defined';
+        return (string) $this->getModel();
     }
 
     const STATE_INACTIVE = 0;
@@ -324,9 +294,7 @@ class Item extends \app\components\TActiveRecord
 
             $model->model_id = isset($item['model_id']) ? $item['model_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
-            }
+            $model->save();
         }
     }
 
@@ -373,28 +341,14 @@ class Item extends \app\components\TActiveRecord
         return true;
     }
 
-    public function createUrl($model, $id)
-    {
-        $modelType = $model;
-
-        $model = $modelType::findOne($id);
-        return $model->getUrl();
-    }
-
-    public function title()
+    public function getModel()
     {
         $modelType = $this->model_type;
-        $model = $modelType::findOne($this->model_id);
-        return $model;
+        return $modelType::findOne($this->model_id);
     }
 
-    public static function glueArrays($arr1, $arr2)
+    public function getUrl($action = 'view', $id = null)
     {
-        // merges TWO (2) arrays without adding indexing.
-        $myArr = $arr1;
-        foreach ($arr2 as $arrayItem) {
-            $myArr[] = $arrayItem;
-        }
-        return $myArr;
+        return $this->getModel()->getUrl();
     }
 }

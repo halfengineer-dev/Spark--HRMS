@@ -66,7 +66,7 @@ class ItemController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'count-favorite'
+                            'count'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -87,32 +87,13 @@ class ItemController extends TController
     {
         $searchModel = new FavoriteItemSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $projectModel = new ProjectSearch();
-        $taskModel = new TaskSearch();
-        $userModel = new UserSearch();
-        $sessionModel = new SessionSearch();
-        $clientModel = new ClientSearch();
-        $invoiceModel = new InvoiceSearch();
-        $goalModel = new GoalSearch();
-        $agreementModel = new AgreementSearch();
-        $itemModel = new ItemSearch();
-        $companyModel = new CompanySearch();
-        $documentModel = new DocumentSearch();
+        $dataProvider->query->andWhere([
+            'created_by_id' => Yii::$app->user->id
+        ]);
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'projectModel' => $projectModel,
-            'taskModel' => $taskModel,
-            'userModel' => $userModel,
-            'sesssionModel' => $sessionModel,
-            'clientModel' => $clientModel,
-            'invoiceModel' => $invoiceModel,
-            'goalModel' => $goalModel,
-            'agreementModel' => $agreementModel,
-            'itemModel' => $itemModel,
-            'companyModel' => $companyModel,
-            'documentModel' => $documentModel
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -141,7 +122,7 @@ class ItemController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response = [
-            'status' => '400',
+            'status' => '404',
             'count' => 0
         ];
         $post = \yii::$app->request->post();
@@ -150,9 +131,12 @@ class ItemController extends TController
             $modelClass = trim($type, '"');
             $id = $post['id'];
             $model = $modelClass::findOne($id);
-            Item::add($model);
-            $response['status'] = 200;
-            return $this->redirect($model->getUrl());
+            if ($model != null) {
+                Item::add($model);
+                $response['status'] = 200;
+                return $this->redirect($model->getUrl());
+            }
+            $response['status'] = 500;
         }
         return $response;
     }
@@ -182,45 +166,38 @@ class ItemController extends TController
         ]);
     }
 
-    public function actionCountFavorite()
+    public function actionCount()
     {
         \Yii::$app->response->format = 'json';
         $response = [
             'status' => '400',
             'count' => 0
         ];
-        $count = Item::find()->where([
-            'state_id' => Item::STATE_ACTIVE,
-            'created_by_id' => \Yii::$app->user->id
-        ])->count();
+        $count = Item::getMyFavorites()->count();
 
         if (! empty($count)) {
-            $favorites = Item::find()->where([
-                'state_id' => Item::STATE_ACTIVE,
-                'created_by_id' => \Yii::$app->user->id
-            ])
+            $query = Item::getMyFavorites()
                 ->limit('5')
                 ->orderBy([
                 'id' => SORT_DESC
-            ])
-                ->all();
-            if ($favorites) {
-                foreach ($favorites as $favorite) {
+            ]);
+       
+            foreach ($query->each() as $favorite) {
 
-                    $time = \Yii::$app->formatter->asRelativeTime(strtotime($favorite->created_on));
+                $time = \Yii::$app->formatter->asRelativeTime(strtotime($favorite->created_on));
 
-                    $url = $favorite->createUrl($favorite->model_type, $favorite->model_id);
+                $url = $favorite->getUrl();
 
-                    $response['data'][] = [
-                        'key' => $favorite->id,
-                        'html' => "<a class='content' data-id='{$favorite->id}' href='$url'> <div class='notification-item'>
+                $response['data'][] = [
+                    'key' => $favorite->id,
+                    'html' => "<a class='content' data-id='{$favorite->id}' href='$url'> <div class='notification-item'>
                         <p class='item-title'>$favorite<spna class='pull-right'> $time </span></p>
                        
                         </div>
                         </a>"
-                    ];
-                }
+                ];
             }
+
             $response['status'] = 200;
             $response['count'] = $count;
         }

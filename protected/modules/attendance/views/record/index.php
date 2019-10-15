@@ -36,3 +36,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 
 </div>
 
+<?php
+yii\bootstrap\Modal::begin([
+    'id' => 'modal',
+    'size' => 'modal-lg',
+    'header' => '<strong>Update  Attendence</strong>'
+]);
+yii\bootstrap\Modal::end();
+
+$this->registerJs("$(function() {
+   $('.openModal').click(function(e) {
+     e.preventDefault();
+     $('#modal').modal('show').find('.modal-body').load($(this).attr('href'));
+   });
+});");
+?>
+
