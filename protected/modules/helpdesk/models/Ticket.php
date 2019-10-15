@@ -418,7 +418,7 @@ class Ticket extends \app\components\TActiveRecord
         if ($this->helpdesk->manager_id == Yii::$app->user->id) {
             return true;
         }
-        
+
         if ($this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
