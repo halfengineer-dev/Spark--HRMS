@@ -58,7 +58,7 @@ class QuickLinkController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
+                        'roles' => [
                             '@'
                         ]
                     ]

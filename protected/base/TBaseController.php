@@ -205,12 +205,12 @@ abstract class TBaseController extends Controller
 
         if (yii::$app->hasModule('hris')) {
             $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::hasDepartment("HR") && User::hasRole('Manager'), [
-                self::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Template'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Announcement'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'User Exit'), '//employee/relieve', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Category'), '//announcement/category', 'lock', User::isAdmin())
+                self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Templates'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'lock', User::isAdmin())
             ]);
         }
         if (yii::$app->hasModule('finance')) {
