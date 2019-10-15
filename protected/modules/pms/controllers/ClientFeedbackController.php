@@ -55,8 +55,7 @@ class ClientFeedbackController extends TController
                             'add',
                             'view',
                             'update',
-                            'clone',
-                            'ajax'
+                            'clone'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -64,6 +63,15 @@ class ClientFeedbackController extends TController
                             '2',
                             '8',
                             '9'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
                         ]
                     ]
                 ]

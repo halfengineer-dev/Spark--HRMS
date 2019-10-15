@@ -41,7 +41,7 @@ use yii\helpers\Html;
 	    <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
 
 		
-		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
+		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 	 		
 
 
