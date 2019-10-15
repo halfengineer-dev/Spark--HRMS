@@ -152,7 +152,7 @@ class Feedback extends \app\components\TActiveRecord
         return self::listData(User::findActive()->where([
 
             'role_id' => UserRole::findByTitle('Manager')
-        ])->all());
+        ])->cache()->all());
     }
 
     public function getManager()

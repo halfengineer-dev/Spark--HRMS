@@ -26,6 +26,7 @@ use Yii;
  * @property string $esi
  * @property string $domain
  * @property string $website
+ * @property string $content
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -144,7 +145,8 @@ class Identity extends \app\components\TActiveRecord
                     'gst',
                     'created_on',
                     'company_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'content'
                 ],
                 'required'
             ],
@@ -163,6 +165,12 @@ class Identity extends \app\components\TActiveRecord
                     'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'content'
+                ],
+                'string'
             ],
             [
                 [
@@ -244,6 +252,7 @@ class Identity extends \app\components\TActiveRecord
             'esi' => Yii::t('app', 'Esi'),
             'domain' => Yii::t('app', 'Domain'),
             'website' => Yii::t('app', 'Website'),
+            'content' => Yii::t('app', 'Content'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -333,6 +342,7 @@ class Identity extends \app\components\TActiveRecord
         $json['esi'] = $this->esi;
         $json['domain'] = $this->domain;
         $json['website'] = $this->website;
+        $json['content'] = $this->content;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;
@@ -387,6 +397,7 @@ class Identity extends \app\components\TActiveRecord
             $model->esi = $faker->text(10);
             $model->domain = $faker->text(10);
             $model->website = $faker->text(10);
+            $model->content = \Helper::faker()->text;
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states))];
             $model->company_id = 1;

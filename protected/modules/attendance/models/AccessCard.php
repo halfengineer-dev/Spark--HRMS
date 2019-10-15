@@ -39,7 +39,7 @@ class AccessCard extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-       return self::listData(User::findActive()->all());
+       return self::listData(User::findActive()->cache()->all());
     }
 
 
