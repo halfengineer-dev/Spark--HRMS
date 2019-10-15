@@ -149,12 +149,12 @@ class Goal extends \app\components\TActiveRecord
     {
         return self::listData(User::findActive()->where([
             'role_id' => UserRole::findByTitle('Manager')
-        ])->all());
+        ])->cache()->all());
     }
 
     public static function getUserOptions()
     {
-        return self::listData(User::findActive()->all());
+        return self::listData(User::findActive()->cache()->all());
     }
 
     public function beforeValidate()

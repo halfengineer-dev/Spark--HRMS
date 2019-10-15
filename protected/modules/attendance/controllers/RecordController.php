@@ -593,7 +593,7 @@ class RecordController extends TController
         $date = date('Y-m-d');
         $users = User::findActive()->orderBy([
             'full_name' => SORT_ASC
-        ])->all();
+        ])->cache()->all();
 
         $model->day = date('Y-m-d');
         $company = Company::findOne([

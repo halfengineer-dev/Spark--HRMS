@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS `tbl_company_identity` (
   `esi` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `domain` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `website` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  
+  `content` text COLLATE utf8_unicode_ci NOT NULL, 
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,

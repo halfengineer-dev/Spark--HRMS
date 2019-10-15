@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\helpers\HtmlPurifier;
 /* @var $this yii\web\View */
 /* @var $model app\modules\company\models\Identity */
 
@@ -23,6 +24,12 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
+			<div class="row">
+				<div class="col-md-6">
+					<p>
+						<strong>CONTENT : </strong><?php echo HtmlPurifier::process($model->content);?></p>
+				</div>
+				<div class="col-md-6">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'identity-detail-view',
         'model' => $model,
@@ -59,8 +66,9 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 
+</div>
+			</div>
 
-<?php  ?>
 
 
 		<?php				echo UserAction::widget ( [

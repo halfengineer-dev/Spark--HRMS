@@ -41,10 +41,16 @@ $form = TActiveForm::begin([
 			'minDate' => '2012-01-01',
             'maxDate' => date('Y-m-d'),
 			'changeMonth' => true,'changeYear' => true ] ]) ?>
-	 		
+			
+			
+	 	  <?php echo $form->field($model, 'pan')->textInput(['maxlength' => 255]) ?>
 
-
-		 <?php echo $form->field($model, 'pan')->textInput(['maxlength' => 255]) ?>
+          <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); ?>
+	
+	
+	</div>
+	<div class="col-md-6">
+      
 	 		
 
 
@@ -57,11 +63,8 @@ $form = TActiveForm::begin([
 
 
 		 <?php echo $form->field($model, 'esi')->textInput(['maxlength' => 255])  ?>
-	 		
-
-	</div>
-	<div class="col-md-6">
-
+		 
+		 
 		
 		 <?php echo $form->field($model, 'domain')->textInput(['maxlength' => 255])  ?>
 	 		
