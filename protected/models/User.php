@@ -1506,7 +1506,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getProfile()
     {
         return $this->hasOne(Profile::className(), [
-            'resume_id' => 'id'
+            'id' => 'id'
         ]);
     }
 
