@@ -1,11 +1,8 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -38,13 +35,13 @@ use yii\widgets\Pjax;
             'title',
             'email:email',
             [
-                'attribute' => 'state_id',
+                'attribute' => 'manager_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
-                    return $data->getStateBadge();
+                    return $data->getRelatedDataLink('manager_id');
                 }
             ],
+
             [
                 'attribute' => 'users',
                 'format' => 'raw',
@@ -52,6 +49,15 @@ use yii\widgets\Pjax;
                     return $data->getUsers()->count();
                 }
             ],
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+
             'created_on:datetime',
 
             [
