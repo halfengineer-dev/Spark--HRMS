@@ -13,7 +13,6 @@ namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
-use app\modules\gitlab\models\Commit;
 use Yii;
 use yii\data\ActiveDataProvider;
 
@@ -464,21 +463,9 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $json;
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            '/pms/' . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null)
-            $params['id'] = $id;
-        else
-            $params['id'] = $this->id;
-        // add the title parameter to the URL
-        if ($this->hasAttribute('title'))
-            $params['title'] = $this->title;
-        else
-            $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/pms/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
