@@ -63,7 +63,7 @@ echo \app\components\TDetailView::widget([
             ],
             [
                 'attribute' => 'type_id',
-                'value' => $model->getType()
+                'value' => $model->type
             ],
             /*[
 			'attribute' => 'state_id',
