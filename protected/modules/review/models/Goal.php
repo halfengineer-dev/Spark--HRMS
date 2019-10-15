@@ -16,13 +16,11 @@ use app\models\User;
 use app\models\UserRole;
 use app\models\UserStatus;
 use app\modules\attendance\models\Record;
-use app\modules\favorite\models\Item;
+use app\modules\helpdesk\models\search\Ticket;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\qa\models\Request;
-use app\modules\review\models\search\Goal as GoalSearch;
-use app\modules\support\models\Ticket;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Query;
@@ -1172,28 +1170,5 @@ class Goal extends \app\components\TActiveRecord
             $string = str_replace($value, "", $string);
         }
         return $string;
-    }
-
-    public static function favoriteGoal()
-    {
-        $model = new Goal();
-        $searchModel = new GoalSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $subQuery = Item::find()->alias('f')
-            ->select('model_id')
-            ->where([
-            'f.created_by_id' => \Yii::$app->user->id,
-            'f.state_id' => Item::STATE_ACTIVE,
-            'f.model_type' => get_class($model)
-        ]);
-
-        $dataProvider->query->andWhere([
-            'in',
-            'g.id',
-            $subQuery
-        ]);
-
-        return $dataProvider;
     }
 }
