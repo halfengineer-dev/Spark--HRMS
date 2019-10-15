@@ -42,7 +42,7 @@ class Type extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return self::listData(User::getUsersByRank(1000));
+        return self::listData(User::getUsersByRank(1000)->all());
     }
 
     public static function getTypeOptions()
