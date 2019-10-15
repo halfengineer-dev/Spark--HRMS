@@ -1516,9 +1516,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function assignedTasks($id)
     {
-        $tasks = Task::find()->where([
-            'assign_to_id' => $id
-        ])->andWhere([
+        $tasks = $this->getTasks()->andWhere([
             'in',
             'state_id',
             [
@@ -2682,7 +2680,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getPmsTasks0()
+    public function getPmsTasksCreated()
     {
         return $this->hasMany(PmsTask::className(), [
             'created_by_id' => 'id'
