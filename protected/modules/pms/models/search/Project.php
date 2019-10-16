@@ -83,6 +83,8 @@ class Project extends ProjectModel
      */
     public function search($params)
     {
+        
+      
         $query = ProjectModel::find()->alias('t')
             //->joinWith('createdBy as u')
             ->joinWith('type as ty')

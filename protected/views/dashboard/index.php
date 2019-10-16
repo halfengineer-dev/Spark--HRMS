@@ -16,6 +16,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use yii\helpers\Url;
 use yii\jui\Tabs;
+use yii\bootstrap4\Accordion;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -47,7 +48,7 @@ echo TBaseDashBox::widget([
                 '/helpdesk/ticket'
             ]),
 
-            'data' => Ticket::getMy()->getCount(),
+            'data' => Ticket::getMy()->count(),
             'header' => "Tickets"
         ],
         [
@@ -55,7 +56,7 @@ echo TBaseDashBox::widget([
                 '/attendance/leave-request'
             ]),
 
-            'data' => LeaveRequest::getMy()->getCount(),
+            'data' => LeaveRequest::getMy()->count(),
             'header' => "Leave Requests"
         ]
     ]
@@ -64,9 +65,10 @@ echo TBaseDashBox::widget([
 ?>
 
 	<div class="panel">
-		<div class="panel-body">   'url' => Url::toRoute('/pms/release-sheet')
+
+		<div class="panel-body">
 			Welcome <strong>
-                    <?php echo Yii::$app->user->identity->full_name; ?>
+				<?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
 
 		</div>
@@ -74,20 +76,9 @@ echo TBaseDashBox::widget([
 
 
 	<div class="clearfix"></div>
-
-	<div class="panel">
-		<div class="goal-index panel-heading">
-			<header><?php echo "Panel"?></header>
-		</div>
-		<div class="panel-body">
-			<div class="content-section clearfix">
-				<?php
-
-
-    ?>
-
-
-	</div>
-		</div>
-	</div>
+<?php
+echo Tabs::widget([
+    'items' => $items
+]);
+?>
 </div>

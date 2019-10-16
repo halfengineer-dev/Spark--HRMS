@@ -17,7 +17,6 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\pms\models\search\ReleaseSheetItem;
 use Yii;
-use yii\data\ActiveDataProvider;
 
 /**
  * This is the model class for table "tbl_pms_release_sheet".

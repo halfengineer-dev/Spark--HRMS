@@ -700,17 +700,18 @@ class LeaveRequest extends \app\components\TActiveRecord
             'id',
             $total_leave_ids
         ]);
+
+        return $query;
+    }
+
+    public static function getMyProvider()
+    {
         $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
+            'query' => self::getMy()
         ]);
         return $dataProvider;
     }
-
+    
     public function validateLeave($attribute, $params)
     {
         if (defined('MIGRATION_IN_PROGRESS')) {
