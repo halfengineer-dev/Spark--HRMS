@@ -5,18 +5,21 @@
 ?>
 <?= $this->render ( 'header.php' );?>
 <tr>
-	<td align="left"
-		style="font-family: Lato, sans-serif; padding-top: 30px; padding-bottom: 0; color: #333333;"><h3
-			style="margin: 0; font-weight: 500; font-size: 19px;">Hello,</h3></td>
-	
+	<td>
+			<h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hi,</h3>
+	</td>
 </tr>
-<tr><td><p>We are sad to inform you that you are no longer the part of project.</p></td></tr>
 <tr>
-
+	<td style="padding-bottom: 0;padding-top: 0;">
+	  <p style="text-align: left; margin-bottom: 8px;">We are sad to inform you that you are no longer the part of project.
+       </p>
+   </td>
+</tr>
+<tr>
 	<td align="left">
-		<p>Title-<?= $model->title; ?></p>
-		<p>Status-<?= $model->getState(); ?></p>
-		<p>Manager-<?= $model->createdBy->full_name; ?></p>
+		<p><strong>Title-</strong> <?= $model->title; ?></p>
+		<p><strong>Status-</strong> <?= $model->getState(); ?></p>
+		<p><strong>Manager-</strong> <?= $model->createdBy->full_name; ?></p>
 
 	</td>
 </tr>
