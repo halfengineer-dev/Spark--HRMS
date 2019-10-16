@@ -177,6 +177,7 @@ class TeamController extends TController
                 'id' => \Yii::$app->user->id
             ]);
         }
+        
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -347,7 +348,7 @@ class TeamController extends TController
             ]);
         }
         $model = $dataProvider->getModels();
-        $response = UserStatus::todo($model);
+        Team::todo($model);
         Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Your todo message has been sent successfully.');
         return $this->redirect('todo');
     }

@@ -15,6 +15,7 @@ use app\models\EmailQueue;
 use app\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\models\Department;
 
 /**
  * This is the model class for table "tbl_pms_team".
@@ -459,4 +460,38 @@ class Team extends \app\components\TActiveRecord
         $totalrate = $avg_hrly_rate + $avg_min_rate + $work_time;
         return round($totalrate, 2);
     }
+    
+    public static function todo($models)
+    {
+        $departmentPC = Department::findByTitle('PC');
+        $date = date('Y-m-d');
+        $department = Yii::$app->user->identity->department;
+        $from = Yii::$app->user->identity->email;
+        $message = \yii::$app->view->renderFile('@app/modules/pms/template/todo.php', [
+            'models' => $models
+        ]);
+        
+        $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";
+        
+        if ($department->title == 'HR' || $department->title == 'IT') {
+            $to_mails = [
+                $department->email
+            ];
+        } else {
+            $to_mails = [
+                $department->email,
+                $departmentPC->email
+            ];
+        }
+        foreach ($to_mails as $to) {
+            $response = EmailQueue::add([
+                'from' => $from,
+                'to' => $to,
+                'subject' => $subject,
+                'html' => $message
+            ], true);
+        }
+        return $response;
+    }
+    
 }
