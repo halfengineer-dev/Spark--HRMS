@@ -9,14 +9,12 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
-
 namespace app\modules\attendance\models;
 
 use app\models\Feed;
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
+
 /**
  * This is the model class for table "tbl_attendance_event".
  *
@@ -34,19 +32,18 @@ use yii\helpers\ArrayHelper;
  */
 class Event extends \app\components\TActiveRecord
 {
-    
+
     const STATE_ALLOWED = 0;
-    
+
     const STATE_NOT_ALLOWED = 1;
-    
+
     const TYPE_IN = 0;
-    
+
     const TYPE_OUT = 1;
-    
+
     const GATE_ONE = 0;
-    
+
     const GATE_TWO = 1;
-    
 
     public function __toString()
     {
@@ -126,7 +123,7 @@ class Event extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -245,7 +242,7 @@ class Event extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-    
+
     public function getFeeds()
     {
         return $this->hasMany(Feed::class, [
@@ -399,8 +396,9 @@ class Event extends \app\components\TActiveRecord
             }
         }
     }
+
     protected function processFeed($insert, $changedAttributes)
     {
-        //Skipp for now
+        // Skipp for now
     }
 }

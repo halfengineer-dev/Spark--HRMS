@@ -49,7 +49,7 @@ class DeviceDetail extends \app\components\TActiveRecord
             if (! isset($this->updated_on))
                 $this->updated_on = date('Y-m-d H:i:s');
             if (! isset($this->created_by_id))
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
         } else {
             $this->updated_on = date('Y-m-d H:i:s');
         }

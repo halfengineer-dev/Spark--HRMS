@@ -84,7 +84,7 @@ class LoginHistory extends \app\components\TActiveRecord {
 	public function beforeValidate() {
 		if ($this->isNewRecord) {
 			if (! isset ( $this->user_id ))
-				$this->user_id = Yii::$app->user->id;
+			    $this->user_id = self::getCurrentUser();
 			if (! isset ( $this->created_on ))
 				$this->created_on = date ( 'Y-m-d H:i:s' );
 		} else {

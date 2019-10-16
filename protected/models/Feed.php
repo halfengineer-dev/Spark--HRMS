@@ -4,14 +4,14 @@
  * Company: ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-
 namespace app\models;
 
 use app\modules\pms\models\Project;
+use app\modules\pms\models\Team;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\Team;
 use yii\helpers\VarDumper;
+
 /**
  * This is the model class for table "tbl_feed".
  *
@@ -101,7 +101,7 @@ class Feed extends \app\components\TActiveRecord
             if (! isset($this->created_on))
                 $this->created_on = date('Y-m-d H:i:s');
             if (! isset($this->created_by_id))
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
         } else {}
         return parent::beforeValidate();
     }
@@ -273,10 +273,10 @@ class Feed extends \app\components\TActiveRecord
         ];
         return $relations;
     }
+
     protected function processFeed($insert, $changedAttributes)
-    {
-        
-    }
+    {}
+
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -342,13 +342,12 @@ class Feed extends \app\components\TActiveRecord
     public static function getRecentFeeds($project_id = null, $page = null)
     {
         $query = Feed::find()->cache();
-        
+
         if (\Yii::$app->user->identity->role_id == User::ROLE_ADMIN) {
             if ($project_id != null)
                 $query->where([
                     'project_id' => $project_id
                 ]);
-          
         } else {
             if ($project_id != null) {
                 $query->where([
