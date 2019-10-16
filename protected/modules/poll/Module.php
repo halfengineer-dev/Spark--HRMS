@@ -6,6 +6,7 @@
 namespace app\modules\poll;
 use app\components\TController;
 use app\components\TModule;
+use app\modules\poll\models\Post;
 /**
  * poll module definition class
  */
@@ -44,5 +45,11 @@ class Module extends TModule
         ];
     }
   
-    
+    public static function beforeDelete($user_id)
+    {
+        Post::deleteRelatedAll([
+            'manager_id' => $user_id
+        ]);
+        
+    } 
 }

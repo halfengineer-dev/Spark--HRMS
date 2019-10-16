@@ -466,6 +466,9 @@ class Ticket extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+        Timer::deleteRelatedAll([
+            'helpdesk_id' => $this->id
+        ]);
         return true;
     }
 

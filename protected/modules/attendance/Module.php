@@ -7,6 +7,9 @@ namespace app\modules\attendance;
 
 use app\components\TModule;
 use app\models\User;
+use app\modules\attendance\models\Record;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Event;
 
 /**
  * attendance module definition class
@@ -46,5 +49,20 @@ class Module extends TModule
             // 'attendance/category/<id:\d+>/<title>' => 'attendance/category/type'
         
         ];
+    }
+    
+    public static function beforeDelete($user_id)
+    {
+        Record::deleteRelatedAll([
+            'user_id' => $user_id
+        ]);
+        
+        LeaveRequest::deleteRelatedAll([
+            'created_by_id' => $user_id
+        ]);
+        
+        Event::deleteRelatedAll([
+            'user_id' => $user_id
+        ]);
     }
 }
