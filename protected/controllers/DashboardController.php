@@ -77,9 +77,7 @@ class DashboardController extends TController
             return $this->redirect(\Yii::$app->user->identity->getUrl('changepassword'));
         }
         $this->updateMenuItems();
-        if (User::isAdmin()) {
-            return $this->actionAdmin();
-        }
+
         return $this->actionDeveloper();
     }
 
@@ -87,111 +85,49 @@ class DashboardController extends TController
     {
         TDefaultData::data();
         $msg = 'Done !! Add Data for platform , project role,project type and Skill type';
+
         \Yii::$app->session->setFlash('success', 'Done !!!' . $msg);
         return $this->redirect(\Yii::$app->request->referrer);
     }
 
     public function actionDeveloper()
     {
-        $item = [];
-
-        if (\Yii::$app->user->identity->department->title == "IT") {
-            $item = [
-                [
-                    'label' => 'Assets',
-                    'url' => Url::toRoute('/asset')
-                ]
-            ];
-        } elseif (\Yii::$app->user->identity->department->title == "Business") {
-            $item = [
-                [
-                    'label' => 'Todays Release Sheet',
-                    'url' => ReleaseSheet::getToday()->getUrl()
-                ]
-            ];
-        } elseif (\Yii::$app->user->identity->department->title == "HR") {
-            $item = [
-                [
-                    'label' => 'Tasks',
-                    'url' => Url::toRoute('/pms/task')
-                ],
-                [
-                    'label' => 'Tickets',
-                    'url' => Url::toRoute('/helpdesk/ticket')
-                ],
-                [
-                    'label' => 'Leave Applications',
-                    'url' => Url::toRoute('/attendance/leave-request')
-                ],
-                [
-                    'label' => 'User Status',
-                    'url' => Url::toRoute('/user-status/')
-                ]
-            ];
-        } else {
-            $item = [
-                [
-                    'label' => 'Tasks',
-                    'url' => Url::toRoute('/pms/task')
-                ],
-                [
-                    'label' => 'Projects',
-                    'url' => Url::toRoute('/pms/project')
-                ],
-                [
-                    'label' => 'Project Status',
-                    'url' => Url::toRoute('/pms/project-status')
-                ],
-                [
-                    'label' => 'User Status',
-                    'url' => Url::toRoute('user-status')
-                ],
-                [
-                    'label' => 'Todays Release Sheet',
-                    'url' => Url::toRoute('/pms/release-sheet')
-                ]
-            ];
-        }
-
         $items = [
+            
             [
-                'label' => 'Recent Activities',
-                'url' => Url::toRoute('feed')
-                /*
-             * ( 'content' => $this->renderPartial('feeds.php', [
-             * 'dataProvider' => Feed::getRecentFeeds()
-             * ])
-             */
+                'label' => 'TODO',
+                'url' => Url::toRoute('/pms/team/todo')
+            ],
+            [
+                'label' => 'Leave Applications',
+                'url' => Url::toRoute('/attendance/leave-request')
+            ],
+            [
+                'label' => 'User Status',
+                'url' => Url::toRoute('/user-status/')
+            ],
+
+            [
+                'label' => 'Project Status',
+                'url' => Url::toRoute('/pms/project-status')
+            ],
+            [
+                'label' => 'User Status',
+                'url' => Url::toRoute('/user-status')
+            ],
+            [
+                'label' => 'Todays Release Sheet',
+                'url' => Url::toRoute('/pms/release-sheet')
             ]
         ];
-        $type = ArrayHelper::merge($item, $items);
+
+        $items[] = [
+            'label' => 'Recent Activities',
+            'url' => Url::toRoute('/feed/more')
+        ];
 
         return $this->render('index', [
-            'type' => $type
-        ]);
-    }
-
-    public function actionAdmin()
-    {
-        $searchModel = new ProjectSearch();
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, true);
-        $searchModelProjectStatus = new ProjectStatus();
-        $dataProviderProjectStatus = $searchModelProjectStatus->search(\Yii::$app->request->queryParams, true);
-        $searchModelUserStatus = new UserStatusSearch();
-        $dataProviderUserStatus = $searchModelUserStatus->search(\Yii::$app->request->queryParams, true);
-        $searchModelProject = new ReleaseSheetSearch();
-        $dataProviderProject = $searchModelProject->search(\Yii::$app->request->queryParams, true);
-        $searchModelLeave = new LeaveRequestSearch();
-        return $this->render('admin-index', [
-            'dataProvider' => $dataProvider,
-            'searchModel' => $searchModel,
-            'searchModelProject' => $searchModelProject,
-            'dataProviderProject' => $dataProviderProject,
-            'searchModelLeave' => $searchModelLeave,
-            'searchModelProjectStatus' => $searchModelProjectStatus,
-            'dataProviderProjectStatus' => $dataProviderProjectStatus,
-            'searchModelUserStatus' => $searchModelUserStatus,
-            'dataProviderUserStatus' => $dataProviderUserStatus
+            'items' => $items
         ]);
     }
 }

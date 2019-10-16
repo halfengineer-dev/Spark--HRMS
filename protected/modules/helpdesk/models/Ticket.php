@@ -549,7 +549,7 @@ class Ticket extends \app\components\TActiveRecord
                 case self::STATE_REJECTED:
                     break;
             }
-            
+
             $this->mailSendToAssignUser($sub, $content);
             $this->updateHistory($sub);
         }
@@ -818,16 +818,17 @@ class Ticket extends \app\components\TActiveRecord
     public static function getMy()
     {
         $query = self::find();
-        if ((! User::isAdmin() || \Yii::$app->user->identity->department->title = "HR"))
-            $query->andWhere([
-                'assign_to_id' => Yii::$app->user->id
-            ]);
-        else
-            $query->andWhere([
-                'created_by_id' => Yii::$app->user->id
-            ]);
+        $query->andWhere([
+            'assign_to_id' => Yii::$app->user->id
+        ]);
+
+        return $query;
+    }
+
+    public static function getMyProvider()
+    {
         $dataProvider = new ActiveDataProvider([
-            'query' => $query
+            'query' => self::getMy()
         ]);
         return $dataProvider;
     }

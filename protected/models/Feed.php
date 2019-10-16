@@ -343,26 +343,23 @@ class Feed extends \app\components\TActiveRecord
     {
         $query = Feed::find()->cache();
 
-        if (\Yii::$app->user->identity->role_id == User::ROLE_ADMIN) {
-            if ($project_id != null)
-                $query->where([
-                    'project_id' => $project_id
-                ]);
-        } else {
-            if ($project_id != null) {
-                $query->where([
-                    'project_id' => $project_id
-                ]);
-            } else {
-                $query->where([
-                    'created_by_id' => \Yii::$app->user->id
-                ])->orWhere([
-                    'in',
-                    'project_id',
-                    Project::getMy()->select('id')
-                ]);
-            }
+        if ($project_id != null)
+            $query->where([
+                'project_id' => $project_id
+            ]);
+
+        if (! User::isAdmin()) {
+
+            $query->where([
+                'created_by_id' => \Yii::$app->user->id
+            ])->orWhere([
+                'in',
+                'project_id',
+
+                Project::getMy()->select('id')
+            ]);
         }
+
         return new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
