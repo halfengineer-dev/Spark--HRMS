@@ -13,10 +13,9 @@ namespace app\base;
 
 use app\models\File;
 use app\models\User;
-use app\modules\favorite\models\Item;
+use app\modules\favorite\models\Item as FavoriteItem;
 use app\modules\workflow\models\Type as WorkflowType;
 use Yii;
-use yii\data\ActiveDataProvider;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
 use yii\web\UploadedFile;
@@ -38,8 +37,7 @@ class TBaseActiveRecord extends ActiveRecord
             return true;
         }
 
-        if ( Yii::$app->controller->module->id == 'employee'  && !User::hasDepartment('HR'))
-        {
+        if (Yii::$app->controller->module->id == 'employee' && ! User::hasDepartment('HR')) {
             return false;
         }
         if ($this instanceof User) {
@@ -125,43 +123,32 @@ class TBaseActiveRecord extends ActiveRecord
         return parent::afterDelete();
     }
 
-    public static function favorite()
+    public static function getMyFavorites()
     {
-        $query = get_called_class()::find()->alias('t');
-
-        $subQuery = Item::find()->alias('f')
-            ->select('f.model_id')
-            ->where([
-            'f.created_by_id' => \Yii::$app->user->id,
-            'f.state_id' => Item::STATE_ACTIVE,
-            'f.model_type' => get_called_class()
+        return FavoriteItem::find()->where([
+            'state_id' => FavoriteItem::STATE_ACTIVE,
+            'created_by_id' => \Yii::$app->user->id
         ]);
+    }
 
-        $query->andWhere([
-            'in',
-            't.id',
-            $subQuery
+    public function getFavoriteItems()
+    {
+        return $this->hasMany(FavoriteItem::class, [
+            'model_id' => 'id'
+        ])->andWhere([
+            'model_type' => get_called_class(),
+            'state_id' => FavoriteItem::STATE_ACTIVE
         ]);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        return $dataProvider;
     }
 
     public function getIsFavorite()
     {
-        return Item::findOne([
+        return FavoriteItem::find()->where([
             'model_type' => get_called_class(),
             'model_id' => $this->id,
-            'state_id' => Item::STATE_ACTIVE,
+            'state_id' => FavoriteItem::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
-        ]);
+        ])->count();
     }
 
     public function saveUploadedFileModel($model, $attribute = 'image_file', $old = null)

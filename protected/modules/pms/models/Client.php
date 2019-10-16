@@ -15,6 +15,7 @@ use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -458,7 +459,7 @@ class Client extends \app\components\TActiveRecord
 
     public function getControllerID()
     {
-        return '/pms/' . parent::getControllerID() ;
+        return '/pms/' . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -519,34 +520,36 @@ class Client extends \app\components\TActiveRecord
         ]);
         return $query->count();
     }
+
     public static function amountCount($company_id = null)
     {
-        
         $query = self::find()->alias('c');
-        //$query->joinWith('invoices as in');
-        //$query->select(['*','SUM(`in`.`amount`) as count']);
-        //$query->orderBy('count DESC');
-        //$query->groupBy(['c.id']);
-        
+       // $query->joinWith('invoices as in');
+       // $query->select(['*','SUM(`in`.`amount`) as count']);
+       // $query->orderBy('count DESC');
+       // $query->groupBy(['in.client_id']);
+
         if ($company_id != null) {
             $query->andWhere([
-                'company_id' => $company_id
+                'c.company_id' => $company_id
             ]);
         }
-        //$query->orderBy('count DESC');
-        
-        //echo $query->createCommand()->rawSql;exit;
+        // $query->orderBy('count DESC');
+
+       // echo $query->createCommand()->rawSql;exit;
+        //VarDumper::dump($query->all());exit;
         $dataProvider = new ActiveDataProvider([
-            'query' => $query
-            // 'sort' => [
-            // 'defaultOrder' => [
-            // 'country' => SORT_DESC
-            // ]
-            // ]
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'country' => SORT_DESC
+                ]
+            ]
         ]);
-        
+
         return $dataProvider;
     }
+
     public static function countryCount($company_id = null)
     {
         $query = self::find()->select([
@@ -581,7 +584,7 @@ class Client extends \app\components\TActiveRecord
         $query->where([
             'state_id' => Invoice::STATE_PAID
         ]);
-        return Invoice::getTotalAmount($query);
+        return Yii::$app->formatter->asCurrency(Invoice::getTotalAmount($query), 'USD');
     }
 
     public function isAllowed()
@@ -589,8 +592,7 @@ class Client extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
-        
+
         return parent::isAllowed();
     }
-    
 }

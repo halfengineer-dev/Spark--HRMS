@@ -271,8 +271,7 @@ class Task extends \app\components\TActiveRecord
         return self::listData(User::findActive()->joinwith('team')
             ->where([
             'project_id' => $id
-        ])
-            ->all());
+            ])->cache()->all());
     }
 
     public function beforeValidate()

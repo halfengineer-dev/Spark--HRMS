@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
@@ -13,13 +12,13 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'identity-form',
-						]);
-							
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'identity-form'
+    ]);
+
+    ?>
 
 
 
@@ -32,19 +31,30 @@ $form = TActiveForm::begin([
 	 		
 
 
-		 <?php echo $form->field($model, 'registration_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => '2012-01-01',
-            'maxDate' => date('Y-m-d'),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
-	 		
+		 <?php
 
+echo $form->field($model, 'registration_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => '2000-01-01',
+        'maxDate' => date('Y-m-d'),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
+			
+			
+	 	  <?php echo $form->field($model, 'pan')->textInput(['maxlength' => 255]) ?>
 
-		 <?php echo $form->field($model, 'pan')->textInput(['maxlength' => 255]) ?>
+          <?php echo  $form->field($model, 'content')->textarea(['rows' => 6]); ?>
+	
+	
+	</div>
+	<div class="col-md-6">
+      
 	 		
 
 
@@ -57,11 +67,8 @@ $form = TActiveForm::begin([
 
 
 		 <?php echo $form->field($model, 'esi')->textInput(['maxlength' => 255])  ?>
-	 		
-
-	</div>
-	<div class="col-md-6">
-
+		 
+		 
 		
 		 <?php echo $form->field($model, 'domain')->textInput(['maxlength' => 255])  ?>
 	 		
@@ -82,10 +89,10 @@ $form = TActiveForm::begin([
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
 	 			</div>
 
-	
 
 
-	   <div class="form-group">
+
+	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'identity-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

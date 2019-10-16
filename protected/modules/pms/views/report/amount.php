@@ -25,7 +25,6 @@ use yii\widgets\Pjax;
             'email',
             'phone',
             'country',
-            'totalSpend',
             [
                 'attribute' => 'Spend amount ($)',
                 'format' => 'raw',

@@ -240,7 +240,7 @@ class Request extends \app\components\TActiveRecord
     {
         return self::listData(User::findActive()->andWhere([
             'role_id' => UserRole::findByRank('1000')->id
-        ])->all());
+        ])->cache()->all());
     }
 
     public function getAssignTo()
@@ -254,7 +254,7 @@ class Request extends \app\components\TActiveRecord
     {
         $assignTo = User::findActive()->andWhere([
             'type_id' => '9'
-        ])->all();
+        ])->cache()->all();
         return self::listData($assignTo);
     }
 

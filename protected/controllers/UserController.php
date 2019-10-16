@@ -33,7 +33,6 @@ use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
-use yii\web\UploadedFile;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -96,7 +95,7 @@ class UserController extends TController
                     [
                         'actions' => [
                             'login',
-                            // 'signup',
+                            'signup',
                             'recover',
                             'resetpassword',
                             'profileImage',
@@ -205,10 +204,10 @@ class UserController extends TController
      */
     public function actionAdd()
     {
-        $this->layout = 'main';
         $model = new User();
+        $model->loadDefaultValues();
         $model->role_id = UserRole::findByTitle('Employee');
-        $model->state_id = User::STATE_ACTIVE;
+        $model->state_id = User::STATE_INACTIVE;
         $model->scenario = 'add';
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
 
@@ -216,14 +215,9 @@ class UserController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load(Yii::$app->request->post())) {
-            $model->state_id = User::STATE_ACTIVE;
-            $image = UploadedFile::getInstance($model, 'profile_file');
-            if (! empty($image)) {
-                $image->saveAs(UPLOAD_PATH . $image->baseName . '.' . $image->extension);
-                $model->profile_file = $image->baseName . '.' . $image->extension;
+            // $model->state_id = User::STATE_ACTIVE;
+            $model->saveUploadedFileModel($model, 'profile_file');
 
-                Yii::$app->getSession()->setFlash('success', 'User Added Successfully.');
-            }
             if ($model->validate()) {
                 $model->generatePasswordResetToken();
                 $model->sendRegistrationMailtoAdmin();
@@ -231,10 +225,7 @@ class UserController extends TController
                 $model->setPassword($model->password);
                 if ($model->save()) {
                     Yii::$app->getSession()->setFlash('success', ' User Added Successfully.');
-                    return $this->redirect([
-                        'view',
-                        'id' => $model->id
-                    ]);
+                    return $this->redirect($model->getUrl());
                 }
             }
         }
@@ -345,10 +336,7 @@ class UserController extends TController
             $model->profile_file = $old_image;
             $model->saveUploadedFileModel($model, 'profile_file');
             if ($model->save())
-                return $this->redirect([
-                    'view',
-                    'id' => $model->id
-                ]);
+                return $this->redirect($model->getUrl());
         }
 
         $model->password = '';
@@ -391,6 +379,7 @@ class UserController extends TController
      * @param integer $id
      * @return mixed
      */
+    // TODO::Start Here
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
@@ -400,6 +389,247 @@ class UserController extends TController
             \Yii::$app->session->setFlash('user-action-error', 'You are not allowed to perform this operation.');
             return $this->goBack();
         }
+
+        $transfer = [
+
+            'app\modules\pms\models\Project' => [
+                'manager_id'
+            ],
+
+            'app\modules\pms\models\Task' => [
+                'assign_to_id'
+            ],
+
+            'app\models\Department' => [
+                'manager_id'
+            ],
+
+            'app\modules\review\models\Goal' => [
+                'manager_id'
+            ],
+
+            'app\modules\review\models\Feedback' => [
+                'manager_id'
+            ],
+
+            'app\modules\helpdesk\models\Ticket' => [
+                'assign_to_id'
+            ],
+
+            'app\modules\helpdesk\models\Permission' => [
+                'assign_to_id'
+            ],
+
+            'app\modules\training\models\Session' => [
+                'trainer_id'
+            ],
+
+            'app\modules\qa\models\Request' => [
+                'assign_to_id'
+            ]
+        ];
+
+        $delete = [
+
+            'app\modules\attendance\models\Record' => [
+                'user_id'
+            ],
+
+            'app\modules\attendance\models\LeaveRequest' => [
+                'created_by_id'
+            ],
+
+            'app\modules\attendance\models\Event' => [
+                'user_id'
+            ],
+
+            'app\modules\announcement\models\PostUser' => [
+                'user_id'
+            ],
+
+            'app\models\Feed' => [
+                'created_by_id'
+            ],
+
+            'app\modules\comment\models\Comment' => [
+                'created_by_id'
+            ],
+
+            'app\modules\favorite\models\Item' => [
+                'created_by_id'
+            ],
+
+            'app\modules\helpdesk\models\Ticket' => [
+                'created_by_id'
+            ],
+
+            'app\modules\helpdesk\models\Permission' => [
+                'created_by_id'
+            ],
+
+            'app\modules\review\models\MonthlyFeedback' => [
+                'created_by_id'
+            ],
+
+            'app\modules\review\models\Feedback' => [
+                'created_by_id'
+            ],
+
+            'app\modules\pms\models\Timer' => [
+                'created_by_id'
+            ],
+
+            'app\modules\pms\models\Team' => [
+                'user_id'
+            ],
+
+            'app\modules\helpdesk\models\Timer' => [
+                'created_by_id'
+            ],
+
+            'app\modules\poll\models\Response' => [
+                'created_by_id'
+            ],
+
+            'app\modules\qa\models\Timer' => [
+                'created_by_id'
+            ],
+
+            'app\modules\pms\models\ProjectStatus' => [
+                'created_by_id'
+            ],
+
+            'app\models\UserStatus' => [
+                'created_by_id'
+            ],
+
+            'app\modules\review\models\My' => [
+                'created_by_id'
+            ]
+        ];
+
+        $close = [
+
+            'app\modules\employee\models\Profile' => [
+                'id',
+                2
+            ],
+
+            'app\modules\employee\models\Address' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Attributes' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Award' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Bank' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Document' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Education' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Family' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Fitness' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\HealthCard' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Identity' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Package' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Reference' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Relieve' => [
+                'employee_id',
+                4
+            ],
+
+            'app\modules\employee\models\Warning' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\WorkHistory' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Skill' => [
+                'employee_id',
+                2
+            ],
+
+            'app\modules\employee\models\Template' => [
+                'user_id',
+                2
+            ],
+
+            'app\modules\attendance\models\AccessCard' => [
+                'user_id',
+                2
+            ],
+
+            'app\modules\pms\models\Task' => [
+                'created_by_id',
+                6
+            ],
+
+            'app\modules\qa\models\Request' => [
+                'created_by_id',
+                4
+            ],
+
+            'app\modules\qa\models\Issue' => [
+                'created_by_id',
+                2
+            ],
+
+            'app\modules\helpdesk\models\Ticket' => [
+                'created_by_id',
+                2
+            ],
+
+            'app\modules\helpdesk\models\Permission' => [
+                'created_by_id',
+                2
+            ]
+        ];
 
         $leaves = LeaveRequest::find()->andWhere([
             'created_by_id' => $id,
@@ -473,10 +703,7 @@ class UserController extends TController
 
                     Yii::$app->session->setFlash('success', 'User deleted successfully !');
 
-                    $this->redirect([
-                        'view',
-                        'id' => $model->id
-                    ]);
+                    $this->redirect($model->getUrl());
                 }
             } else {
 
@@ -508,6 +735,7 @@ class UserController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
+        $Ids = Yii::$app->request->post('ids', []);
         $status = User::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -585,10 +813,10 @@ class UserController extends TController
     {
         $model = $this->findModel($id, false);
 
-        if ( $model->profile  ==  null )
-        {
+        if ($model->profile == null) {
             throw new \yii\web\HttpException(404, Yii::t('app', 'Missing user profile page'));
         }
+
         $image = $model->profile->profileImage;
 
         if ($image != null) {
@@ -645,43 +873,6 @@ class UserController extends TController
         return $this->render('changepassword', [
             'model' => $newModel
         ]);
-    }
-
-    public function actionAutoResponder()
-    {
-        $this->layout = "guest-main";
-        return $this->render('auto-responder');
-    }
-
-    public function actionInterviewScheduling()
-    {
-        $this->layout = "guest-main";
-        return $this->render('interview-scheduling');
-    }
-
-    public function actionAutomaticAttachment()
-    {
-        $this->layout = "guest-main";
-        return $this->render('automatic-attachment');
-    }
-
-    public function actionDashboard()
-    {
-        return $this->render("/dashboard/index");
-    }
-
-    public function actionDownloadApk()
-    {
-        /*
-         * $model = User::findOne ( [
-         * 'profile_file' => $profile_file
-         * ] );
-         */
-        $file = UPLOAD_PATH . '../../apk/ji_talent_app.apk';
-
-        if (file_exists($file)) {
-            Yii::$app->response->sendFile($file);
-        }
     }
 
     public function actionThemeParam()
@@ -742,8 +933,8 @@ class UserController extends TController
                             '/shadow/session/login',
                             'id' => $model->id
                         ],
-					/* 'htmlOptions'=>[], */
-					'visible' => User::isManager()
+                    /* 'htmlOptions'=>[], */
+                    'visible' => User::isManager()
                     );
                 if ($model != null)
                     $this->menu['add-profile'] = array(
@@ -766,6 +957,16 @@ class UserController extends TController
                         'visible' => User::hasDepartment('HR') && User::hasRole('Manager')
                     );
                 }
+                if ($model != null)
+                    $this->menu['employee-profile'] = array(
+                        'label' => '<span class="glyphicon glyphicon-eye-open">Employee Profile</span>',
+                        'title' => Yii::t('app', 'View Profile'),
+                        'url' => [
+                            '/employee/profile/view',
+                            'id' => $model->id
+                        ]
+                        // 'visible' => User::isManager()
+                    );
                 if ($model != null)
                     $this->menu['changepassword'] = array(
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',

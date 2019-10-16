@@ -405,8 +405,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         }
 
         foreach ($tasks as $task) {
-
-            $this->work_done .= $task->linkify() . ' [' . $task->created_on . ' ] [' . $task->getPriority() . ' ] [' . $task->getState() . ']' . "<br/>";
+            $this->work_done .= $task->linkify() .'[' . $task->getState() . ']' . "<br/>";
             if (! empty($task->commits)) {
                 foreach ($task->commits as $commit) {
                     $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->linkify() . "<br/><br/>";

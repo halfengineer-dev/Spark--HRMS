@@ -17,7 +17,7 @@ class FavoriteNavbar extends TBaseWidget
     public function renderHtml()
     {
         $url = Url::toRoute([
-            '/favorite/item/count-favorite'
+            '/favorite/item/count'
         ]);
      
         $count = Item::find()->where([
@@ -54,9 +54,9 @@ class FavoriteNavbar extends TBaseWidget
                         }
                     }
                 });
-            }, 3000);";
+            }, 30000);";
         
-       // $this->getView()->registerJs($js);
+        //$this->getView()->registerJs($js);
         
         echo $this->render('_favorite', [
             'id' => $this->id,
