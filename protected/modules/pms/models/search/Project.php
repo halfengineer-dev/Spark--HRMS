@@ -89,7 +89,8 @@ class Project extends ProjectModel
             ->joinWith('company as c')
             ->joinWith('manager as m');
 
-        if (! User::isAdmin() && ! User::hasRole('Manager')) {
+        //Users has to see only his projects
+        if (! User::hasRankGreaterThan(9000)) {
             $query->andWhere([
                 'in',
                 't.id',
@@ -97,7 +98,7 @@ class Project extends ProjectModel
             ]);
         }
 
-        if (! User::hasRankGreaterThan(100000)) {
+        if (! User::hasRankGreaterThan(10000)) {
             $query->andWhere([
                 'is_archived' => self::IS_NOT_ARCHIVED
             ]);
