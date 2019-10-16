@@ -131,7 +131,7 @@ echo BasePageHeader::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanelPage('Profile', $model, 'userProfile');
-$this->context->addPanel('Attendance', 'attendanceRecords', 'Record', $model);
+$this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model);
 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
 $this->context->addPanel('Tasks', 'tasks', 'Task', $model);
 $this->context->addPanel('Project Status', 'pmsProjectStatuses', 'ProjectStatus', $model);
