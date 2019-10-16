@@ -36,6 +36,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'manager_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('manager_id');
                 }

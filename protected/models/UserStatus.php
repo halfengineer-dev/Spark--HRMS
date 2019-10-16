@@ -50,7 +50,7 @@ class UserStatus extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->hasRank(10000))
             return true;
 
-        if (User::hasDepartment("HR") )
+        if (User::hasDepartment("HR"))
             return true;
 
         if ($this->created_by_id == Yii::$app->user->identity->id)
@@ -299,14 +299,14 @@ class UserStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                    if (!(Yii::$app->user->identity->hasRank(10000) ||  User::hasDepartment("HR"))) {
+                    if (! (Yii::$app->user->identity->hasRank(10000) || User::hasDepartment("HR"))) {
                         return false;
                     }
                     break;
                 case self::STATE_DRAFT:
                     return false;
                 case self::STATE_REJECTED:
-                    if (!(Yii::$app->user->identity->hasRank(10000) ||  User::hasDepartment("HR"))) {
+                    if (! (Yii::$app->user->identity->hasRank(10000) || User::hasDepartment("HR"))) {
                         return false;
                     }
                     break;
@@ -546,21 +546,21 @@ class UserStatus extends \app\components\TActiveRecord
     public static function todo($models)
     {
         $date = date('Y-m-d');
-        $dept_name = Yii::$app->user->identity->department;
+        $department = Yii::$app->user->identity->department;
         $from = Yii::$app->user->identity->email;
         $message = \yii::$app->view->renderFile('@app/modules/pms/template/todo.php', [
             'models' => $models
         ]);
 
-        $subject = '[TODO] [' . $dept_name . '] :' . " [ " . $date . " ]";
+        $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";
 
-        if ($dept_name == 'HR' || $dept_name == 'IT') {
+        if ($department->title == 'HR' || $department->title == 'IT') {
             $to_mails = [
-                Yii::$app->user->identity->email
+                $department->email
             ];
         } else {
             $to_mails = [
-                Yii::$app->user->identity->email,
+                $department->email,
                 'pc@toxsltech.com'
             ];
         }
