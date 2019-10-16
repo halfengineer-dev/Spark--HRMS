@@ -15,22 +15,15 @@ use app\base\TDefaultData;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\Feed;
 use app\models\User;
-use app\models\UserStatus;
 use app\models\search\UserStatus as UserStatusSearch;
-use app\modules\asset\models\search\Device as DeviceSearch;
-use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheet;
-use app\modules\pms\models\Task;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\ProjectStatus;
 use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
-use app\modules\pms\models\search\Task as TaskSearch;
 use yii\helpers\ArrayHelper;
+use yii\helpers\Url;
 
 class DashboardController extends TController
 {
@@ -94,113 +87,68 @@ class DashboardController extends TController
     {
         TDefaultData::data();
         $msg = 'Done !! Add Data for platform , project role,project type and Skill type';
-        \Yii::$app->session->setFlash('success', 'Done !!!');
+        \Yii::$app->session->setFlash('success', 'Done !!!' . $msg);
         return $this->redirect(\Yii::$app->request->referrer);
     }
 
     public function actionDeveloper()
     {
-        $searchModel = new ProjectSearch();
-
-        $searchModelProject = new ReleaseSheetSearch();
-
-        $searchModelLeave = new LeaveRequestSearch();
-        $searchModelUserSatus = new UserStatusSearch();
-        $searchModelProjectStatus = new ProjectStatus();
-        $searchModelTask = new TaskSearch();
-
-        $searchModelAsset = new DeviceSearch();
-        $dataProviderAsset = $searchModelAsset->search(\Yii::$app->request->queryParams);
-
         $item = [];
 
         if (\Yii::$app->user->identity->department->title == "IT") {
             $item = [
                 [
                     'label' => 'Assets',
-                    'content' => $this->renderPartial('@app/modules/asset/views/device/_grid.php', [
-                        'dataProvider' => $dataProviderAsset,
-                        'searchModel' => $searchModelAsset
-                    ])
+                    'url' => Url::toRoute('/asset')
                 ]
             ];
         } elseif (\Yii::$app->user->identity->department->title == "Business") {
             $item = [
                 [
                     'label' => 'Todays Release Sheet',
-                    'content' => $this->renderPartial('@app/modules/pms/views/release-sheet/_grid.php', [
-                        'dataProvider' => ReleaseSheet::getToday(),
-                        'searchModel' => $searchModelProject
-                    ])
+                    'url' => ReleaseSheet::getToday()->getUrl()
                 ]
             ];
         } elseif (\Yii::$app->user->identity->department->title == "HR") {
             $item = [
                 [
                     'label' => 'Tasks',
-                    'content' => $this->renderPartial('@app/modules/pms/views/task/_grid.php', [
-                        'dataProvider' => Task::getMyProvider(),
-                        'searchModel' => $searchModelTask
-                    ])
+                    'url' => Url::toRoute('/pms/task')
                 ],
                 [
                     'label' => 'Tickets',
-                    'content' => $this->renderPartial('@app/modules/helpdesk/views/ticket/_grid.php', [
-                        'dataProvider' => Ticket::getMy(),
-                        'searchModel' => $searchModelTask
-                    ])
+                    'url' => Url::toRoute('/helpdesk/ticket')
                 ],
                 [
                     'label' => 'Leave Applications',
-                    'content' => $this->renderPartial('@app/modules/attendance/views/leave-request/_grid.php', [
-                        'dataProvider' => LeaveRequest::getMy(),
-                        'searchModel' => $searchModelLeave
-                    ])
+                    'url' => Url::toRoute('/attendance/leave-request')
                 ],
                 [
                     'label' => 'User Status',
-                    'content' => $this->renderPartial('@app/views/user-status/_grid.php', [
-                        'dataProvider' => UserStatus::getMy(),
-                        'searchModel' => $searchModelUserSatus
-                    ])
+                    'url' => Url::toRoute('/user-status/')
                 ]
             ];
         } else {
             $item = [
                 [
                     'label' => 'Tasks',
-                    'content' => $this->renderPartial('@app/modules/pms/views/task/_grid.php', [
-                        'dataProvider' => Task::getMyProvider(),
-                        'searchModel' => $searchModelTask
-                    ])
+                    'url' => Url::toRoute('/pms/task')
                 ],
                 [
                     'label' => 'Projects',
-                    'content' => $this->renderPartial('@app/modules/pms/views/project/_grid.php', [
-                        'dataProvider' => Project::getMy(),
-                        'searchModel' => $searchModel
-                    ])
+                    'url' => Url::toRoute('/pms/project')
                 ],
                 [
                     'label' => 'Project Status',
-                    'content' => $this->renderPartial('@app/modules/pms/views/project-status/_grid.php', [
-                        'dataProvider' => ProjectStatus::getMy(),
-                        'searchModel' => $searchModelProjectStatus
-                    ])
+                    'url' => Url::toRoute('/pms/project-status')
                 ],
                 [
                     'label' => 'User Status',
-                    'content' => $this->renderPartial('@app/views/user-status/_grid.php', [
-                        'dataProvider' => UserStatus::getMy(),
-                        'searchModel' => $searchModelUserSatus
-                    ])
+                    'url' => Url::toRoute('user-status')
                 ],
                 [
                     'label' => 'Todays Release Sheet',
-                    'content' => $this->renderPartial('@app/modules/pms/views/release-sheet/_grid.php', [
-                        'dataProvider' => ReleaseSheet::getToday(),
-                        'searchModel' => $searchModelProject
-                    ])
+                    'url' => Url::toRoute('/pms/release-sheet')
                 ]
             ];
         }
@@ -208,9 +156,12 @@ class DashboardController extends TController
         $items = [
             [
                 'label' => 'Recent Activities',
-                'content' => $this->renderPartial('feeds.php', [
-                    'dataProvider' => Feed::getRecentFeeds()
-                ])
+                'url' => Url::toRoute('feed')
+                /*
+             * ( 'content' => $this->renderPartial('feeds.php', [
+             * 'dataProvider' => Feed::getRecentFeeds()
+             * ])
+             */
             ]
         ];
         $type = ArrayHelper::merge($item, $items);
@@ -244,3 +195,4 @@ class DashboardController extends TController
         ]);
     }
 }
+

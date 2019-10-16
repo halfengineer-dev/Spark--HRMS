@@ -1718,9 +1718,13 @@ class Project extends \app\components\TActiveRecord
             't.id',
             Team::myProjects()
         ]);
+        return $projects;
+    }
 
+    public static function getMyProvider()
+    {
         $dataProvider = new ActiveDataProvider([
-            'query' => $projects,
+            'query' => self::getMy(),
             'sort' => [
                 'defaultOrder' => [
                     'id' => SORT_DESC

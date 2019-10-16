@@ -393,19 +393,9 @@ class ReleaseSheet extends \app\components\TActiveRecord
 
     public static function getToday()
     {
-        $release = self::find()->where([
+        return self::find()->where([
             'date' => date('Y-m-d')
-        ]);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $release,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        return $dataProvider;
+        ])->one();
     }
 
     public function checkItem($id, $platform_id)

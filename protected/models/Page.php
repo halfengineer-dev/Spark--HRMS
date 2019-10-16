@@ -4,10 +4,10 @@
  * Company: ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-
 namespace app\models;
 
 use Yii;
+
 /**
  * This is the model class for table "tbl_page".
  *
@@ -49,11 +49,11 @@ class Page extends \app\components\TActiveRecord
     {
         return (string) $this->title;
     }
-   
+
     const STATE_INACTIVE = 0;
-    
+
     const STATE_ACTIVE = 1;
-    
+
     const STATE_DELETED = 2;
 
     public static function getStateOptions()
@@ -91,7 +91,7 @@ class Page extends \app\components\TActiveRecord
             if (! isset($this->updated_on))
                 $this->updated_on = date('Y-m-d H:i:s');
             if (! isset($this->created_by_id))
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
         } else {
             $this->updated_on = date('Y-m-d H:i:s');
         }
@@ -99,6 +99,7 @@ class Page extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public static function tableName()
@@ -107,6 +108,7 @@ class Page extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -187,6 +189,7 @@ class Page extends \app\components\TActiveRecord
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function attributeLabels()
@@ -249,7 +252,7 @@ class Page extends \app\components\TActiveRecord
         if ($with_relations) {
             // CreatedBy
             $list = $this->getCreatedBy()->all();
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
