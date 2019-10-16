@@ -1,7 +1,6 @@
 <?php
 use app\components\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -21,7 +20,7 @@ if (! empty($menu))
 
 <?php Pjax::begin(['id'=>'record-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-    
+
     echo TGridView::widget([
         'id' => 'record-ajax-grid-view',
         'dataProvider' => $dataProvider,
@@ -31,7 +30,7 @@ if (! empty($menu))
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
             'id',
             /* [
              'attribute' => 'created_by_id',
@@ -45,7 +44,13 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('user_id');
                 }
             ],
-            'day:date',
+            [
+                'attribute' => 'day',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return ($data->day != "0000-00-00")?date("Y-m-d l", strtotime($data->day)):"";
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -62,9 +67,27 @@ if (! empty($menu))
                     return $data->getType();
                 }
             ],
-            'in_time:datetime',
-            'out_time:datetime',
-            'total_working_hours:time',
+            [
+                'attribute' => 'in_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getInTimeOptions();
+                }
+            ],
+            [
+                'attribute' => 'out_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getOutTimeOptions();
+                }
+            ],
+            [
+                'attribute' => 'total_working_hours',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getTotalTime();
+                }
+            ],
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
