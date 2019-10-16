@@ -2,8 +2,6 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
-use app\models\Department;
-use yii\helpers\ArrayHelper;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */

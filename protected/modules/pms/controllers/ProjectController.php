@@ -625,6 +625,9 @@ class ProjectController extends TController
 
         if (\yii::$app->request->post()) {
             $model->delete();
+            if (\Yii::$app->request->isAjax) {
+                return true;
+            }
             return $this->redirect([
                 'index'
             ]);

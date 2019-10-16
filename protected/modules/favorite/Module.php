@@ -13,6 +13,7 @@ namespace app\modules\favorite;
 use app\components\TController;
 use app\components\TModule;
 use app\models\User;
+use app\modules\favorite\models\Item;
 /**
  * favorite module definition class
  */
@@ -51,4 +52,10 @@ class Module extends TModule
     }
     */
     
+    public static function beforeDelete($user_id)
+    {
+        Item::deleteRelatedAll([
+            'created_by_id' => $user_id
+        ]);
+    }
 }

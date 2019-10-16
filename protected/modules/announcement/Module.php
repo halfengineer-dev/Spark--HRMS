@@ -13,6 +13,7 @@ namespace app\modules\announcement;
 
 use app\components\TController;
 use app\components\TModule;
+use app\modules\announcement\models\PostUser;
 
 /**
  * announcement module definition class
@@ -48,4 +49,11 @@ class Module extends TModule
      * ];
      * }
      */
+    
+    public static function beforeDelete($user_id)
+    {
+        PostUser::deleteRelatedAll([
+            'user_id' => $user_id
+        ]);
+    }
 }

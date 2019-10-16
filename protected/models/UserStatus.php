@@ -543,38 +543,6 @@ class UserStatus extends \app\components\TActiveRecord
         return $html;
     }
 
-    public static function todo($models)
-    {
-        $date = date('Y-m-d');
-        $department = Yii::$app->user->identity->department;
-        $from = Yii::$app->user->identity->email;
-        $message = \yii::$app->view->renderFile('@app/modules/pms/template/todo.php', [
-            'models' => $models
-        ]);
-
-        $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";
-
-        if ($department->title == 'HR' || $department->title == 'IT') {
-            $to_mails = [
-                $department->email
-            ];
-        } else {
-            $to_mails = [
-                $department->email,
-                'pc@toxsltech.com'
-            ];
-        }
-        foreach ($to_mails as $to) {
-            $response = EmailQueue::add([
-                'from' => $from,
-                'to' => $to,
-                'subject' => $subject,
-                'html' => $message
-            ], true);
-        }
-        return $response;
-    }
-
     public static function getMy()
     {
         $dataProvider = null;

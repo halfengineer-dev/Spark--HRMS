@@ -1452,29 +1452,32 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-    // protected function processFeed($insert, $changedAttributes)
-    // {
-    // if ($insert)
-    // $msg = 'Create new ' . $this->label() . ' : ' . $this->linkify();
-    // else {
-    // $msg = 'Modified ' . $this->label();
-    // foreach ($changedAttributes as $key => $change) {
-    // if (! empty($change)) {
-    // if ($key == 'state_id') {
-    // $change = $this->getState();
-    // }
-    // if ($key == 'type_id') {
-    // $change = $this->type;
-    // }
-    // $msg .= " " . Inflector::camel2words($key) . " : $change ,";
-    // }
-    // }
-    // }
+    protected function processFeed($insert, $changedAttributes)
+    {
+        if ($insert)
+            $msg = 'Create new ' . $this->label()  ;
+        else {
+            $msg = 'Modified ' . $this->label();
+            
+            foreach ($changedAttributes as $key => $change) {
+                if (! empty($change)) {
+                    if ($key == 'state_id') {
+                        $change = $this->getState();
+                    }
+                    if ($key == 'type_id') {
+                        $change = $this->type;
+                    }
+                    $list = self::attributeLabels();
+                    $msg .= " " . $list[$key] . " : $change ,";
+                }
+            }
+        }
 
-    // if ($this->hasAttribute('id')) {
-    // $this->updateFeeds($msg);
-    // }
-    // }
+        if ($this->hasAttribute('id')) {
+            $this->updateFeeds($msg);
+        }
+    }
+
     public static function findActive($state_id = 1)
     {
         return Yii::createObject(ActiveQuery::class, [
@@ -1708,6 +1711,7 @@ class Project extends \app\components\TActiveRecord
             'in',
             'state_id',
             [
+                self::STATE_MAINTANCE,
                 self::STATE_PLAN,
                 self::STATE_DEV
             ]
@@ -1718,18 +1722,14 @@ class Project extends \app\components\TActiveRecord
             't.id',
             Team::myProjects()
         ]);
+
         return $projects;
     }
 
     public static function getMyProvider()
     {
         $dataProvider = new ActiveDataProvider([
-            'query' => self::getMy(),
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
+            'query' => self::getMy()
         ]);
         return $dataProvider;
     }

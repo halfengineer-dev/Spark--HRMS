@@ -45,7 +45,7 @@ use yii\helpers\Html;
 	     
 	 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '']) ?>
 	
-	 <?php echo $form->field($model, 'test_plan_id')->dropDownList($model->getTestPlanOptions(), ['prompt' => '']) ?>
+	 <?php echo $form->field($model, 'test_plan_id')->dropDownList($model->getTestPlanOptions()) ?>
 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>

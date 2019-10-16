@@ -83,7 +83,8 @@ class UserController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'update'
+                            'update',
+                            'transfer'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -380,7 +381,7 @@ class UserController extends TController
      * @return mixed
      */
     // TODO::Start Here
-    public function actionDelete($id)
+    public function actionTransfer($id,$assign_to = null)
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
@@ -389,247 +390,6 @@ class UserController extends TController
             \Yii::$app->session->setFlash('user-action-error', 'You are not allowed to perform this operation.');
             return $this->goBack();
         }
-
-        $transfer = [
-
-            'app\modules\pms\models\Project' => [
-                'manager_id'
-            ],
-
-            'app\modules\pms\models\Task' => [
-                'assign_to_id'
-            ],
-
-            'app\models\Department' => [
-                'manager_id'
-            ],
-
-            'app\modules\review\models\Goal' => [
-                'manager_id'
-            ],
-
-            'app\modules\review\models\Feedback' => [
-                'manager_id'
-            ],
-
-            'app\modules\helpdesk\models\Ticket' => [
-                'assign_to_id'
-            ],
-
-            'app\modules\helpdesk\models\Permission' => [
-                'assign_to_id'
-            ],
-
-            'app\modules\training\models\Session' => [
-                'trainer_id'
-            ],
-
-            'app\modules\qa\models\Request' => [
-                'assign_to_id'
-            ]
-        ];
-
-        $delete = [
-
-            'app\modules\attendance\models\Record' => [
-                'user_id'
-            ],
-
-            'app\modules\attendance\models\LeaveRequest' => [
-                'created_by_id'
-            ],
-
-            'app\modules\attendance\models\Event' => [
-                'user_id'
-            ],
-
-            'app\modules\announcement\models\PostUser' => [
-                'user_id'
-            ],
-
-            'app\models\Feed' => [
-                'created_by_id'
-            ],
-
-            'app\modules\comment\models\Comment' => [
-                'created_by_id'
-            ],
-
-            'app\modules\favorite\models\Item' => [
-                'created_by_id'
-            ],
-
-            'app\modules\helpdesk\models\Ticket' => [
-                'created_by_id'
-            ],
-
-            'app\modules\helpdesk\models\Permission' => [
-                'created_by_id'
-            ],
-
-            'app\modules\review\models\MonthlyFeedback' => [
-                'created_by_id'
-            ],
-
-            'app\modules\review\models\Feedback' => [
-                'created_by_id'
-            ],
-
-            'app\modules\pms\models\Timer' => [
-                'created_by_id'
-            ],
-
-            'app\modules\pms\models\Team' => [
-                'user_id'
-            ],
-
-            'app\modules\helpdesk\models\Timer' => [
-                'created_by_id'
-            ],
-
-            'app\modules\poll\models\Response' => [
-                'created_by_id'
-            ],
-
-            'app\modules\qa\models\Timer' => [
-                'created_by_id'
-            ],
-
-            'app\modules\pms\models\ProjectStatus' => [
-                'created_by_id'
-            ],
-
-            'app\models\UserStatus' => [
-                'created_by_id'
-            ],
-
-            'app\modules\review\models\My' => [
-                'created_by_id'
-            ]
-        ];
-
-        $close = [
-
-            'app\modules\employee\models\Profile' => [
-                'id',
-                2
-            ],
-
-            'app\modules\employee\models\Address' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Attributes' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Award' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Bank' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Document' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Education' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Family' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Fitness' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\HealthCard' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Identity' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Package' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Reference' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Relieve' => [
-                'employee_id',
-                4
-            ],
-
-            'app\modules\employee\models\Warning' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\WorkHistory' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Skill' => [
-                'employee_id',
-                2
-            ],
-
-            'app\modules\employee\models\Template' => [
-                'user_id',
-                2
-            ],
-
-            'app\modules\attendance\models\AccessCard' => [
-                'user_id',
-                2
-            ],
-
-            'app\modules\pms\models\Task' => [
-                'created_by_id',
-                6
-            ],
-
-            'app\modules\qa\models\Request' => [
-                'created_by_id',
-                4
-            ],
-
-            'app\modules\qa\models\Issue' => [
-                'created_by_id',
-                2
-            ],
-
-            'app\modules\helpdesk\models\Ticket' => [
-                'created_by_id',
-                2
-            ],
-
-            'app\modules\helpdesk\models\Permission' => [
-                'created_by_id',
-                2
-            ]
-        ];
 
         $leaves = LeaveRequest::find()->andWhere([
             'created_by_id' => $id,
@@ -671,7 +431,7 @@ class UserController extends TController
 
         if (isset($post['UserTransferForm'])) {
             $assign_user_id = $post['UserTransferForm']['assign_to_id'];
-
+            $model->assign_user = $assign_user_id;
             if ($assign_user_id != null && $post['UserTransferForm']['task'] == UserTransferForm::IS_CHECKED) {
 
                 Task::reassign($assign_user_id, $id);
@@ -699,6 +459,7 @@ class UserController extends TController
                 if ($profile != null) {
                     $profile->exit_date = date('Y-m-d');
                 }
+         
                 if ($model->save()) {
 
                     Yii::$app->session->setFlash('success', 'User deleted successfully !');
@@ -731,6 +492,27 @@ class UserController extends TController
         ]);
     }
 
+    
+   public function actionDelete($id)
+    {
+        $model = $this->findModel($id);
+        
+        if (\yii::$app->request->post()) {
+          
+            $model->delete();
+            if (\Yii::$app->request->isAjax) {
+                return true;
+            }
+            
+            return $this->redirect([
+                'index'
+            ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
+    } 
+    
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';

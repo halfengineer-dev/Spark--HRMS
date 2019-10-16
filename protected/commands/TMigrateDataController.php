@@ -140,7 +140,7 @@ class TMigrateDataController extends TConsoleController
             $model->email = empty($client['contact_email']) ? 'invalid@nomeail.com' : $client['contact_email'];
             $model->phone = empty($client['contact_phone']) ? 'none' : $client['contact_phone'];
             $model->address = empty($client['address']) ? 'unknown' : $client['address'];
-            $model->created_on = (!isset ($client['create_time']) ? $client['create_time'] : date('Y-m-d'));
+            $model->created_on = (! isset($client['create_time']) ? $client['create_time'] : date('Y-m-d'));
             $model->created_by_id = $client['create_user_id'];
             $user = User::findOne($model->created_by_id);
             if ($user == null) {
@@ -675,7 +675,7 @@ class TMigrateDataController extends TConsoleController
         $user->full_name = self::remove_extra_spaces($data["full_name"]);
         $user->type_id = $data['department_id'];
         $user->created_on = $data['create_time'];
-        $user->setPassword("test");
+        // $user->setPassword("test");
         if (isset($user->created_on) && $user->created_on == "0000-00-00 00:00:00") {
             $user->created_on = null;
         }
@@ -794,6 +794,7 @@ class TMigrateDataController extends TConsoleController
             $model->created_on = $profile['create_time'];
             $model->created_by_id = $profile['user_id'];
             $model->resume_id = $profile['user_id'];
+            $model->private_email = $profile['private_email_id'];
             $model->state_id = Profile::STATE_ACTIVE;
             $model->exit_date = isset($profile['exit_date']) ? $profile['exit_date'] : null;
             if (isset($model->exit_date) && $model->exit_date == "0000-00-00") {
@@ -1375,7 +1376,7 @@ class TMigrateDataController extends TConsoleController
 
             if (! $skill->save()) {
                 self::log(__FUNCTION__);
-                self::log(VarDumper::dumpAsString($model));
+                self::log(VarDumper::dumpAsString($skill));
             }
         } catch (Exception $e) {
             self::log(__FUNCTION__ . $e->getMessage());
@@ -1586,7 +1587,7 @@ class TMigrateDataController extends TConsoleController
 
                 if (! $case->save()) {
                     self::log(__FUNCTION__);
-                    self::log(VarDumper::dumpAsString($model));
+                    self::log(VarDumper::dumpAsString($case));
                 }
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
@@ -2028,25 +2029,101 @@ class TMigrateDataController extends TConsoleController
             return false;
         }
         $data = $data['detail'];
-        self::log(__FUNCTION__ . ":Loading User: " . $data['id'] . PHP_EOL);
+        self::log(__FUNCTION__ . ":Loading User: " . $data['user_id'] . PHP_EOL);
         $model = Profile::findOne($data['user_id']);
         if ($model != null) {
-            self::log(__FUNCTION__ . ":Saved Profile Designation: " . $model->designation_id . PHP_EOL);
-            $d = 1;
-            if (! empty($data['designation'])) {
-                self::log(__FUNCTION__ . ":Loading User: " . $data['designation']['title']. "|||" . $model->id .PHP_EOL);
-                $designation = Designation::find()->where([
-                    'title' => $data['designation']['title']
-                ])->one();
+            $model->private_email = isset($data['private_email_id']) ? $data['private_email_id'] : null;
+            self::log(__FUNCTION__ . ":Saved Profile Private Email: " . $model->private_email . PHP_EOL);
+            $model->updateAttributes([
+                'private_email'
+            ]);
+        }
+    }
 
-                if ($designation) {
-                    $d = $designation->id;
-                    $model->designation_id = $d;
-                    $model->updateAttributes([
-                        'designation_id'
-                    ]);
-                }
+    protected function saveProfileId($id, $loadProfile = false)
+    {
+        $user = User::find()->where([
+            'id' => $id
+        ])->one();
+
+        $url = SERVER_URL . "/api/user/view/id/" . $id;
+        if (! empty($loadProfile))
+            $url .= '?full=1';
+
+        $data_json = @file_get_contents($url);
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['detail'])) {
+            return false;
+        }
+        $data = $data['detail'];
+        if (defined('STATE_CHECK') && date('Y', strtotime($data['create_time'])) < 2019) {
+            if ($data['state_id'] != User::STATE_ACTIVE) {
+                return false;
             }
+        }
+
+        self::log(__FUNCTION__ . ":Loading User: " . $data['id'] . PHP_EOL);
+        if ($user == null) {
+            $user = new User();
+            $user->loadDefaultValues();
+            $user->setAttributes($data);
+            $user->id = $data['id'];
+            $user->full_name = self::remove_extra_spaces($data["full_name"]);
+            $user->type_id = $data['department_id'];
+            $user->created_on = $data['create_time'];
+            // $user->setPassword("test");
+            if (isset($user->created_on) && $user->created_on == "0000-00-00 00:00:00") {
+                $user->created_on = null;
+            }
+            if (isset($user->last_action_time) && $user->last_action_time == "0000-00-00 00:00:00") {
+                $user->last_action_time = null;
+            }
+            if (isset($user->last_visit_time) && $user->last_visit_time == "0000-00-00 00:00:00") {
+                $user->last_visit_time = null;
+            }
+            if (isset($user->last_password_change) && $user->last_password_change == "0000-00-00 00:00:00") {
+                $user->last_password_change = null;
+            }
+            $user->created_by_id = $data['create_user_id'];
+
+            if (! empty($data['role'])) {
+                $role = $this->saveRole($data['role']);
+                $user->role_id = $role->id;
+            }
+            if (isset($data['profile_image'])) {
+                self::log(__FUNCTION__ . ":Loading User Image: " . $data['profile_image'] . PHP_EOL);
+
+                $this->saveFile($user, [
+                    'id' => 0,
+                    'name' => $data['profile_image'],
+                    'key' => $data['profile_image']
+                ]);
+            }
+            
+            $this->getFeedCommentFiles($user, 'User');
+        }
+        try {
+            if (! $user->save()) {
+                self::log(__FUNCTION__);
+                VarDumper::dump($user);
+                return false;
+            }
+        } catch (Exception $e) {
+            echo $e->getMessage();
+            echo $e->getTraceAsString();
+            // return false;
+        }
+        self::log(__FUNCTION__ . ":Saved User: " . $user->email . PHP_EOL);
+
+        if (! empty($data['company'])) {
+            $this->saveCompany($data['company']);
+        }
+        if (! empty($data['department'])) {
+            $this->saveDepartment($data['department']);
+        }
+
+        if ($loadProfile && ! empty($data['profiles'])) {
+            $this->saveEmployee($data);
         }
     }
 }
