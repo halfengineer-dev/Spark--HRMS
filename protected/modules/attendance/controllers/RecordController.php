@@ -582,7 +582,9 @@ class RecordController extends TController
         $date = date('Y-m-d');
         $users = User::findActive()->orderBy([
             'full_name' => SORT_ASC
-        ])->cache()->all();
+        ])
+            ->cache()
+            ->all();
 
         $model->day = date('Y-m-d');
         $company = Company::findOne([
@@ -603,7 +605,8 @@ class RecordController extends TController
                 [
                     '1'
                 ]
-            ]);
+            ])
+                ->orderBy('u.full_name ASC');
         }
 
         if (\yii::$app->request->isAjax && $model->load($get)) {
@@ -637,7 +640,8 @@ class RecordController extends TController
             [
                 '1'
             ]
-        ]);
+        ])
+            ->orderBy('u.full_name ASC');
         $mpdf = new TPdfWriter();
         $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
             'date' => $date,
