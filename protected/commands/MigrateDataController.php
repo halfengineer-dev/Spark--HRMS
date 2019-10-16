@@ -16,6 +16,8 @@ use app\models\User;
 use app\models\UserStatus;
 use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\asset\models\Device;
+use app\modules\asset\models\Information;
+use app\modules\asset\models\Log;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Holiday;
 use app\modules\attendance\models\LeaveRequest;
@@ -34,6 +36,7 @@ use app\modules\inventory\models\Item;
 use app\modules\inventory\models\Order;
 use app\modules\pms\models\Agreement;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\ReleaseSheet;
 use app\modules\poll\models\Post;
 use app\modules\qa\models\Device as QaDevice;
@@ -47,9 +50,7 @@ use yii\base\Exception;
 use yii\helpers\Console;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
-use app\modules\pms\models\ProjectStatus;
-use app\modules\asset\models\Log;
-use app\modules\asset\models\Information;
+use app\modules\asset\models\Type;
 
 /**
  * Import data from another server
@@ -80,13 +81,13 @@ class MigrateDataController extends TMigrateDataController
         $this->actionDepartment();
         $this->actionCompany();
         $this->actionClients();
-        $this->actionProfiles();   
+        $this->actionProfiles();
         $this->actionTestCase();
-            $this->actionProjects(); 
+        $this->actionProjects();
         $this->actionReleaseSheets();
-          $this->actionProjectAgreements();
+        $this->actionProjectAgreements();
         $this->actionTrainings();
-        $this->actionPolls(); 
+        $this->actionPolls();
         $this->actionSkills();
         $this->actionReviews();
         $this->actionVendors();
@@ -102,7 +103,7 @@ class MigrateDataController extends TMigrateDataController
         $this->actionProjectStatus();
         $this->actionQaDevices();
         $this->actionTemplate();
-        $this->actionEmployeeDocuments(); 
+        $this->actionEmployeeDocuments();
         $this->actionTemplate();
         $this->actionUpdateProfiles();
     }
@@ -264,7 +265,6 @@ class MigrateDataController extends TMigrateDataController
                     $this->saveTrainingFeedbacks($detail['feedbacks']);
                 }
                 $this->getFeedCommentFiles($trainingSession, 'Training');
-                
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -555,7 +555,7 @@ class MigrateDataController extends TMigrateDataController
                 if (! empty($detail['pollResponses'])) {
                     $this->savepollResponses($detail['pollResponses']);
                 }
-            
+
                 $this->getFeedCommentFiles($poll, 'Poll');
                 Console::updateProgress($key, $count);
             } catch (Exception $e) {
@@ -580,7 +580,7 @@ class MigrateDataController extends TMigrateDataController
         Goal::truncate();
         $count = count($data['list']);
         Console::startProgress(0, $count, "Reviews");
-        
+
         foreach ($data['list'] as $key => $detail) {
             $goal = Goal::findOne([
                 'id' => $detail['id']
@@ -598,13 +598,13 @@ class MigrateDataController extends TMigrateDataController
                     continue;
                 }
             }
-            
+
             if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
                 if ($detail['state_id'] >= Goal::STATE_COMPLETED) {
                     continue;
                 }
             }
-            
+
             $goal = new Goal();
             $goal->loadDefaultValues();
             $goal->setAttributes($detail);
@@ -923,7 +923,6 @@ class MigrateDataController extends TMigrateDataController
                 // return false;
             }
             Console::updateProgress($key, $count);
-         
         }
         Console::endProgress();
     }
@@ -1114,6 +1113,9 @@ class MigrateDataController extends TMigrateDataController
             return;
         }
         Device::truncate();
+        Type::truncate();
+        Information::truncate();
+        Log::truncate();
         foreach ($data['list'] as $detail) {
             $device = Device::findOne([
                 'id' => $detail['id']
@@ -1121,7 +1123,6 @@ class MigrateDataController extends TMigrateDataController
             if ($device != null) {
                 continue;
             }
-
             if (! empty($detail['type'])) {
                 $this->saveAssetTypes($detail['type']);
             }
@@ -1129,61 +1130,88 @@ class MigrateDataController extends TMigrateDataController
             $device->loadDefaultValues();
             $device->setAttributes($detail);
             $device->id = $detail['id'];
-            $device->description = isset ($detail['description']) ? $detail['description'] : ' ' ;
+            $device->description = isset($detail['description']) ? $detail['description'] : ' ';
             $device->created_on = $detail['create_time'];
             $device->company_id = isset($detail['company']) ? $detail['company']['id'] : 1;
             $device->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+            $device->type_id = $detail['type_id'];
             $user = User::findOne($device->created_by_id);
+            
             if ($user == null) {
                 $device->created_by_id = 3;
             }
             if (isset($device->updated_on) && $device->updated_on == "0000-00-00 00:00:00") {
                 $device->updated_on = null;
             }
-            $device->type_id = $detail['type_id'];
+           
 
-           try {
+            try {
 
                 if ($device->save()) {
-                    
+
                     $log = new Log();
-                    
+
                     $log->user_id = $detail['assigned_user_id'];
                     $log->description = $detail['title'];
                     $log->start_date = $detail['create_time'];
                     $log->device_id = $device->id;
-                    $log->state_id = ( $device->state_id == Device::STATE_INUSE ) ? Log::STATE_ACTIVE : Log::STATE_DELETED;
-                    $log->end_date  = $detail['update_time'];
+                    $log->state_id = ($device->state_id == Device::STATE_INUSE) ? Log::STATE_ACTIVE : Log::STATE_DELETED;
+                    $log->end_date = $detail['update_time'];
                     $log->created_on = $detail['create_time'];
                     $log->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
                     $user = User::findOne($log->created_by_id);
                     if ($user == null) {
                         $log->created_by_id = 3;
                     }
-                    VarDumper::dump($log);
-                    if(!$log->save()){
-                        VarDumper::dump($log->getErrorsString());die;
+                    
+                    if(! $log->save()){
+                        print_r($log->getErrors());die;
                     }
                     
-                    
-                    $info = new Information();
-                    
-                    $info->device_id = $device->id;
-                    $info->type_id = (!empty ($detail['ip_address']) ? Information::TYPE_IP : (!empty($detail['mac_address']) ? Information::TYPE_MAC : Information::TYPE_OTHER));
-                    $info->value = isset ($detail['ip_address']) ? $detail['ip_address'] : isset ($detail['mac_address']) ?  $detail['mac_address']  :  '' ;
-                    $info->state_id = ( $device->state_id == Device::STATE_INUSE ) ? Information::STATE_ACTIVE : Information::STATE_DELETED;
-                    $info->created_on = $detail['create_time'];
-                    $info->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
-                    $user = User::findOne($info->created_by_id);
-                    if ($user == null) {
-                        $info->created_by_id = 3;
+                    if (! empty($detail['ip_address'])) {
+                        $info_ip = new Information();
+
+                        $info_ip->device_id = $device->id;
+                        $info_ip->type_id = Information::TYPE_IP;
+                        $info_ip->value = $detail['ip_address'];
+                        $info_ip->state_id = ($device->state_id == Device::STATE_INUSE) ? Information::STATE_ACTIVE : Information::STATE_DELETED;
+                        $info_ip->created_on = $detail['create_time'];
+                        $info_ip->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+                        $user = User::findOne($info_ip->created_by_id);
+                        if ($user == null) {
+                            $info_ip->created_by_id = 3;
+                        }
+                        if (isset($info_ip->updated_on) && $info_ip->updated_on == "0000-00-00 00:00:00") {
+                            $info_ip->updated_on = null;
+                        }
+
+                        if(! $info_ip->save()){
+                            print_r($log->getErrors());die;
+                        }
+                       // $info_ip->save();
                     }
-                    if (isset($info->updated_on) && $info->updated_on == "0000-00-00 00:00:00") {
-                        $info->updated_on = null;
-                    }
                     
-                    $info->save();
-                    self::log(VarDumper::dumpAsString($device));
+                    if (! empty($detail['mac_address'])) {
+                        $info_mac = new Information();
+                        
+                        $info_mac->device_id = $device->id;
+                        $info_mac->type_id = Information::TYPE_MAC;
+                        $info_mac->value = $detail['mac_address'];
+                        $info_mac->state_id = ($device->state_id == Device::STATE_INUSE) ? Information::STATE_ACTIVE : Information::STATE_DELETED;
+                        $info_mac->created_on = $detail['create_time'];
+                        $info_mac->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+                        $user = User::findOne($info_mac->created_by_id);
+                        if ($user == null) {
+                            $info_mac->created_by_id = 3;
+                        }
+                        if (isset($info_mac->updated_on) && $info_mac->updated_on == "0000-00-00 00:00:00") {
+                            $info_mac->updated_on = null;
+                        }
+                        if(! $info_mac->save()){
+                            print_r($log->getErrors());die;
+                        }
+                        $info_mac->save();
+                    }
                     continue;
                 }
 
@@ -1321,73 +1349,72 @@ class MigrateDataController extends TMigrateDataController
         self::log(__FUNCTION__);
         UserStatus::truncate();
         for ($i = 1; $i <= 12; $i ++) {
-        $date = "2019-" . $i . "-01";
-        $yearMonth = date('Y-m-d', strtotime($date));
-        $url = SERVER_URL . "/api/project/user-status/?year=" .$yearMonth;
-        $data_json = @file_get_contents($url);
-        $data = json_decode($data_json, true);
-        if ($data == null || empty($data['list'])) {
-            return;
-        }
-        foreach ($data['list'] as $detail) {
-            $userStatus = UserStatus::findOne([
-                'id' => $detail['id']
-            ]);
-            if ($userStatus != null) {
-                continue;
+            $date = "2019-" . $i . "-01";
+            $yearMonth = date('Y-m-d', strtotime($date));
+            $url = SERVER_URL . "/api/project/user-status/?year=" . $yearMonth;
+            $data_json = @file_get_contents($url);
+            $data = json_decode($data_json, true);
+            if ($data == null || empty($data['list'])) {
+                return;
             }
-
-            $user = User::find()->where([
-                'id' => $detail['create_user_id']
-            ])->one();
-            if ($user == null) {
-                continue;
-            }
-            if ($user) {
-                if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
-                    if ($user['state_id'] != User::STATE_ACTIVE) {
-                        continue;
-                    }
-                }
-            }
-
-            $userStatus = new UserStatus();
-            $userStatus->loadDefaultValues();
-            $userStatus->setAttributes($detail);
-            $userStatus->id = $detail['id'];
-            $userStatus->work_pending = isset($detail['work_pending']) ? $detail['work_pending'] : null;
-            $userStatus->extra_time = isset($detail['extra_time']) ? $detail['extra_time'] : '00:00:00';
-            $userStatus->final_time = isset($detail['final_time']) ? $detail['final_time'] : '0';
-            $userStatus->work_time = isset($detail['work_time']) ? $detail['work_time'] : '0';
-            $userStatus->created_on = $detail['create_time'];
-            $userStatus->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
-            $user = User::findOne($userStatus->created_by_id);
-            if ($user == null) {
-                $userStatus->created_by_id = 3;
-            }
-            if (isset($userStatus->created_on) && $userStatus->created_on == "0000-00-00 00:00:00") {
-                $userStatus->created_on = null;
-            }
-            if($userStatus->work_time != "00:00:00"){
-                $userStatus->work_time = strtotime($userStatus->work_time) - strtotime("TODAY");
-            }
-            try {
-
-                if (! $userStatus->save()) {
-                    self::log(VarDumper::dumpAsString($userStatus));
+            foreach ($data['list'] as $detail) {
+                $userStatus = UserStatus::findOne([
+                    'id' => $detail['id']
+                ]);
+                if ($userStatus != null) {
                     continue;
                 }
-                $this->getFeedCommentFiles($userStatus, 'UserStatus');
-     
-            } catch (Exception $e) {
-                self::log(__FUNCTION__ . $e->getMessage());
-                self::log(__FUNCTION__ . $e->getTraceAsString());
-                // return false;
+
+                $user = User::find()->where([
+                    'id' => $detail['create_user_id']
+                ])->one();
+                if ($user == null) {
+                    continue;
+                }
+                if ($user) {
+                    if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
+                        if ($user['state_id'] != User::STATE_ACTIVE) {
+                            continue;
+                        }
+                    }
+                }
+
+                $userStatus = new UserStatus();
+                $userStatus->loadDefaultValues();
+                $userStatus->setAttributes($detail);
+                $userStatus->id = $detail['id'];
+                $userStatus->work_pending = isset($detail['work_pending']) ? $detail['work_pending'] : null;
+                $userStatus->extra_time = isset($detail['extra_time']) ? $detail['extra_time'] : '00:00:00';
+                $userStatus->final_time = isset($detail['final_time']) ? $detail['final_time'] : '0';
+                $userStatus->work_time = isset($detail['work_time']) ? $detail['work_time'] : '0';
+                $userStatus->created_on = $detail['create_time'];
+                $userStatus->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
+                $user = User::findOne($userStatus->created_by_id);
+                if ($user == null) {
+                    $userStatus->created_by_id = 3;
+                }
+                if (isset($userStatus->created_on) && $userStatus->created_on == "0000-00-00 00:00:00") {
+                    $userStatus->created_on = null;
+                }
+                if ($userStatus->work_time != "00:00:00") {
+                    $userStatus->work_time = strtotime($userStatus->work_time) - strtotime("TODAY");
+                }
+                try {
+
+                    if (! $userStatus->save()) {
+                        self::log(VarDumper::dumpAsString($userStatus));
+                        continue;
+                    }
+                    $this->getFeedCommentFiles($userStatus, 'UserStatus');
+                } catch (Exception $e) {
+                    self::log(__FUNCTION__ . $e->getMessage());
+                    self::log(__FUNCTION__ . $e->getTraceAsString());
+                    // return false;
+                }
             }
         }
-        }
     }
-    
+
     public function actionProjectStatus()
     {
         self::log(__FUNCTION__);
@@ -1395,7 +1422,7 @@ class MigrateDataController extends TMigrateDataController
         for ($i = 1; $i <= 12; $i ++) {
             $date = "2019-" . $i . "-01";
             $yearMonth = date('Y-m-d', strtotime($date));
-            $url = SERVER_URL . "/api/project/project-status/?year=" .$yearMonth;
+            $url = SERVER_URL . "/api/project/project-status/?year=" . $yearMonth;
             $data_json = @file_get_contents($url);
             $data = json_decode($data_json, true);
             if ($data == null || empty($data['list'])) {
@@ -1408,7 +1435,7 @@ class MigrateDataController extends TMigrateDataController
                 if ($projectStatus != null) {
                     continue;
                 }
-                
+
                 $user = User::find()->where([
                     'id' => $detail['create_user_id']
                 ])->one();
@@ -1432,7 +1459,7 @@ class MigrateDataController extends TMigrateDataController
                 $projectStatus->loadDefaultValues();
                 $projectStatus->setAttributes($detail);
                 $projectStatus->id = $detail['id'];
-                $projectStatus->work_time = isset($detail['work_time'])? $detail['work_time']:"00:00:00";
+                $projectStatus->work_time = isset($detail['work_time']) ? $detail['work_time'] : "00:00:00";
                 $projectStatus->created_on = $detail['create_time'];
                 $projectStatus->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
                 $user = User::findOne($projectStatus->created_by_id);
@@ -1442,17 +1469,16 @@ class MigrateDataController extends TMigrateDataController
                 if (isset($projectStatus->created_on) && $projectStatus->created_on == "0000-00-00 00:00:00") {
                     $projectStatus->created_on = null;
                 }
-                if($projectStatus->work_time != "00:00:00"){
+                if ($projectStatus->work_time != "00:00:00") {
                     $projectStatus->work_time = strtotime($projectStatus->work_time) - strtotime('TODAY');
                 }
                 try {
-                    
+
                     if (! $projectStatus->save()) {
                         self::log(VarDumper::dumpAsString($projectStatus));
                         continue;
                     }
                     $this->getFeedCommentFiles($projectStatus, 'ProjectStatus');
-                    
                 } catch (Exception $e) {
                     self::log(__FUNCTION__ . $e->getMessage());
                     self::log(__FUNCTION__ . $e->getTraceAsString());
@@ -1461,7 +1487,6 @@ class MigrateDataController extends TMigrateDataController
             }
         }
     }
-    
 
     public function actionWarnings()
     {
@@ -1861,15 +1886,15 @@ class MigrateDataController extends TMigrateDataController
             }
         }
     }
-    
+
     public function actionUpdateProfiles()
     {
-        self::log(__FUNCTION__);   
+        self::log(__FUNCTION__);
         $i = 0;
         $count = User::find()->count();
         $query = User::find();
-        Console::startProgress(0,$count, "Profile");
-        foreach ( $query->each() as  $key => $user) {
+        Console::startProgress(0, $count, "Profile");
+        foreach ($query->each() as $key => $user) {
             $i ++;
             $this->updateEmployee($user->id, true);
             Console::updateProgress($key, $count);
