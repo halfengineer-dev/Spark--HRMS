@@ -813,6 +813,10 @@ class UserController extends TController
     {
         $model = $this->findModel($id, false);
 
+        if ($model->profile == null) {
+            throw new \yii\web\HttpException(404, Yii::t('app', 'Missing user profile page'));
+        }
+
         $image = $model->profile->profileImage;
 
         if ($image != null) {
@@ -979,7 +983,7 @@ class UserController extends TController
                         'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                         'title' => Yii::t('app', 'Update'),
                         'url' => $model->getUrl('update'),
-                        
+
                         'visible' => User::isManager()
                     );
 

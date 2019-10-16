@@ -6,9 +6,9 @@
 namespace app\models;
 
 use Yii;
+use yii\base\InvalidConfigException;
 use yii\helpers\Inflector;
 use yii\helpers\Json;
-use yii\base\InvalidConfigException;
 
 /**
  * This is the model class for table "tbl_setting".
@@ -213,7 +213,7 @@ class Setting extends \app\components\TActiveRecord
                     'id'
                 ])->scalar();
             if (! isset($this->created_by_id))
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
         } else {}
         return parent::beforeValidate();
     }

@@ -10,17 +10,17 @@ use yii\helpers\ArrayHelper;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="panel-heading">
-                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+  <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
 <div class="panel-body">
 
     <?php
     $form = TActiveForm::begin([
-        //'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'user-form',
-         'options' => [
-        'class' => 'row'
-    ],
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
     ?>
 
@@ -209,8 +209,7 @@ use yii\helpers\ArrayHelper;
 
 
 	<div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'user-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

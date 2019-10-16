@@ -24,6 +24,7 @@ use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Task;
 
 /**
  * RequestController implements the CRUD actions for Request model.
@@ -58,7 +59,7 @@ class RequestController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=9000',
+                            '>=9000'
                         ]
                     ],
                     [
@@ -68,7 +69,7 @@ class RequestController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'QA',
+                            'QA'
                         ]
                     ],
                     [
@@ -170,7 +171,7 @@ class RequestController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id = null)
+    public function actionAdd($id)
     {
         $model = new Request();
         $model->loadDefaultValues();
@@ -181,21 +182,34 @@ class RequestController extends TController
         $model->type_id = 1;
         $model->result = '-';
 
-        if (is_numeric($id)) {
-            $project = Project::findOne($id);
-            if ($project == null) {
-                throw new NotFoundHttpException('The requested Project does not exist.');
-            }
-            $model->project_id = $project->id;
-            if ( $model->checkRequest($id)) {
-                $model->addError('project_id', "Test request on this project already exist.");
-            }
+        if (! is_numeric($id)) {
+            throw new NotFoundHttpException('The requested Project does not exist.');
         }
-        $tasks = $model->getUnderReviewTasks(true);
-        if ($tasks != null) {
-            foreach ($tasks as $task) {
-                $model->description .= $task->linkify() . '<br/>';
-            }
+        $project = Project::findOne($id);
+        if ($project == null) {
+            throw new NotFoundHttpException('The requested Project does not exist.');
+        }
+        $model->project_id = $project->id;
+        
+        $requestQuery = $project->getTestRequests()->andWhere([
+            'not in',
+            'state_id',
+            Request::STATE_CLOSED
+        ])->andWhere([
+            'platform_id' => $this->platform_id,
+        ]);
+        
+        if ($requestQuery->count()> 0) {
+            $model->addError('project_id', "Test request on this project already exist.");
+        }
+
+        $tasksQuery = $project->getTasks()->andWhere([
+            'platform_id' => $this->platform_id,
+            'state_id' => Task::STATE_UNDERREVIEW
+        ]);
+
+        foreach ($tasksQuery->each() as $task) {
+            $model->description .= $task->linkify() . '<br/>';
         }
 
         $model->checkRelatedData([

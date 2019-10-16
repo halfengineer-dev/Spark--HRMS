@@ -850,44 +850,6 @@ class Request extends \app\components\TActiveRecord
         return $count;
     }
 
-    public function getUnderReviewTasks($provider = false)
-    {
-        $request = Task::find()->where([
-            'project_id' => $this->project_id,
-            'platform_id' => $this->platform_id,
-            'state_id' => Task::STATE_UNDERREVIEW
-        ])->all();
-
-        if ($provider == false) {
-            $dataProvider = new ActiveDataProvider('Task', array(
-                'request' => $request
-            ));
-            return $dataProvider;
-        } else {
-            $tasks = $request;
-            return $tasks;
-        }
-    }
-
-    public function checkRequest($id)
-    {
-        $requests = Request::find()->where([
-            'project_id' => $id,
-            'created_by_id' => Yii::$app->user->id
-        ])->andWhere([
-            'not in',
-            'state_id',
-            Request::STATE_CLOSED
-        ]);
-
-        $test_request = $requests->all();
-        if ($test_request != null) {
-            return $test_request;
-        } else {
-            return false;
-        }
-    }
-
     public function getTimers()
     {
         return $this->hasMany(Timer::className(), [

@@ -86,9 +86,9 @@ class Project extends ProjectModel
         $query = ProjectModel::find()->alias('t')
             //->joinWith('createdBy as u')
             ->joinWith('type as ty')
-            ->joinWith('company as c')
-            ->joinWith('manager as m');
-
+            ->joinWith('company as c');
+            //->joinWith('manager as m');
+            
         if (! User::isAdmin() && ! User::hasRole('Manager')) {
             $query->andWhere([
                 'in',
@@ -97,7 +97,7 @@ class Project extends ProjectModel
             ]);
         }
 
-        if (! User::hasRankGreaterThan(100000)) {
+        if (! User::hasRankGreaterThan(10000)) {
             $query->andWhere([
                 'is_archived' => self::IS_NOT_ARCHIVED
             ]);
@@ -145,9 +145,7 @@ class Project extends ProjectModel
             $this->company_id
         ])
             ->andFilterWhere([
-            'like',
-            'm.full_name',
-            $this->manager_id
+            'manager_id' => $this->manager_id
         ])
             ->andFilterWhere([
             'like',

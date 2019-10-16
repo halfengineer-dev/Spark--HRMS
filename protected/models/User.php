@@ -2296,7 +2296,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getAttendanceRecords0()
+    public function getAttendanceRecordsUser()
     {
         return $this->hasMany(AttendanceRecord::className(), [
             'user_id' => 'id'
