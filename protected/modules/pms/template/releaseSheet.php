@@ -5,15 +5,16 @@
 ?>
 <?= $this->render ( 'header.php' );?>
 <tr>
-	<td><h4>Hi</h4>
-
-		<p class="feedback">Please review the release sheet:</p></td>
+	<td>
+		<h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hi,</h3>
+		<p>Please review the release sheet:</p></td>
 </tr>
 
 <tr>
 	<td>
+		<div style="min-height: 0.01%; overflow-x: auto;">
 		<table cellspacing="0" cellpadding="0" border="1"
-			class="release_sheet">
+			class="release_sheet" width="100%" style="max-width: 100%;">
 			<thead>
 				<tr>
 					<th>Projects</th>
@@ -36,11 +37,11 @@
         }
         ?>
 			<tr <?php echo $class; ?>>
-					<td><?php echo $item->project->linkify(); ?></td>
-					<td><?php echo $item->project->manager->linkify();?></td>
-					<td><?php echo $type;?></td>
-					<td><?php echo $item->getPlatform();?></td>
-					<td><?php
+					<td style="vertical-align: top"><?php echo $item->project->linkify(); ?></td>
+					<td style="vertical-align: top"><?php echo $item->project->manager->linkify();?></td>
+					<td style="vertical-align: top"><?php echo $type;?></td>
+					<td style="word-break: break-all;"><?php echo $item->getPlatform();?></td>
+					<td style="vertical-align: top"><?php
         echo $item->getProjectTasks($item->project_id, $item->platform_id);
 
         ?></td>
@@ -48,6 +49,7 @@
   			<?php  } ?>
 		</tbody>
 		</table>
+	</div>
 	</td>
 </tr>
 
