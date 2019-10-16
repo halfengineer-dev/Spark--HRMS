@@ -12,6 +12,7 @@
 namespace app\modules\review;
 
 use app\components\TModule;
+use app\modules\review\models\Goal;
 
 /**
  * review module definition class
@@ -50,4 +51,12 @@ class Module extends TModule
      * ];
      * }
      */
+    
+    public static function beforeDelete($user_id)
+    {
+        Goal::deleteRelatedAll([
+            'manager_id' => $user_id
+        ]);
+     
+    } 
 }
