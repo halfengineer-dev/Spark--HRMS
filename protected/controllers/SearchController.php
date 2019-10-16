@@ -17,6 +17,9 @@ use app\models\User;
 use app\modules\pms\models\Project;
 use Yii;
 use yii\helpers\StringHelper;
+use yii\helpers\VarDumper;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
 
 class SearchController extends TController
 {
@@ -43,11 +46,40 @@ class SearchController extends TController
 
     public function actionIndex($q = null)
     {
-        
-        if (is_numeric($q))
-        {
+        if (is_numeric($q)) {
             if (($model = Project::findOne($q)) !== null) {
                 return $this->redirect($model->getUrl());
+            }
+        }
+        if (preg_match('/(.*)-(\d+)/i', $q, $matches)) {
+            VarDumper::dump($matches);
+            if ($matches[2] != null && is_numeric($matches[2])) {
+                $searchModel = $matches[1];
+                $id = $matches[2];
+
+                if ($searchModel == 'Project') {
+                    if (($model = Project::findOne($id)) !== null) {
+                        return $this->redirect($model->getUrl());
+                    }
+                }
+
+                if ($searchModel == 'Task') {
+                    if (($model = Task::findOne($id)) !== null) {
+                        return $this->redirect($model->getUrl());
+                    }
+                }
+                
+                if ($searchModel == 'TR') {
+                    if (($model = Request::findOne($id)) !== null) {
+                        return $this->redirect($model->getUrl());
+                    }
+                }
+                
+                if ($searchModel == 'User') {
+                    if (($model = User::findOne($id)) !== null) {
+                        return $this->redirect($model->getUrl());
+                    }
+                }
             }
         }
         // $this->layout = 'main';
@@ -57,10 +89,12 @@ class SearchController extends TController
                 'full_name'
             ],
             'app\modules\company\models\Company' => [
-                'title','legal_name'
+                'title',
+                'legal_name'
             ],
             'app\modules\pms\models\Client' => [
-                'name','country'
+                'name',
+                'country'
             ],
             'app\modules\pms\models\Project' => [
                 'title',
@@ -70,9 +104,9 @@ class SearchController extends TController
                 'title',
                 'description'
             ],
-//             'app\modules\pms\models\ClientFeedback' => [
-//                 'content',
-//             ],
+            // 'app\modules\pms\models\ClientFeedback' => [
+            // 'content',
+            // ],
             'app\modules\pms\models\Milestone' => [
                 'title',
                 'description'
@@ -119,8 +153,8 @@ class SearchController extends TController
         $items = [];
         foreach ($models as $model => $attributes) {
             $query = $model::find();
-            
-            $getParams = []; 
+
+            $getParams = [];
             $formKey = StringHelper::basename($model);
 
             foreach ($attributes as $attribute) {
@@ -129,14 +163,14 @@ class SearchController extends TController
                     $attribute,
                     $q
                 ]);
-                $getParams [$formKey .'['.$attribute.']'] = $q;
+                $getParams[$formKey . '[' . $attribute . ']'] = $q;
                 break;
             }
             $count = $query->count();
             if ($count > 0) {
                 $item = [];
                 $item['title'] = $model::label(2) . '[' . $count . ']';
-                $item['url'] = (new $model)->getUrl('index',$getParams);
+                $item['url'] = (new $model())->getUrl('index', $getParams);
                 $items[] = $item;
             }
         }
