@@ -82,9 +82,9 @@ class MigrateDataController extends TMigrateDataController
         $this->actionClients();
         $this->actionProfiles();   
         $this->actionTestCase();
-            $this->actionProjects(); 
+        $this->actionProjects(); 
         $this->actionReleaseSheets();
-          $this->actionProjectAgreements();
+        $this->actionProjectAgreements();
         $this->actionTrainings();
         $this->actionPolls(); 
         $this->actionSkills();
@@ -105,6 +105,8 @@ class MigrateDataController extends TMigrateDataController
         $this->actionEmployeeDocuments(); 
         $this->actionTemplate();
         $this->actionUpdateProfiles();
+        $this->actionUpdateExpenses();
+        $this->actionMissingProfiles();
     }
 
     public function actionDepartment()
@@ -1873,6 +1875,54 @@ class MigrateDataController extends TMigrateDataController
             $i ++;
             $this->updateEmployee($user->id, true);
             Console::updateProgress($key, $count);
+        }
+        Console::endProgress();
+    }
+    
+    public function actionUpdateExpenses()
+    {
+        self::log(__FUNCTION__);
+        $url = SERVER_URL . "/api/project/expenses";
+        
+        $data_json = @file_get_contents($url);
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        $count = count($data['list']);
+        Console::startProgress(0, $count, "Expenses");
+        foreach ($data['list'] as $key => $detail) {
+            $expense = Expense::findOne([
+                'id' => $detail['id']
+            ]);
+            if($expense != null){
+                $expense->check_no = isset($detail['check_no'])?$detail['check_no']:null;
+                $expense->due_date = $detail['due_date'];
+                $expense->company_id = isset($detail['company_id'])?$detail['company_id']:"1";
+                if($expense->due_date == '0000-00-00'){
+                    $expense->due_date = date('Y-m-d');
+                }
+                $expense->updateAttributes([
+                    'check_no',
+                    'company_id',
+                    'due_date'
+                ]);
+            }
+            $this->getFeedCommentFiles($expense, 'Expense');
+            Console::updateProgress($key, $count);
+        }
+        Console::endProgress();
+    }
+    
+    public function actionMissingProfiles()
+    {
+        self::log(__FUNCTION__);
+        $i = 0;
+        Console::startProgress(0, self::MAX_USERS, "Profiles");      
+        while ($i < self::MAX_USERS) {
+            $i ++;
+            $this->saveProfileId($i, true);
+            Console::updateProgress($i, self::MAX_USERS);
         }
         Console::endProgress();
     }

@@ -41,12 +41,12 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             // 'title',
-            [
-                'attribute' => 'currency_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('currency_id')
-            ],
-            'amount',
+            // [
+            // 'attribute' => 'currency_id',
+            // 'format' => 'raw',
+            // 'value' => $model->getRelatedDataLink('currency_id')
+            // ],
+            'amountCurrency',
             'day:date',
             'due_date:date',
             [
@@ -57,12 +57,12 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'bill_file',
                 'format' => 'raw',
-                'value' => File::findByKey($model->bill_file)->linkify()
+                'value' => ($model->bill_file != null) ? File::findByKey($model->bill_file)->linkify() : ""
             ],
             [
                 'attribute' => 'check_file',
                 'format' => 'raw',
-                'value' => File::findByKey($model->check_file)->linkify()
+                'value' => ($model->check_file != null) ? File::findByKey($model->check_file)->linkify() : ""
             ],
             'check_no',
             [

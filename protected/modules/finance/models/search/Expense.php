@@ -103,32 +103,33 @@ class Expense extends ExpenseModel
             'e.amount' => $this->amount,
             'e.check_id' => $this->check_id,
             'e.state_id' => $this->state_id,
+            'e.type_id' => $this->type_id,
             'e.company_id' => $this->company_id,
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'e.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'e.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'day',
+            'e.day',
             $this->day
         ])
             ->andFilterWhere([
             'like',
-            'due_date',
+            'e.due_date',
             $this->due_date
         ])
             ->andFilterWhere([
             'like',
-            'bill_file',
+            'e.bill_file',
             $this->bill_file
         ])
             ->andFilterWhere([
@@ -138,28 +139,23 @@ class Expense extends ExpenseModel
         ])
             ->andFilterWhere([
             'like',
-            'check_no',
+            'e.check_no',
             $this->check_no
         ])
             ->andFilterWhere([
             'like',
-            'description',
+            'e.description',
             $this->description
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'e.created_on',
             $this->created_on
         ])
             ->andFilterWhere([
             'like',
             'c.name',
             $this->currency_id
-        ])
-            ->andFilterWhere([
-            'like',
-            't.title',
-            $this->type_id
         ])
             ->andFilterWhere([
             'like',
