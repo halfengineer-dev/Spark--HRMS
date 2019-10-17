@@ -1056,6 +1056,7 @@ class MigrateDataController extends TMigrateDataController
         $count = count($data['list']);
         Console::startProgress(0, $count, "Expenses");
         foreach ($data['list'] as $key => $detail) {
+            
             $expense = Expense::findOne([
                 'id' => $detail['id']
             ]);
@@ -1112,8 +1113,9 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-        Device::truncate();
+        
         Type::truncate();
+        Device::truncate();
         Information::truncate();
         Log::truncate();
         foreach ($data['list'] as $detail) {
@@ -1896,7 +1898,7 @@ class MigrateDataController extends TMigrateDataController
         Console::startProgress(0, $count, "Profile");
         foreach ($query->each() as $key => $user) {
             $i ++;
-            $this->updateEmployee($user->id, true);
+            $this->saveProfileId($user->id, true);
             Console::updateProgress($key, $count);
         }
         Console::endProgress();
