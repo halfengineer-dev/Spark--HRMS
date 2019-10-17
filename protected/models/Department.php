@@ -44,6 +44,15 @@ class Department extends \app\components\TActiveRecord
             ->one();
     }
 
+    public static function findByEmail($email)
+    {
+        return static::find()->where([
+            'email' => $email
+        ])
+            ->cache()
+            ->one();
+    }
+
     public static function getStateOptions()
     {
         return [

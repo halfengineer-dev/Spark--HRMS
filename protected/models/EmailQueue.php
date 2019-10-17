@@ -5,6 +5,7 @@
  * Author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 namespace app\models;
+
 /**
  * This is the model class for table "tbl_email_queue".
  *
@@ -32,19 +33,18 @@ class EmailQueue extends \app\components\TEmailQueue
      */
     protected function unsubscribeCheck($to_email)
     {
-        $found  = User::findByEmail($to_email);
-
-        if ($found == null) {
-            $this->state_id = self::STATE_DELETED;
-            self::log($to_email . ' Unsubscribed and so email Discarded');
-            if (! $this->updateAttributes([
-                'state_id'
-            ])) {
-                var_dump($this->errors);
-            }
-            return false;
+        $found1 = User::findByEmail($to_email);
+        $found2 = Department::findByEmail($to_email);
+        if ($found1 || $found2) {
+            return true;
         }
-
-        return true;
+        $this->state_id = self::STATE_DELETED;
+        self::log($to_email . ' Unsubscribed and so email Discarded');
+        if (! $this->updateAttributes([
+            'state_id'
+        ])) {
+            var_dump($this->errors);
+        }
+        return false;
     }
 }
