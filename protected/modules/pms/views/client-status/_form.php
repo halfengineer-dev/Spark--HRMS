@@ -31,7 +31,8 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     'clientOptions' => [
         'minDate' => date('Y-M-D'),
         'changeMonth' => true,
-        'changeYear' => true
+        'changeYear' => true,
+        'disabled' =>true
     ]
 ])?>
 	 		
