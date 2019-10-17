@@ -85,12 +85,18 @@ class Permission extends PermissionModel
             ->joinWith('assignTo as at')
             ->joinWith('createdBy as cb');
 
-        if (! User::isAdmin()) {
-            $query->andWhere([
-                't.assign_to_id' => \Yii::$app->user->id
-            ]);
-        }
-
+            if (! User::isAdmin()) {
+                $query->where([
+                    'or',
+                    [
+                        't.assign_to_id' => \Yii::$app->user->id
+                    ],
+                    [
+                        't.created_by_id' => \Yii::$app->user->id
+                    ]
+                ]);
+            }
+            
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [

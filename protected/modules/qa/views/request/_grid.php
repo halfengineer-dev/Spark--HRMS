@@ -91,7 +91,7 @@ use yii\widgets\Pjax;
             ],
             /* 'priority_id',*/
             /* 'check_date:datetime',*/
-            /* 'start_date:datetime',*/
+             'start_date:date',
             /* 'end_date:datetime',*/
              [
                 'attribute' => 'result',

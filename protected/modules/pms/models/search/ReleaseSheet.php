@@ -70,7 +70,8 @@ class ReleaseSheet extends ReleaseSheetModel
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
-                    'id' => SORT_DESC
+                    'id' => SORT_DESC,
+                    'date' => SORT_DESC
                 ]
             ]
         ]);

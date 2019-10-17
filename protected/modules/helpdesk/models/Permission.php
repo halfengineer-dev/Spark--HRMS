@@ -665,10 +665,19 @@ class Permission extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if (User::hasDepartment('IT')) {
+        
+        if (User::hasRankGreaterThan(10000)) {
             return true;
         }
-
+        
+        if ($this->helpdesk->manager_id == Yii::$app->user->id) {
+            return true;
+        }
+        
+        if ($this->assign_to_id == Yii::$app->user->id) {
+            return true;
+        }
+        
         return parent::isAllowed();
     }
 }
