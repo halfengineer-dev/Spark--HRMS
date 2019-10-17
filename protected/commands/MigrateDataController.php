@@ -1112,8 +1112,9 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-        Device::truncate();
+        
         Type::truncate();
+        Device::truncate();
         Information::truncate();
         Log::truncate();
         foreach ($data['list'] as $detail) {
