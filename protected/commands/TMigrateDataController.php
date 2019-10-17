@@ -794,7 +794,7 @@ class TMigrateDataController extends TConsoleController
             $model->created_on = $profile['create_time'];
             $model->created_by_id = $profile['user_id'];
             $model->resume_id = $profile['user_id'];
-            $model->private_email = $profile['private_email_id'];
+            $model->private_email = isset($profile['private_email_id']) ? $profile['private_email_id'] : '' ;
             $model->state_id = Profile::STATE_ACTIVE;
             $model->exit_date = isset($profile['exit_date']) ? $profile['exit_date'] : null;
             if (isset($model->exit_date) && $model->exit_date == "0000-00-00") {
@@ -2099,29 +2099,29 @@ class TMigrateDataController extends TConsoleController
                     'key' => $data['profile_image']
                 ]);
             }
-            
+
             $this->getFeedCommentFiles($user, 'User');
-        }
-        try {
-            if (! $user->save()) {
-                self::log(__FUNCTION__);
-                VarDumper::dump($user);
-                return false;
+
+            try {
+                if (! $user->save()) {
+                    self::log(__FUNCTION__);
+                    VarDumper::dump($user);
+                    return false;
+                }
+            } catch (Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+                // return false;
             }
-        } catch (Exception $e) {
-            echo $e->getMessage();
-            echo $e->getTraceAsString();
-            // return false;
-        }
-        self::log(__FUNCTION__ . ":Saved User: " . $user->email . PHP_EOL);
+            self::log(__FUNCTION__ . ":Saved User: " . $user->email . PHP_EOL);
 
-        if (! empty($data['company'])) {
-            $this->saveCompany($data['company']);
+            if (! empty($data['company'])) {
+                $this->saveCompany($data['company']);
+            }
+            if (! empty($data['department'])) {
+                $this->saveDepartment($data['department']);
+            }
         }
-        if (! empty($data['department'])) {
-            $this->saveDepartment($data['department']);
-        }
-
         if ($loadProfile && ! empty($data['profiles'])) {
             $this->saveEmployee($data);
         }
