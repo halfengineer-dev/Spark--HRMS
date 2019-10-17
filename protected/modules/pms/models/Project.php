@@ -1133,13 +1133,14 @@ class Project extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = '[' . $this . ']' . $this->title . ' moved to state:' . $this->getState();
+        $subject =  $this .  ' :moved to state:' . $this->getState();
         return $subject;
     }
 
     public function getContent($old_state)
     {
         $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        $msg .= $this->linkify();
         return $msg;
     }
 

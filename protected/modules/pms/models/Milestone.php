@@ -463,13 +463,14 @@ class Milestone extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = 'Milestone: [' . $this->id . ']' . $this->title . $this->getState();
+        $subject = $this .  ' :State Changed to ' . $this->getState();
         return $subject;
     }
 
     public function getContent($old_state)
     {
-        $msg = 'Milestone: [' . $this->id . ']' . $this->title . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        $msg = 'Milestone: [' . $this->id . ']' .  ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        $msg .= $this->linkify();
         return $msg;
     }
 

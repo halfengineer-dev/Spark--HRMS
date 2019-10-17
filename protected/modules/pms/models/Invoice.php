@@ -16,6 +16,7 @@ use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\models\EmailQueue;
 
 /**
  * This is the model class for table "tbl_pms_invoice".
@@ -144,6 +145,9 @@ class Invoice extends \app\components\TActiveRecord
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = Yii::$app->user->id;
+            }
+            if (empty($this->created_by_id)) {
+                $this->paid_on = null;
             }
         } else {}
         return parent::beforeValidate();
@@ -381,7 +385,28 @@ class Invoice extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_PAID:
+                    if (! User::hasRankGreaterThan(9000))
+                    {
+                        return false;
+                    }
+
+                    if (empty($this->transaction))
+                    {
+                        $this->addError('transaction','trascation is required');
+                        return false;
+                    }
+                    $this->paid_on = date('Y-m-d H:i:s');
+                    break;
+                case self::STATE_SUBMITTED:
+                case self::STATE_CANCELLED:
+                    $this->paid_on = null;
+                    break;
+            }
+        }
 
         return true;
     }
@@ -706,5 +731,42 @@ class Invoice extends \app\components\TActiveRecord
             $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name);
         }
         return $amount;
+    }
+
+    public function getSubject()
+    {
+        $subject = $this .  ' :State Changed to ' . $this->getState();
+        return $subject;
+    }
+
+    public function getContent($old_state)
+    {
+        $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        $msg .= $this->linkify();
+        return $msg;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+
+        if ($insert || $old_state != $this->state_id) {
+            $subject = $this->getSubject();
+            $content = $this->getContent($old_state);
+            switch ($this->state_id) {
+                case self::STATE_PAID:
+                    EmailQueue::add([
+                        'to' => 'shiv@toxsltech.com',
+                        'subject' => $subject,
+                        'html' => $content
+                    ], true);
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
+        return parent::afterSave($insert, $changedAttributes);
     }
 }

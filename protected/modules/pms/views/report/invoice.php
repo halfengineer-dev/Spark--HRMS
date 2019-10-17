@@ -161,6 +161,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                 }
             ],
             'amountCurrency',
+            'transaction',
             [
                 'attribute' => 'type_id',
                 'value' => function ($data) {
@@ -193,11 +194,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
            
             /* 'company_id',*/
              'created_on:datetime',
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
 
             [
                 'class' => 'app\components\TActionColumn',

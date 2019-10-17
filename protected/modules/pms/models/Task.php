@@ -771,7 +771,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = '[Task-' . $this->id . ']' . $this->title . ' State Changed to ' . $this->getState();
+        $subject = $this .  ' :State Changed to ' . $this->getState();
         return $subject;
     }
 

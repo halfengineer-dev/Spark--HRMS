@@ -78,7 +78,7 @@ if (! empty($menu))
                             }
                         ],
                         'invoiced_on:date',
-                        'paid_on:date',
+                        'paid_on:datetime',
                         /* 'description:html',*/
                         
                         /* 'milestone_id',*/

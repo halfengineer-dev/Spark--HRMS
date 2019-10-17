@@ -516,7 +516,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = '[Ticket-' . $this->id . ']' . $this->title . ' State Changed to ' . $this->getState();
+        $subject = $this .  ' :State Changed to ' . $this->getState();
         return $subject;
     }
 

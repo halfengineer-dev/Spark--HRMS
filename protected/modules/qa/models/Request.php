@@ -633,7 +633,7 @@ class Request extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = '[Test-' . $this->id . ']' . $this->title . ' State Changed to ' . $this->getState();
+        $subject =  $this .  ' :moved to state:' . $this->getState();
         return $subject;
     }
 
