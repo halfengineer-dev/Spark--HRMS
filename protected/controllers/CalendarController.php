@@ -489,3 +489,4 @@ class CalendarController extends TController
         }
     }
 }
+
