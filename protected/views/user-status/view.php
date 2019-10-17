@@ -56,14 +56,14 @@ echo \app\components\TDetailView::widget([
 	</div>
 
 <div class="panel">
-    <div class="panel-body">
+    <div class="bg-grey-clr">
 <div class="row">
     <div class="col-md-6">
         <div class="panel">
             <div class="panel-heading">
                 <h4 class="my-0">Work Done</h4>
             </div>
-            <div class="panel-body bg-grey-clr">
+            <div class="panel-body">
                 <p>
                       <?php
 					    echo $model->work_done;
@@ -77,7 +77,7 @@ echo \app\components\TDetailView::widget([
             <div class="panel-heading">
                 <h4 class="my-0">Extra Work</h4>
             </div>
-            <div class="panel-body bg-grey-clr">
+            <div class="panel-body">
                 <p>
                    <?php
 
