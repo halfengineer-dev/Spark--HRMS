@@ -5,13 +5,14 @@
 ?>
 <?= $this->render ( 'header.php' );?>
 <?php $date = date("Y-m-d", strtotime("-1 day"));?>
+
 <tr>
-	<td><h4>Hello <?php echo $model->full_name; ?> !</h4>
-		<p class="feedback">Following is your Attendance Report of Day - <b><?php echo $date; ?></b>. </p>
-		<p class="feedback">
+	<td>
+		 <h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hello <?php echo $model->full_name; ?> !</h3>
+		  <p style="text-align: left; margin-bottom: 8px;">Following is your Attendance Report of Day - <b><?php echo $date; ?></b>. </p>
+		 <p style="text-align: left; margin-bottom: 8px;">
 			Total Working Hours : <?php echo $model->getUserWorkTime ( $date );?>
-		</p>	
-		
+		</p>
 	</td>
 </tr>
 
@@ -21,11 +22,9 @@
 	<table  cellspacing="0" cellpadding="0" border="1" class="release_sheet">
 		<thead>
 			<tr>
-     			
      			<th>Event Type</th>
      			<th>Event Time</th>
-     		
-  			</tr>
+     		</tr>
 		</thead>
 		<tbody>
 			<?php 

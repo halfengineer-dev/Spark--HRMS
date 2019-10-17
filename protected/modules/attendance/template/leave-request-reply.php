@@ -10,26 +10,16 @@ use app\modules\attendance\models\LeaveRequest;
 <?php $Link = $model->getUrl();?>
 <tr>
 	<td>
-		<h4>Dear <?php echo $model->createdBy->linkify();?></h4>
-		<?php if ($model->state_id == LeaveRequest::STATE_APPROVED) { ?>
-			<p class="feedback">Your leave request on <?php echo $model->start_date; ?> is Approved. </p>
+		 <h3 style="margin: 0; font-weight: 700; font-size: 20px;">Dear <?php echo $model->createdBy->linkify();?></h3>
+	<?php if ($model->state_id == LeaveRequest::STATE_APPROVED) { ?>
+			<p style="text-align: left; margin-bottom: 8px;">Your leave request on <?php echo $model->start_date; ?> is Approved. </p>
 		<?php  }elseif($model->state_id == LeaveRequest::STATE_REJECTED)  { ?>
-			<p class="feedback">Your leave request on <?php echo $model->start_date; ?> is Rejected. </p>
+			<p style="text-align: left; margin-bottom: 8px;">Your leave request on <?php echo $model->start_date; ?> is Rejected. </p>
 		<?php }elseif ($model->state_id == LeaveRequest::STATE_CANCELLED) {?>
-			<p class="feedback">Your leave request on <?php echo $model->start_date; ?> is Cancelled. </p>
+			<p style="text-align: left; margin-bottom: 8px;">Your leave request on <?php echo $model->start_date; ?> is Cancelled. </p>
 		<?php } ?>
-	</td>
-</tr>
-
-<tr>
-	<td>
 		<?= Html::a($model->description,$Link) ?>
-						
 	</td>
-</tr>
-
-<tr>
-	<td>&nbsp;</td>
 </tr>
 <?= $this->render ( 'footer.php' );?>
   

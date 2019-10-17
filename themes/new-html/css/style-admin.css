@@ -1184,7 +1184,7 @@ a.btn-view-all {
     body content
 -----------------------*/
 .body-content {
-	background: #f3f3f3 none repeat scroll 0 0;
+	background: #ddd none repeat scroll 0 0;
 	margin-left: 200px;
 	position: relative;
 }
@@ -2240,7 +2240,7 @@ body, .theme-logo-bg {
 }
 
 .main_wrapper {
-	background: #f3f3f3;
+	background: #ddd;
 	padding-bottom: 40px;
 }
 
@@ -2681,8 +2681,9 @@ table.table.table-bordered ul li {
 }
 
 .panel.profile-panel1 .panel-body {
-	background: #c1c1c18c;
-	border-radius: 5px;
+	background: #c1c1c13d;
+    border-radius: 5px;
+    border-top: 3px solid #1fae66;
 }
 
 .panel.profile-panel1 table th, .panel.profile-panel1 table td {

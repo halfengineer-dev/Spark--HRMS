@@ -5,9 +5,11 @@
 ?>
 <?= $this->render ( 'header.php' );?>
 <?php $date = date("Y-m-d", strtotime("-1 day"));?>
+
 <tr>
-	<td><h4>Hello</h4>
-		<p class="feedback">Following is the Attendance Report of Day - <b><?php echo $date; ?></b>. </p>	
+	<td>
+		 <h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hello</h3>
+		 <p style="text-align: left; margin-bottom: 8px;">Following is the Attendance Report of Day - <b><?php echo $date; ?></b>. </p>	
 	</td>
 </tr>
 <tr>

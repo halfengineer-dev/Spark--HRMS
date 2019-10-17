@@ -6,11 +6,18 @@ use app\modules\attendance\models\LeaveRequest;
 ?>
 <?= $this->render ( 'header.php' );?>
 <?php $date = date("Y-m-d");?>
-<div>
-	<h4 class="text-center" style="text-align: center;">
-		<strong><u>Attendance Report</u></strong>
-	</h4>
-</div>
+  <tr>
+        <td align="left" style="padding:20px;">
+             <h3 style="margin: 0; font-weight: 700; font-size: 20px;">Attendance Report,</h3>
+            <p style="text-align: left; margin-bottom: 8px;"><?php echo "Below Inventory is in Low State. Place new Inventory Order to fix the issue." ?>
+            </p>
+           
+         </td>
+   </tr>
+   <tr>
+   	<td>
+   	
+
 <div id="page">
 
 	<table align="center" width="100%" border="1" cellspacing="0"
@@ -22,11 +29,11 @@ use app\modules\attendance\models\LeaveRequest;
 			<td colspan="6" width="100%" style="text-align: center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('h:i:s',strtotime($date))." )";?></b></td>
 		</tr>
 		<tr align="center">
-			<td class="subheading centertxt" width="15%">Promis ID</td>
-			<td class="subheading centertxt" width="30%">Name</td>
-			<td class="subheading centertxt" width="15%">State</td>
-			<td class="subheading centertxt" width="25%">Department</td>
-			<td class="subheading centertxt" width="15%">Comments</td>
+			<td width="15%">Promis ID</td>
+			<td width="30%">Name</td>
+			<td width="15%">State</td>
+			<td width="25%">Department</td>
+			<td width="15%">Comments</td>
 		</tr>
 			<?php
 
@@ -61,5 +68,8 @@ foreach ($users->each() as $user) {
 ?>
 		</table>
 </div>
+	
+   	</td>
+   </tr>
 <?= $this->render ( 'footer.php' );?>
   
