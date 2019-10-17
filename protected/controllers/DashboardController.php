@@ -103,11 +103,6 @@ class DashboardController extends TController
                 'url' => Url::toRoute('/attendance/leave-request')
             ],
             [
-                'label' => 'User Status',
-                'url' => Url::toRoute('/user-status/')
-            ],
-
-            [
                 'label' => 'Project Status',
                 'url' => Url::toRoute('/pms/project-status')
             ],

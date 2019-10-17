@@ -196,7 +196,7 @@ class RequestController extends TController
             'state_id',
             Request::STATE_CLOSED
         ])->andWhere([
-            'platform_id' => $this->platform_id,
+            'platform_id' => $model->platform_id,
         ]);
         
         if ($requestQuery->count()> 0) {
@@ -204,7 +204,7 @@ class RequestController extends TController
         }
 
         $tasksQuery = $project->getTasks()->andWhere([
-            'platform_id' => $this->platform_id,
+            'platform_id' => $model->platform_id,
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
 

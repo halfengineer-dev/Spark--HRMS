@@ -71,7 +71,13 @@ echo TGridView::widget([
             /* 'total_time:datetime',*/
             /* 'lead_id',*/
             /* 'old_project_id',*/
-            'manager_id',
+            [
+                'attribute' => 'manager_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getRelatedDataLink('manager_id');
+                }
+                ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

@@ -138,7 +138,7 @@ class Request extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_REJECTED => "default",
-            self::STATE_ASSIGNED => "success",
+            self::STATE_ASSIGNED => "info",
             self::STATE_INPROGRESS => "primary",
             self::STATE_INREVIEW => "default",
             self::STATE_CLOSED => "danger",

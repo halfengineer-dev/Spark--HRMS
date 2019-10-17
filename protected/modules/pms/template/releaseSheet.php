@@ -40,7 +40,7 @@
 					<td style="vertical-align: top"><?php echo $item->project->linkify(); ?></td>
 					<td style="vertical-align: top"><?php echo $item->project->manager->linkify();?></td>
 					<td style="vertical-align: top"><?php echo $type;?></td>
-					<td style="word-break: break-all;"><?php echo $item->getPlatform();?></td>
+					<td style="word-break: break-all;"><?php echo $item->platform;?></td>
 					<td style="vertical-align: top"><?php
         echo $item->getProjectTasks($item->project_id, $item->platform_id);
 
