@@ -104,10 +104,10 @@ abstract class TBaseController extends Controller
         $nav_left = [
             'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'dashboard', true),
             'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::hasRole('Employee'), [
-                self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status', 'check-square', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Daily Status'), '//user-status', 'check-square-o', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/?my=true', 'calendar-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/pending', 'check-square', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Daily Status'), '//user-status/pending', 'check-square-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'TODO'), '//pms/team/my-todo', 'pencil', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/pending', 'calendar-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest()))
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
@@ -158,10 +158,10 @@ abstract class TBaseController extends Controller
         if (TModule::isAllowed('pms')) {
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'key ', User::hasRole('Employee'), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Projects'), '//pms/project/my-projects', 'th-list', User::hasRole('Employee') && ! User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'My Projects'), '//pms/project/my', 'th-list', User::hasRole('Employee') ),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::hasRole('Employee')),
-                self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRole('GeneralManager')),
+                self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Release Sheets'), '//pms/release-sheet', 'th-list', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRankGreaterThan(9000)),

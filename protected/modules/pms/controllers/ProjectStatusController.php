@@ -333,7 +333,7 @@ class ProjectStatusController extends TController
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
             'in',
-            'state_id',
+            't.state_id',
             [
                 ProjectStatus::STATE_SUBMITTED,
                 ProjectStatus::STATE_REJECTED

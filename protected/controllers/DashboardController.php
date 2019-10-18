@@ -84,7 +84,7 @@ class DashboardController extends TController
             ],
             [
                 'label' => 'User Status',
-                'url' => Url::toRoute('/user-status/pending')
+                'url' => Url::toRoute('/user-status/rejected')
             ],
             [
                 'label' => 'Todays Release Sheet',

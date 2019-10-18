@@ -316,8 +316,19 @@ class UserStatusController extends TController
     {
         $searchModel = new UserStatusSearch();
         $params = Yii::$app->request->queryParams;
-        $params['UserStatus']['state_id'] = UserStatus::STATE_REJECTED;
         $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                UserStatus::STATE_SUBMITTED,
+                UserStatus::STATE_REJECTED
+            ]
+        ]);
+        
+        $dataProvider->query->andWhere([
+            't.created_by_id' => \Yii::$app->user->id
+        ]);
         return $this->render('rejected', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

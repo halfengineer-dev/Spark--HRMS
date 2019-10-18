@@ -58,6 +58,7 @@ class LeaveRequestController extends TController
                             'update',
                             'clone',
                             'ajax',
+                            'pending',
                             'monthwise-leave',
                             'monthwise-attendance'
                         ],
@@ -76,15 +77,42 @@ class LeaveRequestController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($my=false)
+    public function actionIndex($my = false)
     {
         $searchModel = new LeaveRequestSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        if($my){
+        if ($my) {
             $dataProvider->query->andWhere([
                 'l.created_by_id' => Yii::$app->user->id
             ]);
         }
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all LeaveRequest models.
+     *
+     * @return mixed
+     */
+    public function actionPending()
+    {
+        $searchModel = new LeaveRequestSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'in',
+            'l.state_id' , [
+                LeaveRequest::STATE_PENDING,
+                LeaveRequest::STATE_REJECTED
+            ]
+        ]);
+        $dataProvider->query->andWhere([
+            'l.created_by_id' => Yii::$app->user->id
+        ]);
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -182,8 +210,7 @@ class LeaveRequestController extends TController
             '>=',
             'a.day',
             $date
-        ])
-            ->andWhere([
+        ])->andWhere([
             'in',
             'a.state_id',
             $state
@@ -458,14 +485,16 @@ class LeaveRequestController extends TController
                 break;
             case 'update':
                 {
-                    /* $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -476,8 +505,8 @@ class LeaveRequestController extends TController
                     ];
                 }
                 break;
-            case 'monthwise-attendance':     
-                if ( isset($model->user_id)) {
+            case 'monthwise-attendance':
+                if (isset($model->user_id)) {
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),

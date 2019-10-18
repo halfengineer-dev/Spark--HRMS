@@ -106,10 +106,10 @@ class ProjectController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
+                           // 'index',
                             'view',
                             'calendar',
-                            'my-projects',
+                            'my',
                             'favorite'
                         ],
                         'allow' => true,
@@ -230,11 +230,15 @@ class ProjectController extends TController
         ]);
     }
 
-    public function actionMyProjects()
+    public function actionMy()
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        $dataProvider->query->andWhere([
+            'in',
+            't.id',
+            Team::myProjects()
+        ]);
         return $this->render('my-project', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

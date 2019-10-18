@@ -86,23 +86,6 @@ class ProjectStatus extends ProjectStatusModel
             ->joinWith('project as p')
             ->joinWith('createdBy as c');
 
-        if (\Yii::$app->user->identity->hasRank(100000)) {}
-        elseif (\Yii::$app->user->identity->hasRank(10000) && \Yii::$app->user->identity->type_id != '5') {
-            $query->andWhere([
-                'not in',
-                'c.type_id',
-                ['5','6']
-            ]);
-        } elseif (\Yii::$app->user->identity->hasRank(1000)) {
-            $query->andWhere([
-                'c.type_id' => \Yii::$app->user->identity->type_id
-            ]);
-        } else {
-            $query->andWhere([
-                't.created_by_id' => \Yii::$app->user->id
-            ]);
-        }
-
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [

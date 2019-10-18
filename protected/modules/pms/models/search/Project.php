@@ -83,30 +83,24 @@ class Project extends ProjectModel
      */
     public function search($params)
     {
-        
-      
         $query = ProjectModel::find()->alias('t')
-            //->joinWith('createdBy as u')
-            ->joinWith('type as ty')
+            ->
+        // ->joinWith('createdBy as u')
+        joinWith('type as ty')
             ->joinWith('company as c');
-            //->joinWith('manager as m');
-            
-        if (! User::isAdmin() && ! User::hasRole('Manager')) {
-            $query->andWhere([
-                'in',
-                't.id',
-                Team::myProjects()
-            ]);
-        }
+        // ->joinWith('manager as m');
 
         if (! User::hasRankGreaterThan(10000)) {
             $query->andWhere([
                 'is_archived' => self::IS_NOT_ARCHIVED
             ]);
             $query->andWhere([
-                '!=',
+                'not in',
                 't.state_id',
-                self::STATE_FAILED
+                [
+                    self::STATE_FAILED,
+                    self::STATE_CLOSED
+                ]
             ]);
         }
 
