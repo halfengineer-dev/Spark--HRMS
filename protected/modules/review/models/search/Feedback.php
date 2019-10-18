@@ -36,8 +36,7 @@ class Feedback extends FeedbackModel
                     'manegerial_ability',
                     'type_id',
                     'state_id',
-                    'department_id',
-                    'rating',
+                    'rating'
                 ],
                 'integer'
             ],
@@ -45,6 +44,7 @@ class Feedback extends FeedbackModel
                 [
                     'manager_id',
                     'created_by_id',
+                    'department_id'
                 ],
                    'string'
             ],
@@ -96,7 +96,8 @@ class Feedback extends FeedbackModel
         $query = FeedbackModel::find()->alias('f')
         ->joinWith('managers as m')
         ->joinWith('createdBy as cb')
-        ->joinWith('goal as g');
+        ->joinWith('goal as g')
+        ->joinWith('department as d');
         
 
         $dataProvider = new ActiveDataProvider([
@@ -124,8 +125,7 @@ class Feedback extends FeedbackModel
             'f.manegerial_ability' => $this->manegerial_ability,
             'f.type_id' => $this->type_id,
             'f.state_id' => $this->state_id,
-            'f.department_id' => $this->department_id,
-            'f.rating' => $this->rating,
+            'f.rating' => $this->rating
         ]);
 
         $query->andFilterWhere([
@@ -172,6 +172,11 @@ class Feedback extends FeedbackModel
             'like',
             'cb.full_name',
             $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'd.title',
+            $this->department_id
         ]);
             if (is_numeric($this->goal_id)) {
             $query->andFilterWhere([

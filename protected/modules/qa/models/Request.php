@@ -20,6 +20,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\Html;
 
 /**
  * This is the model class for table "tbl_qa_request".
@@ -103,13 +104,13 @@ class Request extends \app\components\TActiveRecord
 
     const STATE_INPROGRESS = 2;
 
-    const STATE_INREVIEW = 3;
+    const STATE_COMPLETED = 3;
 
     const STATE_CLOSED = 4;
 
     const STATE_HOLD = 5;
 
-    const STATE_COMPLETED = 6;
+    const STATE_INREVIEW = 6;
 
     const RESULT_PASS = 0;
 
@@ -1038,10 +1039,11 @@ class Request extends \app\components\TActiveRecord
             'state_id' => Timer::STATE_START
         ])->one();
         if ($timer != null) {
-            return "<span class='label label-success'>Running</span>";
-        } else {
-            return null;
+            return Html::tag('span', 'Running', [
+                'class' => 'label label-success'
+            ]);
         }
+        return false;
     }
 
     public static function getMy($user_id = null)

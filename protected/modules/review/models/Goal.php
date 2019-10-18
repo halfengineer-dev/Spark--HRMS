@@ -16,7 +16,7 @@ use app\models\User;
 use app\models\UserRole;
 use app\models\UserStatus;
 use app\modules\attendance\models\Record;
-use app\modules\helpdesk\models\search\Ticket;
+use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
@@ -936,10 +936,10 @@ class Goal extends \app\components\TActiveRecord
 
         if ($model_type == 'Ticket') {
             $query = Ticket::find()->where([
-                'user_id' => $this->user_id
+                'assign_to_id' => $this->user_id
             ])->andWhere([
                 'state_id' => [
-                    Ticket::STATE_CLOSED
+                    Ticket::STATE_UNDERREVIEW
                 ]
             ]);
         }

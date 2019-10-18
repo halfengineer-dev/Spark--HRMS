@@ -15,6 +15,8 @@ use app\models\Feed;
 use app\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\modules\qa\models\Timer as QaTimer;
+use app\modules\pms\models\Timer as PmsTimer;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -380,19 +382,19 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function todayProjectWorkTime()
     {
-        $query = Timer::find()->alias('m')
+        $query = PmsTimer::find()->alias('m')
             ->joinWith('task as t')
             ->where([
             'm.created_by_id' => Yii::$app->user->id,
             't.project_id' => $this->project_id
         ]);
-
+            
         $query->andWhere([
             'like',
             'DATE(`m`.`created_on`)',
             date('Y-m-d')
         ]);
-
+   
         $tasks = [];
         $work_time = $query->sum('m.work_time');
 
@@ -418,6 +420,47 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $work_time;
     }
 
+    
+    public function todayRequestWorkTime()
+    {
+        $query = QaTimer::find()->alias('m')
+        ->joinWith('request as r')
+        ->where([
+            'm.created_by_id' => Yii::$app->user->id,
+            'r.project_id' => $this->project_id
+        ]);
+        
+        $query->andWhere([
+            'like',
+            'DATE(`m`.`created_on`)',
+            date('Y-m-d')
+        ]);
+      
+        $requests = [];
+        $work_time = $query->sum('m.work_time');
+      
+        foreach ($query->each() as $timer) {
+            
+            if ($timer->state_id != Timer::STATE_STOP) {
+                $timer->stopTimer();
+            }
+            $requests[$timer->request->id] = $timer->request;
+        }
+     
+        foreach ($requests as $request) {
+            $this->work_done .= $request->linkify() .'[' . $request->getState() . ']' . "<br/>";
+            if (! empty($request->commits)) {
+                foreach ($request->commits as $commit) {
+                    $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->linkify() . "<br/><br/>";
+                }
+            } else {
+                $this->work_done .= "<br/>" . "No commit found." . "<br/>";
+            }
+        }
+        
+        return $work_time;
+    }
+    
     public function asJson($with_relations = false)
     {
         $json = [];

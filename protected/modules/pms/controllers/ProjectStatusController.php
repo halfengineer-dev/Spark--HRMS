@@ -171,6 +171,12 @@ class ProjectStatusController extends TController
             $model->work_time = gmdate("H:i:s", $work_time);
         }
 
+        $model->work_time = "00:00";
+        $work_time = $model->todayRequestWorkTime();
+        if ($work_time != null && $work_time != "00:00:00") {
+            $model->work_time = gmdate("H:i:s", $work_time);
+        }
+        
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
