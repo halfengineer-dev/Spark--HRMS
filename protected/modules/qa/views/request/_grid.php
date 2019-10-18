@@ -101,6 +101,13 @@ use yii\widgets\Pjax;
                     return $data->getResultBadge();
                 }
             ],
+            [
+                'header' => '<a>Timer Status</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getTimerStatus();
+                }
+                ],
             /* 'update_time:datetime',*/
              [
                 'attribute' => 'assign_to_id',

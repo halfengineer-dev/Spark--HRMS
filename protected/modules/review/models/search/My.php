@@ -40,11 +40,16 @@ class My extends MyModel
                     'punctuality',
                     'manegerial_ability',
                     'state_id',
-                    'type_id',
-                    'goal_id',
-                    'created_by_id'
+                    'type_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'created_by_id',
+                    'goal_id'
+            ],
+                'string'
             ],
             [
                 [
@@ -86,7 +91,9 @@ class My extends MyModel
      */
     public function search($params)
     {
-        $query = MyModel::find();
+        $query = MyModel::find()->alias('m')
+        ->joinWith('createdBy as cb')
+        ->joinWith('goal as g');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -110,54 +117,62 @@ class My extends MyModel
             'punctuality' => $this->punctuality,
             'manegerial_ability' => $this->manegerial_ability,
             'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'goal_id' => $this->goal_id,
-            'created_by_id' => $this->created_by_id
+            'type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'm.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'others',
+            'm.others',
             $this->others
         ])
             ->andFilterWhere([
             'like',
-            'training_required',
+            'm.training_required',
             $this->training_required
         ])
             ->andFilterWhere([
             'like',
-            'data',
+            'm.data',
             $this->data
         ])
             ->andFilterWhere([
             'like',
-            'new_skill',
+            'm.new_skill',
             $this->new_skill
         ])
             ->andFilterWhere([
             'like',
-            'proactive_action',
+            'm.proactive_action',
             $this->proactive_action
         ])
             ->andFilterWhere([
             'like',
-            'manager_review',
+            'm.manager_review',
             $this->manager_review
         ])
             ->andFilterWhere([
             'like',
-            'suggestion',
+            'm.suggestion',
             $this->suggestion
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'g.title',
+            $this->goal_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'm.created_on',
             $this->created_on
         ]);
 
