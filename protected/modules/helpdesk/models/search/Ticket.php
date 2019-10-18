@@ -27,8 +27,7 @@ class Ticket extends TicketModel
                     'id',
                     'state_id',
                     'estimated_time',
-                    'created_on',
-                    'created_by_id'
+                    'created_on'
                 ],
                 'integer'
             ],
@@ -37,7 +36,8 @@ class Ticket extends TicketModel
                     'helpdesk_id',
                     'type_id',
                     'assign_to_id',
-                    'priority_id',
+                    'created_by_id',
+                    'priority_id'
                 ],
                 'string'
             ],
@@ -84,6 +84,7 @@ class Ticket extends TicketModel
             ->joinWith('helpdesk as h')
             ->joinWith('type as t')
             ->joinWith('assignTo as at')
+            ->joinWith('createdBy as m')
             ->where([
             '!=',
             'r.state_id',
@@ -104,7 +105,7 @@ class Ticket extends TicketModel
                 [
                     'r.created_by_id' => \Yii::$app->user->id
                 ]
-                ]);
+            ]);
         }
 
         $dataProvider = new ActiveDataProvider([
@@ -124,9 +125,7 @@ class Ticket extends TicketModel
         $query->andFilterWhere([
             'r.state_id' => $this->state_id,
             'r.priority_id' => $this->priority_id,
-            'r.estimated_time' => $this->estimated_time,
-            'r.created_on' => $this->created_on,
-            'r.created_by_id' => $this->created_by_id
+            'r.estimated_time' => $this->estimated_time
         ]);
 
         $query->andFilterWhere([
@@ -182,7 +181,12 @@ class Ticket extends TicketModel
             ->andFilterWhere([
             'like',
             'r.actual_time',
-                $this->actual_time
+            $this->actual_time
+        ])
+            ->andFilterWhere([
+            'like',
+            'm.full_name',
+            $this->created_by_id
         ]);
 
         return $dataProvider;

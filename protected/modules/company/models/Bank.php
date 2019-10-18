@@ -148,6 +148,7 @@ class Bank extends \app\components\TActiveRecord
             [
                 [
                     'type_id',
+                    'debit_account_no',
                     'state_id',
                     'company_id',
                     'created_by_id'

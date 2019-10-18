@@ -152,6 +152,7 @@ class Client extends \app\components\TActiveRecord
                 [
                     'state_id',
                     'company_id',
+                    'phone',
                     'created_by_id'
                 ],
                 'integer'
