@@ -9,7 +9,6 @@ use app\modules\review\models\Goal as GoalModel;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\models\User;
 
 /**
  * Goal represents the model behind the search form about `app\modules\review\models\Goal`.
@@ -29,7 +28,10 @@ class Goal extends GoalModel
                     'id',
                     'final_rating',
                     'state_id',
-                    'type_id',
+                    'start_date',
+                    'end_date',
+                    'created_on',
+                    'type_id'
                 ],
                 'integer'
             ],
@@ -39,7 +41,7 @@ class Goal extends GoalModel
                     'user_id',
                     'created_by_id'
                 ],
-                'string',
+                'string'
             ],
             [
                 [
@@ -82,17 +84,17 @@ class Goal extends GoalModel
     public function search($params)
     {
         $query = GoalModel::find()->alias('g')
-        ->joinWith('user as u')
-        ->joinWith('manager as m')
-        ->joinWith('createdBy as cb');
-     /*    
-        if(!User::isAdmin() && User::hasRole("Manager")){
-            $query->andWhere([
-                'g.manager_id' => \Yii::$app->user->id
-            ]); 
-        } */
-        if (\Yii::$app->user->identity->hasRank(10000)) {}
-         elseif (\Yii::$app->user->identity->hasRank(1000)) {
+            ->joinWith('user as u')
+            ->joinWith('manager as m')
+            ->joinWith('createdBy as cb');
+        /*
+         * if(!User::isAdmin() && User::hasRole("Manager")){
+         * $query->andWhere([
+         * 'g.manager_id' => \Yii::$app->user->id
+         * ]);
+         * }
+         */
+        if (\Yii::$app->user->identity->hasRank(10000)) {} elseif (\Yii::$app->user->identity->hasRank(1000)) {
             $query->andWhere([
                 'g.manager_id' => \Yii::$app->user->id
             ]);
@@ -101,8 +103,8 @@ class Goal extends GoalModel
                 'g.created_by_id' => \Yii::$app->user->id
             ]);
         }
-        //echo $query->createCommand()->getRawSql();die();
-        
+        // echo $query->createCommand()->getRawSql();die();
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -111,7 +113,7 @@ class Goal extends GoalModel
                 ]
             ]
         ]);
-        
+
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
@@ -119,7 +121,7 @@ class Goal extends GoalModel
         $query->andFilterWhere([
             'g.final_rating' => $this->final_rating,
             'g.state_id' => $this->state_id,
-            'g.type_id' => $this->type_id,
+            'g.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([

@@ -29,6 +29,7 @@ class Request extends RequestModel
                     'state_id',
                     'type_id',
                     'priority_id',
+                    'created_on',
                     'progress_id'
                 ],
                 'integer'

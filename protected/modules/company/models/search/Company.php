@@ -21,7 +21,7 @@ class Company extends CompanyModel
     public function rules()
     {
         return [
-            [['id', 'state_id', 'type_id', 'created_by_id'], 'integer'],
+            [['id', 'state_id', 'type_id', 'created_by_id', 'created_on'], 'integer'],
             [['title', 'legal_name', 'logo_file', 'address', 'country', 'created_on'], 'safe'],
         ];
     }
