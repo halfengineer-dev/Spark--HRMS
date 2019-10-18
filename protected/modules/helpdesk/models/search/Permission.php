@@ -27,7 +27,6 @@ class Permission extends PermissionModel
                 [
                     'id',
                     'state_id',
-                    'created_on',
                     'priority_id'
                 ],
                 'integer'

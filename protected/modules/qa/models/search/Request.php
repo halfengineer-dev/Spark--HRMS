@@ -29,7 +29,6 @@ class Request extends RequestModel
                     'state_id',
                     'type_id',
                     'priority_id',
-                    'created_on',
                     'progress_id'
                 ],
                 'integer'
@@ -98,7 +97,7 @@ class Request extends RequestModel
             ->joinWith('createdBy as cb')
             ->joinWith('assignTo as at');
 
-            if (! User::hasRole('Manager') && empty($this->project_id)) {
+        if (! User::hasRole('Manager') && empty($this->project_id)) {
             $query->orWhere([
                 'or',
                 [
@@ -108,7 +107,7 @@ class Request extends RequestModel
                     'r.created_by_id' => \Yii::$app->user->id
                 ]
             ]);
-        } 
+        }
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
