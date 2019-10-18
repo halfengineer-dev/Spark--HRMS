@@ -1903,4 +1903,39 @@ class MigrateDataController extends TMigrateDataController
         }
         Console::endProgress();
     }
+    
+    public function actionUpdateExpenses()
+    {
+        self::log(__FUNCTION__);
+        $url = SERVER_URL . "/api/project/expenses";
+        
+        $data_json = @file_get_contents($url);
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['list'])) {
+            return;
+        }
+        $count = count($data['list']);
+        Console::startProgress(0, $count, "Expenses");
+        foreach ($data['list'] as $key => $detail) {
+            $expense = Expense::findOne([
+                'id' => $detail['id']
+            ]);
+            if($expense != null){
+                $expense->check_no = isset($detail['check_no'])?$detail['check_no']:null;
+                $expense->due_date = $detail['due_date'];
+                $expense->company_id = isset($detail['company_id'])?$detail['company_id']:"1";
+                if($expense->due_date == '0000-00-00'){
+                    $expense->due_date = date('Y-m-d');
+                }
+                $expense->updateAttributes([
+                    'check_no',
+                    'company_id',
+                    'due_date'
+                ]);
+            }
+            $this->getFeedCommentFiles($expense, 'Expense');
+            Console::updateProgress($key, $count);
+        }
+        Console::endProgress();
+    }
 }
