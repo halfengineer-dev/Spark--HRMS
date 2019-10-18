@@ -23,6 +23,7 @@ use app\modules\finance\models\search\BankSummary as BankSummarySearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\company\models\Bank;
 
 /**
  * BankSummaryController implements the CRUD actions for BankSummary model.
@@ -107,23 +108,21 @@ class BankSummaryController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id = null)
     {
         $model = new BankSummary();
         $model->loadDefaultValues();
         $model->state_id = BankSummary::STATE_ACTIVE;
-
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+        $model->day = date('Y-m-d H:i:s');
+        $model->currency_id =  Currency::getByName('INR')->id;
+        
+        if (is_numeric($id)) {
+            $post = Bank::findOne($id);
+            if ($post == null) {
+                throw new NotFoundHttpException('The requested post does not exist.');
+            }
+            $model->bank_account_id = $id;
+        }
 
         $model->checkRelatedData([
             'bank_account_id' => CompanyBank::class,

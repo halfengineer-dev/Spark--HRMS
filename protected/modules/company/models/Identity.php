@@ -40,7 +40,7 @@ class Identity extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->registration_no;
+        return (string) $this->registration_no. '['. $this->company .']';
     }
 
     public static function getTypeOptions()
