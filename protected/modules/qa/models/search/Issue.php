@@ -26,7 +26,6 @@ class Issue extends IssueModel
                 [
                     'id',
                     'type_id',
-                    'created_on',
                     'state_id'
                 ],
                 'integer'

@@ -26,8 +26,7 @@ class Ticket extends TicketModel
                 [
                     'id',
                     'state_id',
-                    'estimated_time',
-                    'created_on'
+                    'estimated_time'
                 ],
                 'integer'
             ],
