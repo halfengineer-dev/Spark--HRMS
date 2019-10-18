@@ -33,6 +33,7 @@
 		"yiisoft/yii2-bootstrap4" : "^2.0",
 		"yiisoft/yii2-authclient" : "*",
 		"mpdf/mpdf" : "*",
+		"mpdf/qrcode" : "*",
 		"phpoffice/phpspreadsheet" : "*",
 		"2amigos/yii2-date-picker-widget" : "*",
 		"2amigos/yii2-date-time-picker-widget" : "*",
