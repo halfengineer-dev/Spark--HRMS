@@ -67,7 +67,8 @@ class ProjectStatusController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax'
+                            'ajax',
+                            'pending'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -319,6 +320,26 @@ class ProjectStatusController extends TController
         ]);
     }
 
+    public function actionPending()
+    {
+        $searchModel = new ProjectStatusSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            'state_id',
+            [
+                ProjectStatus::STATE_SUBMITTED,
+                ProjectStatus::STATE_REJECTED
+            ]
+        ]);
+        $this->updateMenuItems();
+        return $this->render('rejected', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
     public function actionRejected()
     {
         $searchModel = new ProjectStatusSearch();
@@ -342,11 +363,13 @@ class ProjectStatusController extends TController
     public function actionClear($truncate = true)
     {
         $query = ProjectStatus::find();
-        foreach ($query->each() as $model) {
-            $model->delete();
-        }
+
         if ($truncate) {
             ProjectStatus::truncate();
+        } else {
+            foreach ($query->each() as $model) {
+                $model->delete();
+            }
         }
         \Yii::$app->session->setFlash('success', 'ProjectStatus Cleared !!!');
         return $this->redirect([
@@ -420,15 +443,17 @@ class ProjectStatusController extends TController
                 break;
             case 'update':
                 {
-               /*      $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add',
-                            'id' => $model->id
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'add'),
+                     * 'url' => [
+                     * 'add',
+                     * 'id' => $model->id
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['view'] = [
                         'label' => '<span class="fa fa-eye"></span>',
                         'title' => Yii::t('app', 'view'),

@@ -6,34 +6,12 @@
 use yii\helpers\Url;
 
 /* @var $this yii\web\View */
-/* @var $model app\models\EmailList */
+/* @var $model app\models\EmailQueue */
 
 /* $this->title = $model->label() .' : ' . $model->name; */
 
 ?>
-<style>
-.content-view-section {
-	margin-top: 60px;
-	margin-bottom: 44px;
-}
 
-.content-view-section {
-	border: 1px solid #ececec;
-}
-
-.content-view-section h1 {
-	margin-top: 0;
-	font-size: 25px;
-	margin-bottom: 12px;
-}
-
-.bottom-content i {
-	background: #6dbd63;
-	color: #fff;
-	padding: 4px 6px;
-	border-radius: 50px;
-}
-</style>
 <div class="wrapper">
 	<div class="container">
 		<div class="clearfix">

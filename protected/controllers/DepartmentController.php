@@ -232,7 +232,6 @@ class DepartmentController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
         $status = Department::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

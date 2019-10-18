@@ -15,14 +15,6 @@ use app\base\TDefaultData;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\User;
-use app\models\search\UserStatus as UserStatusSearch;
-use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
-use app\modules\pms\models\ReleaseSheet;
-use app\modules\pms\models\search\Project as ProjectSearch;
-use app\modules\pms\models\search\ProjectStatus;
-use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 
 class DashboardController extends TController
@@ -51,7 +43,6 @@ class DashboardController extends TController
                             'index',
                             'welcome',
                             'default-data',
-                            'developer'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -77,8 +68,38 @@ class DashboardController extends TController
             return $this->redirect(\Yii::$app->user->identity->getUrl('changepassword'));
         }
         $this->updateMenuItems();
-
-        return $this->actionDeveloper();
+        $items = [
+            
+            [
+                'label' => 'TODO',
+                'url' => Url::toRoute('/pms/team/my-todo')
+            ],
+            [
+                'label' => 'Leave Applications',
+                'url' => Url::toRoute('/attendance/leave-request/pending')
+            ],
+            [
+                'label' => 'Project Status',
+                'url' => Url::toRoute('/pms/project-status/pending')
+            ],
+            [
+                'label' => 'User Status',
+                'url' => Url::toRoute('/user-status/pending')
+            ],
+            [
+                'label' => 'Todays Release Sheet',
+                'url' => Url::toRoute('/pms/release-sheet/today')
+            ]
+        ];
+        
+        $items[] = [
+            'label' => 'Recent Activities',
+            'url' => Url::toRoute('/feed/more')
+        ];
+        
+        return $this->render('index', [
+            'items' => $items
+        ]);
     }
 
     public function actionDefaultData()
@@ -90,40 +111,5 @@ class DashboardController extends TController
         return $this->redirect(\Yii::$app->request->referrer);
     }
 
-    public function actionDeveloper()
-    {
-        $items = [
-            
-            [
-                'label' => 'TODO',
-                'url' => Url::toRoute('/pms/team/todo')
-            ],
-            [
-                'label' => 'Leave Applications',
-                'url' => Url::toRoute('/attendance/leave-request')
-            ],
-            [
-                'label' => 'Project Status',
-                'url' => Url::toRoute('/pms/project-status')
-            ],
-            [
-                'label' => 'User Status',
-                'url' => Url::toRoute('/user-status')
-            ],
-            [
-                'label' => 'Todays Release Sheet',
-                'url' => Url::toRoute('/pms/release-sheet')
-            ]
-        ];
-
-        $items[] = [
-            'label' => 'Recent Activities',
-            'url' => Url::toRoute('/feed/more')
-        ];
-
-        return $this->render('index', [
-            'items' => $items
-        ]);
-    }
 }
 

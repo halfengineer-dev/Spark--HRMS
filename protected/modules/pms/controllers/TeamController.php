@@ -16,7 +16,6 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
-use app\models\UserStatus;
 use app\models\search\User as UserSearchModel;
 use app\models\search\UserStatus as UserStatusModel;
 use app\modules\pms\models\Project;
@@ -69,6 +68,16 @@ class TeamController extends TController
                     ],
                     [
                         'actions' => [
+
+                            'todo-all'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=10000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'view',
                             'ajax',
@@ -84,7 +93,7 @@ class TeamController extends TController
                     ],
                     [
                         'actions' => [
-                            'todo'
+                            'my-todo'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -151,6 +160,48 @@ class TeamController extends TController
         ]);
     }
 
+    public function actionTodoAll()
+    {
+        $searchModel = new UserSearchModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'state_id' => User::STATE_ACTIVE
+        ]);
+
+        // Non techincal Team Work
+        if (! in_array(\Yii::$app->user->identity->type_id, [
+            5,
+            6,
+            8,
+            12,
+            15,
+            16
+        ])) {
+
+            $dataProvider->query->andWhere([
+                'in',
+                'type_id',
+                [
+                    5,
+                    6,
+                    8,
+                    12,
+                    15,
+                    16
+                ]
+            ]);
+        } else {
+            $dataProvider->query->andWhere([
+                'type_id' => \Yii::$app->user->identity->type_id
+            ]);
+        }
+
+        return $this->render('todo', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
     public function actionTodo()
     {
         $searchModel = new UserSearchModel();
@@ -159,25 +210,25 @@ class TeamController extends TController
             'state_id' => User::STATE_ACTIVE
         ]);
 
-        if (\Yii::$app->user->identity->hasRank(10000) && \Yii::$app->user->identity->type_id != '5') {
-            $dataProvider->query->andWhere([
-                'not in',
-                'type_id',
-                [
-                    '5',
-                    '6'
-                ]
-            ]);
-        } elseif (\Yii::$app->user->identity->hasRank(1000)) {
-            $dataProvider->query->andWhere([
-                'type_id' => \Yii::$app->user->identity->type_id
-            ]);
-        } else {
-            $dataProvider->query->andWhere([
-                'id' => \Yii::$app->user->id
-            ]);
-        }
-        
+        $dataProvider->query->andWhere([
+            'type_id' => \Yii::$app->user->identity->type_id
+        ]);
+
+        return $this->render('todo', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionMyTodo()
+    {
+        $searchModel = new UserSearchModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            'id' => \Yii::$app->user->id
+        ]);
+
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
