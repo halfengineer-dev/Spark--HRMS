@@ -61,6 +61,7 @@ echo TGridView::widget([
 
             [
                 'class' => 'app\components\TActionColumn',
+                'template' => User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
                 'header' => '<a>Actions</a>'
             ]
         ]

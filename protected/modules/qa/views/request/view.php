@@ -36,8 +36,30 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-
+<div class="col-sm-6">
 			<div class="row">
+		<div class="col-sm-8">
+				<div class="panel-heading panel-bg"><h5><strong>DESCRIPTION : </strong></h5></div>
+					 <div class="panel-body">
+						<?php  echo HtmlPurifier::process($model->description);?>
+						</div>
+
+		</div>
+		
+				<div class="col-sm-4">
+			<?php
+if (Yii::$app->user->id == $model->assign_to_id) {
+    echo TimerWidget::widget([
+        'model' => $model,
+        'model_id' => $model->id
+    ]);
+}
+?>
+				</div>
+			</div>
+			</div>
+			
+			<div class="col-md-6">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -116,34 +138,17 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]);
                 ?>
     			
-		</div>
-			<div class="row">
-				<div class="panel-heading panel-bg">
-					<h5>
-						<strong>DESCRIPTION : </strong>
-					</h5>
-				</div>
-				<div class="panel-body">
-				<?php  echo HtmlPurifier::process($model->description);?>
-			</div>
 
-			</div>
 			<ul class="pull-right btn-group list-inline">
 				<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_FAIL]),['class'=>'btn btn-warning'])?>
 					</li>
 				<li><?php echo Html::a('Pass',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_PASS]),['class'=>'btn btn-warning'])?>
 					</li>
 			</ul>
+			
+</div>
+</div>
 
- <?php
-
-echo TimerWidget::widget([
-    'model' => $model,
-    'model_id' => $model->id,
-    'visible' => (Yii::$app->user->id == $model->assign_to_id)
-]);
-
-?>
 <?php
 
 echo UserAction::widget([
@@ -178,4 +183,3 @@ $this->context->endPanel();
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
 	</div>
-</div>

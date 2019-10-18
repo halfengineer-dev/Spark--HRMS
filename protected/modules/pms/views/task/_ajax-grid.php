@@ -95,6 +95,7 @@ if (! empty($menu))
             ],
             [
                 'header' => '<a>Timer Status</a>',
+                'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getTimerStatus();
                 }

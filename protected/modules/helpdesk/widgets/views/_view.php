@@ -3,8 +3,7 @@ use app\modules\helpdesk\models\Timer;
 use yii\helpers\Url;
 ?>
 <?php $timer_state = $model->activeTimer; ?>
-<div class="col-md-2">
-	<!--<div class="row">-->
+
 	<div class="input-group">
 		<input type="text" placeholder="00:00:00" class="timer"
 			id="event-title" data-toggle="tooltip" title="<?php echo $model;?>"
@@ -27,7 +26,7 @@ use yii\helpers\Url;
 	<small style="color: grey; margin-left: 15px;">Keep the page open.</small>
 	<br>
 	<br>
-</div>
+
 
 <script>
 $( document ).ready(function() {

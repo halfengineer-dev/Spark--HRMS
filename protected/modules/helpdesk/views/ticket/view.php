@@ -32,13 +32,40 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="col-sm-6">
-			<?php if ( isset($model->conclusion)){?>
-				<p>
-					<strong>CONCLUSION : </strong> <?php echo nl2br($model->conclusion);?>  </p>
+				<div class="row">
+			<div class="col-sm-8">
+				<?php
+            if ($model->conclusion != null) {
+                ?>		<div class="panel-heading panel-bg">
+    			<h5><strong>CONCLUSION : </strong></h5>
+   			 </div>
+   			 <div class="panel-body">
+   			 	 <p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+   			 </div>
+					
 				<hr />
-				<?php }?>
+						<?php }?>
+				
+				<div class="panel-heading panel-bg"><h5><strong>DESCRIPTION : </strong></h5></div>
+					 <div class="panel-body">
 						<?php  echo HtmlPurifier::process($model->description);?>
-		</div>
+						</div>
+		
+			</div>
+			
+			<div class="col-sm-4">
+			<?php
+if (Yii::$app->user->id == $model->assign_to_id) {
+    echo TimerWidget::widget([
+        'model' => $model,
+        'model_id' => $model->id
+    ]);
+}
+?>
+			</div>
+			
+			</div>
+			</div>
 
 			<div class="col-sm-6">
 		
@@ -91,14 +118,7 @@ $this->params['breadcrumbs'][] = (string) $model;
     ])?>
 </div>
 
-<?php
-if (Yii::$app->user->id == $model->assign_to_id) {
-    echo TimerWidget::widget([
-        'model' => $model,
-        'model_id' => $model->id
-    ]);
-}
-?>
+
 </div>
 		<div class="panel">
        <?php

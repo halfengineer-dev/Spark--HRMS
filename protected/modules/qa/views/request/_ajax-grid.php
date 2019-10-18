@@ -92,7 +92,13 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
-            
+            [
+                'header' => '<a>Timer Status</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getTimerStatus();
+                }
+                ],
             /* 'priority_id',*/
             /* 'progress_id',*/
             /* 'check_date:datetime',*/

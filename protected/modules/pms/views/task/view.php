@@ -38,9 +38,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="col-sm-6">
-		<?php
-if ($model->conclusion != null) {
-    ?>		<div class="panel-heading panel-bg">
+			<div class="row">
+			<div class="col-sm-8">
+            				<?php
+            if ($model->conclusion != null) {
+                ?>		<div class="panel-heading panel-bg">
     			<h5><strong>CONCLUSION : </strong></h5>
    			 </div>
    			 <div class="panel-body">
@@ -55,6 +57,22 @@ if ($model->conclusion != null) {
 					 <div class="panel-body">
 					<p> <?php  echo HtmlPurifier::process($model->description);?></p>
 					 </div>
+			</div>
+			<div class="col-sm-4">
+        			<?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
+        				 <?php
+        
+            if (Yii::$app->user->id == $model->assign_to_id) {
+                echo TimerWidget::widget([
+                    'model' => $model,
+                    'model_id' => $model->id
+                ]);
+            }
+            ?>
+        			<?php } ?>	
+			</div>
+			</div>
+		
 
 			</div>
 
@@ -112,21 +130,7 @@ if ($model->conclusion != null) {
     ])?>
 </div>
 
-			<div class="col-sm-12">
 
-<?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
-				 <?php
-
-    if (Yii::$app->user->id == $model->assign_to_id) {
-        echo TimerWidget::widget([
-            'model' => $model,
-            'model_id' => $model->id
-        ]);
-    }
-    ?>
-			<?php } ?>	
-			
-</div>
 		</div>
 	</div>
     <?php

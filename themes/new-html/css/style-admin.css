@@ -2048,7 +2048,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 	margin-top: 13px;
 	border-radius: 4px;
 	color: #000;
-	background: #ededed url(../img/search-icon.png) no-repeat 9px center;
+	background: #fff url(../img/search-icon.png) no-repeat 9px center;
 }
 
 .custom-nav-tabs .nav-tabs li a {
@@ -2515,7 +2515,7 @@ table.table.table-bordered ul li {
 	line-height: 30px !important;
 	padding: 0 35px 0px 10px !important;
 	font-size: 10px !important;
-	background: #eee;
+	background: #fff;
 	color: #333 !important;
 	margin-right: 0px !important;
 	overflow: hidden;
@@ -2753,6 +2753,9 @@ div#comments .menu-text a.label
 }
 .label-success {
     background-color: #1fae66;
+}
+div#team-grid-view ul li a {
+    color: #1fae66;
 }
 @media screen and (max-width: 1400px) and (min-width:991px) {
 	.widget-overview h3 {
