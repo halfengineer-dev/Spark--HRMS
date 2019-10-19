@@ -64,13 +64,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 							<p> <?php  echo HtmlPurifier::process($model->description);?></p>
 						</div>
 					</div>
-					<div class="col-sm-4">
-        			<?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
-        				 <?php
-
-            ?>
-        			<?php } ?>	
-			</div>
 				</div>
 
 

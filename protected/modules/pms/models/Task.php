@@ -266,14 +266,9 @@ class Task extends \app\components\TActiveRecord
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
-    public static function getAssignToOptions($id)
+    public function getAssignToOptions()
     {
-        return self::listData(User::findActive()->joinwith('team')
-            ->andWhere([
-            'project_id' => $id
-        ])
-            ->cache()
-            ->all());
+        return $this->project->getTeamUsers();
     }
 
     public function beforeValidate()
@@ -1262,6 +1257,13 @@ class Task extends \app\components\TActiveRecord
         ])
             ->sum('work_time');
 
+        if (is_null($this->actual_time)) {
+            $this->actual_time = 0;
+        }
+        $this->updateAttributes([
+            'actual_time'
+        ]);
+
         return gmdate("H:i:s", $this->actual_time);
     }
 
@@ -1449,6 +1451,10 @@ class Task extends \app\components\TActiveRecord
     public function isAllowed($manager = false)
     {
         if (User::isAdmin()) {
+            return true;
+        }
+
+        if ($this->project->isInTeam()) {
             return true;
         }
 

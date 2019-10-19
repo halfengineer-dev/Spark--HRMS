@@ -59,19 +59,21 @@ class TaskController extends TController
                             'add',
                             'update',
                             'clone',
-                            'issue'
+                            'issue',
+                            'reassign'
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>1000'
+                            '>9000'
                         ]
                     ],
                     [
                         'actions' => [
                             'index',
+                            'add',
+                            'issue',
                             'view',
                             'more',
-                            'reassign',
                             'conclusion',
                             'ajax'
                         ],
@@ -122,7 +124,25 @@ class TaskController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-
+    
+    
+    public function actionReassign($id)
+    {
+        $model = $this->findModel($id);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems();
+        return $this->render('reassign', [
+            'model' => $model
+        ]);
+    }
+    
     public function actionIssue($id)
     {
         $searchModel = new TaskSearch();
@@ -498,6 +518,12 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                    $this->menu['reassign'] = [
+                        'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                        'title' => Yii::t('app', 'Reassign'),
+                        'url' => $model->getUrl('reassign')
+                    ];
+                   
 
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
