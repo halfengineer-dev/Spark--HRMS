@@ -385,7 +385,7 @@ class UserStatusController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+        
         $status = UserStatus::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

@@ -37,14 +37,9 @@ class Team extends \app\components\TActiveRecord
         return (string) $this->project_id;
     }
 
-    public static function getProjectOptions()
-    {
-        return self::listData(Project::findActive()->all());
-    }
-
     public static function getUserOptions()
     {
-        return self::listData(User::findActive()->cache()->all());
+        return User::getActiveUsers();
     }
 
     public static function getRoleOptions()

@@ -124,11 +124,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    public static function getProjectOptions()
-    {
-        return self::listData(Project::findActive()->all());
-    }
-
+  
     public function beforeValidate()
     {
         if ($this->isNewRecord) {

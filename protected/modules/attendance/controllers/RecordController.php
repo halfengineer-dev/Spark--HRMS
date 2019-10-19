@@ -576,21 +576,20 @@ class RecordController extends TController
         }
     }
 
-    public function actionSheet($id = null)
+    public function actionSheet($id = 1)
     {
         $model = new Record();
         $date = date('Y-m-d');
-        $users = User::findActive()->orderBy([
-            'full_name' => SORT_ASC
-        ])
-            ->cache()
-            ->all();
+//         $users = User::findActive()->orderBy([
+//             'full_name' => SORT_ASC
+//         ])
+//             ->cache()
+//             ->all();
 
         $model->day = date('Y-m-d');
         $company = Company::findOne([
             'state_id' => Company::STATE_ACTIVE
         ]);
-        $get = \yii::$app->request->get();
         if ($id) {
             $company = Company::findOne($id);
             $users = User::find()->alias('u')
@@ -609,11 +608,11 @@ class RecordController extends TController
                 ->orderBy('u.full_name ASC');
         }
 
-        if (\yii::$app->request->isAjax && $model->load($get)) {
+        if (\yii::$app->request->isAjax && $model->load(\yii::$app->request->get())) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($get)) {
+        if ($model->load(\yii::$app->request->get())) {
             $date = $get['Record']['day'];
         }
 
@@ -738,7 +737,7 @@ class RecordController extends TController
             return $output;
     }
 
-    public function actionExport($id = null)
+    public function actionExport($id = 1)
     {
         $month = date('m', strtotime("last month"));
         $year = date('Y', strtotime("last month"));
@@ -749,7 +748,7 @@ class RecordController extends TController
             $year = date('Y', strtotime($ndate));
         }
 
-        $users = User::findActive()->andWhere([
+        $query = User::findActive()->andWhere([
             'not in',
             'role_id',
             [
@@ -769,7 +768,7 @@ class RecordController extends TController
                     $user_ids[] = $user->resume_id;
                 }
             }
-            $users = $users->andWhere([
+            $query = $query->andWhere([
                 'in',
                 'id',
                 $user_ids
@@ -784,7 +783,7 @@ class RecordController extends TController
             ]);
         }
 
-        foreach ($users->each() as $user) {
+        foreach ($query->each() as $user) {
             $bank_account = '';
             $result['emp_code'] = $user->profile != null ? $user->profile->emp_code : "";
             $result['full_name'] = $user->full_name;
@@ -857,7 +856,7 @@ class RecordController extends TController
         ]);
     }
 
-    public function actionMark($date = null, $user_id = null, $cid = null)
+    public function actionMark($date = null, $user_id = null, $cid = 1)
     {
         $model = new Record();
         $searchModel = new RecordSearch();
@@ -875,11 +874,7 @@ class RecordController extends TController
             return TActiveForm::validate($model);
         }
 
-        if ($cid != null) {
-            $model->company_id = $cid;
-        } else {
-            $model->company_id = Company::MAIN_COMPANY;
-        }
+        $model->company_id = $cid;
         if (isset($post['Record']['day'])) {
             $date = $post['Record']['day'];
             $params['Record']['day'] = $date;

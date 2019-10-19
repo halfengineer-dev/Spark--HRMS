@@ -267,7 +267,7 @@ class CompanyController extends TController
             $companyIds = ($post['Company']['user_id']);
             if (! empty($companyIds)) {
                 foreach ($companyIds as $cmpnyId) {
-                    $companyIds = Profile::findActive()->where([
+                    $companyIds = Profile::findActive()->andWhere([
                         'resume_id' => $cmpnyId
                     ])->one();
                     if (! empty($companyIds)) {
@@ -337,7 +337,7 @@ class CompanyController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+        
         $status = Company::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

@@ -149,17 +149,9 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return self::listData(User::findActive()->where([
-
-            'role_id' => UserRole::findByTitle('Manager')
-        ])->cache()->all());
+        return self::listData(User::hasRankGreaterThan(1000))->cache()->all();
     }
 
-    public function getManager()
-    {
-        $list = self::getManagerOptions();
-        return isset($list[$this->manager_id]) ? $list[$this->manager_id] : 'Not Defined';
-    }
 
     public static function getDepartmentOptions()
     {
@@ -327,7 +319,7 @@ class Feedback extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getManagers()
+    public function getManager()
     {
         return $this->hasOne(User::className(), [
             'id' => 'manager_id'
@@ -362,6 +354,11 @@ class Feedback extends \app\components\TActiveRecord
         $relations = [];
         $relations['created_by_id'] = [
             'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['manager_id'] = [
+            'manager',
             'User',
             'id'
         ];

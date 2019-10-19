@@ -96,15 +96,6 @@ class ProjectReport extends \app\components\TActiveRecord
         ];
     }
 
-    public static function getProjectOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return ArrayHelper::Map ( Project::findActive ()->all (), 'id', 'title' );
-    }
 
     public function beforeValidate()
     {

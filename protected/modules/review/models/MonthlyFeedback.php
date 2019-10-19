@@ -43,7 +43,7 @@ class MonthlyFeedback extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return self::listData(User::findActive()->cache()->all());
+        return User::getActiveUsers();
     }
 
     const STATE_INACTIVE = 0;

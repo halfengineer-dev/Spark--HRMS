@@ -190,20 +190,20 @@ class AgreementController extends TController
     {
         $project = Project::findOne($id);
 
-        $client = Client::findActive()->where([
+        $client = Client::findActive()->andWhere([
             'id' => $project->client_id
         ])->one();
         ;
 
-        $milestones = Milestone::findActive()->where([
+        $milestones = Milestone::findActive()->andWhere([
             'project_id' => $id
         ])->all();
 
-        $platforms = ProjectPlatform::findActive()->where([
+        $platforms = ProjectPlatform::findActive()->andWhere([
             'project_id' => $id
         ])->all();
 
-        $tasks = Task::findActive()->where([
+        $tasks = Task::findActive()->andWhere([
             'project_id' => $id
         ])->all();
 
