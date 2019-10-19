@@ -117,12 +117,15 @@ abstract class TBaseController extends Controller
         $nav_left = [
             'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'dashboard', true),
             'MY' => self::addMenu(Yii::t('app', 'MY'), '#', 'user', User::hasRole('Employee'), [
+                self::addMenu(Yii::t('app', 'Projects'), '//pms/project/my', 'th-list', User::hasRole('Employee')),
+                self::addMenu(Yii::t('app', 'Tasks'), '//pms/task/my', 'th-list', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/pending', 'check-square', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Daily Status'), '//user-status/pending', 'check-square-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'TODO'), '//pms/team/my-todo', 'pencil', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet/today', 'calendar-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/pending', 'calendar-o', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest()))
+                self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'lock', User::hasRole('Employee'))
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasDepartment("HR")),
@@ -173,8 +176,9 @@ abstract class TBaseController extends Controller
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'key ', User::hasRole('Employee'), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'My Projects'), '//pms/project/my', 'th-list', User::hasRole('Employee')),
-                self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::hasRole('Employee')),
+                self::addMenu(Yii::t('app', 'My Tasks'), '//pms/task/my', 'th-list', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Release Sheets'), '//pms/release-sheet', 'th-list', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasRankGreaterThan(9000)),
@@ -209,7 +213,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/report/task', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Clients'), '//pms/report/client', 'users', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Timer'), '//pms/report/timer', 'lock', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Timers'), '//pms/report/timer', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'lock', User::isAdmin()),
@@ -291,10 +295,10 @@ abstract class TBaseController extends Controller
     public static function moduleList()
     {
         $config = include (DB_CONFIG_PATH . 'web.php');
-        //$configConsole = include (DB_CONFIG_PATH . 'console.php');
-        
+        // $configConsole = include (DB_CONFIG_PATH . 'console.php');
+
         $modules = $config['modules'];
-        
+
         return $modules;
     }
 }

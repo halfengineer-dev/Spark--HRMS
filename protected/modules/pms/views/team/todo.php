@@ -37,12 +37,14 @@ use yii\helpers\Url;
             'class' => 'table table-bordered'
         ],
         'columns' => [
+            
+           // 'id',
             [
                 'attribute' => 'full_name',
                 'header' => '<a>User</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->full_name . $data->getIsPresent();
+                return $data->linkify() . $data->getIsPresent();
                 }
             ],
             [

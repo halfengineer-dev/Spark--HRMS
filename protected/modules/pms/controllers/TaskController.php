@@ -56,6 +56,8 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
+                            
+                            'index',
                             'add',
                             'update',
                             'clone',
@@ -69,13 +71,13 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
-                            'add',
-                            'issue',
+                             'project',
+                            // 'issue',
                             'view',
                             'more',
                             'conclusion',
-                            'ajax'
+                            'ajax',
+                            'my'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -92,7 +94,21 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id = null)
+    public function actionIndex()
+    {
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    public function actionProject($id )
     {
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
@@ -106,26 +122,49 @@ class TaskController extends TController
         }
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
-        if (\yii::$app->request->isAjax && $id != null) {
-            $dataProvider->query->andWhere([
-                '!=',
-                't.type_id',
-                Task::TYPE_ISSUE
-            ]);
-            return $this->renderAjax('_ajax-grid', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider,
-                'menu' => $this->menu['add']
-            ]);
-        }
+        $dataProvider->query->andWhere([
+            '!=',
+            't.type_id',
+            Task::TYPE_ISSUE
+        ]);
+        
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    public function actionMy()
+    {
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+
+        $dataProvider->query->andWhere([
+            'assign_to_id' => \Yii::$app->user->id
+        ]);
+
+        $dataProvider->query->andFilterWhere([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW,
+                Task::STATE_UNDERREVIEW,
+                Task::STATE_HOLD
+                // Task::STATE_FIXED,
+                // Task::STATE_CLOSED
+            ]
+        ]);
 
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
-    
+
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
@@ -142,7 +181,7 @@ class TaskController extends TController
             'model' => $model
         ]);
     }
-    
+
     public function actionIssue($id)
     {
         $searchModel = new TaskSearch();
@@ -459,11 +498,13 @@ class TaskController extends TController
                     ];
                 }
                 break;
+            case 'project':
+            case 'my':
             case 'index':
                 {
                     if (isset($model->project_id)) {
                         $this->menu['add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
                                 'add',
@@ -485,26 +526,7 @@ class TaskController extends TController
                     ];
                 }
                 break;
-            case 'update':
-                {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
-                    $this->menu['manage'] = [
-                        'label' => '<span class="glyphicon glyphicon-list"></span>',
-                        'title' => Yii::t('app', 'Manage'),
-                        'url' => [
-                            'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
-                }
-                break;
+
 
             default:
             case 'view':
@@ -518,12 +540,11 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                    $this->menu['reassign'] = [
-                        'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
-                        'title' => Yii::t('app', 'Reassign'),
-                        'url' => $model->getUrl('reassign')
-                    ];
-                   
+                        $this->menu['reassign'] = [
+                            'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                            'title' => Yii::t('app', 'Reassign'),
+                            'url' => $model->getUrl('reassign')
+                        ];
 
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',

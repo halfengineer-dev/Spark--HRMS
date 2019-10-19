@@ -147,7 +147,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 $this->context->startPanel();
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
 $this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
-$this->context->addPanelPage('Commits[' . Task::getAllCommits($model->id, $count = true) . ']', $model, 'commit');
+$this->context->addPanelPage('Commits[' . $model->getCommits()->count() . ']', $model, 'commit');
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 

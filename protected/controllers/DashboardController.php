@@ -72,24 +72,25 @@ class DashboardController extends TController
             
             [
                 'label' => 'TODO',
-                'url' => Url::toRoute('/pms/team/my-todo',true)
-            ],
-            [
-                'label' => 'Leave Applications',
-                'url' => Url::toRoute('/attendance/leave-request/pending',true)
-            ],
-            [
-                'label' => 'Project Status',
-                'url' => Url::toRoute('/pms/project-status/pending',true)
-            ],
-            [
-                'label' => 'User Status',
-                'url' => Url::toRoute('/user-status/pending',true)
+                'url' => Url::toRoute('/pms/team/my-todo')
             ],
             [
                 'label' => 'Todays Release Sheet',
-                'url' => Url::toRoute('/pms/release-sheet/today',true)
-            ]
+                'url' => Url::toRoute('/pms/release-sheet/today')
+            ],
+            [
+                'label' => 'Leave Applications',
+                'url' => Url::toRoute('/attendance/leave-request/pending')
+            ],
+            [
+                'label' => 'Project Status',
+                'url' => Url::toRoute('/pms/project-status/pending')
+            ],
+            [
+                'label' => 'User Status',
+                'url' => Url::toRoute('/user-status/pending')
+            ],
+
         ];
         
         $items[] = [

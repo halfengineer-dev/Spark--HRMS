@@ -55,7 +55,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');
                         $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
-                            'task/index',
+                            'task/project',
                             'id' => $model->id
                         ]));
                         $this->context->addPanelUrl('Bugs [' . $model->getIssues()
