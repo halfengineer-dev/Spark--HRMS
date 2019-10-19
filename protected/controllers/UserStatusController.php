@@ -57,7 +57,8 @@ class UserStatusController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'rejected'
+                            'rejected',
+                            'pending'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -312,6 +313,30 @@ class UserStatusController extends TController
         ]);
     }
 
+    public function actionPending()
+    {
+        $searchModel = new UserStatusSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                UserStatus::STATE_REJECTED,
+                UserStatus::STATE_APPROVED
+            ]
+        ]);
+        
+        $dataProvider->query->andWhere([
+            't.created_by_id' => \Yii::$app->user->id
+        ]);
+        $this->updateMenuItems();
+        return $this->render('rejected', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
     public function actionRejected()
     {
         $searchModel = new UserStatusSearch();
@@ -321,7 +346,6 @@ class UserStatusController extends TController
             'in',
             't.state_id',
             [
-                UserStatus::STATE_SUBMITTED,
                 UserStatus::STATE_REJECTED
             ]
         ]);
@@ -406,6 +430,7 @@ class UserStatusController extends TController
                     ];
                 }
                 break;
+            case 'pending':
             case 'index':
                 {
                     $this->menu['add'] = [

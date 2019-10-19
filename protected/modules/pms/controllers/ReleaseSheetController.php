@@ -21,6 +21,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\search\ReleaseSheet as ReleaseSheetSearch;
+use app\modules\pms\models\search\ReleaseSheetItem as ReleaseSheetItemSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
@@ -67,7 +68,8 @@ class ReleaseSheetController extends TController
                     [
                         'actions' => [
                             'index',
-                            'view'
+                            'view',
+                            'today'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -107,6 +109,22 @@ class ReleaseSheetController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
+        ]);
+    }
+    
+    
+    public function actionToday()
+    {
+        $searchModel = new ReleaseSheetItemSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->joinWith('releaseSheet as s');
+        $dataProvider->query->andWhere([
+            's.date' => date('Y-m-d')
+        ]);
+        $this->updateMenuItems();
+        return $this->render('/release-sheet-item/index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
