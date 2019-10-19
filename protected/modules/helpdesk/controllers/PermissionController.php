@@ -44,6 +44,7 @@ class PermissionController extends TController
                         'actions' => [
                             'clear',
                             'delete',
+                            'index',
                             'mass'
                         ],
                         'allow' => true,
@@ -54,13 +55,14 @@ class PermissionController extends TController
                     [
                         'actions' => [
                             'my',
-                            'index',
+
                             'add',
                             'view',
                             'update',
                             'clone',
                             'ajax',
-                            'reassign'
+                            'reassign',
+                            'pending'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -77,6 +79,52 @@ class PermissionController extends TController
      *
      * @return mixed
      */
+    public function actionMy()
+    {
+        $searchModel = new PermissionSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            't.created_by_id' => Yii::$app->user->id
+        ]);
+        /*
+         * $dataProvider->query->andWhere([
+         * '!=',
+         * 'r.state_id',
+         * Ticket::STATE_FIXED
+         * ]);
+         */
+
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionPending()
+    {
+        $searchModel = new PermissionSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            't.assign_to_id' => Yii::$app->user->id
+        ]);
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                Permission::STATE_FIXED
+            ]
+        ]);
+
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
     public function actionIndex()
     {
         $searchModel = new PermissionSearch();
@@ -339,6 +387,8 @@ class PermissionController extends TController
                     ];
                 }
                 break;
+            case 'my':
+            case 'pending':
             case 'index':
                 {
                     $this->menu['add'] = [

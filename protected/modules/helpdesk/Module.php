@@ -22,7 +22,7 @@ class Module extends TModule
     public function init()
     {
         parent::init();
-        
+
         if (\Yii::$app instanceof \yii\web\Application) {
             HelpdeskAsset::register(\Yii::$app->getView());
         }
@@ -33,10 +33,14 @@ class Module extends TModule
     {
         return self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::isAdmin(), [
             self::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'lock', User::hasRole('Employee')),
-            //self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
-            //self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Permissions'), '//helpdesk/permission', 'lock', User::hasRole('Employee'))
+            self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'lock', User::isAdmin()),
+            self::addMenu(\Yii::t('app', 'My Tickets'), '//helpdesk/ticket/my', 'lock', User::hasRole('Employee')),
+            self::addMenu(\Yii::t('app', 'Pending'), '//helpdesk/ticket/pending', 'lock', (User::hasDepartment('IT') || User::hasDepartment('HR'))),
+            // self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
+            // self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
+            self::addMenu(\Yii::t('app', 'Permissions'), '//helpdesk/permission', 'lock', User::isAdmin()),
+            self::addMenu(\Yii::t('app', 'My Permissions'), '//helpdesk/permission/my', 'lock', User::hasRole('Employee')),
+            self::addMenu(\Yii::t('app', 'Pending'), '//helpdesk/permission/pending', 'lock', (User::hasDepartment('IT') || User::hasDepartment('HR')))
         ]);
     }
 

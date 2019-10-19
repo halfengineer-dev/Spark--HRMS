@@ -726,15 +726,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         LoginHistory::deleteRelatedAll([
             'user_id' => $this->id
         ]);
-        
+
         Feed::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
-        
+
         UserStatus::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
-        
+
         \app\modules\wiki\Module::beforeDelete($this->id);
         \app\modules\comment\Module::beforeDelete($this->id);
         \app\modules\help\Module::beforeDelete($this->id);
@@ -746,17 +746,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\favorite\Module::beforeDelete($this->id);
         \app\modules\helpdesk\Module::beforeDelete($this->id);
         \app\modules\pms\Module::beforeDelete($this->id);
-      //  \app\modules\poll\Module::beforeDelete($this->id);
+        // \app\modules\poll\Module::beforeDelete($this->id);
         \app\modules\review\Module::beforeDelete($this->id);
-      //  \app\modules\company\Module::beforeDelete($this->id);
-      
-        
-        
+        // \app\modules\company\Module::beforeDelete($this->id);
+
         return true;
     }
 
-    
-    
     public function scenarios()
     {
         $scenarios = parent::scenarios();
@@ -1666,7 +1662,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return null;
         }
     }
-    
+
     public function getTodayTimer()
     {
         return $this->hasOne(Timer::className(), [
@@ -2090,7 +2086,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($year !== null) {
             $query->andWhere([
                 'like',
-                'u.'.$dateAttribute,
+                'u.' . $dateAttribute,
                 $year
             ]);
         }
@@ -2100,7 +2096,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'p.company_id' => $company_id
             ]);
         }
-        //echo $query->createCommand()->rawSql;exit;
+        // echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 
