@@ -35,7 +35,7 @@ class Contact extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->name. '['. $this->company .']';
+        return (string) $this->name . '[' . $this->company . ']';
     }
 
     public static function getTypeOptions()
@@ -144,8 +144,7 @@ class Contact extends \app\components\TActiveRecord
                 [
                     'type_id',
                     'state_id',
-                    'landline_no',
-                    'mobile_no',
+
                     'company_id',
                     'created_by_id'
                 ],

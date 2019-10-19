@@ -30,7 +30,7 @@ class Goal extends GoalModel
                     'state_id',
                     'start_date',
                     'end_date',
-                    'created_on',
+                  
                     'type_id'
                 ],
                 'integer'

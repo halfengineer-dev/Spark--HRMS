@@ -635,7 +635,7 @@ class UserController extends TController
             case 'view':
 
                 if ($model != null) {
-                    if (! User::isAdmin())
+                    if (User::isAdmin())
                         $this->menu['shadow'] = array(
                             'label' => '<span class="glyphicon glyphicon-refresh ">Shadow</span>',
                             'title' => Yii::t('app', 'Login as ' . $model),
