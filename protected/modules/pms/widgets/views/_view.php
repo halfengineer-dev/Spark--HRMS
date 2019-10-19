@@ -3,34 +3,37 @@ use app\modules\pms\models\Timer;
 use yii\helpers\Url;
 ?>
 <?php $timer_state = $model->activeTimer; ?>
+<div class="input-group ">
+	<input type="text" placeholder="00:00:00"
+		class="timer  <?php  echo $timerClass ; ?>" id="event-title"
+		data-toggle="tooltip" title="<?php echo $model;?>"
+		data-placement="bottom" name="timer"
+		value="<?php echo isset($work_time) ? $work_time : null; ?>">
+	<div class="input-group-btn">
+		<button id="event-add" type="button"
+			class="btn dropdown-toggle bg-danger text-white start-timer-btn">
+			<i class="fa fa-play fa-fw"></i>
+		</button>
+		<button id="event-add" type="button"
+			class="btn dropdown-toggle bg-danger text-white remove-timer-btn hidden">
+			<i class="fa fa-stop fa-fw"></i>
+		</button>
 
-	<div class="input-group">
-		<input type="text" placeholder="00:00:00" class="timer"
-			id="event-title" data-toggle="tooltip" title="<?php echo $model;?>"
-			data-placement="bottom" name="timer"
-			value="<?php echo isset($work_time) ? $work_time : null; ?>">
-		<div class="input-group-btn">
-			<button id="event-add" type="button"
-				class="btn dropdown-toggle bg-danger text-white start-timer-btn">
-				<i class="fa fa-play fa-fw"></i>
-			</button>
-			<button id="event-add" type="button"
-				class="btn dropdown-toggle bg-danger text-white remove-timer-btn hidden">
-				<i class="fa fa-stop fa-fw"></i>
-			</button>
-
-		</div>
-		<!-- /btn-group -->
 	</div>
-	<div class="clearfix"></div>
-	<small style="color: grey; margin-left: 15px;">Keep the page open.</small>
-	<br><br>
+	<!-- /btn-group -->
+</div>
+<div class="clearfix"></div>
+<small style="color: grey; margin-left: 15px;">Keep the page open.</small>
+<br>
+<br>
 
 
 <script>
 $( document ).ready(function() {
-	<?php if ( $timer_state != null  &&  $timer_state->state_id == Timer::STATE_START) {
-	   ?>
+	<?php
+
+if ($timer_state != null && $timer_state->state_id == Timer::STATE_START) {
+    ?>
     		start(false);
     <?php }?>
 

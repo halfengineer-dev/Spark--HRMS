@@ -271,7 +271,9 @@ class Task extends \app\components\TActiveRecord
         return self::listData(User::findActive()->joinwith('team')
             ->where([
             'project_id' => $id
-            ])->cache()->all());
+        ])
+            ->cache()
+            ->all());
     }
 
     public function beforeValidate()
@@ -684,13 +686,13 @@ class Task extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NEW:
-                    if (!User::isAdmin()) {
+                    if (! User::isAdmin()) {
                         return false;
                     }
                     break;
                 case self::STATE_ASSIGNED:
                     $this->conclusion = null;
-                    
+
                     break;
                 case self::STATE_INPROGRESS:
                     $this->start_date = date("Y-m-d H:i:s");
@@ -702,20 +704,21 @@ class Task extends \app\components\TActiveRecord
                     }
                     $this->stopTimer();
                     if (empty($this->conclusion)) {
-                        Yii::$app->response->redirect($this->getUrl('conclusion'))->send();
+                        Yii::$app->response->redirect($this->getUrl('conclusion'))
+                            ->send();
                         return false;
                     }
 
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
-                    //$this->end_date = date("Y-m-d H:i:s");
+                    // $this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_HOLD:
-                    //$this->end_date = date("Y-m-d H:i:s");
+                    // $this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_CLOSED:
-                    //$this->end_date = date("Y-m-d H:i:s");
+                    // $this->end_date = date("Y-m-d H:i:s");
                     break;
             }
         }
@@ -748,7 +751,7 @@ class Task extends \app\components\TActiveRecord
                 case self::STATE_CLOSED:
                     break;
             }
-            
+
             $this->project->sendMailToTeam($sub, $content);
             $this->updateHistory($sub);
         }
@@ -771,7 +774,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = $this .  ' :State Changed to ' . $this->getState();
+        $subject = $this . ' :State Changed to ' . $this->getState();
         return $subject;
     }
 
@@ -1086,11 +1089,7 @@ class Task extends \app\components\TActiveRecord
             't.actual_time',
             '0'
         ]);
-        $query->andWhere([
-            '!=',
-            't.actual_time',
-            '0'
-        ]);
+
         $query->andWhere([
             'not in',
             't.state_id',
@@ -1122,7 +1121,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getTeamUsers()
     {
-       return $this->project->getTeamUsers();
+        return $this->project->getTeamUsers();
     }
 
     public static function findActive($state_id = 1)
@@ -1192,28 +1191,29 @@ class Task extends \app\components\TActiveRecord
     protected function processFeed($insert, $changedAttributes)
     {
         if ($insert)
-            $msg = 'Create new ' . $this->label()  ;
-            else {
-                $msg = 'Modified ' . $this->label();
-                
-                foreach ($changedAttributes as $key => $change) {
-                    if (! empty($change)) {
-                        if ($key == 'state_id') {
-                            $change = $this->getState();
-                        }
-                        if ($key == 'type_id') {
-                            $change = $this->type;
-                        }
-                        $list = self::attributeLabels();
-                        $msg .= " " . $list[$key] . " : $change ,";
+            $msg = 'Create new ' . $this->label();
+        else {
+            $msg = 'Modified ' . $this->label();
+
+            foreach ($changedAttributes as $key => $change) {
+                if (! empty($change)) {
+                    if ($key == 'state_id') {
+                        $change = $this->getState();
                     }
+                    if ($key == 'type_id') {
+                        $change = $this->type;
+                    }
+                    $list = self::attributeLabels();
+                    $msg .= " " . $list[$key] . " : $change ,";
                 }
             }
-            
-            if ($this->hasAttribute('id')) {
-                $this->updateFeeds($msg);
-            }
+        }
+
+        if ($this->hasAttribute('id')) {
+            $this->updateFeeds($msg);
+        }
     }
+
     public function validateTime($attribute, $params)
     {
         $valid = true;
@@ -1256,6 +1256,12 @@ class Task extends \app\components\TActiveRecord
 
     public function getActualTime()
     {
+        $this->actual_time = $this->getTimers()
+            ->where([
+            'state_id' => Timer::STATE_STOP
+        ])
+            ->sum('work_time');
+
         return gmdate("H:i:s", $this->actual_time);
     }
 

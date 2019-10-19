@@ -13,19 +13,19 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
+use app\modules\helpdesk\models\Permission;
+use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\TaskType;
 use app\modules\pms\models\search\Task as TaskSearch;
+use app\modules\qa\models\Issue;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\helpdesk\models\Permission;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\modules\qa\models\Issue;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -59,11 +59,11 @@ class TaskController extends TController
                             'add',
                             'update',
                             'clone',
-                            'fix-underreview'
+                            'issue'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'QA'
+                        'ranks' => [
+                            '>1000'
                         ]
                     ],
                     [
@@ -71,19 +71,15 @@ class TaskController extends TController
                             'index',
                             'view',
                             'more',
+                            'reassign',
                             'conclusion',
-                            'ajax',
-                            'issue',
-                            'add',
-                            'update',
-                            'clone'
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
                             '@'
                         ]
                     ]
-                    
                 ]
             ]
         ];
@@ -174,7 +170,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id = null, $ticket_id = null, $permission_id = null, $type = 2, $bug=null)
+    public function actionAdd($id = null, $ticket_id = null, $permission_id = null, $type = 2, $bug = null)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -209,15 +205,15 @@ class TaskController extends TController
             $model->title = $permission->title;
             $model->description = $permission->description;
         }
-        if($bug !=null){
+        if ($bug != null) {
             $issue = Issue::findOne($bug);
             if ($issue == null) {
                 throw new NotFoundHttpException('The requested Issue does not exist.');
             }
-            $model->title= $issue->title;
-            $model->description= $issue->description;
-            $model->test_request_id= $issue->test_request_id;
-            $model->project_id= $issue->testRequest->project->id;
+            $model->title = $issue->title;
+            $model->description = $issue->description;
+            $model->test_request_id = $issue->test_request_id;
+            $model->project_id = $issue->testRequest->project->id;
         }
         $model->checkRelatedData([
             'assign_to_id' => User::class,
@@ -541,7 +537,7 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->state_id=Task::STATE_UNDERREVIEW;
+            $model->state_id = Task::STATE_UNDERREVIEW;
             $model->actual_time = strtotime($post['Task']['actual_time']) - strtotime("TODAY");
             if ($model->save()) {
                 return $this->redirect([
