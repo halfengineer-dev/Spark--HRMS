@@ -339,6 +339,9 @@ class ProjectStatusController extends TController
                 ProjectStatus::STATE_REJECTED
             ]
         ]);
+            $dataProvider->query->andWhere([
+                't.created_by_id' => \Yii::$app->user->id
+            ]);
         $this->updateMenuItems();
         return $this->render('rejected', [
             'searchModel' => $searchModel,

@@ -27,12 +27,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div class="user-status-view panel-body">
-			<h2>
-			<?php echo Yii::t('app','Rejected User Status')?>
-			
-			</h2>
-		</div>
+		<div class="release-sheet-item-index">
+
+<?=  \app\components\PageHeader::widget(); ?>
+
+    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+  </div>
 	</div>
 
 	<div class=" panel ">

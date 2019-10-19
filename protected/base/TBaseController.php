@@ -75,6 +75,19 @@ abstract class TBaseController extends Controller
             $this->layout = 'main';
         }
 
+        if (\Yii::$app->controller->route != '/dashboard/index') {
+
+            $this->menu[] = array(
+                'label' => '<i class="fa fa-backward"> </i> Back',
+                'title' => 'Back',
+                'url' => null,
+                'htmlOptions' => [
+                    'onclick' => 'window.history.back()'
+                ],
+                'icon' => 'fa fa-backward',
+                'id' => 'back_btn'
+            );
+        }
         return parent::beforeAction($action);
     }
 
@@ -107,6 +120,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/pending', 'check-square', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Daily Status'), '//user-status/pending', 'check-square-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'TODO'), '//pms/team/my-todo', 'pencil', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet/today', 'calendar-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/pending', 'calendar-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest()))
             ]),
@@ -159,7 +173,7 @@ abstract class TBaseController extends Controller
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'key ', User::hasRole('Employee'), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'My Projects'), '//pms/project/my', 'th-list', User::hasRole('Employee') ),
+                self::addMenu(Yii::t('app', 'My Projects'), '//pms/project/my', 'th-list', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th-list', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Release Sheets'), '//pms/release-sheet', 'th-list', User::hasRankGreaterThan(9000)),
