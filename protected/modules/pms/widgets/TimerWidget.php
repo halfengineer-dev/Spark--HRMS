@@ -38,7 +38,6 @@ class TimerWidget extends TBaseWidget
 
     }
 
-    // TODO:create widget according to workflow widget
     public function renderHtml()
     {
         

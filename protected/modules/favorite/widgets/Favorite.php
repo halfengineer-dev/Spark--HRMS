@@ -11,7 +11,6 @@ class Favorite extends TBaseWidget
 
     public $model;
     
-    public $visible = true;
 
     public function renderHtml()
     { ?>

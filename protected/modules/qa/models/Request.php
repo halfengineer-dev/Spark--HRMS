@@ -80,10 +80,6 @@ class Request extends \app\components\TActiveRecord
         return self::listData(TestPlan::findActive()->all());
     }
 
-    public static function getProjectOptions()
-    {
-        return self::listData(Project::findActive()->all());
-    }
 
     public function getProject()
     {
@@ -780,13 +776,12 @@ class Request extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-
-        return $query->count();
+        return (int)$query->count();
     }
 
     public static function getMonthlyResult($month, $result, $company_id = null)
     {
-        $query = self::find()->alias('r')->joinWith('project as p');
+        $query = self::find()->alias('r');
         $query->where([
             'like',
             'end_date',
@@ -796,12 +791,11 @@ class Request extends \app\components\TActiveRecord
             'r.result' => $result
         ]);
         if ($company_id != null) {
-            $query->andWhere([
+            $query->joinWith('project as p')->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-
-        return $query->count();
+        return (int)$query->count();
     }
 
     public static function addTestData($count = 1)

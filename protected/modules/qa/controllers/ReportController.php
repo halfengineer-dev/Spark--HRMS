@@ -15,6 +15,7 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\modules\qa\models\Request;
+use yii\helpers\VarDumper;
 
 class ReportController extends TController
 {
@@ -61,7 +62,6 @@ class ReportController extends TController
         }
 
         return $this->render('index', [
-            'months' => $months,
             'closed' => $closed,
             'pass' => $pass,
             'fail' => $fail,

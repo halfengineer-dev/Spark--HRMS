@@ -68,7 +68,7 @@ echo Highcharts::widget([
             'type' => 'spline'
         ],
         'xAxis' => [
-            'categories' => array_values($months)
+            'categories' => array_keys($pass)
         ],
         'yAxis' => [
             'title' => [
@@ -76,18 +76,19 @@ echo Highcharts::widget([
             ]
         ],
         'series' => [
-            [
-                'name' => 'Pass',
-                'data' => array_values($pass)
-            ],
 
             [
                 'name' => 'Fail',
                 'data' => array_values($fail)
             ],
+
             [
                 'name' => 'Closed',
                 'data' => array_values($closed)
+            ],
+            [
+                'name' => 'Pass',
+                'data' => array_values($pass)
             ]
         ]
     ]
