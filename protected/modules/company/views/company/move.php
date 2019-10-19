@@ -37,7 +37,7 @@ echo $form->errorSummary($model);
 
 <div class="col-md-4">
 
-	    <?php echo $form->field($model, 'user_id')->checkboxList(ArrayHelper::map(User::findActive()->all(), 'id', 'full_name')) ?>
+	    <?php echo $form->field($model, 'user_id')->checkboxList(User::getActiveUsers()) ?>
 		   </div>
 	   <div class="form-group">
 		<div

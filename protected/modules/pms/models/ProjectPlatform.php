@@ -41,10 +41,6 @@ class ProjectPlatform extends \app\components\TActiveRecord
         return self::listData(Platform::findActive()->all());
     }
 
-    public static function getProjectOptions()
-    {
-        return self::listData(Project::findActive()->all());
-    }
 
     const STATE_INACTIVE = 0;
 

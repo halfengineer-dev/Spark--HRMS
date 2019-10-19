@@ -54,10 +54,6 @@ class Milestone extends \app\components\TActiveRecord
         return (string) $this->title;
     }
 
-    public static function getProjectOptions()
-    {
-        return self::listData(Project::findActive()->all());
-    }
 
     public static function getStateOptions()
     {

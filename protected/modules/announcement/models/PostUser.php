@@ -46,7 +46,7 @@ class PostUser extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return self::listData(User::findActive()->cache()->all());
+        return User::getActiveUsers();
     }
 
     public static function getDepartmentOptions()

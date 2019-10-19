@@ -47,7 +47,7 @@ class SkillProject extends \app\components\TActiveRecord
         ])
             ->column();
 
-        return self::listData(Skill::findActive()->where([
+            return self::listData(Skill::findActive()->andWhere([
             'not in',
             'id',
             $selected_skill

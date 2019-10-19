@@ -173,7 +173,7 @@ class PostController extends TController
                 if ($model->save()) {
                     if (! empty($deptIds)) {
                         foreach ($deptIds as $id) {
-                            $users = User::findActive()->where([
+                            $users = User::findActive()->andWhere([
                                 'type_id' => $id
                             ]);
                             if ($users != null) {
@@ -246,7 +246,7 @@ class PostController extends TController
 
                     if (! empty($deptIds)) {
                         foreach ($deptIds as $id) {
-                            $users = User::findActive()->where([
+                            $users = User::findActive()->andWhere([
                                 'type_id' => $id
                             ]);
                             if ($users != null) {
@@ -369,7 +369,7 @@ class PostController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+        
         $status = Post::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

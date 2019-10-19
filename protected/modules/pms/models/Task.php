@@ -269,7 +269,7 @@ class Task extends \app\components\TActiveRecord
     public static function getAssignToOptions($id)
     {
         return self::listData(User::findActive()->joinwith('team')
-            ->where([
+            ->andWhere([
             'project_id' => $id
         ])
             ->cache()

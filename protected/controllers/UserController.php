@@ -22,12 +22,6 @@ use app\models\User;
 use app\models\UserRole;
 use app\models\UserTransferForm;
 use app\models\search\User as UserSearch;
-use app\modules\attendance\models\LeaveRequest;
-use app\modules\employee\models\Profile;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\pms\models\Task;
-use app\modules\qa\models\Request;
-use app\modules\review\models\Goal;
 use Yii;
 use yii\imagine\Image;
 use yii\web\HttpException;
@@ -157,6 +151,7 @@ class UserController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
+
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -381,129 +376,61 @@ class UserController extends TController
      * @return mixed
      */
     // TODO::Start Here
-    public function actionTransfer($id,$assign_to = null)
+    public function actionTransfer($id)
     {
-        $model = $this->findModel($id);
-        $this->updateMenuItems($model);
+        $user = $this->findModel($id);
+        $this->updateMenuItems($user);
 
-        if (\Yii::$app->user->id == $model->id) {
+        if (\Yii::$app->user->id == $user->id) {
             \Yii::$app->session->setFlash('user-action-error', 'You are not allowed to perform this operation.');
             return $this->goBack();
         }
+        $data = [];
+        $list = self::moduleList();
 
-        $leaves = LeaveRequest::find()->andWhere([
-            'created_by_id' => $id,
-            'state_id' => LeaveRequest::STATE_PENDING
-        ]);
-        if (! empty($leaves)) {
-            foreach ($leaves->each() as $leave) {
-                $leave->state_id = LeaveRequest::STATE_CANCELLED;
-                $leave->save();
-            }
+        $model = new UserTransferForm();
+        $model->task = UserTransferForm::IS_CHECKED;
+        $model->assign_to_id = Yii::$app->user->id;
+
+        if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
+
+            Yii::$app->response->format = Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
         }
 
-        $goals = Goal::find()->andWhere([
-            'user_id' => $id
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Goal::STATE_DEFINED,
-                Goal::STATE_INREVIEW
-            ]
-        ]);
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
 
-        if (! empty($goals)) {
-            foreach ($goals->each() as $goal) {
-                $goal->final_rating = 0;
-                $goal->comments = 'User Deleted';
-                $goal->state_id = Goal::STATE_COMPLETED;
-                $goal->save();
-            }
-        }
-        $task = new UserTransferForm();
-        $task->task = UserTransferForm::IS_CHECKED;
-        $task->assign_to_id = Yii::$app->user->id;
-
-        $projects = $model->getProjectsManaged();
-
-        $post = Yii::$app->request->post();
-
-        if (isset($post['UserTransferForm'])) {
-            $assign_user_id = $post['UserTransferForm']['assign_to_id'];
-            $model->assign_user = $assign_user_id;
-            if ($assign_user_id != null && $post['UserTransferForm']['task'] == UserTransferForm::IS_CHECKED) {
-
-                Task::reassign($assign_user_id, $id);
-
-                if ($post['UserTransferForm']['ticket'] == UserTransferForm::IS_CHECKED) {
-                    Ticket::reassign($assign_user_id, $id);
-                }
-
-                if ($post['UserTransferForm']['testrequest'] == UserTransferForm::IS_CHECKED) {
-                    Request::reassign($assign_user_id, $id);
-                }
-
-                if ($post['UserTransferForm']['project'] == UserTransferForm::IS_CHECKED) {
-                    foreach ($projects->each() as $project) {
-                        $project->manager_id = $assign_user_id;
-                        $project->save();
-                    }
-                }
-
-                $model->state_id = User::STATE_DELETED;
-                $profile = Profile::findActive()->andWhere([
-                    'created_by_id' => $model->id
-                ])->one();
-
-                if ($profile != null) {
-                    $profile->exit_date = date('Y-m-d');
-                }
-         
-                if ($model->save()) {
-
-                    Yii::$app->session->setFlash('success', 'User deleted successfully !');
-
-                    $this->redirect($model->getUrl());
-                }
-            } else {
-
-                if ($task->assign_to_id == null) {
-                    $task->addError('assign_to_id', 'Assign to cannot be blank.');
-                }
-
-                if ($task->task == UserTransferForm::NOT_CHECKED) {
-                    $task->addError('task', 'Please check tasks.');
+            foreach ($list as $item) {
+                if (isset($item['class]'])) {
+                    $data = array_merge($data, $item['class]']::transfer($id, $model->assign_to_id));
                 }
             }
         }
-        $assigned_tasks = $model->assignedTasks($id);
-        $assigned_tickets = $model->assignedTickets();
-        $assigned_requests = $model->assignedRequests();
-        return $this->render('delete', [
-            'model' => $task,
-            'user' => $model,
-            'task_count' => $assigned_tasks,
-            'ticket_count' => $assigned_tickets,
-            'testrequest_count' => $assigned_requests,
-            'project_count' => is_null($projects) ? 0 : count([
-                $projects
-            ])
+        foreach ($list as $item) {
+            if (isset($item['class]'])) {
+                $data = array_merge($data, $item['class]']::transfer($id));
+            }
+        }
+        return $this->render('transfer', [
+            'user' => $user,
+            'data' => $data,
+            'model' => $model
         ]);
     }
 
-    
-   public function actionDelete($id)
+    public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
-          
-            $model->delete();
+
+            // $model->delete();
+            $model->state_id = User::STATE_DELETED;
+            $model->save();
             if (\Yii::$app->request->isAjax) {
                 return true;
             }
-            
+
             return $this->redirect([
                 'index'
             ]);
@@ -511,13 +438,13 @@ class UserController extends TController
         return $this->render('delete', [
             'model' => $model
         ]);
-    } 
-    
+    }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $Ids = Yii::$app->request->post('ids', []);
+
         $status = User::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -707,18 +634,18 @@ class UserController extends TController
             default:
             case 'view':
 
-                if ($model != null && $model->id != 1)
-                    $this->menu['shadow'] = array(
-                        'label' => '<span class="glyphicon glyphicon-refresh ">Shadow</span>',
-                        'title' => Yii::t('app', 'Login as ' . $model),
-                        'url' => [
-                            '/shadow/session/login',
-                            'id' => $model->id
-                        ],
+                if ($model != null) {
+                    if (! User::isAdmin())
+                        $this->menu['shadow'] = array(
+                            'label' => '<span class="glyphicon glyphicon-refresh ">Shadow</span>',
+                            'title' => Yii::t('app', 'Login as ' . $model),
+                            'url' => [
+                                '/shadow/session/login',
+                                'id' => $model->id
+                            ],
                     /* 'htmlOptions'=>[], */
                     'visible' => User::isManager()
-                    );
-                if ($model != null)
+                        );
                     $this->menu['add-profile'] = array(
                         'label' => '<span class="glyphicon glyphicon-plus">Profile</span>',
                         'title' => Yii::t('app', 'Add Profile'),
@@ -728,7 +655,16 @@ class UserController extends TController
                         ],
                         'visible' => User::isManager()
                     );
-                if ($model != null) {
+
+                    $this->menu['transfer-user'] = array(
+                        'label' => 'Transfer',
+                        'title' => Yii::t('app', 'Transfer'),
+                        'url' => [
+                            'transfer',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
+                    );
                     $this->menu['add-access-card'] = array(
                         'label' => '<span class="glyphicon glyphicon-plus">Access Card</span>',
                         'title' => Yii::t('app', 'Add Access Card'),
@@ -738,8 +674,6 @@ class UserController extends TController
                         ],
                         'visible' => User::hasDepartment('HR') && User::hasRole('Manager')
                     );
-                }
-                if ($model != null)
                     $this->menu['employee-profile'] = array(
                         'label' => '<span class="glyphicon glyphicon-eye-open">Employee Profile</span>',
                         'title' => Yii::t('app', 'View Profile'),
@@ -749,7 +683,6 @@ class UserController extends TController
                         ]
                         // 'visible' => User::isManager()
                     );
-                if ($model != null)
                     $this->menu['changepassword'] = array(
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',
                         'title' => Yii::t('app', 'changepassword'),
@@ -760,7 +693,6 @@ class UserController extends TController
 
                         'visible' => User::isManager()
                     );
-                if ($model != null)
                     $this->menu['update'] = array(
                         'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                         'title' => Yii::t('app', 'Update'),
@@ -769,6 +701,14 @@ class UserController extends TController
                         'visible' => User::isManager()
                     );
 
+                    $this->menu['final-delete'] = array(
+                        'label' => '<span class="glyphicon glyphicon-trash"></span>',
+                        'title' => Yii::t('app', 'Final Delete'),
+                        'url' => $model->getUrl('final-delete'),
+
+                        'visible' => User::isAdmin()
+                    );
+                }
                 $this->menu['manage'] = array(
                     'label' => '<span class="glyphicon glyphicon-list"></span>',
                     'title' => Yii::t('app', 'Manage'),
@@ -777,14 +717,6 @@ class UserController extends TController
                     ],
                     'visible' => User::isManager()
                 );
-                if ($model != null)
-                    $this->menu['final-delete'] = array(
-                        'label' => '<span class="glyphicon glyphicon-trash"></span>',
-                        'title' => Yii::t('app', 'Final Delete'),
-                        'url' => $model->getUrl('final-delete'),
-
-                        'visible' => User::isAdmin()
-                    );
         }
     }
 }

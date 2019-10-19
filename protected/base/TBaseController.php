@@ -288,11 +288,13 @@ abstract class TBaseController extends Controller
         return $this->nav_left;
     }
 
-    public function render($view, $params = [])
+    public static function moduleList()
     {
-        if (\yii::$app->request->isAjax) {
-            return parent::renderAjax($view, $params);
-        }
-        return parent::render($view, $params);
+        $config = include (DB_CONFIG_PATH . 'web.php');
+        //$configConsole = include (DB_CONFIG_PATH . 'console.php');
+        
+        $modules = $config['modules'];
+        
+        return $modules;
     }
 }

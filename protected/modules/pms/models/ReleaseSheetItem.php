@@ -43,10 +43,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return (string) $this->project_id;
     }
 
-    public static function getProjectOptions()
-    {
-        return self::listData(Project::findActive()->all());
-    }
 
     public static function getPlatformOptions()
     {
