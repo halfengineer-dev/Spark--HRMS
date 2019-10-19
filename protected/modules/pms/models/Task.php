@@ -1122,18 +1122,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getTeamUsers()
     {
-        $data = [];
-        $models = Team::find()->where([
-            'project_id' => $this->project_id
-        ]);
-        if (! empty($models)) {
-            foreach ($models->batch() as $models) {
-                foreach ($models as $model) {
-                    $data[$model->user_id] = $model->user;
-                }
-            }
-        }
-        return $data;
+       return $this->project->getTeamUsers();
     }
 
     public static function findActive($state_id = 1)

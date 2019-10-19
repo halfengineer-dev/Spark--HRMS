@@ -325,17 +325,13 @@ class Team extends \app\components\TActiveRecord
 
     public function sendMail($sub, $content, $model = null, $view = null)
     {
-        if (! is_null($view)) {
-            $html = \Yii::$app->mailer->render($view, [
-                'model' => ($model === null) ? $this->project : $model,
-                'content' => $content
-            ]);
-        } else {
-            $html = \Yii::$app->mailer->render('message', [
-                'model' => ($model === null) ? $this->project : $model,
-                'content' => $content
-            ]);
+        if (is_null($view)) {
+            $view = 'message';
         }
+        $html = \Yii::$app->mailer->render($view, [
+            'model' => ($model === null) ? $this->project : $model,
+            'content' => $content
+        ]);
 
         if ($this->user->isActive()) {
             EmailQueue::add([
@@ -347,108 +343,28 @@ class Team extends \app\components\TActiveRecord
         }
     }
 
-    public static function getTeamUsers($id, $count = null)
-    {
-        $query = Team::find()->alias('t')->joinWith('user as u');
-        $query->andWhere([
-            't.project_id' => $id
-        ]);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-
-        if ($count) {
-            return $dataProvider->getCount();
-        } else {
-            return $dataProvider;
-        }
-    }
-
     public function getWorkTime()
     {
-        $finalresult = '0';
-        $results = ProjectStatus::find()->select('SUM(work_time) as totalTime')->where([
+        $query = ProjectStatus::find()->where([
             'project_id' => $this->project_id,
+            'state_id' => ProjectStatus::STATE_APPROVED,
             'created_by_id' => $this->user_id
         ]);
 
-        if ($results) {
-            foreach ($results->each() as $result) {
-                $finalresult = $result->totalTime;
-            }
-            return $finalresult;
-        } else {
-            return $this->projectTimerTime();
-        }
-        return null;
+        return $query->sum('work_time');
     }
 
-    public $totalTimerTime;
-
-    public function projectTimerTime()
-    {
-        $ids = [];
-        $finalresult = '0';
-        $user = User::find()->where([
-            'id' => $this->user_id
-        ]);
-        if ($user) {
-            if ($user->department_id) {
-                $tasks = Task::find()->where([
-                    'project_id' => $this->project_id,
-                    'assign_to_id' => $this->user_id
-                ]);
-                if ($tasks != null) {
-                    foreach ($tasks->each() as $task) {
-                        $ids[] = $task->id;
-                    }
-                }
-
-                if (! empty($ids)) {
-                    $query = Timer::find();
-                    $query->andWhere([
-                        'in',
-                        'task_id',
-                        $ids
-                    ]);
-                    $query->andWhere([
-                        'created_by_id' => $this->user_id
-                    ]);
-
-                    $timers = $query->select('SUM(work_time) as totalTimerTime');
-                    if ($timers != null) {
-                        foreach ($timers->each() as $timer) {
-                            $finalresult = $timer->totalTimerTime;
-                        }
-                    }
-                    return $finalresult;
-                }
-            }
-        }
-
-        return null;
-    }
 
     public function getAvgRate()
     {
-        $avg_rate = 0;
 
         $query = ProjectStatus::find();
-        $query->select('AVG(rate) as avg_rate');
         $query->andWhere([
-            'created_by_id' => $this->user_id
+            'created_by_id' => $this->user_id,
+            'state_id' => ProjectStatus::STATE_APPROVED,
         ]);
-        $model = $query->groupBy('project_id');
-        if ($model != null && isset($model->avg_rate)) {
-            return round($model->avg_rate, 2);
-        }
-
+        
+        $avg_rate = $query->average('rate');
         return round($avg_rate, 2);
     }
 
@@ -460,7 +376,7 @@ class Team extends \app\components\TActiveRecord
         $totalrate = $avg_hrly_rate + $avg_min_rate + $work_time;
         return round($totalrate, 2);
     }
-    
+
     public static function todo($models)
     {
         $departmentPC = Department::findByTitle('PC');
@@ -470,9 +386,9 @@ class Team extends \app\components\TActiveRecord
         $message = \yii::$app->view->renderFile('@app/modules/pms/template/todo.php', [
             'models' => $models
         ]);
-        
+
         $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";
-        
+
         if ($department->title == 'HR' || $department->title == 'IT') {
             $to_mails = [
                 $department->email
@@ -493,5 +409,4 @@ class Team extends \app\components\TActiveRecord
         }
         return $response;
     }
-    
 }

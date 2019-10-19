@@ -179,7 +179,7 @@ class TeamController extends TController
         ])) {
 
             $dataProvider->query->andWhere([
-                'in',
+                'not in',
                 'type_id',
                 [
                     5,
@@ -191,9 +191,9 @@ class TeamController extends TController
                 ]
             ]);
         } else {
-            $dataProvider->query->andWhere([
+           /*  $dataProvider->query->andWhere([
                 'type_id' => \Yii::$app->user->identity->type_id
-            ]);
+            ]); */
         }
 
         return $this->render('todo', [

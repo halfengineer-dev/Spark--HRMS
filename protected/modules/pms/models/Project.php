@@ -649,7 +649,8 @@ class Project extends \app\components\TActiveRecord
         $data = [];
 
         foreach ($this->getTeams()->each() as $model) {
-            $data[$model->user_id] = $model->user;
+            if ($model->user->isActive())
+                $data[$model->user_id] = $model->user;
         }
 
         return $data;
@@ -1133,7 +1134,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject =  $this .  ' :moved to state:' . $this->getState();
+        $subject = $this . ' :moved to state:' . $this->getState();
         return $subject;
     }
 
@@ -1456,10 +1457,10 @@ class Project extends \app\components\TActiveRecord
     protected function processFeed($insert, $changedAttributes)
     {
         if ($insert)
-            $msg = 'Create new ' . $this->label()  ;
+            $msg = 'Create new ' . $this->label();
         else {
             $msg = 'Modified ' . $this->label();
-            
+
             foreach ($changedAttributes as $key => $change) {
                 if (! empty($change)) {
                     if ($key == 'state_id') {
@@ -1672,7 +1673,7 @@ class Project extends \app\components\TActiveRecord
     {
         $count = 0;
 
-        $team_members = Team::getTeamUsers($this->id)->getModels();
+        $team_members = $this->getTeamUsers();
 
         if (! empty($team_members)) {
             foreach ($team_members as $team_member) {
