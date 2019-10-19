@@ -33,7 +33,7 @@ use yii\helpers\Html;
 	</div>
 	<div class="col-md-3">
 
- <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
+ <?php // $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 			<?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>

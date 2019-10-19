@@ -24,6 +24,8 @@ class TimerWidget extends TBaseWidget
 
     public function init()
     {
+        parent::init();
+
         if ($this->model == null || ! ($this->model instanceof Task)) {
             // Throw Exception
         }
@@ -37,17 +39,18 @@ class TimerWidget extends TBaseWidget
 
         $this->time = $this->model->getActualTime();
         $this->visible = (Yii::$app->user->id == $this->model->assign_to_id);
-
-        parent::init();
     }
 
     // TODO:create widget according to workflow widget
     public function renderHtml()
     {
+        if ($this->readOnly) {
+            return $this->model->getActualTime();
+        }
         // VarDumper::dump($this->time);exit;
-        $work_time =  $this->time;
+        $work_time = $this->time;
 
-        $class = ($this->model->getActualTime() > $this->model->estimated_time) ? 'btn btn-danger' : 'btn btn-primary';
+        $class = ($this->model->actual_time > $this->model->estimated_time) ? 'btn btn-danger' : 'btn btn-primary';
         return $this->render('_view', [
             'model' => $this->model,
             'work_time' => $work_time,
