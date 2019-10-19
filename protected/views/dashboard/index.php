@@ -17,6 +17,7 @@ use app\modules\pms\models\Task;
 use yii\helpers\Url;
 use yii\jui\Tabs;
 use yii\bootstrap4\Accordion;
+use app\base\TDashboard;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -77,7 +78,7 @@ echo TBaseDashBox::widget([
 
 	<div class="clearfix"></div>
 <?php
-echo Tabs::widget([
+echo TDashboard::widget([
     'items' => $items
 ]);
 ?>

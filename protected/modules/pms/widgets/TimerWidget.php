@@ -9,6 +9,7 @@ namespace app\modules\pms\widgets;
 use app\components\TBaseWidget;
 use app\modules\pms\models\Task;
 use Yii;
+use yii\helpers\VarDumper;
 
 /**
  * This is just an example.
@@ -20,8 +21,6 @@ class TimerWidget extends TBaseWidget
 
     public $readOnly = true;
 
-    public $time = 0;
-
     public function init()
     {
         parent::init();
@@ -31,24 +30,23 @@ class TimerWidget extends TBaseWidget
         }
 
         if (in_array($this->model->state_id, [
-            Task::STATE_NEW,
+            Task::STATE_ASSIGNED,
             Task::STATE_INPROGRESS
-        ])) {
+        ]) && ($this->model->assign_to_id == \Yii::$app->user->id)) {
             $this->readOnly = false;
         }
 
-        $this->time = $this->model->getActualTime();
-        $this->visible = (Yii::$app->user->id == $this->model->assign_to_id);
     }
 
     // TODO:create widget according to workflow widget
     public function renderHtml()
     {
+        
+        $work_time = $this->model->getActualTime();
+        
         if ($this->readOnly) {
-            return $this->model->getActualTime();
+            return $work_time;
         }
-        // VarDumper::dump($this->time);exit;
-        $work_time = $this->time;
 
         $class = ($this->model->actual_time > $this->model->estimated_time) ? 'btn btn-danger' : 'btn btn-primary';
         return $this->render('_view', [

@@ -19,7 +19,6 @@ use app\modules\pms\models\Platform;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
-use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
 
 /**
@@ -58,7 +57,7 @@ class Request extends \app\components\TActiveRecord
         return 'TR-' . $this->id . ':' . $this->title;
     }
 
-    public  function getPlatformOptions()
+    public function getPlatformOptions()
     {
         return self::listData(Platform::find()->all());
     }
@@ -241,7 +240,9 @@ class Request extends \app\components\TActiveRecord
     {
         return self::listData(User::findActive()->andWhere([
             'role_id' => UserRole::findByRank('1000')->id
-        ])->cache()->all());
+        ])
+            ->cache()
+            ->all());
     }
 
     public function getAssignTo()
@@ -255,7 +256,9 @@ class Request extends \app\components\TActiveRecord
     {
         $assignTo = User::findActive()->andWhere([
             'type_id' => '9'
-        ])->cache()->all();
+        ])
+            ->cache()
+            ->all();
         return self::listData($assignTo);
     }
 
@@ -584,7 +587,7 @@ class Request extends \app\components\TActiveRecord
             switch ($this->state_id) {
                 case self::STATE_REJECTED:
                     break;
-                case self::STATE_ASSIGNED: 
+                case self::STATE_ASSIGNED:
                     break;
                 case self::STATE_INPROGRESS:
                     $this->start_date = date("Y-m-d");
@@ -593,7 +596,7 @@ class Request extends \app\components\TActiveRecord
                     $this->end_date = date('Y-m-d');
                     break;
                 case self::STATE_HOLD:
-                    //$this->start_date = date("Y-m-d");
+                    // $this->start_date = date("Y-m-d");
                     break;
                 case self::STATE_CLOSED:
                     // $this->end_date = date("Y-m-d H:i:s");
@@ -634,7 +637,7 @@ class Request extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject =  $this .  ' :moved to state:' . $this->getState();
+        $subject = $this . ' :moved to state:' . $this->getState();
         return $subject;
     }
 
@@ -760,15 +763,15 @@ class Request extends \app\components\TActiveRecord
         return $months;
     }
 
-    public static function getMonthlyClosed($month, $year, $company_id = null)
+    public static function getMonthlyClosed($month, $company_id = null)
     {
         $query = self::find()->alias('r');
         $query->where([
-            'MONTH(r.`end_date`)' => $month
+            'like',
+            'end_date',
+            $month
         ]);
-        $query->andWhere([
-            'YEAR(r.`end_date`)' => $year
-        ]);
+
         $query->andWhere([
             'r.state_id' => self::STATE_CLOSED
         ]);
@@ -777,21 +780,17 @@ class Request extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query
-        ]);
 
-        return isset($dataProvider->count) ? (int) $dataProvider->count : 0;
+        return $query->count();
     }
 
-    public static function getMonthlyResult($month, $year, $result, $company_id = null)
+    public static function getMonthlyResult($month, $result, $company_id = null)
     {
         $query = self::find()->alias('r')->joinWith('project as p');
         $query->where([
-            'MONTH(r.`end_date`)' => $month
-        ]);
-        $query->andWhere([
-            'YEAR(r.`end_date`)' => $year
+            'like',
+            'end_date',
+            $month
         ]);
         $query->andWhere([
             'r.result' => $result
@@ -801,11 +800,8 @@ class Request extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query
-        ]);
 
-        return isset($dataProvider->count) ? (int) $dataProvider->count : 0;
+        return $query->count();
     }
 
     public static function addTestData($count = 1)
@@ -837,18 +833,13 @@ class Request extends \app\components\TActiveRecord
 
     public static function getTestingCount()
     {
-        $count = 0;
-        $request = new Request();
         $request = Request::find()->where([
             'not in',
             'state_id',
             Request::STATE_CLOSED,
             Request::STATE_HOLD
         ]);
-        if (! empty($request)) {
-            return $request->count();
-        }
-        return $count;
+        return $request->count();
     }
 
     public function getTimers()
@@ -871,8 +862,7 @@ class Request extends \app\components\TActiveRecord
      */
     public function getActiveTimer()
     {
-        return Timer::find()->where([
-            'request_id' => $this->id,
+        return $this->getTimers()->andWhere([
             'state_id' => Timer::STATE_START
         ])->one();
     }
@@ -891,9 +881,7 @@ class Request extends \app\components\TActiveRecord
 
     public function isDelayed()
     {
-        $start_date = $this->start_date;
         $end_date = $this->end_date;
-        $begin = strtotime($start_date);
         $now = time() - (1 * 24 * 60 * 60);
         $end = strtotime($end_date);
         if ($now > $end && $this->state_id < self::STATE_INREVIEW)
@@ -1008,14 +996,20 @@ class Request extends \app\components\TActiveRecord
 
     public function getWorkTime()
     {
-        $total = 0;
-        $timer = Timer::find()->where([
-            'request_id' => $this->id
-        ]);
-        foreach ($timer->each() as $time) {
-            $total += $time->work_time;
+        $this->actual_time = $this->getTimers()
+        ->where([
+            'state_id' => Timer::STATE_STOP
+        ])
+        ->sum('work_time');
+        
+        if (is_null($this->actual_time)) {
+            $this->actual_time = 0;
         }
-        return gmdate("H:i:s", $total);
+        $this->updateAttributes([
+            'actual_time'
+        ]);
+        
+        return gmdate("H:i:s", $this->actual_time);
     }
 
     public function isAllowed()
@@ -1023,7 +1017,7 @@ class Request extends \app\components\TActiveRecord
         if (User::hasDepartment("QA"))
             return true;
 
-        if (Yii::$app->user->identity->hasRole("Manager"))
+        if (User::hasRankGreaterThan(1000))
             return true;
 
         if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id)

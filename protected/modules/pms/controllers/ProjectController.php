@@ -106,7 +106,7 @@ class ProjectController extends TController
                     ],
                     [
                         'actions' => [
-                           // 'index',
+                            // 'index',
                             'view',
                             'calendar',
                             'my',
@@ -399,14 +399,11 @@ class ProjectController extends TController
     {
         $model = $this->findModel($id);
 
-        $model->loadDefaultValues();
+
 
         if (isset($action) && $action == 'remove') {
             $model->removeTeam($user);
-            $this->redirect([
-                'view',
-                'id' => $model->id
-            ]);
+            $this->redirect($model->getUrl());
         }
         // Find Project Team
         $subQuery = Team::find()->select('user_id')->where([
@@ -449,7 +446,7 @@ class ProjectController extends TController
                 $response['status'] = 'OK';
                 return $response;
             }
-            Yii::$app->session->setFlash('success1', 'Team successfully updated');
+            Yii::$app->session->setFlash('success', 'Team successfully updated');
         }
         $this->updateMenuItems($model);
         return $this->render('assign', [
@@ -502,7 +499,7 @@ class ProjectController extends TController
         ]);
     }
 
-    public function actionMessage($id = null)
+    public function actionMessage($id)
     {
         $model = $this->findModel($id);
         $project_title = Html::encode($model->title);
@@ -514,30 +511,16 @@ class ProjectController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if (isset($post['Project'])) {
+        if ($model->load($post) && $model->validate()) {
 
-            if ($post['Project']['title'] == null) {
-                $model->addError('title', 'Subject cannot be blank');
-            }
-            if ($post['Project']['description'] == null) {
-                $model->addError('description', 'Message cannot be blank');
-            }
-            if ($post['Project']['title'] != null && $post['Project']['description'] != null) {
-                $model->description = $post['Project']['description'];
-                $model->title = $post['Project']['title'];
-                // $view = \yii::$app->view->renderFile('@app/modules/pms/template/projectMeeting.php', [
-                // 'model' => $this
-                // ]);
-                $view = 'projectMeeting.php';
-                $subject = $id . '-' . $project_title . ': ' . $post['Project']['title'];
-                $content = $id . '-' . $project_title . ': ' . $post['Project']['title'];
-                $model->sendMailToTeam($subject, $content, $model, $view);
-                Yii::$app->session->setFlash('success', 'Your Message has been sent!');
-                $this->redirect(array(
-                    'view',
-                    'id' => $id
-                ));
-            }
+            $content = \yii::$app->view->renderFile('@app/modules/pms/template/projectMeeting.php', [
+            'model' => $this
+            ]);
+            $view = 'projectMeeting.php';
+            $subject = $id . '-' . $project_title . ': ' . $post['Project']['title'];
+            $model->sendMailToTeam($subject, $content, $model, $view);
+            Yii::$app->session->setFlash('success', 'Your Message has been sent!');
+            $this->redirect($model->getUrl());
         }
 
         return $this->render('message', [
@@ -550,10 +533,7 @@ class ProjectController extends TController
         $model = $this->findModel($id);
         $model->deleteZeroHoursMembers();
 
-        $this->redirect([
-            'view',
-            'id' => $model->id
-        ]);
+        return $this->redirect($model->getUrl());
     }
 
     public function actionTeam()
