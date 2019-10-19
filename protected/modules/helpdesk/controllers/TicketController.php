@@ -44,7 +44,8 @@ class TicketController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
+                            'mass',
+                            'index'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -54,7 +55,7 @@ class TicketController extends TController
                     [
                         'actions' => [
                             'my',
-                            'index',
+
                             'add',
                             'view',
                             'clone',
@@ -64,7 +65,8 @@ class TicketController extends TController
                             'select',
                             'category',
                             'conclusion',
-                            'update'
+                            'update',
+                            'pending'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -84,7 +86,42 @@ class TicketController extends TController
     public function actionMy()
     {
         $searchModel = new TicketSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, Yii::$app->user->id);
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            'r.created_by_id' => Yii::$app->user->id
+        ]);
+        /*
+         * $dataProvider->query->andWhere([
+         * '!=',
+         * 'r.state_id',
+         * Ticket::STATE_FIXED
+         * ]);
+         */
+
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionPending()
+    {
+        $searchModel = new TicketSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            'r.assign_to_id' => Yii::$app->user->id
+        ]);
+        $dataProvider->query->andWhere([
+            'in',
+            'r.state_id',
+            [
+                Ticket::STATE_FIXED
+            ]
+        ]);
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -101,6 +138,7 @@ class TicketController extends TController
     {
         $searchModel = new TicketSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -436,6 +474,7 @@ class TicketController extends TController
                 }
                 break;
             case 'my':
+            case 'pending':
             case 'index':
                 {
                     $this->menu['add'] = [

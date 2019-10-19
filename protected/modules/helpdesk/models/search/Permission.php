@@ -5,7 +5,6 @@
  */
 namespace app\modules\helpdesk\models\search;
 
-use app\models\User;
 use app\modules\helpdesk\models\Permission as PermissionModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
@@ -84,18 +83,6 @@ class Permission extends PermissionModel
             ->joinWith('type as y')
             ->joinWith('assignTo as at')
             ->joinWith('createdBy as cb');
-
-        if (! User::isAdmin()) {
-            $query->where([
-                'or',
-                [
-                    't.assign_to_id' => \Yii::$app->user->id
-                ],
-                [
-                    't.created_by_id' => \Yii::$app->user->id
-                ]
-            ]);
-        }
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

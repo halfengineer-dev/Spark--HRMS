@@ -77,35 +77,13 @@ class Ticket extends TicketModel
      *
      * @return ActiveDataProvider
      */
-    public function search($params, $user_id = null)
+    public function search($params)
     {
         $query = TicketModel::find()->alias('r')
             ->joinWith('helpdesk as h')
             ->joinWith('type as t')
             ->joinWith('assignTo as at')
-            ->joinWith('createdBy as m')
-            ->where([
-            '!=',
-            'r.state_id',
-            Ticket::STATE_FIXED
-        ]);
-
-        if ($user_id != null) {
-            $query->andWhere([
-                'r.created_by_id' => $user_id
-            ]);
-        }
-        if (empty($this->helpdesk_id) && ! \Yii::$app->user->identity->hasRank("100000")) {
-            $query->andWhere([
-                'or',
-                [
-                    'r.assign_to_id' => \Yii::$app->user->id
-                ],
-                [
-                    'r.created_by_id' => \Yii::$app->user->id
-                ]
-            ]);
-        }
+            ->joinWith('createdBy as m');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
