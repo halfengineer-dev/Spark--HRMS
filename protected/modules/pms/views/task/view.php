@@ -38,41 +38,41 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="col-sm-6">
-			<div class="row">
-			<div class="col-sm-8">
+				<div class="row">
+					<div class="col-sm-8">
             				<?php
-            if ($model->conclusion != null) {
-                ?>		<div class="panel-heading panel-bg">
-    			<h5><strong>CONCLUSION : </strong></h5>
-   			 </div>
-   			 <div class="panel-body">
-   			 	 <p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
-   			 </div>
-					
-				<hr />
+                if ($model->conclusion != null) {
+                    ?>		<div class="panel-heading panel-bg">
+							<h5>
+								<strong>CONCLUSION : </strong>
+							</h5>
+						</div>
+						<div class="panel-body">
+							<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+						</div>
+
+						<hr />
 						<?php }?>
 						
 					
-					<div class="panel-heading panel-bg"><h5><strong>DESCRIPTION : </strong></h5></div>
-					 <div class="panel-body">
-					<p> <?php  echo HtmlPurifier::process($model->description);?></p>
-					 </div>
-			</div>
-			<div class="col-sm-4">
+					<div class="panel-heading panel-bg">
+							<h5>
+								<strong>DESCRIPTION : </strong>
+							</h5>
+						</div>
+						<div class="panel-body">
+							<p> <?php  echo HtmlPurifier::process($model->description);?></p>
+						</div>
+					</div>
+					<div class="col-sm-4">
         			<?php if($model->state_id == Task::STATE_NEW || $model->state_id == Task::STATE_ASSIGNED || $model->state_id == Task::STATE_INPROGRESS) {?>
         				 <?php
-        
-            if (Yii::$app->user->id == $model->assign_to_id) {
-                echo TimerWidget::widget([
-                    'model' => $model,
-                    'model_id' => $model->id
-                ]);
-            }
+
             ?>
         			<?php } ?>	
 			</div>
-			</div>
-		
+				</div>
+
 
 			</div>
 
@@ -105,8 +105,14 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             'start_date:date',
             'end_date:date',
-            'EstimatedTime',
-            'ActualTime',
+            'estimatedTime',
+            [
+                'attribute' => 'actual_time',
+                'format' => 'raw',
+                'value' => TimerWidget::widget([
+                    'model' => $model
+                ])
+            ],
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
