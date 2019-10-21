@@ -271,6 +271,9 @@ class Request extends \app\components\TActiveRecord
             if (empty($this->end_date)) {
                 $this->end_date = date('Y-m-d');
             }
+            if (empty($this->actual_time)) {
+                $this->actual_time = 0;
+            }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
