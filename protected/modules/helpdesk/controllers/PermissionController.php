@@ -114,7 +114,10 @@ class PermissionController extends TController
             'in',
             't.state_id',
             [
-                Permission::STATE_FIXED
+                Permission::STATE_FIXED,
+                Permission::STATE_INPROGRESS,
+                Permission::STATE_NEW,
+                Permission::STATE_HOLD
             ]
         ]);
 

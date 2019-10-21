@@ -118,7 +118,10 @@ class TicketController extends TController
             'in',
             'r.state_id',
             [
-                Ticket::STATE_FIXED
+                Ticket::STATE_INPROGRESS,
+                Ticket::STATE_NEW,
+                Ticket::STATE_ASSIGNED,
+                Ticket::STATE_HOLD
             ]
         ]);
 
