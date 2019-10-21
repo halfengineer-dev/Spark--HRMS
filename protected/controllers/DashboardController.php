@@ -74,10 +74,10 @@ class DashboardController extends TController
                 'label' => 'TODO',
                 'url' => Url::toRoute('/pms/team/my-todo')
             ],
-            [
+        /*     [
                 'label' => 'Todays Release Sheet',
                 'url' => Url::toRoute('/pms/release-sheet/today')
-            ],
+            ], */
             [
                 'label' => 'Leave Applications',
                 'url' => Url::toRoute('/attendance/leave-request/pending')
