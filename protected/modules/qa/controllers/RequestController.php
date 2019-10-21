@@ -498,7 +498,7 @@ class RequestController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['reassign'] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                            'label' => '<span class="glyphicon glyphicon-pencil"></span> Re-Assign',
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign'),
                             'visible' => User::hasRole('Manager')

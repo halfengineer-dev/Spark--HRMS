@@ -21,7 +21,7 @@ use yii\helpers\Html;
     echo $form->errorSummary($model);
     ?>
 
-       <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','readonly' => 'readonly']) ?>
+       <?php //echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','readonly' => 'readonly']) ?>
 	 		
 
 

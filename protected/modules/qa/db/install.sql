@@ -137,6 +137,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_request` (
   `check_date` datetime DEFAULT NULL,
   `start_date` datetime DEFAULT NULL,
   `end_date` datetime DEFAULT NULL,
+  `actual_time` int(11) NOT NULL,
   `result` text COLLATE utf8_unicode_ci NOT NULL,
   `created_on` datetime DEFAULT NULL,
   `update_time` datetime DEFAULT NULL,
