@@ -730,7 +730,6 @@ class Task extends \app\components\TActiveRecord
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NEW:
-                    break;
                 case self::STATE_ASSIGNED:
                     $sub = 'New Task Assigned : ' . $this->id . $this->title;
                     $this->assignTaskMail($sub);
@@ -747,7 +746,7 @@ class Task extends \app\components\TActiveRecord
                     break;
             }
 
-            $this->project->sendMailToTeam($sub, $content);
+            //$this->project->sendMailToTeam($sub, $content);
             $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
