@@ -90,7 +90,10 @@ class Task extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return self::listData(Project::findActive()->all());
+        if (User::hasRankGreaterThan(9000)) {
+            return self::listData(Project::findActive()->all());
+        }
+        return self::listData(Project::getMy()->all());
     }
 
     public static function getTypeOptions()
@@ -746,7 +749,7 @@ class Task extends \app\components\TActiveRecord
                     break;
             }
 
-            //$this->project->sendMailToTeam($sub, $content);
+            // $this->project->sendMailToTeam($sub, $content);
             $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);

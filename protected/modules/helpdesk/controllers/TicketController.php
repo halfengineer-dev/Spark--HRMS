@@ -24,6 +24,8 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\helpdesk\models\Permission;
+use yii\helpers\VarDumper;
 
 /**
  * TicketController implements the CRUD actions for Ticket model.
@@ -66,7 +68,8 @@ class TicketController extends TController
                             'category',
                             'conclusion',
                             'update',
-                            'pending'
+                            'pending',
+                            'convert'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -164,6 +167,25 @@ class TicketController extends TController
         return $this->render('reassign', [
             'model' => $model
         ]);
+    }
+
+    public function actionConvert($id)
+    {
+        $model = $this->findModel($id);
+        if ($model != null) {
+            $data = $model->attributes;
+            $permission = new Permission();
+            $permission->loadDefaultValues();
+            $permission->setAttributes($data);
+            
+            if ($permission->save()) {
+                $model->state_id = Ticket::STATE_FIXED;
+                $model->save();
+                return $this->redirect($permission->getUrl());
+            }else{
+                VarDumper::dump($permission->getErrors());die;
+            }
+        }
     }
 
     /**
@@ -407,7 +429,7 @@ class TicketController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Ticket::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -552,6 +574,12 @@ class TicketController extends TController
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         ];
+                        $this->menu['convert'] = [
+                            'label' => '<span class="glyphicon glyphicon-copy">Convert</span>',
+                            'title' => Yii::t('app', 'Convert to permission'),
+                            'url' => $model->getUrl('convert')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
@@ -576,8 +604,8 @@ class TicketController extends TController
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::isAdmin ()
                         ];
                     }
                 }

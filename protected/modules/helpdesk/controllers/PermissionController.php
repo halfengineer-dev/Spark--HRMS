@@ -24,6 +24,7 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\helpdesk\models\Ticket;
 
 /**
  * PermissionController implements the CRUD actions for Permission model.
@@ -62,7 +63,8 @@ class PermissionController extends TController
                             'clone',
                             'ajax',
                             'reassign',
-                            'pending'
+                            'pending',
+                            'convert'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -335,6 +337,22 @@ class PermissionController extends TController
         }
         return $response;
     }
+    public function actionConvert($id)
+    {
+        $model = $this->findModel($id);
+        if ($model != null) {
+            $data = $model->attributes;
+            $ticket = new Ticket();
+            $ticket->loadDefaultValues();
+            $ticket->setAttributes($data);
+            $ticket->estimated_time = 1800;
+            if ($ticket->save()) {
+                $model->state_id = Permission::STATE_FIXED;
+                $model->save();
+                return $this->redirect(['ticket/view','id' =>$ticket->id]);
+            }
+        }
+    }
 
     public function actionReassign($id)
     {
@@ -445,6 +463,12 @@ class PermissionController extends TController
                         'url' => [
                             'index'
                         ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['convert'] = [
+                        'label' => '<span class="glyphicon glyphicon-list">Convert</span>',
+                        'title' => Yii::t('app', 'Convert To Ticket'),
+                        'url' => $model->getUrl('convert')
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {

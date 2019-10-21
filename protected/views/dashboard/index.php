@@ -30,7 +30,7 @@ echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([
-                '/pms/task/index'
+                '/pms/task/my'
             ]),
 
             'data' => Task::getMy()->count(),
@@ -38,7 +38,7 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/pms/project/index'
+                '/pms/project/my'
             ]),
 
             'data' => Project::getMy()->count(),

@@ -56,7 +56,7 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-                            
+
                             'index',
                             'add',
                             'update',
@@ -71,7 +71,7 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-                             'project',
+                            'project',
                             // 'issue',
                             'view',
                             'more',
@@ -102,13 +102,13 @@ class TaskController extends TController
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
 
-
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    public function actionProject($id )
+
+    public function actionProject($id)
     {
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
@@ -127,12 +127,13 @@ class TaskController extends TController
             't.type_id',
             Task::TYPE_ISSUE
         ]);
-        
+
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
+
     public function actionMy()
     {
         $searchModel = new TaskSearch();
@@ -248,6 +249,7 @@ class TaskController extends TController
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
         }
+
         if ($ticket_id != null) {
             $ticket = Ticket::findOne($ticket_id);
             if ($ticket == null) {
@@ -293,6 +295,13 @@ class TaskController extends TController
 
                 return $this->redirect($model->getUrl());
             }
+        }
+
+        if ($id == null) {
+            $this->updateMenuItems();
+            return $this->render('select', [
+                'model' => $model
+            ]);
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -526,7 +535,6 @@ class TaskController extends TController
                     ];
                 }
                 break;
-
 
             default:
             case 'view':
