@@ -94,7 +94,7 @@ class Feedback extends FeedbackModel
     public function search($params)
     {
         $query = FeedbackModel::find()->alias('f')
-        ->joinWith('managers as m')
+        ->joinWith('manager as m')
         ->joinWith('createdBy as cb')
         ->joinWith('goal as g')
         ->joinWith('department as d');

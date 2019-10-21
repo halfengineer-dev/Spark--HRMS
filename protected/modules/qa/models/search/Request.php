@@ -29,7 +29,8 @@ class Request extends RequestModel
                     'state_id',
                     'type_id',
                     'priority_id',
-                    'progress_id'
+                    'progress_id',
+                    'actual_time'
                 ],
                 'integer'
             ],
@@ -128,7 +129,8 @@ class Request extends RequestModel
             'r.state_id' => $this->state_id,
             'r.type_id' => $this->type_id,
             'r.priority_id' => $this->priority_id,
-            'r.progress_id' => $this->progress_id
+            'r.progress_id' => $this->progress_id,
+            'r.actual_time' => $this->actual_time
         ]);
 
         $query->andFilterWhere([

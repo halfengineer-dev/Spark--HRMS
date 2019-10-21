@@ -39,6 +39,7 @@ use yii\helpers\Html;
  * @property string $check_date
  * @property string $start_date
  * @property string $end_date
+ * @property integer $actual_time
  * @property string $result
  * @property string $created_on
  * @property string $update_time
@@ -359,7 +360,8 @@ class Request extends \app\components\TActiveRecord
                     'assign_to_id',
                     'created_on',
                     'update_time',
-                    'result'
+                    'result',
+                    'actual_time'
                 ],
                 'safe'
             ],
@@ -464,6 +466,7 @@ class Request extends \app\components\TActiveRecord
             'check_date' => Yii::t('app', 'Check Date'),
             'start_date' => Yii::t('app', 'Start Date'),
             'end_date' => Yii::t('app', 'End Date'),
+            'actual_time' => Yii::t('app', 'Actual Time'),
             'result' => Yii::t('app', 'Result'),
             'created_on' => Yii::t('app', 'Created On'),
             'update_time' => Yii::t('app', 'Update Time'),
@@ -697,6 +700,7 @@ class Request extends \app\components\TActiveRecord
         $json['check_date'] = $this->check_date;
         $json['start_date'] = $this->start_date;
         $json['end_date'] = $this->end_date;
+        $json['actual_time'] = $this->actual_time;
         $json['result'] = $this->result;
         $json['created_on'] = $this->created_on;
         $json['assign_to_id'] = $this->assign_to_id;
@@ -819,6 +823,7 @@ class Request extends \app\components\TActiveRecord
             $model->check_date = $faker->dateTime($max = 'now', $timezone = null);
             $model->start_date = $faker->dateTime($max = 'now', $timezone = null);
             $model->end_date = $faker->dateTime($max = 'now', $timezone = null);
+            $model->actual_time = 1;
             $model->result = $faker->text;
             $model->assign_to_id = 1;
             $model->save();
