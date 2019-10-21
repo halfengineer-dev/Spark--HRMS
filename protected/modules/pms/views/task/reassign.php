@@ -12,25 +12,25 @@ use yii\helpers\Html;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Helpdesk'),
+    'label' => Yii::t('app', 'pms'),
     'url' => [
-        '/helpdesk'
+        '/pms'
     ]
 ];
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Tickets'),
+    'label' => Yii::t('app', 'Task'),
     'url' => [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+$this->params['breadcrumbs'][] = Yii::t('app', 'Reassign');
 ;
 ?>
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
 
-			<div class="ticket-index">
+			<div class="task-index">
 
 <?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
