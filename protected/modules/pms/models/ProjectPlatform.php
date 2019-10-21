@@ -41,7 +41,6 @@ class ProjectPlatform extends \app\components\TActiveRecord
         return self::listData(Platform::findActive()->all());
     }
 
-
     const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;
@@ -95,6 +94,14 @@ class ProjectPlatform extends \app\components\TActiveRecord
             }
         } else {}
         return parent::beforeValidate();
+    }
+
+    public static function getProjectOptions()
+    {
+        if (User::hasRankGreaterThan(9000)) {
+            return self::listData(Project::findActive()->all());
+        }
+        return self::listData(Project::getMy()->all());
     }
 
     /**

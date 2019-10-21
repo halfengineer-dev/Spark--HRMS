@@ -27,7 +27,7 @@ use yii\helpers\Html;
 
 		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
 	 		
-
+ 
 
 		 <?php echo $form->field($model, 'repo_url')->textInput(['maxlength' => 256]) ?>
 	 		
