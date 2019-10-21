@@ -46,7 +46,7 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/helpdesk/ticket'
+                '/helpdesk/ticket/my'
             ]),
 
             'data' => Ticket::getMy()->count(),
