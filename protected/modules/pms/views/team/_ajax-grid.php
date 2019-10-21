@@ -44,6 +44,7 @@ echo TGridView::widget([
         'class' => 'table table-bordered'
     ],
     'columns' => [
+        'id',
         [
 
             'attribute' => 'user_id',
@@ -95,16 +96,15 @@ echo TGridView::widget([
             'visible' => User::hasRole('Manager'),
             'buttons' => [
                 'delete' => function ($url, $model, $key) {
-                    if ($model->getWorkTime() == null) {
-                        return Html::a("<span class='fa fa-trash-o' title='Delete'></span> ", [
-                            'project/assign',
-                            'id' => $model->project_id,
-                            'action' => 'remove',
-                            'user' => $model->user_id
-                        ], [
-                            'class' => 'btn btn-danger'
-                        ]);
-                    }
+
+                    return Html::a("<span class='fa fa-trash-o' title='Delete'></span> ", [
+                        'project/assign',
+                        'id' => $model->project_id,
+                        'action' => 'remove',
+                        'user' => $model->user_id
+                    ], [
+                        'class' => 'btn btn-danger'
+                    ]);
                 }
             ]
         ]
