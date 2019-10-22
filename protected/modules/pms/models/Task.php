@@ -11,6 +11,7 @@
  */
 namespace app\modules\pms\models;
 
+use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
 use app\modules\gitlab\models\Commit;
@@ -85,7 +86,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $this->getPriority() . '] '. '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
+        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
     }
 
     public static function getProjectOptions()
@@ -751,7 +752,14 @@ class Task extends \app\components\TActiveRecord
                     break;
             }
 
-            $this->project->sendMailToTeam($sub, $content);
+            foreach ($this->project->getTeamList() as $user) {
+                EmailQueue::add([
+                    'model' => $this,
+                    'to' => $user->email,
+                    'subject' => $sub,
+                    'html' => $content
+                ], true);
+            }
             $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
@@ -781,7 +789,13 @@ class Task extends \app\components\TActiveRecord
     {
         $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         $msg .= $this->linkify();
-        return $msg;
+
+        $html = \Yii::$app->mailer->render('@app/modules/pms/template/task.php', [
+            'model' => $this,
+            'content' => $msg
+        ]);
+
+        return $html;
     }
 
     public function asJson($with_relations = false)

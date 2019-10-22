@@ -337,6 +337,7 @@ class PermissionController extends TController
         }
         return $response;
     }
+
     public function actionConvert($id)
     {
         $model = $this->findModel($id);
@@ -349,7 +350,10 @@ class PermissionController extends TController
             if ($ticket->save()) {
                 $model->state_id = Permission::STATE_FIXED;
                 $model->save();
-                return $this->redirect(['ticket/view','id' =>$ticket->id]);
+                return $this->redirect([
+                    'ticket/view',
+                    'id' => $ticket->id
+                ]);
             }
         }
     }
@@ -465,12 +469,7 @@ class PermissionController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['convert'] = [
-                        'label' => '<span class="glyphicon glyphicon-list">Convert</span>',
-                        'title' => Yii::t('app', 'Convert To Ticket'),
-                        'url' => $model->getUrl('convert')
-                        // 'visible' => User::isAdmin ()
-                    ];
+
                     if ($model != null) {
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
@@ -478,6 +477,12 @@ class PermissionController extends TController
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
+                        $this->menu['convert'] = [
+                            'label' => '<span class="glyphicon glyphicon-list">Convert</span>',
+                            'title' => Yii::t('app', 'Convert To Ticket'),
+                            'url' => $model->getUrl('convert')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus">Add to Task</span>',
                             'title' => Yii::t('app', 'Add to Task'),
