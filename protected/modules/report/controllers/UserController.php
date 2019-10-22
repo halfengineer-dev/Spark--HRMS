@@ -41,14 +41,13 @@ class UserController extends TController
                 'rules' => [
                     [
                         'actions' => [
+                            'employee',
                             'report',
                             'status'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'Marketing',
-                            'Project Coordinator',
-                            'HR'
+                        'ranks' => [
+                            '>10000'
                         ]
                     ],
                     [
@@ -143,7 +142,12 @@ class UserController extends TController
             'company_id' => $company_id
         ]);
     }
+    public function actionEmployee()
+    {
+        
 
+        return $this->render('employee');
+    }
     public function actionReport($duration = 'yearly', $company_id = null, $year = null)
     {
 

@@ -39,27 +39,31 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
 			<header class="panel-heading head-border"> <?php echo Yii::t('app','Users');?> </header>
 			<div class="task-index panel-body">
 
-				<ul class="nav nav-tabs">
-					<li <?php if($duration == 'yearly'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['report', 'duration' => 'yearly','id'=> isset($company_id)?$company_id:null])?>">Yearly</a></li>
-					<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['report', 'duration' => 'monthly','id'=>  isset($company_id)?$company_id:null])?>">Monthly</a></li>
 
-				</ul>
-				<div class=" row mb-20 mt-20">
+		<div class=" row mb-20 mt-20">
 							 <?php
         $form = TActiveForm::begin([
+            'action' => Url::toRoute('/report/user/report'),
             'id' => 'user-form',
             'method' => "GET"
         ]);
         ?>
-     	
-			<div class="col-sm-6">
+   			<div class="col-md-4">
 						<label>Company</label>
             <?php
 
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Company---',
+                'class' => 'form-control'
+            ]);
+            ?>
+        </div>  	
+			<div class="col-md-4">
+						<label>Durtaion</label>
+            <?php
+
+            echo Html::dropDownList('duration', $duration, ['yearly' =>'Yearly','monthly'=>'Monthly'], [
+               // 'prompt' => '---Select ---',
                 'class' => 'form-control'
             ]);
             ?>
@@ -70,7 +74,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
 <?php
 echo DatePicker::widget([
     'name' => 'year',
-    'value' => date('Y-m-d'),
+    'value' => ($duration == 'yearly') ?$year .'-01-01':$year .'-01',
     'dateFormat' => ($duration == 'yearly') ? 'yyyy' : 'yyyy-MM',
     'options' => [
         'autoclose' => true,
@@ -94,7 +98,6 @@ echo DatePicker::widget([
 <?php TActiveForm::end(); ?>
 </div>
   <?php
-
 
 echo Highcharts::widget([
     'options' => [
