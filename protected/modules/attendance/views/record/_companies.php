@@ -215,12 +215,4 @@ $form = TActiveForm::begin([
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script>
-$('select').on('change', function (e) { 
-    var optionSelected = $("option:selected", this);
-    var valueSelected = this.value;
-    var newUrl = "<?php echo Url::toRoute(['record/index?id='])?>"+valueSelected;
-    window.location.href = newUrl;
-});
-</script>
 

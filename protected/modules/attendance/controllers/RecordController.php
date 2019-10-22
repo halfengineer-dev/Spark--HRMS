@@ -607,12 +607,12 @@ class RecordController extends TController
             ])
                 ->orderBy('u.full_name ASC');
         }
-
-        if (\yii::$app->request->isAjax && $model->load(\yii::$app->request->get())) {
+        $get = \yii::$app->request->get();
+        if (\yii::$app->request->isAjax && $model->load($get)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load(\yii::$app->request->get())) {
+        if ($model->load($get)) {
             $date = $get['Record']['day'];
         }
 
@@ -748,7 +748,7 @@ class RecordController extends TController
             $year = date('Y', strtotime($ndate));
         }
 
-        $query = User::findActive()->andWhere([
+        $query = User::find()->andWhere([
             'not in',
             'role_id',
             [
