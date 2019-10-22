@@ -154,9 +154,11 @@ class Project extends \app\components\TActiveRecord
 
     public function getTeamList()
     {
-        return Team::find()->where([
-            'project_id' => $this->id
-        ])->all();
+        $query = User::findActive()->joinWith('pmsTeams as team')->orderBy('full_name ASC');
+        $query->andWhere([
+            'team.project_id' => $this->id
+        ]);
+        return $query->all();
     }
 
     public function getPlatformsOptions()
@@ -640,11 +642,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getTeamUsers()
     {
-        $query = User::findActive()->joinWith('pmsTeams as team')->orderBy('full_name ASC');
-        $query->andWhere([
-            'team.project_id' => $this->id
-        ]);
-        return self::listData($query->all());
+        return self::listData($this->getTeamList());
     }
 
     /**

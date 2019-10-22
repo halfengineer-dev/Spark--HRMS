@@ -458,7 +458,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = $this .  ' :State Changed to ' . $this->getState();
+        $subject = $this . ' :State Changed to ' . $this->getState();
         return $subject;
     }
 
@@ -509,7 +509,7 @@ class Permission extends \app\components\TActiveRecord
 
         Notification::create([
             'to_user_id' => $this->assignTo->id,
-            'created_by_id' => \Yii::$app->user->id,
+            'created_by_id' => yii::$app->user->id,
             'model' => $this,
             'title' => $sub,
             'html' => $message
@@ -669,32 +669,31 @@ class Permission extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
-        
+
         if ($this->helpdesk->manager_id == Yii::$app->user->id) {
             return true;
         }
-        
+
         if ($this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
-        
+
         return parent::isAllowed();
     }
-    
+
     public static function getMy()
     {
         $query = self::find();
         $query->andWhere([
             'assign_to_id' => Yii::$app->user->id
         ]);
-        
+
         return $query;
     }
-    
+
     public static function getMyProvider()
     {
         $dataProvider = new ActiveDataProvider([

@@ -117,7 +117,8 @@ echo \app\components\TDetailView::widget([
 
         [
             'attribute' => 'manager_id',
-            'value' => $model->getManager()
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('manager_id')
         ],
         [
             'attribute' => 'department_id',
