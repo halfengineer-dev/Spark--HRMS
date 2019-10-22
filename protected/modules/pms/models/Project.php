@@ -615,9 +615,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getTasksCount()
     {
-        return $this->hasMany(Task::className(), [
-            'project_id' => 'id'
-        ])
+        return $this->getTasks()
             ->andWhere([
             '!=',
             'type_id',
@@ -628,32 +626,25 @@ class Project extends \app\components\TActiveRecord
 
     public function getIssues()
     {
-        return $this->hasMany(Task::className(), [
-            'project_id' => 'id'
-        ])->andWhere([
+        return $this->getTasks()->andWhere([
             'type_id' => Task::TYPE_ISSUE
         ]);
     }
 
     public function getUnderReview()
     {
-        return $this->hasMany(Task::className(), [
-            'project_id' => 'id'
-        ])->andWhere([
+        return $this->getTasks()->andWhere([
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
     }
 
     public function getTeamUsers()
     {
-        $data = [];
-
-        foreach ($this->getTeams()->each() as $model) {
-            if ($model->user->isActive())
-                $data[$model->user_id] = $model->user;
-        }
-
-        return $data;
+        $query = User::findActive()->joinWith('pmsTeams as team')->orderBy('full_name ASC');
+        $query->andWhere([
+            'team.project_id' => $this->id
+        ]);
+        return self::listData($query->all());
     }
 
     /**
