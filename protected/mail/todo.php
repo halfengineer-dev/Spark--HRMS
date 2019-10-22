@@ -1,15 +1,13 @@
 
 <?= $this->render ( 'header.php' );?>
 
-<tr>
-	<td><h4>Hello Team</h4>
-
-		<p class="feedback">Following is today's ToDo List</p></td>
-</tr>
-
-<tr>
-	<td>
-		<table cellspacing="0" cellpadding="0" border="1"
+<!--body-->
+    <tr>
+        <td align="left" style="padding:20px;">
+             <h3 style="margin: 0; font-weight: 700; font-size: 20px;" class="name">Hello Team</h3>
+            <p style="text-align: left; margin-bottom: 8px;">Following is today's ToDo List
+            </p>
+          <table cellspacing="0" cellpadding="0" border="1"
 			class="release_sheet">
 			<thead>
 				<tr>
@@ -18,7 +16,7 @@
 				</tr>
 			</thead>
 			<tbody>
-				<tbody>
+			
 			<?php 
 		    	  foreach($models as $user) {	 
 		    ?>
@@ -27,11 +25,12 @@
      			<td><?php echo $user->getMyTasksFormatted(); ?></td>
   			</tr>
   			<?php } ?>
-		</tbody>
+		
 		</tbody>
 		</table>
-	</td>
-</tr>
+        </td>
+   </tr>
+ <!--body end-->
 <?= $this->render ( 'footer.php' );?>
   
   

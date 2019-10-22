@@ -19,7 +19,8 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 	<div class="panel">
-		<div class="panel-body">
+     <div class="panel-body pb-0">  
+     
 <?php
 echo TBaseDashBox::widget([
     'items' => [
@@ -51,8 +52,8 @@ echo TBaseDashBox::widget([
 ]);
 ?>
 
-</div>
-	</div>
+ </div>
+    </div>
 
 	<div class="panel">
 		<div class="panel-body">

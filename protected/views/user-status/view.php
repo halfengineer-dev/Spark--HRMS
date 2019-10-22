@@ -55,8 +55,6 @@ echo \app\components\TDetailView::widget([
 		</div>
 	</div>
 
-<div class="panel">
-    <div class="bg-grey-clr">
 <div class="row">
     <div class="col-md-6">
         <div class="panel">
@@ -88,10 +86,7 @@ echo \app\components\TDetailView::widget([
         </div>
     </div>
 </div>
-</div>
-</div>
-
-		<?php
+<?php
 
 echo UserAction::widget([
     'model' => $model,

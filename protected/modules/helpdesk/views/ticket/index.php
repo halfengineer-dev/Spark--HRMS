@@ -33,20 +33,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 			<div class="ticket-index">
 
-
-				<div class="panel-body">
-
-
-					<div class="content-section clearfix">
-
-	 </div>
-				</div>
 				<div class="panel panel-margin">
+					<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
 					<div class="panel-body">
 						<div class="content-section clearfix">
-							<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
-		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
-</div>
+							
+							<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+						</div>
 					</div>
 				</div>
 			</div>

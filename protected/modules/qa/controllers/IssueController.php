@@ -385,7 +385,7 @@ class IssueController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['task'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus">Convert to Task</span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Convert to Task',
                             'title' => Yii::t('app', 'Convert to task'),
                             'url' => Url::toRoute([
                                 '/pms/task/add',

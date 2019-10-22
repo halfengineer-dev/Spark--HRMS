@@ -52,6 +52,10 @@ h1, h2, h3, h4, h5, h6
 .border-0 {
 	border: 0 !important;
 }
+.pb-0
+{
+	padding-bottom: 0;
+}
 
 .table.border-0.table-striped tr:first-child th, .table.border-0.table-striped tr:first-child td
 	{
@@ -113,10 +117,12 @@ textarea.form-control {
 	.panel-body h5, .panel-body h6, .page-head h1 {
 	margin: 0 !important;
 }
-
 .breadcrumb {
 	background-color: #fff !important;
+	border-radius: 0px;
+	list-style: outside none none;
 	margin-bottom: 0px !important;
+	padding: 2px 15px;
 }
 
 .mt15 {
@@ -1184,7 +1190,7 @@ a.btn-view-all {
     body content
 -----------------------*/
 .body-content {
-	background: #ddd none repeat scroll 0 0;
+	background: #e0efe0 none repeat scroll 0 0;
 	margin-left: 200px;
 	position: relative;
 }
@@ -1382,12 +1388,6 @@ a.btn-view-all {
 	font-size: 40px !important;
 	display: none;
 }
-
-.state-overview section {
-	margin-bottom: 15px !important;
-	box-shadow: 0px 0px 5px #bbb;
-}
-
 .state-overview .yellow {
 	background: #f8d347;
 	color: #fff;
@@ -1433,7 +1433,7 @@ a.btn-view-all {
     footer content
 -----------------------*/
 footer {
-	background: #e9e9eb none repeat scroll 0 0;
+	background:#e0efe0 none repeat scroll 0 0;
 	color: #232425;
 	padding: 15px 20px;
 	position: absolute;
@@ -1858,13 +1858,7 @@ ul.nav li
 	margin-top: 0px;
 }
 
-.breadcrumb {
-	background-color: #f5f5f5;
-	border-radius: 4px;
-	list-style: outside none none;
-	margin-bottom: 0;
-	padding: 2px 15px;
-}
+
 
 .panel-header {
 	padding: 3px;
@@ -2108,7 +2102,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 /***************color*************/
-body, .dark-logo-bg {
+.dark-logo-bg {
 	background: #32323a;
 }
 
@@ -2240,7 +2234,7 @@ body, .theme-logo-bg {
 }
 
 .main_wrapper {
-	background: #ddd;
+	background: #e0efe0;
 	padding-bottom: 40px;
 }
 
@@ -2681,7 +2675,7 @@ table.table.table-bordered ul li {
 }
 
 .panel.profile-panel1 .panel-body {
-	background: #c1c1c13d;
+	background: #f3f3f3;
     border-radius: 5px;
     border-top: 3px solid #1fae66;
 }
@@ -2757,6 +2751,7 @@ div#comments .menu-text a.label
 div#team-grid-view ul li a {
     color: #1fae66;
 }
+
 @media screen and (max-width: 1400px) and (min-width:991px) {
 	.widget-overview h3 {
 		font-size: 16px !important;
@@ -2832,3 +2827,4 @@ div#team-grid-view ul li a {
  .panel-header .logo a span, .logo a span {
     color: #F79B2C;
 }
+

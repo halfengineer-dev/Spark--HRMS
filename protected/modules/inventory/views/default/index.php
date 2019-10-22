@@ -16,7 +16,10 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 	<!--state overview start-->
-
+<div class="panel">
+	<div class="panel-body pb-0">
+		
+	
 	<div class="row state-overview">
 		<?php if(User::isAdmin()){?>
 		<a href="<?php echo Url::toRoute(['/inventory']);?>">
@@ -35,7 +38,8 @@ $this->params['breadcrumbs'][] = [
 		</a>	<?php }?>
 		</div>
 
-
+</div>
+	</div>
 	<div class="panel">
 		<div class="panel-body">
 			Welcome <strong>
@@ -54,5 +58,6 @@ $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 ?>
 	<?php echo $this->render('/item/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>
-	</div>
+	
+</div>
 </div>

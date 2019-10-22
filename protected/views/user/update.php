@@ -25,12 +25,13 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
-<div class="user-update">
-<div class="panel">
-	<?=  TPageHeader::widget(['model' => $model]); ?>
-</div>
-</div>
+
 <div class="wrapper">
+    <div class="user-update">
+    <div class="panel">
+        <?=  TPageHeader::widget(['model' => $model]); ?>
+    </div>
+</div>
 	<div class="content-section clearfix panel">
 		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
 </div>

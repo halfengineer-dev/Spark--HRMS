@@ -26,10 +26,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 
 	<div class=" panel ">
-		<div class=" panel-body ">
+		<div class="panel-body">
 
 			<div class="col-md-6">
-			<p> <strong>DESCRIPTION : </strong><?php  echo $model->description;?></p>
+                <div class="panel-heading">
+                    <h4>Description :</h4>
+                </div>
+                <div class="panel-body">
+                <p>
+                    <?php  echo $model->description;?>
+                </p>
+			 </div>
 		</div>
 
 			<div class="col-md-6">	
