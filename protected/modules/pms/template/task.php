@@ -16,6 +16,8 @@
              <p><strong>Project :</strong> <?= $model->project->title; ?></p>
                <p><strong>Task :</strong> <?=  $model->linkify();?></p>
                <p><strong>Assigned To  :</strong> <?=  $model->assignTo->linkify();?></p>
+               <p><strong>Created by  :</strong> <?=  $model->createdBy->linkify();?></p>
+               <p><strong>Managed by  :</strong> <?=  $model->getCurrentUser()->linkify();?></p>
          </td>
    </tr>
  <!--body end-->

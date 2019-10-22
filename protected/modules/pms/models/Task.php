@@ -286,9 +286,11 @@ class Task extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->assign_to_id)) {}
+            if (empty($this->assign_to_id)) {
+                $this->assign_to_id = $this->project->manager_id;
+            }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = User::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -749,7 +751,7 @@ class Task extends \app\components\TActiveRecord
                     break;
             }
 
-            // $this->project->sendMailToTeam($sub, $content);
+            $this->project->sendMailToTeam($sub, $content);
             $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
@@ -1291,7 +1293,7 @@ class Task extends \app\components\TActiveRecord
             'model' => $this,
             'title' => $sub,
             'html' => $message
-        ], true);
+        ], false);
     }
 
     public static function reassign($assign_user_id, $id)
