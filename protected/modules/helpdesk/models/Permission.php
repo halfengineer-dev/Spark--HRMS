@@ -701,4 +701,34 @@ class Permission extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
+    
+    public function isDelayed()
+    {
+        $now = strtotime(date('Y-m-d'));
+        $end = strtotime($this->end_date);
+        if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW) {
+            return true;
+        }
+        return false;
+    }
+
+    public static function getTodoPermission($user_id)
+    {
+        $data = self::getMy($user_id);
+        $html = '';
+        if ($data->count()) {
+            $html .= '<h4> Permission </h4>';
+            $html .= '<ul>';
+            foreach ($data->each() as $permission) {
+                $html .= '<li>';
+                if ($permission->isDelayed()) {
+                    $html .= "<span class='label label-danger'> Delayed </span> &nbsp;";
+                }
+                $html .= $permission->linkify() . ' [' . $permission->type . '] ' . ' - ' . $permission->title . '</li>';
+            }
+            $html .= '</ul>';
+        }
+
+        return $html;
+    }
 }

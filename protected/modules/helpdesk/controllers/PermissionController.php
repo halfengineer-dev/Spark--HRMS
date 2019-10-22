@@ -113,13 +113,11 @@ class PermissionController extends TController
             't.assign_to_id' => Yii::$app->user->id
         ]);
         $dataProvider->query->andWhere([
-            'in',
+            'not in',
             't.state_id',
             [
                 Permission::STATE_FIXED,
-                Permission::STATE_INPROGRESS,
-                Permission::STATE_NEW,
-                Permission::STATE_HOLD
+                Permission::STATE_UNDERREVIEW
             ]
         ]);
 
