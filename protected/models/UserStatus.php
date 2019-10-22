@@ -17,6 +17,8 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\models\Permission;
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -408,11 +410,6 @@ class UserStatus extends \app\components\TActiveRecord
         }
     }
 
-    public function getMinutes($times)
-    {
-        return (strtotime($times) - strtotime('TODAY'));
-    }
-
     public function getWorkTime()
     {
         return gmdate("H:i:s", $this->work_time);
@@ -751,6 +748,60 @@ class UserStatus extends \app\components\TActiveRecord
                 'model' => $this
             ]
         ], true);
+    }
+
+    public function todayTicketTime()
+    {
+        $query = Ticket::getMy();
+
+        $query->andWhere([
+            'like',
+            'DATE(`end_date`)',
+            date('Y-m-d')
+        ]);
+        $query->andWhere([
+            'in',
+            'state_id',
+            [
+                Ticket::STATE_UNDERREVIEW,
+                Ticket::STATE_FIXED
+            ]
+        ]);
+
+        $work_time = $query->sum('actual_time');
+
+        foreach ($query->each() as $ticket) {
+            $this->work_done .= $ticket->linkify() . '[' . $ticket->getState() . ']' . "<br/>";
+        }
+        
+        return $work_time == null ? 0:$work_time;
+    }
+    
+    public function todayPermissionTime()
+    {
+        $query = Permission::getMy();
+        
+        $query->andWhere([
+            'like',
+            'DATE(`end_date`)',
+            date('Y-m-d')
+        ]);
+        $query->andWhere([
+            'in',
+            'state_id',
+            [
+                Permission::STATE_UNDERREVIEW,
+                Permission::STATE_FIXED
+            ]
+        ]);
+        
+        $work_time = $query->sum('actual_time');
+        
+        foreach ($query->each() as $permission) {
+            $this->work_done .= $permission->linkify() . '[' . $permission->getState() . ']' . "<br/>";
+        }
+        
+        return $work_time == null ? 0:$work_time;
     }
 }
 

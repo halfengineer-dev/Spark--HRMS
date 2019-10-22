@@ -146,6 +146,19 @@ class ProjectStatusController extends TController
         $model->loadDefaultValues();
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
         $model->date = date('Y-m-d');
+        
+        
+        $today_status = ProjectStatus::find()->where([
+            'date' => $model->date,
+            'project_id' => $model->project_id,
+            'created_by_id' => Yii::$app->user->id
+        ])->one();
+        
+        if ($today_status != null) {
+          
+            return $this->redirect($today_status->getUrl('update'));
+        }
+        
         $statusCount = ProjectStatus::find()->where([
             'created_by_id' => Yii::$app->user->id,
             'state_id' => ProjectStatus::STATE_SUBMITTED
@@ -165,18 +178,11 @@ class ProjectStatusController extends TController
 
             $model->project_id = $id;
         }
-        $model->work_time = "00:00";
+       
         $work_time = $model->todayProjectWorkTime();
-        if ($work_time != null && $work_time != "00:00:00") {
-            $model->work_time = gmdate("H:i:s", $work_time);
-        }
+        $work_time += $model->todayRequestWorkTime();
+        //$work_time += $model->todayHelpdeskWorkTime();
 
-        $model->work_time = "00:00";
-        $work_time = $model->todayRequestWorkTime();
-        if ($work_time != null && $work_time != "00:00:00") {
-            $model->work_time = gmdate("H:i:s", $work_time);
-        }
-        
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
@@ -190,7 +196,6 @@ class ProjectStatusController extends TController
 
         if ($model->load($post)) {
 
-            $model->release_info = isset($post['ProjectStatus']['release_info']) ? $post['ProjectStatus']['release_info'] : "";
             $worktime = $post['ProjectStatus']['work_time'];
             $minute = $model->getMinutes($worktime);
 
@@ -207,24 +212,18 @@ class ProjectStatusController extends TController
                 $model->addError('project_id', "Project is in " . $model->project->getState() . " State");
             }
             if (! $model->hasErrors()) {
-                $today_status = ProjectStatus::find()->where([
-                    'date' => $model->date,
-                    'project_id' => $model->project_id,
-                    'created_by_id' => Yii::$app->user->id
-                ])->one();
-                if ($today_status != null) {
-                    $today_status->work_done = $post['ProjectStatus']['work_done'];
-                    return $this->redirect([
-                        'update',
-                        'id' => $today_status->id
-                    ]);
-                }
+              
                 if ($model->save()) {
                     return $this->goBack($model->getUrl());
                 }
             }
         }
         $this->updateMenuItems();
+        
+        if ($work_time != null && $work_time != "00:00:00") {
+            $model->work_time = gmdate("H:i:s", $work_time);
+        }
+        
         return $this->render('add', [
             'model' => $model
         ]);

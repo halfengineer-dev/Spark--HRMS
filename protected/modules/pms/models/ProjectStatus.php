@@ -13,10 +13,10 @@ namespace app\modules\pms\models;
 
 use app\models\Feed;
 use app\models\User;
+use app\modules\pms\models\Timer as PmsTimer;
+use app\modules\qa\models\Timer as QaTimer;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\modules\qa\models\Timer as QaTimer;
-use app\modules\pms\models\Timer as PmsTimer;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -396,7 +396,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
         foreach ($query->each() as $timer) {
 
-            if ($timer->state_id != Timer::STATE_STOP) {
+            if ($timer->state_id != PmsTimer::STATE_STOP) {
                 $timer->stopTimer();
             }
             $tasks[$timer->task->id] = $timer->task;
@@ -437,7 +437,7 @@ class ProjectStatus extends \app\components\TActiveRecord
       
         foreach ($query->each() as $timer) {
             
-            if ($timer->state_id != Timer::STATE_STOP) {
+            if ($timer->state_id != QaTimer::STATE_STOP) {
                 $timer->stopTimer();
             }
             $requests[$timer->request->id] = $timer->request;
@@ -445,13 +445,7 @@ class ProjectStatus extends \app\components\TActiveRecord
      
         foreach ($requests as $request) {
             $this->work_done .= $request->linkify() .'[' . $request->getState() . ']' . "<br/>";
-            if (! empty($request->commits)) {
-                foreach ($request->commits as $commit) {
-                    $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->linkify() . "<br/><br/>";
-                }
-            } else {
-                $this->work_done .= "<br/>" . "No commit found." . "<br/>";
-            }
+           
         }
         
         return $work_time;
@@ -552,11 +546,6 @@ class ProjectStatus extends \app\components\TActiveRecord
             $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
             $model->save();
         }
-    }
-
-    public function getMinutes($times)
-    {
-        return (strtotime($times) - strtotime('TODAY'));
     }
 
     public function getWorkTime()

@@ -1300,8 +1300,13 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
+        $count = count($data['list']);
+        Console::startProgress(0, $count, "Vendors");
+       
         Vendor::truncate();
-        foreach ($data['list'] as $detail) {
+        foreach ($data['list'] as $key => $detail) {
+            
+            
             $vendor = Vendor::findOne([
                 'id' => $detail['id']
             ]);
@@ -1330,19 +1335,20 @@ class MigrateDataController extends TMigrateDataController
                 $vendor->created_on = null;
             }
             $vendor->type_id = $detail['type_id'] + 1;
-            try {
+           try {
 
                 if (! $vendor->save()) {
                     self::log(VarDumper::dumpAsString($vendor));
                     continue;
                 }
-
+                Console::endProgress();
                 $this->getFeedCommentFiles($vendor, 'Vendor');
             } catch (Exception $e) {
                 self::log(__FUNCTION__ . $e->getMessage());
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
+                Console::updateProgress($key, $count);
         }
     }
 

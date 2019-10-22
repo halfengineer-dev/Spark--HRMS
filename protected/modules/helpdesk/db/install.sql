@@ -90,6 +90,7 @@ CREATE TABLE IF NOT EXISTS `tbl_helpdesk_permission` (
   `conclusion` varchar(256) COLLATE utf8_unicode_ci DEFAULT NULL,
   `priority_id` int(11) NOT NULL DEFAULT '0',
   `start_date` datetime DEFAULT NULL,
+  `actual_time` int(11) DEFAULT NULL,
   `end_date` datetime DEFAULT NULL,
   `expired_date` datetime DEFAULT NULL,
   `created_on` datetime DEFAULT NULL,
