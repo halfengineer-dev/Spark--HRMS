@@ -37,6 +37,7 @@ echo TGridView::widget([
             [
                 'attribute' => 'helpdesk_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getHelpdeskOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('helpdesk_id');
                 }
@@ -44,6 +45,7 @@ echo TGridView::widget([
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('type_id');
                 }

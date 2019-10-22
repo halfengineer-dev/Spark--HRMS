@@ -26,14 +26,14 @@ class Ticket extends TicketModel
                 [
                     'id',
                     'state_id',
-                    'estimated_time'
+                    'estimated_time',
+                    'helpdesk_id',
+                    'type_id',
                 ],
                 'integer'
             ],
             [
                 [
-                    'helpdesk_id',
-                    'type_id',
                     'assign_to_id',
                     'created_by_id',
                     'priority_id'
@@ -100,6 +100,8 @@ class Ticket extends TicketModel
         }
 
         $query->andFilterWhere([
+            'r.helpdesk_id' => $this->helpdesk_id,
+            'r.type_id' => $this->type_id,
             'r.state_id' => $this->state_id,
             'r.priority_id' => $this->priority_id,
             'r.estimated_time' => $this->estimated_time
@@ -112,23 +114,8 @@ class Ticket extends TicketModel
         ])
             ->andFilterWhere([
             'like',
-            'h.title',
-            $this->helpdesk_id
-        ])
-            ->andFilterWhere([
-            'like',
             'r.title',
             $this->title
-        ])
-            ->andFilterWhere([
-            'like',
-            'r.description',
-            $this->description
-        ])
-            ->andFilterWhere([
-            'like',
-            't.title',
-            $this->type_id
         ])
             ->andFilterWhere([
             'like',

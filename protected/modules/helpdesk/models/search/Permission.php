@@ -26,14 +26,14 @@ class Permission extends PermissionModel
                 [
                     'id',
                     'state_id',
-                    'priority_id'
+                    'priority_id',
+                    'helpdesk_id',
+                    'type_id'
                 ],
                 'integer'
             ],
             [
                 [
-                    'helpdesk_id',
-                    'type_id',
                     'assign_to_id',
                     'created_by_id'
                 ],
@@ -99,6 +99,8 @@ class Permission extends PermissionModel
         }
 
         $query->andFilterWhere([
+            't.helpdesk_id' => $this->helpdesk_id,
+            't.type_id' => $this->type_id,
             't.state_id' => $this->state_id,
             't.priority_id' => $this->priority_id
         ]);
@@ -110,11 +112,6 @@ class Permission extends PermissionModel
         ])
             ->andFilterWhere([
             'like',
-            'h.title',
-            $this->helpdesk_id
-        ])
-            ->andFilterWhere([
-            'like',
             't.title',
             $this->title
         ])
@@ -122,11 +119,6 @@ class Permission extends PermissionModel
             'like',
             't.description',
             $this->description
-        ])
-            ->andFilterWhere([
-            'like',
-            'y.title',
-            $this->type_id
         ])
             ->andFilterWhere([
             'like',
