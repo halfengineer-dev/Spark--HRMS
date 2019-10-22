@@ -18,6 +18,7 @@ use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\Html;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -516,7 +517,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = $this .  ' :State Changed to ' . $this->getState();
+        $subject = $this . ' :State Changed to ' . $this->getState();
         return $subject;
     }
 
@@ -856,5 +857,59 @@ class Ticket extends \app\components\TActiveRecord
             $valid = false;
         }
         return $valid;
+    }
+
+    public function getTimerStatus()
+    {
+        $timer = Timer::find()->where([
+            'helpdesk_id' => $this->id,
+            'state_id' => Timer::STATE_START
+        ])->one();
+        if ($timer != null) {
+            return Html::tag('span', 'Running', [
+                'class' => 'label label-success'
+            ]);
+        }
+        return false;
+    }
+
+    public function isDelayed()
+    {
+        $now = strtotime(date('Y-m-d'));
+        $end = strtotime($this->end_date);
+        if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW) {
+            return true;
+        }
+        return false;
+    }
+
+    public static function getTodoTicket($user_id)
+    {
+        $data = self::getMy($user_id);
+        $data->andWhere([
+            'in',
+            'state_id',
+            [
+                Ticket::STATE_ASSIGNED,
+                Ticket::STATE_NEW,
+                Ticket::STATE_INPROGRESS
+            ]
+        ]);
+        $html = '';
+        if ($data->count()) {
+            $html .= '<h4> Tickets </h4>';
+            $html .= '<ul>';
+            foreach ($data->each() as $ticket) {
+                $badge = $ticket->getTimerStatus();
+                $html .= '<li>';
+                if ($ticket->isDelayed()) {
+                    $html .= "<span class='label label-danger'> Delayed </span> &nbsp;";
+                }
+                $html .= $ticket->linkify() . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' ' . $badge . '</li>';
+            }
+            $html .= '</ul>';
+        }
+
+        return $html;
     }
 }

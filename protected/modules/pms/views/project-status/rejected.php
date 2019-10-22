@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 		<div class="project-status-view panel-body">
 			<h2>
-			<?php echo Yii::t('app','Rejected Project Status')?>
+			<?php echo Yii::t('app','Pending Project Status')?>
 			
 			</h2>
 		</div>

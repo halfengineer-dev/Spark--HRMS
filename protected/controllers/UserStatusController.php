@@ -320,7 +320,7 @@ class UserStatusController extends TController
             't.state_id',
             [
                 UserStatus::STATE_REJECTED,
-                UserStatus::STATE_APPROVED
+                UserStatus::STATE_SUBMITTED
             ]
         ]);
         

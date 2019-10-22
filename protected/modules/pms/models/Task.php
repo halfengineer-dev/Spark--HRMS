@@ -22,6 +22,8 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\models\Permission;
 
 /**
  * This is the model class for table "tbl_pms_task".
@@ -1012,6 +1014,9 @@ class Task extends \app\components\TActiveRecord
             }
             $html .= '</ul>';
         }
+        
+        $html .= Ticket::getTodoTicket($user_id);
+        $html .= Permission::getTodoPermission($user_id);
         return $html;
     }
 

@@ -118,13 +118,11 @@ class TicketController extends TController
             'r.assign_to_id' => Yii::$app->user->id
         ]);
         $dataProvider->query->andWhere([
-            'in',
+            'not in',
             'r.state_id',
             [
-                Ticket::STATE_INPROGRESS,
-                Ticket::STATE_NEW,
-                Ticket::STATE_ASSIGNED,
-                Ticket::STATE_HOLD
+                Ticket::STATE_FIXED,
+                Ticket::STATE_UNDERREVIEW
             ]
         ]);
 
