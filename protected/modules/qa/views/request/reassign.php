@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 <div class="col-md-6">
 
-	     <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => 'true']) ?>
+	     <?php //echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => 'true']) ?>
 	    
 		 <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignedOptions(), ['prompt' => '']) ?>
 	 			</div>
