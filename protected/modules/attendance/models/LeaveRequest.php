@@ -53,7 +53,7 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->start_date;
+        return 'LeaveRequest-'.$this->id. ': ' . $this->start_date;
     }
 
     public static function getTypeOptions()

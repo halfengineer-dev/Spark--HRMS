@@ -2,7 +2,6 @@
 use app\base\BasePageHeader;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
-use app\modules\pms\models\Task;
 use app\modules\pms\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
@@ -42,10 +41,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 					<div class="col-sm-8">
             				<?php
                 if ($model->conclusion != null) {
-                    ?>		<div class="panel-heading">
-							<h4>
-								Conclusion : 
-							</h4>
+                    ?>		<div class="panel-heading panel-bg">
+							<h5>
+								<strong>CONCLUSION : </strong>
+							</h5>
 						</div>
 						<div class="panel-body">
 							<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
@@ -55,10 +54,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 						<?php }?>
 						
 					
-					<div class="panel-heading">
-							<h4>
-								Description : 
-							</h4>
+					<div class="panel-heading panel-bg">
+							<h5>
+								<strong>DESCRIPTION : </strong>
+							</h5>
 						</div>
 						<div class="panel-body">
 							<p> <?php  echo HtmlPurifier::process($model->description);?></p>
@@ -147,7 +146,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 $this->context->startPanel();
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
 $this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
-$this->context->addPanelPage('Commits[' . $model->getCommits()->count() . ']', $model, 'commit');
+$this->context->addPanel('Commits', 'commits', 'Commit',$model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 

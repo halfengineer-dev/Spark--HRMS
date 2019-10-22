@@ -19,9 +19,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class=" panel ">
 
-		<?php $title = "Leave Request By : ".$model->createdBy->full_name ;?>
 		<div class="leave-request-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['title'=>$title]); ?>
+			<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 		</div>
 	</div>
 

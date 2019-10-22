@@ -85,7 +85,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $this->getPriority() . '] '. '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
+        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
     }
 
     public static function getProjectOptions()
@@ -1339,14 +1339,10 @@ class Task extends \app\components\TActiveRecord
         return false;
     }
 
-    public static function getAllCommits($id, $count = null)
+    public function getCommitsAdapter()
     {
-        $query = Commit::find()->where([
-            'task_id' => $id
-        ]);
-
         $dataProvider = new ActiveDataProvider([
-            'query' => $query,
+            'query' => $this->getCommits(),
             'sort' => [
                 'defaultOrder' => [
                     'id' => SORT_DESC
@@ -1354,11 +1350,7 @@ class Task extends \app\components\TActiveRecord
             ]
         ]);
 
-        if ($count) {
-            return $dataProvider->getCount();
-        } else {
-            return $dataProvider;
-        }
+        return $dataProvider;
     }
 
     public static function getWeeklyTask($start_date, $end_date, $state = null)
