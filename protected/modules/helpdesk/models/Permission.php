@@ -156,6 +156,9 @@ class Permission extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
+            if (empty($this->actual_time)) {
+                $this->actual_time = 0;
+            }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
