@@ -269,14 +269,16 @@ class FeedbackController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        $model->state_id = Feedback::STATE_COMPLETED;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $model->state_id = Feedback::STATE_COMPLETED;
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -359,7 +361,7 @@ class FeedbackController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Feedback::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
