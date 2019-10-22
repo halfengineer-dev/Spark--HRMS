@@ -163,7 +163,7 @@ $this->beginPage()?>
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
             <!--body wrapper start-->
 			<section class="main_wrapper">
-				<div class="wrapper pb0"><?= ShadowWidget::widget ()?>
+				<div><?= ShadowWidget::widget ()?>
                   <?= Workflow::widget()?>
                   <?= Announcements::widget() ?>			
                   <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 

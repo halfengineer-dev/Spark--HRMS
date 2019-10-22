@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 <div class="wrapper">
 <div class="panel">
-		<div class="panel-body">
+		<div class="panel-body pb-0">
 <?php
 $today = date('Y-m-d');
 

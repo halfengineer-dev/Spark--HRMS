@@ -637,7 +637,7 @@ class UserController extends TController
                 if ($model != null) {
                     if (User::isAdmin())
                         $this->menu['shadow'] = array(
-                            'label' => '<span class="glyphicon glyphicon-refresh ">Shadow</span>',
+                            'label' => '<span class="glyphicon glyphicon-refresh "></span> Shadow',
                             'title' => Yii::t('app', 'Login as ' . $model),
                             'url' => [
                                 '/shadow/session/login',
@@ -647,7 +647,7 @@ class UserController extends TController
                     'visible' => User::isManager()
                         );
                     $this->menu['add-profile'] = array(
-                        'label' => '<span class="glyphicon glyphicon-plus">Profile</span>',
+                        'label' => '<span class="glyphicon glyphicon-plus"></span> Profile',
                         'title' => Yii::t('app', 'Add Profile'),
                         'url' => [
                             '/employee/profile/add',
@@ -666,7 +666,7 @@ class UserController extends TController
                         'visible' => User::isManager()
                     );
                     $this->menu['add-access-card'] = array(
-                        'label' => '<span class="glyphicon glyphicon-plus">Access Card</span>',
+                        'label' => '<span class="glyphicon glyphicon-plus"></span> Access Card',
                         'title' => Yii::t('app', 'Add Access Card'),
                         'url' => [
                             '/attendance/access-card/add',
@@ -675,7 +675,7 @@ class UserController extends TController
                         'visible' => User::hasDepartment('HR') && User::hasRole('Manager')
                     );
                     $this->menu['employee-profile'] = array(
-                        'label' => '<span class="glyphicon glyphicon-eye-open">Employee Profile</span>',
+                        'label' => '<span class="glyphicon glyphicon-eye-open"></span> Employee Profile',
                         'title' => Yii::t('app', 'View Profile'),
                         'url' => [
                             '/employee/profile/view',

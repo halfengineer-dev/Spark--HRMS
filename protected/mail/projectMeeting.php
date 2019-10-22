@@ -7,22 +7,18 @@ use yii\helpers\Html;
 $Link = $model->getUrl();
 ?>
 <?= $this->render ( 'header.php' );?>
-<tr>
-	<td align="left"
-		style="font-family: Lato, sans-serif; padding-top: 30px; padding-bottom: 0; color: #333333;"><h3
-			style="margin: 0; font-weight: 500; font-size: 19px;">Greeting,</h3></td>
 
-</tr>
-<tr>
-	<td><p>Team Please check your daily status</p></td>
-</tr>
-<tr>
-
-	<td align="left">For project details, Please click on the URL.</td>
-</tr>
-<tr>
-<td><?= Html::a(Html::encode($Link), $Link) ?></td>
-</tr>
+<!--body-->
+    <tr>
+        <td align="left" style="padding:20px;">
+             <h3 style="margin: 0; font-weight: 700; font-size: 20px;" class="name">Greeting,</h3>
+            <p style="text-align: left; margin-bottom: 8px;">Team Please check your daily status     </p>
+            <p style="text-align: left; margin-bottom: 8px;">For project details, Please click on the URL.
+            </p>
+            <?= Html::a(Html::encode($Link), $Link) ?>
+        </td>
+   </tr>
+ <!--body end-->
 
 <?= $this->render ( 'footer.php' );?>
   

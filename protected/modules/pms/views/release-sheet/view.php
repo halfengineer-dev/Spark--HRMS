@@ -51,7 +51,12 @@ echo \app\components\TDetailView::widget([
         ]
     ])?>
 
-<?php
+
+
+		</div>
+	</div>
+
+            <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -60,8 +65,6 @@ echo UserAction::widget([
 ]);
 ?>
 
-		</div>
-	</div>
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="release-sheet-panel">

@@ -68,7 +68,11 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-		<?php
+	
+
+		</div>
+	</div>
+        <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -76,9 +80,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
-	</div>
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="release-sheet-item-panel">

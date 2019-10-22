@@ -454,7 +454,7 @@ class CompanyController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['move-user'] = [
-                            'label' => '<span class="glyphicon glyphicon-move">Move Users</span>',
+                            'label' => '<span class="glyphicon glyphicon-move"></span> Move Users',
                             'title' => Yii::t('app', 'Move Users'),
                             'url' => $model->getUrl('move')
                             // 'visible' => User::isAdmin ()
