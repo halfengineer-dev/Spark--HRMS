@@ -10,13 +10,6 @@ use yii\helpers\ArrayHelper;
 class UserTransferForm extends Model
 {
 
-    public $project;
-
-    public $task;
-
-    public $ticket;
-
-    public $testrequest;
 
     public $assign_to_id;
 
@@ -34,38 +27,16 @@ class UserTransferForm extends Model
             // sender and reciever are both required
             [
                 [
-                    'task'
-                ],
-                'required'
-            ],
-            [
-                [
-                    'project, task, ticket, testrequest,assign_to_id'
-                ],
-                'safe'
-            ],
-            [
-                [
-                    'project, task, ticket, testrequest'
+                    'assign_to_id'
                 ],
                 'integer'
             ],
-            [
-                [
-                    'project, task, ticket, testrequest'
-                ],
-                'boolean'
-            ]
         ];
     }
 
     public function attributeLabels()
     {
         return [
-            'project' => 'Projects',
-            'task' => 'Tasks',
-            'ticket' => 'Tickets',
-            'testrequest' => 'Test Requests',
             'assign_to_id' => 'Assigned To'
         ];
     }

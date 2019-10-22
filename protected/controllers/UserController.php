@@ -27,6 +27,7 @@ use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use yii\helpers\VarDumper;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -380,7 +381,7 @@ class UserController extends TController
     {
         $user = $this->findModel($id);
         $this->updateMenuItems($user);
-
+    
         if (\Yii::$app->user->id == $user->id) {
             \Yii::$app->session->setFlash('user-action-error', 'You are not allowed to perform this operation.');
             return $this->goBack();
@@ -388,29 +389,30 @@ class UserController extends TController
         $data = [];
         $list = self::moduleList();
 
+        foreach ($list as $item) {
+            $className = $item['class'];
+            if (method_exists($className, 'transfer')) {
+                $data = array_merge($data, $className::transfer($id));
+            }
+            
+        }
         $model = new UserTransferForm();
-        $model->task = UserTransferForm::IS_CHECKED;
-        $model->assign_to_id = Yii::$app->user->id;
-
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
-
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-
+        $post= Yii::$app->request->post();
+        if ($model->load($post) && $model->validate()) {
             foreach ($list as $item) {
-                if (isset($item['class]'])) {
-                    $data = array_merge($data, $item['class]']::transfer($id, $model->assign_to_id));
+                $className = $item['class'];
+                if (method_exists($item, 'transfer')) {
+                    $data = array_merge($data, $className::transfer($id,$model->assign_to_id));
                 }
             }
+
+            return $this->redirect(['user/view','id' =>$model->assign_to_id]);
         }
-        foreach ($list as $item) {
-            if (isset($item['class]'])) {
-                $data = array_merge($data, $item['class]']::transfer($id));
-            }
-        }
+
         return $this->render('transfer', [
             'user' => $user,
             'data' => $data,

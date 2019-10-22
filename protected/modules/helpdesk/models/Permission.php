@@ -16,6 +16,7 @@ use app\models\EmailQueue;
 use app\models\User;
 use app\modules\notification\models\Notification;
 use Yii;
+use yii\data\ActiveDataProvider;
 
 /**
  * This is the model class for table "tbl_helpdesk_permission".
@@ -679,5 +680,23 @@ class Permission extends \app\components\TActiveRecord
         }
         
         return parent::isAllowed();
+    }
+    
+    public static function getMy()
+    {
+        $query = self::find();
+        $query->andWhere([
+            'assign_to_id' => Yii::$app->user->id
+        ]);
+        
+        return $query;
+    }
+    
+    public static function getMyProvider()
+    {
+        $dataProvider = new ActiveDataProvider([
+            'query' => self::getMy()
+        ]);
+        return $dataProvider;
     }
 }

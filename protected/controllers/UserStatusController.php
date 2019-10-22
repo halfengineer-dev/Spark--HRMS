@@ -179,12 +179,11 @@ class UserStatusController extends TController
 
                 $time += $project->work_time;
             }
-            $model->work_time = gmdate('H:i', $time);
         }
-
-        if ($model->work_time == null) {
-            $model->work_time = "08:30:00";
-        }
+        
+        $time += $model->todayTicketTime();
+        $time += $model->todayPermissionTime();
+        
 
         if ($projects != null && $projects->count() == 0) {
             $model->addError('work_time', 'Please submit your project status first.');
@@ -221,6 +220,7 @@ class UserStatusController extends TController
                     '0'
                 ])
                     ->one();
+                /// TODO
                 $leave_id = null;
                 $max_time = $model->getMinutes("08:30:00");
                 if (! empty($query)) {
@@ -239,13 +239,10 @@ class UserStatusController extends TController
                         'id' => $model->id,
                         'on_leave' => $leave_id
                     ]);
-                } else {
-                    $model->work_time = gmdate('H:i', $model->work_time);
-                    $model->extra_time = $post['UserStatus']['extra_time'];
-                }
+                } 
             }
         }
-
+        $model->work_time = gmdate('H:i', $time);
         $this->updateMenuItems($model);
         return $this->render('add', [
             'model' => $model
