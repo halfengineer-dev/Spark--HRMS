@@ -758,7 +758,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
         if (! User::isAdmin()) {
             $query->andWhere([
-                'created_by_id' => \Yii::$app->user->id
+                'created_by_id' => User::getCurrentUser()
             ]);
         }
 

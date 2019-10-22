@@ -281,7 +281,7 @@ class Request extends \app\components\TActiveRecord
                 $this->update_time = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
             if (empty($this->assign_to_id)) {
                 $this->assign_to_id = $this->getManagerId();

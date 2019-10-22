@@ -147,7 +147,7 @@ class Goal extends \app\components\TActiveRecord
 
     public static function getManagerOptions()
     {
-        return self::listData(User::hasRankGreaterThan(1000))->cache()->all();
+        return self::listData(User::getUsersByRank(1000)->all());
     }
 
     public static function getUserOptions()

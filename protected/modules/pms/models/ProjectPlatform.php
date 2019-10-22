@@ -87,7 +87,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
     {
         if ($this->isNewRecord) {
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');

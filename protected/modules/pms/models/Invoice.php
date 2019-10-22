@@ -144,7 +144,7 @@ class Invoice extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id =User::getCurrentUser();
             }
             if (empty($this->created_by_id)) {
                 $this->paid_on = null;
@@ -770,3 +770,4 @@ class Invoice extends \app\components\TActiveRecord
         return parent::afterSave($insert, $changedAttributes);
     }
 }
+

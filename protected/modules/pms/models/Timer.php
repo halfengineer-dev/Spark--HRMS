@@ -94,7 +94,7 @@ class Timer extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = User::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -366,7 +366,7 @@ class Timer extends \app\components\TActiveRecord
 
         $user_timers = self::find()->andWhere([
             'state_id' => self::STATE_START,
-            'created_by_id' => Yii::$app->user->id
+            'created_by_id' => User::getCurrentUser()
         ]);
         if (! empty($user_timers)) {
             foreach ($user_timers->each() as $user_timer) {
@@ -526,7 +526,7 @@ class Timer extends \app\components\TActiveRecord
     public static function getCurrentTimer()
     {
         $timer = self::find()->where([
-            'created_by_id' => Yii::$app->user->id,
+            'created_by_id' => User::getCurrentUser(),
             'state_id' => self::STATE_START
         ])->one();
 

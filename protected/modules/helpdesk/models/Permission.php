@@ -509,7 +509,7 @@ class Permission extends \app\components\TActiveRecord
 
         Notification::create([
             'to_user_id' => $this->assignTo->id,
-            'created_by_id' => \Yii::$app->user->id,
+            'created_by_id' => User::getCurrentUser(),
             'model' => $this,
             'title' => $sub,
             'html' => $message
