@@ -3,6 +3,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 ?>
+<div class="wrapper">
 <div class="panel widget notice-view">
 	<div class="panel-heading ">
 		<h3 class="panel-title">Announcements</h3>
@@ -29,5 +30,6 @@ echo \yii\widgets\ListView::widget([
 
 	</div>
 
+</div>
 </div>
 
