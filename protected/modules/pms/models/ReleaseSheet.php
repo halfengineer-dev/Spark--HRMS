@@ -135,6 +135,12 @@ class ReleaseSheet extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'date'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'type_id',
                     'state_id',
                     'created_by_id'
