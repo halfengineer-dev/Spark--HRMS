@@ -278,7 +278,7 @@ class Bank extends \app\components\TActiveRecord
         $summary = $this->hasMany(FinanceBankSummary::className(), [
             'bank_account_id' => 'id'
         ])
-            ->orderBy('createdOn DESC')
+            ->orderBy('created_on DESC')
             ->one();
         if ($summary != null) {
             return $summary->amount;
