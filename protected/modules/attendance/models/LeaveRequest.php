@@ -54,7 +54,7 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'LeaveRequest-'.$this->id. ': ' . $this->start_date;
+        return 'LeaveRequest-' . $this->id . ': ' . $this->start_date;
     }
 
     public static function getTypeOptions()
@@ -528,17 +528,14 @@ class LeaveRequest extends \app\components\TActiveRecord
             case self::STATE_APPROVED:
                 {
                     $to = $this->createdBy->email;
-                    $from = \Yii::$app->params['hr_email'];
+                    $from = \Yii::$app->user->identity->email;
                     $subject = "Leave Approved: " . $this->start_date;
                 }
                 break;
 
             case self::STATE_REJECTED:
                 {
-                    if ($this->createdBy->isActive())
-                        $from = $this->createdBy->email;
-                    else
-                        $from = null;
+
                     $subject = "Leave Rejected : " . $this->start_date;
                 }
                 break;
@@ -712,7 +709,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-    
+
     public function validateLeave($attribute, $params)
     {
         if (defined('MIGRATION_IN_PROGRESS')) {

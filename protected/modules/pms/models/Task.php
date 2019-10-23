@@ -784,14 +784,14 @@ class Task extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = $this . ' :State Changed to ' . $this->getState();
+        $subject = 'Task-' . $this->id . ' :State Changed to ' . $this->getState();
         return $subject;
     }
 
     public function getContent($old_state)
     {
-        $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
-        $msg .= $this->linkify();
+        $msg = ' State Changed from :  ' . $this->getStateOptions()[$old_state] . ' to : ' . $this->getStateOptions()[$this->state_id];
+        //$msg .= $this->linkify();
 
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/task.php', [
             'model' => $this,
