@@ -17,6 +17,7 @@ use app\models\User;
 use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_helpdesk_permission".
@@ -518,7 +519,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function mailSendToAssignUser($sub, $content)
     {
-        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
 
@@ -532,7 +533,6 @@ class Permission extends \app\components\TActiveRecord
             'to' => $to_mail,
             'subject' => $sub,
             'html' => $message,
-            'model' => $this
         ], true);
     }
 

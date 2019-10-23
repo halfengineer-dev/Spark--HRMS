@@ -8,7 +8,6 @@ body {
 .ui-widget
 {
 	font-family:'Roboto-Regular'!important;
-
 }
 
 @font-face {
@@ -22,7 +21,6 @@ body {
 }
 h1, h2, h3, h4, h5, h6
 {
-
 	font-family: 'Oswald-Regular';
 }
 
@@ -2721,7 +2719,6 @@ div#comments .menu-text a.label
 {
 	font-size: 14px;
 }
-
 .list-view.announcement-list .alert a {
 	color: #333333 !important;
 }

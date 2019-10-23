@@ -11,10 +11,13 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
 use app\modules\gitlab\models\Commit;
+use app\modules\helpdesk\models\Permission;
+use app\modules\helpdesk\models\Ticket;
 use app\modules\notification\models\Notification;
 use app\modules\qa\models\Request;
 use Yii;
@@ -22,8 +25,6 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\helpdesk\models\Permission;
 
 /**
  * This is the model class for table "tbl_pms_task".
@@ -792,7 +793,7 @@ class Task extends \app\components\TActiveRecord
         $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         $msg .= $this->linkify();
 
-        $html = \Yii::$app->mailer->render('@app/modules/pms/template/task.php', [
+        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/task.php', [
             'model' => $this,
             'content' => $msg
         ]);

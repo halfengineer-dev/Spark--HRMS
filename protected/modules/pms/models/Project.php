@@ -11,6 +11,7 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\File;
@@ -1435,11 +1436,17 @@ class Project extends \app\components\TActiveRecord
 
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
     {
-        $teams = Team::find()->where([
-            'project_id' => $this->id
-        ]);
-        foreach ($teams->each() as $team) {
-            $team->sendMail($sub, $content, $model, $view);
+        if ($view) {
+            $content = TEmailTemplateHelper::renderFile($view, [
+                'model' => $this
+            ]);
+        }
+        foreach ($this->getTeamList() as $user) {
+            EmailQueue::add([
+                'to' => $user->email,
+                'subject' => $sub,
+                'html' => $content
+            ], true);
         }
     }
 
@@ -1632,7 +1639,7 @@ class Project extends \app\components\TActiveRecord
             if ($user) {
                 $to = $user->email;
                 $subject = '[Project Unassigned] : ' . $this->id . '-' . $this->title . '[' . $this->getState() . ']';
-                $message = \yii::$app->view->renderFile('@app/modules/pms/template/projectRemoveTeam.php', [
+                $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/projectRemoveTeam.php', [
                     'model' => $this
                 ]);
 

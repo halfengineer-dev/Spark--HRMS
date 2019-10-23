@@ -11,6 +11,7 @@
  */
 namespace app\modules\qa\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
 use app\models\UserRole;
@@ -652,7 +653,7 @@ class Request extends \app\components\TActiveRecord
 
     public function assignTaskMail($sub)
     {
-        $message = \yii::$app->view->renderFile('@app/modules/qa/template/test-request.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/test-request.php', [
             'model' => $this
         ]);
 
@@ -667,7 +668,7 @@ class Request extends \app\components\TActiveRecord
 
     public function mailSendToAdmin($sub, $content)
     {
-        $message = \yii::$app->view->renderFile('@app/modules/qa/template/test-request.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/test-request.php', [
             'model' => $this
         ]);
         $to_mail = $this->assignTo->email;
@@ -675,13 +676,11 @@ class Request extends \app\components\TActiveRecord
             'to' => $to_mail,
             'subject' => $sub,
             'html' => $message,
-            'model' => $this
         ], true);
         EmailQueue::add([
             'to' => $this->project->manager->email,
             'subject' => $sub,
             'html' => $message,
-            'model' => $this
         ], true);
     }
 

@@ -3,7 +3,6 @@
 /* @var $this yii\web\View */
 /* @var $user common\models\User */
 ?>
-<?= $this->render ( 'header.php' );?>
 <tr>
 	<td>
 		<h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hi,</h3>
@@ -14,14 +13,14 @@
 	<td>
 		<div style="min-height: 0.01%; overflow-x: auto;">
 		<table cellspacing="0" cellpadding="0" border="1"
-			class="release_sheet" width="100%" style="max-width: 100%;">
+			class="release_sheet">
 			<thead>
 				<tr>
-					<th>Projects</th>
-					<th>Manager</th>
-					<th>Priority</th>
-					<th>Platform</th>
-					<th>Project Tasks</th>
+					<th width="20%">Projects</th>
+					<th width="10%">Manager</th>
+					<th width="10%">Priority</th>
+					<th width="10%">Platform</th>
+					<th width="50%">Project Tasks</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -40,7 +39,7 @@
 					<td style="vertical-align: top"><?php echo $item->project->linkify(); ?></td>
 					<td style="vertical-align: top"><?php echo $item->project->manager->linkify();?></td>
 					<td style="vertical-align: top"><?php echo $type;?></td>
-					<td style="word-break: break-all;"><?php echo $item->platform;?></td>
+					<td style="word-break: break-all;vertical-align: top"><?php echo $item->platform;?></td>
 					<td style="vertical-align: top"><?php
         echo $item->getProjectTasks($item->project_id, $item->platform_id);
 
@@ -53,5 +52,4 @@
 	</td>
 </tr>
 
-<?= $this->render ( 'footer.php' );?>
   

@@ -17,6 +17,7 @@ use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\helpers\Html;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_announcement_post".
@@ -344,7 +345,7 @@ class Post extends \app\components\TActiveRecord
 
                     if (! empty($user)) {
                         $to_mail = $user->email;
-                        $message = \yii::$app->view->renderFile('@app/modules/announcement/template/announcementList.php', [
+                        $message = TEmailTemplateHelper::renderFile('@app/modules/announcement/template/announcementList.php', [
                             'model' => $this,
                             'user' => $user
                         ]);

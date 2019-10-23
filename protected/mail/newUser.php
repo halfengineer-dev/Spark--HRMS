@@ -10,11 +10,11 @@ use yii\helpers\Html;
 
 <!--body-->
     <tr>
-        <td align="left" style="padding:20px;">
-             <h3 style="margin: 0; font-weight: 700; font-size: 20px;" class="name">Hi <?php echo  Html::encode($admin->full_name) ?>,</h3>
-            <p style="text-align: left; margin-bottom: 8px;"><strong>Name :</strong><?php echo  Html::encode($user->full_name) ?>
+        <td align="left" style="padding:20px 40px;">
+             <h3 style="margin: 0; font-weight: 700; font-size: 20px;margin-bottom: 20px;" class="name">Hi <?php echo  Html::encode($admin->full_name) ?>,</h3>
+            <p style="text-align: left;"><strong>Name :</strong><?php echo  Html::encode($user->full_name) ?>
             </p>
-            <p style="text-align: left; margin-bottom: 8px;"><strong>Email :</strong><?php echo  Html::encode($user->email) ?>
+            <p style="text-align: left;"><strong>Email :</strong><?php echo  Html::encode($user->email) ?>
             </p>
         </td>
    </tr>
