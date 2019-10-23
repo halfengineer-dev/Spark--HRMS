@@ -7,10 +7,10 @@ use app\modules\attendance\models\LeaveRequest;
 	<div id="page">
 	
 		<table align="center" width="100%" border="1" cellspacing="0" cellpadding="5px" class="table-bordered">
-			<tr bgcolor="#ccc">
+			<tr  style="background:#e0efe078">
 				<td colspan="6" width="100%" style="text-align:center;"><b> <?php echo $company->legal_name; ?> </b></td>
 			</tr>
-			<tr bgcolor="#ccc">
+			<tr  style="background:#e0efe078">
 				<td colspan="6" width="100%" style="text-align:center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('h:i:s',strtotime($date))." )";?></b></td>
 			</tr>
 			<tr align="center">

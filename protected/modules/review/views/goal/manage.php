@@ -31,22 +31,6 @@ $this->params['breadcrumbs'][] = [
 echo Tabs::widget([
     'items' => [
         [
-            'label' => 'Pending Reviews',
-            'content' => $this->render('/goal/_grid', [
-                'dataProvider' => Goal::getPendingReviews(),
-                'searchModel' => $searchModel,
-                'tab' => "tab1"
-            ])
-        ],
-        [
-            'label' => 'Completed Reviews',
-            'content' => $this->render('/goal/_grid', [
-                'dataProvider' => Goal::getCompleteReviews(),
-                'searchModel' => $searchModel,
-                'tab' => "tab2"
-            ])
-        ],
-        [
             'label' => 'Pending Goals',
             'content' => $this->render('_goal-grid', [
                 'dataProvider' => Goal::getPendingGoals(),
@@ -55,10 +39,11 @@ echo Tabs::widget([
             ])
         ],
         [
-            'label' => 'Feedbacks',
-            'content' => $this->render('/feedback/_grid', [
-                'dataProvider' => $dataProviderFeedback,
-                'searchModel' => $searchModelFeedback
+            'label' => 'Pending Reviews',
+            'content' => $this->render('/goal/_grid', [
+                'dataProvider' => Goal::getPendingReviews(),
+                'searchModel' => $searchModel,
+                'tab' => "tab1"
             ])
         ],
         [

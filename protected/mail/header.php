@@ -16,6 +16,7 @@
          .release_sheet td, .release_sheet th
          {
          	padding: 10px;
+         	text-align:center;
          }
          p
          {

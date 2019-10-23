@@ -26,10 +26,15 @@ class AccessCard extends AccessCardModel
                 [
                     'id',
                     'state_id',
-                    'type_id',
-                    'create_user_id'
+                    'type_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'create_user_id'
+                ],
+                'string'
             ],
             [
                 [
@@ -68,7 +73,9 @@ class AccessCard extends AccessCardModel
      */
     public function search($params)
     {
-        $query = AccessCardModel::find()->alias("a")->joinWith('user as u');
+        $query = AccessCardModel::find()->alias("a")
+        ->joinWith('user as u')
+        ->joinWith('createUser as cu');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -85,8 +92,7 @@ class AccessCard extends AccessCardModel
 
         $query->andFilterWhere([
             'a.state_id' => $this->state_id,
-            'a.type_id' => $this->type_id,
-            'a.create_user_id' => $this->create_user_id
+            'a.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
@@ -109,10 +115,15 @@ class AccessCard extends AccessCardModel
             'a.valid_till',
             $this->valid_till
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'u.full_name',
             $this->user_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cu.full_name',
+            $this->create_user_id
         ])
             ->andFilterWhere([
             'like',

@@ -8,7 +8,7 @@ use app\models\UserStatus;
 <!--body-->
 <tr>
 	<td align="left" style="padding: 20px 40px;">
-		<h3 style="margin: 0; font-weight: 700; font-size: 20px;" class="name">Dear <?= $model->createdBy->linkify()?>,</h3>
+		<h3 style="margin: 0; font-weight: 700; font-size: 20px;margin-bottom:20px;" class="name">Dear <?= $model->createdBy->linkify()?>,</h3>
 		<p style="text-align: left; margin-bottom: 8px;">Your Daily status :<?= $model->getState()?>
             </p>
         <?php
