@@ -7,7 +7,7 @@
     <tr>
         <td align="left" style="padding:20px 40px;">
              <h3 style="margin: 0; font-weight: 700; font-size: 20px; margin-bottom: 20px;"> <?php echo "Greetings" ?>,</h3>
-            <p style="text-align: left;"><?php echo "Below Inventory is in Low State. Place new Inventory Order to fix the issue." ?>
+            <p style="text-align: left; margin-bottom: 10px;"><?php echo "Below Inventory is in Low State. Place new Inventory Order to fix the issue." ?>
             </p>
            <table align="center" width="100%" border="1" cellspacing="0" cellpadding="5px" class="table-bordered">
               <tr align="center">

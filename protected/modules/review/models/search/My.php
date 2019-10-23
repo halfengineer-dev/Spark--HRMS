@@ -116,7 +116,7 @@ class My extends MyModel
             'communication' => $this->communication,
             'punctuality' => $this->punctuality,
             'manegerial_ability' => $this->manegerial_ability,
-            'state_id' => $this->state_id,
+            'm.state_id' => $this->state_id,
             'type_id' => $this->type_id
         ]);
 
