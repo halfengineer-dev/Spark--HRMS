@@ -381,7 +381,7 @@ class UserController extends TController
     {
         $user = $this->findModel($id);
         $this->updateMenuItems($user);
-    
+
         if (\Yii::$app->user->id == $user->id) {
             \Yii::$app->session->setFlash('user-action-error', 'You are not allowed to perform this operation.');
             return $this->goBack();
@@ -394,23 +394,27 @@ class UserController extends TController
             if (method_exists($className, 'transfer')) {
                 $data = array_merge($data, $className::transfer($id));
             }
-            
         }
         $model = new UserTransferForm();
+        $model->from_user = $id;
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
             Yii::$app->response->format = Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        $post= Yii::$app->request->post();
+        $post = Yii::$app->request->post();
+
         if ($model->load($post) && $model->validate()) {
             foreach ($list as $item) {
                 $className = $item['class'];
-                if (method_exists($item, 'transfer')) {
-                    $data = array_merge($data, $className::transfer($id,$model->assign_to_id));
+                if (method_exists($className, 'transfer')) {
+                    $data = array_merge($data, $className::transfer($id, $model->assign_to_id));
                 }
             }
-
-            return $this->redirect(['user/view','id' =>$model->assign_to_id]);
+            \Yii::$app->getSession()->setFlash('success', "Transfer successfull !!!!" );
+            return $this->redirect([
+                'user/transfer',
+                'id' => $model->assign_to_id
+            ]);
         }
 
         return $this->render('transfer', [

@@ -9,7 +9,7 @@ use yii\helpers\ArrayHelper;
  */
 class UserTransferForm extends Model
 {
-
+    public $from_user ;
 
     public $assign_to_id;
 
@@ -27,6 +27,7 @@ class UserTransferForm extends Model
             // sender and reciever are both required
             [
                 [
+                    'from_user',
                     'assign_to_id'
                 ],
                 'integer'
