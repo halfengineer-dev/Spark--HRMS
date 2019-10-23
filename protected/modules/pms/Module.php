@@ -7,15 +7,12 @@ namespace app\modules\pms;
 
 use app\components\TController;
 use app\components\TModule;
+use app\modules\helpdesk\models\search\Timer;
 use app\modules\pms\assets\PmsAsset;
-use app\modules\employee\models\Profile;
-use app\modules\employee\models\AwardType;
-use app\modules\employee\models\Designation;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
-use app\modules\pms\models\Timer;
-use yii\helpers\VarDumper;
+use app\models\User;
 
 /**
  * pms module definition class
@@ -75,33 +72,34 @@ class Module extends TModule
     public static function transfer($from_user_id, $to_user_id = null)
     {
         $data = [];
-        // echo $to_user_id;die;
-        // // Get all Timer of users
-        $timers = Timer::find()->where([
-            'created_by_id' => $from_user_id
-        ]);
 
-        // / Deletes user all old Timer .
-        foreach ($timers as $timer) {
-            // / $timer->delete();
-        }
-
-        // / Finds User all Team
+        // /// Finds User all Team
         $teams = Team::find()->where([
             'user_id' => $from_user_id
         ]);
         // //// Add selected User to all project team
         if ($to_user_id != null) {
             foreach ($teams->each() as $team) {
-                // $team->user_id = $to_user_id;
-                // $team->updateAttributes([
-                // 'user_id'
-                // ]);
-                // / Remove user from all Team
-                // $team->delete();
+
+                $newTeam = new Team();
+                $data = $team->attributes;
+                $newTeam->setAttributes($data);
+                $newTeam->load($team);
+                $newTeam->created_on = date('Y-m-d H:i:s');
+                $newTeam->created_by_id = User::getCurrentUser();
+                $newTeam->user_id = $to_user_id;
+
+                // /// Save Assigned user to New Team
+                if (! $newTeam->save()) {
+                    print_r($newTeam->getErrors());
+                    die();
+                }
+                // /// Remove old user to New Team
+                $team->delete();
             }
         }
 
+        $data['Teams'] = $teams->count();
         $projects = Project::find()->where([
             'manager_id' => $from_user_id
         ])->andWhere([
@@ -132,25 +130,23 @@ class Module extends TModule
             'state_id',
             [
                 Task::STATE_CLOSED,
+                Task::STATE_FIXED,
                 Task::STATE_UNDERREVIEW
             ]
         ]);
-
         // //// Asssign All projects of user to selected User
-        if ($to_user_id != null && $tasks != null) {
+        if ($to_user_id != null) {
             foreach ($tasks->each() as $task) {
                 $task->assign_to_id = $to_user_id;
-                if ($task->updateAttributes([
-                    'assign_to_id'
-                ])) {
-                    $data[$task->id] .= 'OK';
+                if ($task->save()) {
+                    echo "transfered to" . $to_user_id;
                 } else {
-                    $data[$task->id] = 'NOK';
+                    echo "failed";
                 }
             }
-        } else {
-            $data['Tasks'] = $tasks->count();
         }
+
+        $data['Tasks'] = $tasks->count();
 
         $data = array_filter($data, function (&$item) {
 

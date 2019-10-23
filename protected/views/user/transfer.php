@@ -15,12 +15,15 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->controller->action->id);
 ?>
-<div class="user-create">
-	<div class="panel">
+
+<div class="wrapper">
+	<div class="user-create">
+		<div class="panel">
+			<div class="panel-body">
     	<?=  TPageHeader::widget(); ?>
     </div>
-</div>
-<div class="wrapper">
+		</div>
+	</div>
 	<div class="content-section clearfix panel">
 		<header class="panel-heading">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
@@ -28,20 +31,21 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 		<div class="panel-body">
 	
  <?php
- echo Json2Table::arrayToHtmlTableRecursive($data);?>
-
-    <?php
-    $form = TActiveForm::begin([
-        'layout' => 'horizontal',
-        'id' => 'user-form'
-    ]);
-    ?>
-	<div class="row">
-
-				<div class="col-md-6">
-<?php echo $form->field($model, 'assign_to_id')->dropDownList(User::getActiveUsers(), ['prompt' => '---SELECT---']); ?>								
+echo Json2Table::arrayToHtmlTableRecursive($data);
+?>
 </div>
-			</div>
+		<div class="panel-body">
+<?php
+$form = TActiveForm::begin([
+    'layout' => 'horizontal',
+    'id' => 'user-form'
+]);
+?>
+<?php echo $form->field($model, 'from_user')->dropDownList(User::getActiveUsers(), ['prompt' => '---SELECT---','disabled'=>'disabled']); ?>								
+
+		
+<?php echo $form->field($model, 'assign_to_id')->dropDownList(User::getActiveUsers(), ['prompt' => '---SELECT---']); ?>								
+
 
 
 

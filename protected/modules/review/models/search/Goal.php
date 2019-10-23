@@ -100,7 +100,7 @@ class Goal extends GoalModel
             ]);
         } else {
             $query->andWhere([
-                'g.created_by_id' => \Yii::$app->user->id
+                'g.user_id' => \Yii::$app->user->id
             ]);
         }
         // echo $query->createCommand()->getRawSql();die();
