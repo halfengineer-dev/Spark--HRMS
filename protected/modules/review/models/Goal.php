@@ -11,9 +11,9 @@
  */
 namespace app\modules\review\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
-use app\models\UserRole;
 use app\models\UserStatus;
 use app\modules\attendance\models\Record;
 use app\modules\helpdesk\models\Ticket;
@@ -947,7 +947,7 @@ class Goal extends \app\components\TActiveRecord
     public function sendGoalMailtoManger()
     {
         $sub = '[Review]' . "New Goal Created";
-        $message = \yii::$app->view->renderFile('@app/modules/review/template/goal.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/review/template/goal.php', [
             'model' => $this
         ]);
         $email = User::find()->where([
@@ -964,7 +964,7 @@ class Goal extends \app\components\TActiveRecord
     public function sendGoalMailtoUser()
     {
         $sub = '[Review]' . "New Goal defined";
-        $message = \yii::$app->view->renderFile('@app/modules/review/template/goaldefined.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/review/template/goaldefined.php', [
             'model' => $this
         ]);
         $email = User::find()->where([

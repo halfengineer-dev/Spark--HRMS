@@ -11,11 +11,11 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use Yii;
-use yii\data\ActiveDataProvider;
-use app\models\Department;
 
 /**
  * This is the model class for table "tbl_pms_team".
@@ -323,18 +323,10 @@ class Team extends \app\components\TActiveRecord
         if (is_null($view)) {
             $view = 'message';
         }
-        $html = \Yii::$app->mailer->render($view, [
-            'model' => ($model === null) ? $this->project : $model,
-            'content' => $content
-        ]);
+       
 
         if ($this->user->isActive()) {
-            EmailQueue::add([
-                'model' => $this->project,
-                'to' => $this->user->email,
-                'subject' => $sub,
-                'html' => $html
-            ], true);
+           
         }
     }
 
@@ -376,7 +368,7 @@ class Team extends \app\components\TActiveRecord
         $date = date('Y-m-d');
         $department = Yii::$app->user->identity->department;
         $from = Yii::$app->user->identity->email;
-        $message = \yii::$app->view->renderFile('@app/modules/pms/template/todo.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/todo.php', [
             'models' => $models
         ]);
 

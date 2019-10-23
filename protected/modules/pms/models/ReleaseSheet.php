@@ -11,6 +11,7 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
 use app\models\EmailQueue;
 use app\models\Feed;
@@ -278,7 +279,7 @@ class ReleaseSheet extends \app\components\TActiveRecord
                     $department = Department::findActive();
 
                     $subject = "ReleaseSheet - " . date('Y.m.d');
-                    $message = \yii::$app->view->renderFile('@app/modules/pms/template/releaseSheet.php', [
+                    $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/releaseSheet.php', [
                         'model' => $this
                     ]);
 

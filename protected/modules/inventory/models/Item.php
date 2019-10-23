@@ -11,6 +11,7 @@
  */
 namespace app\modules\inventory\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
@@ -366,7 +367,7 @@ class Item extends \app\components\TActiveRecord
     {
         if ($this->state_id == Item::STATE_LOW) {
             $sub = 'Low Inventory Report';
-            $message = \yii::$app->view->renderFile('@app/modules/inventory/template/items.php', [
+            $message = TEmailTemplateHelper::renderFile('@app/modules/inventory/template/items.php', [
                 'model' => $this
             ]);
             $email = User::find()->where([

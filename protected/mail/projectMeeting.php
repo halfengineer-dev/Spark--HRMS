@@ -10,10 +10,10 @@ $Link = $model->getUrl();
 
 <!--body-->
     <tr>
-        <td align="left" style="padding:20px;">
-             <h3 style="margin: 0; font-weight: 700; font-size: 20px;" class="name">Greeting,</h3>
-            <p style="text-align: left; margin-bottom: 8px;">Team Please check your daily status     </p>
-            <p style="text-align: left; margin-bottom: 8px;">For project details, Please click on the URL.
+        <td align="left" style="padding:20px 40px">
+             <h3 style="margin: 0; font-weight: 700; font-size: 20px; margin-bottom: 20px;" class="name">Greeting,</h3>
+            <p style="text-align: left;">Team Please check your daily status     </p>
+            <p style="text-align: left">For project details, Please click on the URL.
             </p>
             <?= Html::a(Html::encode($Link), $Link) ?>
         </td>

@@ -11,14 +11,15 @@
  */
 namespace app\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\employee\models\Profile;
+use app\modules\helpdesk\models\Permission;
+use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\helpdesk\models\Permission;
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -737,16 +738,15 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function sendStateMail()
     {
-        $view = "user-state";
+        $message = TEmailTemplateHelper::renderFile('@app/mail/user-state.php', [
+            'model' => $this
+        ]);
         $state = $this->getState();
         $subject = "[User Status] Your Daily Status : $state";
         EmailQueue::add([
             'to' => $this->createdBy->email,
             'subject' => $subject,
-            'view' => $view,
-            'viewArgs' => [
-                'model' => $this
-            ]
+            'html' => $message
         ], true);
     }
 

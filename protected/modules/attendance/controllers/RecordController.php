@@ -27,6 +27,7 @@ use app\modules\employee\models\Profile;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -722,7 +723,7 @@ class RecordController extends TController
             $to = Yii::$app->user->identity->email;
             $from = Yii::$app->user->identity->email;
             $subject = "Todays Absent Users";
-            $message = \yii::$app->view->renderFile('@app/modules/attendance/template/today-report.php', [
+            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/today-report.php', [
                 'data' => $data
             ]);
             EmailQueue::add([

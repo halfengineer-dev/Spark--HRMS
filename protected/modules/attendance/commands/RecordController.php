@@ -9,6 +9,7 @@ use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use yii\base\Exception;
 use yii\console\Controller;
+use app\components\helpers\TEmailTemplateHelper;
 
 class RecordController extends Controller
 {
@@ -198,7 +199,7 @@ class RecordController extends Controller
             if ($events != null) {
                 $to = $user->email;
                 $sub = '[Attendance]' . "My Attendance Report - " . $date;
-                $message = \yii::$app->view->renderFile('@app/modules/attendance/template/attendence.php', [
+                $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence.php', [
                     'model' => $user,
                     'events' => $events,
                     'date' => $date
@@ -213,7 +214,7 @@ class RecordController extends Controller
 
         if (! empty($attends)) {
             $to = \Yii::$app->params['hr_email'];
-            $message = \yii::$app->view->renderFile('@app/modules/attendance/template/attendence-report.php', [
+            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence-report.php', [
                 'models' => $attends,
                 'date' => $date
             ]);
@@ -268,7 +269,7 @@ class RecordController extends Controller
         if (! empty($attends)) {
             $to = \Yii::$app->params['hr_email'];
             $sub = '[Attendance]' . "Attendance Report - " . $date;
-            $message = \yii::$app->view->renderFile('@app/modules/attendance/template/break-report.php', [
+            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/break-report.php', [
                 'events' => $attends,
                 'date' => $date
             ]);

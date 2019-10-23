@@ -16,6 +16,7 @@ use app\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_attendance_leave_request".
@@ -549,7 +550,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         }
 
         if ($to != null && $from != null) {
-            $message = \yii::$app->view->renderFile($view, [
+            $message = TEmailTemplateHelper::renderFile($view, [
                 'model' => $this
             ]);
             EmailQueue::add([

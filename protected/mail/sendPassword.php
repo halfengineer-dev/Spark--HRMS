@@ -11,17 +11,15 @@ use yii\helpers\Html;
 $Link = $user->getResetUrl();
 ?>
 <?= $this->render ( 'header.php' );?>
-<div class="password-reset">
-	<p>Hello <?php echo  Html::encode($user->full_name) ?>,</p>
-	<p>
-	Your login Credentials are
-	<br>
-	Email: <?php echo $user->email;?>
-	<br>
-	<p>Follow the link for set your password:</p>
-
-	<p><?= Html::a(Html::encode($Link), $Link) ?></p>
-</div>
+<tr>
+	<td style="padding: 20px 40px">
+		 <h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hello <?php echo  Html::encode($user->full_name) ?> ,</h3>
+         <p style="text-align: left;">Your login Credentials are </p>
+         <p><strong>Email:</strong> <?php echo $user->email;?> </p>
+         <p>Follow the link for set your password:</p>
+         <p><?= Html::a(Html::encode($Link), $Link) ?></p>
+	</td>
+</tr>
 <?= $this->render ( 'footer.php' );?>
 
 

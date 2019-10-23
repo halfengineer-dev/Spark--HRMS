@@ -19,6 +19,7 @@ use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -562,7 +563,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function userMail($sub)
     {
-        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
 
@@ -577,7 +578,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function mailSendToAssignUser($sub, $content)
     {
-        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
         if (! empty($message)) {
@@ -591,7 +592,6 @@ class Ticket extends \app\components\TActiveRecord
                 'to' => $to_mail,
                 'subject' => $sub,
                 'html' => $message,
-                'model' => $this
             ], true);
         }
     }

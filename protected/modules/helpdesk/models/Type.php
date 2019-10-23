@@ -11,10 +11,11 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\Department;
+use app\models\EmailQueue;
 use app\models\User;
 use Yii;
-use app\models\EmailQueue;
-use app\models\Department;
 
 /**
  * This is the model class for table "tbl_helpdesk_type".
@@ -49,6 +50,7 @@ class Type extends \app\components\TActiveRecord
     {
         return self::listData(Department::findActive()->all());
     }
+
     public function getType()
     {
         return $this->hasOne(Department::className(), [
@@ -467,9 +469,9 @@ class Type extends \app\components\TActiveRecord
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
-  
         }
     }
+
     public function remindTickets()
     {
         $query = Ticket::find()->where([
@@ -484,29 +486,27 @@ class Type extends \app\components\TActiveRecord
         $query->andWhere([
             'helpdesk_id' => $this->id
         ]);
-        
+
         $query->andWhere([
             'DATE(`created_on`)' => date('Y-m-d', strtotime('-1 days'))
         ]);
 
-        
         if ($query->count() > 0) {
 
-            
-            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticketList.php', [
+            $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
                 'tickets' => $query->all()
             ]);
 
             $sub = '[Tickets] :' . "List of tickets not considered yet.";
-            
+
             EmailQueue::add([
                 'to' => $this->manager->email,
                 'subject' => $sub,
                 'html' => $message
             ], true);
-
         }
     }
+
     public function remindPermissions()
     {
         $query = Permission::find()->where([
@@ -521,27 +521,24 @@ class Type extends \app\components\TActiveRecord
         $query->andWhere([
             'helpdesk_id' => $this->id
         ]);
-        
+
         $query->andWhere([
             'DATE(`created_on`)' => date('Y-m-d', strtotime('-1 days'))
         ]);
-        
-        
+
         if ($query->count() > 0) {
-            
-            
-            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticketList.php', [
+
+            $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
                 'tickets' => $query->all()
             ]);
-            
+
             $sub = '[Tickets] :' . "List of Permissions not considered yet.";
-            
+
             EmailQueue::add([
                 'to' => $this->manager->email,
                 'subject' => $sub,
                 'html' => $message
             ], true);
-            
         }
     }
 }

@@ -5,6 +5,7 @@ use app\components\TConsoleController;
 use app\models\EmailQueue;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
+use app\components\helpers\TEmailTemplateHelper;
 
 class TimerController extends TConsoleController
 {
@@ -40,7 +41,7 @@ class TimerController extends TConsoleController
 
         if ($query->count() > 0) {
 
-            $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticketList.php', [
+            $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
                 'tickets' => $query->all()
             ]);
 
