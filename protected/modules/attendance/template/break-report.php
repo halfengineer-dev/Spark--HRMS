@@ -18,7 +18,6 @@
                <th>User</th>
                <th>Event Type</th>
                <th>Event Time</th>
-               <th></th>
             </tr>
          </thead>
          <tbody>
