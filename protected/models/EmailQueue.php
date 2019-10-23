@@ -25,7 +25,10 @@ namespace app\models;
  */
 class EmailQueue extends \app\components\TEmailQueue
 {
-
+    public static function add($args = [], $trySendNow = true)
+    {
+        parent::add($args,false);
+    }
     /**
      *
      * @param
