@@ -349,16 +349,14 @@ class Team extends \app\components\TActiveRecord
         return $query->sum('work_time');
     }
 
-
     public function getAvgRate()
     {
-
         $query = ProjectStatus::find();
         $query->andWhere([
             'created_by_id' => $this->user_id,
-            'state_id' => ProjectStatus::STATE_APPROVED,
+            'state_id' => ProjectStatus::STATE_APPROVED
         ]);
-        
+
         $avg_rate = $query->average('rate');
         return round($avg_rate, 2);
     }
@@ -374,7 +372,7 @@ class Team extends \app\components\TActiveRecord
 
     public static function todo($models)
     {
-        $departmentPC = Department::findByTitle('PC');
+        //$departmentPC = Department::findByTitle('PC');
         $date = date('Y-m-d');
         $department = Yii::$app->user->identity->department;
         $from = Yii::$app->user->identity->email;
@@ -384,16 +382,10 @@ class Team extends \app\components\TActiveRecord
 
         $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";
 
-        if ($department->title == 'HR' || $department->title == 'IT') {
-            $to_mails = [
-                $department->email
-            ];
-        } else {
-            $to_mails = [
-                $department->email,
-                $departmentPC->email
-            ];
-        }
+        $to_mails = [
+            $department->email
+        ];
+
         foreach ($to_mails as $to) {
             $response = EmailQueue::add([
                 'from' => $from,
