@@ -249,9 +249,17 @@ abstract class TBaseController extends Controller
             ]);
         }
 
-        if (TModule::isAllowed('attendance'))
-            $nav_left['attendance'] = \app\modules\attendance\Module::subNav();
-
+        if (yii::$app->hasModule('attendance')) {
+            $nav_left['attendance'] = self::addMenu(Yii::t('app', 'Attendance'), '#', 'key ', User::hasDepartment("HR"), [
+                self::addMenu(Yii::t('app', 'Home'), '//attendance/', 'lock', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Access-Cards'), '//attendance/access-card', 'file', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Events'), '//attendance/event', 'lock', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'lock',  User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::hasDepartment("HR"))
+            ]);
+        }
+        
         if (TModule::isAllowed('review'))
             $nav_left['review'] = \app\modules\review\Module::subNav();
         if (TModule::isAllowed('payroll'))

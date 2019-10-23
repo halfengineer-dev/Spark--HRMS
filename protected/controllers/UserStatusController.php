@@ -228,10 +228,10 @@ class UserStatusController extends TController
                     $leave_id = $query->id;
                 }
 
-                $model->work_time = $model->getMinutes($model->work_time);
+                $model->work_time = $time;
                 $model->extra_time = $model->getMinutes($post['UserStatus']['extra_time']);
 
-                $model->final_time = $model->work_time + $model->getMinutes($post['UserStatus']['extra_time']);
+                $model->final_time = $model->work_time + $model->extra_time;
 
                 if ($model->save()) {
                     $this->redirect([

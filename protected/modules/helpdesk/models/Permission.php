@@ -715,6 +715,15 @@ class Permission extends \app\components\TActiveRecord
     public static function getTodoPermission($user_id)
     {
         $data = self::getMy($user_id);
+        $data->andWhere([
+            'in',
+            'state_id',
+            [
+                Permission::STATE_ASSIGNED,
+                Permission::STATE_NEW,
+                Permission::STATE_INPROGRESS
+            ]
+        ]);
         $html = '';
         if ($data->count()) {
             $html .= '<h4> Permission </h4>';
