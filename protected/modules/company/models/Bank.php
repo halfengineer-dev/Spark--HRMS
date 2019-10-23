@@ -12,6 +12,7 @@
 namespace app\modules\company\models;
 
 use app\models\User;
+use app\modules\finance\models\BankSummary as FinanceBankSummary;
 use Yii;
 
 /**
@@ -31,13 +32,14 @@ use Yii;
  * @property integer $created_by_id === Related data ===
  * @property Company $company
  * @property User $createdBy
+ * @property FinanceBankSummary[] $financeBankSummaries
  */
 class Bank extends \app\components\TActiveRecord
 {
 
     public function __toString()
     {
-        return (string) $this->title . '['. $this->company .']';
+        return (string) $this->title . '[' . $this->company . ']';
     }
 
     public static function getTypeOptions()
@@ -267,10 +269,43 @@ class Bank extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBalance()
+    {
+        $summary = $this->hasMany(FinanceBankSummary::className(), [
+            'bank_account_id' => 'id'
+        ])
+            ->orderBy('createdOn DESC')
+            ->one();
+        if ($summary != null) {
+            return $summary->amount;
+        }
+        return 0;
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFinanceBankSummaries()
+    {
+        return $this->hasMany(FinanceBankSummary::className(), [
+            'bank_account_id' => 'id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        $relations['FinanceBankSummaries'] = [
+            'financeBankSummaries',
+            'FinanceBankSummary',
+            'id',
+            'bank_account_id'
+        ];
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -300,7 +335,9 @@ class Bank extends \app\components\TActiveRecord
         if (! parent::beforeDelete()) {
             return false;
         }
-        // TODO : start here
+        FinanceBankSummary::deleteRelatedAll([
+            'bank_account_id' => $this->id
+        ]);
         return true;
     }
 

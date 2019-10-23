@@ -130,13 +130,13 @@ echo TBaseDashBox::widget([
 	<div class="panel">
 		<div class="panel-body">
 				<?php
-    $searchModel = new \app\modules\finance\models\search\Income();
+    $searchModel = new \app\modules\company\models\search\Company();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
     // $dataProvider->pagination->pageSize = 5;
     ?>
 				<?php
 
-    echo $this->render('/income/_grid', [
+    echo $this->render('/default/_grid', [
         'dataProvider' => $dataProvider,
         'searchModel' => $searchModel
     ]);

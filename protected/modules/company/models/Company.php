@@ -299,7 +299,7 @@ class Company extends \app\components\TActiveRecord
     {
         return $this->hasMany(Bank::className(), [
             'company_id' => 'id'
-        ]);
+        ])->active();
     }
 
     /**
@@ -378,7 +378,15 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
-
+    public function getFinanceBalance()
+    {
+        $total = 0;
+        foreach( $this->banks as $bank)
+        {
+            $total += $bank->getBalance();
+        }
+        return $total;
+    }
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -389,7 +397,10 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
-
+    public function getClientsCount()
+    {
+        return $this->getPmsClients()->count();
+    }
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -400,7 +411,10 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
-
+    public function getProjectsCount()
+    {
+        return $this->getPmsProjects()->count();
+    }
     public static function getHasManyRelations()
     {
         $relations = [];
