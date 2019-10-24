@@ -740,7 +740,7 @@ class Task extends \app\components\TActiveRecord
             switch ($this->state_id) {
                 case self::STATE_NEW:
                 case self::STATE_ASSIGNED:
-                    $sub = 'New Task Assigned : ' . $this->id . $this->title;
+                    $sub = 'New Task Assigned : ' . $this->id . ': '. $this->title;
                     $this->assignTaskMail($sub);
                     break;
                 case self::STATE_INPROGRESS:
@@ -1001,7 +1001,7 @@ class Task extends \app\components\TActiveRecord
         }
         $request = Request::getMy($user_id);
         if ($request->count()) {
-            $html .= '<h4> Tasks </h4>';
+            $html .= '<h4> Test Requests </h4>';
             $html .= '<ul>';
             foreach ($request->each() as $task) {
                 $badge = $task->getTimerStatus();

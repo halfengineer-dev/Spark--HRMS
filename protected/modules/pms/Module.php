@@ -54,7 +54,9 @@ class Module extends TModule
     {
         return [
 
-            'pms/<id:\d+>/<title>' => 'pms/type/view'
+            'pms/<id:\d+>/<title>' => 'pms/type/view',
+            'task/<id:\d+>/<title>' => 'pms/task/view',
+            'project/<id:\d+>/<title>' => 'pms/project/view'
         ];
     }
 

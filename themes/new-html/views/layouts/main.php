@@ -149,9 +149,12 @@ $this->beginPage()?>
         ?>"> <i
 											class="fa fa-sign-out pull-right"></i> Log Out
 									</a></li>
-									<li><a href="http://192.168.10.33/pms/task/add/1066?type=1"> <i
-											class="fa fa-sign-out pull-right"></i> Report a Problem
+<?php if( isset(Yii::$app->params['bug-report-link'])){?>
+									<li><a href="<?= Yii::$app->params['bug-report-link'];?>">
+											<i class="fa fa-sign-out pull-right"></i> Report a Problem
 									</a></li>
+<?php }?>									
+
 								</ul></li>
 						</ul>
 					</div>
