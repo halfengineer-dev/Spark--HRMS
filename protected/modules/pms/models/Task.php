@@ -740,7 +740,7 @@ class Task extends \app\components\TActiveRecord
             switch ($this->state_id) {
                 case self::STATE_NEW:
                 case self::STATE_ASSIGNED:
-                    $sub = 'New Task Assigned : ' . $this->id . $this->title;
+                    $sub = 'New Task Assigned : ' . $this->id . ': '. $this->title;
                     $this->assignTaskMail($sub);
                     break;
                 case self::STATE_INPROGRESS:

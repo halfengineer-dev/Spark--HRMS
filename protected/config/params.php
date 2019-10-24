@@ -16,7 +16,7 @@ return [
     'user.passwordchangeExpireDays' => 180, // days
     'hr_email'  => 'hr@toxsltech.com',
     'it_email'  => 'it@toxsltech.com',
-    //'leaveRequestEmail'=>'support@toxsltech.com',
     //'domain' => 'promis.one',
-    'extBaseUrl' => 'http://192.168.10.33/'
+    'extBaseUrl' => 'http://192.168.10.33/',
+    'bug-report-link' => 'http://192.168.10.33/pms/task/add/1066?type=1'
 ];

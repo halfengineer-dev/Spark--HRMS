@@ -2,7 +2,7 @@
 			<tr>
 					<td align="left" style="padding:10px 40px 20px 40px">
 					<p style="font-size:16px;border-top: 1px solid #ececec;text-align:left;"></p>
-					<p style="font-size:16px;margin-top: 10px;text-align:left;">Thanks & Regards,<br><?php echo \yii::$app->name?> Team.</p>
+					<p style="font-size:16px;margin-top: 10px;text-align:left;"><?php echo \yii::$app->name?> Team.</p>
 									      
 				   
 				    </td>
