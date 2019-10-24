@@ -111,8 +111,7 @@ class ReleaseSheetController extends TController
             'model' => $model
         ]);
     }
-    
-    
+
     public function actionToday()
     {
         $searchModel = new ReleaseSheetItemSearch();
@@ -197,11 +196,8 @@ class ReleaseSheetController extends TController
                         }
                     }
                 }
-                if ($save) {
-                    $this->redirect([
-                        'project/view',
-                        'id' => $id
-                    ]);
+                if ($project) {
+                    $this->redirect($project->getUrl());
                 }
             }
         }
