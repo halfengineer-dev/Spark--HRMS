@@ -144,10 +144,7 @@ class Invoice extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id =User::getCurrentUser();
-            }
-            if (empty($this->created_by_id)) {
-                $this->paid_on = null;
+                $this->created_by_id = User::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -389,14 +386,12 @@ class Invoice extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:
-                    if (! User::hasRankGreaterThan(9000))
-                    {
+                    if (! User::hasRankGreaterThan(9000)) {
                         return false;
                     }
 
-                    if (empty($this->transaction))
-                    {
-                        $this->addError('transaction','trascation is required');
+                    if (empty($this->transaction)) {
+                        $this->addError('transaction', 'trascation is required');
                         return false;
                     }
                     $this->paid_on = date('Y-m-d H:i:s');
@@ -735,7 +730,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = $this .  ' :State Changed to ' . $this->getState();
+        $subject = $this . ' :State Changed to ' . $this->getState();
         return $subject;
     }
 
@@ -755,11 +750,11 @@ class Invoice extends \app\components\TActiveRecord
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_PAID:
-                    EmailQueue::add([
-                        'to' => 'shiv@toxsltech.com',
+
+                    EmailQueue::sendEmailToAdmins([
                         'subject' => $subject,
                         'html' => $content
-                    ], true);
+                    ]);
                     break;
 
                 default:

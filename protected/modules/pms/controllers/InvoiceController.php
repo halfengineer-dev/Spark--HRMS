@@ -16,6 +16,7 @@ use app\components\TController;
 use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\EmailQueue;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\pms\models\Client;
@@ -142,6 +143,8 @@ class InvoiceController extends TController
         $model = new Invoice();
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_DRAFT;
+        //$model->paid_on = date('Y-m-d H:i:s');
+        $model->invoiced_on = date('Y-m-d');
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -156,8 +159,9 @@ class InvoiceController extends TController
                 'project_id' => $id
             ])->one();
         }
-        if ($ctype != null)
+        if ($ctype != null) {
             $model->currency_type_id = $ctype->currency_type_id;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -173,9 +177,6 @@ class InvoiceController extends TController
 
         if ($model->load($post) && $model->save()) {
 
-            $sub = 'New Invoice';
-            $content = 'A New Invoice has been created';
-            $model->project->sendMailToTeam($sub, $content);
 
             return $this->redirect($model->getUrl());
         }
