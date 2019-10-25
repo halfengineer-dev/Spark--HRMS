@@ -1,12 +1,11 @@
 {
 	"name" : "jiwebtech/promis.one",
 	"description" : "Project Management System",
-        "authors" : [
-                      {
+	"authors" : [{
 			"name" : "Shiv Charan Panjeta",
 			"email" : "shiv@jiwebtech.com",
 			"homepage" : "http://www.jiwebtech.com"
-		      }
+		}
 	],
 	"keywords" : [
 		"PMS",
@@ -50,18 +49,19 @@
 		"kartik-v/yii2-widget-datepicker" : "@dev",
 		"kartik-v/yii2-widget-timepicker" : "dev-master",
 		"kartik-v/yii2-widget-fileinput" : "*",
-		"kartik-v/yii2-widget-select2" : "@dev"
+		"kartik-v/yii2-widget-select2" : "@dev",
+		"guzzlehttp/guzzle" : "~6.4"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
 		"yiisoft/yii2-gii" : "*",
 		"yiisoft/yii2-faker" : "*",
 		"guzzlehttp/guzzle" : ">=4.1.4 <7.0",
-		"codeception/codeception": "^3.1.0",
-		"phpunit/phpunit": "~6.5.5",
-		"codeception/verify": "~1.1.0",
-		"symfony/event-dispatcher":"< 4.2.8",
-		"symfony/browser-kit": ">=2.7 < 4.1.0"
+		"codeception/codeception" : "^3.1.0",
+		"phpunit/phpunit" : "~6.5.5",
+		"codeception/verify" : "~1.1.0",
+		"symfony/event-dispatcher" : "< 4.2.8",
+		"symfony/browser-kit" : ">=2.7 < 4.1.0"
 	},
 	"config" : {
 		"process-timeout" : 1800,
