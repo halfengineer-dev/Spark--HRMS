@@ -1,20 +1,31 @@
 <?php
 
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\Holiday */
-
-/* $this->title = Yii::t('app', 'Update {modelClass}: ', [
-    'modelClass' => 'Holiday',
-]) . ' ' . $model->title; */
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Holidays'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => $model->title, 'url' => ['view', 'id' => $model->id]];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Attendances'),
+    'url' => [
+        '/attendance'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Holidays'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => $model->title,
+    'url' => [
+        'view',
+        'id' => $model->id
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="wrapper">
 	<div class=" panel ">
-		<div
-			class="holiday-update">
+		<div class="holiday-update">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>
