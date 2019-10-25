@@ -30,7 +30,7 @@ class Goal extends GoalModel
                     'state_id',
                     'start_date',
                     'end_date',
-                  
+
                     'type_id'
                 ],
                 'integer'
@@ -94,15 +94,15 @@ class Goal extends GoalModel
          * ]);
          * }
          */
-        if (\Yii::$app->user->identity->hasRank(10000)) {} elseif (\Yii::$app->user->identity->hasRank(1000)) {
-            $query->andWhere([
-                'g.manager_id' => \Yii::$app->user->id
-            ]);
-        } else {
-            $query->andWhere([
-                'g.user_id' => \Yii::$app->user->id
-            ]);
-        }
+        // if (\Yii::$app->user->identity->hasRank(10000)) {} elseif (\Yii::$app->user->identity->hasRank(1000)) {
+        // $query->andWhere([
+        // 'g.manager_id' => \Yii::$app->user->id
+        // ]);
+        // } else {
+        // $query->andWhere([
+        // 'g.user_id' => \Yii::$app->user->id
+        // ]);
+        // }
         // echo $query->createCommand()->getRawSql();die();
 
         $dataProvider = new ActiveDataProvider([

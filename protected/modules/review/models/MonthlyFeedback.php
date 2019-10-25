@@ -413,4 +413,16 @@ class MonthlyFeedback extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public function isAllowed()
+    {
+        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+            return true;
+        }
+        if ($this->hasAttribute('manager_id')) {
+            return ($this->manager_id == Yii::$app->user->id);
+        }
+        
+        return parent::isAllowed();
+    }
 }

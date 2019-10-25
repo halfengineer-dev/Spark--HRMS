@@ -61,7 +61,7 @@ use yii\helpers\Html;
                     ],
                     'clientOptions' => [
                         'minDate' => date('Y-m-d'),
-                        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+                        'maxDate' => date('Y-m-d', strtotime('+1 years')),
                         'changeMonth' => true,
                         'changeYear' => true
                     ]
