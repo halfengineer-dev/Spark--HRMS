@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
 			<div class="col-sm-6">
 				<div class="row">
-			<div class="col-sm-8">
+			<div class="col-sm-12">
 				<?php
             if ($model->conclusion != null) {
                 ?>		<div class="panel-heading">
@@ -52,18 +52,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 						</div>
 		
 			</div>
-			
-			<div class="col-sm-4">
-			<?php
-if (Yii::$app->user->id == $model->assign_to_id) {
-    echo TimerWidget::widget([
-        'model' => $model,
-        'model_id' => $model->id
-    ]);
-}
-?>
-			</div>
-			
 			</div>
 			</div>
 
@@ -107,7 +95,13 @@ if (Yii::$app->user->id == $model->assign_to_id) {
             'start_date:date',
             'end_date:date',
             'EstimatedTime',
-            'ActualTime',
+            [
+                'attribute' => 'actual_time',
+                'format' => 'raw',
+                'value' => TimerWidget::widget([
+                    'model' => $model
+                ])
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
