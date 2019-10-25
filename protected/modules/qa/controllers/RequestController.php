@@ -79,6 +79,7 @@ class RequestController extends TController
                             'update',
                             'view',
                             'ajax',
+                            'issue',
                             'clone'
                         ],
                         'allow' => true,

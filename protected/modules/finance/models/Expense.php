@@ -315,7 +315,7 @@ class Expense extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'currency_id' => Yii::t('app', 'Currency'),
             'amount' => Yii::t('app', 'Amount'),
-            'day' => Yii::t('app', 'Day'),
+            'day' => Yii::t('app', 'Date of Payment'),
             'due_date' => Yii::t('app', 'Due Date'),
             'check_id' => Yii::t('app', 'Payment Type'),
             'bill_file' => Yii::t('app', 'Bill File'),
