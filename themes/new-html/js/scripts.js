@@ -1,5 +1,9 @@
 // common scripts
-
+function createUrlWithParams(url){
+	    var query = window.location.search.substring(1);
+	    var url = url + '?' + query;
+	    window.location = url;
+	}
 (function() {
 	"use strict";
 
@@ -41,6 +45,9 @@
 			}
 		});
 	}
+	
+	
+
 
 	function adjustMainContentHeight() {
 
