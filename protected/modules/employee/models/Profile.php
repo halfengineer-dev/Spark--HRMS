@@ -1,0 +1,1229 @@
+<?php
+/**
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
+namespace app\modules\employee\models;
+
+use app\models\Department;
+use app\models\File;
+use app\models\User;
+use app\modules\company\models\Company;
+use Yii;
+
+/**
+ * This is the model class for table "tbl_employee_profile".
+ *
+ * @property integer $id
+ * @property string $full_name
+ * @property integer $designation_id
+ * @property string $job_description
+ * @property string $joining_date
+ * @property string $emp_code
+ * @property string $profile_image
+ * @property string $contact_no
+ * @property string $private_email
+ * @property string $date_of_birth
+ * @property integer $gender_type_id
+ * @property integer $matrial_type_id
+ * @property integer $notice_period_days
+ * @property string $exit_date
+ * @property string $alternate_contact
+ * @property integer $time_tracking_required
+ * @property integer $working_in_night_shift
+ * @property string $working_hours
+ * @property integer $resume_id
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property string $created_on
+ * @property integer $company_id
+ * @property integer $created_by_id === Related data ===
+ * @property Address[] $addresses
+ * @property Attributes[] $attributes0
+ * @property Award[] $awards
+ * @property Bank[] $banks
+ * @property Document[] $documents
+ * @property Education[] $educations
+ * @property Family[] $families
+ * @property Fitness[] $fitnesses
+ * @property HealthCard[] $healthCards
+ * @property Identity[] $entities
+ * @property Company $company
+ * @property User $createdBy
+ * @property Designation $designation
+ * @property Reference[] $references
+ * @property Relieve[] $relieves
+ * @property Skill[] $skills
+ * @property Warning[] $warnings
+ * @property WorkHistory[] $workHistories
+ */
+class Profile extends \app\components\TActiveRecord
+{
+
+    public function __toString()
+    {
+        return (string) $this->full_name;
+    }
+
+    public static function getDesignationOptions()
+    {
+        return self::listData(Designation::findActive()->all());
+    }
+
+    public function getDesignationType()
+    {
+        $list = self::getDesignationOptions();
+        return isset($list[$this->designation_id]) ? $list[$this->designation_id] : 'Not Defined';
+    }
+
+    public static function getGenderTypeOptions()
+    {
+        return [
+            "Male",
+            "Female",
+            "Others"
+        ];
+    }
+
+    public function getGenderType()
+    {
+        $list = self::getGenderTypeOptions();
+        return isset($list[$this->gender_type_id]) ? $list[$this->gender_type_id] : 'Not Defined';
+    }
+
+    public static function getMatrialTypeOptions()
+    {
+        return [
+            "Single",
+            "Married",
+            "Others"
+        ];
+    }
+
+    public function getMatrialType()
+    {
+        $list = self::getMatrialTypeOptions();
+        return isset($list[$this->matrial_type_id]) ? $list[$this->matrial_type_id] : 'Not Defined';
+    }
+
+    public static function getWorkingTypeOptions()
+    {
+        return [
+            "Day Shift [09:00am-06:30pm]",
+            "Early Morning Shift [08:00am-05:30pm]",
+            "Late Evening Shift [04:00pm-01:30am]",
+            "Night Shift [08:00pm-05:30am]"
+        ];
+    }
+
+    public function getWorkingType()
+    {
+        $list = self::getWorkingTypeOptions();
+        return isset($list[$this->working_hours]) ? $list[$this->working_hours] : 'Not Defined';
+    }
+
+    public static function getTypeOptions()
+    {
+        return [
+            "Permanent",
+            "Contract",
+            "Temporary"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
+
+    public static function getCompanyOptions()
+    {
+        return self::listData(Company::findActive()->all());
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->joining_date)) {
+                $this->joining_date = date('Y-m-d');
+            }
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = self::getCurrentUser();
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%employee_profile}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'full_name',
+                    'designation_id',
+                    'job_description',
+                    'joining_date',
+                    'contact_no',
+                    'date_of_birth',
+                    'gender_type_id',
+                    'matrial_type_id',
+                    'working_hours',
+                    'created_on',
+                    'company_id',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'designation_id',
+                    'gender_type_id',
+                    'matrial_type_id',
+                    'notice_period_days',
+                    'time_tracking_required',
+                    'working_in_night_shift',
+                    'resume_id',
+                    'type_id',
+                    'state_id',
+                    'company_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'job_description'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'joining_date',
+                    'date_of_birth',
+                    'exit_date',
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'full_name',
+                    'working_hours'
+                ],
+                'string',
+                'max' => 128
+            ],
+            [
+                [
+                    'emp_code'
+                ],
+                'string',
+                'max' => 32
+            ],
+            [
+                [
+                    'profile_image',
+                    'private_email'
+                ],
+                'string',
+                'max' => 255
+            ],
+            [
+                [
+                    'contact_no',
+                    'alternate_contact'
+                ],
+                'string',
+                'max' => 20
+            ],
+            [
+                [
+                    'company_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Company::className(),
+                'targetAttribute' => [
+                    'company_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'designation_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Designation::className(),
+                'targetAttribute' => [
+                    'designation_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'full_name',
+                    'working_hours',
+                    'emp_code',
+                    'profile_image',
+                    'private_email',
+                    'contact_no',
+                    'alternate_contact',
+                    'working_in_night_shift'
+                ],
+                'trim'
+            ],
+            [
+                [
+                    'full_name'
+                ],
+                'app\components\TNameValidator'
+            ],
+            [
+                [
+                    'gender_type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getGenderTypeOptions())
+            ],
+            [
+                [
+                    'matrial_type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getMatrialTypeOptions())
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'full_name' => Yii::t('app', 'Full Name'),
+            'designation_id' => Yii::t('app', 'Designation'),
+            'job_description' => Yii::t('app', 'Job Description'),
+            'joining_date' => Yii::t('app', 'Joining Date'),
+            'emp_code' => Yii::t('app', 'Emp Code'),
+            'profile_image' => Yii::t('app', 'Profile Image'),
+            'contact_no' => Yii::t('app', 'Contact No'),
+            'private_email' => Yii::t('app', 'Private Email'),
+            'date_of_birth' => Yii::t('app', 'Date Of Birth'),
+            'gender_type_id' => Yii::t('app', 'Gender Type'),
+            'matrial_type_id' => Yii::t('app', 'Marital Status'),
+            'notice_period_days' => Yii::t('app', 'Notice Period Days'),
+            'exit_date' => Yii::t('app', 'Exit Date'),
+            'alternate_contact' => Yii::t('app', 'Alternate Contact'),
+            'time_tracking_required' => Yii::t('app', 'Time Tracking Required'),
+            'working_in_night_shift' => Yii::t('app', 'Working In Night Shift'),
+            'working_hours' => Yii::t('app', 'Working Hours'),
+            'resume_id' => Yii::t('app', 'Resume'),
+            'type_id' => Yii::t('app', 'Type'),
+            'state_id' => Yii::t('app', 'State'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'company_id' => Yii::t('app', 'Company'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAddresses()
+    {
+        return $this->hasMany(Address::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAttributes0()
+    {
+        return $this->hasMany(Attributes::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAwards()
+    {
+        return $this->hasMany(Award::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBanks()
+    {
+        return $this->hasMany(Bank::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDocuments()
+    {
+        return $this->hasMany(Document::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEducations()
+    {
+        return $this->hasMany(Education::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFamilies()
+    {
+        return $this->hasMany(Family::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFitnesses()
+    {
+        return $this->hasMany(Fitness::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getHealthCards()
+    {
+        return $this->hasMany(HealthCard::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEntities()
+    {
+        return $this->hasMany(Identity::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompany()
+    {
+        return $this->hasOne(Company::className(), [
+            'id' => 'company_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDesignation()
+    {
+        return $this->hasOne(Designation::className(), [
+            'id' => 'designation_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReferences()
+    {
+        return $this->hasMany(Reference::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRelieves()
+    {
+        return $this->hasMany(Relieve::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSkills()
+    {
+        return $this->hasMany(Skill::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    public function getUser()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getWarnings()
+    {
+        return $this->hasMany(Warning::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getWorkHistories()
+    {
+        return $this->hasMany(WorkHistory::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPackages()
+    {
+        return $this->hasMany(Package::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    public function getProfileImage()
+    {
+        return $this->hasOne(File::className(), [
+            'id' => 'profile_image'
+        ]);
+    }
+
+    public static function getHasManyRelations()
+    {
+        $relations = [];
+
+        $relations['Addresses'] = [
+            'addresses',
+            'Address',
+            'id',
+            'employee_id'
+        ];
+        $relations['Attributes0'] = [
+            'attributes0',
+            'Attributes',
+            'id',
+            'employee_id'
+        ];
+        $relations['Awards'] = [
+            'awards',
+            'Award',
+            'id',
+            'employee_id'
+        ];
+        $relations['Banks'] = [
+            'banks',
+            'Bank',
+            'id',
+            'employee_id'
+        ];
+        $relations['Documents'] = [
+            'documents',
+            'Document',
+            'id',
+            'employee_id'
+        ];
+        $relations['Educations'] = [
+            'educations',
+            'Education',
+            'id',
+            'employee_id'
+        ];
+        $relations['Families'] = [
+            'families',
+            'Family',
+            'id',
+            'employee_id'
+        ];
+        $relations['Fitnesses'] = [
+            'fitnesses',
+            'Fitness',
+            'id',
+            'employee_id'
+        ];
+        $relations['HealthCards'] = [
+            'healthCards',
+            'HealthCard',
+            'id',
+            'employee_id'
+        ];
+        $relations['Entities'] = [
+            'entities',
+            'Identity',
+            'id',
+            'employee_id'
+        ];
+        $relations['References'] = [
+            'references',
+            'Reference',
+            'id',
+            'employee_id'
+        ];
+        $relations['Relieves'] = [
+            'relieves',
+            'Relieve',
+            'id',
+            'employee_id'
+        ];
+        $relations['Skills'] = [
+            'skills',
+            'Skill',
+            'id',
+            'employee_id'
+        ];
+        $relations['Warnings'] = [
+            'warnings',
+            'Warning',
+            'id',
+            'employee_id'
+        ];
+        $relations['WorkHistories'] = [
+            'workHistories',
+            'WorkHistory',
+            'id',
+            'employee_id'
+        ];
+
+        $relations['Packages'] = [
+            'packages',
+            'Package',
+            'id',
+            'employee_id'
+        ];
+        $relations['feeds'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+        return $relations;
+    }
+
+    public static function getHasOneRelations()
+    {
+        $relations = [];
+        $relations['company_id'] = [
+            'company',
+            'Company',
+            'id'
+        ];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['designation_id'] = [
+            'designation',
+            'Designation',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        Address::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Attributes::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Award::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Bank::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Document::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Education::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Family::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Fitness::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        HealthCard::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Identity::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Reference::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Relieve::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Skill::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Warning::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        WorkHistory::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        Package::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
+        return true;
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+
+        return true;
+    }
+
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['full_name'] = $this->full_name;
+        $json['designation_id'] = $this->designation_id;
+        $json['job_description'] = $this->job_description;
+        $json['joining_date'] = $this->joining_date;
+        $json['emp_code'] = $this->emp_code;
+        if (isset($this->profile_image))
+            $json['profile_image'] = \Yii::$app->createAbsoluteUrl('profile/download', array(
+                'file' => $this->profile_image
+            ));
+        $json['contact_no'] = $this->contact_no;
+        $json['private_email'] = $this->private_email;
+        $json['date_of_birth'] = $this->date_of_birth;
+        $json['gender_type_id'] = $this->gender_type_id;
+        $json['matrial_type_id'] = $this->matrial_type_id;
+        $json['notice_period_days'] = $this->notice_period_days;
+        $json['exit_date'] = $this->exit_date;
+        $json['alternate_contact'] = $this->alternate_contact;
+        $json['time_tracking_required'] = $this->time_tracking_required;
+        $json['working_in_night_shift'] = $this->working_in_night_shift;
+        $json['working_hours'] = $this->working_hours;
+        $json['resume_id'] = $this->resume_id;
+        $json['type_id'] = $this->type_id;
+        $json['state_id'] = $this->state_id;
+        $json['created_on'] = $this->created_on;
+        $json['company_id'] = $this->company_id;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // addresses
+            $list = $this->addresses;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['addresses'] = $relationData;
+            } else {
+                $json['addresses'] = $list;
+            }
+            // attributes0
+            $list = $this->attributes0;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['attributes0'] = $relationData;
+            } else {
+                $json['attributes0'] = $list;
+            }
+            // awards
+            $list = $this->awards;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['awards'] = $relationData;
+            } else {
+                $json['awards'] = $list;
+            }
+            // banks
+            $list = $this->banks;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['banks'] = $relationData;
+            } else {
+                $json['banks'] = $list;
+            }
+            // documents
+            $list = $this->documents;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['documents'] = $relationData;
+            } else {
+                $json['documents'] = $list;
+            }
+            // educations
+            $list = $this->educations;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['educations'] = $relationData;
+            } else {
+                $json['educations'] = $list;
+            }
+            // families
+            $list = $this->families;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['families'] = $relationData;
+            } else {
+                $json['families'] = $list;
+            }
+            // fitnesses
+            $list = $this->fitnesses;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['fitnesses'] = $relationData;
+            } else {
+                $json['fitnesses'] = $list;
+            }
+            // healthCards
+            $list = $this->healthCards;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['healthCards'] = $relationData;
+            } else {
+                $json['healthCards'] = $list;
+            }
+            // entities
+            $list = $this->entities;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['entities'] = $relationData;
+            } else {
+                $json['entities'] = $list;
+            }
+            // company
+            $list = $this->company;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['company'] = $relationData;
+            } else {
+                $json['company'] = $list;
+            }
+            // createdBy
+            $list = $this->createdBy;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['createdBy'] = $list;
+            }
+            // designation
+            $list = $this->designation;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['designation'] = $relationData;
+            } else {
+                $json['designation'] = $list;
+            }
+            // references
+            $list = $this->references;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['references'] = $relationData;
+            } else {
+                $json['references'] = $list;
+            }
+            // relieves
+            $list = $this->relieves;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['relieves'] = $relationData;
+            } else {
+                $json['relieves'] = $list;
+            }
+            // skills
+            $list = $this->skills;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['skills'] = $relationData;
+            } else {
+                $json['skills'] = $list;
+            }
+            // warnings
+            $list = $this->warnings;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['warnings'] = $relationData;
+            } else {
+                $json['warnings'] = $list;
+            }
+            // workHistories
+            $list = $this->workHistories;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['workHistories'] = $relationData;
+            } else {
+                $json['workHistories'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public function getControllerID()
+    {
+        return '/employee/' . parent::getControllerID();
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        $designation = array_keys(self::getDesignationOptions());
+        $gender = array_keys(self::getGenderTypeOptions());
+        $material = array_keys(self::getMatrialTypeOptions());
+        $working = array_keys(self::getWorkingTypeOptions());
+        $company = array_keys(self::getCompanyOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+
+            $model->full_name = $faker->name;
+            $model->designation_id = $designation[rand(0, count($designation) - 1)];
+
+            $model->job_description = $faker->text;
+            $model->joining_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->emp_code = $faker->text(10);
+            $model->profile_image = $faker->image();
+            $model->contact_no = '9988445566';
+            $model->private_email = $faker->email;
+            $model->date_of_birth = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->gender_type_id = $gender[rand(0, count($gender) - 1)];
+            $model->matrial_type_id = $material[rand(0, count($material) - 1)];
+            $model->notice_period_days = $faker->randomDigit;
+            $model->exit_date = $faker->date($format = 'Y-m-d', $max = 'now');
+            // $model->alternate_contact = $faker->phoneNumber(20);
+            $model->time_tracking_required = 1;
+            $model->working_in_night_shift = 1;
+            $model->working_hours = "Day Shift [09:00am-06:30pm]";
+            // $model->resume_id = 1;
+            $model->type_id = 0;
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->company_id = $company[rand(0, count($company) - 1)];
+            if (! $model->save()) {
+                print_R($model->getErrors());
+            }
+
+            // $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->full_name = isset($item['full_name']) ? $item['full_name'] : $faker->name;
+
+            $model->designation_id = isset($item['designation_id']) ? $item['designation_id'] : 1;
+
+            $model->job_description = isset($item['job_description']) ? $item['job_description'] : $faker->text;
+
+            $model->joining_date = isset($item['joining_date']) ? $item['joining_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->emp_code = isset($item['emp_code']) ? $item['emp_code'] : $faker->text(10);
+
+            $model->profile_image = isset($item['profile_image']) ? $item['profile_image'] : $faker->text(10);
+
+            $model->contact_no = isset($item['contact_no']) ? $item['contact_no'] : $faker->text(10);
+
+            $model->private_email = isset($item['private_email']) ? $item['private_email'] : $faker->text(10);
+
+            $model->date_of_birth = isset($item['date_of_birth']) ? $item['date_of_birth'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->gender_type_id = isset($item['gender_type_id']) ? $item['gender_type_id'] : 0;
+
+            $model->matrial_type_id = isset($item['matrial_type_id']) ? $item['matrial_type_id'] : 0;
+
+            $model->notice_period_days = isset($item['notice_period_days']) ? $item['notice_period_days'] : $faker->text(10);
+
+            $model->exit_date = isset($item['exit_date']) ? $item['exit_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+
+            $model->time_tracking_required = isset($item['time_tracking_required']) ? $item['time_tracking_required'] : $faker->text(10);
+
+            $model->working_in_night_shift = isset($item['working_in_night_shift']) ? $item['working_in_night_shift'] : $faker->text(10);
+
+            $model->working_hours = isset($item['working_hours']) ? $item['working_hours'] : $faker->boolean;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : $faker->text(10);
+
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
+            $model->save();
+        }
+    }
+
+    public static function getChartData()
+    {
+        $departmentArray = [];
+        $departmentModel = self::listData(Department::findActive()->all());
+
+        // get unique array
+
+        $departmentModel = array_unique($departmentModel);
+
+        if (! empty($departmentModel)) {
+            foreach ($departmentModel as $key => $department) {
+                $userCount = User::find()->where([
+                    'type_id' => $key
+                ])->count();
+
+                $departmentArray[$department] = [
+                    'name' => $department,
+                    // 'color' => '#0096ff',
+                    'y' => (int) $userCount
+                    // 'selected' => true
+                ];
+            }
+        }
+
+        // for change keys
+        sort($departmentArray);
+
+        return $departmentArray;
+    }
+
+    public function isAllowed()
+    {
+        if (User::hasRankGreaterThan(10000)) {
+            return true;
+        }
+        if (\Yii::$app->user->identity->type_id == '5' && \Yii::$app->user->identity->hasRank(1000)) {
+            return true;
+        }
+
+        return parent::isAllowed();
+    }
+}
