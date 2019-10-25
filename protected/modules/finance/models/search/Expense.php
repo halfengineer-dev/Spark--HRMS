@@ -27,17 +27,17 @@ class Expense extends ExpenseModel
                     'id',
                     'amount',
                     'check_id',
-                    'state_id',
-                    'company_id',
+                    'state_id'
                 ],
                 'integer'
             ],
             [
                 [
-                    'currency_id' ,
+                    'currency_id',
                     'type_id',
-                    'created_by_id'
-                ], 
+                    'created_by_id',
+                    'company_id'
+                ],
                 'string'
             ],
             [
@@ -81,10 +81,10 @@ class Expense extends ExpenseModel
     public function search($params)
     {
         $query = ExpenseModel::find()->alias('e')
-        ->joinWith('currency as c')
-        ->joinWith('type as t')
-        ->joinWith('createdBy as cb');
-        
+            ->joinWith('currency as c')
+            ->joinWith('type as t')
+            ->joinWith('createdBy as cb')
+            ->joinWith('company as cm');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -103,8 +103,7 @@ class Expense extends ExpenseModel
             'e.amount' => $this->amount,
             'e.check_id' => $this->check_id,
             'e.state_id' => $this->state_id,
-            'e.type_id' => $this->type_id,
-            'e.company_id' => $this->company_id,
+            'e.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
@@ -156,6 +155,11 @@ class Expense extends ExpenseModel
             'like',
             'c.name',
             $this->currency_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cm.title',
+            $this->company_id
         ])
             ->andFilterWhere([
             'like',

@@ -9,19 +9,18 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\attendance\controllers;
 
-use Yii;
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\User;
 use app\modules\attendance\models\Holiday;
 use app\modules\attendance\models\search\Holiday as HolidaySearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
+use Yii;
+use yii\filters\AccessControl;
+use yii\filters\AccessRule;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
+use yii\web\NotFoundHttpException;
 
 /**
  * HolidayController implements the CRUD actions for Holiday model.
@@ -54,9 +53,8 @@ class HolidayController extends TController
                             'index',
                             'add',
                             'update',
-                            'clone', 
+                            'clone',
                             'ajax'
-                           
                         ],
                         'allow' => true,
                         'groups' => [
@@ -115,11 +113,24 @@ class HolidayController extends TController
      *
      * @return mixed
      */
-    public function actionAdd()
+    public function actionAdd(/* $id*/)
     {
         $model = new Holiday();
         $model->loadDefaultValues();
-        
+        $model->state_id = Holiday::STATE_ACTIVE;
+
+        /*
+         * if (is_numeric($id)) {
+         * $post = Post::findOne($id);
+         * if ($post == null)
+         * {
+         * throw new NotFoundHttpException('The requested post does not exist.');
+         * }
+         * $model->id = $id;
+         *
+         * }
+         */
+
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
@@ -147,7 +158,7 @@ class HolidayController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -162,34 +173,51 @@ class HolidayController extends TController
         ]);
     }
 
+    /**
+     * Clone an existing Holiday model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Holiday();
         $model->loadDefaultValues();
-        
-        $model->day  = $old->day;
-        
-        $model->title  = $old->title;
-        
-        $model->is_working  = $old->is_working;
-        
-        $post = \yii::$app->request->post ();
-        if (\yii::$app->request->isAjax && $model->load ( $post )) {
+        $model->state_id = Holiday::STATE_ACTIVE;
+
+        $model->id = $old->id;
+
+        $model->day = $old->day;
+
+        $model->title = $old->title;
+
+        $model->is_working = $old->is_working;
+        // $model->state_id = $old->state_id
+        $model->state_id = $old->state_id;
+
+        $model->type_id = $old->type_id;
+        // $model->created_on = $old->created_on
+        $model->created_on = $old->created_on;
+        // $model->created_by_id = $old->created_by_id
+        $model->created_by_id = $old->created_by_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate ( $model );
+            return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
-        
     }
-    
+
     /**
      * Deletes an existing Holiday model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -200,7 +228,7 @@ class HolidayController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -245,10 +273,10 @@ class HolidayController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Holiday::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -258,7 +286,7 @@ class HolidayController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -288,7 +316,7 @@ class HolidayController extends TController
                             'clear'
                         ],
                         'htmlOptions' => [
-                            'data-confirm' => "Are you sure to delete all items?"
+                            'data-confirm' => "Are you sure to delete these items?"
                         ],
                         'visible' => User::isAdmin()
                     ];
@@ -314,7 +342,7 @@ class HolidayController extends TController
                     ];
                 }
                 break;
-            
+
             default:
             case 'view':
                 {
@@ -328,12 +356,9 @@ class HolidayController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['update'] = [
@@ -352,11 +377,12 @@ class HolidayController extends TController
                 }
         }
     }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Holiday::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

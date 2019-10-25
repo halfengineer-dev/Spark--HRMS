@@ -738,6 +738,19 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getActualTime()
     {
+        $this->actual_time = $this->getTimers()
+        ->where([
+            'state_id' => Timer::STATE_STOP
+        ])
+        ->sum('work_time');
+        
+        if (is_null($this->actual_time)) {
+            $this->actual_time = 0;
+        }
+        $this->updateAttributes([
+            'actual_time'
+        ]);
+        
         return gmdate("H:i:s", $this->actual_time);
     }
 

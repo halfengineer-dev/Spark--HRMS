@@ -1,21 +1,28 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\attendance\models\search;
 
-use Yii;
+use app\modules\attendance\models\Holiday as HolidayModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\attendance\models\Holiday as HolidayModel;
 
 /**
  * Holiday represents the model behind the search form about `app\modules\attendance\models\Holiday`.
  */
 class Holiday extends HolidayModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
@@ -23,7 +30,10 @@ class Holiday extends HolidayModel
         return [
             [
                 [
-                    'id'
+                    'id',
+                    'state_id',
+                    'type_id',
+                    'created_by_id'
                 ],
                 'integer'
             ],
@@ -32,7 +42,7 @@ class Holiday extends HolidayModel
                     'day',
                     'title',
                     'is_working',
-                    'created_by_id'
+                    'created_on'
                 ],
                 'safe'
             ]
@@ -40,6 +50,7 @@ class Holiday extends HolidayModel
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -52,6 +63,7 @@ class Holiday extends HolidayModel
     {
         return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -61,8 +73,8 @@ class Holiday extends HolidayModel
      */
     public function search($params)
     {
-        $query = HolidayModel::find()->alias('h')->joinWith('createdBy as u');
-        
+        $query = HolidayModel::find();
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -71,41 +83,42 @@ class Holiday extends HolidayModel
                 ]
             ]
         ]);
-        
+
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-        
+
+        $query->andFilterWhere([
+            'state_id' => $this->state_id,
+            'type_id' => $this->type_id,
+            'created_by_id' => $this->created_by_id
+        ]);
+
         $query->andFilterWhere([
             'like',
-            'h.id',
+            'id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'h.day',
+            'day',
             $this->day
         ])
             ->andFilterWhere([
             'like',
-            'h.title',
+            'title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'h.is_working',
+            'is_working',
             $this->is_working
         ])
             ->andFilterWhere([
             'like',
-            'u.full_name',
-            $this->created_by_id
+            'created_on',
+            $this->created_on
         ]);
-
-        $query->andFilterWhere(['like', 'h.id', $this->id])
-            ->andFilterWhere(['like', 'h.day', $this->day])
-            ->andFilterWhere(['like', 'h.title', $this->title])
-            ->andFilterWhere(['like', 'h.is_working', $this->is_working]);
 
         return $dataProvider;
     }

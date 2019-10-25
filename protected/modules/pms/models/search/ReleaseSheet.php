@@ -65,30 +65,30 @@ class ReleaseSheet extends ReleaseSheetModel
     public function search($params)
     {
         $query = ReleaseSheetModel::find();
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
-                    'id' => SORT_DESC,
-                    'date' => SORT_DESC
+                    'date' => SORT_DESC,
+                    'id' => SORT_DESC
                 ]
             ]
         ]);
-        
+
         if (! ($this->load($params) && $this->validate())) {
-//             $query->andWhere([
-//                 'DATE(`date`)' => date('y-m-d')
-//             ]);
+            // $query->andWhere([
+            // 'DATE(`date`)' => date('y-m-d')
+            // ]);
             return $dataProvider;
         }
-        
+
         $query->andFilterWhere([
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
             'created_by_id' => $this->created_by_id
         ]);
-        
+
         $query->andFilterWhere([
             'like',
             'id',
@@ -98,7 +98,7 @@ class ReleaseSheet extends ReleaseSheetModel
             'date',
             $this->date
         ]);
-      
+
         return $dataProvider;
     }
 }

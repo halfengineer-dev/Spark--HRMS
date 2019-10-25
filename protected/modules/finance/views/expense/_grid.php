@@ -33,7 +33,14 @@ use yii\widgets\Pjax;
 
             'id',
             'title',
-            'amountCurrency',
+            [
+                'attribute' => 'amount',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel : null,
+                'value' => function ($data) {
+                return $data->amountCurrency;
+                }
+                ],
             'day:date',
             'due_date:date',
             [

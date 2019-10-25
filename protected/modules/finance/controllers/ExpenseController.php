@@ -116,6 +116,8 @@ class ExpenseController extends TController
         $model->loadDefaultValues();
         $model->state_id = Expense::STATE_UNPAID;
         $model->check_id = Expense::PAYMENT_CASH;
+        
+        $model->currency_id  = 5;
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -131,15 +133,16 @@ class ExpenseController extends TController
         if ($model->load($post) && $model->save()) {
             $image = UploadedFile::getInstance($model, 'bill_file');
             $checkFile = UploadedFile::getInstance($model, 'check_file');
-            $attachment = File::add($model, $image);
-            $checkFileAttachment = File::add($model, $checkFile);
-            if ($attachment != null) {
+            
+            if ($image != null) {
+                $attachment = File::add($model, $image);
                 $model->bill_file = $attachment->id;
                 $model->updateAttributes([
                     'bill_file'
                 ]);
             }
-            if ($checkFileAttachment != null) {
+            if ($checkFile != null) {
+                $checkFileAttachment = File::add($model, $checkFile);
                 $model->check_file = $checkFileAttachment->id;
                 $model->updateAttributes([
                     'check_file'

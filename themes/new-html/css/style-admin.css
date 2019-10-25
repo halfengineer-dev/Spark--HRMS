@@ -2624,7 +2624,13 @@ div#team-grid-view ul li a {
 		width: 100%
 	}
 }
-
+@media screen and (min-width:991px)
+{
+	textarea#expense-description
+	{
+		min-height:280px;
+	}
+}
 @media screen and (max-width: 1440px) {
 	.state-overview .symbol i {
 		font-size: 20px !important;

@@ -1,0 +1,378 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
+ */
+namespace app\modules\employee\controllers;
+
+use app\components\TActiveForm;
+use app\components\TController;
+use app\models\User;
+use app\modules\employee\models\Package;
+use app\modules\employee\models\Profile;
+use app\modules\employee\models\search\Package as PackageSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+
+/**
+ * PackageController implements the CRUD actions for Package model.
+ */
+class PackageController extends TController
+{
+
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>10000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            'ajax',
+                            'view'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
+
+    /**
+     * Lists all Package models.
+     *
+     * @return mixed
+     */
+    public function actionIndex($id = null)
+    {
+        $searchModel = new PackageSearch();
+        $params = Yii::$app->request->queryParams;
+        if (is_numeric($id)) {
+            $employee = Profile::findOne($id);
+            if (is_null($employee)) {
+                throw new NotFoundHttpException('The requested employee does not exist.');
+            }
+            $searchModel->employee_id = $employee->id;
+            $params['Package']['employee_id'] = $employee->id;
+        }
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        if (\yii::$app->request->isAjax && $id != null) {
+
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Displays a single Package model.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionView($id)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        return $this->render('view', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Creates a new Package model.
+     * If creation is successful, the browser will be redirected to the 'view' page.
+     *
+     * @return mixed
+     */
+    public function actionAdd($id)
+    {
+        $model = new Package();
+        $model->loadDefaultValues();
+        $model->state_id = Package::STATE_ACTIVE;
+        $model->ctc = 0;
+        $model->total = 0;
+        if (is_numeric($id)) {
+            $employee = Profile::findOne($id);
+        }
+        if (! isset($employee)) {
+            throw new NotFoundHttpException('The requested employee does not exist.');
+        }
+        $model->employee_id = $employee->id;
+
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'employee_id' => Profile::class
+        ]);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+
+        if ($model->load($post) && $model->validate()) {
+
+            $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
+            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
+            $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
+            $model->in_hand = $model->gross - $model->total;
+
+            if (! isset($post['update'])) {
+                $model->save();
+                Package::updateAll([
+                    'state_id' => Package::STATE_DELETED
+                ], [
+                    'AND',
+                    [
+                        'employee_id' => $model->employee_id
+                    ],
+                    [
+                        '!=',
+                        'id',
+                        $model->id
+                    ]
+                ]);
+                return $this->redirect($model->getUrl());
+            }
+        }
+        $this->updateMenuItems();
+        return $this->render('add', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Updates an existing Package model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionUpdate($id)
+    {
+        $model = $this->findModel($id);
+        $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
+        $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
+        $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
+        $model->in_hand = $model->gross - $model->total;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
+            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
+            $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
+            $model->in_hand = $model->gross - $model->total;
+            $model->save();
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionMass($action = 'delete')
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $status = Package::massDelete('delete');
+        if ($status == true) {
+            $response['status'] = 'OK';
+        }
+        return $response;
+    }
+
+    /**
+     * Deletes an existing Package model.
+     * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionDelete($id)
+    {
+        $model = $this->findModel($id);
+
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
+            ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Truncate an existing Package model.
+     * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClear($truncate = true)
+    {
+        $query = Package::find();
+        foreach ($query->each() as $model) {
+            $model->delete();
+        }
+        if ($truncate) {
+            Package::truncate();
+        }
+        \Yii::$app->session->setFlash('success', 'Package Cleared !!!');
+        return $this->redirect([
+            'index'
+        ]);
+    }
+
+    /**
+     * Finds the Package model based on its primary key value.
+     * If the model is not found, a 404 HTTP exception will be thrown.
+     *
+     * @param integer $id
+     * @return Package the loaded model
+     * @throws NotFoundHttpException if the model cannot be found
+     */
+    protected function findModel($id, $accessCheck = true)
+    {
+        if (($model = Package::findOne($id)) !== null) {
+
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+
+            return $model;
+        } else {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+    }
+
+    protected function updateMenuItems($model = null)
+    {
+        switch (\Yii::$app->controller->action->id) {
+
+            case 'add':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
+            case 'index':
+                {
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['clear'] = [
+                        'label' => '<span class="glyphicon glyphicon-remove"></span>',
+                        'title' => Yii::t('app', 'Clear'),
+                        'url' => [
+                            'clear'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete these items?"
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+                }
+                break;
+            case 'update':
+                {
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'add'),
+                        'url' => [
+                            'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
+
+            default:
+            case 'view':
+                {
+                    $this->menu['manage'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Manage'),
+                        'url' => [
+                            'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    if ($model != null) {
+                        $this->menu['update'] = [
+                            'label' => '<span class="glyphicon glyphicon-pencil"></span>',
+                            'title' => Yii::t('app', 'Update'),
+                            'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['delete'] = [
+                            'label' => '<span class="glyphicon glyphicon-trash"></span>',
+                            'title' => Yii::t('app', 'Delete'),
+                            'url' => $model->getUrl('delete')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
+                }
+        }
+    }
+}

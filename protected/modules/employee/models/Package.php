@@ -1,0 +1,531 @@
+<?php
+/**
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
+namespace app\modules\employee\models;
+
+use app\models\User;
+use Yii;
+
+/**
+ * This is the model class for table "tbl_employee_package".
+ *
+ * @property integer $id
+ * @property integer $ctc
+ * @property integer $basic
+ * @property integer $in_hand
+ * @property integer $hra
+ * @property integer $others
+ * @property integer $conveyance_allowance
+ * @property integer $medical
+ * @property integer $gross
+ * @property integer $pf
+ * @property integer $esi
+ * @property integer $employer_pf
+ * @property integer $employer_esi
+ * @property integer $loyalty_bonus
+ * @property integer $tds
+ * @property integer $insurance
+ * @property integer $pt
+ * @property integer $gratuity
+ * @property integer $state_id
+ * @property integer $type_id
+ * @property integer $employee_id
+ * @property string $created_on
+ * @property integer $created_by_id === Related data ===
+ * @property User $createdBy
+ * @property Profile $employee
+ */
+class Package extends \app\components\TActiveRecord
+{
+
+    public $total;
+
+    const TYPE_OFFERED = 0;
+
+    const TYPE_APPRAISAL = 1;
+
+    public function __toString()
+    {
+        return (string) $this->ctc;
+    }
+
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "default",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'label label-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
+
+    public static function getTypeOptions()
+    {
+        return [
+            "Offered",
+            "Appraisal"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    public static function getEmployeeOptions()
+    {
+        return self::listData(Profile::findActive()->all());
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = self::getCurrentUser();
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%employee_package}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'ctc',
+                    'basic',
+                    'in_hand',
+                    'hra',
+                    'others',
+                    'conveyance_allowance',
+                    'medical',
+                    'gross',
+                    'pf',
+                    'esi',
+                    'employer_pf',
+                    'employer_esi',
+                    'pt',
+                    'gratuity',
+                    'loyalty_bonus',
+                    'tds',
+                    'insurance',
+                    'employee_id',
+                    'created_on',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'ctc',
+                    'basic',
+                    'in_hand',
+                    'hra',
+                    'others',
+                    'conveyance_allowance',
+                    'medical',
+                    'gross',
+                    'pf',
+                    'esi',
+                    'employer_pf',
+                    'employer_esi',
+                    'pt',
+                    'gratuity',
+                    'loyalty_bonus',
+                    'tds',
+                    'insurance',
+                    'state_id',
+                    'type_id',
+                    'employee_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_on',
+                    'gratuity',
+                    'total'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'employee_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Profile::className(),
+                'targetAttribute' => [
+                    'employee_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'ctc' => Yii::t('app', 'Ctc'),
+            'basic' => Yii::t('app', 'Basic'),
+            'in_hand' => Yii::t('app', 'In Hand'),
+            'hra' => Yii::t('app', 'HRA'),
+            'others' => Yii::t('app', 'Special Allowance'),
+            'conveyance_allowance' => Yii::t('app', 'Conveyance Allowance'),
+            'medical' => Yii::t('app', 'Medical'),
+            'gross' => Yii::t('app', 'Gross'),
+            'pf' => Yii::t('app', 'Pf'),
+            'esi' => Yii::t('app', 'Esi'),
+            'employer_pf' => Yii::t('app', 'Employer Pf'),
+            'employer_esi' => Yii::t('app', 'Employer Esi'),
+            'loyalty_bonus' => Yii::t('app', 'Loyalty Bonus'),
+            'tds' => Yii::t('app', 'Tds'),
+            'insurance' => Yii::t('app', 'Insurance'),
+            'pt' => Yii::t('app', 'Professional Tax'),
+            'gratuity' => Yii::t('app', 'Gratuity'),
+            'state_id' => Yii::t('app', 'State'),
+            'type_id' => Yii::t('app', 'Type'),
+            'employee_id' => Yii::t('app', 'Employee'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEmployee()
+    {
+        return $this->hasOne(Profile::className(), [
+            'id' => 'employee_id'
+        ]);
+    }
+
+    public static function getHasManyRelations()
+    {
+        $relations = [];
+
+        $relations['feeds'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+        return $relations;
+    }
+
+    public static function getHasOneRelations()
+    {
+        $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['employee_id'] = [
+            'employee',
+            'Profile',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        return true;
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+
+        return true;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_INACTIVE:
+                    break;
+                case self::STATE_ACTIVE:
+                    Package::updateAll([
+                        'state_id' => Package::STATE_DELETED
+                    ], [
+                        'AND',
+                        [
+                            'employee_id' => $this->employee_id
+                        ],
+                        [
+                            '!=',
+                            'id',
+                            $this->id
+                        ]
+                    ]);
+                    break;
+            }
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['ctc'] = $this->ctc;
+        $json['basic'] = $this->basic;
+        $json['in_hand'] = $this->in_hand;
+        $json['hra'] = $this->hra;
+        $json['others'] = $this->others;
+        $json['conveyance_allowance'] = $this->conveyance_allowance;
+        $json['medical'] = $this->medical;
+        $json['gross'] = $this->gross;
+        $json['pf'] = $this->pf;
+        $json['esi'] = $this->esi;
+        $json['employer_pf'] = $this->employer_pf;
+        $json['employer_esi'] = $this->employer_esi;
+        $json['loyalty_bonus'] = $this->loyalty_bonus;
+        $json['tds'] = $this->tds;
+        $json['insurance'] = $this->insurance;
+        $json['pt'] = $this->pt;
+        $json['gratuity'] = $this->gratuity;
+        $json['state_id'] = $this->state_id;
+        $json['type_id'] = $this->type_id;
+        $json['employee_id'] = $this->employee_id;
+        $json['created_on'] = $this->created_on;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // createdBy
+            $list = $this->createdBy;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['createdBy'] = $list;
+            }
+            // employee
+            $list = $this->employee;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['employee'] = $relationData;
+            } else {
+                $json['employee'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public function getControllerID()
+    {
+        return '/employee/' . parent::getControllerID();
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+
+            $model->ctc = $faker->text(10);
+            $model->basic = $faker->text(10);
+            $model->in_hand = $faker->text(10);
+            $model->hra = $faker->text(10);
+            $model->others = $faker->text(10);
+            $model->conveyance_allowance = $faker->text(10);
+            $model->medical = $faker->text(10);
+            $model->gross = $faker->text(10);
+            $model->pf = $faker->text(10);
+            $model->esi = $faker->text(10);
+            $model->employer_pf = $faker->text(10);
+            $model->employer_esi = $faker->text(10);
+            $model->loyalty_bonus = $faker->text(10);
+            $model->tds = $faker->text(10);
+            $model->insurance = $faker->text(10);
+            $model->pt = $faker->text(10);
+            $model->gratuity = $faker->text(10);
+            $model->state_id = $states[rand(0, count($states))];
+            $model->type_id = 0;
+            $model->employee_id = 1;
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        $faker = \Faker\Factory::create();
+        if (self::find()->count() != 0)
+            return;
+        foreach ($data as $item) {
+            $model = new self();
+
+            $model->ctc = isset($item['ctc']) ? $item['ctc'] : $faker->text(10);
+
+            $model->basic = isset($item['basic']) ? $item['basic'] : $faker->text(10);
+
+            $model->in_hand = isset($item['in_hand']) ? $item['in_hand'] : $faker->text(10);
+
+            $model->hra = isset($item['hra']) ? $item['hra'] : $faker->text(10);
+
+            $model->others = isset($item['others']) ? $item['others'] : $faker->text(10);
+
+            $model->conveyance_allowance = isset($item['conveyance_allowance']) ? $item['conveyance_allowance'] : $faker->text(10);
+
+            $model->medical = isset($item['medical']) ? $item['medical'] : $faker->text(10);
+
+            $model->gross = isset($item['gross']) ? $item['gross'] : $faker->text(10);
+
+            $model->pf = isset($item['pf']) ? $item['pf'] : $faker->text(10);
+
+            $model->esi = isset($item['esi']) ? $item['esi'] : $faker->text(10);
+
+            $model->employer_pf = isset($item['employer_pf']) ? $item['employer_pf'] : $faker->text(10);
+
+            $model->employer_esi = isset($item['employer_esi']) ? $item['employer_esi'] : $faker->text(10);
+
+            $model->loyalty_bonus = isset($item['loyalty_bonus']) ? $item['loyalty_bonus'] : $faker->text(10);
+
+            $model->tds = isset($item['tds']) ? $item['tds'] : $faker->text(10);
+
+            $model->insurance = isset($item['insurance']) ? $item['insurance'] : $faker->text(10);
+            $model->pt = isset($item['pt']) ? $item['pt'] : $faker->text(10);
+            $model->gratuity = isset($item['gratuity']) ? $item['gratuity'] : $faker->text(10);
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+
+            $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
+            if (! $model->save()) {
+                self::log($model->getErrorsString());
+            }
+        }
+    }
+
+    public function getTotalDeductions()
+    {
+        $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt;
+        return $this->total;
+    }
+    
+    public function isAllowed()
+    {
+        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+            return true;
+        }
+        return parent::isAllowed();
+    }
+}
