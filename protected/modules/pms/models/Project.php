@@ -1194,7 +1194,7 @@ class Project extends \app\components\TActiveRecord
         $per = 100;
         if ($total_hr != 0) {
 
-            $per = ($paid_amount / $total_hr) * 10;
+            $per = ($paid_amount / $total_hr) * 5;
         }
 
         return round($per);

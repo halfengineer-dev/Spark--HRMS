@@ -66,6 +66,22 @@ $form = TActiveForm::begin([
         'headerRowOptions' => [
             'name' => 'Total Amount'
         ],
+        'rowOptions' => function ($model, $index, $widget, $grid) {
+        if ($model->getPerformance()<50)
+            return [
+                'data-id' => $model->id,
+                'style' => "cursor:pointer;",
+                'class' => 'lesshour',
+                'data-url' => $model->getUrl()
+            ];
+            else
+                return [
+                    'data-id' => $model->id,
+                    'style' => "cursor:pointer;",
+                    'class' => 'normal',
+                    'data-url' => $model->getUrl()
+                ];
+        },
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
