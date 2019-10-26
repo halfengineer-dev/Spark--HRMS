@@ -47,7 +47,7 @@ class Event extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->type_id;
+        return (string) $this->getType();
     }
 
     public static function getTypeOptions()

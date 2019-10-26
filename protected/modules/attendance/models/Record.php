@@ -215,6 +215,7 @@ class Record extends \app\components\TActiveRecord
             [
                 [
                     // 'user_id',
+                    'id',
                     'type_id',
                     'state_id',
                     'is_verified',
