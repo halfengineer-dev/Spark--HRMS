@@ -28,10 +28,6 @@ $this->params['breadcrumbs'][] = (string)$model;
 		
 			<div class="col-sm-6">
 			<p>
-			<strong>Ticket Code: </strong>
-				<?= date('Y', strtotime($model->created_on)).":". $model->id?>
-			</p>
-			<p>
 					<strong>CONCLUSION : </strong> <?php echo $model->conclusion;?>  </p> 
 						<hr />
 					<?php  echo HtmlPurifier::process($model->description);?>
