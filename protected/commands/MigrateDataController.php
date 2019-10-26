@@ -1595,7 +1595,7 @@ class MigrateDataController extends TMigrateDataController
         }
     }
 
-    public function actionUserRelieve()
+    public function actionUserRelieve($clean = false)
     {
         self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/user-exit");
@@ -1604,7 +1604,10 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-        Relieve::truncate();
+        if ( $clean) 
+		{
+			Relieve::truncate();
+		}
         foreach ($data['list'] as $detail) {
 
             $relieve = Relieve::find()->where([
@@ -1652,7 +1655,7 @@ class MigrateDataController extends TMigrateDataController
         }
     }
 
-    public function actionReleaseSheets()
+    public function actionReleaseSheets($clean = false)
     {
         self::log(__FUNCTION__);
         $data_json = @file_get_contents(SERVER_URL . "/api/project/release-sheets");
@@ -1660,7 +1663,10 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-        ReleaseSheet::truncate();
+       if ( $clean) 
+		{
+			ReleaseSheet::truncate();
+		}
 
         foreach ($data['list'] as $detail) {
 
