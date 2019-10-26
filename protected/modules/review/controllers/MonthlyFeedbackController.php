@@ -59,6 +59,20 @@ class MonthlyFeedbackController extends TController
                             'ajax'
                         ],
                         'allow' => true,
+                        'roles' => [
+                            '3'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            'clone',
+                            'ajax'
+                        ],
+                        'allow' => true,
                         'groups' => [
                             'HR',
                             'Directors',

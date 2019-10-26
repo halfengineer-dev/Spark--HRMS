@@ -54,7 +54,8 @@ class FeedbackController extends TController
                             'add',
                             'update',
                             'clone',
-                            'team-monthly-review'
+                            'team-monthly-review',
+                            'index'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -63,7 +64,6 @@ class FeedbackController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'monthly-feedback'
                         ],
                         'allow' => true,
@@ -516,7 +516,7 @@ class FeedbackController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => User::isAdmin()
+                          //  'visible' => User::isAdmin()
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

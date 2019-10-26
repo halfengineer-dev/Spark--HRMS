@@ -17,10 +17,10 @@ use app\models\User;
 use app\modules\attendance\models\Holiday;
 use app\modules\attendance\models\search\Holiday as HolidaySearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * HolidayController implements the CRUD actions for Holiday model.

@@ -10,12 +10,6 @@ use yii\widgets\Pjax;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', ''),
-    'url' => [
-        '/'
-    ]
-];
-$this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'User Status'),
     'url' => [
         'index'
