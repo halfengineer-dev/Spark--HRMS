@@ -124,8 +124,8 @@ $this->context->startPanel();
 	$this->context->addPanel('Warnings', 'warnings', 'Warning',$model /*,null,true*/);
 	$this->context->addPanel('Packages', 'packages', 'Package',$model /*,null,true*/);
 	$this->context->addPanel('WorkHistories', 'workHistories', 'WorkHistory',$model /*,null,true*/);
+	$this->context->addPanel('Files', 'files', 'File',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
-
 $this->context->endPanel();
 ?>
 				</div>

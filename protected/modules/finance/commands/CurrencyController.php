@@ -3,14 +3,14 @@ namespace app\modules\finance\commands;
 
 use app\modules\finance\models\Currency;
 use yii\base\Exception;
-use yii\console\Controller;
+use app\components\TConsoleController;
 
-class CurrencyController extends Controller
+class CurrencyController extends TConsoleController
 {
 
     public function actionSync($reset = false)
     {
-        Currency::log("Sync ");
+        self::log("Sync ");
 
         if (date('d') == '01') {
             try {
@@ -28,7 +28,7 @@ class CurrencyController extends Controller
 
         foreach ($query->batch() as $models) {
             foreach ($models as $model) {
-                Currency::log('Deleting :' . $model->id);
+                self::log('Deleting :' . $model->id);
                 $model->delete();
             }
         }

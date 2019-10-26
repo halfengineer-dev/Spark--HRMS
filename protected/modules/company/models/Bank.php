@@ -14,6 +14,7 @@ namespace app\modules\company\models;
 use app\models\User;
 use app\modules\finance\models\BankSummary as FinanceBankSummary;
 use Yii;
+use yii\helpers\StringHelper;
 
 /**
  * This is the model class for table "tbl_company_bank".
@@ -446,5 +447,34 @@ class Bank extends \app\components\TActiveRecord
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
             $model->save();
         }
+    }
+    public function getBankApi() {
+        self::log("getBankApi " . $this);
+        if ( !StringHelper::startsWith($this->ifsc_code ,'ICI'))
+        {
+            return 0;
+        }
+        $client = new \GuzzleHttp\Client();
+        
+        //ApiKey : l7xx5b4126d3a6da4a85a7be02e6e4edf26d
+        //Secret Key : 303496819f9948efbcc640a4c7db59f6
+        //Test url : https://developerapi.icicibank.com:8443
+        //https://apigwuat.icicibank.com:8443
+        
+        $res = $client->request('GET', 'https://developerapi.icicibank.com:8443', [
+            "CORPID"=> "CIBNEXTXX",
+            "USERID"=> "31363XX",
+            "AGGRID"=>"AGGR0101XX",
+            "URN"=>"A628AB4C19111EE8A7D75D45FCDBD000",
+            "ACCOUNTNO"=> $this->debit_account_no
+        ]);
+        echo $res->getStatusCode();
+        // "200"
+        echo $res->getHeader('content-type')[0];
+        // 'application/json; charset=utf8'
+        echo $res->getBody();
+        // {"type":"User"...'
+        
+
     }
 }

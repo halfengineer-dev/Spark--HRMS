@@ -13,13 +13,13 @@ namespace app\modules\company\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\company\models\Profile;
 use app\modules\company\models\search\Profile as ProfileSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -105,7 +105,7 @@ class ProfileController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id)
+    public function actionAdd($id)
     {
         $model = new Profile();
         $model->loadDefaultValues();
