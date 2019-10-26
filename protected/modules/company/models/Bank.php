@@ -461,12 +461,11 @@ class Bank extends \app\components\TActiveRecord
         //Test url : https://developerapi.icicibank.com:8443
         //https://apigwuat.icicibank.com:8443
         
-        $res = $client->request('GET', 'https://developerapi.icicibank.com:8443', [
-            "CORPID"=> "CIBNEXTXX",
-            "USERID"=> "31363XX",
-            "AGGRID"=>"AGGR0101XX",
-            "URN"=>"A628AB4C19111EE8A7D75D45FCDBD000",
-            "ACCOUNTNO"=> $this->debit_account_no
+        $res = $client->request('GET', 'https://developerapi.icicibank.com:8443/api/v1/SV/AccountInformationServices', [
+            "Service"=> "Balance Enquiry",
+            "CustID"=> "000401165847",
+            "AuthNum"=> " 000133100",
+            "AccNum"=> $this->debit_account_no
         ]);
         echo $res->getStatusCode();
         // "200"

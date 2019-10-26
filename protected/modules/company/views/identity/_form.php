@@ -24,7 +24,7 @@ use app\models\User;
 
 
 
-<div class="col-md-6">
+<div class="col-md-8">
 
 	
 		 <?php echo $form->field($model, 'registration_no')->textInput(['maxlength' => 255]) ?>
@@ -47,14 +47,14 @@ echo $form->field($model, 'registration_date')->widget(yii\jui\DatePicker::class
 ])?>
 			
 			
-	 	  <?php echo $form->field($model, 'pan')->textInput(['maxlength' => 255]) ?>
 
-          <?php echo  $form->field($model, 'content')->textarea(['rows' => 6]); ?>
+          <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ] ] ); //->textarea(['rows' => 6]); ?>
 	
 	
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-4">
       
+	 		 	  <?php echo $form->field($model, 'pan')->textInput(['maxlength' => 255]) ?>
 	 		
 
 
@@ -78,7 +78,7 @@ echo $form->field($model, 'registration_date')->widget(yii\jui\DatePicker::class
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
 
 
@@ -86,10 +86,8 @@ echo $form->field($model, 'registration_date')->widget(yii\jui\DatePicker::class
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
 	 			</div>
-
-
 
 
 	<div class="form-group">
