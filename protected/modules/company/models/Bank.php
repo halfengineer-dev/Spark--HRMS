@@ -448,24 +448,32 @@ class Bank extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    public function getBankApi() {
+
+    public function getBankApi()
+    {
         self::log("getBankApi " . $this);
-        if ( !StringHelper::startsWith($this->ifsc_code ,'ICI'))
-        {
+        if (! StringHelper::startsWith($this->ifsc_code, 'ICI')) {
             return 0;
         }
+        $endpoint = 'https://developerapi.icicibank.com:8443';
+        $api = '/api/corporate/CIB/v1/BalanceInquiry/SV';
         $client = new \GuzzleHttp\Client();
-        
-        //ApiKey : l7xx5b4126d3a6da4a85a7be02e6e4edf26d
-        //Secret Key : 303496819f9948efbcc640a4c7db59f6
-        //Test url : https://developerapi.icicibank.com:8443
-        //https://apigwuat.icicibank.com:8443
-        
-        $res = $client->request('GET', 'https://developerapi.icicibank.com:8443/api/v1/SV/AccountInformationServices', [
-            "Service"=> "Balance Enquiry",
-            "CustID"=> "000401165847",
-            "AuthNum"=> " 000133100",
-            "AccNum"=> $this->debit_account_no
+
+        // ApiKey : l7xx5b4126d3a6da4a85a7be02e6e4edf26d
+        // Secret Key : 303496819f9948efbcc640a4c7db59f6
+        // Test url : https://developerapi.icicibank.com:8443
+        // https://apigwuat.icicibank.com:8443
+
+        $res = $client->request('GET', $endpoint . $api, [
+            'headers' => [
+                'apikey' => 'l7xx5b4126d3a6da4a85a7be02e6e4edf26d'
+            ],
+            'body' => [
+                "Service" => "Balance Enquiry",
+                "CustID" => "000401165847",
+                "AuthNum" => " 000133100",
+                "AccNum" => $this->debit_account_no
+            ]
         ]);
         echo $res->getStatusCode();
         // "200"
@@ -473,7 +481,5 @@ class Bank extends \app\components\TActiveRecord
         // 'application/json; charset=utf8'
         echo $res->getBody();
         // {"type":"User"...'
-        
-
     }
 }

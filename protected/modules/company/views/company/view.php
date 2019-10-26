@@ -88,17 +88,17 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('AssetDevices', 'assetDevices', 'Device',$model /*,null,true*/);
+    $this->context->addPanel('Entities', 'entities', 'Identity',$model /*,null,true*/);
 	$this->context->addPanel('Banks', 'banks', 'Bank',$model /*,null,true*/);
 	$this->context->addPanel('Branches', 'branches', 'Branch',$model /*,null,true*/);
 	$this->context->addPanel('Contacts', 'contacts', 'Contact',$model /*,null,true*/);
-	$this->context->addPanel('Entities', 'entities', 'Identity',$model /*,null,true*/);
 	$this->context->addPanel('EmployeeProfiles', 'employeeProfiles', 'Profile',$model /*,null,true*/);
 	$this->context->addPanel('FinanceExpenses', 'financeExpenses', 'Expense',$model /*,null,true*/);
 	$this->context->addPanel('FinanceIncomes', 'financeIncomes', 'Income',$model /*,null,true*/);
 	$this->context->addPanel('FinanceProjections', 'financeProjections', 'Projection',$model /*,null,true*/);
 	$this->context->addPanel('PmsClients', 'pmsClients', 'Client',$model /*,null,true*/);
 	$this->context->addPanel('PmsProjects', 'pmsProjects', 'Project',$model /*,null,true*/);
+	$this->context->addPanel('AssetDevices', 'assetDevices', 'Device',$model /*,null,true*/);	
 	$this->context->addPanel('Files', 'files', 'File',$model /*,null,true*/);
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
 
