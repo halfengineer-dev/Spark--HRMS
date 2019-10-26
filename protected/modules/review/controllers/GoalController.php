@@ -204,76 +204,41 @@ class GoalController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id = null, $type = null)
+    public function actionAdd($id)
     {
         $model = new Goal();
         $model->loadDefaultValues();
-
-        if ($id != null) {
+        $model->state_id = Goal::STATE_INACTIVE;
+        $model->start_date = date('Y-m-d');
+        
+        if (is_numeric($id)) {
+            $user = User::findOne($id);
+            if ($user == null) {
+                throw new NotFoundHttpException('The requested user does not exist.');
+            }
+            $goal = Goal::findOne([
+                'user_id' => $user->id
+            ]);
+            if(isset($goal)){
+                Yii::$app->getSession()->setFlash('danger', 'The employee goal already exist.');
+                return $this->redirect(Yii::$app->request->referrer);
+            }
             $model->user_id = $id;
         }
-        if ($type != null) {
-            $model->type_id = $type;
-        } else {
-            $model->type_id = Goal::TYPE_YEARLY;
-        }
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-
-        if ($model->load($post)) {
-            $model->setAttributes($post, true);
-            return $this->redirect([
-                'edit',
-                'uid' => $model->user_id,
-                'tid' => $model->type_id
-            ]);
-        }
-        $this->updateMenuItems();
-        return $this->render('detail', [
-            'model' => $model
-        ]);
-    }
-
-    public function actionEdit($uid, $tid)
-    {
-        $model = new Goal();
-        $model->loadDefaultValues();
-
-        $user = User::find()->where([
-            'id' => $uid
-        ])->one();
-        if ($user == null) {
-            throw new HttpException(500, Yii::t('app', 'User not found'));
-        }
-
+        
         $model->checkRelatedData([
-            'created_by_id' => User::class,
-            'manager_id' => User::class,
             'user_id' => User::class
         ]);
-
         $model->title = date('F Y') . ' Review - ' . $user->full_name;
-        $model->user_id = $uid;
-        $model->type_id = $tid;
-        $model->start_date = date('Y-m-d');
-        $model->end_date = $model->getEndDate();
-
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-
         if ($model->load($post)) {
-
             $model->primary_targets = isset($post['Goal']['primary_targets']) ? $post['Goal']['primary_targets'] : "";
             $model->secondary_targets = isset($post['Goal']['secondary_targets']) ? $post['Goal']['secondary_targets'] : "";
-            $model->setAttributes($post, true);
-            $model->end_date = $model->getEndDate();
+            
             if ($model->save()) {
                 $model->sendGoalMailtoManger();
                 return $this->redirect($model->getUrl('view', $model->id));
@@ -281,11 +246,10 @@ class GoalController extends TController
                 $model->getErrors();
             }
         }
-
-        $this->updateMenuItems($model);
-        return $this->render('add', array(
+        $this->updateMenuItems();
+        return $this->render('add', [
             'model' => $model
-        ));
+        ]);
     }
 
     public function actionTarget($id)
@@ -466,7 +430,10 @@ class GoalController extends TController
     {
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        $dataProvider->query->andWhere([
+            'g.manager_id' => \Yii::$app->user->id
+        ]);
+        
         $this->updateMenuItems();
 
         return $this->render('team-review', [

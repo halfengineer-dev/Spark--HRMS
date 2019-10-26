@@ -13,6 +13,8 @@ namespace app\modules\review;
 
 use app\components\TModule;
 use app\modules\review\models\Goal;
+use app\components\TController;
+use app\models\User;
 
 /**
  * review module definition class
@@ -27,11 +29,11 @@ class Module extends TModule
     // public $defaultRoute = 'review';
     public static function subNav()
     {
-        return self::addMenu(\Yii::t('app', 'Reviews'), '#', 'key ', Module::isAdmin(), [
-            self::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Goals'), '//review/goal/manage', 'plug', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Feedbacks'), '//review/feedback', 'plug', Module::isAdmin()),
-            self::addMenu(\Yii::t('app', 'Monthly Feedbacks'), '//review/monthly-feedback', 'plug', Module::isAdmin()),     
+        return TController::addMenu(\Yii::t('app', 'Reviews'), '#', 'key ', User::hasRole('Manager'), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Goals'), '//review/goal/manage', 'plug', User::hasDepartment('HR')),
+            TController::addMenu(\Yii::t('app', 'Feedbacks'), '//review/feedback', 'plug', User::hasRole('Manager')),
+            TController::addMenu(\Yii::t('app', 'Monthly Feedbacks'), '//review/monthly-feedback', 'plug', User::hasRole('Manager')),     
         ]);
     }
 

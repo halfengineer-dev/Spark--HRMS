@@ -680,6 +680,15 @@ class UserController extends TController
                         ],
                         'visible' => User::hasDepartment('HR') && User::hasRole('Manager')
                     );
+                    $this->menu['add-goal'] = array(
+                        'label' => '<span class="glyphicon glyphicon-plus"></span> Goal',
+                        'title' => Yii::t('app', 'Add Goal'),
+                        'url' => [
+                            '/review/goal/add',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::hasDepartment('HR') && User::hasRole('Manager')
+                    );
                     $this->menu['employee-profile'] = array(
                         'label' => '<span class="glyphicon glyphicon-eye-open"></span> Employee Profile',
                         'title' => Yii::t('app', 'View Profile'),
