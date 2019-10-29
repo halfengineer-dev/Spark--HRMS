@@ -137,13 +137,14 @@ class ReleaseSheetController extends TController
         $model = new ReleaseSheet();
         $model->loadDefaultValues();
         $model->state_id = ReleaseSheet::STATE_NOT_RELEASED;
+        $model->date = date('Y-m-d');
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
-
-            if (empty($project))
-                throw new NotFoundHttpException('The requested project does not exist.');
         }
+
+        if (empty($project))
+            throw new NotFoundHttpException('The requested project does not exist.');
 
         $model->checkRelatedData([
             'created_by_id' => User::class
@@ -163,32 +164,26 @@ class ReleaseSheetController extends TController
                     'date' => $post['ReleaseSheet']['date']
                 ])->one();
 
-                if ($release_model != null) {
-                    if (isset($release_model->releaseSheetItems)) {
-                        if ($release_model->checkItem($id, $post['Project']['platform'])) {
-                            $model->addError('platform', 'Project of same platform already exists in ReleaseSheet dated ' . $release_model->date);
-                        } else {
-                            $release_item = new ReleaseSheetItem();
-                            $release_item->project_id = $id;
-                            $release_item->platform_id = $post['Project']['platform'];
-                            $release_item->release_sheet_id = $release_model->id;
-                            if ($release_item->save()) {
+                if ($release_model == null) {
 
-                                Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
-                            }
-                        }
+                    $release_model = new ReleaseSheet();
+                    $release_model->date = $post['ReleaseSheet']['date'];
+                    $release_model->type_id = $post['ReleaseSheet']['type_id'];
+                    $release_model->state_id = ReleaseSheet::STATE_NOT_RELEASED;
+                    if (!$release_model->save()) {
+                     
                     }
-                } else {
-                    $new_release = new ReleaseSheet();
-                    $new_release->date = $post['ReleaseSheet']['date'];
-                    $new_release->type_id = $post['ReleaseSheet']['type_id'];
-                    $new_release->state_id = ReleaseSheet::STATE_NOT_RELEASED;
-                    if ($new_release->save()) {
-                        $new_release_item = new ReleaseSheetItem();
-                        $new_release_item->project_id = $id;
-                        $new_release_item->platform_id = $post['Project']['platform'];
-                        $new_release_item->release_sheet_id = $new_release->id;
-                        if ($new_release_item->save()) {
+                }
+                if (isset($release_model->releaseSheetItems)) {
+                    if ($release_model->checkItem($id, $post['Project']['platform'])) {
+                        $model->addError('platform', 'Project of same platform already exists in ReleaseSheet dated ' . $release_model->date);
+                    } else {
+                        $release_item = new ReleaseSheetItem();
+                        $release_item->project_id = $id;
+                        $release_item->platform_id = $post['Project']['platform'];
+                        $release_item->release_sheet_id = $release_model->id;
+                        if ($release_item->save()) {
+                            
                             Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
                         }
                     }
@@ -228,7 +223,7 @@ class ReleaseSheetController extends TController
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model
         ]);
     }
 

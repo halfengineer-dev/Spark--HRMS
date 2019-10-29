@@ -55,7 +55,8 @@ class ProjectController extends TController
                             'archived',
                             'delete',
                             'mass',
-                            'mark-fixed'
+                            'mark-fixed',
+                            'close-all'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -66,20 +67,16 @@ class ProjectController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
                             'ajax',
-                            'calendar',
                             'tasks',
                             'clone',
                             'message',
                             'conclusion'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2',
-                            '9'
+                        'ranks' => [
+                            '>=9000'
                         ]
                     ],
                     [
@@ -94,23 +91,9 @@ class ProjectController extends TController
                     ],
                     [
                         'actions' => [
-                            'close-all',
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2',
-                            '9'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            // 'index',
                             'view',
                             'calendar',
-                            'my',
-                            'favorite'
+                            'my'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -399,8 +382,6 @@ class ProjectController extends TController
     {
         $model = $this->findModel($id);
 
-
-
         if (isset($action) && $action == 'remove') {
             $model->removeTeam($user);
             $this->redirect($model->getUrl());
@@ -514,7 +495,7 @@ class ProjectController extends TController
         if ($model->load($post) && $model->validate()) {
 
             $content = \yii::$app->view->renderFile('@app/modules/pms/template/projectMeeting.php', [
-            'model' => $this
+                'model' => $this
             ]);
             $view = 'projectMeeting.php';
             $subject = $id . '-' . $project_title . ': ' . $post['Project']['title'];
