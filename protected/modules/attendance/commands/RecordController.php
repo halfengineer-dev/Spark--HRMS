@@ -41,6 +41,13 @@ class RecordController extends Controller
      */
     public function actionSyncAttendence($date = null)
     {
+        
+      $time = date('H:i',time());
+     
+        if($time != '09:30'){
+            return ;
+        }
+
         $date = $this->attendanceDate;
 
         $data = [];

@@ -24,11 +24,10 @@ use yii\helpers\Html;
     ?>
    <div class="col-md-12">
    	<div class="row">
-			<div class="col-md-6">
+			<div class="col-md-3">
      <?php //echo  $form->field($model, 'release_info')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'release_info')->textarea(['rows' => 6]); ?>
 	 		
 	 <?php // $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => true]) ?>
-		</div><div class="col-md-3">
 	 <?php
 echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',

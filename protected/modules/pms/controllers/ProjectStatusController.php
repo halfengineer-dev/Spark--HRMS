@@ -146,6 +146,7 @@ class ProjectStatusController extends TController
         $model->loadDefaultValues();
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
         $model->date = date('Y-m-d');
+        $model->work_time = "00:00:00";
         
         
         $today_status = ProjectStatus::find()->where([

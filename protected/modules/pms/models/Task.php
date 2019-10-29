@@ -739,6 +739,8 @@ class Task extends \app\components\TActiveRecord
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NEW:
+                    $sub = 'New Task Created : ' . $this->id . ': '. $this->title;
+                    break;
                 case self::STATE_ASSIGNED:
                     $sub = 'New Task Assigned : ' . $this->id . ': '. $this->title;
                     $this->assignTaskMail($sub);
@@ -789,10 +791,14 @@ class Task extends \app\components\TActiveRecord
     }
 
     public function getContent($old_state)
-    {
+    {   
+       
         $msg = ' State Changed from :  ' . $this->getStateOptions()[$old_state] . ' to : ' . $this->getStateOptions()[$this->state_id];
+        
+        if($this->state_id == Task::STATE_NEW){
+            $msg = 'New Task Created : ' . $this->id . ': '. $this->title;
+        }
         //$msg .= $this->linkify();
-
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/task.php', [
             'model' => $this,
             'content' => $msg

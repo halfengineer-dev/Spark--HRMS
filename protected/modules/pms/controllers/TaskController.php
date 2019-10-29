@@ -66,6 +66,19 @@ class TaskController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
+                            '>=9000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'add',
+                            'update',
+                            'clone',
+                            'issue',
+                            'reassign'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
                             '>=1000'
                         ]
                     ],
@@ -173,6 +186,10 @@ class TaskController extends TController
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
+        }
+        
+        if($model->state_id == Task::STATE_NEW){
+            $model->state_id = Task::STATE_ASSIGNED;
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
@@ -511,17 +528,7 @@ class TaskController extends TController
             case 'my':
             case 'index':
                 {
-                    if (isset($model->project_id)) {
-                        $this->menu['add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                            'title' => Yii::t('app', 'Add'),
-                            'url' => [
-                                'add',
-                                'id' => $model->project_id
-                            ]
-                            // 'visible' => User::isAdmin ()
-                        ];
-                    }
+                   
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -548,6 +555,18 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        
+                        if (isset($model->project_id)) {
+                            $this->menu['add'] = [
+                                'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                                'title' => Yii::t('app', 'Add'),
+                                'url' => [
+                                    'add',
+                                    'id' => $model->project_id
+                                ]
+                                // 'visible' => User::isAdmin ()
+                            ];
+                        }
                         $this->menu['reassign'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
                             'title' => Yii::t('app', 'Reassign'),

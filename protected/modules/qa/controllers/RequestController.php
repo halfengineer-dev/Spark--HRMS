@@ -356,6 +356,10 @@ class RequestController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        
+        if($model->state_id == Request::STATE_REJECTED){
+            $model->state_id = Request::STATE_ASSIGNED;
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }

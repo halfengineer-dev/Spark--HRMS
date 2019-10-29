@@ -27,8 +27,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 		<div class=" panel-body ">
 		
 			<div class="col-sm-6">
+			<?php if($model->conclusion){ ?>
 			<p>
 					<strong>CONCLUSION : </strong> <?php echo $model->conclusion;?>  </p> 
+					<?php }?>
 						<hr />
 					<?php  echo HtmlPurifier::process($model->description);?>
 		</div>

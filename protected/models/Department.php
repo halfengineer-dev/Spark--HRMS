@@ -2,6 +2,12 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\models;
 
@@ -16,8 +22,10 @@ use Yii;
  * @property string $title
  * @property string $email
  * @property integer $state_id
+ * @property integer $type_id
  * @property integer $manager_id
  * @property string $created_on === Related data ===
+ * @property AnnouncementPostUser[] $announcementPostUsers
  * @property User $manager
  * @property TrainingSession[] $trainingSessions
  */
@@ -34,7 +42,13 @@ class Department extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-
+    
+    
+    const TYPE_TECHNICAL = 1;
+    
+    const TYPE_MARKETTING = 2;
+    
+    const TYPE_HR_AND_ADMIN = 3;
     public static function findByTitle($title)
     {
         return static::find()->where([
@@ -89,6 +103,21 @@ class Department extends \app\components\TActiveRecord
         ];
     }
 
+    public static function getTypeOptions()
+    {
+        return [
+            self::TYPE_TECHNICAL => "Technical",
+            self::TYPE_MARKETTING => "Marketting",
+            self::TYPE_HR_AND_ADMIN => "Hr & Admin"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
     public static function getManagerOptions()
     {
         $query = User::getUsersByRank(1000);
@@ -100,7 +129,7 @@ class Department extends \app\components\TActiveRecord
     {
         if ($this->isNewRecord) {
             if (empty($this->manager_id)) {
-                $this->manager_id = Yii::$app->user->id;
+                $this->manager_id = self::getCurrentUser();
             }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
@@ -137,6 +166,7 @@ class Department extends \app\components\TActiveRecord
             [
                 [
                     'state_id',
+                    'type_id',
                     'manager_id'
                 ],
                 'integer'
@@ -213,6 +243,7 @@ class Department extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'email' => Yii::t('app', 'Email'),
             'state_id' => Yii::t('app', 'State'),
+            'type_id' => Yii::t('app', 'Type'),
             'manager_id' => Yii::t('app', 'Manager'),
             'created_on' => Yii::t('app', 'Created On')
         ];
@@ -310,6 +341,7 @@ class Department extends \app\components\TActiveRecord
         $json['title'] = $this->title;
         $json['email'] = $this->email;
         $json['state_id'] = $this->state_id;
+        $json['type_id'] = $this->type_id;
         $json['manager_id'] = $this->manager_id;
         $json['created_on'] = $this->created_on;
         if ($with_relations) {
@@ -366,8 +398,12 @@ class Department extends \app\components\TActiveRecord
             $model = new self();
 
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
             $model->email = isset($item['email']) ? $item['email'] : $faker->email;
             $model->state_id = self::STATE_ACTIVE;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+
             $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
 
             $model->save();

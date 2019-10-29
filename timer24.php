@@ -32,7 +32,7 @@ cmd($application, 'pms/project/update');
 cmd($application, 'pms/project/update-state');
 
 // Attendance
-cmd($application, 'attendance/record/sync-attendence');
+//cmd($application, 'attendance/record/sync-attendence');
 cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
 
