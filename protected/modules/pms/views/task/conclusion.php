@@ -38,12 +38,8 @@ $form = TActiveForm::begin([
 ?>
 
 
-<div class="col-md-8">	    
-	    <?php echo  $form->field($model, 'conclusion')->textarea(['rows' => '6']);?>
-</div>
-			<div class="col-md-4">
-				<div class="row">
-			 <?php
+<div class="col-md-6">	    
+ <?php
     echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
         'options' => [
             'placeholder' => 'Enter actual time...'
@@ -56,7 +52,25 @@ $form = TActiveForm::begin([
         ]
     ]);
     ?> 
-	</div>
+	    <?php echo  $form->field($model, 'conclusion')->textarea(['rows' => '6']);?>
+			
+			</div>
+			
+			<div class="col-md-6">
+			<div class="panel task-conclusion">
+				<h3>Guidelines:</h3>
+    			<div class="panel-body">
+    				<ul>
+    					<li>Describe briefly the work which you performed in the task.</li>
+            			<li>Mention your Actual time of the performed task.
+            			</li>
+            		</ul>
+    			</div>
+			</div>
+			
+			
+			
+			
 			</div>
 			<div class="form-group clearfix">
 				<div class="col-md-12 text-right">

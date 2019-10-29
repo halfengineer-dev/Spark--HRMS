@@ -27,7 +27,7 @@ function cmd($application, $cmd)
         dlog($ex->getTraceAsString());
     }
 }
-
+cmd($application, 'attendance/record/sync-attendence');
 cmd($application, '/emailreader/email/read');
 cmd($application, '/emailreader/email/sync');
 cmd($application, '/emailreader/email/clean');

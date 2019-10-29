@@ -129,7 +129,7 @@ abstract class TBaseController extends Controller
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//user-status/rejected', 'ban', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//pms/team/user-status', 'ban', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Team TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::hasRole('Manager')),

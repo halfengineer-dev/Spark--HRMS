@@ -205,6 +205,8 @@ class UserStatusController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        
+        $worktime_minutes = gmdate('H:i', $time);
         if ($statusCount <= 1) {
 
             if ($model->load($post)) {
@@ -227,11 +229,12 @@ class UserStatusController extends TController
                     $max_time = $model->getMinutes("05:30:00");
                     $leave_id = $query->id;
                 }
+        
+                $model->work_time = $model->getMinutes($worktime_minutes);
+                $extra_time = $model->getMinutes($post['UserStatus']['extra_time']);
+                $model->extra_time = $extra_time;
 
-                $model->work_time = $time;
-                $model->extra_time = $model->getMinutes($post['UserStatus']['extra_time']);
-
-                $model->final_time = $model->work_time + $model->extra_time;
+                $model->final_time = $model->work_time + $extra_time;
 
                 if ($model->save()) {
                     $this->redirect([
@@ -242,7 +245,7 @@ class UserStatusController extends TController
                 } 
             }
         }
-        $model->work_time = gmdate('H:i', $time);
+        $model->work_time = $worktime_minutes;
         $this->updateMenuItems($model);
         return $this->render('add', [
             'model' => $model

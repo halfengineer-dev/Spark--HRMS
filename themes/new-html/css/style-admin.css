@@ -2605,6 +2605,10 @@ div#team-grid-view ul li a {
 .side-tabs ul li.active {
     border-left: 4px solid #1fae66 !important;
 }
+.task-conclusion ol
+{
+	font-size:14px;
+}
 
 @media screen and (max-width: 1400px) and (min-width:991px) {
 	.widget-overview h3 {

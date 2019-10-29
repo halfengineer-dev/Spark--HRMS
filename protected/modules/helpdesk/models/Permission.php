@@ -444,7 +444,11 @@ class Permission extends \app\components\TActiveRecord
                 case self::STATE_INPROGRESS:
                     break;
                 case self::STATE_UNDERREVIEW:
-
+                    if (empty($this->conclusion)) {
+                        Yii::$app->response->redirect($this->getUrl('conclusion'))
+                        ->send();
+                        return false;
+                    }
                     break;
                 case self::STATE_HOLD:
                     break;

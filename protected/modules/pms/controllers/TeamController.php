@@ -25,6 +25,7 @@ use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\models\UserStatus;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -153,6 +154,12 @@ class TeamController extends TController
     {
         $searchModel = new UserStatusModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        if(User::hasDepartment("HR")){
+            $dataProvider->query->andWhere([
+                  't.state_id' => UserStatus::STATE_REJECTED              
+            ]);
+        }
         return $this->render('user-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

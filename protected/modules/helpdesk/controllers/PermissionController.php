@@ -64,7 +64,8 @@ class PermissionController extends TController
                             'ajax',
                             'reassign',
                             'pending',
-                            'convert'
+                            'convert',
+                            'conclusion'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -153,7 +154,29 @@ class PermissionController extends TController
             'model' => $model
         ]);
     }
-
+        
+    public function actionConclusion($id)
+    {
+        $model = $this->findModel($id);
+        $model->loadDefaultValues();
+        $model->actual_time = '00:00:00';
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            $model->state_id = Ticket::STATE_UNDERREVIEW;
+           $model->actual_time = strtotime($model->actual_time) - strtotime("TODAY");
+            if ($model->save()) {
+                return $this->goBack($model->getUrl());
+            }
+        }
+        
+        return $this->render('conclusion', [
+            'model' => $model
+        ]);
+    }
     /**
      * Creates a new Permission model.
      * If creation is successful, the browser will be redirected to the 'view' page.
@@ -363,6 +386,9 @@ class PermissionController extends TController
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
+        }
+        if($model->state_id == Permission::STATE_NEW){
+            $model->state_id = Permission::STATE_ASSIGNED;
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
