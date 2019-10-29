@@ -318,17 +318,6 @@ class Team extends \app\components\TActiveRecord
         }
     }
 
-    public function sendMail($sub, $content, $model = null, $view = null)
-    {
-        if (is_null($view)) {
-            $view = 'message';
-        }
-       
-
-        if ($this->user->isActive()) {
-           
-        }
-    }
 
     public function getWorkTime()
     {

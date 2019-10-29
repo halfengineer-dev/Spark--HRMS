@@ -35,7 +35,6 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     ]
 ])?>
 
- <?php echo $form->field($project, 'platform')->dropDownList($project->getPlatformsOptions($project->id), ['prompt' => '---SELECT---']); ?>
 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		

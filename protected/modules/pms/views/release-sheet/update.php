@@ -32,6 +32,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 
 
 	<div class="content-section clearfix panel">
-		<?= $this->render ( '_form', [ 'model' => $model,'project' => $project ] )?></div>
+		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
 </div>
 

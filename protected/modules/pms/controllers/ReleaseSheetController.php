@@ -55,7 +55,6 @@ class ReleaseSheetController extends TController
                     [
                         'actions' => [
                             'add',
-                            'update',
                             'clone',
                             'ajax',
                             'message'
@@ -155,7 +154,6 @@ class ReleaseSheetController extends TController
             return TActiveForm::validate($model);
         }
 
-        $save = false;
         if ($model->load($post)) {
             if ($post['Project']['platform'] == null) {
                 $model->addError('platform', "Platform cannot be blank");
@@ -175,7 +173,7 @@ class ReleaseSheetController extends TController
                             $release_item->platform_id = $post['Project']['platform'];
                             $release_item->release_sheet_id = $release_model->id;
                             if ($release_item->save()) {
-                                $save = true;
+
                                 Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
                             }
                         }
@@ -191,7 +189,6 @@ class ReleaseSheetController extends TController
                         $new_release_item->platform_id = $post['Project']['platform'];
                         $new_release_item->release_sheet_id = $new_release->id;
                         if ($new_release_item->save()) {
-                            $save = true;
                             Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
                         }
                     }
@@ -208,53 +205,13 @@ class ReleaseSheetController extends TController
         ]);
     }
 
-    /**
-     * Updates an existing ReleaseSheet model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     *
-     * @param integer $id
-     * @return mixed
-     */
-    public function actionUpdate($id)
-    {
-        $model = $this->findModel($id);
-
-        $releaseId = ReleaseSheetItem::find()->where([
-            'release_sheet_id' => $id
-        ])->one();
-
-        $project = Project::find()->where([
-            'id' => $releaseId->project_id
-        ])->one();
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
-        $this->updateMenuItems($model);
-        return $this->render('update', [
-            'model' => $model,
-            'project' => $project
-        ]);
-    }
-
     public function actionClone($id)
     {
         $old = $this->findModel($id);
 
         $model = new ReleaseSheet();
         $model->loadDefaultValues();
-        $releaseId = ReleaseSheetItem::find()->where([
-            'release_sheet_id' => $id
-        ])->one();
 
-        $project = Project::find()->where([
-            'id' => $releaseId->project_id
-        ])->one();
         $model->state_id = ReleaseSheet::STATE_RELEASED;
 
         $model->date = $old->date;
@@ -272,7 +229,6 @@ class ReleaseSheetController extends TController
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model,
-            'project' => $project
         ]);
     }
 
@@ -280,15 +236,14 @@ class ReleaseSheetController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        $department = Department::findActive();
-        if (! empty($department)) {
-            $subject = "ReleaseSheet - " . date('Y.m.d');
-            foreach ($department->each() as $department) {
-                $to = $department->email;
-                $model->sendMail($to, $subject);
-            }
-            Yii::$app->session->setFlash('success', 'Thank you!!! ReleaseSheet has been sent.');
+        $departmentQuery = Department::findActive();
+        $subject = "ReleaseSheet - " . date('Y.m.d');
+        foreach ($departmentQuery->each() as $department) {
+            $to = $department->email;
+            $model->sendMail($to, $subject);
         }
+        Yii::$app->session->setFlash('success', 'Thank you!!! ReleaseSheet has been sent.');
+
         return $this->render('view', [
             'model' => $model
         ]);
@@ -438,7 +393,7 @@ class ReleaseSheetController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['manage'] = [
+                        $this->menu['message'] = [
                             'label' => '<span class="glyphicon glyphicon-envelope"></span>',
                             'title' => Yii::t('app', 'Send Message'),
                             'url' => [
