@@ -752,16 +752,24 @@ class Record extends \app\components\TActiveRecord
             }
 
             $leftUsers = array_diff($activeUsers, $presentUser);
+
             foreach ($leftUsers as $leftUser) {
-                $attendence = new Record();
-                $attendence->user_id = $leftUser;
-                $attendence->type_id = Record::TYPE_AUTO;
-                $dayname = date('l', strtotime($date));
-                $attendence->state_id = Record::STATE_ABSENT;
-                $attendence->created_by_id = $leftUser;
-                $attendence->day = $date;
-                $attendence->total_working_hours = "0";
-                $attendence->save();
+
+                $is_absent = Record::find()->where([
+                    'user_id' => $model->user_id,
+                    'day' => $model->date
+                ])->one();
+                if ($is_absent == null) {
+                    $attendence = new Record();
+                    $attendence->user_id = $leftUser;
+                    $attendence->type_id = Record::TYPE_AUTO;
+                    $dayname = date('l', strtotime($date));
+                    $attendence->state_id = Record::STATE_ABSENT;
+                    $attendence->created_by_id = $leftUser;
+                    $attendence->day = $date;
+                    $attendence->total_working_hours = "0";
+                    $attendence->save();
+                }
             }
         }
         if (! empty($data)) {
