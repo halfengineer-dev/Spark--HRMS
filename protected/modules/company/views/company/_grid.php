@@ -19,12 +19,16 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'company-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'company-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
+        ],
+        'showFooter' => true,
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
@@ -46,9 +50,30 @@ echo TGridView::widget([
             'legal_name',
             /* 'address',*/
             /* 'country',*/
-            'projectsCount',
-            'clientsCount',
-            'financeBalance',
+            [
+                'class' => 'app\components\TSumColumn',
+                'attribute' => 'projectsCount',
+                'value' => function ($data) {
+                    return $data->getProjectsCount();
+                },
+                'visible' => User::isAdmin()
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'attribute' => 'clientsCount',
+                'value' => function ($data) {
+                    return $data->getClientsCount();
+                },
+                'visible' => User::isAdmin()
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'attribute' => 'financeBalance',
+                'value' => function ($data) {
+                    return $data->getFinanceBalance();
+                },
+                'visible' => User::isAdmin()
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
