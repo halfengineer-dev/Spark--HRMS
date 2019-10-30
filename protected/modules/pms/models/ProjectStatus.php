@@ -50,10 +50,10 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (Yii::$app->user->identity->hasRank(10000))
+        if (User::hasRankGreaterThan(10000))
             return true;
 
-        if (User::hasDepartment("HR"))
+        if (User::hasDepartment("HR") && User::hasRankGreaterThan(1000))
             return true;
 
         if ($this->project->manager_id == Yii::$app->user->identity->id)
@@ -124,7 +124,6 @@ class ProjectStatus extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-  
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -359,14 +358,14 @@ class ProjectStatus extends \app\components\TActiveRecord
 
             switch ($this->state_id) {
                 case self::STATE_APPROVED:
-                    if ($this->created_by_id == Yii::$app->user->id)
+                    if (!User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
                         return false;
 
                     break;
                 case self::STATE_DRAFT:
                     return false;
                 case self::STATE_REJECTED:
-                    if ($this->created_by_id == Yii::$app->user->id)
+                    if (!User::isAdmin() &&  $this->created_by_id == Yii::$app->user->id)
                         return false;
 
                 case self::STATE_SUBMITTED:
@@ -384,13 +383,13 @@ class ProjectStatus extends \app\components\TActiveRecord
             'm.created_by_id' => Yii::$app->user->id,
             't.project_id' => $this->project_id
         ]);
-            
+
         $query->andWhere([
             'like',
             'DATE(`m`.`created_on`)',
             date('Y-m-d')
         ]);
-   
+
         $tasks = [];
         $work_time = $query->sum('m.work_time');
 
@@ -403,7 +402,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         }
 
         foreach ($tasks as $task) {
-            $this->work_done .= $task->linkify() .'[' . $task->getState() . ']' . "<br/>";
+            $this->work_done .= $task->linkify() . '[' . $task->getState() . ']' . "<br/>";
             if (! empty($task->commits)) {
                 foreach ($task->commits as $commit) {
                     $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->linkify() . "<br/><br/>";
@@ -416,41 +415,39 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $work_time;
     }
 
-    
     public function todayRequestWorkTime()
     {
         $query = QaTimer::find()->alias('m')
-        ->joinWith('request as r')
-        ->where([
+            ->joinWith('request as r')
+            ->where([
             'm.created_by_id' => Yii::$app->user->id,
             'r.project_id' => $this->project_id
         ]);
-        
+
         $query->andWhere([
             'like',
             'DATE(`m`.`created_on`)',
             date('Y-m-d')
         ]);
-      
+
         $requests = [];
         $work_time = $query->sum('m.work_time');
-      
+
         foreach ($query->each() as $timer) {
-            
+
             if ($timer->state_id != QaTimer::STATE_STOP) {
                 $timer->stopTimer();
             }
             $requests[$timer->request->id] = $timer->request;
         }
-     
+
         foreach ($requests as $request) {
-            $this->work_done .= $request->linkify() .'[' . $request->getState() . ']' . "<br/>";
-           
+            $this->work_done .= $request->linkify() . '[' . $request->getState() . ']' . "<br/>";
         }
-        
+
         return $work_time;
     }
-    
+
     public function asJson($with_relations = false)
     {
         $json = [];
