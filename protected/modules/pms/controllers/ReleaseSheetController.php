@@ -156,41 +156,32 @@ class ReleaseSheetController extends TController
         }
 
         if ($model->load($post)) {
-            if ($post['Project']['platform'] == null) {
-                $model->addError('platform', "Platform cannot be blank");
-            } else {
 
-                $release_model = ReleaseSheet::find()->where([
-                    'date' => $post['ReleaseSheet']['date']
-                ])->one();
+            $release_model = ReleaseSheet::find()->where([
+                'date' => $post['ReleaseSheet']['date']
+            ])->one();
 
-                if ($release_model == null) {
+            if ($release_model == null) {
 
-                    $release_model = new ReleaseSheet();
-                    $release_model->date = $post['ReleaseSheet']['date'];
-                    $release_model->type_id = $post['ReleaseSheet']['type_id'];
-                    $release_model->state_id = ReleaseSheet::STATE_NOT_RELEASED;
-                    if (!$release_model->save()) {
-                     
+                $release_model = new ReleaseSheet();
+                $release_model->date = $post['ReleaseSheet']['date'];
+                $release_model->type_id = $post['ReleaseSheet']['type_id'];
+                $release_model->state_id = ReleaseSheet::STATE_NOT_RELEASED;
+                if (! $release_model->save()) {}
+            }
+            if (isset($release_model->releaseSheetItems)) {
+
+                    $release_item = new ReleaseSheetItem();
+                    $release_item->project_id = $id;
+                    $release_item->platform_id = $post['Project']['platform'];
+                    $release_item->release_sheet_id = $release_model->id;
+                    if ($release_item->save()) {
+
+                        Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
                     }
-                }
-                if (isset($release_model->releaseSheetItems)) {
-                    if ($release_model->checkItem($id, $post['Project']['platform'])) {
-                        $model->addError('platform', 'Project of same platform already exists in ReleaseSheet dated ' . $release_model->date);
-                    } else {
-                        $release_item = new ReleaseSheetItem();
-                        $release_item->project_id = $id;
-                        $release_item->platform_id = $post['Project']['platform'];
-                        $release_item->release_sheet_id = $release_model->id;
-                        if ($release_item->save()) {
-                            
-                            Yii::$app->session->setFlash('success', 'Project added in ReleaseSheet !!');
-                        }
-                    }
-                }
-                if ($project) {
-                    $this->redirect($project->getUrl());
-                }
+            }
+            if ($project) {
+                $this->redirect($project->getUrl());
             }
         }
         $this->updateMenuItems();
