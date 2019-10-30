@@ -89,7 +89,8 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Task-' . $this->id . ': ' . $this->title . '  [' . empty($this->milestone)? $this->getPriority() : $this->milestone. '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
+        $milestone = empty($this->milestone) ? $this->getPriority() : 'M-' . $this->milestone->code . '][' .$this->getPriority();
+        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
     }
 
     public static function getProjectOptions()
@@ -739,10 +740,10 @@ class Task extends \app\components\TActiveRecord
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NEW:
-                    $sub = 'New Task Created : ' . $this->id . ': '. $this->title;
+                    $sub = 'New Task Created : ' . $this->id . ': ' . $this->title;
                     break;
                 case self::STATE_ASSIGNED:
-                    $sub = 'New Task Assigned : ' . $this->id . ': '. $this->title;
+                    $sub = 'New Task Assigned : ' . $this->id . ': ' . $this->title;
                     $this->assignTaskMail($sub);
                     break;
                 case self::STATE_INPROGRESS:
@@ -791,14 +792,13 @@ class Task extends \app\components\TActiveRecord
     }
 
     public function getContent($old_state)
-    {   
-       
+    {
         $msg = ' State Changed from :  ' . $this->getStateOptions()[$old_state] . ' to : ' . $this->getStateOptions()[$this->state_id];
-        
-        if($this->state_id == Task::STATE_NEW){
-            $msg = 'New Task Created : ' . $this->id . ': '. $this->title;
+
+        if ($this->state_id == Task::STATE_NEW) {
+            $msg = 'New Task Created : ' . $this->id . ': ' . $this->title;
         }
-        //$msg .= $this->linkify();
+        // $msg .= $this->linkify();
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/task.php', [
             'model' => $this,
             'content' => $msg
@@ -1021,7 +1021,7 @@ class Task extends \app\components\TActiveRecord
             }
             $html .= '</ul>';
         }
-        
+
         $html .= Ticket::getTodoTicket($user_id);
         $html .= Permission::getTodoPermission($user_id);
         return $html;
