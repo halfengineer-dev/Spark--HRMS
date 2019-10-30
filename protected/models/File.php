@@ -340,7 +340,7 @@ class File extends \app\components\TActiveRecord
             } else {
 
                 $attachment->name = basename($filename);
-                $filename = $dir . '/' . $attachment->model_id . '_' . $attachment->name;
+
                 $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
                 if (file_exists(UPLOAD_PATH . $filename))
                     unlink(UPLOAD_PATH . $filename);
@@ -351,7 +351,7 @@ class File extends \app\components\TActiveRecord
         $attachment->key = $filename;
 
         if (! $attachment->save()) {
-            VarDumper::dump($attachment);
+           
             return null;
         }
         return $attachment;

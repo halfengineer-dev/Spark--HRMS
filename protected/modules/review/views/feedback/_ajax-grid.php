@@ -26,11 +26,12 @@ use yii\widgets\Pjax;
             'month_year:date',
             [
                 'attribute' => 'manager_id',
+                'format' => 'raw',
                 'visible' => User::isAdmin(),
                 'value' => function ($data) {
-                    return $data->getManager();
+                return $data->getRelatedDataLink('manager_id');
                 }
-            ],
+                ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

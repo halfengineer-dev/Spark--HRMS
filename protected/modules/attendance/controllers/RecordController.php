@@ -825,11 +825,11 @@ class RecordController extends TController
             $result['Bank Account'] = "";
             if ($user->profile != null) {
                 $count = $user->profile->getBanks()->count();
-                if (! empty($user->profile->banks && $count > 1)) {
+                if (! empty($user->profile->banks && $count > 0)) {
                     $i = 1;
                     ;
                     foreach ($user->profile->banks as $userBank) {
-                        $bank_account .= $userBank->name;
+                        $bank_account .= $userBank->account;
                         if ($count != $i) {
                             $bank_account .= ', ';
                         }

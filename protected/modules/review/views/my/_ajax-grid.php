@@ -32,11 +32,11 @@ echo TGridView::widget([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            /* 'performance',*/
-            /* 'workload',*/
-            /* 'training_ability',*/
-            /* 'attitude',*/
-            /* 'communication',*/
+            'performance',
+            'workload',
+            'training_ability',
+            'attitude',
+            'communication',
             /* 'punctuality',*/
             /* 'manegerial_ability',*/
             /* 'others:html',*/
@@ -54,13 +54,13 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            [
+           /*  [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ],
+            ], */
             [
                 'attribute' => 'goal_id',
                 'format' => 'raw',
