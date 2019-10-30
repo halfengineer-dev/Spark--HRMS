@@ -235,7 +235,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getMilestoneOptions()
     {
-        return self::listData($this->project->getMilestoneOptions());
+        return self::listData($this->project->getMilestones()->all());
     }
 
     public function getMilestone()

@@ -40,7 +40,7 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
 ?>
 	<div class="row">
 			<div class="col-sm-6">
-			 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => (!empty($model->project_id))? true : false]) ?>
+			 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]); ?>
 		</div>
 
 			<div class="col-sm-6">
@@ -101,12 +101,12 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 	<div class="col-md-3">
 
 <?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
-
 		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
 		 
+		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 	
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '--SELECT--']) ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 
@@ -114,7 +114,7 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 	 
 		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 		 
-	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
+	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]) ?>
 	
 	 			</div>
 	<div class="form-group">
