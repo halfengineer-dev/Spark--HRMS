@@ -11,6 +11,7 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
@@ -19,7 +20,6 @@ use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
-use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -566,7 +566,6 @@ class Ticket extends \app\components\TActiveRecord
         $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
-
         Notification::create([
             'to_user_id' => $this->assignTo->id,
             'created_by_id' => \Yii::$app->user->id,
@@ -591,7 +590,7 @@ class Ticket extends \app\components\TActiveRecord
                 'from' => yii::$app->user->identity->email,
                 'to' => $to_mail,
                 'subject' => $sub,
-                'html' => $message,
+                'html' => $message
             ], true);
         }
     }
@@ -739,18 +738,18 @@ class Ticket extends \app\components\TActiveRecord
     public function getActualTime()
     {
         $this->actual_time = $this->getTimers()
-        ->where([
+            ->where([
             'state_id' => Timer::STATE_STOP
         ])
-        ->sum('work_time');
-        
+            ->sum('work_time');
+
         if (is_null($this->actual_time)) {
             $this->actual_time = 0;
         }
         $this->updateAttributes([
             'actual_time'
         ]);
-        
+
         return gmdate("H:i:s", $this->actual_time);
     }
 
