@@ -125,12 +125,9 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        $output = $this->renderPartial('template', [
-            'model' => $model
-        ]);
+
         return $this->render('view', [
             'model' => $model,
-            'output' => $output
         ]);
     }
 
@@ -291,7 +288,8 @@ class InvoiceController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         $html = $this->renderPartial('template', [
-            'model' => $model
+            'model' => $model,
+            'pdf' => false
         ]);
         echo $html;exit;
     }
@@ -300,7 +298,8 @@ class InvoiceController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         $html = $this->renderPartial('template', [
-            'model' => $model
+            'model' => $model,
+            'pdf' => true
         ]);
         $mpdf = new TPdfWriter();
 

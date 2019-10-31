@@ -36,8 +36,8 @@ body {
 					</tr>
 					<tr>
 <?php
-    $client = $model->client;
-    ?>
+$client = $model->client;
+?>
 						<!-- inner-table row start -->
 						<td width="40%" colspan="3" align="left">
 							<p style="font-size: 20px;">
@@ -50,8 +50,9 @@ body {
 							<p></p>
 						</td>
 						<td align="right" width="60%">
-						<?php echo Html::img( $model->project->company->getImagePath());?>
-						<p><b><?php echo $model->project->company->legal_name?></b><br/>
+						<?php echo Html::img( $pdf?$model->project->company->getImagePath():$model->project->company->getImageUrl(true));?>
+						<p>
+								<b><?php echo $model->project->company->legal_name?></b><br />
 							<?php echo $model->project->company->address?></p>
 						</td>
 					</tr>
