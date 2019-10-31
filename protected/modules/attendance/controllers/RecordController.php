@@ -313,10 +313,13 @@ class RecordController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+       
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
+        $model->in_time  = ($model->getInTimeOptions() != null) ? $model->getInTimeOptions() :'00:00';
+        $model->out_time  = ($model->getOutTimeOptions() != null) ? $model->getOutTimeOptions() :'00:00';
         return $this->renderAjax('update', [
             'model' => $model
         ]);
@@ -792,7 +795,8 @@ class RecordController extends TController
             $result['joining_date'] = $user->profile != null ? $user->profile->joining_date : "";
             $result['Department'] = $user->department != null ? $user->department : null;
             $result['Designation'] = $user->profile != null ? $user->profile->designation : "Trainee";
-            $result['Current Status'] = (! empty($user->getUserExit(true))) ? "Resigned" : $user->getState();
+            
+            $result['Current Status'] = $user->getUserExitInProgress() ? "Resigned" : $user->getState();
             if ($user->isAfterJoinDate($year, $month)) {
                 $result['Current Status'] = "New Joinee";
             }

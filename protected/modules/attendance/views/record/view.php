@@ -29,8 +29,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class=" panel ">
 		<div class=" panel-body ">
     <?php
-    
-echo \app\components\TDetailView::widget([
+
+    echo \app\components\TDetailView::widget([
         'id' => 'record-detail-view',
         'model' => $model,
         'options' => [
@@ -69,9 +69,9 @@ echo \app\components\TDetailView::widget([
 
 <?php  ?>
 </div>
-</div>
+	</div>
 
-<div class="panel">
+	<div class="panel">
 
 		<?php
 
@@ -93,7 +93,11 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
+$this->context->addPanelUrl('Events', [
+    'event/user-events?date='.date('Y-m-d',strtotime($model->date))."&userid=".$model->user_id
+]);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+
 
 $this->context->endPanel();
 ?>
