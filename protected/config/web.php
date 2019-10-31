@@ -71,15 +71,6 @@ $config = [
             'rules' => [
 
                 [
-                    'pattern' => 'sitemap',
-                    'route' => 'sitemap/default/index',
-                    'suffix' => '.xml'
-                ],
-                [
-                    'pattern' => 'features',
-                    'route' => 'feature/index'
-                ],
-                [
                     'pattern' => 'contact-us',
                     'route' => '/site/contact'
                 ],

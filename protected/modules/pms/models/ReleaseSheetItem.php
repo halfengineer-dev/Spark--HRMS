@@ -26,6 +26,7 @@ use Yii;
  * @property integer $state_id
  * @property string $comment
  * @property integer $release_sheet_id
+ * @property integer $release_date
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  * @property Project $project
@@ -139,7 +140,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             [
                 [
                     'project_id',
-                    'release_sheet_id',
+                    'release_date',
                     'created_by_id'
                 ],
                 'required'
@@ -154,6 +155,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                     'created_by_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                   'release_date'
+                ],
+                'safe'
             ],
             [
                 [
@@ -190,17 +197,17 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                     'project_id' => 'id'
                 ]
             ],
-            [
-                [
-                    'release_sheet_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => ReleaseSheet::className(),
-                'targetAttribute' => [
-                    'release_sheet_id' => 'id'
-                ]
-            ],
+//             [
+//                 [
+//                     'release_sheet_id'
+//                 ],
+//                 'exist',
+//                 'skipOnError' => true,
+//                 'targetClass' => ReleaseSheet::className(),
+//                 'targetAttribute' => [
+//                     'release_sheet_id' => 'id'
+//                 ]
+//             ],
             [
                 [
                     'type_id'
@@ -365,6 +372,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['comment'] = $this->comment;
         $json['release_sheet_id'] = $this->release_sheet_id;
+        $json['release_date'] = $this->release_date;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy

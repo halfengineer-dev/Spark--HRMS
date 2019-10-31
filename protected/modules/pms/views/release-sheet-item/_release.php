@@ -51,20 +51,7 @@ use yii\widgets\Pjax;
             ],
 
             'id',
-            [
-                'header' => '<a>Date</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->releaseSheet->date;
-                }
-            ],
-            [
-                'header' => '<a>Manager</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->project->manager;
-                }
-            ],
+            'comment:html',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -88,6 +75,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('platform_id');
                 }
             ],
+            'release_date:date',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

@@ -62,7 +62,8 @@ class InvoiceController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'export-pdf'
+                            'export-pdf',
+                            'transaction'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -318,6 +319,31 @@ class InvoiceController extends TController
         \Yii::$app->session->setFlash('success', 'Invoice Cleared !!!');
         return $this->redirect([
             'index'
+        ]);
+    }
+    
+    
+    public function actionTransaction($id)
+    {
+        $model = $this->findModel($id);
+        $model->scenario = "transaction";
+        $model->paid_on = date('Y-m-d');
+        $model->loadDefaultValues();
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            $model->state_id = Invoice::STATE_PAID;
+            $model->paid_on = date('Y-m-d');
+            if ($model->save()) {
+                return $this->goBack($model->getUrl());
+            }
+        }
+        
+        return $this->render('transaction', [
+            'model' => $model
         ]);
     }
 

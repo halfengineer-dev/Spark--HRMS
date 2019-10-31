@@ -33,16 +33,26 @@ use yii\helpers\Html;
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php }?>		
+	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 
 
 		 <?php echo  $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'comment')->textarea(['rows' => 6]); */ ?>
 	 		
 
 
-		 <?php echo $form->field($model, 'release_sheet_id')->dropDownList($model->getReleaseSheetOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
-	 		
+	 	 <?php
+
+    echo $form->field($model, 'release_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>	
          <div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">

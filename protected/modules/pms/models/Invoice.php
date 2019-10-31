@@ -178,6 +178,13 @@ class Invoice extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'transaction'
+                ],
+                'required',
+                'on' => 'transaction'
+            ],
+            [
+                [
                     'amount',
                     'currency_type_id',
                     // 'service_tax',
@@ -273,7 +280,7 @@ class Invoice extends \app\components\TActiveRecord
             // 'service_tax' => Yii::t('app', 'Service Tax'),
             'invoiced_on' => Yii::t('app', 'Invoiced On'),
             'paid_on' => Yii::t('app', 'Paid On'),
-            'transaction' => Yii::t('app', 'Transaction'),
+            'transaction' => Yii::t('app', 'Transaction Number'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'description' => Yii::t('app', 'Description'),
@@ -386,15 +393,15 @@ class Invoice extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:
-                    if (! User::hasRankGreaterThan(9000)) {
-                        return false;
+                    if (User::hasRankGreaterThan(9000)) {
+                        if (empty($this->transaction)) {
+                            Yii::$app->response->redirect($this->getUrl('transaction'))
+                                ->send();
+                            return false;
+                        }
+                        return true;
                     }
-
-                    if (empty($this->transaction)) {
-                        $this->addError('transaction', 'trascation is required');
-                        return false;
-                    }
-                    $this->paid_on = date('Y-m-d H:i:s');
+                    return false;
                     break;
                 case self::STATE_SUBMITTED:
                 case self::STATE_CANCELLED:
@@ -763,6 +770,19 @@ class Invoice extends \app\components\TActiveRecord
         }
 
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+
+        $scenarios['transaction'] = [
+            'transaction',
+            'paid_on',
+            'gst'
+        ];
+
+        return $scenarios;
     }
 }
 

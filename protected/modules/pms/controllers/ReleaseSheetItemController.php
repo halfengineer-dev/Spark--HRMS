@@ -54,7 +54,8 @@ class ReleaseSheetItemController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone'
+                            'clone',
+                            'project'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -89,7 +90,22 @@ class ReleaseSheetItemController extends TController
     {
         $searchModel = new ReleaseSheetItemSearch();
         $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
 
+        $this->updateMenuItems($searchModel);
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    
+    
+    public function actionProject($id)
+    {
+        $searchModel = new ReleaseSheetItemSearch();
+        $params = Yii::$app->request->queryParams;
+        
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -98,21 +114,14 @@ class ReleaseSheetItemController extends TController
             $searchModel->project_id = $project->id;
             $params['ReleaseSheetItem']['project_id'] = $project->id;
         }
-
+        
         $dataProvider = $searchModel->search($params);
-
+        
         $this->updateMenuItems($searchModel);
-
-        if (\yii::$app->request->isAjax && $id != null) {
-            return $this->renderAjax('_release', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider,
-                'menu' => $this->menu['add']
-            ]);
-        }
-        return $this->render('index', [
+        return $this->render('_release', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'menu' => $this->menu['add']
         ]);
     }
 
@@ -141,7 +150,8 @@ class ReleaseSheetItemController extends TController
     {
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
-        $model->state_id = ReleaseSheetItem::STATE_RELEASED;
+        $model->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
+        $model->release_sheet_id = 0;
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -320,6 +330,7 @@ class ReleaseSheetItemController extends TController
                     ];
                 }
                 break;
+            case 'project':
             case 'index':
                 {
                     if (isset($model->project_id)) {
@@ -327,7 +338,7 @@ class ReleaseSheetItemController extends TController
                             'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
-                                'release-sheet/add',
+                                'release-sheet-item/add',
                                 'id' => $model->project_id
                             ]
                             // 'visible' => User::isAdmin ()

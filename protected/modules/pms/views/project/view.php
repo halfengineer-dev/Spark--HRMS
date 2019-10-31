@@ -125,7 +125,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         ]));
                         $this->context->addPanelUrl('ReleaseSheets [' . $model->getReleaseSheetItems()
                             ->count() . ']', Url::toRoute([
-                            'release-sheet-item/index',
+                            'release-sheet-item/project',
                             'id' => $model->id
                         ]));
                         $this->context->addPanelUrl('GIT [' . $model->getEvents()

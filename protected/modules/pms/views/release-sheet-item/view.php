@@ -56,11 +56,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),], */
             'comment:html',
-            [
-                'attribute' => 'release_sheet_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('release_sheet_id')
-            ],
+            'release_date:date',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
