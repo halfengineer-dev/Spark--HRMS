@@ -5,10 +5,9 @@
  */
 namespace app\modules\employee\models\search;
 
-use Yii;
+use app\modules\employee\models\Relieve as RelieveModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\employee\models\Relieve as RelieveModel;
 
 /**
  * Relieve represents the model behind the search form about `app\modules\employee\models\Relieve`.
@@ -92,9 +91,9 @@ class Relieve extends RelieveModel
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            'r.type_id' => $this->type_id,
+            'r.state_id' => $this->state_id,
+            'r.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([

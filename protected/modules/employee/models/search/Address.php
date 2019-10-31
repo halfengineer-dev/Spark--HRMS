@@ -5,10 +5,9 @@
  */
 namespace app\modules\employee\models\search;
 
-use Yii;
+use app\modules\employee\models\Address as AddressModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\employee\models\Address as AddressModel;
 
 /**
  * Address represents the model behind the search form about `app\modules\employee\models\Address`.

@@ -5,10 +5,9 @@
  */
 namespace app\modules\employee\models\search;
 
-use Yii;
+use app\modules\employee\models\Reference as ReferenceModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\employee\models\Reference as ReferenceModel;
 
 /**
  * Reference represents the model behind the search form about `app\modules\employee\models\Reference`.
