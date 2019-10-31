@@ -132,13 +132,15 @@ class ReleaseSheetItemController extends TController
         
         if (is_null($date)) {
             
-            $searchModel->release_date = date('Y-m-d');
+            $date = date('Y-m-d');
         }
         
         $dataProvider = $searchModel->search($params);
-        
+        $dataProvider->query->andWhere([
+            'release_date' => $date
+        ]);
         $this->updateMenuItems($searchModel);
-        return $this->render('_release', [
+        return $this->render('today', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'menu' => isset($this->menu['add'])? $this->menu['add']:null
