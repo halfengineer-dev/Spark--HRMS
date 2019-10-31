@@ -634,6 +634,13 @@ class Profile extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getCurrentPackage()
+    {
+        return $this->getPackages()
+            ->orderBy('id DESC')
+            ->one();
+    }
+
     public function getProfileImage()
     {
         return $this->hasOne(File::className(), [
