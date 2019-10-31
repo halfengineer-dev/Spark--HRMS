@@ -332,11 +332,8 @@ class Feed extends \app\components\TActiveRecord
             $model->project_id = $obj->id;
         }
         $model->state_id = Feed::STATE_ACTIVE;
-        if (! $model->save()) {
-            VarDumper::dump($model->errors);
-            return false;
-        }
-        return true;
+
+        return $model->save();
     }
 
     public static function getRecentFeeds($project_id = null, $page = null)
