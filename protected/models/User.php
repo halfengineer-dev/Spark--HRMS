@@ -1775,17 +1775,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
     }
 
-    public function getUserExit($isAccepted = false)
+    public function getUserExitInProgress()
     {
-        if ($isAccepted === true) {
-            return Relieve::findOne([
-                'employee_id' => $this->id,
-                'state_id' => Relieve::STATE_EXIT
-            ]);
-        }
-        return Relieve::findOne([
-            'employee_id' => $this->id
-        ]);
+        return Relieve::find()->andWhere([
+            'employee_id' => $this->id,
+            'state_id' => Relieve::STATE_ACCEPTED
+        ])->count();
     }
 
     public function getAttandanceState($day, $month, $year, $user_id)

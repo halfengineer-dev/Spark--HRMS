@@ -41,11 +41,10 @@ class RecordController extends Controller
      */
     public function actionSyncAttendence($date = null)
     {
-        
-      $time = date('H:i',time());
-     
-        if($time != '09:30'){
-            return ;
+        $time = date('H:i', time());
+
+        if ($time != '09:30') {
+            return;
         }
 
         $date = $this->attendanceDate;
@@ -129,7 +128,7 @@ class RecordController extends Controller
 
             $dayname = date('l', strtotime($date));
             if ($dayname != "Saturday" && $dayname != "Sunday") {
-                $active_users =  User::findActive()->andWhere([
+                $active_users = User::findActive()->andWhere([
                     '!=',
                     'role_id',
                     User::ROLE_ADMIN
@@ -151,15 +150,21 @@ class RecordController extends Controller
 
                 $leftUsers = array_diff($activeUsers, $presentUser);
                 foreach ($leftUsers as $leftUser) {
-                    $attendence = new Record();
-                    $attendence->user_id = $leftUser;
-                    $attendence->type_id = Record::TYPE_AUTO;
-                    $dayname = date('l', strtotime($date));
-                    $attendence->state_id = Record::STATE_ABSENT;
-                    $attendence->created_by_id = $leftUser;
-                    $attendence->day = $date;
-                    $attendence->total_working_hours = "0";
-                    $attendence->save();
+                    $is_absent = Record::find()->where([
+                        'user_id' => $leftUser,
+                        'day' => $model->date
+                    ])->one();
+                    if ($is_absent == null) {
+                        $attendence = new Record();
+                        $attendence->user_id = $leftUser;
+                        $attendence->type_id = Record::TYPE_AUTO;
+                        $dayname = date('l', strtotime($date));
+                        $attendence->state_id = Record::STATE_ABSENT;
+                        $attendence->created_by_id = $leftUser;
+                        $attendence->day = $date;
+                        $attendence->total_working_hours = "0";
+                        $attendence->save();
+                    }
                 }
             }
 
@@ -181,7 +186,7 @@ class RecordController extends Controller
     public function actionTimeReport()
     {
         $date = date("Y-m-d", strtotime("-1 day"));
-        $active_users =  User::findActive()->andWhere([
+        $active_users = User::findActive()->andWhere([
             '!=',
             'role_id',
             User::ROLE_ADMIN
@@ -197,7 +202,7 @@ class RecordController extends Controller
                     if ($work_time < '09:30') {
                         $attends[] = $attendance;
                         $msg = $attendance->user . ", your working hours are less than 09:30 on " . $date;
-                        //Announcements::addNew($msg, $user->id);
+                        // Announcements::addNew($msg, $user->id);
                     }
                 }
             }
