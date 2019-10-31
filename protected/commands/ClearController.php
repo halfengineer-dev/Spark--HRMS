@@ -17,6 +17,22 @@ use app\components\TConsoleController;
 class ClearController extends TConsoleController
 {
 
+    public function actionChar()
+    {
+        self::log('actionChar' );
+
+        foreach (\Yii::$app->db->schema->tableNames as $table) {
+            
+            self::log("character " . $table);
+            \Yii::$app->db->createCommand()
+            ->setSql("ALTER TABLE
+                $table
+                CONVERT TO CHARACTER SET utf8mb4
+                COLLATE utf8mb4_unicode_ci")
+                ->execute();
+        }
+    }
+
     public function actionIndex()
     {
         $this->actionRuntime();
