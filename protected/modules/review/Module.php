@@ -33,7 +33,7 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Goals'), '//review/goal/manage', 'plug', User::hasDepartment('HR')),
             TController::addMenu(\Yii::t('app', 'Feedbacks'), '//review/feedback', 'plug', User::hasRole('Manager')),
-            TController::addMenu(\Yii::t('app', 'Monthly Feedbacks'), '//review/monthly-feedback', 'plug', User::hasRole('Manager')),     
+            TController::addMenu(\Yii::t('app', 'Monthly Feedbacks'), '//review/feedback/team-monthly-review', 'plug', User::hasRole('Manager')),     
         ]);
     }
 

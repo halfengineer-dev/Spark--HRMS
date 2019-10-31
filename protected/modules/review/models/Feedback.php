@@ -13,7 +13,6 @@ namespace app\modules\review\models;
 
 use app\models\Department;
 use app\models\User;
-use app\models\UserRole;
 use Yii;
 /**
  * This is the model class for table "tbl_review_feedback".
