@@ -492,5 +492,10 @@ class Post extends \app\components\TActiveRecord
         $model->state_id = self::STATE_PUBLISHED;
         $model->end_time = date('Y-m-d 23:55:00');
         $model->save();
+        $postUser = new PostUser();
+        $postUser->loadDefaultValues();
+        $postUser->announcement_id = $model->id;
+        $postUser->state_id = PostUser::STATE_ACTIVE;
+        $postUser->save();
     }
 }
