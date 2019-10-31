@@ -104,6 +104,7 @@ class GoalController extends TController
      *
      * @return mixed
      */
+    
     public function actionIndex()
     {
         $searchModel = new GoalSearch();

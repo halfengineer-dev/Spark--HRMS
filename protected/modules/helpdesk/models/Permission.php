@@ -11,13 +11,13 @@
  */
 namespace app\modules\helpdesk\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_helpdesk_permission".
@@ -446,7 +446,7 @@ class Permission extends \app\components\TActiveRecord
                 case self::STATE_UNDERREVIEW:
                     if (empty($this->conclusion)) {
                         Yii::$app->response->redirect($this->getUrl('conclusion'))
-                        ->send();
+                            ->send();
                         return false;
                     }
                     break;
@@ -508,7 +508,7 @@ class Permission extends \app\components\TActiveRecord
     public function userMail($sub)
     {
         // $sub = 'Permission Based Ticket is Created';
-        $message = \yii::$app->view->renderFile('@app/modules/helpdesk/template/ticket.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
 
@@ -536,7 +536,7 @@ class Permission extends \app\components\TActiveRecord
             'from' => yii::$app->user->identity->email,
             'to' => $to_mail,
             'subject' => $sub,
-            'html' => $message,
+            'html' => $message
         ], true);
     }
 
@@ -705,7 +705,7 @@ class Permission extends \app\components\TActiveRecord
         ]);
         return $dataProvider;
     }
-    
+
     public function isDelayed()
     {
         $now = strtotime(date('Y-m-d'));
