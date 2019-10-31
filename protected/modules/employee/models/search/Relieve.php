@@ -15,18 +15,45 @@ use app\modules\employee\models\Relieve as RelieveModel;
  */
 class Relieve extends RelieveModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'employee_id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['title', 'submit_date', 'reason', 'last_working_date', 'settlement_date', 'settlement_amount', 'settlement_mode', 'reference_no', 'clearance_list', 'conclusion', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'type_id',
+                    'state_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'submit_date',
+                    'reason',
+                    'employee_id',
+                    'last_working_date',
+                    'settlement_date',
+                    'settlement_amount',
+                    'settlement_mode',
+                    'reference_no',
+                    'clearance_list',
+                    'conclusion',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +61,12 @@ class Relieve extends RelieveModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -46,40 +76,92 @@ class Relieve extends RelieveModel
      */
     public function search($params)
     {
-        $query = RelieveModel::find();
+        $query = RelieveModel::find()->alias('r')->joinWith('employee as e');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'employee_id' => $this->employee_id,
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'created_by_id' => $this->created_by_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'submit_date', $this->submit_date])
-            ->andFilterWhere(['like', 'reason', $this->reason])
-            ->andFilterWhere(['like', 'last_working_date', $this->last_working_date])
-            ->andFilterWhere(['like', 'settlement_date', $this->settlement_date])
-            ->andFilterWhere(['like', 'settlement_amount', $this->settlement_amount])
-            ->andFilterWhere(['like', 'settlement_mode', $this->settlement_mode])
-            ->andFilterWhere(['like', 'reference_no', $this->reference_no])
-            ->andFilterWhere(['like', 'clearance_list', $this->clearance_list])
-            ->andFilterWhere(['like', 'conclusion', $this->conclusion])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'r.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'e.full_name',
+            $this->employee_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.submit_date',
+            $this->submit_date
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.reason',
+            $this->reason
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.last_working_date',
+            $this->last_working_date
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.settlement_date',
+            $this->settlement_date
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.settlement_amount',
+            $this->settlement_amount
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.settlement_mode',
+            $this->settlement_mode
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.reference_no',
+            $this->reference_no
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.clearance_list',
+            $this->clearance_list
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.conclusion',
+            $this->conclusion
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.created_on',
+            $this->created_on
+        ]);
 
         return $dataProvider;
     }

@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			<div class="panel-body">
 				<div class="content-section clearfix">
 					
-		<?php echo $this->render('_release', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+		<?php echo $this->render('_ajax-grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>
 			</div>
 		</div>
