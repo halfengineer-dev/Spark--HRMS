@@ -1,4 +1,6 @@
-
+<?php
+use yii\helpers\Html;
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -33,21 +35,24 @@ body {
 						<td height="45"></td>
 					</tr>
 					<tr>
+<?php
+    $client = $model->client;
+    ?>
 						<!-- inner-table row start -->
 						<td width="40%" colspan="3" align="left">
 							<p style="font-size: 20px;">
-								<b><?= $model->getRelatedDataLink('client_id')?></b>
+								<b><?= $client->name;?></b>
 							</p>
-							<?php
-    $client = $model->client;
-    ?>
+
 							<?=$client->address?><br>
 							Phone: <?=$client->phone?>
 							
 							<p></p>
 						</td>
 						<td align="right" width="60%">
-							<p><?php echo $model->project->company->address?></p>
+						<?php echo Html::img( $model->project->company->getImageUrl(true));?>
+						<p><b><?php echo $model->project->company->legal_name?></b><br/>
+							<?php echo $model->project->company->address?></p>
 						</td>
 					</tr>
 					<tr>
@@ -61,7 +66,7 @@ body {
 								<tr align="center">
 									<th class="subheading centertxt" width="15%">Invoice no.</th>
 									<th class="subheading centertxt" width="15%">Date</th>
-									<th class="subheading centertxt" width="15%">Gst No.</th>
+									<th class="subheading centertxt" width="15%">GST</th>
 								</tr>
 								<tr align="center">
 									<td class="centertxt"><?= strtotime($model->created_on)?></td>

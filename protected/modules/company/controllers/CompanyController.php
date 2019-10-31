@@ -168,7 +168,7 @@ class CompanyController extends TController
 
             $attachment = $model->saveUploadedFileModel($model,'logo_file');
             if ($attachment != null) {
-                $model->logo_file = $attachment->id;
+                //$model->logo_file = $attachment->id;
                 $model->updateAttributes([
                     'logo_file'
                 ]);
