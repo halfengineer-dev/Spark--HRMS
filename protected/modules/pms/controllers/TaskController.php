@@ -187,8 +187,8 @@ class TaskController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
-        if($model->state_id == Task::STATE_NEW){
+
+        if ($model->state_id == Task::STATE_NEW) {
             $model->state_id = Task::STATE_ASSIGNED;
         }
         if ($model->load($post) && $model->save()) {
@@ -218,12 +218,10 @@ class TaskController extends TController
             't.type_id' => Task::TYPE_ISSUE
         ]);
         $this->updateMenuItems();
-        if (\yii::$app->request->isAjax && $id != null) {
-            return $this->renderAjax('issues', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider
-            ]);
-        }
+        return $this->renderAjax('issues', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
     }
 
     /**
@@ -527,7 +525,7 @@ class TaskController extends TController
             case 'project':
             case 'my':
             case 'index':
-                {   
+                {
                     if (isset($model->project_id)) {
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
@@ -565,7 +563,7 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        
+
                         if (isset($model->project_id)) {
                             $this->menu['add'] = [
                                 'label' => '<span class="glyphicon glyphicon-plus"></span>',

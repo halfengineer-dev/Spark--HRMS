@@ -62,13 +62,7 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
-           /*  [
-                'attribute' => 'Assign By',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('created_by_id');
-                }
-            ], */
+
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
@@ -96,11 +90,11 @@ if (! empty($menu))
             [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
-              //  'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
+                // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
                 'value' => function ($data) {
-                return isset($data->milestone) ? $data->milestone : '';
+                    return isset($data->milestone) ? $data->milestone : '';
                 }
-                ],
+            ],
             [
                 'header' => '<a>Timer Status</a>',
                 'format' => 'raw',
