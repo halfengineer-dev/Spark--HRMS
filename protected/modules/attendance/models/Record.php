@@ -452,6 +452,10 @@ class Record extends \app\components\TActiveRecord
 
     public function getInTimeOptions($date = null)
     {
+        if(!empty($this->in_time)){
+            return $this->in_time;
+        }
+        
         $date = ($date != null) ? $date : $this->day;
         $event = Event::find()->where([
             'user_id' => $this->user_id,
@@ -471,8 +475,6 @@ class Record extends \app\components\TActiveRecord
         if ($event != null) {
             return date('h:i a', strtotime($event->time));
         }
-
-        return $this->in_time;
     }
 
     public function getTotalTime()
@@ -536,7 +538,11 @@ class Record extends \app\components\TActiveRecord
     }
 
     public function getOutTimeOptions($date = null)
-    {
+    {      
+        if(!empty($this->out_time)){
+            return $this->out_time;
+        }
+        
         $start_date = ($date != null) ? $date : $this->day;
 
         $event = Event::find()->where([
@@ -571,7 +577,6 @@ class Record extends \app\components\TActiveRecord
         if ($event != null) {
             return date('h:i a', strtotime($event->time));
         }
-        return $this->out_time;
     }
 
     public static function mark($date, $user = null)

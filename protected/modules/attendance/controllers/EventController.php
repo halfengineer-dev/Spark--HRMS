@@ -21,6 +21,7 @@ use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use yii\helpers\VarDumper;
 
 /**
  * EventController implements the CRUD actions for Event model.
@@ -55,7 +56,8 @@ class EventController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax'
+                            'ajax',
+                            'user-events'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -65,7 +67,6 @@ class EventController extends TController
                     ],
                     [
                         'actions' => [
-
                             'view'
                         ],
                         'allow' => true,
@@ -93,7 +94,28 @@ class EventController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-
+    
+    
+    /**
+     * Lists all Event models.
+     *
+     * @return mixed
+     */
+    public function actionUserEvents($date,$userid)
+    {
+        $searchModel = new EventSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+           'date' => $date,
+           'user_id' => $userid
+        ]);
+        
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
     /**
      * Displays a single Event model.
      *
