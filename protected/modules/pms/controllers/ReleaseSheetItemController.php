@@ -69,7 +69,8 @@ class ReleaseSheetItemController extends TController
                         'actions' => [
                             'index',
                             'view',
-                            'ajax'
+                            'ajax',
+                            'today'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -124,7 +125,25 @@ class ReleaseSheetItemController extends TController
             'menu' => $this->menu['add']
         ]);
     }
-
+    public function actionToday($date = null)
+    {
+        $searchModel = new ReleaseSheetItemSearch();
+        $params = Yii::$app->request->queryParams;
+        
+        if (is_null($date)) {
+            
+            $searchModel->release_date = date('Y-m-d');
+        }
+        
+        $dataProvider = $searchModel->search($params);
+        
+        $this->updateMenuItems($searchModel);
+        return $this->render('_release', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'menu' => isset($this->menu['add'])? $this->menu['add']:null
+        ]);
+    }
     /**
      * Displays a single ReleaseSheetItem model.
      *

@@ -122,7 +122,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/pending', 'check-square', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Daily Status'), '//user-status/pending', 'check-square-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'TODO'), '//pms/team/my-todo', 'pencil', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet/today', 'calendar-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/today', 'calendar-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/pending', 'calendar-o', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', (! User::isGuest())),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'lock', User::hasRole('Employee'))
@@ -184,7 +184,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'My Projects'), '//pms/project/my', 'th-list', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'My Tasks'), '//pms/task/my', 'th-list', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRankGreaterThan(10000)),
-                self::addMenu(Yii::t('app', 'Release Sheets'), '//pms/release-sheet', 'th-list', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Release Sheets'), '//pms/release-sheet-item', 'th-list', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
