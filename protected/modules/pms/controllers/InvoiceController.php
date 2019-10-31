@@ -16,7 +16,6 @@ use app\components\TController;
 use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\EmailQueue;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\pms\models\Client;

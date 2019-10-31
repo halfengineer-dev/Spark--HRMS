@@ -55,7 +55,11 @@ class Invoice extends \app\components\TActiveRecord
     {
         return (string) 'Invoice-' . $this->id . ':' . $this->project;
     }
-
+    
+    public function getCode()
+    {
+        return date('Y'). '-' . $this->project->id . '-' . $this->id;
+    }
     public function getMilestoneOptions()
     {
         return self::listData($this->project->milestones);
@@ -784,5 +788,6 @@ class Invoice extends \app\components\TActiveRecord
 
         return $scenarios;
     }
+    
 }
 

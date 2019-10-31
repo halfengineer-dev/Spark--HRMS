@@ -37,7 +37,7 @@ use yii\widgets\Pjax;
             'email:email',
             'phone',
             /* 'alternate_email:email',*/
-            /* 'company_name',*/
+            'company_name',
             /* 'skype_id',*/
             /*'address',*/
              'country',
