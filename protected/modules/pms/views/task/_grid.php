@@ -75,6 +75,14 @@ if (User::isAdmin()) {
                 }
             ],
             [
+                'attribute' => 'milestone_id',
+                'format' => 'raw',
+                //'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
+                'value' => function ($data) {
+                    return isset($data->milestone) ? $data->milestone : '';
+                }
+            ],
+            [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,

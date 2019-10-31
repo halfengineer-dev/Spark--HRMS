@@ -28,15 +28,16 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
                     'platform_id',
                     'type_id',
                     'state_id',
-                    'release_sheet_id',
+                    'release_sheet_id'
                 ],
                 'integer'
             ],
             [
                 [
+                    'release_date',
                     'created_by_id'
                 ],
-                'string'
+                'safe'
             ],
             [
                 'project_id',
@@ -108,11 +109,15 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         ])
             ->andFilterWhere([
             'like',
+            'r.release_date',
+            $this->release_date
+        ])
+            ->andFilterWhere([
+            'like',
             'cb.created_by_id',
             $this->created_by_id
         ])
-            ->
-        andFilterWhere([
+            ->andFilterWhere([
             'like',
             'r.comment',
             $this->comment

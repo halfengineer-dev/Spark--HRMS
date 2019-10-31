@@ -94,6 +94,14 @@ if (! empty($menu))
                 }
             ],
             [
+                'attribute' => 'milestone_id',
+                'format' => 'raw',
+              //  'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
+                'value' => function ($data) {
+                return isset($data->milestone) ? $data->milestone : '';
+                }
+                ],
+            [
                 'header' => '<a>Timer Status</a>',
                 'format' => 'raw',
                 'value' => function ($data) {

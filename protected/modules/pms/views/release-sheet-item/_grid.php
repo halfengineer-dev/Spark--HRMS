@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'release-sheet-item-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'release-sheet-item-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -55,14 +55,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            /* 'comment:html',*/
-            [
-                'attribute' => 'release_sheet_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('release_sheet_id');
-                }
-            ],
+            'release_date:date',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

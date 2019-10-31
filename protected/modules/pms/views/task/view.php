@@ -95,6 +95,11 @@ $this->params['breadcrumbs'][] = (string) $model;
             'end_date:date',
             'estimatedTime',
             [
+                'attribute' => 'milestone_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('milestone_id')
+            ],
+            [
                 'attribute' => 'actual_time',
                 'format' => 'raw',
                 'value' => TimerWidget::widget([
