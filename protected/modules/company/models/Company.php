@@ -781,4 +781,16 @@ class Company extends \app\components\TActiveRecord
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        
+        if (User::hasDepartment('HR')) {
+            return true;
+        }
+   
+        return false;
+    }
 }

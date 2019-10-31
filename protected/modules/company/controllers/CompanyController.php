@@ -61,6 +61,16 @@ class CompanyController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'image',
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '*','@','?'
+                        ]
                     ]
                 ]
             ]
@@ -217,7 +227,7 @@ class CompanyController extends TController
 
     public function actionImage($id, $file = null, $thumbnail = false)
     {
-        $model = $this->findModel($id);
+        $model = $this->findModel($id, false);
 
         $file = File::findOne($model->logo_file);
 
