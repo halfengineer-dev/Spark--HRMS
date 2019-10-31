@@ -182,7 +182,6 @@ class ProjectStatusController extends TController
        
         $work_time = $model->todayProjectWorkTime();
         $work_time += $model->todayRequestWorkTime();
-        //$work_time += $model->todayHelpdeskWorkTime();
 
         $model->checkRelatedData([
             'created_by_id' => User::class,

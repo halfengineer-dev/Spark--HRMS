@@ -404,12 +404,11 @@ class ProjectStatus extends \app\components\TActiveRecord
         foreach ($tasks as $task) {
             $this->work_done .= $task->linkify() . '[' . $task->getState() . ']' . "<br/>";
             if (! empty($task->commits)) {
+                $this->work_done .=  "Commits :-" . "<br/>";
                 foreach ($task->commits as $commit) {
-                    $this->work_done .= "<br/>" . "Commits :-" . "<br/>" . $commit->linkify() . "<br/><br/>";
+                    $this->work_done .=   $commit->linkify() . "<br/>";
                 }
-            } else {
-                $this->work_done .= "<br/>" . "No commit found." . "<br/>";
-            }
+            } 
         }
 
         return $work_time;
