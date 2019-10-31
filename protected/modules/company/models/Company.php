@@ -20,6 +20,7 @@ use app\modules\finance\models\Projection as FinanceProjection;
 use app\modules\pms\models\Client as PmsClient;
 use app\modules\pms\models\Project as PmsProject;
 use Yii;
+use app\models\File;
 
 /**
  * This is the model class for table "tbl_company".
@@ -768,7 +769,16 @@ class Company extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
+    public function getImagePath()
+    {
+        $file = File::findOne($this->logo_file);
+        if (! empty($file)) {
+            $logo_file = $file->getFullPath();
+        } else if (! empty($this->files)) {
+            $logo_file = $this->files[0]->getFullPath();
+        }
+        return $logo_file;
+    }
     public function getImageUrl($thumbnail = false)
     {
         $params = [
