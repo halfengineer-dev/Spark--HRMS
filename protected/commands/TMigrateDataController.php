@@ -2042,10 +2042,6 @@ class TMigrateDataController extends TConsoleController
 
     protected function saveProfileId($id, $loadProfile = false)
     {
-        $user = User::find()->where([
-            'id' => $id
-        ])->one();
-
         $url = SERVER_URL . "/api/user/view/id/" . $id;
         if (! empty($loadProfile))
             $url .= '?full=1';
@@ -2053,6 +2049,7 @@ class TMigrateDataController extends TConsoleController
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['detail'])) {
+            self::log(__FUNCTION__ . ":Failed User: " . $id . PHP_EOL);
             return false;
         }
         $data = $data['detail'];
@@ -2063,6 +2060,7 @@ class TMigrateDataController extends TConsoleController
         }
 
         self::log(__FUNCTION__ . ":Loading User: " . $data['id'] . PHP_EOL);
+        $user = User::findOne($id);
         if ($user == null) {
             $user = new User();
             $user->loadDefaultValues();

@@ -51,6 +51,7 @@ use yii\widgets\Pjax;
             ],
 
             'id',
+            'release_date:date',
             'comment:html',
             [
                 'attribute' => 'state_id',
@@ -75,7 +76,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('platform_id');
                 }
             ],
-            'release_date:date',
+
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -90,14 +91,14 @@ use yii\widgets\Pjax;
                 'buttons' => [
                     'view' => function ($url, $model, $key) {
                         return Html::a("<span class='fa fa-eye' title='View'></span> ", [
-                            'release-sheet/view/' . $model->release_sheet_id
+                            'release-sheet-item/view/' . $model->id
                         ], [
                             'class' => 'btn btn-success'
                         ]);
                     },
                     'delete' => function ($url, $model, $key) {
                         return Html::a("<span class='fa fa-trash-o' title='Delete'></span> ", [
-                            'release-sheet/delete/' . $model->release_sheet_id
+                            'release-sheet-item/delete/' . $model->id
                         ], [
                             'class' => 'btn btn-danger',
                             'data-confirm' => Yii::t('yii', 'Are you sure you want to delete this item?'),

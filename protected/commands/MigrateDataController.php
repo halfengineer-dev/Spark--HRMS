@@ -59,7 +59,7 @@ use app\modules\asset\models\Type;
  */
 define('SERVER_URL', 'http://192.168.10.133/');
 // define('SERVER_URL', 'http://localhost/promis-one_old/');
-define('STATE_CHECK', true);
+// define('STATE_CHECK', true);
 define('MIGRATION_IN_PROGRESS', 1);
 ini_set('memory_limit', '-1');
 
@@ -1056,7 +1056,7 @@ class MigrateDataController extends TMigrateDataController
         $count = count($data['list']);
         Console::startProgress(0, $count, "Expenses");
         foreach ($data['list'] as $key => $detail) {
-            
+
             $expense = Expense::findOne([
                 'id' => $detail['id']
             ]);
@@ -1113,7 +1113,7 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-        
+
         Type::truncate();
         Device::truncate();
         Information::truncate();
@@ -1138,14 +1138,13 @@ class MigrateDataController extends TMigrateDataController
             $device->created_by_id = isset($detail['create_user_id']) ? $detail['create_user_id'] : "";
             $device->type_id = $detail['type_id'];
             $user = User::findOne($device->created_by_id);
-            
+
             if ($user == null) {
                 $device->created_by_id = 3;
             }
             if (isset($device->updated_on) && $device->updated_on == "0000-00-00 00:00:00") {
                 $device->updated_on = null;
             }
-           
 
             try {
 
@@ -1165,11 +1164,12 @@ class MigrateDataController extends TMigrateDataController
                     if ($user == null) {
                         $log->created_by_id = 3;
                     }
-                    
-                    if(! $log->save()){
-                        print_r($log->getErrors());die;
+
+                    if (! $log->save()) {
+                        print_r($log->getErrors());
+                        die();
                     }
-                    
+
                     if (! empty($detail['ip_address'])) {
                         $info_ip = new Information();
 
@@ -1187,15 +1187,16 @@ class MigrateDataController extends TMigrateDataController
                             $info_ip->updated_on = null;
                         }
 
-                        if(! $info_ip->save()){
-                            print_r($log->getErrors());die;
+                        if (! $info_ip->save()) {
+                            print_r($log->getErrors());
+                            die();
                         }
-                       // $info_ip->save();
+                        // $info_ip->save();
                     }
-                    
+
                     if (! empty($detail['mac_address'])) {
                         $info_mac = new Information();
-                        
+
                         $info_mac->device_id = $device->id;
                         $info_mac->type_id = Information::TYPE_MAC;
                         $info_mac->value = $detail['mac_address'];
@@ -1209,8 +1210,9 @@ class MigrateDataController extends TMigrateDataController
                         if (isset($info_mac->updated_on) && $info_mac->updated_on == "0000-00-00 00:00:00") {
                             $info_mac->updated_on = null;
                         }
-                        if(! $info_mac->save()){
-                            print_r($log->getErrors());die;
+                        if (! $info_mac->save()) {
+                            print_r($log->getErrors());
+                            die();
                         }
                         $info_mac->save();
                     }
@@ -1302,11 +1304,10 @@ class MigrateDataController extends TMigrateDataController
         }
         $count = count($data['list']);
         Console::startProgress(0, $count, "Vendors");
-       
+
         Vendor::truncate();
         foreach ($data['list'] as $key => $detail) {
-            
-            
+
             $vendor = Vendor::findOne([
                 'id' => $detail['id']
             ]);
@@ -1335,7 +1336,7 @@ class MigrateDataController extends TMigrateDataController
                 $vendor->created_on = null;
             }
             $vendor->type_id = $detail['type_id'] + 1;
-           try {
+            try {
 
                 if (! $vendor->save()) {
                     self::log(VarDumper::dumpAsString($vendor));
@@ -1348,7 +1349,7 @@ class MigrateDataController extends TMigrateDataController
                 self::log(__FUNCTION__ . $e->getTraceAsString());
                 // return false;
             }
-                Console::updateProgress($key, $count);
+            Console::updateProgress($key, $count);
         }
     }
 
@@ -1604,10 +1605,9 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-        if ( $clean) 
-		{
-			Relieve::truncate();
-		}
+        if ($clean) {
+            Relieve::truncate();
+        }
         foreach ($data['list'] as $detail) {
 
             $relieve = Relieve::find()->where([
@@ -1617,8 +1617,8 @@ class MigrateDataController extends TMigrateDataController
                 continue;
             }
             $profile = Profile::findOne([
-                'id' => $detail['user_id'],
-                'state_id' => Profile::STATE_ACTIVE
+                'id' => $detail['user_id']
+                // 'state_id' => Profile::STATE_ACTIVE
             ]);
             if ($profile == null) {
                 continue;
@@ -1663,10 +1663,9 @@ class MigrateDataController extends TMigrateDataController
         if ($data == null || empty($data['list'])) {
             return;
         }
-       if ( $clean) 
-		{
-			ReleaseSheet::truncate();
-		}
+        if ($clean) {
+            ReleaseSheet::truncate();
+        }
 
         foreach ($data['list'] as $detail) {
 
@@ -1915,12 +1914,35 @@ class MigrateDataController extends TMigrateDataController
         }
         Console::endProgress();
     }
-    
+
+    public function actionUser($id = null)
+    {
+        if ($id == null) {
+            $missingUserIds = [
+                497,
+                254,
+                522,
+                524,
+                452,
+                324,
+                504,
+                330,
+                542,
+                470
+            ];
+            foreach ($missingUserIds as $id) {
+                $this->saveProfileId($id, true);
+            }
+        }else{
+            $this->saveProfileId($id, true);
+        }
+    }
+
     public function actionUpdateExpenses()
     {
         self::log(__FUNCTION__);
         $url = SERVER_URL . "/api/project/expenses";
-        
+
         $data_json = @file_get_contents($url);
         $data = json_decode($data_json, true);
         if ($data == null || empty($data['list'])) {
@@ -1932,11 +1954,11 @@ class MigrateDataController extends TMigrateDataController
             $expense = Expense::findOne([
                 'id' => $detail['id']
             ]);
-            if($expense != null){
-                $expense->check_no = isset($detail['check_no'])?$detail['check_no']:null;
+            if ($expense != null) {
+                $expense->check_no = isset($detail['check_no']) ? $detail['check_no'] : null;
                 $expense->due_date = $detail['due_date'];
-                $expense->company_id = isset($detail['company_id'])?$detail['company_id']:"1";
-                if($expense->due_date == '0000-00-00'){
+                $expense->company_id = isset($detail['company_id']) ? $detail['company_id'] : "1";
+                if ($expense->due_date == '0000-00-00') {
                     $expense->due_date = date('Y-m-d');
                 }
                 $expense->updateAttributes([
