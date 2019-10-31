@@ -86,11 +86,17 @@ echo UserAction::widget([
 ]);
 ?>
 
-		
-		<?php echo $output; ?>
+
 </div>
 
+	<div class=" panel ">
+		<div class=" panel-body ">
 
+			<iframe src="<?php echo $model->getUrl('preview')?>" width="90%"
+				height="500px" ></iframe>
+		</div>
+
+	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">

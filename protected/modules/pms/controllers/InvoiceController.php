@@ -63,6 +63,7 @@ class InvoiceController extends TController
                             'clone',
                             'ajax',
                             'export-pdf',
+                            'preview',
                             'transaction'
                         ],
                         'allow' => true,
@@ -285,17 +286,25 @@ class InvoiceController extends TController
             'model' => $model
         ]);
     }
-
+    public function actionPreview($id)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        $html = $this->renderPartial('template', [
+            'model' => $model
+        ]);
+        echo $html;exit;
+    }
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-
+        $html = $this->renderPartial('template', [
+            'model' => $model
+        ]);
         $mpdf = new TPdfWriter();
 
-        $mpdf->WriteHTML($this->renderPartial('template', [
-            'model' => $model
-        ]));
+        $mpdf->WriteHTML($html);
 
         $mpdf->Output($model . '.pdf', 'D');
     }
