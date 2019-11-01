@@ -16,6 +16,7 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use yii\helpers\Url;
+use app\models\User;
 
 class DashboardController extends TController
 {
@@ -63,41 +64,49 @@ class DashboardController extends TController
 
     public function actionIndex()
     {
+
         if (! \Yii::$app->user->identity->checkPasswordDuration()) {
             \Yii::$app->session->setFlash('error', 'You must change your password');
             return $this->redirect(\Yii::$app->user->identity->getUrl('changepassword'));
         }
         $this->updateMenuItems();
-        $items = [
-            
-            [
-                'label' => 'TODO',
-                'url' => Url::toRoute('/pms/team/my-todo')
-            ],
-        /*     [
-                'label' => 'Todays Release Sheet',
-                'url' => Url::toRoute('/pms/release-sheet/today')
-            ], */
-            [
-                'label' => 'Leave Applications',
-                'url' => Url::toRoute('/attendance/leave-request/pending')
-            ],
-            [
-                'label' => 'Project Status',
-                'url' => Url::toRoute('/pms/project-status/pending')
-            ],
-            [
-                'label' => 'User Status',
-                'url' => Url::toRoute('/user-status/pending')
-            ],
-
-        ];
         
-        $items[] = [
+        $items = [];
+        
+        if ( User::isAdmin())
+        {
+            $items['invoice'] = [
+                'label' => 'TODO',
+                'url' => Url::toRoute('/pms/report/invoice')
+            ];
+            $items['balance-sheet'] = [
+                'label' => 'TODO',
+                'url' => Url::toRoute('//report/summary/balance-sheet')
+            ];
+        }
+        
+        $items['todo'] = [
+            'label' => 'TODO',
+            'url' => Url::toRoute('/pms/team/my-todo')
+        ];
+        $items['leave-request'] = [
+            'label' => 'User Status',
+            'url' => Url::toRoute('/leave-request/pending')
+        ];
+        $items['project-status'] = [
+            'label' => 'User Status',
+            'url' => Url::toRoute('/user-status/pending')
+        ];
+        $items['user-status'] = [
+            'label' => 'User Status',
+            'url' => Url::toRoute('/user-status/pending')
+        ];
+        $items['feed'] = [
             'label' => 'Recent Activities',
             'url' => Url::toRoute('/feed/more',true)
         ];
         
+
         return $this->render('index', [
             'items' => $items
         ]);
