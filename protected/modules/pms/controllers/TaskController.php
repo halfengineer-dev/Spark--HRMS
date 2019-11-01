@@ -188,11 +188,14 @@ class TaskController extends TController
             return TActiveForm::validate($model);
         }
 
-        if ($model->state_id == Task::STATE_NEW) {
-            $model->state_id = Task::STATE_ASSIGNED;
-        }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            if ($model->state_id == Task::STATE_NEW) {
+                $model->state_id = Task::STATE_ASSIGNED;
+            }
+            if ($model->save()) {
+
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('reassign', [

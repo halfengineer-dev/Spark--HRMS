@@ -23,6 +23,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use yii\helpers\ArrayHelper;
 
 /**
  * LeaveRequestController implements the CRUD actions for LeaveRequest model.
@@ -104,7 +105,8 @@ class LeaveRequestController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
             'in',
-            'l.state_id' , [
+            'l.state_id',
+            [
                 LeaveRequest::STATE_PENDING,
                 LeaveRequest::STATE_REJECTED
             ]
@@ -274,29 +276,31 @@ class LeaveRequestController extends TController
         if ($model->load($post)) {
             $new_date = $post['LeaveRequest']['start_date'];
             $is_halfday = $post['LeaveRequest']['is_halfday'];
-            $short_leave = false;
             $dates = explode(",", $new_date);
-            if (! ($is_halfday) && ! ($short_leave)) {
-                foreach ($dates as $key => $value) {
-                    $havetoapplyon = date('Y-m-d', strtotime($value . ' - 3 day'));
-                    $model->start_date = $new_date;
-                    if ($model->save()) {
-                        if ($current_date <= $havetoapplyon)
-                            Yii::$app->session->setFlash('success', 'Your leave request has been applied successfully!');
-                        else
-                            Yii::$app->session->setFlash('success', 'You must apply 3 days before.');
-                        return $this->redirect($model->getUrl());
+            $count = count($dates);
+            $end_date = ArrayHelper::getValue($dates, ($count - 1));
+            if (! ($is_halfday)) {
+                $havetoapplyon = date('Y-m-d', strtotime($dates[0] . ' - 3 day'));
+                $model->start_date = $new_date;
+                $model->end_date = $end_date;
+                if ($model->save()) {
+                    if ($current_date <= $havetoapplyon) {
+                        Yii::$app->session->setFlash('success', 'Your leave request has been applied successfully!');
+                    } else {
+                        Yii::$app->session->setFlash('success', 'You must apply 3 days before.');
                     }
+                    return $this->redirect($model->getUrl());
                 }
             } elseif ($is_halfday) {
                 $havetoapplyon = date('Y-m-d', strtotime($new_date . ' -1 day'));
 
                 $model->start_date = $new_date;
                 if ($model->save()) {
-                    if ($current_date <= $havetoapplyon)
+                    if ($current_date <= $havetoapplyon) {
                         Yii::$app->session->setFlash('success', 'Your leave request has been applied successfully!');
-                    else
+                    } else {
                         Yii::$app->session->setFlash('success', 'You must apply 1 day before.');
+                    }
                     return $this->redirect($model->getUrl());
                 }
             }
