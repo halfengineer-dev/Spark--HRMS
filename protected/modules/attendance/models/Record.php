@@ -452,29 +452,62 @@ class Record extends \app\components\TActiveRecord
 
     public function getInTimeOptions($date = null)
     {
-        if(!empty($this->in_time)){
-            return $this->in_time;
-        }
-        
-        $date = ($date != null) ? $date : $this->day;
-        $event = Event::find()->where([
-            'user_id' => $this->user_id,
+        $start_date = ($date != null) ? $date : $this->day;
+
+        $start_date = date("Y-m-d 08:00:00", strtotime($start_date));
+        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($start_date)));
+
+        $event = Event::find()->active()
+            ->where([
+
             'type_id' => Event::TYPE_IN,
-            'date' => $date
+            'user_id' => $this->user_id,
+            'date' => $start_date
         ])
             ->andWhere([
-            '>=',
-            'time',
-            "08:00:00"
+            'between',
+            'created_on',
+            $start_date,
+            $end_date
         ])
-            ->orderBy('time ASC')
-            ->
-        // echo $event->createCommand()->getRawSql();die();
-        one();
-
+            ->orderBy('created_on ASC')
+            ->one();
         if ($event != null) {
-            return date('h:i a', strtotime($event->time));
+            $this->in_time = strtotime($event->time);
         }
+        return $this->in_time;
+    }
+
+    public function getOutTimeOptions($date = null)
+    {
+        $start_date = ($date != null) ? $date : $this->day;
+
+        $start_date = date("Y-m-d 08:00:00", strtotime($start_date));
+        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($start_date)));
+
+        $event = Event::find()->active()
+            ->where([
+            'type_id' => Event::TYPE_OUT,
+            'user_id' => $this->user_id,
+            'date' => $start_date
+        ])
+            ->andWhere([
+            'between',
+            'created_on',
+            $start_date,
+            $end_date
+        ])
+            ->orderBy('created_on DESC')
+            ->one();
+        if ($event != null) {
+            $this->out_time = strtotime($event->time);
+        }
+        return $this->out_time;
+    }
+
+    public function getTotalWorkHours()
+    {
+        return gmdate("H:i", $this->getTotalTime());
     }
 
     public function getTotalTime()
@@ -482,11 +515,8 @@ class Record extends \app\components\TActiveRecord
         $in_time = $this->getInTimeOptions();
         $out_time = $this->getOutTimeOptions();
 
-        $work_time = strtotime($out_time) - strtotime($in_time);
-        if ($work_time == 0) {
-            return 0;
-        }
-        return date("H:i", $work_time + strtotime('TODAY'));
+        $this->total_working_hours = (integer) $out_time - (integer) $in_time;
+        return $this->total_working_hours ;
     }
 
     public static function getPresentEmployees()
@@ -497,86 +527,6 @@ class Record extends \app\components\TActiveRecord
         ])->all();
 
         return $present;
-    }
-
-    public function getTotalWorkHours()
-    {
-        $in_time = null;
-        $out_time = null;
-        $in_min_start = 0;
-        $in_min_end = 0;
-        $in_min_total = 0;
-
-        $events = Event::find()->where([
-            'date' => $this->day,
-            'user_id' => $this->user_id
-        ])->orderBy('time ASC');
-
-        foreach ($events->each() as $event) {
-
-            if ($event->type_id == Event::TYPE_IN) {
-                if ($in_time == null)
-                    $in_time = $event->time;
-
-                if ($in_min_end != 0) {
-                    $in_min_total += $in_min_end - strtotime($event->time);
-                } else {
-                    $in_min_start = strtotime($event->time);
-                }
-            }
-            if ($event->type_id == Event::TYPE_OUT) {
-                $out_time = $event->time;
-
-                if ($in_min_start != 0) {
-                    $in_min_total += strtotime($event->time) - $in_min_start;
-                } else {
-                    $in_min_end = strtotime($event->time);
-                }
-            }
-        }
-        return gmdate("H:i", $in_min_total);
-    }
-
-    public function getOutTimeOptions($date = null)
-    {      
-        if(!empty($this->out_time)){
-            return $this->out_time;
-        }
-        
-        $start_date = ($date != null) ? $date : $this->day;
-
-        $event = Event::find()->where([
-            'type_id' => Event::TYPE_OUT,
-            'user_id' => $this->user_id,
-            'date' => $start_date
-        ])
-            ->andWhere([
-            'and',
-            [
-                'date' => $start_date
-            ],
-            [
-                '>=',
-                'time',
-                "08:00:00"
-            ]
-        ])
-            ->orWhere([
-            'and',
-            [
-                'date' => date("Y-m-d", strtotime($start_date . ' +1 day'))
-            ],
-            [
-                '<=',
-                'time',
-                "08:00:00"
-            ]
-        ])
-            ->orderBy('date DESC,time DESC')
-            ->one();
-        if ($event != null) {
-            return date('h:i a', strtotime($event->time));
-        }
     }
 
     public static function mark($date, $user = null)
@@ -661,128 +611,6 @@ class Record extends \app\components\TActiveRecord
                 ]
             ]);
             return $dataProvider;
-        }
-    }
-
-    public static function syncAttendence($date = null)
-    {
-        $data = [];
-        $presentUser = [];
-        $activeUsers = [];
-        $date = $date != null ? date('Y-m-d', strtotime($date)) : date('Y-m-d');
-
-        // update previoud day attendance
-        $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
-        if (date('l', strtotime($previousDate)) != "Sunday") {
-            $active_users = User::findActive();
-
-            if (! empty($active_users)) {
-                foreach ($active_users->each() as $active_user) {
-                    $attendance = $active_user->getPrevAttendance($previousDate);
-                    if ($attendance != null) {
-                        if (($attendance->state_id == Record::STATE_PRESENT) || $attendance->state_id == Record::STATE_EXTRA_PAYABLE) {
-                            $attendance->in_time = $attendance->getInTimeOptions($previousDate);
-                            $attendance->out_time = $attendance->getOutTimeOptions($previousDate);
-                            $attendance->total_working_hours = $attendance->getTotalWorkHours();
-                            $attendance->save();
-                        }
-                    }
-                }
-            }
-        }
-        $attendance_events = Event::find()->where([
-            'date' => $date
-        ])->all();
-
-        if ($attendance_events != null) {
-
-            foreach ($attendance_events as $attendance_event) {
-                $user = AccessCard::find()->where([
-                    'user_id' => $attendance_event->user_id,
-                    'state_id' => AccessCard::STATE_ACTIVE
-                ])->one();
-
-                if ($user) {
-
-                    $model = Event::find()->andWhere([
-                        'date' => $attendance_event->date,
-                        'user_id' => $user->user_id
-                    ])->one();
-
-                    if ($model != null) {
-                        $attend = Record::find()->where([
-                            'user_id' => $model->user_id,
-                            'day' => $model->date
-                        ])->one();
-                    }
-
-                    if ($attend == null) {
-                        $attendence = new Record();
-                        $attendence->user_id = $model->user_id;
-                        $attendence->type_id = Record::TYPE_AUTO;
-                        $dayname = date('l', strtotime($date));
-                        $attendence->state_id = ($dayname != "Saturday") ? Record::STATE_PRESENT : Record::STATE_EXTRA_PAYABLE;
-
-                        $attendence->day = $date;
-                        $attendence->in_time = $model->time;
-                        $attendence->out_time = "0";
-                        $attendence->total_working_hours = "0";
-                        $attendence->created_by_id = $model->user_id;
-                        if ($attendence->save()) {
-                            $data[] = $attendence;
-                        }
-                    }
-
-                    $presentUser[] = $model->user_id;
-                }
-            }
-        }
-
-        $dayname = date('l', strtotime($date));
-        if ($dayname != "Saturday" && $dayname != "Sunday") {
-            $active_users = User::findActive();
-
-            if (! empty($active_users)) {
-                foreach ($active_users->each() as $active_user) {
-
-                    $result = LeaveRequest::find()->andWhere([
-                        'created_by_id' => $active_user->id,
-                        'start_date' => $date
-                    ])->one();
-
-                    if ($result == null) {
-                        $activeUsers[] = $active_user->id;
-                    }
-                }
-            }
-
-            $leftUsers = array_diff($activeUsers, $presentUser);
-
-            foreach ($leftUsers as $leftUser) {
-
-                $is_absent = Record::find()->where([
-                    'user_id' => $model->user_id,
-                    'day' => $model->date
-                ])->one();
-                if ($is_absent == null) {
-                    $attendence = new Record();
-                    $attendence->user_id = $leftUser;
-                    $attendence->type_id = Record::TYPE_AUTO;
-                    $dayname = date('l', strtotime($date));
-                    $attendence->state_id = Record::STATE_ABSENT;
-                    $attendence->created_by_id = $leftUser;
-                    $attendence->day = $date;
-                    $attendence->total_working_hours = "0";
-                    $attendence->save();
-                }
-            }
-        }
-        if (! empty($data)) {
-            foreach ($data as $attend_model) {
-                $total_time = $attend_model->getTotalWorkHours();
-                $attend_model->total_working_hours = $total_time;
-                $attend_model->save();
-            }
         }
     }
 
@@ -906,5 +734,82 @@ class Record extends \app\components\TActiveRecord
             return true;
         }
         return parent::isAllowed();
+    }
+
+    public static function sync($date)
+    {
+        $active_users = User::findActive()->andWhere([
+            '!=',
+            'role_id',
+            User::ROLE_ADMIN
+        ]);
+        {
+            // update previous day attendance
+            $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
+
+            if (date('l', strtotime($previousDate)) != "Sunday") {
+
+                foreach ($active_users->each() as $active_user) {
+
+                    self::log("Updating user :$active_user  Attandance date: " . $date);
+
+                    $attendence = Record::findOne([
+                        'day' => $previousDate,
+                        'user_id' => $active_user->id
+                    ]);
+
+                    if ($attendence != null) {
+                        if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
+                            $attendence->getInTimeOptions();
+                            $attendence->getOutTimeOptions();
+                            $attendence->getTotalTime();
+                            $attendence->save();
+                        }
+                    }
+                }
+            }
+        }
+
+        $dayname = date('l', strtotime($date));
+        foreach ($active_users->each() as $active_user) {
+            self::log("Creating user :$active_user  Attandance date: " . $date);
+            $attendence = Record::findOne([
+                'day' => $date,
+                'user_id' => $active_user->id
+            ]);
+
+            if ($attendence == null) {
+                $attendence = new Record();
+                $attendence->loadDefaultValues();
+                $attendence->user_id = $active_user->id;
+                $attendence->type_id = Record::TYPE_AUTO;
+
+                $attendence->day = $date;
+                $in = $attendence->getInTimeOptions();
+                $attendence->getOutTimeOptions();
+                $attendence->getTotalTime();
+
+                $attendence->state_id = Record::STATE_ABSENT;
+
+                if ($in) {
+                    $attendence->state_id = ($dayname != "Saturday") ? Record::STATE_PRESENT : Record::STATE_EXTRA_PAYABLE;
+                } else {
+                    $onLeave = LeaveRequest::find()->where([
+                        'created_by_id' => $active_user->id,
+                        'state_id' => LeaveRequest::STATE_APPROVED
+                    ])
+                        ->andWhere([
+                        'like',
+                        'start_date',
+                        $date
+                    ])
+                        ->one();
+                    if ($onLeave) {
+                        $attendence->state_id = ($onLeave->is_halfday) ? Record::STATE_HALFDAY : Record::STATE_LEAVE;
+                    }
+                }
+                $attendence->save();
+            }
+        }
     }
 }

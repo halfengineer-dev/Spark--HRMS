@@ -855,7 +855,7 @@ class RecordController extends TController
 
     public function actionSyncAttendence($date = null)
     {
-        Record::syncAttendence($date);
+        Record::sync($date);
         return $this->redirect([
             'index'
         ]);
