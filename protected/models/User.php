@@ -1686,54 +1686,28 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
     }
 
-    public function getPrevAttendance($date)
-    {
-        $attenance = Record::findOne([
-            'day' => $date,
-            'user_id' => $this->id
-        ]);
-
-        return $attenance;
-    }
-
     public function getPrevEvents($date)
     {
-        $start_date = $date;
-        $end_date = date("Y-m-d", strtotime($date . ' +1 day'));
+        $start_date = date("Y-m-d 08:00:00", strtotime($date));
+        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($start_date)));
 
         $query = Event::find()->where([
+            // 'type_id' => Event::TYPE_IN,
             'user_id' => $this->id
-        ])
-            ->andWhere([
-            'and',
-            [
-                'date' => $start_date
-            ],
-            [
-                '>=',
-                'time',
-                "08:00:00"
-            ]
-        ])
-            ->orWhere([
-            'and',
-            [
-                'date' => $end_date
-            ],
-            [
-                '<=',
-                'time',
-                "08:00:00"
-            ]
-        ])
-            ->orderBy('date ASC,time ASC');
+            // 'date' => $start_date
+        ])->andWhere([
+            'between',
+            'created_on',
+            $start_date,
+            $end_date
+        ]);
+        // / orderBy('created_on ASC');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
-                    'date' => SORT_ASC,
-                    'time' => SORT_ASC
+                    'created_on' => SORT_ASC
                 ]
             ]
         ]);
