@@ -31,7 +31,7 @@ class TAjaxDashBox extends TBaseWidget
 <div class="panel">
 	
 
-	<div class="task-index panel-body">
+	<div class="panel-body">
             	
       <?php echo Html::tag('div', 'Loading', $this->options);?>
             	

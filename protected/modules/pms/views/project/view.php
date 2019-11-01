@@ -73,40 +73,37 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/file/index',
                             'id' => $model->id
                         ]));
-                        if (User::hasDepartment('PC')) {
-                            $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
-                                ->count() . ']', Url::toRoute([
-                                'agreement/index',
+                        $this->context->addPanelUrl('Milestone [' . $model->getMilestones()
+                            ->count() . ']', Url::toRoute([
+                                'milestone/index',
                                 'id' => $model->id
                             ]));
-                        }
                         if (User::hasDepartment('PC')) {
-                            $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
-                                ->count() . ']', Url::toRoute([
-                                'client-feedback/index',
-                                'id' => $model->id
-                            ]));
-                        }
-                        if (User::hasDepartment('PC')) {
-                            $this->context->addPanelUrl('Client Status [' . $model->getClientStatuses()
-                                ->count() . ']', Url::toRoute([
-                                'client-status/index',
-                                'id' => $model->id
-                            ]));
-                        }
-                        if (User::hasDepartment('PC')) {
+
+
                             $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
                                 ->count() . ']', Url::toRoute([
                                 'invoice/index',
                                 'id' => $model->id
                             ]));
-                        }
-                        if (User::hasDepartment('PC')) {
-                            $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+
+                            $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
                                 ->count() . ']', Url::toRoute([
-                                'milestone/index',
-                                'id' => $model->id
-                            ]));
+                                    'agreement/index',
+                                    'id' => $model->id
+                                ]));
+                            
+                            $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
+                                ->count() . ']', Url::toRoute([
+                                    'client-feedback/index',
+                                    'id' => $model->id
+                                ]));
+                            
+                            $this->context->addPanelUrl('Client Status [' . $model->getClientStatuses()
+                                ->count() . ']', Url::toRoute([
+                                    'client-status/index',
+                                    'id' => $model->id
+                                ]));
                         }
                         $this->context->addPanelUrl('Platforms [' . $model->getProjectPlatforms()
                             ->count() . ']', Url::toRoute([
@@ -140,11 +137,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-                            $this->context->addPanelUrl('Milestone [' . $model->getMilestones()
-                                ->count() . ']', Url::toRoute([
-                                    'milestone/index',
-                                    'id' => $model->id
-                                ]));
+
                         $this->context->endPanel();
                         ?>
 			</div>

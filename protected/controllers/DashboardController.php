@@ -76,12 +76,12 @@ class DashboardController extends TController
         if ( User::isAdmin())
         {
             $items['invoice'] = [
-                'label' => 'TODO',
+                'label' => 'invoice',
                 'url' => Url::toRoute('/pms/report/invoice')
             ];
             $items['balance-sheet'] = [
-                'label' => 'TODO',
-                'url' => Url::toRoute('//report/summary/balance-sheet')
+                'label' => 'balance-sheet',
+                'url' => Url::toRoute('/report/summary/balance-sheet')
             ];
         }
         
@@ -106,7 +106,6 @@ class DashboardController extends TController
             'url' => Url::toRoute('/feed/more',true)
         ];
         
-
         return $this->render('index', [
             'items' => $items
         ]);
