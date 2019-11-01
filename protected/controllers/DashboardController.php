@@ -90,12 +90,12 @@ class DashboardController extends TController
             'url' => Url::toRoute('/pms/team/my-todo')
         ];
         $items['leave-request'] = [
-            'label' => 'User Status',
-            'url' => Url::toRoute('/leave-request/pending')
+            'label' => 'Leave Request',
+            'url' => Url::toRoute('attendance/leave-request/pending')
         ];
         $items['project-status'] = [
             'label' => 'User Status',
-            'url' => Url::toRoute('/user-status/pending')
+            'url' => Url::toRoute('pms/project-status/pending')
         ];
         $items['user-status'] = [
             'label' => 'User Status',

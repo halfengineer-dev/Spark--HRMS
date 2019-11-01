@@ -137,12 +137,6 @@ class LeaveRequest extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->start_date)) {
-                $this->start_date = date('Y-m-d');
-            }
-            if (empty($this->end_date)) {
-                $this->end_date = date('Y-m-d');
-            }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
