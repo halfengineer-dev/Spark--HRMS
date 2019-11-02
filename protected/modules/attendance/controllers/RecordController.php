@@ -16,6 +16,7 @@ use app\components\TController;
 use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\attendance\models\Holiday;
@@ -27,7 +28,6 @@ use app\modules\employee\models\Profile;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -72,7 +72,8 @@ class RecordController extends TController
                             'report',
                             'monthly-report',
                             'calendar-events',
-                            'preview-report'
+                            'preview-report',
+                            'verify'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -157,6 +158,15 @@ class RecordController extends TController
         return $this->render('add', [
             'model' => $model
         ]);
+    }
+
+    public function actionVerify($id)
+    {
+        $model = $this->findModel($id);
+        $model->is_verified = 1;
+        if ($model->save()) {
+            return $this->redirect($model->getUrl());
+        }
     }
 
     public function actionCalendar()
@@ -305,12 +315,18 @@ class RecordController extends TController
             return TActiveForm::validate($model);
         }
 
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+
+            $model->in_time = strtotime($post['Record']['in_time']);
+            $model->out_time = strtotime($post['Record']['out_time']);
+            if ($model->save()) {
+
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
-        $model->in_time = ($model->getInTimeOptions() != null) ? $model->getInTimeOptions() : '00:00';
-        $model->out_time = ($model->getOutTimeOptions() != null) ? $model->getOutTimeOptions() : '00:00';
+        $model->in_time = ! empty($model->in_time) ? Yii::$app->formatter->asTime($model->in_time) : '00:00';
+        $model->out_time = ! empty($model->out_time) ? Yii::$app->formatter->asTime($model->out_time) : '00:00';
         return $this->renderAjax('update', [
             'model' => $model
         ]);
@@ -536,6 +552,24 @@ class RecordController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['verify'] = [
+                        'label' => '<span class="glyphicon glyphicon-ok">Verify</span>',
+                        'title' => Yii::t('app', 'Verify'),
+                        'url' => [
+                            'verify',
+                            'id' => $model->id
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['update'] = [
+                        'label' => '<span class="glyphicon glyphicon-pencil"></span>',
+                        'title' => Yii::t('app', 'update'),
+                        'url' => [
+                            'update',
+                            'id' => $model->id
                         ]
                         // 'visible' => User::isAdmin ()
                     ];

@@ -114,3 +114,18 @@ $this->context->endPanel();
 
 	</div>
 </div>
+   <?php
+yii\bootstrap\Modal::begin([
+    'id' => 'modal',
+    'size' => 'modal-lg',
+    'header' => '<strong>Update  Attendence</strong>'
+]);
+yii\bootstrap\Modal::end();
+
+$this->registerJs("$(function() {
+   $('#tool-btn-update').click(function(e) {
+     e.preventDefault();
+     $('#modal').modal('show').find('.modal-body').load($(this).attr('href'));
+   });
+});");
+?>
