@@ -9,7 +9,7 @@ use yii\helpers\Html;
 		<div class="row">
 			<div class="col-md-12">
 				<div class="panel">
-					<div class="panel-heading bg-warning">
+					<div class="panel-heading">
 						<h3 class="panel-title">
 							<span class="menu-icon"> <i class="fa fa-th-large"></i>
 							</span><?php echo "Mark attendance : ".$date; ?>
@@ -76,7 +76,7 @@ $form = TActiveForm::begin([
 
 echo TGridView::widget([
     'id' => 'mark-grid-view',
-    'dataProvider' => $model->searchAttendance($model->company_id, Yii::$app->request->queryParams),
+    'dataProvider' => $searchModel->searchAttendance(Yii::$app->request->queryParams),
     'filterModel' => $searchModel,
     'layout' => '{summary}{items}{pager}',
     'tableOptions' => [
@@ -106,20 +106,8 @@ echo TGridView::widget([
                 return $data->getStateBadge();
             }
         ],
-        [
-            'attribute' => 'in_time',
-            // 'format' => 'time',
-            'value' => function ($data) {
-                return ($data->in_time != null) ? $data->in_time : "";
-            }
-        ],
-        [
-            'attribute' => 'out_time',
-            // 'format' => 'time',
-            'value' => function ($data) {
-                return ($data->out_time != null) ? $data->out_time : "";
-            }
-        ],
+        'in_time:time',
+        'out_time:time',
         'is_verified:boolean',
         [
             'class' => 'app\components\TActionColumn',

@@ -5,7 +5,9 @@
  */
 namespace app\modules\attendance\models\search;
 
+use app\models\User;
 use app\modules\attendance\models\Record as RecordModel;
+use app\modules\company\models\Company;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 
@@ -14,6 +16,8 @@ use yii\data\ActiveDataProvider;
  */
 class Record extends RecordModel
 {
+
+    public $company_id;
 
     /**
      *
@@ -38,7 +42,6 @@ class Record extends RecordModel
                     'day',
                     'in_time',
                     'out_time',
-                    'total_working_hours',
                     'created_on'
                 ],
                 'safe'
@@ -101,7 +104,89 @@ class Record extends RecordModel
         $query->andFilterWhere([
             'a.type_id' => $this->type_id,
             'a.state_id' => $this->state_id,
-            'a.total_working_hours' => $this->total_working_hours,
+            'a.is_verified' => $this->is_verified
+        ]);
+
+        $query->andFilterWhere([
+            'like',
+            'a.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'a.day',
+            $this->day
+        ])
+            ->andFilterWhere([
+            'like',
+            'a.in_time',
+            $this->in_time
+        ])
+            ->andFilterWhere([
+            'like',
+            'a.out_time',
+            $this->out_time
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ]);
+        if (is_numeric($this->user_id)) {
+            $query->andFilterWhere([
+                'u.id' => $this->user_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'u.full_name',
+                $this->user_id
+            ]);
+        }
+
+        return $dataProvider;
+    }
+
+    public function searchAttendance($params)
+    {
+        $query = Record::find()->alias('a')
+            ->joinWith('user as u')
+            ->joinWith('createdBy as cb');
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'day' => SORT_DESC
+                ]
+            ]
+        ]);
+
+        $users = User::find()->alias('u')
+            ->joinWith('profile as p')
+            ->andWhere([
+            'p.company_id' => $this->company_id
+        ])
+            ->andWhere([
+            'not in',
+            'u.role_id',
+            [
+                '1'
+            ]
+        ]);
+        $users->select('u.id');
+
+        $query->andWhere([
+            'in',
+            'a.user_id',
+            $users
+        ]);
+        if (! ($this->load($params) && $params != null)) {
+            return $dataProvider;
+        }
+        $query->andFilterWhere([
+            'a.type_id' => $this->type_id,
+            'a.state_id' => $this->state_id,
             'a.is_verified' => $this->is_verified
         ]);
 

@@ -45,11 +45,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
- */            'create_time:datetime',
+ */            'created_on:datetime',
             [
-                'attribute' => 'create_user_id',
+                'attribute' => 'created_by_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('create_user_id')
+                'value' => $model->getRelatedDataLink('created_by_id')
             ]
         ]
     ]) ?>

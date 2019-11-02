@@ -14,6 +14,7 @@ namespace app\modules\review\models;
 use app\models\Department;
 use app\models\User;
 use Yii;
+
 /**
  * This is the model class for table "tbl_review_feedback".
  *
@@ -73,11 +74,12 @@ class Feedback extends \app\components\TActiveRecord
      */
     public function isAllowed()
     {
-        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(1000)) {
             return true;
         }
-        if ($this->hasAttribute('manager_id')) {
-            return ($this->manager_id == Yii::$app->user->id);
+
+        if (User::hasRankGreaterThan(1000)) {
+            return ($this->goal->user->type_id == Yii::$app->user->identity->type_id);
         }
 
         return parent::isAllowed();
@@ -150,7 +152,6 @@ class Feedback extends \app\components\TActiveRecord
     {
         return self::listData(User::hasRankGreaterThan(1000))->cache()->all();
     }
-
 
     public static function getDepartmentOptions()
     {

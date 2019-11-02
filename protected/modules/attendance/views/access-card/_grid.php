@@ -57,12 +57,12 @@ echo TGridView::widget([
                     return $data->getType();
                 }
             ], */
-            /* 'create_time:datetime',*/
+            /* 'created_on:datetime',*/
             [
-                'attribute' => 'create_user_id',
+                'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('create_user_id');
+                    return $data->getRelatedDataLink('created_by_id');
                 }
             ],
 

@@ -27,9 +27,9 @@
 			<tr>
      			
      			<td><?php echo $attendance->user->full_name; ?></td>
-     			<td><?php echo $attendance->getInTimeOptions(); ?></td>
-     			<td><?php echo $attendance->getOutTimeOptions(); ?></td>
-     			<td><?php echo $attendance->getTotalTime(); ?></td>
+     			<td><?php echo Yii::$app->formatter->asTime($attendance->in_time) ;?></td>
+     			<td><?php echo Yii::$app->formatter->asTime($attendance->out_time) ;?></td>
+     			<td><?php echo $attendance->getTotalWorkHours(); ?></td>
      		
   			</tr>
   			<?php } ?>

@@ -129,6 +129,11 @@ class FeedbackController extends TController
     {
         $searchModel = new FeedbackSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $dataProvider->query->andFilterWhere([
+           'f.department_id' => \Yii::$app->user->identity->type_id 
+        ]);
+        
         $this->updateMenuItems();
         return $this->render('team-monthly-review', [
             'searchModel' => $searchModel,
@@ -269,6 +274,9 @@ class FeedbackController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        $model->manager_id = $this->goal->manager_id;
+        $model->department_id = $this->goal->user->type_id;
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

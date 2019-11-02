@@ -13,7 +13,6 @@ namespace app\modules\attendance\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_attendance_access_card".
@@ -25,8 +24,8 @@ use yii\helpers\ArrayHelper;
  * @property string $valid_till
  * @property integer $state_id
  * @property integer $type_id
- * @property string $create_time
- * @property integer $create_user_id === Related data ===
+ * @property string $created_on
+ * @property integer $created_by_id === Related data ===
  * @property User $user
  */
 class AccessCard extends \app\components\TActiveRecord
@@ -39,10 +38,8 @@ class AccessCard extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-       return User::getActiveUsers();
+        return User::getActiveUsers();
     }
-
-
 
     const STATE_INACTIVE = 0;
 
@@ -113,7 +110,7 @@ class AccessCard extends \app\components\TActiveRecord
     public function getCreateUser()
     {
         return $this->hasOne(User::className(), [
-            'id' => 'create_user_id'
+            'id' => 'created_by_id'
         ]);
     }
 
@@ -126,11 +123,11 @@ class AccessCard extends \app\components\TActiveRecord
             if (empty($this->issue_date)) {
                 $this->issue_date = date('Y-m-d');
             }
-            if (empty($this->create_time)) {
-                $this->create_time = date('Y-m-d H:i:s');
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
             }
-            if (empty($this->create_user_id)) {
-                $this->create_user_id = self::getCurrentUser();
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = self::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -157,7 +154,7 @@ class AccessCard extends \app\components\TActiveRecord
                     'user_id',
                     'state_id',
                     'type_id',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'integer'
             ],
@@ -166,7 +163,7 @@ class AccessCard extends \app\components\TActiveRecord
                     'card_id',
                     'issue_date',
                     'valid_till',
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'required'
             ],
@@ -174,7 +171,7 @@ class AccessCard extends \app\components\TActiveRecord
                 [
                     'issue_date',
                     'valid_till',
-                    'create_time'
+                    'created_on'
                 ],
                 'safe'
             ],
@@ -233,8 +230,8 @@ class AccessCard extends \app\components\TActiveRecord
             'valid_till' => Yii::t('app', 'Valid Till'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
-            'create_time' => Yii::t('app', 'Create Time'),
-            'create_user_id' => Yii::t('app', 'Create User')
+            'created_on' => Yii::t('app', 'Create Time'),
+            'created_by_id' => Yii::t('app', 'Create User')
         ];
     }
 
@@ -269,7 +266,7 @@ class AccessCard extends \app\components\TActiveRecord
             'User',
             'id'
         ];
-        $relations['create_user_id'] = [
+        $relations['created_by_id'] = [
             'createUser',
             'User',
             'id'
@@ -306,8 +303,8 @@ class AccessCard extends \app\components\TActiveRecord
         $json['valid_till'] = $this->valid_till;
         $json['state_id'] = $this->state_id;
         $json['type_id'] = $this->type_id;
-        $json['create_time'] = $this->create_time;
-        $json['create_user_id'] = $this->create_user_id;
+        $json['created_on'] = $this->created_on;
+        $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // user
             $list = $this->user;
@@ -343,7 +340,7 @@ class AccessCard extends \app\components\TActiveRecord
             $model->valid_till = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->state_id = $states[rand(0, count($states))];
             $model->type_id = 0;
-            $model->create_user_id = 1;
+            $model->created_by_id = 1;
             $model->save();
         }
     }
@@ -367,11 +364,11 @@ class AccessCard extends \app\components\TActiveRecord
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
 
-            $model->create_user_id = isset($item['create_user_id']) ? $item['create_user_id'] : 1;
+            $model->created_by_id = isset($item['created_by_id']) ? $item['created_by_id'] : 1;
             $model->save();
         }
     }
-   
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRole('Manager')) {

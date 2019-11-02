@@ -48,7 +48,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'value' => $model->getStateBadge(),],
             'in_time:datetime',
             'out_time:datetime',
-            'total_working_hours:time',
+            'total_time:time',
             'is_verified',
             'created_on:datetime',
             [

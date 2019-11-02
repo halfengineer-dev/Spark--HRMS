@@ -1,6 +1,4 @@
 <?php
-use app\components\useraction\UserAction;
-use app\models\Feed;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
@@ -30,7 +28,5 @@ use yii\widgets\Pjax;
 		</div>
 	</div>
 
-
-</div>
 
 </div>

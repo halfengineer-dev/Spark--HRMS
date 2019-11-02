@@ -134,7 +134,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Team Goal'), '//review/goal/team-review', 'flag', User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Team Montly Feedback'), '///review/feedback/team-monthly-review', 'flag', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', (! User::isGuest()))
             ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasDepartment("HR") && User::hasRole('Manager'), [
@@ -259,6 +259,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Events'), '//attendance/event', 'lock', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'lock',  User::hasDepartment("HR")),
+                self::addMenu(\Yii::t('app', 'Machines'), '//attendance/machine', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::hasDepartment("HR"))
             ]);
         }

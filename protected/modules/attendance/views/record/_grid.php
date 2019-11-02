@@ -1,14 +1,15 @@
 <?php
+use app\components\MassAction;
 use app\components\TActiveForm;
 use app\components\TGridView;
 use app\models\User;
+use app\modules\attendance\models\Record;
+use app\modules\company\models\Company;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
-use app\components\MassAction;
-use yii\helpers\ArrayHelper;
-use app\modules\company\models\Company;
 /**
  *
  * @var yii\web\View $this
@@ -127,27 +128,8 @@ if (User::isAdmin()) {
                     return $data->getType();
                 }
             ],
-            [
-                'attribute' => 'in_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->getInTimeOptions();
-                }
-            ],
-            [
-                'attribute' => 'out_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->getOutTimeOptions();
-                }
-            ],
-            [
-                'attribute' => 'total_working_hours',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getTotalTime();
-                }
-            ],
+            'in_time:time',
+            'out_time:time',
             'is_verified:boolean',
            [
                 'header' => '<a>User Status</a>',

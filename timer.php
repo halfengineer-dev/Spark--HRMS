@@ -1,5 +1,5 @@
 <?php
-$fp = fopen(__DIR__.'/timer.lock', 'w+');
+$fp = fopen(__DIR__ . '/timer.lock', 'w+');
 if (! flock($fp, LOCK_EX | LOCK_NB)) {
     die("Timer lock pending");
 }
@@ -27,7 +27,12 @@ function cmd($application, $cmd)
         dlog($ex->getTraceAsString());
     }
 }
-cmd($application, 'attendance/record/sync-attendence');
+$hr = date('H');
+$min = date('i');
+if ( $hr == '09' && $min == '30') {
+    cmd($application, 'attendance/record/sync');
+    cmd($application, 'attendance/record/time-report');
+}
 cmd($application, '/emailreader/email/read');
 cmd($application, '/emailreader/email/sync');
 cmd($application, '/emailreader/email/clean');

@@ -14,7 +14,7 @@ namespace app\modules\attendance\models;
 use app\models\Feed;
 use app\models\User;
 use app\models\UserStatus;
-use app\modules\company\models\Company;
+use Exception;
 use Yii;
 use yii\data\ActiveDataProvider;
 
@@ -28,7 +28,7 @@ use yii\data\ActiveDataProvider;
  * @property integer $state_id
  * @property string $in_time
  * @property string $out_time
- * @property string $total_working_hours
+ * @property integer $total_time
  * @property integer $is_verified
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
@@ -37,8 +37,6 @@ use yii\data\ActiveDataProvider;
  */
 class Record extends \app\components\TActiveRecord
 {
-
-    public $company_id;
 
     const TYPE_AUTO = 0;
 
@@ -168,7 +166,6 @@ class Record extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-
             if (empty($this->user_id)) {
                 $this->user_id = self::getCurrentUser();
             }
@@ -178,8 +175,8 @@ class Record extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-            if (empty($this->total_working_hours)) {
-                $this->total_working_hours = 0;
+            if (empty($this->total_time)) {
+                $this->total_time = 0;
             }
         } else {}
         return parent::beforeValidate();
@@ -204,7 +201,6 @@ class Record extends \app\components\TActiveRecord
             [
                 [
 
-                    'total_working_hours',
                     'in_time',
                     'out_time',
                     'created_on',
@@ -218,6 +214,7 @@ class Record extends \app\components\TActiveRecord
                     'id',
                     'type_id',
                     'state_id',
+                    'total_time',
                     'is_verified',
                     'created_by_id'
                 ],
@@ -230,14 +227,14 @@ class Record extends \app\components\TActiveRecord
                 ],
                 'required'
             ],
-            [
-                [
-                    'in_time',
-                    'out_time'
-                ],
-                'string',
-                'max' => 255
-            ],
+            // [
+            // [
+            // 'in_time',
+            // 'out_time'
+            // ],
+            // 'string',
+            // 'max' => 255
+            // ],
             [
                 [
                     'created_by_id'
@@ -298,7 +295,7 @@ class Record extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'in_time' => Yii::t('app', 'In Time'),
             'out_time' => Yii::t('app', 'Out Time'),
-            'total_working_hours' => Yii::t('app', 'Total Working Hours'),
+            'total_time' => Yii::t('app', 'Total Time'),
             'is_verified' => Yii::t('app', 'Is Verified'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
@@ -331,7 +328,7 @@ class Record extends \app\components\TActiveRecord
     {
         $relations = [];
 
-        $relations['id'] = [
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -393,7 +390,7 @@ class Record extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['in_time'] = $this->in_time;
         $json['out_time'] = $this->out_time;
-        $json['total_working_hours'] = $this->total_working_hours;
+        $json['total_time'] = $this->total_time;
         $json['is_verified'] = $this->is_verified;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
@@ -444,32 +441,40 @@ class Record extends \app\components\TActiveRecord
             $model->state_id = 0;
             $model->in_time = $faker->text(10);
             $model->out_time = $faker->text(10);
-            $model->total_working_hours = $faker->time($format = 'H:i:s', $max = 'now');
             $model->is_verified = $faker->text(10);
             $model->save();
         }
     }
 
-    public function getInTimeOptions($date = null)
+    public function getEvents($type_id = null)
     {
-        $start_date = ($date != null) ? $date : $this->day;
+        $start_date = date("Y-m-d 08:00:00", strtotime($this->day));
+        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($this->day)));
 
-        $start_date = date("Y-m-d 08:00:00", strtotime($start_date));
-        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($start_date)));
-
-        $event = Event::find()->active()
+        $query = Event::find()->active()
             ->where([
 
-            'type_id' => Event::TYPE_IN,
-            'user_id' => $this->user_id,
-            'date' => $start_date
+            'user_id' => $this->user_id
         ])
             ->andWhere([
             'between',
             'created_on',
             $start_date,
             $end_date
-        ])
+        ]);
+
+        if ($type_id != null) {
+            $query->andWhere([
+
+                'type_id' => $type_id
+            ]);
+        }
+        return $query;
+    }
+
+    public function getInTimeOptions()
+    {
+        $event = $this->getEvents(Event::TYPE_IN)
             ->orderBy('created_on ASC')
             ->one();
         if ($event != null) {
@@ -480,23 +485,7 @@ class Record extends \app\components\TActiveRecord
 
     public function getOutTimeOptions($date = null)
     {
-        $start_date = ($date != null) ? $date : $this->day;
-
-        $start_date = date("Y-m-d 08:00:00", strtotime($start_date));
-        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($start_date)));
-
-        $event = Event::find()->active()
-            ->where([
-            'type_id' => Event::TYPE_OUT,
-            'user_id' => $this->user_id,
-            'date' => $start_date
-        ])
-            ->andWhere([
-            'between',
-            'created_on',
-            $start_date,
-            $end_date
-        ])
+        $event = $this->getEvents(Event::TYPE_OUT)
             ->orderBy('created_on DESC')
             ->one();
         if ($event != null) {
@@ -507,7 +496,9 @@ class Record extends \app\components\TActiveRecord
 
     public function getTotalWorkHours()
     {
-        return gmdate("H:i", $this->getTotalTime());
+        if ($this->total_time) {
+            return gmdate('H:i', $this->total_time);
+        }
     }
 
     public function getTotalTime()
@@ -515,8 +506,11 @@ class Record extends \app\components\TActiveRecord
         $in_time = $this->getInTimeOptions();
         $out_time = $this->getOutTimeOptions();
 
-        $this->total_working_hours = (integer) $out_time - (integer) $in_time;
-        return $this->total_working_hours ;
+        if ($out_time) {
+            $this->total_time = (integer) $out_time - (integer) $in_time;
+            return $this->total_time;
+        }
+        return 0;
     }
 
     public static function getPresentEmployees()
@@ -554,7 +548,7 @@ class Record extends \app\components\TActiveRecord
                 }
                 $user_model->is_verified = 0;
                 $user_model->day = $date;
-                $user_model->total_working_hours = 0;
+                $user_model->total_time = 0;
 
                 $dates = Holiday::find()->all();
 
@@ -566,17 +560,20 @@ class Record extends \app\components\TActiveRecord
                 }
 
                 $result = LeaveRequest::find()->andWhere([
-                    'created_by_id' => $user->id,
-                    'start_date' => $date
-                ])->one();
+                    'created_by_id' => $user->id
+                ])
+                    ->andWhere([
+                    'like',
+                    'start_date',
+                    $date
+                ])
+                    ->one();
 
                 if ($result) {
 
                     if ($result->state_id == LeaveRequest::STATE_APPROVED) {
                         if ($result->is_halfday == 1) {
                             $user_model->state_id = Record::STATE_HALFDAY;
-                        } elseif ($result->is_shortleave == 1) {
-                            $user_model->state_id = Record::STATE_SHORTLEAVE;
                         } else {
                             $user_model->state_id = Record::STATE_LEAVE;
                         }
@@ -624,6 +621,10 @@ class Record extends \app\components\TActiveRecord
         }
     }
 
+    /**
+     *
+     * @return string
+     */
     public function getStatus()
     {
         $status = UserStatus::find()->where([
@@ -636,96 +637,6 @@ class Record extends \app\components\TActiveRecord
         } else {
             return "Not Sent";
         }
-    }
-
-    public function searchAttendance($company_id = 0, $params = null)
-    {
-        $query = Record::find()->alias('a')
-            ->joinWith('user as u')
-            ->joinWith('createdBy as cb');
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'day' => SORT_DESC
-                ]
-            ]
-        ]);
-
-        $company = Company::findOne($company_id);
-
-        if ($company != null) {
-            $users = User::find()->alias('u')
-                ->joinWith('profile as p')
-                ->andWhere([
-                'u.state_id' => User::STATE_ACTIVE,
-                'p.company_id' => $company_id
-            ])
-                ->andWhere([
-                'not in',
-                'u.role_id',
-                [
-                    '1'
-                ]
-            ]);
-            $users->select('u.id');
-
-            $query->andWhere([
-                'in',
-                'a.user_id',
-                $users
-            ]);
-        }
-        if (! ($this->load($params) && $params != null)) {
-            return $dataProvider;
-        }
-
-        $query->andFilterWhere([
-            'a.type_id' => $this->type_id,
-            'a.state_id' => $this->state_id,
-            'a.total_working_hours' => $this->total_working_hours,
-            'a.is_verified' => $this->is_verified
-        ]);
-
-        $query->andFilterWhere([
-            'like',
-            'a.id',
-            $this->id
-        ])
-            ->andFilterWhere([
-            'like',
-            'a.day',
-            $this->day
-        ])
-            ->andFilterWhere([
-            'like',
-            'a.in_time',
-            $this->in_time
-        ])
-            ->andFilterWhere([
-            'like',
-            'a.out_time',
-            $this->out_time
-        ])
-            ->andFilterWhere([
-            'like',
-            'cb.full_name',
-            $this->created_by_id
-        ]);
-        if (is_numeric($this->user_id)) {
-            $query->andFilterWhere([
-                'u.id' => $this->user_id
-            ]);
-        } else {
-            $query->andFilterWhere([
-                'like',
-                'u.full_name',
-                $this->user_id
-            ]);
-        }
-
-        return $dataProvider;
     }
 
     public function isAllowed()
@@ -751,20 +662,18 @@ class Record extends \app\components\TActiveRecord
 
                 foreach ($active_users->each() as $active_user) {
 
-                    self::log("Updating user :$active_user  Attandance date: " . $date);
-
                     $attendence = Record::findOne([
                         'day' => $previousDate,
                         'user_id' => $active_user->id
                     ]);
 
-                    if ($attendence != null) {
-                        if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
-                            $attendence->getInTimeOptions();
-                            $attendence->getOutTimeOptions();
-                            $attendence->getTotalTime();
-                            $attendence->save();
-                        }
+                    if ($attendence != null && ! ($attendence->is_verified)) {
+                        self::log("Updating user :$active_user  Attandance date: " . $previousDate);
+                        // / if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
+
+                        $attendence->getTotalTime();
+                        $attendence->save();
+                        // }
                     }
                 }
             }
@@ -772,13 +681,14 @@ class Record extends \app\components\TActiveRecord
 
         $dayname = date('l', strtotime($date));
         foreach ($active_users->each() as $active_user) {
-            self::log("Creating user :$active_user  Attandance date: " . $date);
+            self::log("Checking user :$active_user  Attandance date: " . $date);
             $attendence = Record::findOne([
                 'day' => $date,
                 'user_id' => $active_user->id
             ]);
 
             if ($attendence == null) {
+                self::log("Creating user :$active_user  Attandance date: " . $date);
                 $attendence = new Record();
                 $attendence->loadDefaultValues();
                 $attendence->user_id = $active_user->id;
@@ -786,11 +696,15 @@ class Record extends \app\components\TActiveRecord
 
                 $attendence->day = $date;
                 $in = $attendence->getInTimeOptions();
+                self::log("Check-in Time :$active_user  Time : " . Yii::$app->formatter->asTime($in));
                 $attendence->getOutTimeOptions();
                 $attendence->getTotalTime();
 
                 $attendence->state_id = Record::STATE_ABSENT;
 
+                if ($dayname == 'Sunday' || $dayname == 'Saturday') {
+                    $attendence->state_id = Record::STATE_WEEKLY_OFF;
+                }
                 if ($in) {
                     $attendence->state_id = ($dayname != "Saturday") ? Record::STATE_PRESENT : Record::STATE_EXTRA_PAYABLE;
                 } else {
@@ -808,7 +722,19 @@ class Record extends \app\components\TActiveRecord
                         $attendence->state_id = ($onLeave->is_halfday) ? Record::STATE_HALFDAY : Record::STATE_LEAVE;
                     }
                 }
-                $attendence->save();
+                try {
+
+                    $attendence->save();
+                } catch (Exception $e) {
+                    self::log($e->getMessage());
+                    self::log($e->getTraceAsString());
+                }
+            } else {
+                if (! ($attendence->is_verified)) {
+                    self::log("Updating user :$active_user  Attandance date: " . $date);
+                    $attendence->getTotalTime();
+                    $attendence->save();
+                }
             }
         }
     }

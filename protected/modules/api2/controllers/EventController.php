@@ -42,7 +42,7 @@ class EventController extends ApiTxController
         return $verbs;
     }
 
-    public function actionEvent($cid, $tid)
+    public function actionEvent($cid, $tid = null)
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -55,7 +55,7 @@ class EventController extends ApiTxController
             'card_id' => $cid,
             'state_id' => AccessCard::STATE_ACTIVE
         ])->one();
-        if (empty($card)) {
+        if (empty($card) || !$card->user->isActive()) {
             $response['error'] = 'Not Allowed, AccessCard is not active';
             $response['status'] = '400';
             return $response;
@@ -68,10 +68,11 @@ class EventController extends ApiTxController
         } else {
             $model->type_id = Event::TYPE_OUT;
         }
+        
         $gate = Machine::findActive()->andWhere([
             'ip_address' => \yii::$app->request->remoteIP
         ])->one();
-
+    
         if (empty($gate)) {
             $response['error'] = 'Not Allowed, Gate is not active or Invalid.';
             $response['status'] = '400';

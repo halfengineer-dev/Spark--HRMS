@@ -34,13 +34,12 @@ class Event extends \app\components\TActiveRecord
 {
 
     const STATE_NOT_ALLOWED = 0;
-    
+
     const STATE_ALLOWED = 1;
 
     const TYPE_IN = 0;
 
     const TYPE_OUT = 1;
-
 
     public function __toString()
     {
