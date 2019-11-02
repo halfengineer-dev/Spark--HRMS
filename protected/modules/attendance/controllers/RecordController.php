@@ -99,29 +99,20 @@ class RecordController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($company_id = 1)
     {
-        $model = new Record();
         $searchModel = new RecordSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $companies = Company::findActive()->all();
+
+        $searchModel->company_id = $company_id;
+
+        $dataProvider = $searchModel->searchAttendance(Yii::$app->request->queryParams);
+
         $this->updateMenuItems();
-        if (! empty($companies)) {
-            $model->company_id = Yii::$app->request->get('id');
-            if ($model->company_id == null) {
-                $model->company_id = Company::MAIN_COMPANY;
-            }
-            return $this->render('companies', [
-                'model' => $model,
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider
-            ]);
-        } else {
-            return $this->render('index', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider
-            ]);
-        }
+
+        return $this->render('companies', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
     }
 
     /**
@@ -313,13 +304,13 @@ class RecordController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-       
+
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
-        $model->in_time  = ($model->getInTimeOptions() != null) ? $model->getInTimeOptions() :'00:00';
-        $model->out_time  = ($model->getOutTimeOptions() != null) ? $model->getOutTimeOptions() :'00:00';
+        $model->in_time = ($model->getInTimeOptions() != null) ? $model->getInTimeOptions() : '00:00';
+        $model->out_time = ($model->getOutTimeOptions() != null) ? $model->getOutTimeOptions() : '00:00';
         return $this->renderAjax('update', [
             'model' => $model
         ]);
@@ -584,11 +575,11 @@ class RecordController extends TController
     {
         $model = new Record();
         $date = date('Y-m-d');
-//         $users = User::findActive()->orderBy([
-//             'full_name' => SORT_ASC
-//         ])
-//             ->cache()
-//             ->all();
+        // $users = User::findActive()->orderBy([
+        // 'full_name' => SORT_ASC
+        // ])
+        // ->cache()
+        // ->all();
 
         $model->day = date('Y-m-d');
         $company = Company::findOne([
@@ -741,7 +732,7 @@ class RecordController extends TController
             return $output;
     }
 
-    public function actionExport($id = 1)
+    public function actionExport($company_id = 1)
     {
         $month = date('m', strtotime("last month"));
         $year = date('Y', strtotime("last month"));
@@ -762,9 +753,9 @@ class RecordController extends TController
         $result = [];
         $data = [];
         $user_ids = [];
-        if ($id) {
+        if ($company_id) {
             $profile = Profile::findActive()->andWhere([
-                'company_id' => $id
+                'company_id' => $company_id
             ]);
 
             if (! empty($profile)) {
@@ -795,7 +786,7 @@ class RecordController extends TController
             $result['joining_date'] = $user->profile != null ? $user->profile->joining_date : "";
             $result['Department'] = $user->department != null ? $user->department : null;
             $result['Designation'] = $user->profile != null ? $user->profile->designation : "Trainee";
-            
+
             $result['Current Status'] = $user->getUserExitInProgress() ? "Resigned" : $user->getState();
             if ($user->isAfterJoinDate($year, $month)) {
                 $result['Current Status'] = "New Joinee";
@@ -879,7 +870,7 @@ class RecordController extends TController
             return TActiveForm::validate($model);
         }
 
-        $model->company_id = $cid;
+        $searchModel->company_id = $cid;
         if (isset($post['Record']['day'])) {
             $date = $post['Record']['day'];
             $params['Record']['day'] = $date;
@@ -891,7 +882,7 @@ class RecordController extends TController
         if ($date != null) {
             $model->day = $date;
             $profile = Profile::findActive()->andWhere([
-                'company_id' => $model->company_id
+                'company_id' => $cid
             ]);
             if (! empty($profile)) {
                 foreach ($profile->each() as $user) {

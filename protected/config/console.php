@@ -21,7 +21,11 @@ $config = [
     'vendorPath' => VENDOR_PATH,
     'timeZone' => date_default_timezone_get(),
     'controllerNamespace' => 'app\commands',
-    
+    'controllerMap' => [
+        'clear' => 'app\components\commands\ClearController',
+        'module' => 'app\components\commands\ModuleController',
+        'user' => 'app\components\commands\UserController',
+    ],
     'components' => [
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
@@ -34,7 +38,7 @@ $config = [
             'class' => 'app\components\Settings'
         ],
         'formatter' => [
-            'class' => 'yii\i18n\Formatter',
+            'class' => 'app\components\formatter\TFormatter',
             'thousandSeparator' => ',',
             'decimalSeparator' => '.',
             'defaultTimeZone' => date_default_timezone_get(),

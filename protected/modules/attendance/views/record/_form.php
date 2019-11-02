@@ -48,7 +48,7 @@ echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
 		</div>
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>
-	 <?php echo $form->field($model, 'total_working_hours')->textInput(['maxlength' => 255]) ?>
+	 <?php echo $form->field($model, 'total_time')->textInput(['maxlength' => 255]) ?>
 </div>
 
 	<div class="form-group">

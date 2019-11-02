@@ -3,6 +3,7 @@ use app\components\MassAction;
 use app\components\TActiveForm;
 use app\components\TGridView;
 use app\models\User;
+use app\modules\attendance\models\Record;
 use app\modules\company\models\Company;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -35,13 +36,13 @@ $form = TActiveForm::begin([
     'id' => 'my-submit-form',
     'action' => [
         'index',
-        'id' => $model->company_id
+        'company_id' => $searchModel->company_id
     ],
     'method' => "GET"
 ]);
 ?>
             <?php
-            echo $form->field($model, 'company_id')
+            echo $form->field($searchModel, 'company_id')
                 ->dropDownList(ArrayHelper::map(Company::findActive()->all(), 'id', 'title'))
                 ->label("Company")?>
           
@@ -54,7 +55,7 @@ $form = TActiveForm::begin([
                 'id' => 'my-submit-form',
                 'action' => [
                     'export',
-                    'id' => $model->company_id,
+                    'company_id' => $searchModel->company_id,
                     'export' => 1
                 ]
             ]);
@@ -103,13 +104,13 @@ $form = TActiveForm::begin([
 <div class="state-information">
 
 	<ul class="btn-group list-inline">
-		<li> <?php echo Html::a('Attendance Sheet',Url::toRoute(['sheet','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning attendance'])?>
+		<li> <?php echo Html::a('Attendance Sheet',Url::toRoute(['sheet','company_id' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning attendance'])?>
 					</li>
-		<li><?php echo Html::a('Export Monthly',Url::toRoute(['export','export'=>1,'id' => $model->company_id]),['class'=>'glyphicon glyphicon-file btn btn-warning export'])?>
+		<li><?php echo Html::a('Export Monthly',Url::toRoute(['export','export'=>1,'company_id' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-file btn btn-warning export'])?>
 					</li>
-		<li><?php echo Html::a(' Mark Attendance',Url::toRoute(['mark','cid' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning mark'])?>
+		<li><?php echo Html::a(' Mark Attendance',Url::toRoute(['mark','cid' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning mark'])?>
 					</li>
-		<li><?php echo Html::a('Today Attendance',Url::toRoute(['today','id' => $model->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning today'])?>
+		<li><?php echo Html::a('Today Attendance',Url::toRoute(['today','company_id' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning today'])?>
 					</li>
 	</ul>
 
@@ -121,7 +122,7 @@ $form = TActiveForm::begin([
 
     echo TGridView::widget([
         'id' => 'record-grid-view',
-        'dataProvider' => isset($model) ? $model->searchAttendance($model->company_id,Yii::$app->request->queryParams) : $dataProvider,
+        'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
@@ -164,25 +165,13 @@ $form = TActiveForm::begin([
                     return $data->getType();
                 }
             ],
+            'in_time:time',
+            'out_time:time',
             [
-                'attribute' => 'in_time',
+                'attribute' => 'total_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getInTimeOptions();
-                }
-            ],
-            [
-                'attribute' => 'out_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->getOutTimeOptions();
-                }
-            ],
-            [
-                'attribute' => 'total_working_hours',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->getTotalTime();
+                return $data->getTotalWorkHours();
                 }
             ],
             'is_verified:boolean',
@@ -214,12 +203,27 @@ $form = TActiveForm::begin([
         ]
     ]);
     ?>
+    <?php
+yii\bootstrap\Modal::begin([
+    'id' => 'modal',
+    'size' => 'modal-lg',
+    'header' => '<strong>Update  Attendence</strong>'
+]);
+yii\bootstrap\Modal::end();
+
+$this->registerJs("$(function() {
+   $('.openModal').click(function(e) {
+     e.preventDefault();
+     $('#modal').modal('show').find('.modal-body').load($(this).attr('href'));
+   });
+});");
+?>
 <?php Pjax::end(); ?>
 <script>
 $('#record-company_id').on('change', function (e) { 
     var optionSelected = $("option:selected", this);
     var valueSelected = this.value;
-    var newUrl = "<?php echo Url::toRoute(['record/index?id='])?>"+valueSelected;
+    var newUrl = "<?php echo Url::toRoute(['record/index?company_id='])?>"+valueSelected;
     window.location.href = newUrl;
 });
 </script>

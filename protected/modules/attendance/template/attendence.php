@@ -7,10 +7,11 @@
 
 <tr>
 	<td style="padding:20px 40px">
-		 <h3 style="margin: 0; font-weight: 700; font-size: 20px;margin-bottom: 20px;">Hello <?php echo $model->full_name; ?> !</h3>
-		  <p style="text-align: left;">Following is your Attendance Report of Day - <b><?php echo $date; ?></b>. </p>
+		 <h3 style="margin: 0; font-weight: 700; font-size: 20px;margin-bottom: 20px;">Hello <?php echo $model->user->full_name; ?> !</h3>
+		  <p style="text-align: left;">Following is your Attendance Report of Day - <b><?php echo $model->day; ?></b>. </p>
+		  <p style="text-align: left;"><b><?php echo $msg; ?></b>. </p>
 		 <p style="text-align: left;">
-			Total Working Hours : <?php echo $model->getUserWorkTime ( $date );?>
+			Total Working Hours : <?php echo $model->getTotalWorkHours();?>
 		</p>
 		<table  cellspacing="0" cellpadding="0" border="1" class="release_sheet">
 		<thead>
@@ -21,12 +22,13 @@
 		</thead>
 		<tbody>
 			<?php 
-		    	  foreach($events as $event) {	 
+			$events = $model->getEvents();
+		    	  foreach($events->each() as $event) {	 
 		    ?>
 			<tr>
      			
      			<td><?php echo $event->getType(); ?></td>
-     			<td><?php echo date('H:i a',strtotime($event->time)); ?></td>
+     			<td><?php echo Yii::$app->formatter->asTime($event->time); ?></td>
      		
   			</tr>
   			<?php } ?>

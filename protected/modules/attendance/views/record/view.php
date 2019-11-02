@@ -53,9 +53,15 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
             ], */
-//             'in_time:time',
-//             'out_time:time',
-            'total_working_hours',
+            'in_time:time',
+            'out_time:time',
+            [
+                'attribute' => 'total_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getTotalWorkHours();
+                }
+            ],
             'is_verified:boolean',
             'created_on:datetime',
             [
@@ -93,11 +99,8 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelUrl('Events', [
-    'event/user-events?date='.date('Y-m-d',strtotime($model->date))."&userid=".$model->user_id
-]);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
+$this->context->addPanel('Events', 'events', 'Event', $model, null, false);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model, null, false);
 
 $this->context->endPanel();
 ?>

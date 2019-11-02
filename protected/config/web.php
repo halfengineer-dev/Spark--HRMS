@@ -52,7 +52,7 @@ $config = [
         ],
 
         'formatter' => [
-            'class' => 'yii\i18n\Formatter',
+            'class' => 'app\components\formatter\TFormatter',
             'thousandSeparator' => ',',
             'decimalSeparator' => '.',
             'defaultTimeZone' => date_default_timezone_get(),

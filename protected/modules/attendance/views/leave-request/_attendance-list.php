@@ -72,7 +72,6 @@ if (! empty($menu))
             ],
             'in_time:datetime',
             'out_time:datetime',
-            'total_working_hours:time',
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

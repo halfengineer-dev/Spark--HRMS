@@ -1,30 +1,35 @@
 <?php
 namespace app\modules\attendance\commands;
 
+use app\components\TConsoleController;
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\attendance\models\Event;
-use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
-use app\components\helpers\TEmailTemplateHelper;
-use app\components\TConsoleController;
+use yii\helpers\VarDumper;
+use app\modules\announcement\widgets\Announcements;
 
 class RecordController extends TConsoleController
 {
 
     public $date = null;
 
+    public $force = false;
+
     public function options($actionID)
     {
         return [
-            'date'
+            'date',
+            'force'
         ];
     }
 
     public function optionAliases()
     {
         return [
-            'd' => 'date'
+            'd' => 'date',
+            'f' => 'force'
         ];
     }
 
@@ -37,15 +42,11 @@ class RecordController extends TConsoleController
      *         
      * @return mixed
      */
-    public function actionSyncAttendence()
+    public function actionSync()
     {
-        $hr = date('H');
-        $min = date('i');
-        if ($hr == '09' && $min == '30') {
-            $date = $this->date != null ? $this->date : date('Y-m-d');
+        $date = $this->date != null ? $this->date : date('Y-m-d');
 
-            Record::sync($date);
-        }
+        Record::sync($date);
     }
 
     /**
@@ -53,7 +54,8 @@ class RecordController extends TConsoleController
      */
     public function actionTimeReport()
     {
-        $date = date("Y-m-d", strtotime("-1 day"));
+        $date = date("Y-m-d");
+        $msg = '';
         $active_users = User::findActive()->andWhere([
             '!=',
             'role_id',
@@ -62,49 +64,47 @@ class RecordController extends TConsoleController
         $attends = [];
 
         foreach ($active_users->each() as $user) {
-            $attendence = $user->getPrevAttendance($date);
+            $attendence = $attendence = Record::findOne([
+                'day' => $date,
+                'user_id' => $user->id
+            ]);
             if ($attendence != null) {
                 if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
-                    $time = strtotime($attendence->getInTimeOptions()) - strtotime($attendence->getOutTimeOptions());
-                    $work_time = gmdate('H:i', $time);
-                    if ($work_time < '09:30') {
+                    $work_time = $attendence->total_time;
+                    if ($work_time < strtotime('09:30')) {
                         $attends[] = $attendence;
                         $msg = $attendence->user . ", your working hours are less than 09:30 on " . $date;
                         // Announcements::addNew($msg, $user->id);
                     }
                 }
-            }
-            $events = $user->getPrevEvents($date);
-
-            if ($events != null) {
                 $to = $user->email;
                 $sub = '[Attendance]' . "My Attendance Report - " . $date;
                 $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence.php', [
-                    'model' => $user,
-                    'events' => $events,
-                    'date' => $date
+                    'model' => $attendence,
+                    'msg' => $msg
                 ]);
                 EmailQueue::add([
                     'to' => $to,
                     'subject' => $sub,
                     'html' => $message
                 ], true);
+
+                {
+
+                    $to = \Yii::$app->params['hr_email'];
+                    $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence-report.php', [
+                        'models' => $attends,
+                        'date' => $date
+                    ]);
+                    $sub = '[Attendance]' . "Attendance Report - " . $date;
+
+                    EmailQueue::add([
+                        'to' => $to,
+                        'subject' => $sub,
+                        'html' => $message
+                    ], true);
+                }
             }
-        }
-
-        if (! empty($attends)) {
-            $to = \Yii::$app->params['hr_email'];
-            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence-report.php', [
-                'models' => $attends,
-                'date' => $date
-            ]);
-            $sub = '[Attendance]' . "Attendance Report - " . $date;
-
-            EmailQueue::add([
-                'to' => $to,
-                'subject' => $sub,
-                'html' => $message
-            ], true);
         }
     }
 
@@ -118,7 +118,10 @@ class RecordController extends TConsoleController
         $attends = [];
 
         foreach ($active_users->each() as $user) {
-            $attendence = $user->getPrevAttendance($date);
+            $attendence = $attendence = Record::findOne([
+                'day' => $date,
+                'user_id' => $user->id
+            ]);
             if ($attendence != null) {
                 if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
                     $query = Event::find()->where([
@@ -126,18 +129,13 @@ class RecordController extends TConsoleController
                         'type_id' => Event::TYPE_OUT
                     ])
                         ->andWhere([
-                        'and',
                         [
-                            'date' => $date
-                        ],
-                        [
-                            '<=',
-                            'time',
-                            "15:30:00"
+                            '>',
+                            'created_on',
+                            "14:30:00"
                         ]
                     ])
                         ->orderBy('time DESC');
-
                     $events = $query->one();
                     if ($events != null) {
                         $attends[] = $events;
@@ -158,6 +156,19 @@ class RecordController extends TConsoleController
                 'subject' => $sub,
                 'html' => $message
             ], true);
+        }
+    }
+
+    public function actionSyncMonth($ym = '2019-10')
+    {
+        $date = date('Y-m-d', strtotime($ym));
+        
+        $i = 0;
+        while ($i < 31) {
+            self::log("Updating Attendence for date :" . $date);
+            Record::sync($date);
+            $date = date('Y-m-d', strtotime('+1 day',strtotime($date)));
+            $i ++;
         }
     }
 }

@@ -1692,9 +1692,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($start_date)));
 
         $query = Event::find()->where([
-            // 'type_id' => Event::TYPE_IN,
             'user_id' => $this->id
-            // 'date' => $start_date
         ])->andWhere([
             'between',
             'created_on',

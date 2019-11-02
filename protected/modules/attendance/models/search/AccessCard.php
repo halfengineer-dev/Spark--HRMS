@@ -32,7 +32,7 @@ class AccessCard extends AccessCardModel
             ],
             [
                 [
-                    'create_user_id'
+                    'created_by_id'
                 ],
                 'string'
             ],
@@ -41,7 +41,7 @@ class AccessCard extends AccessCardModel
                     'card_id',
                     'issue_date',
                     'valid_till',
-                    'create_time',
+                    'created_on',
                     'user_id'
                 ],
                 'safe'
@@ -123,12 +123,12 @@ class AccessCard extends AccessCardModel
             ->andFilterWhere([
             'like',
             'cu.full_name',
-            $this->create_user_id
+            $this->created_by_id
         ])
             ->andFilterWhere([
             'like',
-            'a.create_time',
-            $this->create_time
+            'a.created_on',
+            $this->created_on
         ]);
 
         return $dataProvider;
