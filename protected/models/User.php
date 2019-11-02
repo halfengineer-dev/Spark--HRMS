@@ -2717,7 +2717,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getIsPresent($badge = true)
     {
         $model = Record::find()->where([
-            'user_id' => $this->created_by_id,
+            'user_id' => $this->id,
             'DATE(`day`)' => date('Y-m-d')
         ])->one();
         if ($model == null) {
