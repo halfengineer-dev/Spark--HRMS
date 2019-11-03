@@ -355,9 +355,7 @@ class ReportController extends TController
 
     public function actionClient($company_id = null)
     {
-        $searchModel = new ClientSearch();
         return $this->render('client', [
-            'searchModel' => $searchModel,
             'company_id' => $company_id
         ]);
     }

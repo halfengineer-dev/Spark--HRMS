@@ -79,10 +79,10 @@ class DashboardController extends TController
                 'label' => 'invoice',
                 'url' => Url::toRoute('/pms/report/invoice')
             ];
-            $items['balance-sheet'] = [
+    /*         $items['balance-sheet'] = [
                 'label' => 'balance-sheet',
                 'url' => Url::toRoute('/report/summary/balance-sheet')
-            ];
+            ]; */
         }
         
         $items['todo'] = [

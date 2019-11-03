@@ -19,6 +19,7 @@ use Yii;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
 use yii\web\UploadedFile;
+use app\modules\workflow\models\Lock;
 
 /**
  * This is the generic model class
@@ -123,6 +124,18 @@ class TBaseActiveRecord extends ActiveRecord
         return parent::afterDelete();
     }
 
+    public function getIsLocked()
+    {
+        $query = Lock::find()->alias('l')
+            ->joinWith('workflow as w')
+            ->where([
+            'w.model_type' => get_called_class(),
+            'l.model_id' => $this->id,
+            'l.state_id' => Lock::STATE_LOCKED
+        ]);
+        return $query->count();
+    }
+
     public static function getMyFavorites()
     {
         return FavoriteItem::find()->where([
@@ -171,8 +184,4 @@ class TBaseActiveRecord extends ActiveRecord
         }
     }
 
-    public static function getMinutes($times)
-    {
-        return (strtotime($times) - strtotime('TODAY'));
-    }
 }

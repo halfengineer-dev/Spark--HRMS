@@ -68,18 +68,12 @@ class Profile extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->full_name;
+        return $this->user;
     }
 
     public static function getDesignationOptions()
     {
         return self::listData(Designation::findActive()->all());
-    }
-
-    public function getDesignationType()
-    {
-        $list = self::getDesignationOptions();
-        return isset($list[$this->designation_id]) ? $list[$this->designation_id] : 'Not Defined';
     }
 
     public static function getGenderTypeOptions()

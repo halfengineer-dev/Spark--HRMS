@@ -13,17 +13,17 @@ use yii\jui\Tabs;
 
 /* $this->title = Yii::t('app', 'Index'); */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Tasks'),
+    'label' => Yii::t('app', 'Reports'),
     'url' => [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Report');
+$this->params['breadcrumbs'][] = Yii::t('app', 'Clients');
 ;
 ?>
 <div class="wrapper">
 	<div class=" panel ">
-		<header class="panel-heading head-border"> <?php echo Yii::t('app','Client');?> </header>
+		<header class="panel-heading head-border"> <?php echo Yii::t('app','Clients');?> </header>
 		<div class="panel-body">
 			<div class=" row mb-20">
 		 <?php
