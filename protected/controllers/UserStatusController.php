@@ -127,7 +127,7 @@ class UserStatusController extends TController
         if (! empty($on_leave))
             $max_time = "05:30";
         $model = $this->findModel($id);
-        if (! yii::$app->user->identity->hasRank('100000') && $model->final_time < $model->getMinutes($max_time)) {
+        if (! yii::$app->user->identity->hasRank('100000') && $model->final_time < UserStatus::getSeconds($max_time)) {
             Yii::$app->session->setFlash('fail', '<i class="fa fa-exclamation-triangle vd_red"></i> Your working hours ( Work Time + Extra Time ) are less than ' . $max_time . ' hours !');
         }
 
@@ -224,14 +224,14 @@ class UserStatusController extends TController
                     ->one();
                 /// TODO
                 $leave_id = null;
-                $max_time = $model->getMinutes("08:30:00");
+                $max_time = UserStatus::getSeconds("08:30:00");
                 if (! empty($query)) {
-                    $max_time = $model->getMinutes("05:30:00");
+                    $max_time = UserStatus::getSeconds("05:30:00");
                     $leave_id = $query->id;
                 }
         
-                $model->work_time = $model->getMinutes($worktime_minutes);
-                $extra_time = $model->getMinutes($post['UserStatus']['extra_time']);
+                $model->work_time = UserStatus::getSeconds($worktime_minutes);
+                $extra_time = UserStatus::getSeconds($model->extra_time);
                 $model->extra_time = $extra_time;
 
                 $model->final_time = $model->work_time + $extra_time;
@@ -275,8 +275,8 @@ class UserStatusController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->work_time = $model->getMinutes($model->work_time);
-            $model->extra_time = $model->getMinutes($post['UserStatus']['extra_time']);
+            $model->work_time = UserStatus::getSeconds($model->work_time);
+            $model->extra_time = UserStatus::getSeconds($model->extra_time);
             $model->final_time = $model->work_time + $model->extra_time;
 
             if (! $model->save()) {

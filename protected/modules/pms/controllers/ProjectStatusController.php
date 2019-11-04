@@ -197,7 +197,7 @@ class ProjectStatusController extends TController
         if ($model->load($post)) {
                 
             $worktime = $post['ProjectStatus']['work_time'];
-            $minute = $model->getMinutes($worktime);
+            $minute = ProjectStatus::getSeconds($worktime);
             
             $model->release_info = isset($model->release_info) ? $model->release_info : "";
 

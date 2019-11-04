@@ -433,7 +433,7 @@ class UserStatus extends \app\components\TActiveRecord
         $work_time = $this->work_time;
         if ($work_time != null) {
             if (strstr($this->work_time, ':')) {
-                $work_time = $this->getMinutes($this->work_time);
+                $work_time = strtotime($this->work_time);
             }
             $query = LeaveRequest::find()->where([
                 'created_by_id' => \Yii::$app->user->id,
