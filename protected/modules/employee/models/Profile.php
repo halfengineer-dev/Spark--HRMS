@@ -68,7 +68,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return $this->user;
+        return (string)$this->user;
     }
 
     public static function getDesignationOptions()
