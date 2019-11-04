@@ -605,7 +605,7 @@ class RecordController extends TController
         }
     }
 
-    public function actionSheet($id = 1)
+    public function actionSheet($company_id = 1)
     {
         $model = new Record();
         $date = date('Y-m-d');
@@ -619,13 +619,13 @@ class RecordController extends TController
         $company = Company::findOne([
             'state_id' => Company::STATE_ACTIVE
         ]);
-        if ($id) {
-            $company = Company::findOne($id);
+        if ($company_id) {
+            $company = Company::findOne($company_id);
             $users = User::find()->alias('u')
                 ->joinWith('profile as p')
                 ->andWhere([
                 'u.state_id' => User::STATE_ACTIVE,
-                'p.company_id' => $id
+                'p.company_id' => $company_id
             ])
                 ->andWhere([
                 'not in',
