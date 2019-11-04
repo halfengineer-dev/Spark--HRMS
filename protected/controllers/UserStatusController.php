@@ -229,9 +229,8 @@ class UserStatusController extends TController
                     $max_time = UserStatus::getSeconds("05:30:00");
                     $leave_id = $query->id;
                 }
-        
                 $model->work_time = UserStatus::getSeconds($worktime_minutes);
-                $extra_time = UserStatus::getSeconds($model->extra_time);
+                $extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
                 $model->extra_time = $extra_time;
 
                 $model->final_time = $model->work_time + $extra_time;
@@ -275,6 +274,7 @@ class UserStatusController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
+            echo $model->extra_time;die;
             $model->work_time = UserStatus::getSeconds($model->work_time);
             $model->extra_time = UserStatus::getSeconds($model->extra_time);
             $model->final_time = $model->work_time + $model->extra_time;

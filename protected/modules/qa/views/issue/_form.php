@@ -14,21 +14,21 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'issue-form'
     ]);
 
     // echo $form->errorSummary($model);
     ?>
-   
+   	<div class="col-md-9">
       <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		
 
 
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
-	 		
+	</div>
 
-
+	<div class="col-md-3">
 		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 
@@ -40,8 +40,8 @@ use yii\helpers\Html;
 		 <?php //echo $form->field($model, 'test_request_id')->dropDownList($model->getTestRequestOptions(), ['prompt' => '']) ?>
 	 		
          <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
-
-	   <div class="form-group">
+</div>
+	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'issue-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

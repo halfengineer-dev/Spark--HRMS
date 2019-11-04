@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\components\TGridView;
 use yii\helpers\Html;
+use yii\widgets\Pjax;
 ?>
 
 <div class="wrapper">
@@ -55,7 +56,7 @@ $form = TActiveForm::begin([
         'class' => 'btn-success btn btn-sm',
         'id' => 'mark-record-form-submit',
         'name' => 'sync',
-        'type' => 'submit',
+        'type' => 'submit'
     ]);
     echo '&nbsp';
     echo Html::submitButton('Mark Holiday', [
@@ -72,6 +73,7 @@ $form = TActiveForm::begin([
 						</div>
   <?php TActiveForm::end(); ?>
 </div>
+<?php Pjax::begin(['id'=>'record-pjax-grid']); ?>
 <?php
 
 echo TGridView::widget([
@@ -108,7 +110,32 @@ echo TGridView::widget([
         ],
         'in_time:time',
         'out_time:time',
-        'is_verified:boolean',
+        // 'is_verified:boolean',
+        [
+            'class' => 'app\components\TActionColumn',
+            'header' => '<a>Verify</a>',
+            'template' => '{verify}',
+            // 'visible' => User::hasRole('Manager'),
+            'buttons' => [
+                'verify' => function ($url, $model, $key) {
+                    if ($model->is_verified == true) {
+                        $icon = "<span class='fa fa-check''></span>";
+                    } else {
+                        $icon = "<span class='fa fa-times''></span>";
+                    }
+                    
+                    return Html::a($icon, [
+                        'record/verify',
+                        'id' => $model->id
+                    ]);
+                }
+            ]
+        ],
+//         [
+//             'class' => 'app\components\ToggleColumn',
+//             'attribute' => 'is_verified',
+//             'format' => 'boolean',
+//             ],
         [
             'class' => 'app\components\TActionColumn',
             'header' => '<a>Actions</a>',
@@ -117,6 +144,8 @@ echo TGridView::widget([
     ]
 ]);
 ?>
+<?php 
+ Pjax::end();?>
 
 			</div>
 			</div>
