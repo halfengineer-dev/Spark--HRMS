@@ -44,10 +44,9 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return (string) $this->project_id;
     }
 
-
-    public static function getPlatformOptions()
+    public function getPlatformOptions()
     {
-        return self::listData(Platform::findActive()->all());
+        return $this->project->getPlatformsOptions();
     }
 
     public static function getTypeOptions()
@@ -158,7 +157,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             ],
             [
                 [
-                   'release_date'
+                    'release_date'
                 ],
                 'safe'
             ],
@@ -197,17 +196,17 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                     'project_id' => 'id'
                 ]
             ],
-//             [
-//                 [
-//                     'release_sheet_id'
-//                 ],
-//                 'exist',
-//                 'skipOnError' => true,
-//                 'targetClass' => ReleaseSheet::className(),
-//                 'targetAttribute' => [
-//                     'release_sheet_id' => 'id'
-//                 ]
-//             ],
+            [
+                [
+                    'release_date'
+                ],
+                'unique',
+                'skipOnError' => true,
+                'targetAttribute' => [
+                    'project_id',
+                    'platform_id'
+                ]
+            ],
             [
                 [
                     'type_id'

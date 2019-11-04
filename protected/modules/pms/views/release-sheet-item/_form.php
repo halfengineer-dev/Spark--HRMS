@@ -20,8 +20,20 @@ use yii\helpers\Html;
 
     echo $form->errorSummary($model);
     ?>
+		
+			 <?php
 
-       <?php //echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','readonly' => 'readonly']) ?>
+    echo $form->field($model, 'release_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
 	 		
 
 
@@ -40,19 +52,7 @@ use yii\helpers\Html;
 	 		
 
 
-	 	 <?php
-
-    echo $form->field($model, 'release_date')->widget(yii\jui\DatePicker::class, [
-        // 'dateFormat' => 'php:Y-m-d',
-        'options' => [
-            'class' => 'form-control'
-        ],
-        'clientOptions' => [
-            'minDate' => date('Y-m-d'),
-            'changeMonth' => true,
-            'changeYear' => true
-        ]
-    ])?>	
+	 	
          <div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">

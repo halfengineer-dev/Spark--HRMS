@@ -173,6 +173,7 @@ class ReleaseSheetItemController extends TController
         $model->loadDefaultValues();
         $model->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
         $model->release_sheet_id = 0;
+        $model->release_date = date('Y-m-d');
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -193,7 +194,7 @@ class ReleaseSheetItemController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+            return $this->redirect($model->project->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
