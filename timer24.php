@@ -35,6 +35,7 @@ cmd($application, 'pms/project/update-state');
 //cmd($application, 'attendance/record/sync-attendence');
 //cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
+cmd($application, 'attendance/record/birthday-post');
 
 // Helpdesk
 cmd($application, 'helpdesk/timer/reminder');
@@ -43,7 +44,6 @@ cmd($application, 'helpdesk/timer/expire-permissions');
 
 
 cmd($application, 'announcement/post/check-emails');
-cmd($application, 'timer/birthday-post');
 cmd($application, 'training/session/reminder');
 cmd($application, 'clear/email-queue');
 

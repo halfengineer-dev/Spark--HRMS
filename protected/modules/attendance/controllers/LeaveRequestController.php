@@ -452,6 +452,7 @@ class LeaveRequestController extends TController
                     ];
                 }
                 break;
+            case 'pending':
             case 'index':
                 {
                     $this->menu['add'] = [

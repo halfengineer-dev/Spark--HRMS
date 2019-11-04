@@ -6,10 +6,9 @@
 namespace app\modules\attendance;
 
 use app\components\TModule;
-use app\models\User;
-use app\modules\attendance\models\Record;
-use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Event;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
 
 /**
  * attendance module definition class

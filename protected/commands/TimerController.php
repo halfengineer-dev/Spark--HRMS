@@ -6,12 +6,8 @@
  */
 namespace app\commands;
 
-use app\components\Settings;
 use app\components\TConsoleController;
-use app\models\User;
-use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\backup\helpers\MysqlBackup;
-use app\modules\employee\models\Profile;
 use app\modules\massemailer\models\EmailQueue;
 
 class TimerController extends TConsoleController
@@ -62,30 +58,6 @@ class TimerController extends TConsoleController
             $sqlFile = $sql->endBackup();
             self::log(__FUNCTION__ . ":Finished : " . $sqlFile);
             return $sqlFile;
-        }
-    }
-    
-    /**
-     * create birthday post
-     * @return string
-     */
-    
-    public function actionBirthdayPost() {
-        self::log(__FUNCTION__);
-        $cur_mnth_date = '-'.date('m-d');
-        
-        $query = Profile::find();
-        $query->where(['like',
-            'date_of_birth',$cur_mnth_date
-        ]);
-     
-        $today_bday = $query->all();
-       
-        if(!empty($today_bday)){
-            $title   = "Happy Birthday ".implode(',',$today_bday).' !';
-            $content = "Happy Birthday to  ".implode(',',$today_bday);
-            AnnouncementPost::addAnnouncement($title, $content);
-            self::log($title);
         }
     }
 }

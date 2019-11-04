@@ -178,12 +178,12 @@ class LeaveRequest extends \app\components\TActiveRecord
                 ],
                 'string'
             ],
-            [
+            /* [
                 [
                     'start_date'
                 ],
                 'validateLeave'
-            ],
+            ], */
             [
                 [
                     'end_date',
@@ -626,12 +626,15 @@ class LeaveRequest extends \app\components\TActiveRecord
             'state_id' => LeaveRequest::STATE_APPROVED,
             'created_by_id' => $user_id
         ]);
-        $expression = new Expression('CONCAT(",", `start_date`, ",") REGEXP "(' . $date . ')" ');
-        $leave->andWhere($expression);
-        $result = $leave->one();
+        
+        $leave->andWhere([
+            'like',
+            'start_date',
+            $date]);
+        
 
-        if ($result != null) {
-            return $result;
+        if ($leave->count()) {
+            return $leave->one();
         }
         return null;
     }
@@ -737,7 +740,7 @@ class LeaveRequest extends \app\components\TActiveRecord
 
             if ($past_leaves_dates != null) {
 
-                $this->addError($attribute, $this->getAttributeLabel($value . " already applied"));
+                $this->addError($attribute, $this->getAttributeLabel($value . "Leave applied for past dates"));
                 $valid = false;
             }
             if ($count > 1) {

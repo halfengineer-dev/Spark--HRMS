@@ -5,10 +5,10 @@ use app\components\TConsoleController;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
+use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Record;
-use yii\helpers\VarDumper;
-use app\modules\announcement\widgets\Announcements;
+use app\modules\employee\models\Profile;
 
 class RecordController extends TConsoleController
 {
@@ -162,13 +162,40 @@ class RecordController extends TConsoleController
     public function actionSyncMonth($ym = '2019-10')
     {
         $date = date('Y-m-d', strtotime($ym));
-        
+
         $i = 0;
         while ($i < 31) {
             self::log("Updating Attendence for date :" . $date);
             Record::sync($date);
-            $date = date('Y-m-d', strtotime('+1 day',strtotime($date)));
+            $date = date('Y-m-d', strtotime('+1 day', strtotime($date)));
             $i ++;
+        }
+    }
+
+    /**
+     * create birthday post
+     *
+     * @return string
+     */
+    public function actionBirthdayPost()
+    {
+        self::log(__FUNCTION__);
+        $cur_mnth_date = '-' . date('m-d');
+
+        $query = Profile::find();
+        $query->where([
+            'like',
+            'date_of_birth',
+            $cur_mnth_date
+        ]);
+
+        $today_bday = $query->all();
+
+        if (! empty($today_bday)) {
+            $title = "Happy Birthday " . implode(',', $today_bday) . ' !';
+            $content = "Happy Birthday to  " . implode(',', $today_bday);
+            AnnouncementPost::addAnnouncement($title, $content);
+            self::log($title);
         }
     }
 }
