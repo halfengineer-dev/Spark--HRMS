@@ -154,9 +154,8 @@ class UserStatusController extends TController
             return $this->redirect($today_status->getUrl('update'));
         }
         $model = new UserStatus();
-        $date = date('Y-m-d');
         $model->loadDefaultValues();
-        $model->date = $date;
+        $model->date = date('Y-m-d');
         $model->extra_time = 0;
         $model->state_id = UserStatus::STATE_SUBMITTED;
 
@@ -173,7 +172,7 @@ class UserStatusController extends TController
             $time = '0';
             foreach ($projects->each() as $project) {
                 if (! empty($project->work_done))
-                    $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->work_time . " Hours]" . "</h3>" . $project->work_done;
+                    $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->workTime . " Hours]" . "</h3>" . $project->work_done;
                 if (! empty($project->work_pending))
                     $model->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
 
