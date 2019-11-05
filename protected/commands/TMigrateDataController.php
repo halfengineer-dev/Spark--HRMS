@@ -1332,18 +1332,18 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($accessCard);
             $model->id = $accessCard['id'];
-            $model->create_time = $accessCard['create_time'];
+            $model->created_on = $accessCard['create_time'];
             $model->valid_till = $accessCard['valid_till'];
             if (isset($model->valid_till) && $model->valid_till == "0000-00-00") {
                 $model->valid_till = date('Y-m-d', strtotime('+1 years'));
             }
-            $model->create_user_id = $accessCard['user_id'];
-            if (isset($model->create_time) && $model->create_time == "0000-00-00 00:00:00") {
-                $model->create_time = null;
+            $model->created_by_id = $accessCard['user_id'];
+            if (isset($model->created_on) && $model->created_on == "0000-00-00 00:00:00") {
+                $model->created_on = null;
             }
-            $user = User::findOne($model->create_user_id);
+            $user = User::findOne($model->created_by_id);
             if ($user == null) {
-                $model->create_user_id = 3;
+                $model->created_by_id = 3;
             }
 
             try {
