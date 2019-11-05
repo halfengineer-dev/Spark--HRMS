@@ -165,7 +165,7 @@ class UserStatusController extends TController
         $model->extra_time = "00:00";
         $projects = ProjectStatus::find()->where([
             'created_by_id' => Yii::$app->user->id,
-            'date' => $date
+            'date' => date('Y-m-d')
         ]);
 
         if ($projects != null) {
