@@ -124,13 +124,26 @@ class LeaveRequest extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
+    {
+        return self::getStateWorkflow()[$this->state_id];
+    }
+
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_PENDING => "Pending",
-            self::STATE_APPROVED => "Approve",
-            self::STATE_CANCELLED => "Cancel",
-            self::STATE_REJECTED => "Reject"
+            self::STATE_PENDING => [
+                self::STATE_APPROVED => 'Approve',
+                self::STATE_REJECTED => 'Reject',
+                self::STATE_CANCELLED => 'Cancel'
+            ],
+            self::STATE_APPROVED => [
+                self::STATE_REJECTED => 'Reject'
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_APPROVED => 'Approve'
+            ],
+            self::STATE_CANCELLED => []
         ];
     }
 
@@ -626,12 +639,12 @@ class LeaveRequest extends \app\components\TActiveRecord
             'state_id' => LeaveRequest::STATE_APPROVED,
             'created_by_id' => $user_id
         ]);
-        
+
         $leave->andWhere([
             'like',
             'start_date',
-            $date]);
-        
+            $date
+        ]);
 
         if ($leave->count()) {
             return $leave->one();

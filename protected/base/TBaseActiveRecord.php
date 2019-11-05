@@ -15,11 +15,11 @@ use app\models\File;
 use app\models\User;
 use app\modules\favorite\models\Item as FavoriteItem;
 use app\modules\workflow\models\Type as WorkflowType;
+use app\modules\workflow\models\search\Lock;
 use Yii;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
 use yii\web\UploadedFile;
-use app\modules\workflow\models\Lock;
 
 /**
  * This is the generic model class
