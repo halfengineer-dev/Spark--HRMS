@@ -108,8 +108,6 @@
            
             <div class="row">
                <div class="col-sm-12">
-                  <!-- Social -->
-                  <!-- End Social -->
                   <!-- Copyright -->
                   <div class="copyright text-center">
                      <ul class="footer_bottom_ul">

@@ -16,7 +16,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="panel">
 
 		<div class="user-status-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
@@ -26,8 +26,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="panel">
+		<div class="panel-body">
     <?php
 
 echo \app\components\TDetailView::widget([

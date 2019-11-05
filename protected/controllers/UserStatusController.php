@@ -165,14 +165,14 @@ class UserStatusController extends TController
         $model->extra_time = "00:00";
         $projects = ProjectStatus::find()->where([
             'created_by_id' => Yii::$app->user->id,
-            'date' => $date
+            'date' => date('Y-m-d')
         ]);
 
         if ($projects != null) {
             $time = '0';
             foreach ($projects->each() as $project) {
                 if (! empty($project->work_done))
-                    $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->workTime . " Hours]" . "</h3>" . $project->work_done;
+                    $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->workTime . "]" . "</h3>" . $project->work_done;
                 if (! empty($project->work_pending))
                     $model->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
 

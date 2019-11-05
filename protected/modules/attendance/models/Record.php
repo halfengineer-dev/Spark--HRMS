@@ -497,7 +497,7 @@ class Record extends \app\components\TActiveRecord
     public function getTotalWorkHours()
     {
         if ($this->total_time) {
-            return gmdate('H:i', $this->total_time);
+            return Yii::$app->formatter->asDuration($this->total_time);
         }
     }
 
