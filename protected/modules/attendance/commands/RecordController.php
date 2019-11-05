@@ -54,7 +54,7 @@ class RecordController extends TConsoleController
      */
     public function actionTimeReport()
     {
-        $date = date("Y-m-d");
+        $date = date('Y-m-d', strtotime('-1 day', strtotime(date("Y-m-d"))));
         $msg = '';
         $active_users = User::findActive()->andWhere([
             '!=',
@@ -88,23 +88,22 @@ class RecordController extends TConsoleController
                     'subject' => $sub,
                     'html' => $message
                 ], true);
-
-                {
-
-                    $to = \Yii::$app->params['hr_email'];
-                    $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence-report.php', [
-                        'models' => $attends,
-                        'date' => $date
-                    ]);
-                    $sub = '[Attendance]' . "Attendance Report - " . $date;
-
-                    EmailQueue::add([
-                        'to' => $to,
-                        'subject' => $sub,
-                        'html' => $message
-                    ], true);
-                }
             }
+        }
+        {
+
+            $to = \Yii::$app->params['hr_email'];
+            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence-report.php', [
+                'models' => $attends,
+                'date' => $date
+            ]);
+            $sub = '[Attendance]' . "Attendance Report - " . $date;
+
+            EmailQueue::add([
+                'to' => $to,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
         }
     }
 
