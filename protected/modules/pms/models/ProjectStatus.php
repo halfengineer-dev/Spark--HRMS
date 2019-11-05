@@ -546,7 +546,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function getWorkTime()
     {
-        return Yii::$app->formatter->asTime($this->work_time, 'short');//gmdate("H:i:s", $this->work_time);
+        return Yii::$app->formatter->asDuration($this->work_time);//gmdate("H:i:s", $this->work_time);
     }
 
     public function validateProject($attribute, $params)

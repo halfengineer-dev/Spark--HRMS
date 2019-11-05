@@ -172,7 +172,6 @@ class ReleaseSheetItemController extends TController
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
         $model->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
-        $model->release_sheet_id = 0;
         $model->release_date = date('Y-m-d');
 
         if (is_numeric($id)) {
