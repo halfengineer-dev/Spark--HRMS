@@ -1276,7 +1276,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getEstimatedTime()
     {
-        return gmdate("H:i:s", $this->estimated_time);
+        return Yii::$app->formatter->asDuration($this->estimated_time);
     }
 
     public function getActualTime()
@@ -1294,7 +1294,7 @@ class Task extends \app\components\TActiveRecord
             'actual_time'
         ]);
 
-        return gmdate("H:i:s", $this->actual_time);
+        return Yii::$app->formatter->asDuration($this->actual_time);
     }
 
     public function isDelayed()

@@ -563,7 +563,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $valid;
     }
 
-    public function validateTimeField($attribute, $params)
+    public function validateTimeField($attribute, $params) 
     {
         $valid = true;
         $timecheck = '08:30';
@@ -644,7 +644,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 }
             }
 
-            $work_time = gmdate("H:i", $work_time);
+            $work_time = Yii::$app->formatter->asDuration($work_time);
         }
         return $work_time;
     }

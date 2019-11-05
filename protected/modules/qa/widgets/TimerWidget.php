@@ -7,6 +7,7 @@
 namespace app\modules\qa\widgets;
 
 use app\components\TBaseWidget;
+use Yii;
 use app\modules\qa\models\Timer;
 
 /**
@@ -46,7 +47,7 @@ class TimerWidget extends TBaseWidget
 
                     $work_time = $time;
                 }
-                $work_time = gmdate("H:i:s", $work_time);
+                $work_time =  Yii::$app->formatter->asDuration($work_time);//("H:i:s", $work_time);
             }
             return $this->render('_view', [
                 'model' => $this->model,

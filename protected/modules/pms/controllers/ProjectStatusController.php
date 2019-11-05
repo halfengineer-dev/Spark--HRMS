@@ -223,7 +223,7 @@ class ProjectStatusController extends TController
         $this->updateMenuItems();
         
         if ($work_time != null && $work_time != "00:00:00") {
-            $model->work_time = gmdate("H:i:s", $work_time);
+            $model->work_time = Yii::$app->formatter->asDuration($work_time);
         }
         
         return $this->render('add', [

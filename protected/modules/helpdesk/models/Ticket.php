@@ -732,7 +732,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public static function convert_seconds($time)
     {
-        return gmdate("H:i:s", $time);
+        return Yii::$app->formatter->asDuration($time);
     }
 
     public function getActualTime()
@@ -750,7 +750,7 @@ class Ticket extends \app\components\TActiveRecord
             'actual_time'
         ]);
 
-        return gmdate("H:i:s", $this->actual_time);
+        return Yii::$app->formatter->asDuration($this->actual_time);
     }
 
     public function stopTimer()
@@ -831,11 +831,14 @@ class Ticket extends \app\components\TActiveRecord
         }
     }
 
-    public static function getMy()
+    public static function getMy($user_id = null)
     {
+        if ($user_id == null) {
+            $user_id = \Yii::$app->user->id;
+        }
         $query = self::find();
         $query->andWhere([
-            'assign_to_id' => Yii::$app->user->id
+            'assign_to_id' => $user_id
         ]);
 
         return $query;
@@ -851,7 +854,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getEstimatedTime()
     {
-        return gmdate("H:i:s", $this->estimated_time);
+        return Yii::$app->formatter->asDuration($this->estimated_time);
     }
 
     public function validateTime($attribute, $params)
