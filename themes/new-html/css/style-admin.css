@@ -106,7 +106,9 @@ textarea.form-control {
 .panel-body .page-head {
 	padding: 0 !important;
 }
-
+.page-head h1 {
+    font-size: 28px !important;
+}
 .pd0 {
 	padding: 0;
 }

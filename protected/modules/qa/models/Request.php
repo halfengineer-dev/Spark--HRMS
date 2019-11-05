@@ -61,7 +61,7 @@ class Request extends \app\components\TActiveRecord
     
     public function getPlatformOptions()
     {
-        return self::listData(Platform::find()->all());
+        return $this->project->getPlatformsOptions();
     }
     
     public function getPlatforms()
