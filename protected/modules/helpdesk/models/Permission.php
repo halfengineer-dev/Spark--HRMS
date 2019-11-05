@@ -688,11 +688,14 @@ class Permission extends \app\components\TActiveRecord
         return parent::isAllowed();
     }
 
-    public static function getMy()
+    public static function getMy($user_id = null)
     {
+        if ($user_id == null) {
+            $user_id = \Yii::$app->user->id;
+        }
         $query = self::find();
         $query->andWhere([
-            'assign_to_id' => Yii::$app->user->id
+            'assign_to_id' => $user_id
         ]);
 
         return $query;
