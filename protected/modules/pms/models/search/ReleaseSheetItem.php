@@ -28,7 +28,6 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
                     'platform_id',
                     'type_id',
                     'state_id',
-                    'release_sheet_id'
                 ],
                 'integer'
             ],
@@ -99,7 +98,6 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         $query->andFilterWhere([
             'r.type_id' => $this->type_id,
             'r.state_id' => $this->state_id,
-            'r.release_sheet_id' => $this->release_sheet_id
         ]);
 
         $query->andFilterWhere([
