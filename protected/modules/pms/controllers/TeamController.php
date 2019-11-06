@@ -146,7 +146,7 @@ class TeamController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $dataProvider->query->andWhere([
-            't.type_id' => \Yii::$app->user->identity->type_id
+            'c.type_id' => \Yii::$app->user->identity->type_id
         ]);
 
         return $this->render('project-status', [
