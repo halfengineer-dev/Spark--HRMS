@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
+		<div class="panel">
 
 			<div class="issue-index">
 
@@ -32,9 +32,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
 			<div class="panel-body">
 				<div class="content-section clearfix">
-					
-		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
-</div>
+					<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+				</div>
 			</div>
 		</div>
 	</div>

@@ -172,9 +172,9 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="panel">
+		<div class="panel-body">
 
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+		<?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
 	</div>
