@@ -52,6 +52,15 @@ class UserStatusController extends TController
                     ],
                     [
                         'actions' => [
+                            'all-rejected'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'add',
                             'view',
@@ -137,6 +146,21 @@ class UserStatusController extends TController
         ]);
     }
 
+    public function actionAllRejected()
+    {
+        $searchModel = new UserStatusSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            't.state_id' => UserStatus::STATE_REJECTED
+        ]);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
     /**
      * Creates a new UserStatus model.
      * If creation is successful, the browser will be redirected to the 'view' page.
@@ -179,10 +203,9 @@ class UserStatusController extends TController
                 $time += $project->work_time;
             }
         }
-        
+
         $time += $model->todayTicketTime();
         $time += $model->todayPermissionTime();
-        
 
         if ($projects != null && $projects->count() == 0) {
             $model->addError('work_time', 'Please submit your project status first.');
@@ -204,7 +227,7 @@ class UserStatusController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
+
         $worktime_minutes = gmdate('H:i', $time);
         if ($statusCount <= 1) {
 
@@ -221,7 +244,7 @@ class UserStatusController extends TController
                     '0'
                 ])
                     ->one();
-                /// TODO
+                // / TODO
                 $leave_id = null;
                 $max_time = UserStatus::getSeconds("08:30:00");
                 if (! empty($query)) {
@@ -240,7 +263,7 @@ class UserStatusController extends TController
                         'id' => $model->id,
                         'on_leave' => $leave_id
                     ]);
-                } 
+                }
             }
         }
         $model->work_time = $worktime_minutes;
@@ -273,7 +296,6 @@ class UserStatusController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            echo $model->extra_time;die;
             $model->work_time = UserStatus::getSeconds($model->work_time);
             $model->extra_time = UserStatus::getSeconds($model->extra_time);
             $model->final_time = $model->work_time + $model->extra_time;
@@ -325,7 +347,7 @@ class UserStatusController extends TController
                 UserStatus::STATE_SUBMITTED
             ]
         ]);
-        
+
         $dataProvider->query->andWhere([
             't.created_by_id' => \Yii::$app->user->id
         ]);
@@ -335,7 +357,7 @@ class UserStatusController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionRejected()
     {
         $searchModel = new UserStatusSearch();
@@ -348,7 +370,7 @@ class UserStatusController extends TController
                 UserStatus::STATE_REJECTED
             ]
         ]);
-        
+
         $dataProvider->query->andWhere([
             't.created_by_id' => \Yii::$app->user->id
         ]);
@@ -384,7 +406,7 @@ class UserStatusController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = UserStatus::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

@@ -36,7 +36,6 @@ use app\modules\pms\models\Project as PmsProject;
 use app\modules\pms\models\ProjectPlatform as PmsProjectPlatform;
 use app\modules\pms\models\ProjectStatus as PmsProjectStatus;
 use app\modules\pms\models\ProjectType as PmsProjectType;
-use app\modules\pms\models\ReleaseSheet as PmsReleaseSheet;
 use app\modules\pms\models\ReleaseSheetItem as PmsReleaseSheetItem;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Task as PmsTask;
@@ -2620,17 +2619,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getPmsProjectTypes()
     {
         return $this->hasMany(PmsProjectType::className(), [
-            'created_by_id' => 'id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getPmsReleaseSheets()
-    {
-        return $this->hasMany(PmsReleaseSheet::className(), [
             'created_by_id' => 'id'
         ]);
     }
