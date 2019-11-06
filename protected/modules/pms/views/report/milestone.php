@@ -29,10 +29,22 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
 			<header class="panel-heading head-border"> <?php echo Yii::t('app','Milestone Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
 			<div class="task-index panel-body">
 				<div class="row">
+					<ul class="nav nav-tabs">
+						<li <?php if($duration == '7'){?> class="active" <?php }?>><a
+							href="<?=Url::to(['milestone', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
+						<li <?php if($duration == '30'){?> class="active" <?php }?>><a
+							href="<?=Url::to(['milestone', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
+
+					</ul>
+				</div>
+				<div class="row">
 							 <?php
-        $form = TActiveForm::begin([
+        TActiveForm::begin([
             'id' => 'milestone-form',
-            'method' => "GET"
+            'method' => "GET",
+            'action' => Url::to([
+                '/pms/report/milestone'
+            ])
         ]);
         ?>
 					<div class="col-sm-3">
@@ -53,11 +65,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
             echo DatePicker::widget([
                 'name' => 'date',
                 'attribute' => 'date',
-                'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
-                'dateFormat' => 'yyyy-MM',
+                'value' => $date,
+               // 'dateFormat' => 'yyyy-MM',
                 'options' => [
                     'autoclose' => true,
-                    'endDate' => date("Y-m"),
+                    'endDate' => date("Y-m-d"),
                     'minViewMode' => 'months'
                 ],
                 'clientOptions' => [
@@ -75,12 +87,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
 <?php TActiveForm::end(); ?>
          <div class="col-sm-4">
 						<div class="well extended-summary pull-right">
-<?php if (isset ( $company_id )){ ?>
+
 	Total Milestone Amount : <?php echo $model->getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
-	<?php } else {?>
-	Total Milestone Amount : <?php echo  $model->getNewMilestones($dates); ?> (USD) <br>
-	<?php } ?>
-    </div>
+
+						</div>
 					</div>
 				</div>
 <?php
@@ -119,64 +129,12 @@ echo Highcharts::widget([
 ]);
 
 ?>
-                    <ul class="nav nav-tabs">
-					<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['milestone', 'duration' => 'weekly','id'=> $company_id])?>">Weekly</a></li>
-					<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['milestone', 'duration' => 'monthly','id'=> $company_id])?>">Monthly</a></li>
 
-				</ul>
-    <?php Pjax::begin(['id'=>'milestone-pjax-grid']); ?>
-    <?php
-
-    echo TGridView::widget([
-        'id' => 'milestone-grid-view',
-        'dataProvider' => $dataProvider,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
-        'columns' => [
-
-            'id',
-            'title',
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('project_id');
-                }
-            ],
-            /* 'description:html',*/
-            // 'planned_start_date:date',
-            'planned_end_date:date',
-            'actual_start_date:datetime',
-            'actual_end_date:datetime',
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getStateBadge();
-                }
-            ],
-            // 'currency_type',
-            'amountCurrency',
-            'created_on:datetime',
-            // [
-            // 'attribute' => 'created_by_id',
-            // 'format' => 'raw',
-            // 'value' => function ($data) {
-            // return $data->getRelatedDataLink('created_by_id');
-            // }
-            // ],
-
-            [
-                'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
-            ]
-        ]
-    ]);
-    ?>
-<?php Pjax::end(); ?>
+				<div class="row">
+		<?php echo $this->render('/milestone/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+				
+				
+				</div>
 
 			</div>
 

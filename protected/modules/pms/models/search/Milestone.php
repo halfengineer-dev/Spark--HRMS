@@ -101,13 +101,6 @@ class Milestone extends MilestoneModel
         ]);
 
         if (! ($this->load($params) && $this->validate())) {
-
-            $query->andFilterWhere([
-                'in',
-                'DATE(m.created_on)',
-                $params
-            ]);
-
             return $dataProvider;
         }
 

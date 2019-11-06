@@ -74,7 +74,11 @@ if (User::isAdmin()) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-
+            [
+                'attribute' => 'created_by_id',
+                //'format' => 'raw',
+                'value' => 'createdBy.department'
+            ],
             [
                 'class' => 'app\components\TActionColumn',
                 'template' => User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",

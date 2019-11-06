@@ -186,41 +186,26 @@ class ReportController extends TController
     /**
      * Displays a Invoices Report.
      */
-    public function actionInvoice($duration = "weekly", $company_id = null)
+    public function actionInvoice($duration = "7", $company_id = null, $date = null)
     {
-        $dates = [];
-        $get = Yii::$app->request->get();
-        if (! empty($get)) {
-            $date = isset($get['date']) ? $get['date'] : date('Y-m-d');
-            $company_id = isset($get['company_id']) ? $get['company_id'] : null;
-        }
-
-        if (isset($date)) {
-            $cur_date = $date;
-        } else {
+        if ($date == null) {
             $date = date('Y-m-d');
-            $cur_date = date('Y-m-d');
         }
-        $dates[] = $cur_date;
-
-        if ($duration == "monthly") {
-            for ($i = 1; $i <= 30; $i ++) {
-                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
-                $dates[] = $prev_date;
-                $cur_date = $prev_date;
-            }
-        } else {
-            for ($i = 1; $i <= 6; $i ++) {
-                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
-                $dates[] = $prev_date;
-                $cur_date = $prev_date;
-            }
+        $dates = [];
+        for ($i = 0; $i <= $duration; $i ++) {
+            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
         }
 
         $asc_dates = array_reverse($dates);
-        $searchModel = new InvoiceSearch();
-        $dataProvider = $searchModel->search($dates);
 
+        $searchModel = new InvoiceSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $dataProvider->query->andFilterWhere([
+            'in',
+            'DATE(i.invoiced_on)',
+            $dates
+        ]);
         $data = [];
         foreach ($asc_dates as $d) {
             $data['paid'][$d] = (int) Invoice::getDailyAmount($d, $company_id);
@@ -240,42 +225,27 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionMilestone($duration = "weekly", $company_id = null)
+    public function actionMilestone($duration = "7", $company_id = null, $date = null)
     {
-        $dates = [];
-        $get = Yii::$app->request->get();
-        if (! empty($get)) {
-            $date = isset($get['date']) ? $get['date'] : date('Y-m-d');
-            $company_id = isset($get['company_id']) ? $get['company_id'] : null;
-        }
-
-        if (isset($date)) {
-            $cur_date = $date;
-        } else {
+        if ($date == null) {
             $date = date('Y-m-d');
-            $cur_date = date('Y-m-d');
         }
-        $dates[] = $cur_date;
-
-        if ($duration == "monthly") {
-
-            for ($i = 1; $i <= 30; $i ++) {
-                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
-                $dates[] = $prev_date;
-                $cur_date = $prev_date;
-            }
-        } else {
-            for ($i = 1; $i <= 6; $i ++) {
-                $prev_date = date('Y-m-d', strtotime($cur_date . ' -1 day'));
-                $dates[] = $prev_date;
-                $cur_date = $prev_date;
-            }
+        $dates = [];
+        for ($i = 0; $i <= $duration; $i ++) {
+            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
         }
-
+        
         $asc_dates = array_reverse($dates);
+        
         $searchModel = new MilestoneSearch();
-        $dataProvider = $searchModel->search($dates);
-
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $dataProvider->query->andFilterWhere([
+            'in',
+            'DATE(m.created_on)',
+            $dates
+        ]);
+        
         $data = [];
         foreach ($asc_dates as $d) {
             $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id);

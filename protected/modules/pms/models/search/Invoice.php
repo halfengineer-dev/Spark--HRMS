@@ -38,7 +38,8 @@ class Invoice extends InvoiceModel
             [
                 [
                     'client_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'transaction'
                 ],
                 'string'
             ],
@@ -100,12 +101,6 @@ class Invoice extends InvoiceModel
         ]);
 
         if (! ($this->load($params) && $this->validate())) {
-            $query->andFilterWhere([
-                'in',
-                'DATE(i.invoiced_on)',
-                $params
-            ]);
-
             return $dataProvider;
         }
 
@@ -123,13 +118,15 @@ class Invoice extends InvoiceModel
             'like',
             'i.id',
             $this->id
-        ])
-            ->andFilterWhere([
+        ]);
+
+        $query->andFilterWhere([
             'like',
             'i.invoiced_on',
             $this->invoiced_on
-        ])
-            ->andFilterWhere([
+        ]);
+
+        $query->andFilterWhere([
             'like',
             'i.paid_on',
             $this->paid_on
@@ -165,7 +162,7 @@ class Invoice extends InvoiceModel
                 $this->project_id
             ]);
         }
-
+        // echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 

@@ -55,11 +55,12 @@ class Invoice extends \app\components\TActiveRecord
     {
         return (string) 'Invoice-' . $this->id . ':' . $this->project;
     }
-    
+
     public function getCode()
     {
-        return date('Y'). '-' . $this->project->id . '-' . $this->id;
+        return date('Y') . '-' . $this->project->id . '-' . $this->id;
     }
+
     public function getMilestoneOptions()
     {
         return self::listData($this->project->milestones);
@@ -397,15 +398,18 @@ class Invoice extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:
-                    if (User::hasRankGreaterThan(9000)) {
-                        if (empty($this->transaction)) {
-                            Yii::$app->response->redirect($this->getUrl('transaction'))
-                                ->send();
-                            return false;
-                        }
-                        return true;
+                    if (! User::hasRankGreaterThan(9000)) {
+
+                        return false;
                     }
-                    return false;
+                    if (empty($this->transaction)) {
+                        Yii::$app->response->redirect($this->getUrl('transaction'))
+                            ->send();
+                        return false;
+                    }
+                    $this->paid_on = date('Y-m-d H:i:s');
+                    return true;
+
                     break;
                 case self::STATE_SUBMITTED:
                 case self::STATE_CANCELLED:
@@ -788,6 +792,5 @@ class Invoice extends \app\components\TActiveRecord
 
         return $scenarios;
     }
-    
 }
 

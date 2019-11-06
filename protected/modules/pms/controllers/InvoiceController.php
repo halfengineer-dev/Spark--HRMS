@@ -334,7 +334,7 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
         $model->scenario = "transaction";
-        $model->paid_on = date('Y-m-d');
+        $model->paid_on = date('Y-m-d H:i:s');
         $model->loadDefaultValues();
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -343,7 +343,7 @@ class InvoiceController extends TController
         }
         if ($model->load($post)) {
             $model->state_id = Invoice::STATE_PAID;
-            $model->paid_on = date('Y-m-d');
+            //$model->paid_on = date('Y-m-d H:i:s');
             if ($model->save()) {
                 return $this->goBack($model->getUrl());
             }

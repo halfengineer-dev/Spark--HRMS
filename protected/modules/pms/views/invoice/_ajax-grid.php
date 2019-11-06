@@ -50,7 +50,8 @@ if (! empty($menu))
                             'visible' => User::isAdmin(),
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('client_id');
-                            }
+                            },
+                            'visible' => User::hasRankGreaterThan(10000)
                         ],
                         /* [
                             'attribute' => 'currency_type_id',
@@ -60,7 +61,7 @@ if (! empty($menu))
                             }
                         ], */
                             'amountCurrency',
-                            'transaction',
+                        'transaction',
                         /* 'gst',*/
                         [
                             'attribute' => 'type_id',

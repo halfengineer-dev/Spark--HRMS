@@ -44,14 +44,7 @@ use yii\widgets\Pjax;
             'id',
             'amountCurrency',
             'transaction',
-           /* [
-                'attribute' => 'currency_type_id',
-                'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
-                'value' => function ($data) {
-                    return $data->currency;
-                }
-            ],
-             'gst',*/
+
             'invoiced_on:date',
             'paid_on:datetime',
             [
@@ -83,7 +76,8 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('client_id');
-                }
+                },
+                'visible' => User::hasRankGreaterThan(10000)
             ],
             /* 'company_id',*/
              'created_on:datetime',

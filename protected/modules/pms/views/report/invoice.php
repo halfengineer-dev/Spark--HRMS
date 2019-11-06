@@ -30,8 +30,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 			<div class="task-index panel-body">
 				<div class="row">
 							 <?php
-        $form = TActiveForm::begin([
-            'method' => "GET"
+        TActiveForm::begin([
+            'method' => "GET",
+            'action' => Url::to([
+                '/pms/report/invoice'
+            ])
         ]);
         ?>
 					<div class="col-sm-3">
@@ -52,11 +55,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
             echo DatePicker::widget([
                 'name' => 'date',
                 'attribute' => 'date',
-                'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
-                'dateFormat' => 'yyyy-MM',
+                'value' => $date,
+                // 'dateFormat' => 'yyyy-MM',
                 'options' => [
                     'autoclose' => true,
-                    'endDate' => date("Y-m"),
+                    'endDate' => date("Y-m-d"),
                     'minViewMode' => 'months'
                 ],
                 'clientOptions' => [
@@ -79,21 +82,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 <?php TActiveForm::end(); ?>
          <div class="col-sm-4">
 						<div class="well extended-summary pull-right">
-<?php if (isset ( $company_id )){ ?>
+
     Total Paid Amount : <?php echo $model->last7DaysPaid( $dates,$company_id); ?> ( USD ) <br>
-    <?php } else {?>
-    Total Paid Amount : <?php echo  $model->last7DaysPaid($dates); ?> (USD) <br>
-    <?php } ?>
-    </div>
+
+						</div>
 					</div>
 				</div>
 
 
 				<ul class="nav nav-tabs">
-					<li <?php if($duration == 'weekly'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['invoice', 'duration' => 'weekly','id'=> $company_id])?>">Weekly</a></li>
-					<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['invoice', 'duration' => 'monthly','id'=> $company_id])?>">Monthly</a></li>
+					<li <?php if($duration == '7'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['invoice', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
+					<li <?php if($duration == '30'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['invoice', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
 
 				</ul>
 
@@ -135,81 +136,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 
     ?>
 				</div>
-<?php Pjax::begin(['id'=>'invoice-pjax-grid']); ?>
-    <?php
+				
+		<?php echo $this->render('/invoice/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+				
 
-    echo TGridView::widget([
-        'id' => 'invoice-grid-view',
-        'dataProvider' => $dataProvider,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
-        'columns' => [
-            'id',
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('project_id');
-                }
-            ],
-            [
-                'attribute' => 'client_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('client_id');
-                }
-            ],
-            'amountCurrency',
-            'transaction',
-            [
-                'attribute' => 'type_id',
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ],
-
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getStateBadge();
-                }
-            ],
-            // [
-            // 'attribute' => 'currency_type_id',
-            // 'value' => function ($data) {
-            // return $data->currency;
-            // }
-            // ],
-            'invoiced_on:date',
-            'paid_on:datetime',
-            /* 'gst',*/
-            
-          
-           
-            /* 'description:html',*/
-           
-            /* 'milestone_id',*/
-           
-            /* 'company_id',*/
-             'created_on:datetime',
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('created_by_id');
-                }
-            ],
-
-            [
-                'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
-            ]
-        ]
-    ]);
-    ?>
-<?php Pjax::end(); ?>
 	
 	
 			</div>
