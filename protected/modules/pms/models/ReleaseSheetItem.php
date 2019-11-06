@@ -197,6 +197,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 'unique',
                 'skipOnError' => true,
                 'targetAttribute' => [
+                    'release_date',
                     'project_id',
                     'platform_id'
                 ]
