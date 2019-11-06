@@ -28,9 +28,6 @@ AppAsset::register($this);
 
 <!-- Global CSS -->
 <link
-	href="<?php echo $this->theme->getUrl('https://fonts.googleapis.com/css?family=Roboto')?>"
-	rel="stylesheet">
-<link
 	href="<?php echo $this->theme->getUrl('assets/plugins/bootstrap/css/bootstrap.min.css')?>"
 	rel="stylesheet">
 <!-- Plugins CSS -->
