@@ -105,11 +105,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         ];
     }
 
-    public static function getReleaseSheetOptions()
-    {
-        return self::listData(ReleaseSheet::find()->all());
-    }
-
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -150,7 +145,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                     'platform_id',
                     'type_id',
                     'state_id',
-                    'release_sheet_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -237,7 +231,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'comment' => Yii::t('app', 'Comment'),
-            'release_sheet_id' => Yii::t('app', 'Release Sheet'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -268,17 +261,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         return $this->hasOne(Platform::className(), [
             'id' => 'platform_id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getReleaseSheet()
-    {
-        return $this->hasOne(ReleaseSheet::className(), [
-            'id' => 'release_sheet_id'
         ]);
     }
 
@@ -316,11 +298,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $relations['project_id'] = [
             'project',
             'Project',
-            'id'
-        ];
-        $relations['release_sheet_id'] = [
-            'releaseSheet',
-            'ReleaseSheet',
             'id'
         ];
 
@@ -399,7 +376,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 $json['Project'] = $list;
             }
             // releaseSheet
-            $list = $this->releaseSheet;
 
             if (is_array($list)) {
                 $relationData = [];
@@ -453,7 +429,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
             $model->comment = isset($item['comment']) ? $item['comment'] : \Helper::faker()->text;
 
-            $model->release_sheet_id = isset($item['release_sheet_id']) ? $item['release_sheet_id'] : 1;
             $model->save();
         }
     }

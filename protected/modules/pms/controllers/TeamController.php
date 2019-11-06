@@ -144,6 +144,11 @@ class TeamController extends TController
     {
         $searchModel = new ProjectStatusSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            't.type_id' => \Yii::$app->user->identity->type_id
+        ]);
+
         return $this->render('project-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -154,12 +159,11 @@ class TeamController extends TController
     {
         $searchModel = new UserStatusModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
-        if(User::hasDepartment("HR")){
-            $dataProvider->query->andWhere([
-                  't.state_id' => UserStatus::STATE_REJECTED              
-            ]);
-        }
+
+        $dataProvider->query->andWhere([
+            'u.type_id' => \Yii::$app->user->identity->type_id
+        ]);
+
         return $this->render('user-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -197,9 +201,11 @@ class TeamController extends TController
                 ]
             ]);
         } else {
-           /*  $dataProvider->query->andWhere([
-                'type_id' => \Yii::$app->user->identity->type_id
-            ]); */
+            /*
+             * $dataProvider->query->andWhere([
+             * 'type_id' => \Yii::$app->user->identity->type_id
+             * ]);
+             */
         }
 
         return $this->render('todo', [

@@ -63,7 +63,7 @@ foreach ($query->each() as $model) {
     $event->id = $model->id;
     $event->title = ' Release: ' . $model->project->title;
     $event->url = $model->url;
-    $event->start = date('Y-m-d', strtotime($model->releaseSheet->date));
+    $event->start = date('Y-m-d', strtotime($model->release_date));
     $event->backgroundColor = "#FF9966";
     $event->borderColor = "#FF9966";
     $events[] = $event;

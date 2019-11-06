@@ -17,7 +17,6 @@ use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Project;
-use app\modules\pms\models\ReleaseSheet;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\search\ReleaseSheetItem as ReleaseSheetItemSearch;
 use Yii;
@@ -99,14 +98,12 @@ class ReleaseSheetItemController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
-    
-    
+
     public function actionProject($id)
     {
         $searchModel = new ReleaseSheetItemSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -115,9 +112,9 @@ class ReleaseSheetItemController extends TController
             $searchModel->project_id = $project->id;
             $params['ReleaseSheetItem']['project_id'] = $project->id;
         }
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
         return $this->render('_release', [
             'searchModel' => $searchModel,
@@ -125,16 +122,17 @@ class ReleaseSheetItemController extends TController
             'menu' => $this->menu['add']
         ]);
     }
+
     public function actionToday($date = null)
     {
         $searchModel = new ReleaseSheetItemSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_null($date)) {
-            
+
             $date = date('Y-m-d');
         }
-        
+
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
             'release_date' => $date
@@ -143,9 +141,10 @@ class ReleaseSheetItemController extends TController
         return $this->render('today', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'menu' => isset($this->menu['add'])? $this->menu['add']:null
+            'menu' => isset($this->menu['add']) ? $this->menu['add'] : null
         ]);
     }
+
     /**
      * Displays a single ReleaseSheetItem model.
      *
@@ -185,7 +184,6 @@ class ReleaseSheetItemController extends TController
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class,
-            'release_sheet_id' => ReleaseSheet::class
         ]);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
