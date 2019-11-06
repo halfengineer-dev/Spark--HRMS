@@ -1,8 +1,16 @@
+@font-face {
+  font-family:'Oswald-Regular';
+  src: url(../fonts/Oswald-Regular.ttf);
+}
+@font-face {
+  font-family:'arimo.regular';
+  src: url(../fonts/arimo.regular.ttf);
+}
 
-@import url('https://fonts.googleapis.com/css?family=Arimo|Bree+Serif|Fjalla+One|Gugi|Montserrat|Oswald|Roboto|Titillium+Web');
+
 body {
 
-	font-family: 'Arimo', sans-serif;
+	font-family:'arimo.regular';
 }
 
 h1,
@@ -12,7 +20,7 @@ h4,
 h5,
 h6 {
 	
-	font-family: 'Oswald', sans-serif;
+font-family:'Oswald-Regular';
 }
 a, a:hover {
     text-decoration: none !important;
@@ -329,7 +337,7 @@ select {
 	margin-right: 10px;
 	padding-top: 6px;
 	text-transform: uppercase;
-	font-family: 'Oswald', sans-serif;
+	font-family:'Oswald-Regular';
 }
 
 .header .main-nav .nav .nav-item .btn-link {
@@ -337,7 +345,7 @@ select {
 	color: #666 !important;
 	font-weight: 400;
 	text-transform: uppercase;
-	font-family: "Roboto", sans-serif !important;
+	font-family:'arimo.regular' !important;
 	font-size: 14px;
 	line-height: 20px;
 	padding: 10px 15px;
@@ -1952,7 +1960,7 @@ body {
 .single-blog h3 a {
     font-size: 18px;
     letter-spacing: 0;
-    font-family: 'Oswald', sans-serif;
+    font-family:'Oswald-Regular';
     color: #000;
     line-height: 1;
 }
