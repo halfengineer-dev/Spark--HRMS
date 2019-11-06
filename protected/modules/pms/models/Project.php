@@ -1210,7 +1210,6 @@ class Project extends \app\components\TActiveRecord
             't.state_id' => self::STATE_HOLD
         ]);
         $query->joinWith('releaseSheetItems as rsi');
-        $query->join('LEFT JOIN', 'tbl_pms_release_sheet as rs', 'rs.id = rsi.release_sheet_id');
 
         return $query->count();
     }

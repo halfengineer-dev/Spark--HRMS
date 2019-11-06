@@ -28,6 +28,7 @@ use app\modules\employee\models\Profile;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\VarDumper;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -165,7 +166,7 @@ class RecordController extends TController
         $model = $this->findModel($id);
         $model->is_verified = 1;
         if ($model->save()) {
-            return $this->redirect($model->getUrl());
+            return $this->redirect(\Yii::$app->request->referrer);
         }
     }
 
@@ -316,12 +317,18 @@ class RecordController extends TController
         }
 
         if ($model->load($post)) {
+            if ($model->in_time != '00:00') {
+                $model->in_time = strtotime($model->in_time);
+                if ($model->in_time > 0) {
+                    $model->state_id = Record::STATE_PRESENT;
+                }
+            }
+            if ($model->out_time != '00:00') {
+                $model->out_time = strtotime($post['Record']['out_time']);
+            }
 
-            $model->in_time = strtotime($post['Record']['in_time']);
-            $model->out_time = strtotime($post['Record']['out_time']);
             if ($model->save()) {
-
-                return $this->redirect($model->getUrl());
+                return $this->redirect(\Yii::$app->request->referrer);
             }
         }
         $this->updateMenuItems($model);
@@ -833,10 +840,7 @@ class RecordController extends TController
                 if ($state == "P") {
                     $attendance = $user->getAttendanceModel($i, $month, $year);
                     if ($attendance != null && $attendance->isDelayed()) {
-                        $diff = date_diff(date_create("09:30:00"), date_create(($attendance->getTotalTime() != 0 ? $attendance->getTotalTime() : "00:00:00")));
-                        $hours = $diff->h !== 0 ? $diff->h . " hour(s) " : null;
-                        $mins = $diff->i !== 0 ? $diff->i . " mins" : null;
-                        $mark = " ( " . $hours . $mins . " less )";
+                        $mark = $attendance->getTotalWorkHours();
                     }
                 }
                 $result[$i] = $state . $mark;

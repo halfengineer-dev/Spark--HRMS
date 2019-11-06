@@ -6,7 +6,6 @@ use app\modules\pms\models\Client;
 use app\modules\pms\models\ProjectStatus;
 use yii\base\Exception;
 use yii\console\Controller;
-use app\modules\pms\models\ReleaseSheet;
 
 class ProjectController extends Controller
 {
@@ -57,28 +56,6 @@ class ProjectController extends Controller
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
-            }
-        }
-    }
-
-    /**
-     * create birthday post
-     *
-     * @return string
-     */
-    public function actionReleaseDate()
-    {
-        $itemsQuery = ReleaseSheet::find();
-
-        foreach ($itemsQuery->each() as $item) {
-
-            foreach ($item->getReleaseSheetItems()->each() as $releaseItem) {
-
-                $releaseItem->release_date = $item->date;
-
-                $releaseItem->updateAttributes([
-                    'release_date'
-                ]);
             }
         }
     }
