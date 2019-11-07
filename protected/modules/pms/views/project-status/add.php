@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 	<div class="panel">
 
 		<div class="project-status-create">
-	<?=  \app\components\PageHeader::widget(["title"=>"Project Status"]); ?>
+	<?=  \app\components\PageHeader::widget(["model"=>$model->project]); ?>
 </div>
 
 	</div>

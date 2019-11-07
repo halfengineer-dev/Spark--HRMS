@@ -87,11 +87,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
 
-                            $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
-                                ->count() . ']', Url::toRoute([
-                                    'agreement/index',
-                                    'id' => $model->id
-                                ]));
+//                             $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
+//                                 ->count() . ']', Url::toRoute([
+//                                     'agreement/index',
+//                                     'id' => $model->id
+//                                 ]));
                             
                             $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
                                 ->count() . ']', Url::toRoute([

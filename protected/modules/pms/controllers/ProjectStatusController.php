@@ -147,19 +147,29 @@ class ProjectStatusController extends TController
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
         $model->date = date('Y-m-d');
         $model->work_time = "00:00:00";
-        
-        
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if ($project == null ) {
+                throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            if (! $project->isActive()) {
+                throw new NotFoundHttpException('The requested Project is not in a valid state.');
+            }
+            $model->project_id = $id;
+        }
+
         $today_status = ProjectStatus::find()->where([
             'date' => $model->date,
             'project_id' => $model->project_id,
             'created_by_id' => Yii::$app->user->id
         ])->one();
-        
+
         if ($today_status != null) {
-          
+
             return $this->redirect($today_status->getUrl('update'));
         }
-        
+
         $statusCount = ProjectStatus::find()->where([
             'created_by_id' => Yii::$app->user->id,
             'state_id' => ProjectStatus::STATE_SUBMITTED
@@ -171,15 +181,7 @@ class ProjectStatusController extends TController
             if ($statusCount == self::ALLOWED_PENIDNG_STATUS_COUNT)
                 $model->addError('project_id', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
         }
-        if (is_numeric($id)) {
-            $user = Project::findOne($id);
-            if ($user == null) {
-                throw new NotFoundHttpException('The requested Project does not exist.');
-            }
 
-            $model->project_id = $id;
-        }
-       
         $work_time = $model->todayProjectWorkTime();
         $work_time += $model->todayRequestWorkTime();
 
@@ -195,10 +197,10 @@ class ProjectStatusController extends TController
         }
 
         if ($model->load($post)) {
-                
+
             $worktime = $post['ProjectStatus']['work_time'];
             $minute = ProjectStatus::getSeconds($worktime);
-            
+
             $model->release_info = isset($model->release_info) ? $model->release_info : "";
 
             if (isset($post['ProjectStatus']['confirm'])) {
@@ -214,18 +216,18 @@ class ProjectStatusController extends TController
                 $model->addError('project_id', "Project is in " . $model->project->getState() . " State");
             }
             if (! $model->hasErrors()) {
-              
+
                 if ($model->save()) {
                     return $this->goBack($model->getUrl());
                 }
             }
         }
         $this->updateMenuItems();
-        
+
         if ($work_time != null && $work_time != "00:00:00") {
             $model->work_time = Yii::$app->formatter->asDuration($work_time);
         }
-        
+
         return $this->render('add', [
             'model' => $model
         ]);
@@ -340,9 +342,9 @@ class ProjectStatusController extends TController
                 ProjectStatus::STATE_REJECTED
             ]
         ]);
-            $dataProvider->query->andWhere([
-                't.created_by_id' => \Yii::$app->user->id
-            ]);
+        $dataProvider->query->andWhere([
+            't.created_by_id' => \Yii::$app->user->id
+        ]);
         $this->updateMenuItems();
         return $this->render('rejected', [
             'searchModel' => $searchModel,

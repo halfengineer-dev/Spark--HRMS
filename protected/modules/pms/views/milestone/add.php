@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 	<div class="panel">
 
 		<div class="milestone-create">
-	<?=  \app\components\PageHeader::widget(); ?>
+	<?=  \app\components\PageHeader::widget(["model"=>$model->project]); ?>
 </div>
 
 	</div>

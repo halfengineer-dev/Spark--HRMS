@@ -649,10 +649,29 @@ class Record extends \app\components\TActiveRecord
 
     public static function sync($date)
     {
-        $active_users = User::findActive()->andWhere([
+        $active_users = User::find()->alias('u')->joinWith('profile as p');
+        $active_users->andWhere([
             '!=',
-            'role_id',
+            'u.role_id',
             User::ROLE_ADMIN
+        ]);
+        // / to ignore user user joined later than this date and exit before this date
+        $active_users->andWhere([
+            '<',
+            'p.joining_date',
+            $date
+        ]);
+        $active_users->andWhere([
+            'or',
+            [
+                '>=',
+                'p.exit_date',
+                $date
+            ],
+            [
+
+                'p.exit_date' => null
+            ]
         ]);
         {
             // update previous day attendance
