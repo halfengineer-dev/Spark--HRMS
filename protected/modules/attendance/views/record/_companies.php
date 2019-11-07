@@ -124,6 +124,14 @@ $form = TActiveForm::begin([
         'id' => 'record-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'enableRowClick' =>false,
+        'rowOptions' => function ($model) {
+            if ($model->isDelayed()) {
+                return [
+                    'class' => 'danger'
+                ];
+            }
+        },
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
@@ -171,7 +179,7 @@ $form = TActiveForm::begin([
                 'attribute' => 'total_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTotalWorkHours();
+                    return $data->getTotalWorkHours();
                 }
             ],
             'is_verified:boolean',
@@ -181,7 +189,7 @@ $form = TActiveForm::begin([
                     return $data->getStatus();
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
@@ -193,10 +201,9 @@ $form = TActiveForm::begin([
                 'template' => '{view}{update}{delete}',
                 'buttons' => [
                     'update' => function ($url, $model, $key) {
-                    return Html::a("<span class='fa fa-pencil' title='Update'></span> ",$url,[
-                                 'class' => 'openModal btn btn-info'
-                            ]);
-                        
+                        return Html::a("<span class='fa fa-pencil' title='Update'></span> ", $url, [
+                            'class' => 'openModal btn btn-info'
+                        ]);
                     }
                 ]
             ]
@@ -204,20 +211,20 @@ $form = TActiveForm::begin([
     ]);
     ?>
     <?php
-yii\bootstrap\Modal::begin([
-    'id' => 'modal',
-    'size' => 'modal-lg',
-    'header' => '<strong>Update  Attendence</strong>'
-]);
-yii\bootstrap\Modal::end();
+    yii\bootstrap\Modal::begin([
+        'id' => 'modal',
+        'size' => 'modal-lg',
+        'header' => '<strong>Update  Attendence</strong>'
+    ]);
+    yii\bootstrap\Modal::end();
 
-$this->registerJs("$(function() {
+    $this->registerJs("$(function() {
    $('.openModal').click(function(e) {
      e.preventDefault();
      $('#modal').modal('show').find('.modal-body').load($(this).attr('href'));
    });
 });");
-?>
+    ?>
 <?php Pjax::end(); ?>
 <script>
 $('#record-company_id').on('change', function (e) { 
