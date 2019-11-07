@@ -570,20 +570,20 @@ class Milestone extends \app\components\TActiveRecord
         return $total;
     }
 
-    public static function getNewMilestones($date, $company_id = null)
+    public static function getNewMilestones($dates, $company_id = null)
     {
-        $query = self::find()->alias('t')->cache();
+        $query = self::find()->alias('m')->cache();
         $query->where([
             'not in',
-            't.state_id',
+            'm.state_id',
             [
                 self::STATE_INCOMPLETE
             ]
         ]);
         $query->andWhere([
-            'like',
-            '(`t`.`created_on`)',
-            $date
+            'in',
+            'DATE(m.created_on)',
+            $dates
         ]);
 
         if ($company_id != null) {
@@ -597,12 +597,12 @@ class Milestone extends \app\components\TActiveRecord
 
     public static function getCompletedMilestoneAmount($date, $company_id = null)
     {
-        $query = self::find()->alias('t')->cache();
+        $query = self::find()->alias('m')->cache();
         $query->andWhere([
-            'DATE(`t`.`actual_end_date`)' => $date
+            'DATE(`m`.`actual_end_date`)' => $date
         ]);
         $query->andWhere([
-            '`t`.`state_id`' => self::STATE_COMPLETED
+            '`m`.`state_id`' => self::STATE_COMPLETED
         ]);
         $query->sum('amount');
         if ($company_id != null) {

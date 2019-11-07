@@ -8,6 +8,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
+use app\modules\pms\models\Milestone;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -66,7 +67,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
                 'name' => 'date',
                 'attribute' => 'date',
                 'value' => $date,
-               // 'dateFormat' => 'yyyy-MM',
+                // 'dateFormat' => 'yyyy-MM',
                 'options' => [
                     'autoclose' => true,
                     'endDate' => date("Y-m-d"),
@@ -88,7 +89,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
          <div class="col-sm-4">
 						<div class="well extended-summary pull-right">
 
-	Total Milestone Amount : <?php echo $model->getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
+	Total Milestone Amount : <?php echo Milestone::getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
 
 						</div>
 					</div>

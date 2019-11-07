@@ -8,6 +8,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
+use app\modules\pms\models\Invoice;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -83,7 +84,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
          <div class="col-sm-4">
 						<div class="well extended-summary pull-right">
 
-    Total Paid Amount : <?php echo $model->last7DaysPaid( $dates,$company_id); ?> ( USD ) <br>
+    Total Paid Amount : <?php echo Invoice::last7DaysPaid( $dates,$company_id); ?> ( USD ) <br>
 
 						</div>
 					</div>
