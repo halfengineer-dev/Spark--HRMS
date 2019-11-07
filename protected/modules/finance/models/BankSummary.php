@@ -392,7 +392,7 @@ class BankSummary extends \app\components\TActiveRecord
 
     public function getControllerID()
     {
-        return '/finance/' . parent::getControllerID();
+        return '/finance/bank-summary' ;//. parent::getControllerID();
     }
 
     public static function addTestData($count = 1)

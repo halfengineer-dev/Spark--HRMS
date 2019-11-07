@@ -89,7 +89,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('FinanceBankSummaries', 'financeBankSummaries', 'FinanceBankSummary', $model /* ,null,true */);
+$this->context->addPanel('Summary', 'financeBankSummaries', 'BankSummary', $model /* ,null,true */);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
