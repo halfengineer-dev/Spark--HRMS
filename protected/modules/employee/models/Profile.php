@@ -281,7 +281,7 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'profile_image',
+                   // 'profile_image',
                     'private_email'
                 ],
                 'string',

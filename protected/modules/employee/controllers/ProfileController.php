@@ -13,6 +13,9 @@ namespace app\modules\employee\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\File;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\employee\models\Designation;
@@ -21,8 +24,7 @@ use app\modules\employee\models\search\Profile as ProfileSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
+use yii\web\UploadedFile;
 
 /**
  * ProfileController implements the CRUD actions for Profile model.
@@ -95,13 +97,16 @@ class ProfileController extends TController
 
     {
         if ($id == null) {
-            $id =  Yii::$app->user->id;
+            $id = Yii::$app->user->id;
         }
         try {
             $model = $this->findModel($id);
         } catch (HttpException $e) {
-            if ( $e->statusCode == '404'){
-                return $this->redirect(['add','id' => $id]);
+            if ($e->statusCode == '404') {
+                return $this->redirect([
+                    'add',
+                    'id' => $id
+                ]);
             }
         }
         $this->updateMenuItems($model);
@@ -176,8 +181,17 @@ class ProfileController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        $old_image = $model->profile_image;
+        if ($model->load($post)) {
+            $model->profile_image = $old_image;
+            $uploaded_file = UploadedFile::getInstance($model,'profile_image');
+            if ($uploaded_file != null) {
+                $file = File::add($model, $uploaded_file);
+                $model->profile_image = $file->id;
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -189,7 +203,7 @@ class ProfileController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Profile::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
