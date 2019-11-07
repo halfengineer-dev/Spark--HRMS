@@ -438,10 +438,19 @@ class Permission extends \app\components\TActiveRecord
                 case self::STATE_FIXED:
                     break;
                 case self::STATE_NEW:
+                    return false;
                     break;
                 case self::STATE_ASSIGNED:
+                    if ( $this->createdBy->isSelf())
+                    {
+                        return false;
+                    }
                     break;
                 case self::STATE_INPROGRESS:
+                    if ( !$this->assignTo->isSelf())
+                    {
+                        return false;
+                    }
                     break;
                 case self::STATE_UNDERREVIEW:
                     if (empty($this->conclusion)) {
