@@ -25,7 +25,8 @@ class Department extends DepartmentModel
             [
                 [
                     'id',
-                    'state_id'
+                    'state_id',
+                    'type_id'
                 ],
                 'integer'
             ],
@@ -86,7 +87,8 @@ class Department extends DepartmentModel
         }
 
         $query->andFilterWhere([
-            'd.state_id' => $this->state_id
+            'd.state_id' => $this->state_id,
+            'd.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([

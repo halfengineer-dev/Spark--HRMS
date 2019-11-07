@@ -42,13 +42,15 @@ class Department extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
-    
-    const TYPE_TECHNICAL = 1;
-    
+
+    const TYPE_TECHNICAL = 0;
+
+    const TYPE_PARTNERS = 1;
+
     const TYPE_MARKETTING = 2;
-    
+
     const TYPE_HR_AND_ADMIN = 3;
+
     public static function findByTitle($title)
     {
         return static::find()->where([
@@ -107,6 +109,7 @@ class Department extends \app\components\TActiveRecord
     {
         return [
             self::TYPE_TECHNICAL => "Technical",
+            self::TYPE_PARTNERS => "Partner",
             self::TYPE_MARKETTING => "Marketting",
             self::TYPE_HR_AND_ADMIN => "Hr & Admin"
         ];

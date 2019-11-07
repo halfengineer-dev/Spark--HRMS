@@ -28,26 +28,36 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'department-detail-view',
+    <?php
+
+    echo \app\components\TDetailView::widget([
+        'id' => 'department-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
-           // 'title',
+            // 'title',
             'email:email',
             [
-			'attribute' => 'type_id',
-			'format'=>'raw',
-			'value' => $model->getType(),],
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'value' => $model->getType()
+            ],
             [
-			'attribute' => 'manager_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('manager_id'),
-			],
-            'created_on:datetime',
-        ],
-    ]) ?>
+                'attribute' => 'manager_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('manager_id')
+            ],
+            [
+                'attribute' => 'users',
+                'format' => 'raw',
+                'value' => $model->getUsers()->count()
+            ],
+            'created_on:datetime'
+        ]
+    ])?>
 
 
 <?php  ?>
