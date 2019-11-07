@@ -410,8 +410,7 @@ class TeamController extends TController
                 'type_id' => \Yii::$app->user->identity->type_id
             ]);
         }
-        $model = $dataProvider->getModels();
-        Team::todo($model);
+        Team::todo($dataProvider);
         Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Your todo message has been sent successfully.');
         return $this->redirect('todo');
     }

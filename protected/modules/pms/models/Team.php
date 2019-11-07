@@ -351,14 +351,14 @@ class Team extends \app\components\TActiveRecord
         return round($totalrate, 2);
     }
 
-    public static function todo($models)
+    public static function todo($dataProvider)
     {
         //$departmentPC = Department::findByTitle('PC');
         $date = date('Y-m-d');
         $department = Yii::$app->user->identity->department;
         $from = Yii::$app->user->identity->email;
         $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/todo.php', [
-            'models' => $models
+            'dataProvider' => $dataProvider
         ]);
 
         $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";
@@ -366,6 +366,11 @@ class Team extends \app\components\TActiveRecord
         $to_mails = [
             $department->email
         ];
+        
+        if ( $department->type_id == Department::TYPE_TECHNICAL)
+        {
+            $to_mails[] = 'pc@toxsltech.com';
+        }
 
         foreach ($to_mails as $to) {
             $response = EmailQueue::add([

@@ -2,10 +2,10 @@
 use app\modules\pms\models\Task;
 ?>
 <tr>
-	<td style="padding:20px 40px;">
-			<h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hello Team,</h3>
-			<p>Following is today's ToDo List</p>
-			<table cellspacing="0" cellpadding="0" border="1"
+	<td style="padding: 20px 40px;">
+		<h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hello Team,</h3>
+		<p>Today's ToDo List</p>
+		<table cellspacing="0" cellpadding="0" border="1"
 			class="release_sheet" width="100%">
 			<thead>
 				<tr>
@@ -14,19 +14,20 @@ use app\modules\pms\models\Task;
 				</tr>
 			</thead>
 			<tbody>
-				<tbody>
-			<?php 
-		    	  foreach($models as $user) {	 
-		    ?>
+			
+			
+			<tbody>
+			<?php
+            foreach ($dataProvider->each() as $user) {
+    ?>
 			<tr>
-     			<td><?php echo $user->full_name; ?></td>
-     			<td><?php echo Task::getMyTasksFormatted($user->id);?></td>
-  			</tr>
+					<td><?php echo $user->full_name; ?></td>
+					<td><?php echo Task::getMyTasksFormatted($user->id);?></td>
+				</tr>
   			<?php } ?>
 		</tbody>
-		</tbody>
+			</tbody>
 		</table>
 	</td>
 </tr>
-  
-  
+
