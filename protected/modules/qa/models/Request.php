@@ -252,12 +252,7 @@ class Request extends \app\components\TActiveRecord
     
     public function getAssignedOptions()
     {
-        $assignTo = User::findActive()->andWhere([
-            'type_id' => '9'
-        ])
-        ->cache()
-        ->all();
-        return self::listData($assignTo);
+        return User::getActiveUsers();
     }
     
     public function beforeValidate()
