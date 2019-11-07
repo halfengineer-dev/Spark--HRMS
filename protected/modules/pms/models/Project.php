@@ -1819,4 +1819,13 @@ class Project extends \app\components\TActiveRecord
         }
         return $context;
     }
+
+    public function isActive()
+    {
+        return in_array($this->state_id, [
+            self::STATE_DEV,
+            self::STATE_MAINTANCE,
+            self::STATE_PLAN
+        ]);
+    }
 }
