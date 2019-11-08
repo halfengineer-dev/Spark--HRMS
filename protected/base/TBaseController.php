@@ -60,16 +60,6 @@ abstract class TBaseController extends Controller
 
     public function beforeAction($action)
     {
-        if ('YII_ENV' == 'dev') {
-            if (! $this->checkIPAccess() && ! in_array(Yii::$app->controller->id, [
-                'log',
-                'candidate',
-                'email-queue',
-                'campaign-email'
-            ])) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.' . Yii::$app->request->userIP));
-            }
-        }
 
         if (! Yii::$app->user->isGuest) {
             $this->layout = 'main';
@@ -134,7 +124,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::hasRole('Manager')),
-                self::addMenu(Yii::t('app', 'Team Montly Feedback'), '///review/feedback/team-monthly-review', 'flag', User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Team Monthly Feedback'), '///review/feedback/team-monthly-review', 'flag', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', (! User::isGuest()))
             ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasDepartment("HR") && User::hasRole('Manager'), [
