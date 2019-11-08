@@ -71,7 +71,8 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('employee_id');
                 }
             ], */
-            'created_on:datetime',
+            'effective_from_date:date',
+            'next_review_date:date',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

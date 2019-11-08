@@ -614,11 +614,10 @@ class Record extends \app\components\TActiveRecord
     public function isDelayed()
     {
         $time = $this->getTotalTime();
-        if (strtotime($time) < strtotime("09:30") && $this->state_id == self::STATE_PRESENT) {
+        $worktime = 33480;
+        if ($time < $worktime && $this->state_id == self::STATE_PRESENT) {
             return true;
-        } elseif (strtotime($time) >= strtotime("09:30")) {
-            return false;
-        }
+        } 
     }
 
     /**

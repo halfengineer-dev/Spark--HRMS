@@ -208,6 +208,13 @@ class Package extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'effective_from_date',
+                    'next_review_date'
+                ],
+                'string'
+            ],
+            [
+                [
                     'created_by_id'
                 ],
                 'exist',
@@ -520,7 +527,7 @@ class Package extends \app\components\TActiveRecord
         $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt;
         return $this->total;
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRole('Manager')) {

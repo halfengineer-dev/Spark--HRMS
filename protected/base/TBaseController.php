@@ -176,15 +176,15 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar-o', (! User::isGuest())),
+                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar-o', (User::hasRankGreaterThan(9000))),
                 self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000))
             ]);
         }
-        if (TModule::isAllowed('qa')) {
+        if (yii::$app->hasModule('qa')) {
             $nav_left['qa'] = self::addMenu(Yii::t('app', 'QA'), '#', 'key ', User::hasRole('Employee'), [
-                self::addMenu(Yii::t('app', 'Home'), '//qa', 'lock', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Home'), '//qa', 'lock', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Requests'), '//qa/request', 'lock', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Bugs'), '//qa/issue', 'lock', User::hasRole('Employee'))
             ]);
@@ -223,6 +223,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Templates'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Calendar'), '//hris/calendar', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'lock', User::isAdmin())
             ]);
         }
@@ -249,12 +250,13 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Access-Cards'), '//attendance/access-card', 'file', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Events'), '//attendance/event', 'lock', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Holidays'), '//attendance/holiday', 'lock', User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'lock',  User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'lock', User::hasDepartment("HR")),
                 self::addMenu(\Yii::t('app', 'Machines'), '//attendance/machine', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::hasDepartment("HR"))
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::hasDepartment("HR")),
+                self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'lock', User::hasDepartment("HR"))
             ]);
         }
-        
+
         if (TModule::isAllowed('review'))
             $nav_left['review'] = \app\modules\review\Module::subNav();
         if (TModule::isAllowed('payroll'))

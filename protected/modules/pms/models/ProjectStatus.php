@@ -53,13 +53,13 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(10000))
             return true;
 
-        if (User::hasDepartment("HR") && User::hasRankGreaterThan(1000))
+        if (User::hasRankGreaterThan(1000) && $this->createdBy->type_id == Yii::$app->user->identity->type_id)
             return true;
 
         if ($this->project->manager_id == Yii::$app->user->identity->id)
             return true;
 
-        return parent::isAllowed();
+        return false;
     }
 
     const STATE_DRAFT = 0;
@@ -358,14 +358,14 @@ class ProjectStatus extends \app\components\TActiveRecord
 
             switch ($this->state_id) {
                 case self::STATE_APPROVED:
-                    if (!User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
+                    if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
                         return false;
 
                     break;
                 case self::STATE_DRAFT:
                     return false;
                 case self::STATE_REJECTED:
-                    if (!User::isAdmin() &&  $this->created_by_id == Yii::$app->user->id)
+                    if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
                         return false;
 
                 case self::STATE_SUBMITTED:
@@ -404,11 +404,11 @@ class ProjectStatus extends \app\components\TActiveRecord
         foreach ($tasks as $task) {
             $this->work_done .= $task->linkify() . '[' . $task->getState() . ']' . "<br/>";
             if (! empty($task->commits)) {
-                $this->work_done .=  "Commits :-" . "<br/>";
+                $this->work_done .= "Commits :-" . "<br/>";
                 foreach ($task->commits as $commit) {
-                    $this->work_done .=   $commit->linkify() . "<br/>";
+                    $this->work_done .= $commit->linkify() . "<br/>";
                 }
-            } 
+            }
         }
 
         return $work_time;
@@ -546,7 +546,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function getWorkTime()
     {
-        return Yii::$app->formatter->asDuration($this->work_time);//gmdate("H:i:s", $this->work_time);
+        return Yii::$app->formatter->asDuration($this->work_time); // gmdate("H:i:s", $this->work_time);
     }
 
     public function validateProject($attribute, $params)
@@ -563,7 +563,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $valid;
     }
 
-    public function validateTimeField($attribute, $params) 
+    public function validateTimeField($attribute, $params)
     {
         $valid = true;
         $timecheck = '08:30';
