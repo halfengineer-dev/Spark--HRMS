@@ -117,7 +117,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         ]));
                         $this->context->addPanelUrl('Project Status [' . $model->getProjectStatuses()
                             ->count() . ']', Url::toRoute([
-                            'project-status/index',
+                            'project-status/my',
                             'id' => $model->id
                         ]));
                         $this->context->addPanelUrl('ReleaseSheets [' . $model->getReleaseSheetItems()

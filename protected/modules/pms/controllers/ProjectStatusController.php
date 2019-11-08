@@ -95,7 +95,7 @@ class ProjectStatusController extends TController
      *
      * @return mixed
      */
-    public function actionMy()
+    public function actionMy($id)
     {
         $searchModel = new ProjectStatusSearch();
         $params = Yii::$app->request->queryParams;
@@ -468,6 +468,7 @@ class ProjectStatusController extends TController
                     ];
                 }
                 break;
+            case 'my':
             case 'index':
                 {
 
