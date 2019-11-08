@@ -53,6 +53,16 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
+                            'rejected',
+                            'index'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=10000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'rejected'
                         ],
                         'allow' => true,
@@ -62,7 +72,7 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
+                            'my',
                             'add',
                             'view',
                             'update',
@@ -85,7 +95,7 @@ class ProjectStatusController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id = null)
+    public function actionMy()
     {
         $searchModel = new ProjectStatusSearch();
         $params = Yii::$app->request->queryParams;
@@ -118,7 +128,40 @@ class ProjectStatusController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-
+    /**
+     * Lists all ProjectStatus models.
+     *
+     * @return mixed
+     */
+    public function actionIndex($id = null)
+    {
+        $searchModel = new ProjectStatusSearch();
+        $params = Yii::$app->request->queryParams;
+        
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['ProjectStatus']['project_id'] = $project->id;
+        }
+        $dataProvider = $searchModel->search($params);
+       
+        $this->updateMenuItems($searchModel);
+        
+        if (\yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
+            ]);
+        }
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
     /**
      * Displays a single ProjectStatus model.
      *

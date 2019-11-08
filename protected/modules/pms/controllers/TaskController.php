@@ -85,7 +85,6 @@ class TaskController extends TController
                     [
                         'actions' => [
                             'project',
-                            // 'issue',
                             'view',
                             'more',
                             'conclusion',
