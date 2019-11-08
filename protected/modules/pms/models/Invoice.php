@@ -626,7 +626,7 @@ class Invoice extends \app\components\TActiveRecord
         return self::getTotalAmount($query);
     }
 
-    public function last7DaysPaid($dates, $company_id = null)
+    public static function last7DaysPaid($dates, $company_id = null)
     {
         $query = self::find()->alias('i')->cache();
 
