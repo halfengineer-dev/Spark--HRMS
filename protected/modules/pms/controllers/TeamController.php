@@ -177,35 +177,20 @@ class TeamController extends TController
         $dataProvider->query->andWhere([
             'state_id' => User::STATE_ACTIVE
         ]);
+        $dataProvider->query->joinWith('department as d');
 
-        // Non techincal Team Work
-        if (! in_array(\Yii::$app->user->identity->type_id, [
-            5,
-            6,
-            8,
-            12,
-            15,
-            16
-        ])) {
+        // techincal Team Work
+        if (! User::isAdmin()) {
+            if (\Yii::$app->user->identity->department->type_id == 0) {
 
-            $dataProvider->query->andWhere([
-                'not in',
-                'type_id',
-                [
-                    5,
-                    6,
-                    8,
-                    12,
-                    15,
-                    16
-                ]
-            ]);
-        } else {
-            /*
-             * $dataProvider->query->andWhere([
-             * 'type_id' => \Yii::$app->user->identity->type_id
-             * ]);
-             */
+                $dataProvider->query->andWhere([
+                    'd.type_id' => 0
+                ]);
+            } else {
+                $dataProvider->query->andWhere([
+                    'type_id' => \Yii::$app->user->identity->type_id
+                ]);
+            }
         }
 
         return $this->render('todo', [
@@ -410,7 +395,7 @@ class TeamController extends TController
                 'type_id' => \Yii::$app->user->identity->type_id
             ]);
         }
-        Team::todo($dataProvider);
+        Team::todo($dataProvider->query);
         Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Your todo message has been sent successfully.');
         return $this->redirect('todo');
     }

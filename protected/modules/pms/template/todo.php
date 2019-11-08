@@ -18,7 +18,7 @@ use app\modules\pms\models\Task;
 			
 			<tbody>
 			<?php
-            foreach ($dataProvider->each() as $user) {
+			foreach ($query->each() as $user) {
     ?>
 			<tr>
 					<td><?php echo $user->full_name; ?></td>

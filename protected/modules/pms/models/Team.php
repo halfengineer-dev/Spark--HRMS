@@ -351,14 +351,14 @@ class Team extends \app\components\TActiveRecord
         return round($totalrate, 2);
     }
 
-    public static function todo($dataProvider)
+    public static function todo($query)
     {
         //$departmentPC = Department::findByTitle('PC');
         $date = date('Y-m-d');
         $department = Yii::$app->user->identity->department;
         $from = Yii::$app->user->identity->email;
         $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/todo.php', [
-            'dataProvider' => $dataProvider
+            'query' => $query
         ]);
 
         $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";

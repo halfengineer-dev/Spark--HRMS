@@ -2697,7 +2697,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if (User::hasDepartment('HR') || User::hasRole('GeneralManager')) {
             return true;
         }
-        return parent::isAllowed();
+        if ($this instanceof User) {
+            
+            return ($this->id == Yii::$app->user->id);
+        }
+        return false;
     }
 
     public function getIsPresent($badge = true)
