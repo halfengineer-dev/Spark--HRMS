@@ -26,6 +26,7 @@ use app\modules\qa\models\Issue;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Team;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -112,6 +113,13 @@ class TaskController extends TController
         $params = Yii::$app->request->queryParams;
 
         $dataProvider = $searchModel->search($params);
+
+        $dataProvider->query->andWhere([
+            'in',
+            'p.id',
+            Team::myProjects()
+        ]);
+
         $this->updateMenuItems($searchModel);
 
         return $this->render('index', [

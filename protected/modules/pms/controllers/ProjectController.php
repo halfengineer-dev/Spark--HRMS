@@ -206,6 +206,7 @@ class ProjectController extends TController
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+       
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,

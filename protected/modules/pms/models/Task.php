@@ -1488,21 +1488,17 @@ class Task extends \app\components\TActiveRecord
             return true;
         }
 
-        if (Yii::$app->user->identity->hasRole('Manager') || Yii::$app->user->identity->hasRole('Business')) {
+        if (Yii::$app->user->identity->department->type_id == $this->assignTo->department->type_id) {
             return true;
         }
 
-        if (Yii::$app->user->identity->type_id == 9) {
+        if (Yii::$app->user->identity->type_id == $this->assignTo->type_id) {
             return true;
         }
 
-        if (Yii::$app->user->identity->type_id == isset($this->assignTo) ? $this->assignTo->type_id : "") {
-            return true;
-        }
-
-        if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
+        if (! User::isAdmin() && $this->project->is_public == self::IS_PRIVATE)
             return false;
 
-        return parent::isAllowed();
+        return false;
     }
 }

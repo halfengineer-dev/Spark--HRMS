@@ -130,17 +130,26 @@ class Project extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if (User::hasRole("Directors"))
+        if (User::isAdmin())
             return true;
 
         if ($this->isInTeam()) {
             return true;
         }
+        if ($this->hasAttribute('manager_id') && ($this->manager_id == Yii::$app->user->id)) {
+            return true;
+        }
 
-        if (! User::hasRole("Directors") && $this->is_public == self::IS_PRIVATE)
+        if (Yii::$app->user->identity->department->type_id == 0 && in_array($this->project->type_id, [
+            5,
+            6
+        ])) {
+            return false;
+        }
+        if (! User::isAdmin() && $this->project->is_public == self::IS_PRIVATE)
             return false;
 
-        return parent::isAllowed();
+        return false;
     }
 
     public static function getClientOptions()

@@ -5,7 +5,6 @@
  */
 namespace app\modules\pms\models\search;
 
-use app\models\User;
 use app\modules\pms\models\Task as TaskModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
