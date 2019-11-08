@@ -158,7 +158,8 @@ class UserStatus extends \app\components\TActiveRecord
                     'date',
                     'work_done',
                     'created_by_id',
-                    'work_time'
+                    'work_time',
+                   // 'work_pending'
                 ],
                 'required'
             ],
@@ -232,7 +233,7 @@ class UserStatus extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'date' => Yii::t('app', 'Date'),
             'work_done' => Yii::t('app', 'Work Done'),
-            'work_pending' => Yii::t('app', 'Work Pending'),
+            'work_pending' => Yii::t('app', 'What I Learn Today'),
             'work_time' => Yii::t('app', 'Work Time'),
             'extra_work' => Yii::t('app', 'Extra Work'),
             'extra_time' => Yii::t('app', 'Extra Time'),

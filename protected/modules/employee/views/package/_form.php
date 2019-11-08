@@ -58,7 +58,33 @@ use yii\helpers\Url;
 		 <?php echo $form->field($model, 'insurance')->textInput()  ?>
 		 	
 		 <?php echo $form->field($model, 'total')->textInput(['readonly'=> true])->label("Total Deductions")  ?>
-	
+		 
+		 	 <?php
+
+    echo $form->field($model, 'effective_from_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
+	     	 <?php
+
+        echo $form->field($model, 'next_review_date')->widget(yii\jui\DatePicker::class, [
+            // 'dateFormat' => 'php:Y-m-d',
+            'options' => [
+                'class' => 'form-control'
+            ],
+            'clientOptions' => [
+                'minDate' => date('Y-m-d'),
+                'changeMonth' => true,
+                'changeYear' => true
+            ]
+        ])?>
 	<?php if(User::isAdmin()){?>	 
 	<?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
@@ -74,12 +100,13 @@ use yii\helpers\Url;
 
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?php if($model->isNewRecord){?>
+        <?php if(!$model->isNewRecord){?>
         <button class="btn btn-info mb-10" name="update" type="submit"
 				href=<?=Url::toRoute(['add','id'=>$model->employee_id])?>>Update</button>
-      <?php }?>
+      <?php }else{?>
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'package-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
+    <?php }?>
 	</div>
 
     <?php TActiveForm::end(); ?>

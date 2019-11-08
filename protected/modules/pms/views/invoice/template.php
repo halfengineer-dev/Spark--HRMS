@@ -69,7 +69,7 @@ $client = $model->client;
 					</tr>
 					<tr style="text-align: center;">
 						<td  style="white-space:nowrap;text-align: center;"><?= $model->code?></td>
-						<td  style="white-space:nowrap;text-align: center;"><?= \Yii::$app->formatter->asDate($model->created_on, 'medium');?></td>
+						<td  style="white-space:nowrap;text-align: center;"><?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium');?></td>
 						<?php if(isset( $model->gst)){?><td  style="white-space:nowrap;text-align: center;"><?= $model->gst?></td><?php }?>
 					</tr>
 

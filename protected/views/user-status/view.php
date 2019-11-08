@@ -1,5 +1,4 @@
 <?php
-
 use app\modules\workflow\widgets\UserAction;
 
 use app\modules\comment\widgets\CommentsWidget;
@@ -30,7 +29,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="panel-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'user-status-detail-view',
         'model' => $model,
         'columns' => 2,
@@ -55,37 +54,51 @@ echo \app\components\TDetailView::widget([
 		</div>
 	</div>
 
-<div class="row">
-    <div class="col-md-6">
-        <div class="panel">
-            <div class="panel-heading">
-                <h4 class="my-0">Work Done</h4>
-            </div>
-            <div class="panel-body">
-                <p>
+	<div class="row">
+		<div class="col-md-4">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 class="my-0">Work Done</h4>
+				</div>
+				<div class="panel-body">
+					<p>
                       <?php
-					    echo $model->work_done;
-					    ?>
+                    echo $model->work_done;
+                    ?>
                 </p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="panel">
-            <div class="panel-heading">
-                <h4 class="my-0">Extra Work</h4>
-            </div>
-            <div class="panel-body">
-                <p>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 class="my-0">Extra Work</h4>
+				</div>
+				<div class="panel-body">
+					<p>
                    <?php
 
-    					echo $model->extra_work;
-    				?>
+                echo $model->extra_work;
+                ?>
                 </p>
-            </div>
-        </div>
-    </div>
-</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 class="my-0">I Learned Today</h4>
+				</div>
+				<div class="panel-body">
+					<p>
+                      <?php
+                    echo $model->work_pending;
+                    ?>
+                </p>
+				</div>
+			</div>
+		</div>
+	</div>
 <?php
 
 echo UserAction::widget([
@@ -101,8 +114,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>

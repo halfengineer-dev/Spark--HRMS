@@ -798,7 +798,18 @@ class RecordController extends TController
             $profile = Profile::findActive()->andWhere([
                 'company_id' => $company_id
             ]);
+            $profile->andWhere([
+                'or',
+                [
+                    '>=',
+                    'exit_date',
+                    date('Y-m', strtotime('-1 month'))
+                ],
+                [
 
+                    'exit_date' => null
+                ]
+            ]);
             if (! empty($profile)) {
                 foreach ($profile->each() as $user) {
                     $user_ids[] = $user->resume_id;

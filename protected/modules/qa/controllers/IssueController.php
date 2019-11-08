@@ -47,7 +47,7 @@ class IssueController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -65,18 +65,12 @@ class IssueController extends TController
                     [
                         'actions' => [
                             'index',
+
+                            'clone',
+
+                            'view',
                             'add',
                             'update',
-                            'clone'
-                        ],
-                        'allow' => true,
-                        'groups' => [
-                            'QA'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'view',
                             'ajax'
                         ],
                         'allow' => true,
@@ -392,7 +386,7 @@ class IssueController extends TController
                                 'id' => null,
                                 'bug' => $model->id
                             ]),
-                            'visible' => User::hasRankGreaterThan(9000)
+                            'visible' => User::hasRankGreaterThan(1000)
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

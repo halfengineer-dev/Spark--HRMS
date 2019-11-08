@@ -26,7 +26,7 @@ use yii\helpers\Html;
 
 
 
-<div class="col-md-6">
+<div class="col-md-4">
 
 	
 		 <?php
@@ -48,15 +48,12 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
        
 		 <?php echo  $form->field($model, 'work_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_done')->textarea(['rows' => 6]); ?>
 
-		 <?php //echo  $form->field($model, 'work_pending')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_pending')->textarea(['rows' => 6]); */ ?>
-
-		
+	
 	 		
 
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-4">
 		<div class="row">
-			<div class="col-sm-6">
 	 		  <?php
     echo $form->field($model, 'work_time')->widget(TimePicker::className(), [
         'disabled' => true,
@@ -70,8 +67,13 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     ]);
     ?>  
 	 		
-	 		</div>
-			<div class="col-sm-6">
+	     <?php echo  $form->field($model, 'extra_work')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'extra_work')->textarea(['rows' => 6]); */ ?>
+		</div>
+
+
+
+	</div>
+	<div class="col-md-4">
 	 				
 		<?php
 echo $form->field($model, 'extra_time')->widget(TimePicker::className(), [
@@ -85,11 +87,8 @@ echo $form->field($model, 'extra_time')->widget(TimePicker::className(), [
 ]);
 ?>  
 	 		
-	 			</div>
-		</div>
 
-	     <?php echo  $form->field($model, 'extra_work')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'extra_work')->textarea(['rows' => 6]); */ ?>
-		
+		   <?php echo  $form->field($model, 'work_pending')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_pending')->textarea(['rows' => 6]); */ ?>
 
 		 <?php /*echo $form->field($model, 'final_time')->textInput() */ ?>
 	 		

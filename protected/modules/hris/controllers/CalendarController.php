@@ -1,0 +1,175 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
+ */
+namespace app\modules\hris\controllers;
+
+use app\base\RandomColor;
+use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\modules\attendance\models\Record;
+use app\modules\employee\models\Profile;
+use yii2fullcalendar\models\Event;
+use yii\helpers\Url;
+use app\modules\employee\models\Relieve;
+use app\modules\employee\models\Package;
+
+/**
+ * AccessCardController implements the CRUD actions for AccessCard model.
+ */
+class CalendarController extends TController
+{
+
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'index',
+                            'birthday',
+                            'appraisal',
+                            'relieve'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
+
+    /**
+     * Lists all birtday Calendar models.
+     *
+     * @return mixed
+     */
+    public function actionIndex()
+    {
+        $events = [
+
+            [
+                'label' => 'Birthday',
+                'url' => Url::toRoute([
+                    '/hris/calendar/birthday'
+                ])
+            ],
+            [
+                'label' => 'Final Clear and Exits',
+                'url' => Url::toRoute([
+                    '/hris/calendar/relieve'
+                ])
+            ],
+            [
+                'label' => 'Review/Appraisal',
+                'url' => Url::toRoute([
+                    '/hris/calendar/appraisal'
+                ])
+            ]
+        ];
+        return $this->render('index', [
+            'items' => $events
+        ]);
+    }
+
+    /**
+     * Lists all birtday Calendar models.
+     *
+     * @return mixed
+     */
+    public function actionBirthday()
+    {
+        $birthdays = Profile::findActive();
+        $events = [];
+        $cur_year = date('Y');
+        foreach ($birthdays->each() as $model) {
+            $department = isset($model->user) ? $model->user->department : '';
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = "Birthday " . $model->full_name . '[' . $department . ']';
+            $event->url = $model->url;
+            $event->start = date($cur_year . '-m-d', strtotime($model->date_of_birth));
+            $event->backgroundColor = RandomColor::fromText($model);
+            $events[] = $event;
+        }
+
+        return $this->render('_calendar', [
+            'events' => $events
+        ]);
+    }
+
+    /**
+     * Lists all Relieve Calendar models.
+     *
+     * @return mixed
+     */
+    public function actionRelieve()
+    {
+        $relieves = Relieve::find()->where([
+            '>=',
+            'last_working_date',
+            date('Y-m')
+        ]);
+        $events = [];
+        foreach ($relieves->each() as $model) {
+            $department = isset($model->employee) ? $model->employee->user->department : '';
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = "Relieve " . $model->employee->full_name . '[' . $department . ']';
+            $event->url = $model->url;
+            $event->start = date('Y-m-d', strtotime($model->last_working_date));
+            $event->backgroundColor = RandomColor::fromText($model);
+            $events[] = $event;
+        }
+
+        return $this->render('_calendar', [
+            'events' => $events
+        ]);
+    }
+
+    /**
+     * Lists all Appraisal Calendar models.
+     *
+     * @return mixed
+     */
+    public function actionAppraisal()
+    {
+        $reviews = Package::find()->where([
+            '>=',
+            'next_review_date',
+            date('Y-m')
+        ]);
+        $events = [];
+        foreach ($reviews->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = "Review " . $model->employee->full_name . '[' . $department . ']';
+            $event->url = $model->url;
+            $event->start = date('Y-m-d', strtotime($model->next_review_date));
+            $event->backgroundColor = RandomColor::fromText($model);
+            $events[] = $event;
+        }
+
+        return $this->render('_calendar', [
+            'events' => $events
+        ]);
+    }
+}
+
+?>

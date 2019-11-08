@@ -18,6 +18,7 @@ use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\asset\models\Device;
 use app\modules\asset\models\Information;
 use app\modules\asset\models\Log;
+use app\modules\asset\models\Type;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Holiday;
 use app\modules\attendance\models\LeaveRequest;
@@ -25,6 +26,7 @@ use app\modules\attendance\models\Record;
 use app\modules\employee\models\AwardType;
 use app\modules\employee\models\Designation;
 use app\modules\employee\models\Document as EmployeeDocument;
+use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Template;
@@ -50,7 +52,6 @@ use yii\base\Exception;
 use yii\helpers\Console;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
-use app\modules\asset\models\Type;
 
 /**
  * Import data from another server
@@ -1933,7 +1934,7 @@ class MigrateDataController extends TMigrateDataController
             foreach ($missingUserIds as $id) {
                 $this->saveProfileId($id, true);
             }
-        }else{
+        } else {
             $this->saveProfileId($id, true);
         }
     }
@@ -1971,5 +1972,45 @@ class MigrateDataController extends TMigrateDataController
             Console::updateProgress($key, $count);
         }
         Console::endProgress();
+    }
+
+    public function actionUpdateAppraisal()
+    {
+        self::log(__FUNCTION__);
+        $i = 0;
+        $count = User::find()->count();
+        $query = User::find();
+        foreach ($query->each() as $key => $user) {
+            $i ++;
+            $url = SERVER_URL . "/api/user/view/id/" . $user->id;
+            $url .= '?full=1';
+
+            $data_json = @file_get_contents($url);
+            $data = json_decode($data_json, true);
+
+            if ($data != null) {
+                if (! empty($data['detail']['salaries'])) {
+                    self::log(__FUNCTION__ . ":UserId: " . $user->id . PHP_EOL);
+                    if (! empty($data['detail']['salaries'])) {
+                        $salaries = $data['detail']['salaries'];
+                        foreach ($salaries as $salary) {
+                            self::log(__FUNCTION__ . ": Updating Salary : " . $salary['id'] . PHP_EOL);
+                            $model = Package::findOne($salary['id']);
+                            if ($model == null) {
+                                continue;
+                            }
+                            $model->effective_from_date = $salary['start_date'];
+                            $model->next_review_date = $salary['next_date'];
+
+                            $model->updateAttributes([
+                                'next_review_date',
+                                'effective_from_date'
+                            ]);
+                            $this->getFeedCommentFiles($model, 'Salary');
+                        }
+                    }
+                }
+            }
+        }
     }
 }
