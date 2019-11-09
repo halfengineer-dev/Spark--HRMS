@@ -503,13 +503,17 @@ class Record extends \app\components\TActiveRecord
 
     public function getTotalTime()
     {
-        $in_time = $this->getInTimeOptions();
-        $out_time = $this->getOutTimeOptions();
-
-        if ($out_time) {
-            $this->total_time = (integer) $out_time - (integer) $in_time;
-            return $this->total_time;
+        if ($this->type_id == Record::TYPE_AUTO) {
+            $in_time = $this->getInTimeOptions();
+            $out_time = $this->getOutTimeOptions();
+            if ($out_time) {
+                $this->total_time = (integer) $out_time - (integer) $in_time;
+                return $this->total_time;
+            }
         }
+        $this->total_time = $this->out_time - $this->in_time;
+        return $this->total_time;
+       
         return 0;
     }
 
@@ -617,7 +621,7 @@ class Record extends \app\components\TActiveRecord
         $worktime = 33480;
         if ($time < $worktime && $this->state_id == self::STATE_PRESENT) {
             return true;
-        } 
+        }
     }
 
     /**
