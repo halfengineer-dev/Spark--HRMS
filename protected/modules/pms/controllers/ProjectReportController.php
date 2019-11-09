@@ -104,21 +104,22 @@ class ProjectReportController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd( $id)
     {
         $model = new ProjectReport();
         $model->loadDefaultValues();
         $model->state_id = ProjectReport::STATE_ACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if ($project == null ) {
+                throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            if (! $project->isActive()) {
+                throw new NotFoundHttpException('The requested Project is not in a valid state.');
+            }
+            $model->project_id = $id;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
