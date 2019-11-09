@@ -72,7 +72,7 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            'my',
+                            'project',
                             'add',
                             'view',
                             'update',
@@ -95,7 +95,7 @@ class ProjectStatusController extends TController
      *
      * @return mixed
      */
-    public function actionMy($id)
+    public function actionProject($id)
     {
         $searchModel = new ProjectStatusSearch();
         $params = Yii::$app->request->queryParams;
@@ -109,11 +109,6 @@ class ProjectStatusController extends TController
             $params['ProjectStatus']['project_id'] = $project->id;
         }
         $dataProvider = $searchModel->search($params);
-
-        $dataProvider->query->andWhere([
-            't.created_by_id' => \Yii::$app->user->id
-        ]);
-
         $this->updateMenuItems($searchModel);
 
         if (\yii::$app->request->isAjax && $id != null) {
@@ -468,7 +463,7 @@ class ProjectStatusController extends TController
                     ];
                 }
                 break;
-            case 'my':
+            case 'project':
             case 'index':
                 {
 

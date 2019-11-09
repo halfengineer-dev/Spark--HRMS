@@ -326,6 +326,7 @@ class RecordController extends TController
             if ($model->out_time != '00:00') {
                 $model->out_time = strtotime($post['Record']['out_time']);
             }
+            $model->type_id = Record::TYPE_MANUAL;
             $model->getTotalTime();
             if ($model->save()) {
                 return $this->redirect(\Yii::$app->request->referrer);

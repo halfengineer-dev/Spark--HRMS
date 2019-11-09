@@ -50,7 +50,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasRankGreaterThan(10000))
+        if (User::hasRankGreaterThan(9000))
             return true;
 
         if (User::hasRankGreaterThan(1000) && $this->createdBy->type_id == Yii::$app->user->identity->type_id)
@@ -58,7 +58,10 @@ class ProjectStatus extends \app\components\TActiveRecord
 
         if ($this->project->manager_id == Yii::$app->user->identity->id)
             return true;
-
+        
+        if ($this->hasAttribute('created_by_id')) {
+            return ($this->created_by_id == Yii::$app->user->id);
+        }
         return false;
     }
 
