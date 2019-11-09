@@ -181,20 +181,29 @@ class RecordController extends TConsoleController
         self::log(__FUNCTION__);
         $cur_mnth_date = '-' . date('m-d');
 
-        $query = Profile::find();
+        $query = User::find()->alias('u')->active()->joinWith('profile as p');
         $query->where([
             'like',
-            'date_of_birth',
+            'p.date_of_birth',
             $cur_mnth_date
         ]);
 
-        $today_bday = $query->all();
 
-        if (! empty($today_bday)) {
-            $title = "Happy Birthday " . implode(',', $today_bday) . ' !';
-            $content = "Happy Birthday to  " . implode(',', $today_bday);
-            AnnouncementPost::addAnnouncement($title, $content);
+        foreach( $query->each() as $user)
+        {
+            $title = "Happy Birthday " . $user . ' !';
+            $content = $title;
             self::log($title);
+            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/birthday.php', [
+                'user' => $user
+            ]);
+            EmailQueue::add([
+                'to' => $user->email,
+                'subject' => $title,
+                'html' => $message
+            ], true);
+            
+            AnnouncementPost::addAnnouncement($title, $message);
         }
     }
 }

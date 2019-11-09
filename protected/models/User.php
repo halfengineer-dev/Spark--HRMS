@@ -1527,48 +1527,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function assignedTasks($id)
-    {
-        $tasks = $this->getTasks()->andWhere([
-            'in',
-            'state_id',
-            [
-                Task::STATE_ASSIGNED,
-                Task::STATE_INPROGRESS,
-                Task::STATE_HOLD
-            ]
-        ]);
-
-        return $tasks->count();
-    }
-
-    public function assignedTickets()
-    {
-        $tickets = Ticket::find()->where([
-            'assign_to_id' => $this->id
-        ])->andWhere([
-            'not in',
-            'state_id',
-            Ticket::STATE_FIXED
-        ]);
-
-        return $tickets->count();
-    }
-
-    public function assignedRequests()
-    {
-        $requests = Request::find()->where([
-            'assign_to_id' => $this->id
-        ])->andWhere([
-            'not in',
-            'state_id',
-            Request::STATE_CLOSED,
-            Request::STATE_COMPLETED
-        ]);
-
-        return $requests->count();
-    }
-
     public function hasRank($l = 0, $h = 100000)
     {
         if ($this->role->rank_id >= $l && $this->role->rank_id <= $h) {
@@ -2012,10 +1970,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function lastSalary()
     {
         $result = null;
-        $profile = Profile::findOne([
-            'resume_id' => $this->id,
-            'state_id' => Profile::STATE_ACTIVE
-        ]);
+        $profile = $this->profile;
         if (! empty($profile)) {
             $salary = Package::find()->where([
                 'employee_id' => $this->id
@@ -2315,13 +2270,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(UserFiles::className(), [
             'created_by_id' => 'id'
-        ]);
-    }
-
-    public function getLoginHistory()
-    {
-        return $this->hasMany(LoginHistory::className(), [
-            'user_id' => 'id'
         ]);
     }
 
@@ -2698,7 +2646,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return true;
         }
         if ($this instanceof User) {
-            
+
             return ($this->id == Yii::$app->user->id);
         }
         return false;
