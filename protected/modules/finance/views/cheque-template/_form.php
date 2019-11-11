@@ -1,7 +1,7 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\ChequeTemplate */
@@ -14,32 +14,36 @@ use app\models\User;
 
     <?php
     $form = TActiveForm::begin([
-        //'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'cheque-template-form'
     ]);
 
     echo $form->errorSummary($model);
     ?>
-
-    <div class="col-md-3">
+<div class="col-md-12">
+		<div class="row">
+			<div class="col-md-9">
     <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+    <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); */ ?>
+    </div>
+			<div class="col-md-3">
      <?php echo $form->field($model, 'content_file')->fileInput()  ?>
      <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
      <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>	
     </div>
-    <div class="col-md-9">
-    	<?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); */ ?>
-    </div>
 
-	   <div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+
+			<div class="form-group">
+				<div
+					class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'cheque-template-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
+			</div>
 
     <?php TActiveForm::end(); ?>
 
 </div>
 
+	</div>
+</div>
