@@ -17,6 +17,7 @@ use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\helpdesk\models\Permission;
+use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Permission as PermissionSearch;
 use app\modules\helpdesk\models\search\TicketType;
@@ -24,7 +25,6 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\helpdesk\models\Ticket;
 
 /**
  * PermissionController implements the CRUD actions for Permission model.
@@ -154,7 +154,7 @@ class PermissionController extends TController
             'model' => $model
         ]);
     }
-        
+
     public function actionConclusion($id)
     {
         $model = $this->findModel($id);
@@ -167,16 +167,17 @@ class PermissionController extends TController
         }
         if ($model->load($post)) {
             $model->state_id = Ticket::STATE_UNDERREVIEW;
-           $model->actual_time = strtotime($model->actual_time) - strtotime("TODAY");
+            $model->actual_time = strtotime($model->actual_time) - strtotime("TODAY");
             if ($model->save()) {
                 return $this->goBack($model->getUrl());
             }
         }
-        
+
         return $this->render('conclusion', [
             'model' => $model
         ]);
     }
+
     /**
      * Creates a new Permission model.
      * If creation is successful, the browser will be redirected to the 'view' page.
@@ -387,7 +388,7 @@ class PermissionController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if($model->state_id == Permission::STATE_NEW){
+        if ($model->state_id == Permission::STATE_REJECTED) {
             $model->state_id = Permission::STATE_ASSIGNED;
         }
         if ($model->load($post) && $model->save()) {

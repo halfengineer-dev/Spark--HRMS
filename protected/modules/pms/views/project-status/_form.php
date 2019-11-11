@@ -55,6 +55,9 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
         'changeYear' => false
     ]
 ])?>
+
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+     <?php }?>
 	 	</div>
 		</div>
 
@@ -63,10 +66,8 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 				class="col-md-3 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-status-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-  
-	  <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-     <?php }?>
-	</div>
+
+		</div>
 
     <?php TActiveForm::end(); ?>
 

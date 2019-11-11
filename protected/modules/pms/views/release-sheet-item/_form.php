@@ -1,6 +1,5 @@
 <?php
 use app\components\TActiveForm;
-use app\models\User;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
@@ -14,13 +13,13 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'release-sheet-item-form'
     ]);
 
     echo $form->errorSummary($model);
     ?>
-		
+		<div class="col-md-9">
 			 <?php
 
     echo $form->field($model, 'release_date')->widget(yii\jui\DatePicker::class, [
@@ -35,8 +34,11 @@ use yii\helpers\Html;
         ]
     ])?>
 	 		
-
-
+ <?php echo  $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'comment')->textarea(['rows' => 6]); */ ?>
+	 		
+</div>
+	<div class="col-md-3">
+		
 		 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => ''])  ?>
 	 		
 
@@ -46,14 +48,10 @@ use yii\helpers\Html;
 
 
 	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+		
+		</div>
 
-
-		 <?php echo  $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'comment')->textarea(['rows' => 6]); */ ?>
-	 		
-
-
-	 	
-         <div class="form-group">
+	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'release-sheet-item-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
