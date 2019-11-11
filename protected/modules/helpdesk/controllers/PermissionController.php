@@ -117,8 +117,7 @@ class PermissionController extends TController
             'not in',
             't.state_id',
             [
-                Permission::STATE_FIXED,
-                Permission::STATE_UNDERREVIEW
+                Permission::STATE_FIXED
             ]
         ]);
 

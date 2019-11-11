@@ -121,8 +121,7 @@ class TicketController extends TController
             'not in',
             'r.state_id',
             [
-                Ticket::STATE_FIXED,
-                Ticket::STATE_UNDERREVIEW
+                Ticket::STATE_FIXED
             ]
         ]);
 

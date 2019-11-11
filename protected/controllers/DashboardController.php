@@ -64,11 +64,7 @@ class DashboardController extends TController
 
     public function actionIndex()
     {
-
-        if (! \Yii::$app->user->identity->checkPasswordDuration()) {
-            \Yii::$app->session->setFlash('error', 'You must change your password');
-            return $this->redirect(\Yii::$app->user->identity->getUrl('changepassword'));
-        }
+       
         $this->updateMenuItems();
         
         $items = [];

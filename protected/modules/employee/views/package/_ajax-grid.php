@@ -64,13 +64,13 @@ if (! empty($menu))
                     return $data->getType();
                 }
             ], */
-        /*     [
-                'attribute' => 'employee_id',
+            [
+                'attribute' => 'designation_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('employee_id');
+                return $data->getDesignation();
                 }
-            ], */
+            ],
             'effective_from_date:date',
             'next_review_date:date',
             [
