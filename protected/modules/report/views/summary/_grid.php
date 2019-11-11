@@ -42,6 +42,11 @@ echo GridView::widget([
             'value' => 'new_project'
         ],
         [
+            'class' => 'app\components\TSumColumn',
+            'header' => '<a>Extened Projects</a>',
+            'value' => 'extended_project'
+        ],
+        [
             //'class' => 'app\components\TSumColumn',
             'header' => '<a>Projected Projects</a>',
             'value' => 'projected_projects'

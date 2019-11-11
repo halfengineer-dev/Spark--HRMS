@@ -579,15 +579,23 @@ class Milestone extends \app\components\TActiveRecord
                 self::STATE_INCOMPLETE
             ]
         ]);
-        $query->andWhere([
-            'in',
-            'DATE(m.created_on)',
-            $dates
-        ]);
+        if (is_array($dates)) {
+            $query->andWhere([
+                'in',
+                'DATE(m.created_on)',
+                $dates
+            ]);
+        } else {
+            $query->andWhere([
+                'like',
+                'DATE(m.created_on)',
+                $dates
+            ]);
+        }
 
         if ($is_extended !== null) {
             $query->andWhere([
-                'is_extended' => $is_extended
+                'is_extended' => $is_extended 
             ]);
         }
 

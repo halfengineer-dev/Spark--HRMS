@@ -633,11 +633,19 @@ class Invoice extends \app\components\TActiveRecord
         $query->andWhere([
             'i.state_id' => self::STATE_PAID
         ]);
-        $query->andWhere([
-            'in',
-            'DATE(`paid_on`)',
-            $dates
-        ]);
+        if (is_array($dates)) {
+            $query->andWhere([
+                'in',
+                'DATE(i.paid_on)',
+                $dates
+            ]);
+        } else {
+            $query->andWhere([
+                'like',
+                'DATE(i.paid_on)',
+                $dates
+            ]);
+        }
         $query->sum('amount');
         if ($company_id != null) {
             $query->joinWith('project as p');

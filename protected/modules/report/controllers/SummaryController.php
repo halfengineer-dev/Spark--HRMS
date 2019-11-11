@@ -398,14 +398,15 @@ class SummaryController extends TController
             $columns['expense'] = Expense::getExpensesSummary($key, null, $company_id);
             $columns['gross_income'] = Invoice::getInvoiceSummary($key, Invoice::STATE_PAID, $company_id);
             $columns['income'] = round($columns['gross_income'] * 0.9);
-            $columns['new_project'] = Milestone::getNewMilestones($key, $company_id);
+            $columns['new_project'] = Milestone::getNewMilestones($key, $company_id,false);
+            $columns['extended_project'] = Milestone::getNewMilestones($key, $company_id,true);
             $columns['projected_projects'] = Projection::getProjectionAmount($key, "project");
             $columns['projected_income'] = Projection::getProjectionAmount($key, "income");
             $columns['projected_expenses'] = Projection::getProjectionAmount($key, "expense");
 
-            $dataArray[] = $columns;
+            $dataArray[$key] = $columns;
 
-            $new_project[$key] = $columns['new_project'];
+            $new_project[$key] = $columns['new_project'] + $columns['extended_project'];
             $gross_income[$key] = $columns['gross_income'];
             $income[$key] = $columns['income'];
             $expense[$key] = $columns['expense'];
