@@ -48,7 +48,7 @@ if (! empty($menu))
                 'attribute' => 'day',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return ($data->day != "0000-00-00")?date("Y-m-d l", strtotime($data->day)):"";
+                    return ($data->day != "0000-00-00") ? date("Y-m-d l", strtotime($data->day)) : "";
                 }
             ],
             [
@@ -67,13 +67,19 @@ if (! empty($menu))
                     return $data->getType();
                 }
             ],
-           'in_time:time',
-           'out_time:time',
+            [
+                'attribute' => 'events',
+                'value' => function ($data) {
+                    return $data->getEvents()->count();
+                }
+            ],
+            'in_time:time',
+            'out_time:time',
             [
                 'attribute' => 'total_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTotalWorkHours();
+                    return $data->getTotalWorkHours();
                 }
             ],
             [

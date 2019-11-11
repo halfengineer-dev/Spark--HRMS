@@ -30,9 +30,11 @@ if (User::isAdmin()) {
 }
 ?>
 <div class="row">
-<div class="col-sm-6">
-        <label>Company&nbsp;&nbsp;</label>
-            <?php echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
+	<div class="col-sm-6">
+		<label>Company&nbsp;&nbsp;</label>
+            <?php
+
+echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
             ?>
         </div>
 				 <?php
@@ -46,10 +48,9 @@ if (User::isAdmin()) {
     ]);
     ?>
 		<div class="col-sm-6">
-        		<div class="">
+		<div class="">
 
-        			<label>Month&nbsp;&nbsp;</label>
-                    <br>
+			<label>Month&nbsp;&nbsp;</label> <br>
             <?php
 
             echo DatePicker::widget([
@@ -128,16 +129,22 @@ if (User::isAdmin()) {
                     return $data->getType();
                 }
             ],
+            [
+                'attribute' => 'events',
+                'value' => function ($data) {
+                    return $data->getEvents()->count();
+                }
+            ],
             'in_time:time',
             'out_time:time',
             'is_verified:boolean',
-           [
+            [
                 'header' => '<a>User Status</a>',
-               'value' => function ($data) {
-               return $data->getStatus();
-               },
+                'value' => function ($data) {
+                    return $data->getStatus();
+                }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

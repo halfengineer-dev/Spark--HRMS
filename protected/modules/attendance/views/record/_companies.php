@@ -124,7 +124,7 @@ $form = TActiveForm::begin([
         'id' => 'record-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'enableRowClick' =>false,
+        'enableRowClick' => false,
         'rowOptions' => function ($model) {
             if ($model->isDelayed()) {
                 return [
@@ -171,6 +171,12 @@ $form = TActiveForm::begin([
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
+                }
+            ],
+            [
+                'attribute' => 'events',
+                'value' => function ($data) {
+                    return $data->getEvents()->count();
                 }
             ],
             'in_time:time',
