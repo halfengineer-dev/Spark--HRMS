@@ -54,6 +54,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
             <?php
 
             echo DatePicker::widget([
+                'id' => 'picker' . time(),
                 'name' => 'date',
                 'attribute' => 'date',
                 'value' => $date,
@@ -103,6 +104,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 				<?php
 
     echo Highcharts::widget([
+        'id' =>'Highcharts-' . time(),
         'options' => [
             'credits' => array(
                 'enabled' => false

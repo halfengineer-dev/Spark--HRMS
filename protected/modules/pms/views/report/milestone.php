@@ -89,7 +89,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
          <div class="col-sm-4">
 						<div class="well extended-summary pull-right">
 
-	Total Milestone Amount : <?php echo Milestone::getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
+	Total Amount : <?php echo Milestone::getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
+	New Amount : <?php echo Milestone::getNewMilestones( $dates,$company_id, false); ?> ( USD ) <br>
+	Extened Amount : <?php echo Milestone::getNewMilestones( $dates,$company_id, true); ?> ( USD ) <br>
 
 						</div>
 					</div>
@@ -120,6 +122,10 @@ echo Highcharts::widget([
             [
                 'name' => 'New',
                 'data' => array_values($data['new'])
+            ],
+            [
+                'name' => 'Extended',
+                'data' => array_values($data['extended'])
             ],
             [
                 'name' => 'Completed',

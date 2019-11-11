@@ -54,7 +54,6 @@ class Milestone extends \app\components\TActiveRecord
         return (string) $this->title;
     }
 
-
     public static function getStateOptions()
     {
         return [
@@ -459,13 +458,13 @@ class Milestone extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = $this .  ' :State Changed to ' . $this->getState();
+        $subject = $this . ' :State Changed to ' . $this->getState();
         return $subject;
     }
 
     public function getContent($old_state)
     {
-        $msg = 'Milestone: [' . $this->id . ']' .  ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
+        $msg = 'Milestone: [' . $this->id . ']' . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         $msg .= $this->linkify();
         return $msg;
     }
@@ -570,7 +569,7 @@ class Milestone extends \app\components\TActiveRecord
         return $total;
     }
 
-    public static function getNewMilestones($dates, $company_id = null)
+    public static function getNewMilestones($dates, $company_id = null, $is_extended = null)
     {
         $query = self::find()->alias('m')->cache();
         $query->where([
@@ -585,6 +584,12 @@ class Milestone extends \app\components\TActiveRecord
             'DATE(m.created_on)',
             $dates
         ]);
+
+        if ($is_extended !== null) {
+            $query->andWhere([
+                'is_extended' => $is_extended
+            ]);
+        }
 
         if ($company_id != null) {
             $query->joinWith('project as p');
