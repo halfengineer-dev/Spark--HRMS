@@ -78,6 +78,17 @@ class Package extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
+    public static function getDesignationOptions()
+    {
+        return self::listData(Designation::findActive()->all());
+    }
+    
+    public function getDesignation()
+    {
+        $list = self::getDesignationOptions();
+        return isset($list[$this->designation_id]) ? $list[$this->designation_id] : 'Not Defined';
+    }
+
     public function getStateBadge()
     {
         $list = [
@@ -194,7 +205,8 @@ class Package extends \app\components\TActiveRecord
                     'state_id',
                     'type_id',
                     'employee_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'designation_id'
                 ],
                 'integer'
             ],

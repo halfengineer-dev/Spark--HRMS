@@ -2001,10 +2001,12 @@ class MigrateDataController extends TMigrateDataController
                             }
                             $model->effective_from_date = $salary['start_date'];
                             $model->next_review_date = $salary['next_date'];
+                            $model->designation_id = $salary['designation_id'];
 
                             $model->updateAttributes([
                                 'next_review_date',
-                                'effective_from_date'
+                                'effective_from_date',
+                                'designation_id'
                             ]);
                             $this->getFeedCommentFiles($model, 'Salary');
                         }

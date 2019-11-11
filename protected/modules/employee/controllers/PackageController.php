@@ -148,7 +148,6 @@ class PackageController extends TController
         }
 
         if ($model->load($post) && $model->validate()) {
-
             $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
             $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
             $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;

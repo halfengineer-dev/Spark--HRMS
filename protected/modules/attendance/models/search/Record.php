@@ -214,6 +214,11 @@ class Record extends RecordModel
             'like',
             'cb.full_name',
             $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'a.created_on',
+            $this->created_on
         ]);
         if (is_numeric($this->user_id)) {
             $query->andFilterWhere([
