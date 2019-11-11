@@ -1,8 +1,6 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
-use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\WorkHistory */
@@ -13,23 +11,30 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'work-history-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'work-history-form'
+    ]);
 
+    echo $form->errorSummary($model);
+    ?>
 
-
-
-
-<div class="col-md-6">
+<div class="col-md-9">
          <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
 	
+			
+        <?php echo  $form->field($model, 'work_description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_description')->textarea(['rows' => 6]); */ ?>
+
+
+        <?php echo  $form->field($model, 'projects_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'projects_done')->textarea(['rows' => 6]); */ ?>
+		
+</div>
+
+	<div class="col-md-3">
+
+	 	
+		
 		 <?php echo $form->field($model, 'company_name')->textInput(['maxlength' => 255]) ?>
 	 		
 
@@ -53,45 +58,39 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			//'minDate' => 0,
-			'changeMonth' => true,'changeYear' => true ] ])  ?>
+		 <?php
+
+echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        // 'minDate' => 0,
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 
-		 <?php echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			//'minDate' => 0,
-			'changeMonth' => true,'changeYear' => true ] ])  ?>
+		 <?php
+
+echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        // 'minDate' => 0,
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 		 
-	 		
+</div>
 
-	</div>
-	<div class="col-md-6">
-
-	 	
-		
-	 		
-        <?php echo  $form->field($model, 'work_description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_description')->textarea(['rows' => 6]); */ ?>
-
-
-        <?php echo  $form->field($model, 'projects_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'projects_done')->textarea(['rows' => 6]); */ ?>
-		
-	 			</div>
-
-	
-
-
-	   <div class="form-group">
+	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'work-history-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

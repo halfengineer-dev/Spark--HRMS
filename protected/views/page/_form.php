@@ -1,7 +1,7 @@
 <?php
 use app\components\TActiveForm;
-use yii\helpers\Html;
 use app\components\TRichTextEditor;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\Page */
@@ -19,29 +19,29 @@ use app\components\TRichTextEditor;
     ]);
     ?>
 
-
-
-<div class="col-md-3">
+<div class="col-md-9">
         <?php echo $form->field($model, 'title')->textInput() ?>
+         <?php
+
+echo $form->field($model, 'description')->widget(TRichTextEditor::class, [
+            'options' => [
+                'rows' => 12
+            ],
+            'preset' => 'full'
+        ]);
+
+        ?>
+       
+</div>
+	<div class="col-md-3">
+   
         <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
          <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-
-</div>
-	<div class="col-md-9">
-        <?php echo $form->field($model, 'description')->widget(TRichTextEditor::class, [
-    'options' => [
-        'rows' => 12
-    ],
-    'preset' => 'full'
-    ]);
-
-?>
-		 
-</div>
+   
+	</div>
 
 	<div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'	=> 'page-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

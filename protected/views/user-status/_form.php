@@ -22,10 +22,6 @@ use yii\helpers\Html;
     echo $form->errorSummary($model);
     ?>
 
-
-
-
-
 <div class="col-md-4">
 
 	
@@ -53,7 +49,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 
 	</div>
 	<div class="col-md-4">
-		<div class="row">
+	
 	 		  <?php
     echo $form->field($model, 'work_time')->widget(TimePicker::className(), [
         'disabled' => true,
@@ -68,7 +64,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     ?>  
 	 		
 	     <?php echo  $form->field($model, 'extra_work')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'extra_work')->textarea(['rows' => 6]); */ ?>
-		</div>
+	
 
 
 
