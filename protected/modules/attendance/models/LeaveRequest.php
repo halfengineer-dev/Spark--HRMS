@@ -72,6 +72,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
+        
         if (User::hasDepartment("HR") && Yii::$app->user->identity->role->rank_id > 100) {
             return true;
         }
@@ -79,8 +80,15 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->role->rank_id >= 10000) {
             return true;
         }
-
-        return parent::isAllowed();
+        
+        if (Yii::$app->user->identity->department->manager_id == Yii::$app->user->id) {
+            return true;
+        }
+        
+        if ($this->hasAttribute('created_by_id')) {
+            return ($this->created_by_id == Yii::$app->user->id);
+        }
+        return false;
     }
 
     public function getType()

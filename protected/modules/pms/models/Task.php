@@ -1496,7 +1496,7 @@ class Task extends \app\components\TActiveRecord
             return true;
         }
 
-        if (! User::isAdmin() && $this->project->is_public == self::IS_PRIVATE)
+        if (! User::isAdmin() && $this->project->is_public == Project::IS_PRIVATE)
             return false;
 
         return false;
