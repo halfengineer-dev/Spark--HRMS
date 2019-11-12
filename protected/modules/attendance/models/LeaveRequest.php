@@ -479,35 +479,22 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PENDING:
-                    if ($old_state == self::STATE_APPROVED) {
-                        return false;
-                    }
 
-                    if (($old_state == self::STATE_REJECTED)) {
-                        return false;
-                    }
-
-                    break;
                 case self::STATE_CANCELLED:
-                    if (User::isAdmin()) {
-                        return true;
-                    }
-
                     if (in_array($old_state, [
                         self::STATE_APPROVED,
                         self::STATE_REJECTED
                     ])) {
                         return false;
-                    }
-
-                    if ($this->created_by_id == Yii::$app->user->id) {
-                        return true;
                     }
 
                     break;

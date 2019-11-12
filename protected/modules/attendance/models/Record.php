@@ -68,6 +68,10 @@ class Record extends \app\components\TActiveRecord
 
     const STATE_NOT_EXTRA_PAYABLE = 12;
 
+    const IS_NOT_VERIFED = 0;
+
+    const IS_VERIFIED = 1;
+
     public function __toString()
     {
         return (string) $this->day;
@@ -513,7 +517,7 @@ class Record extends \app\components\TActiveRecord
         }
         $this->total_time = $this->out_time - $this->in_time;
         return $this->total_time;
-       
+
         return 0;
     }
 
@@ -644,10 +648,14 @@ class Record extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
+        if (($this->is_verified) && ! User::isAdmin()) {
+            return false;
+        }
+        
         if (User::hasDepartment('HR') && User::hasRole('Manager')) {
             return true;
         }
-        return parent::isAllowed();
+        return false;
     }
 
     public static function sync($date)

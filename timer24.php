@@ -31,11 +31,14 @@ cmd($application, 'timer/today');
 cmd($application, 'pms/project/update');
 cmd($application, 'pms/project/update-state');
 
+
 // Attendance
 //cmd($application, 'attendance/record/sync-attendence');
 //cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/birthday-post');
+cmd($application, 'attendance/record/verify');
+cmd($application, 'attendance/record/canel-leave');
 
 // Helpdesk
 cmd($application, 'helpdesk/timer/reminder');

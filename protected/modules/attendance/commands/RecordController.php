@@ -9,6 +9,7 @@ use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Record;
 use app\modules\employee\models\Profile;
+use app\modules\attendance\models\LeaveRequest;
 
 class RecordController extends TConsoleController
 {
@@ -55,7 +56,7 @@ class RecordController extends TConsoleController
     public function actionTimeReport()
     {
         $date = date('Y-m-d', strtotime('-1 day', strtotime(date("Y-m-d"))));
-        $msg = '';
+
         $active_users = User::findActive()->andWhere([
             '!=',
             'role_id',
@@ -69,6 +70,7 @@ class RecordController extends TConsoleController
                 'user_id' => $user->id
             ]);
             if ($attendence != null) {
+                $msg = '';
                 if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
                     $work_time = $attendence->total_time;
                     if ($work_time < '33480') {
@@ -181,18 +183,17 @@ class RecordController extends TConsoleController
         self::log(__FUNCTION__);
         $cur_mnth_date = '-' . date('m-d');
 
-        $query = User::find()->alias('u')->active()->joinWith('profile as p');
+        $query = User::find()->alias('u')
+            ->active()
+            ->joinWith('profile as p');
         $query->where([
             'like',
             'p.date_of_birth',
             $cur_mnth_date
         ]);
 
-
-        foreach( $query->each() as $user)
-        {
+        foreach ($query->each() as $user) {
             $title = "Happy Birthday " . $user . ' !';
-            $content = $title;
             self::log($title);
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/birthday.php', [
                 'user' => $user
@@ -202,8 +203,60 @@ class RecordController extends TConsoleController
                 'subject' => $title,
                 'html' => $message
             ], true);
-            
+
             AnnouncementPost::addAnnouncement($title, $message);
+        }
+    }
+
+    /**
+     * Auto verify attendance create three day ago
+     *
+     * @return string
+     */
+    public function actionVerify()
+    {
+        $date = date('Y-m-d', strtotime('-3 day'));
+
+        $records = Record::find()->where([
+            'is_verified' => Record::IS_NOT_VERIFED
+        ])->andWhere([
+            '<=',
+            'day',
+            $date
+        ]);
+        self::log('Getting Attendance of date ' . $date);
+
+        foreach ($records->each() as $record) {
+            self::log('Verify Attendance of user ' . $record->user_id . ' for date ' . $record->day);
+            $record->is_verified = Record::IS_VERIFIED;
+
+            $record->updateAttributes([
+                'is_verified'
+            ]);
+        }
+    }
+    
+    /**
+     * Auto Cancellation of Leave request after 1 for date of create if in pending state
+     *
+     * @return boolean
+     */
+    public function actionCanelLeave()
+    {
+        $date = date('Y-m-d', strtotime('-1 day'));
+        
+        $leaves = LeaveRequest::find()->where([
+            'state_id' => LeaveRequest::STATE_PENDING
+        ])->andWhere([
+            '<=',
+            'created_on',
+            $date
+        ]);
+        self::log('Getting Leaves created before ' . $date);
+        
+        foreach ($leaves->each() as $leave) {
+            $leave->state_id = LeaveRequest::STATE_REJECTED;
+            $leave->save();    
         }
     }
 }

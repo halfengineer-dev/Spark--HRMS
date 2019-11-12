@@ -155,6 +155,11 @@ class PackageController extends TController
 
             if (! isset($post['update'])) {
                 $model->save();
+                
+                $employee->designation_id = $model->designation_id;
+                $employee->updateAttributes([
+                    'designation_id'
+                ]);
                 Package::updateAll([
                     'state_id' => Package::STATE_DELETED
                 ], [

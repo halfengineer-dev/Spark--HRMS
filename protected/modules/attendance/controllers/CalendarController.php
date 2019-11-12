@@ -19,6 +19,8 @@ use app\modules\attendance\models\Record;
 use app\modules\employee\models\Profile;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
+use app\modules\attendance\models\LeaveRequest;
+use yii\helpers\VarDumper;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -65,7 +67,7 @@ class CalendarController extends TController
                 'url' => Url::toRoute([
                     '/attendance/calendar/attendance'
                 ])
-            ],
+            ]
         ];
         return $this->render('index', [
             'items' => $events
@@ -93,11 +95,43 @@ class CalendarController extends TController
             $event = new Event();
             $event->id = $record->id;
             $event->title = $record->user->full_name . '[' . $record->user->department . ']';
-            ;
             $event->url = $record->url;
             $event->start = date($cur_year . '-m-d', strtotime($record->day));
             $event->backgroundColor = ($record->state_id == Record::STATE_ABSENT) ? '#e55957' : '#1fae66';
             $events[] = $event;
+        }
+
+        $lastmonth = date('Y-m', strtotime('-1 month'));
+        $leaves = LeaveRequest::find()->where([
+            '>=',
+            'created_on',
+            $lastmonth
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                LeaveRequest::STATE_APPROVED,
+                LeaveRequest::STATE_REJECTED
+            ]
+        ]);
+
+        foreach ($leaves->each() as $leave) {
+            $leavedays = explode(',', $leave);
+            foreach ($leavedays as $leaveday) {
+                $state = '';
+                if ($leave->state_id == LeaveRequest::STATE_APPROVED) {
+                    $state = 'Approved';
+                } else {
+                    $state = 'Rejected';
+                }
+                $event = new Event();
+                $event->id = $leave->id;
+                $event->title = $leave->createdBy->full_name . '[ Leave ' . $state . ']';
+                $event->url = $leave->url;
+                $event->start = $leaveday;
+                $event->backgroundColor = ($leave->state_id == LeaveRequest::STATE_APPROVED) ? '#1fae66' : '#e55957';
+                $events[] = $event;
+            }
         }
 
         return $this->render('_calendar', [
