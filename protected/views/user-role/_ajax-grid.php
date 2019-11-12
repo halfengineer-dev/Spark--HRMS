@@ -20,8 +20,8 @@ if (! empty($menu))
 
 <?php Pjax::begin(['id'=>'user-role-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-    
-echo TGridView::widget([
+
+    echo TGridView::widget([
         'id' => 'user-role-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -30,10 +30,17 @@ echo TGridView::widget([
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
             'id',
             'title',
             'rank_id',
+            [
+                'attribute' => 'users',
+
+                'value' => function ($data) {
+                    return $data->getUsers()->count();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -43,7 +50,7 @@ echo TGridView::widget([
                 }
             ],
             'created_on:datetime',
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

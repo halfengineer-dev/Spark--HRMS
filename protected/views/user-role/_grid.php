@@ -18,8 +18,8 @@ use yii\widgets\Pjax;
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_user-role-grid"])?>
 <?php Pjax::begin(['id'=>'user-role-pjax-grid']); ?>
     <?php
-    
-echo TGridView::widget([
+
+    echo TGridView::widget([
         'id' => 'user-role-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -33,10 +33,17 @@ echo TGridView::widget([
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
             'title',
             'rank_id',
+            [
+                'attribute' => 'users',
+
+                'value' => function ($data) {
+                    return $data->getUsers()->count();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -46,7 +53,7 @@ echo TGridView::widget([
                 }
             ],
             'created_on:datetime',
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

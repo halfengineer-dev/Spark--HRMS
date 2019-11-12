@@ -88,7 +88,7 @@ class User extends UserModel
      */
     public function search($params)
     {
-        $query = UserModel::find();
+        $query = UserModel::find()->alias('u');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

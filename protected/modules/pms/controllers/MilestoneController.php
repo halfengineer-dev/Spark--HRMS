@@ -163,6 +163,7 @@ class MilestoneController extends TController
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             $model->project_id = $id;
+            $model->is_extended = $project->client->getProjects()->count() > 1 ? 1:0;
         }
 
         $model->planned_start_date = date('Y-m-d');
