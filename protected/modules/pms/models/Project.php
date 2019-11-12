@@ -457,7 +457,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Feed::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     public function getManager()
@@ -482,7 +482,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Request::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -493,7 +493,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(ClientFeedback::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -504,7 +504,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(ClientStatus::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -515,7 +515,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Invoice::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -526,7 +526,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Milestone::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -625,7 +625,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Task::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     public function getTasksCount()
@@ -684,7 +684,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(File::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     public static function getHasManyRelations()
