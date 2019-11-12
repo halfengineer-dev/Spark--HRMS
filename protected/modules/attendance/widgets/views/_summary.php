@@ -22,7 +22,7 @@ use yii\helpers\Url;
 						09:30 yesteraday.</div>
 				</div>
 				<?php }?>
-				<?php if($submittedStatus == 0) {?>
+				<?php if($submittedStatus == 0 && $workingHours > 0 ) {?>
 				<div class="alert-wrapper mb-10">
 					<div class="alert alert-danger">You did not submit the user-status
 						Yesterday.</div>

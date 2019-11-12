@@ -112,6 +112,9 @@ $form = TActiveForm::begin([
 					</li>
 		<li><?php echo Html::a('Today Attendance',Url::toRoute(['today','company_id' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning today'])?>
 					</li>
+
+		<li><?php echo Html::a('Event List',Url::toRoute(['event-list','company_id' => $searchModel->company_id]),['class'=>'btn btn-warning'])?>
+					</li>
 	</ul>
 
 

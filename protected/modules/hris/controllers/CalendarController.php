@@ -157,6 +157,7 @@ class CalendarController extends TController
         ]);
         $events = [];
         foreach ($reviews->each() as $model) {
+            $department = isset($model->employee) ? $model->employee->user->department : '';
             $event = new Event();
             $event->id = $model->id;
             $event->title = "Review " . $model->employee->full_name . '[' . $department . ']';
