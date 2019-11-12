@@ -26,12 +26,11 @@ class Summary extends TBaseWidget
         $this->_workingHours = $this->getUserWorkingHour();
         $this->_submittedStatus = $this->getStatusSubmitted();
 
-        if (($this->_rejectedUserStatus + $this->_workingHours + $this->_submittedStatus) <= 0) {
+        if (($this->_rejectedUserStatus <= 0) && ($this->_workingHours > '33480' && $this->_submittedStatus != 0)) {
             $this->visible = false;
         }
     }
-    
-    
+
     public function renderHtml()
     {
         return $this->render('_summary', [
@@ -46,9 +45,9 @@ class Summary extends TBaseWidget
         $query = Record::find()->where([
             'user_id' => Yii::$app->user->id,
             'state_id' => Record::STATE_PRESENT,
-            'day' =>date('Y-m-d', strtotime('-1 day', strtotime(date("Y-m-d"))))
+            'day' => date('Y-m-d', strtotime('-1 day', strtotime(date("Y-m-d"))))
         ])->one();
-        
+
         if ($query) {
             return $query->total_time;
         }
@@ -72,7 +71,7 @@ class Summary extends TBaseWidget
             'created_by_id' => Yii::$app->user->id
         ])->andWhere([
             'like',
-            'created_on',
+            'date',
             date('Y-m-d', strtotime('-1 day', strtotime(date("Y-m-d"))))
         ]);
 
