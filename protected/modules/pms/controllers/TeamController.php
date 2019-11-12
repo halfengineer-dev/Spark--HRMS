@@ -204,11 +204,11 @@ class TeamController extends TController
         $searchModel = new UserSearchModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
-            'state_id' => User::STATE_ACTIVE
+            'u.state_id' => User::STATE_ACTIVE
         ]);
 
         $dataProvider->query->andWhere([
-            'type_id' => \Yii::$app->user->identity->type_id
+            'u.type_id' => \Yii::$app->user->identity->type_id
         ]);
 
         return $this->render('todo', [
@@ -223,7 +223,7 @@ class TeamController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $dataProvider->query->andWhere([
-            'id' => \Yii::$app->user->id
+            'u.id' => \Yii::$app->user->id
         ]);
 
         return $this->render('todo', [

@@ -104,96 +104,85 @@ class User extends UserModel
         }
 
         $query->andFilterWhere([
-            // 'id' => $this->id,
-            'date_of_birth' => $this->date_of_birth,
-            'gender' => $this->gender,
-            'tos' => $this->tos,
-            'role_id' => $this->role_id,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'last_visit_time' => $this->last_visit_time,
-            'last_action_time' => $this->last_action_time,
-            'last_password_change' => $this->last_password_change,
-            'login_error_count' => $this->login_error_count,
-            'updated_on' => $this->updated_on,
-            'created_by_id' => $this->created_by_id
+            //'u.id' => $this->id,
+            'u.date_of_birth' => $this->date_of_birth,
+            'u.gender' => $this->gender,
+            'u.tos' => $this->tos,
+            'u.role_id' => $this->role_id,
+            'u.state_id' => $this->state_id,
+            'u.type_id' => $this->type_id,
+            'u.last_visit_time' => $this->last_visit_time,
+            'u.last_action_time' => $this->last_action_time,
+            'u.last_password_change' => $this->last_password_change,
+            'u.login_error_count' => $this->login_error_count,
+            //'u.updated_on' => $this->updated_on,
+            'u.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'full_name',
+            'u.full_name',
             $this->full_name
         ])
             ->andFilterWhere([
             'like',
-            'email',
+            'u.email',
             $this->email
         ])
             ->andFilterWhere([
             'like',
-            'password',
-            $this->password
-        ])
-            ->andFilterWhere([
-            'like',
-            'about_me',
+            'u.about_me',
             $this->about_me
         ])
             ->andFilterWhere([
             'like',
-            'contact_no',
+            'u.contact_no',
             $this->contact_no
         ])
             ->andFilterWhere([
             'like',
-            'address',
+            'u.address',
             $this->address
         ])
             ->andFilterWhere([
             'like',
-            'latitude',
+            'u.latitude',
             $this->latitude
         ])
             ->andFilterWhere([
             'like',
-            'longitude',
+            'u.longitude',
             $this->longitude
         ])
             ->andFilterWhere([
             'like',
-            'city',
+            'u.city',
             $this->city
         ])
             ->andFilterWhere([
             'like',
-            'country',
+            'u.country',
             $this->country
         ])
             ->andFilterWhere([
             'like',
-            'zipcode',
+            'u.zipcode',
             $this->zipcode
         ])
             ->andFilterWhere([
             'like',
-            'language',
+            'u.language',
             $this->language
         ])
             ->
         andFilterWhere([
             'like',
-            'activation_key',
-            $this->activation_key
-        ])
-            ->
-        andFilterWhere([
-            'like',
-            'created_on',
+            'u.created_on',
             $this->created_on
         ])
             ->andFilterWhere([
             'like',
-            'id',
+            'u.id',
             $this->id
         ]);
         return $dataProvider;
