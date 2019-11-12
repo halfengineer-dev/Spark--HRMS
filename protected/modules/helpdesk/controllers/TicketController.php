@@ -16,16 +16,16 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
+use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 use app\modules\helpdesk\models\search\TicketType;
 use Yii;
 use yii\helpers\Url;
+use yii\helpers\VarDumper;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\helpdesk\models\Permission;
-use yii\helpers\VarDumper;
 
 /**
  * TicketController implements the CRUD actions for Ticket model.
@@ -121,8 +121,7 @@ class TicketController extends TController
             'not in',
             'r.state_id',
             [
-                Ticket::STATE_FIXED,
-                Ticket::STATE_UNDERREVIEW
+                Ticket::STATE_FIXED
             ]
         ]);
 
@@ -153,16 +152,16 @@ class TicketController extends TController
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
-        if($model->state_id == Ticket::STATE_NEW){
+
+        if ($model->state_id == Ticket::STATE_REJECTED) {
             $model->state_id = Ticket::STATE_ASSIGNED;
         }
-        
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
@@ -180,13 +179,14 @@ class TicketController extends TController
             $permission = new Permission();
             $permission->loadDefaultValues();
             $permission->setAttributes($data);
-            
+
             if ($permission->save()) {
                 $model->state_id = Ticket::STATE_FIXED;
                 $model->save();
                 return $this->redirect($permission->getUrl());
-            }else{
-                VarDumper::dump($permission->getErrors());die;
+            } else {
+                VarDumper::dump($permission->getErrors());
+                die();
             }
         }
     }
@@ -275,7 +275,7 @@ class TicketController extends TController
         if ($model->load($post)) {
             $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
             if ($model->save()) {
-                return $this->goBack($model->getUrl());
+                return $this->redirect($model->getUrl());
             }
         }
         $this->updateMenuItems();
@@ -608,7 +608,7 @@ class TicketController extends TController
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }

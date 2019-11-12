@@ -15,20 +15,19 @@ use app\models\User;
 
     <?php 
 $form = TActiveForm::begin([
-					 'layout' => 'horizontal',
+					// 'layout' => 'horizontal',
 						'id'	=> 'warning-form',
 						]);
 						
 						
 echo $form->errorSummary($model);	
 ?>
-
+<div class="col-md-9">
 
          <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
 	 		
 	 		
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-	 	
+		
 
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		
@@ -37,7 +36,9 @@ echo $form->errorSummary($model);
 		 <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); ?>
 	 		
 
-
+</div>
+<div class="col-md-3">
+     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 		 <?php //echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>
 	 		
 
@@ -49,7 +50,7 @@ echo $form->errorSummary($model);
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
-
+</div>
 		 <?php /*echo  $form->field($model, 'remark')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'remark')->textarea(['rows' => 6]); */ ?>
 	 		
 

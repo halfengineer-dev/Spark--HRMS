@@ -159,7 +159,7 @@ class UserStatus extends \app\components\TActiveRecord
                     'work_done',
                     'created_by_id',
                     'work_time',
-                   // 'work_pending'
+                    'work_pending'
                 ],
                 'required'
             ],

@@ -13,6 +13,9 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
+use app\modules\attendance\widgets\Status;
+use app\modules\attendance\widgets\StatusNotification;
+use app\modules\attendance\widgets\Summary;
 
 $user = Yii::$app->user->identity;
 
@@ -122,8 +125,7 @@ $this->beginPage()?>
         echo Url::toRoute([
             '/calendar/index'
         ]);
-        ?>"> <span
-									class="zmdi zmdi-calendar mainicon"></span>
+        ?>"> <span class="zmdi zmdi-calendar mainicon"></span>
 							</a></li>
 							<li><a href="javascript:;"
 								class="btn btn-default dropdown-toggle bg-white"
@@ -146,12 +148,11 @@ $this->beginPage()?>
         echo Url::toRoute([
             '/user/logout'
         ]);
-        ?>"> <i
-											class="fa fa-sign-out pull-right"></i> Log Out
+        ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out
 									</a></li>
 <?php if( isset(Yii::$app->params['bug-report-link'])){?>
-									<li><a href="<?= Yii::$app->params['bug-report-link'];?>">
-											<i class="fa fa-sign-out pull-right"></i> Report a Problem
+									<li><a href="<?= Yii::$app->params['bug-report-link'];?>"> <i
+											class="fa fa-sign-out pull-right"></i> Report a Problem
 									</a></li>
 <?php }?>									
 
@@ -168,6 +169,7 @@ $this->beginPage()?>
 			<section class="main_wrapper">
 				<div><?= ShadowWidget::widget ()?>
                   <?= Workflow::widget()?>
+                  <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>			
                   <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
                </div>

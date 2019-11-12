@@ -1,8 +1,7 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Relieve */
@@ -13,21 +12,20 @@ use app\models\User;
                         </header>
 <div class="panel-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'relieve-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'relieve-form'
+    ]);
+
+    echo $form->errorSummary($model);
+    ?>
 
 
 
 
 
-<div class="col-md-6">
+<div class="col-md-9">
 
 	
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
@@ -38,51 +36,71 @@ echo $form->errorSummary($model);
 	 		
 
 
-		 <?php echo $form->field($model, 'submit_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
 	 		
 
 
 		 <?php echo  $form->field($model, 'reason')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'reason')->textarea(['rows' => 6]); ?>
 	 		
+	 		
+		 <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); ?>
+</div>
+	<div class="col-md-3">
+	
+	 <?php
 
+echo $form->field($model, 'submit_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
+			
+		 <?php
 
-		 <?php echo $form->field($model, 'last_working_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-	 		'minDate' => date('Y-m-d',strtotime('-30 days')),
-            'maxDate' => date('Y-m-d',strtotime('+30 days')),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
+echo $form->field($model, 'last_working_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d', strtotime('-30 days')),
+        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 
-		 <?php echo $form->field($model, 'settlement_date')->widget(yii\jui\DatePicker::class,
-			[
-					//'dateFormat' => 'php:Y-m-d',
-	 				'options' => [ 'class' => 'form-control' ],
-	 				'clientOptions' =>
-	 				[
-			'minDate' => date('Y-m-d'),
-            'maxDate' => date('Y-m-d',strtotime('+3 months')),
-			'changeMonth' => true,'changeYear' => true ] ]) ?>
+		 <?php
+
+echo $form->field($model, 'settlement_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+3 months')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	 		
 
 
 		 <?php echo $form->field($model, 'settlement_amount')->textInput(['maxlength' => 128]) ?>
 	 		
 
-	</div>
-	<div class="col-md-6">
+	
+	
+	
 
 		
 		 <?php echo $form->field($model, 'settlement_mode')->textInput(['maxlength' => 128]) ?>
@@ -105,13 +123,13 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 
 
-		 <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); ?>
+		 
 	 			</div>
 
-	
 
 
-	   <div class="form-group">
+
+	<div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'relieve-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

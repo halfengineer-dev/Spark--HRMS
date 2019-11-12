@@ -59,6 +59,7 @@ use yii\helpers\Url;
 		 	
 		 <?php echo $form->field($model, 'total')->textInput(['readonly'=> true])->label("Total Deductions")  ?>
 		 
+		 <?php echo $form->field($model, 'designation_id')->dropDownList($model->getDesignationOptions()) ?>
 		 	 <?php
 
     echo $form->field($model, 'effective_from_date')->widget(yii\jui\DatePicker::class, [
@@ -67,7 +68,6 @@ use yii\helpers\Url;
             'class' => 'form-control'
         ],
         'clientOptions' => [
-            'minDate' => date('Y-m-d'),
             'changeMonth' => true,
             'changeYear' => true
         ]
@@ -80,7 +80,6 @@ use yii\helpers\Url;
                 'class' => 'form-control'
             ],
             'clientOptions' => [
-                'minDate' => date('Y-m-d'),
                 'changeMonth' => true,
                 'changeYear' => true
             ]
