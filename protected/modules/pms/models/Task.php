@@ -89,7 +89,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        $milestone = empty($this->milestone) ? $this->getPriority() : 'M-' . $this->milestone->code . '][' .$this->getPriority();
+        $milestone = empty($this->milestone) ? $this->getPriority() : 'M-' . $this->milestone->code . '][' . $this->getPriority();
         return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
     }
 
@@ -1479,7 +1479,9 @@ class Task extends \app\components\TActiveRecord
         if ($this->project->isInTeam()) {
             return true;
         }
-
+        if ($this->project->isAllowed()) {
+            return true;
+        }
         if ($this->project->hasAttribute('manager_id') && ($this->project->manager_id == Yii::$app->user->id)) {
             return true;
         }

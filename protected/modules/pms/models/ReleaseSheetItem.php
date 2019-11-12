@@ -492,4 +492,38 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         ]);
         return $query->count();
     }
+
+    public function isAllowed($manager = false)
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+
+        if ($this->project->isInTeam()) {
+            return true;
+        }
+        if ($this->project->isAllowed()) {
+            return true;
+        }
+        if ($this->project->hasAttribute('manager_id') && ($this->project->manager_id == Yii::$app->user->id)) {
+            return true;
+        }
+
+        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        if (Yii::$app->user->identity->department->type_id == $this->assignTo->department->type_id) {
+            return true;
+        }
+
+        if (Yii::$app->user->identity->type_id == $this->assignTo->type_id) {
+            return true;
+        }
+
+        if (! User::isAdmin() && $this->project->is_public == Project::IS_PRIVATE)
+            return false;
+
+        return false;
+    }
 }

@@ -139,6 +139,9 @@ class Project extends \app\components\TActiveRecord
         if ($this->hasAttribute('manager_id') && ($this->manager_id == Yii::$app->user->id)) {
             return true;
         }
+        if (Yii::$app->user->identity->department->type_id == 0 && User::hasRankGreaterThan(10000)) {
+            return true;
+        }
 
         if (Yii::$app->user->identity->department->type_id == 0 && in_array($this->project->type_id, [
             5,
