@@ -663,7 +663,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Team::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     public function getEvents()
