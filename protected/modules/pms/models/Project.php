@@ -146,7 +146,7 @@ class Project extends \app\components\TActiveRecord
         ])) {
             return false;
         }
-        if (! User::isAdmin() && $this->project->is_public == self::IS_PRIVATE)
+        if (! User::isAdmin() && $this->is_public == self::IS_PRIVATE)
             return false;
 
         return false;
@@ -429,7 +429,7 @@ class Project extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'description' => Yii::t('app', 'Description'),
             'client_id' => Yii::t('app', 'Client'),
-            'is_public' => Yii::t('app', 'Is Public'),
+            'is_public' => Yii::t('app', 'Is Private'),
             'is_archived' => Yii::t('app', 'Is Archived'),
             'planned_start_date' => Yii::t('app', 'Planned Start Date'),
             'planned_end_date' => Yii::t('app', 'Planned End Date'),
