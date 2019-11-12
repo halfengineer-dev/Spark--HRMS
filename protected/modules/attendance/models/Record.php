@@ -652,7 +652,7 @@ class Record extends \app\components\TActiveRecord
             return false;
         }
         
-        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+        if (User::hasDepartment('HR')) {
             return true;
         }
         return false;
