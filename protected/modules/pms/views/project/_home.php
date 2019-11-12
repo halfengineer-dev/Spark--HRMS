@@ -29,7 +29,7 @@ use yii\widgets\Pjax;
     ?>	
 				</ul>
 			</div>
-			<br /> <span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
+			<br /> <span><?=Html::a('Show More ... ', Url::toRoute('/feed/more','id'=>$model->id), ['class' => 'btn btn-success']);?></span>
 
 		</div>
 
