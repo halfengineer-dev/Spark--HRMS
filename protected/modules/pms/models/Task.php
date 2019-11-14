@@ -178,42 +178,12 @@ class Task extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
-    public static function getActionOptions()
+    public  function getActionOptions()
     {
-        if (User::isAdmin()) {
-
-            return [
-                self::STATE_NEW => "New",
-                self::STATE_ASSIGNED => "Assigned",
-                self::STATE_INPROGRESS => "In-Progress",
-                self::STATE_UNDERREVIEW => "In-Review",
-                self::STATE_FIXED => "Fixed",
-                self::STATE_HOLD => "Hold",
-                self::STATE_CLOSED => "Closed"
-            ];
-        }
-        if (User::hasRole('Manager')) {
-            return [
-                self::STATE_NEW => "New",
-                self::STATE_ASSIGNED => "Assigned",
-                self::STATE_INPROGRESS => "In-Progress",
-                self::STATE_UNDERREVIEW => "In-Review",
-                self::STATE_FIXED => "Fixed",
-                self::STATE_HOLD => "Hold"
-            ];
-        }
-        if (User::hasRole('Employee') && ! User::hasDepartment('QA')) {
-            return [
-                self::STATE_UNDERREVIEW => "In-Review"
-            ];
-        }
-        if (User::hasDepartment('QA')) {
-            return [
-                self::STATE_FIXED => "Fixed"
-            ];
-        }
+        return self::getStateWorkflow()[$this->state_id];
     }
+    
+
 
     public static function getPlatformOptions()
     {

@@ -147,17 +147,9 @@ class Ticket extends \app\components\TActiveRecord
             ]
         ];
     }
-    public static function getActionOptions()
+    public  function getActionOptions()
     {
-        return [
-            self::STATE_NEW => "New",
-            self::STATE_ASSIGNED => "Assigned",
-            self::STATE_INPROGRESS => "In-Progress",
-            self::STATE_UNDERREVIEW => "In-Review",
-            self::STATE_HOLD => "Hold",
-            self::STATE_FIXED => "Fixed",
-            self::STATE_REJECTED => "Rejected"
-        ];
+        return self::getStateWorkflow()[$this->state_id];
     }
 
     public static function getPriorityOptions()
