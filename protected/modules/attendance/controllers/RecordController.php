@@ -74,7 +74,9 @@ class RecordController extends TController
                             'monthly-report',
                             'calendar-events',
                             'preview-report',
-                            'verify'
+                            'verify',
+                            'absent-report',
+                            'attendance-record'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -1039,5 +1041,28 @@ class RecordController extends TController
             $response['status'] = 'OK';
         }
         return $response;
+    }
+    
+    public function actionAbsentReport()
+    {
+        return $this->render('absent-report');
+    }
+
+    public function actionAttendanceRecord($date = 30)
+    {
+        $date = date('Y-m-d',strtotime('-'.$date.' days'));
+        $searchModel = new \app\modules\employee\models\search\Profile();
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        $dataProvider->pagination->pageSize = 30;
+        $dataProvider->query->andWhere([
+            'state_id' => Profile::STATE_ACTIVE,
+            'exit_date' => null
+        ]);
+
+        return $this->render('attendance-report', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'date' => $date
+        ]);
     }
 }

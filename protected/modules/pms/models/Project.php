@@ -595,6 +595,20 @@ class Project extends \app\components\TActiveRecord
         ])->cache();
     }
 
+    public function getPendingProjectStatuses()
+    {
+        $query = $this->getProjectStatuses()->andWhere([
+            'in',
+            'state_id',
+            [
+                ProjectStatus::STATE_REJECTED,
+                ProjectStatus::STATE_SUBMITTED
+            ]
+        ]);
+
+        return $query->count();
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
