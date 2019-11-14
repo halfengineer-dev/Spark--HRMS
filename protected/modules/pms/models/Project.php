@@ -139,18 +139,18 @@ class Project extends \app\components\TActiveRecord
         if ($this->hasAttribute('manager_id') && ($this->manager_id == Yii::$app->user->id)) {
             return true;
         }
-        if (Yii::$app->user->identity->department->type_id == 0 && User::hasRankGreaterThan(10000)) {
-            return true;
+        if (! User::isAdmin() && $this->is_public == self::IS_PRIVATE) {
+            return false;
         }
-
         if (Yii::$app->user->identity->department->type_id == 0 && in_array($this->type_id, [
             5,
             6
         ])) {
             return false;
         }
-        if (! User::isAdmin() && $this->is_public == self::IS_PRIVATE)
-            return false;
+        if (Yii::$app->user->identity->department->type_id == 0 && User::hasRankGreaterThan(10000)) {
+            return true;
+        }
 
         return false;
     }
