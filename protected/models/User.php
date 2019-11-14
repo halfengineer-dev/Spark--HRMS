@@ -53,6 +53,9 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\ProjectStatus;
+use app\modules\helpdesk\models\Permission;
+use app\modules\attendance\models\LeaveRequest;
 
 /**
  * This is the model class for table "tbl_user".
@@ -2698,6 +2701,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_DELETED:
+//                     $this->softDelete();
+//                     Yii::$app->response->redirect($this->getUrl('transfer'))
+//                     ->send();
+//                     return false;
+                    break;
                 case self::STATE_ACTIVE:
                     if (! User::isAdmin()) {
                         return false;
@@ -2707,5 +2715,56 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
 
         return true;
+    }
+
+    /**
+     * On soft delete auto approve user project-status,user-status and reject user leave and ticket and permission Request
+     *
+     * @return boolean
+     */
+    protected function softDelete()
+    {
+        $tickets = $this->getHelpdeskTickets()->andWhere([
+            'not in',
+            'state_id',
+            [
+                Ticket::STATE_FIXED,
+                Ticket::STATE_UNDERREVIEW
+            ]
+        ]);
+
+        foreach ($tickets->each() as $ticket) {
+            $ticket->state_id = Ticket::STATE_REJECTED;
+            $ticket->updateAttributes([
+                'state_id'
+            ]);
+        }
+
+        $permissions = $this->getHelpdeskPermissions()->andWhere([
+            'not in',
+            'state_id',
+            [
+                Permission::STATE_FIXED,
+                Permission::STATE_UNDERREVIEW
+            ]
+        ]);
+
+        foreach ($permissions->each() as $permission) {
+            $permission->state_id = Permission::STATE_REJECTED;
+            $permission->updateAttributes([
+                'state_id'
+            ]);
+        }
+
+        $leaveRequests = $this->getAttendanceLeaveRequests()->andWhere([
+            'state_id' => LeaveRequest::STATE_PENDING
+        ]);
+
+        foreach ($leaveRequests->each() as $leaveRequest) {
+            $leaveRequest->state_id = LeaveRequest::STATE_REJECTED;
+            $leaveRequest->updateAttributes([
+                'state_id'
+            ]);
+        }
     }
 }

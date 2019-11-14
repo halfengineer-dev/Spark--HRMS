@@ -663,7 +663,7 @@ class Record extends \app\components\TActiveRecord
         if (($this->is_verified) && ! User::isAdmin()) {
             return false;
         }
-       return $this->isAllowed();
+        return $this->isAllowed();
     }
 
     public static function sync($date)
@@ -775,5 +775,18 @@ class Record extends \app\components\TActiveRecord
                 }
             }
         }
+    }
+
+    public static function getRecordCount($userId, $state, $date)
+    {
+        $records = Record::find()->where([
+            'user_id' => $userId,
+            'state_id' => $state
+        ])->andWhere([
+            '>',
+            'day',
+            $date
+        ]);
+        return $records->count();
     }
 }

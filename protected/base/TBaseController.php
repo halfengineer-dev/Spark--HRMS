@@ -178,7 +178,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar-o', (User::hasRankGreaterThan(9000))),
                 self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000))
+                self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::hasRankGreaterThan(9000))
             ]);
         }
         if (yii::$app->hasModule('qa')) {
@@ -192,13 +193,13 @@ abstract class TBaseController extends Controller
             $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
         if (yii::$app->hasModule('report')) {
-            $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', ( User::hasRankGreaterThan(9000) || User::hasDepartment("IT") ), [
-                self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
+            $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', (User::isAdmin()), [
+                self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/report/project', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),
@@ -210,7 +211,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'lock', User::hasDepartment("IT"))
+                self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'lock', User::isAdmin())
             ]);
         }
 
@@ -253,6 +254,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'lock', User::hasDepartment("HR")),
                 self::addMenu(\Yii::t('app', 'Machines'), '//attendance/machine', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::hasDepartment("HR")),
+                self::addMenu(\Yii::t('app', 'Absent Reports'), '//attendance/record/absent-report', 'lock', User::hasDepartment("HR")),
                 self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'lock', User::hasDepartment("HR"))
             ]);
         }

@@ -62,6 +62,7 @@ class Module extends TModule
         ];
     }
 
+    //// Work Transfer of ticket and Permission 
     public static function transfer($from_user_id, $to_user_id = null)
     {
         $data = [];
@@ -74,7 +75,8 @@ class Module extends TModule
             'state_id',
             [
                 Ticket::STATE_FIXED,
-                Ticket::STATE_REJECTED
+                Ticket::STATE_REJECTED,
+                Ticket::STATE_HOLD
             ]
         ]);
 
@@ -96,7 +98,8 @@ class Module extends TModule
             'state_id',
             [
                 Ticket::STATE_FIXED,
-                Ticket::STATE_REJECTED
+                Ticket::STATE_REJECTED,
+                Ticket::STATE_HOLD
             ]
         ]);
 
@@ -119,7 +122,8 @@ class Module extends TModule
             'state_id',
             [
                 Permission::STATE_FIXED,
-                Permission::STATE_REJECTED
+                Permission::STATE_REJECTED,
+                Permission::STATE_HOLD
             ]
         ]);
 
@@ -141,7 +145,8 @@ class Module extends TModule
             'state_id',
             [
                 Permission::STATE_FIXED,
-                Permission::STATE_REJECTED
+                Permission::STATE_REJECTED,
+                Permission::STATE_HOLD
             ]
         ]);
 
@@ -156,50 +161,13 @@ class Module extends TModule
 
         $data['Permission Assigned'] = $permissionAssigned->count();
 
-        // // delete fixed and rejected ticket and permission assigned or created
+        $data = array_filter($data, function (&$item) {
 
-        $deleteTicket = Ticket::find()->where([
-            'or',
-            [
-                'created_by_id' => $from_user_id
-            ],
-            [
-                'assign_to_id' => $from_user_id
-            ]
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Ticket::STATE_FIXED,
-                Ticket::STATE_REJECTED
-            ]
-        ]);
-
-        foreach ($deleteTicket->each() as $model) {
-            $model->delete();
-        }
-
-        $deletePermission = Permission::find()->where([
-            'or',
-            [
-                'created_by_id' => $from_user_id
-            ],
-            [
-                'assign_to_id' => $from_user_id
-            ]
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Ticket::STATE_FIXED,
-                Ticket::STATE_REJECTED
-            ]
-        ]);
-
-        foreach ($deletePermission->each() as $model) {
-            $model->delete();
-        }
-
+            if ($item == 0) {
+                return false;
+            }
+            return true;
+        });
         return $data;
     }
 }

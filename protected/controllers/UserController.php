@@ -412,11 +412,10 @@ class UserController extends TController
             }
             \Yii::$app->getSession()->setFlash('success', "Transfer successfull !!!!");
             return $this->redirect([
-                'user/transfer',
-                'id' => $model->assign_to_id
+                'user/view',
+                'id' => $id
             ]);
         }
-
         return $this->render('transfer', [
             'user' => $user,
             'data' => $data,

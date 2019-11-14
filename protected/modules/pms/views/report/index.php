@@ -67,13 +67,13 @@ $form = TActiveForm::begin([
             'name' => 'Total Amount'
         ],
         'rowOptions' => function ($model, $index, $widget, $grid) {
-        if ($model->getPerformance()<50)
-            return [
-                'data-id' => $model->id,
-                'style' => "cursor:pointer;",
-                'class' => 'lesshour',
-                'data-url' => $model->getUrl()
-            ];
+            if ($model->getPerformance() < 50)
+                return [
+                    'data-id' => $model->id,
+                    'style' => "cursor:pointer;",
+                    'class' => 'lesshour',
+                    'data-url' => $model->getUrl()
+                ];
             else
                 return [
                     'data-id' => $model->id,
@@ -86,7 +86,9 @@ $form = TActiveForm::begin([
             'class' => 'table table-bordered'
         ],
         'showFooter' => (! $client_id || User::hasRankGreaterThan(10000)),
-        'footerRowOptions'=>['style'=>'font-weight:bold;color:#7744ff;font-size:150%'],
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:150%'
+        ],
         'columns' => [
             'id',
             'title',
@@ -144,6 +146,12 @@ $form = TActiveForm::begin([
                 'header' => '<a>Open Tasks</a>',
                 'value' => function ($data) {
                     return $data->getOpenTasksCount();
+                }
+            ],
+            [
+                'header' => '<a>Pending Project Status</a>',
+                'value' => function ($data) {
+                    return $data->getPendingProjectStatuses();
                 }
             ],
             [
