@@ -1,20 +1,20 @@
 <?php
 /**
-*
-*@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
-*@author     : Shiv Charan Panjeta < shiv@toxsl.com >
-*
-* All Rights Reserved.
-* Proprietary and confidential :  All information contained herein is, and remains
-* the property of ToXSL Technologies Pvt. Ltd. and its partners.
-* Unauthorized copying of this file, via any medium is strictly prohibited.
-*/
-
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 namespace app\modules\poll\controllers;
 
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
 
 /**
  * Default controller for the `poll` module
@@ -37,9 +37,9 @@ class DefaultController extends TController
                             'add'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]

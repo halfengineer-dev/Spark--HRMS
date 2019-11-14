@@ -8,6 +8,7 @@ namespace app\modules\attendance\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
 
 /**
  * Default controller for the `attendance` module
@@ -29,9 +30,9 @@ class DefaultController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]

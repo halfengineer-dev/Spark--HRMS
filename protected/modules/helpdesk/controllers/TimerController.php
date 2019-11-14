@@ -50,9 +50,9 @@ class TimerController extends TController
                             'clone'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [

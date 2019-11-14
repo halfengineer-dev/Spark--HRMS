@@ -45,9 +45,9 @@ class HealthCardController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [

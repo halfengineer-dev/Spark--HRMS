@@ -42,16 +42,15 @@ class LoginHistoryController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',
                             'delete',
                             'ajax',
                             'clear',
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ],
@@ -144,34 +143,6 @@ class LoginHistoryController extends TController
         $response['status'] = 'OK';
 
         return $response;
-    }
-
-    /**
-     * Updates an existing LoginHistory model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     *
-     * @param integer $id
-     * @return mixed
-     */
-    public function actionUpdate($id)
-    {
-        $model = $this->findModel($id);
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect([
-                'view',
-                'id' => $model->id
-            ]);
-        }
-        $this->updateMenuItems($model);
-        return $this->render('update', [
-            'model' => $model
-        ]);
     }
 
     /**

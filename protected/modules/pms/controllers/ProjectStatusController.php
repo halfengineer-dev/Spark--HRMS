@@ -57,9 +57,9 @@ class ProjectStatusController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -123,6 +123,7 @@ class ProjectStatusController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+
     /**
      * Lists all ProjectStatus models.
      *
@@ -132,7 +133,7 @@ class ProjectStatusController extends TController
     {
         $searchModel = new ProjectStatusSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
@@ -142,9 +143,9 @@ class ProjectStatusController extends TController
             $params['ProjectStatus']['project_id'] = $project->id;
         }
         $dataProvider = $searchModel->search($params);
-       
+
         $this->updateMenuItems($searchModel);
-        
+
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
@@ -157,6 +158,7 @@ class ProjectStatusController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+
     /**
      * Displays a single ProjectStatus model.
      *
@@ -188,7 +190,7 @@ class ProjectStatusController extends TController
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
-            if ($project == null ) {
+            if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             if (! $project->isActive()) {
@@ -281,6 +283,10 @@ class ProjectStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+
+        if (!($model->isEditAllowed()))
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to Update Approved Project Status.'));
+
         $model->work_time = $model->getWorkTime();
 
         $post = \yii::$app->request->post();

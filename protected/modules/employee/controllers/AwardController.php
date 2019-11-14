@@ -46,9 +46,9 @@ class AwardController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -69,7 +69,6 @@ class AwardController extends TController
             ]
         ];
     }
-    
 
     /**
      * Lists all Award models.

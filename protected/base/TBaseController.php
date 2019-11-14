@@ -60,7 +60,6 @@ abstract class TBaseController extends Controller
 
     public function beforeAction($action)
     {
-
         if (! Yii::$app->user->isGuest) {
             $this->layout = 'main';
         }
@@ -193,7 +192,7 @@ abstract class TBaseController extends Controller
             $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
         if (yii::$app->hasModule('report')) {
-            $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', User::hasRankGreaterThan(9000), [
+            $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', ( User::hasRankGreaterThan(9000) || User::hasDepartment("IT") ), [
                 self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
@@ -211,7 +210,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'lock', User::isAdmin())
+                self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'lock', User::hasDepartment("IT"))
             ]);
         }
 
@@ -220,6 +219,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasRole('Manager')),
+                self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock', User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Templates'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),
                 self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRole('Manager')),

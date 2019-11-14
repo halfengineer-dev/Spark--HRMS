@@ -50,10 +50,10 @@ class UserRoleController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
-                    ],
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ]
                 ]
             ],
             'verbs' => [
@@ -236,7 +236,7 @@ class UserRoleController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = UserRole::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

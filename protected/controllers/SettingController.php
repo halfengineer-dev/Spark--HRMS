@@ -9,7 +9,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\controllers;
 
 use app\components\TActiveForm;
@@ -52,9 +51,9 @@ class SettingController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ],
@@ -150,7 +149,7 @@ class SettingController extends TController
                 }
             }
             $model->value = Json::encode($live);
-            
+
             if ($model->save()) {
                 Yii::$app->getSession()->setFlash('success', \Yii::t('app', 'Setting Saved Successfully.'));
                 return $this->redirect([
@@ -177,7 +176,7 @@ class SettingController extends TController
     {
         $model = $this->findModel($id, false);
         $post = \yii::$app->request->post();
-        
+
         if ($model->load($post)) {
             if (! empty($model->keyValue)) {
                 foreach ($model->keyValue as $key => $value) {
@@ -188,7 +187,7 @@ class SettingController extends TController
                 }
             }
             $model->value = Json::encode($model->keyValue);
-            
+
             if ($model->save()) {
                 Yii::$app->getSession()->setFlash('success', 'Setting Updated Successfully.');
             } else {
@@ -250,10 +249,10 @@ class SettingController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = Setting::findOne($id)) !== null) {
-            
+
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            
+
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');

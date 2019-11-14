@@ -46,8 +46,18 @@ class UserController extends TController
                             'status'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'status'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
                         ]
                     ],
                     [
@@ -142,15 +152,14 @@ class UserController extends TController
             'company_id' => $company_id
         ]);
     }
+
     public function actionEmployee()
     {
-        
-
         return $this->render('employee');
     }
+
     public function actionReport($duration = 'yearly', $company_id = null, $year = null)
     {
-
         if ($duration != "yearly") {
             $year = isset($year) ? $year : date('Y-m');
             $users = User::daily(null, null, 'created_on', $year);
@@ -169,7 +178,7 @@ class UserController extends TController
 
         return $this->render('report', [
             'users' => $users,
-            'deletedUsers' =>$deletedUsers,
+            'deletedUsers' => $deletedUsers,
             'duration' => $duration,
             'year' => $year,
             'company_id' => $company_id

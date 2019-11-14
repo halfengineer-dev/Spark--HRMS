@@ -515,9 +515,10 @@ class Record extends \app\components\TActiveRecord
                 return $this->total_time;
             }
         }
-        $this->total_time = $this->out_time - $this->in_time;
-        return $this->total_time;
-
+        if ($this->out_time != '00:00') {
+            $this->total_time = $this->out_time - $this->in_time;
+            return $this->total_time;
+        }
         return 0;
     }
 
@@ -648,14 +649,21 @@ class Record extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (($this->is_verified) && ! User::isAdmin()) {
-            return false;
+        if (User::isAdmin()) {
+            return true;
         }
-        
         if (User::hasDepartment('HR')) {
             return true;
         }
         return false;
+    }
+
+    public function isEditAllowed()
+    {
+        if (($this->is_verified) && ! User::isAdmin()) {
+            return false;
+        }
+       return $this->isAllowed();
     }
 
     public static function sync($date)

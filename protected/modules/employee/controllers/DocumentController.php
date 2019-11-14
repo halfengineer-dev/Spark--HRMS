@@ -47,9 +47,9 @@ class DocumentController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -71,7 +71,7 @@ class DocumentController extends TController
             ]
         ];
     }
-    
+
     /**
      * Lists all Document models.
      *

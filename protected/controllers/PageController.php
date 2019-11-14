@@ -16,6 +16,7 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\Page;
+use app\models\User;
 use app\models\search\Page as PageSearch;
 use Yii;
 use yii\web\HttpException;
@@ -56,9 +57,9 @@ class PageController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ],

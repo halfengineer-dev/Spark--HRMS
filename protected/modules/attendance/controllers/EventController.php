@@ -45,9 +45,9 @@ class EventController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -94,28 +94,28 @@ class EventController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
-    
+
     /**
      * Lists all Event models.
      *
      * @return mixed
      */
-    public function actionUserEvents($date,$userid)
+    public function actionUserEvents($date, $userid)
     {
         $searchModel = new EventSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
-           'date' => $date,
-           'user_id' => $userid
+            'date' => $date,
+            'user_id' => $userid
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
+
     /**
      * Displays a single Event model.
      *
@@ -398,7 +398,7 @@ class EventController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Event::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

@@ -7,6 +7,10 @@ namespace app\modules\inventory;
 
 use app\components\TController;
 use app\components\TModule;
+use app\modules\inventory\models\Consume;
+use app\modules\inventory\models\Item;
+use app\modules\inventory\models\Order;
+use app\modules\inventory\models\Type;
 
 /**
  * inventory module definition class
@@ -25,7 +29,6 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Home'), '//inventory', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Types'), '//inventory/type', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Items'), '//inventory/item', 'lock', Module::isAdmin())
-        
         ]);
     }
 
@@ -37,11 +40,77 @@ class Module extends TModule
     public static function getRules()
     {
         return [
-            
+
             'inventory/<id:\d+>/<title>' => 'inventory/item/view'
             // 'inventory/post/<id:\d+>/<file>' => 'inventory/post/image',
             // 'inventory/category/<id:\d+>/<title>' => 'inventory/category/type'
-        
         ];
+    }
+
+    public static function transfer($from_user_id, $to_user_id = null)
+    {
+        $data = [];
+
+        $consume = Consume::find()->where([
+            'created_by_id' => $from_user_id
+        ]);
+
+        if ($to_user_id != null) {
+            foreach ($consume->each() as $model) {
+                $model->created_by_id = $to_user_id;
+                $model->updateAttributes([
+                    'created_by_id'
+                ]);
+            }
+        }
+
+        $data['Inventory Consume'] = $consume->count();
+
+        $items = Item::find()->where([
+            'created_by_id' => $from_user_id
+        ]);
+
+        if ($to_user_id != null) {
+            foreach ($items->each() as $item) {
+                $item->created_by_id = $to_user_id;
+                $item->updateAttributes([
+                    'created_by_id'
+                ]);
+            }
+        }
+
+        $data['Inventory Item'] = $items->count();
+
+        $orders = Order::find()->where([
+            'created_by_id' => $from_user_id
+        ]);
+
+        if ($to_user_id != null) {
+            foreach ($orders->each() as $order) {
+                $order->created_by_id = $to_user_id;
+                $order->updateAttributes([
+                    'created_by_id'
+                ]);
+            }
+        }
+
+        $data['Inventory Order'] = $orders->count();
+
+        $types = Type::find()->where([
+            'created_by_id' => $from_user_id
+        ]);
+
+        if ($to_user_id != null) {
+            foreach ($types->each() as $type) {
+                $type->created_by_id = $to_user_id;
+                $type->updateAttributes([
+                    'created_by_id'
+                ]);
+            }
+        }
+
+        $data['Inventory type'] = $types->count();
+
+        return $data;
     }
 }

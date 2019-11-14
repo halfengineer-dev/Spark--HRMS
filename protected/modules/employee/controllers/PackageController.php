@@ -45,9 +45,9 @@ class PackageController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -155,7 +155,7 @@ class PackageController extends TController
 
             if (! isset($post['update'])) {
                 $model->save();
-                
+
                 $employee->designation_id = $model->designation_id;
                 $employee->updateAttributes([
                     'designation_id'

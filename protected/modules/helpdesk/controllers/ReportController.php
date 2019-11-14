@@ -15,6 +15,7 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\modules\helpdesk\models\Ticket;
+use app\models\User;
 
 class ReportController extends TController
 {
@@ -33,9 +34,9 @@ class ReportController extends TController
                             'ticket'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]
