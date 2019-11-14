@@ -180,7 +180,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getRoleOptions()
     {
-        return ArrayHelper::Map(UserRole::findActive()->all(), 'id', 'title');
+        return self::listData(UserRole::findActive()->OrderBy('rank_id DESC')->all(), 'id', 'title');
     }
 
     public function getRole()

@@ -1,20 +1,23 @@
 <?php
-
 use app\modules\comment\widgets\CommentsWidget;
 use app\base\BasePageHeader;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserRole */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'User Roles'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'User Roles'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="user-role-view panel-body">
+		<div class="user-role-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
@@ -24,51 +27,57 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'user-role-detail-view',
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'user-role-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
             'title',
             'rank_id',
             [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
-            'created_on:datetime',
-        ],
-    ]) ?>
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'value' => $model->getStateBadge()
+            ],
+            'created_on:datetime'
+        ]
+    ])?>
 
 
 <?php  ?>
 
 
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">
-					<div
-						class="user-role-panel">
+		<div class="user-role-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
-	$this->context->addPanel('Users', 'users', 'User',$model /*,null,true*/);
+$this->context->addPanel('Users', 'users', 'User', $model /* ,null,true */);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
 				</div>
-			</div>
+	</div>
 
 	<div class=" panel ">
 	

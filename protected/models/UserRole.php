@@ -22,7 +22,7 @@ class UserRole extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) $this->title . '[' . $this->rank_id .']';
     }
 
     public static function findByTitle($title)
