@@ -60,12 +60,12 @@ class CalendarController extends TController
                     [
                         'actions' => [
                             'update',
-                            'delete',
+                            'delete'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ],

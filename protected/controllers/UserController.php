@@ -70,9 +70,9 @@ class UserController extends TController
                             'clear'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -410,7 +410,7 @@ class UserController extends TController
                     $data = array_merge($data, $className::transfer($id, $model->assign_to_id));
                 }
             }
-            \Yii::$app->getSession()->setFlash('success', "Transfer successfull !!!!" );
+            \Yii::$app->getSession()->setFlash('success', "Transfer successfull !!!!");
             return $this->redirect([
                 'user/transfer',
                 'id' => $model->assign_to_id

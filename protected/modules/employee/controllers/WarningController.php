@@ -45,9 +45,9 @@ class WarningController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -68,7 +68,7 @@ class WarningController extends TController
             ]
         ];
     }
-    
+
     /**
      * Lists all Warning models.
      *

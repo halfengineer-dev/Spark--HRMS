@@ -58,11 +58,19 @@ class ProjectStatus extends \app\components\TActiveRecord
 
         if ($this->project->manager_id == Yii::$app->user->identity->id)
             return true;
-        
+
         if ($this->hasAttribute('created_by_id')) {
             return ($this->created_by_id == Yii::$app->user->id);
         }
         return false;
+    }
+
+    public function isEditAllowed()
+    {
+        if (($this->state_id == self::STATE_APPROVED) && ! User::isAdmin()) {
+            return false;
+        }
+        return $this->isAllowed();
     }
 
     const STATE_DRAFT = 0;

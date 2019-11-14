@@ -45,7 +45,7 @@ class TypeController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -234,14 +234,14 @@ class TypeController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Type::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
         }
         return $response;
     }
-    
+
     /**
      * Finds the Type model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.

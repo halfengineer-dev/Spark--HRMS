@@ -26,7 +26,7 @@ class Summary extends TBaseWidget
         $this->_workingHours = $this->getUserWorkingHour();
         $this->_submittedStatus = $this->getStatusSubmitted();
 
-        if (($this->_rejectedUserStatus <= 0) && ($this->_workingHours > '33480' && $this->_submittedStatus != 0)) {
+        if (($this->_rejectedUserStatus <= 0) && (($this->_workingHours > '33480' && $this->_submittedStatus != 0) || (date('l', strtotime('-1 day')) == 'Sunday'))) {
             $this->visible = false;
         }
     }
@@ -72,7 +72,7 @@ class Summary extends TBaseWidget
         ])->andWhere([
             'like',
             'date',
-            date('Y-m-d', strtotime('-1 day', strtotime(date("Y-m-d"))))
+            date('Y-m-d', strtotime('-1 day'))
         ]);
 
         return $query->count();

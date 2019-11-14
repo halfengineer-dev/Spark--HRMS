@@ -9,7 +9,6 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\attendance\controllers;
 
 use app\components\TActiveForm;
@@ -45,9 +44,9 @@ class AccessCardController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -69,7 +68,7 @@ class AccessCardController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                           '@'
+                            '@'
                         ]
                     ]
                 ]
@@ -130,7 +129,7 @@ class AccessCardController extends TController
             $accessCard = AccessCard::findOne([
                 'user_id' => $user->id
             ]);
-            if(isset($accessCard)){
+            if (isset($accessCard)) {
                 Yii::$app->getSession()->setFlash('danger', 'The employee access card already exist.');
                 return $this->redirect(Yii::$app->request->referrer);
             }
@@ -262,7 +261,7 @@ class AccessCardController extends TController
                 break;
             case 'index':
                 {
-                  
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

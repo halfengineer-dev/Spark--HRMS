@@ -35,7 +35,6 @@ class ReportController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            // 'Marketing',
                             'PC',
                             'Directors'
                         ]

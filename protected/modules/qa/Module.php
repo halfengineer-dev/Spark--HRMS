@@ -8,6 +8,7 @@ namespace app\modules\qa;
 use app\components\TController;
 use app\components\TModule;
 use app\modules\qa\assets\QaAsset;
+use app\modules\qa\models\Request;
 
 /**
  * test module definition class
@@ -51,5 +52,67 @@ class Module extends TModule
             // 'test/post/<id:\d+>/<file>' => 'test/post/image',
             // 'test/category/<id:\d+>/<title>' => 'test/category/type'
         ];
+    }
+
+    public static function transfer($from_user_id, $to_user_id = null)
+    {
+        $data = [];
+        $created = Request::find()->where([
+            'not in',
+            'state_id',
+            [
+                Request::STATE_CLOSED,
+                Request::STATE_COMPLETED,
+                Request::STATE_INREVIEW
+            ]
+        ])->andWhere([
+            'created_by_id' => $from_user_id
+        ]);
+        $data['Request Created'] = $created->count();
+        if ($to_user_id != null) {
+            foreach ($created->each() as $request) {
+                $request->created_by_id = $to_user_id;
+                if ($request->save()) {
+                    echo "transfered to" . $to_user_id;
+                } else {
+                    echo "failed";
+                }
+            }
+        }
+        $assigned = Request::find()->where([
+            'not in',
+            'state_id',
+            [
+                Request::STATE_CLOSED,
+                Request::STATE_COMPLETED,
+                Request::STATE_INREVIEW
+            ]
+        ])->andWhere([
+            'assign_to_id' => $from_user_id
+        ]);
+
+        if ($to_user_id != null) {
+            foreach ($assigned->each() as $request) {
+                $request->assign_to_id = $to_user_id;
+                if ($request->save()) {
+                    echo "transfered to" . $to_user_id;
+                } else {
+                    echo "failed";
+                }
+            }
+        }
+//         echo $assigned->createCommand()->rawSql;
+//         die();
+        $data['Request Assigned'] = $assigned->count();
+
+        $data = array_filter($data, function (&$item) {
+
+            if ($item == 0) {
+                return false;
+            }
+            return true;
+        });
+
+        return $data;
     }
 }

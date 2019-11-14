@@ -46,9 +46,9 @@ class UserStatusController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -283,9 +283,9 @@ class UserStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        if ($model->state_id == UserStatus::STATE_APPROVED) {
-            $model->addError('date', 'User status is in approved state, You Cannot update your user status.');
-        }
+
+        if (! ($model->isEditAllowed()))
+            throw new HttpException(403, Yii::t('app', 'User status is in approved state, You Cannot update your user status.'));
         $model->final_time = $model->work_time + $model->extra_time;
         $model->work_time = $model->getWorkTime();
         $model->extra_time = $model->getExtraTime();

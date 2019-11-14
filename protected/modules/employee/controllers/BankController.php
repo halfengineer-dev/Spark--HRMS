@@ -45,9 +45,9 @@ class BankController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -68,7 +68,6 @@ class BankController extends TController
             ]
         ];
     }
-    
 
     /**
      * Lists all Bank models.

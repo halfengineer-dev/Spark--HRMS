@@ -52,9 +52,9 @@ class RecordController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -310,6 +310,11 @@ class RecordController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+
+        if (! ($model->isEditAllowed())) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed  to Update Verified Record'));
+        }
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

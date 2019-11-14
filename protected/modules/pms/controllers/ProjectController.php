@@ -206,7 +206,7 @@ class ProjectController extends TController
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-       
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -269,31 +269,23 @@ class ProjectController extends TController
 
         $model->is_archived = $old->is_archived;
 
-        $model->planned_start_date = $old->planned_start_date;
+        $model->manager_id = Yii::$app->user->id;
+        $model->progress_id = 0;
+        $model->planned_start_date = date('Y-m-d');
+        $model->planned_end_date = date('Y-m-d', strtotime("+15 day"));
+        // $model->planned_start_date = $old->planned_start_date;
 
-        $model->planned_end_date = $old->planned_end_date;
+        // $model->planned_end_date = $old->planned_end_date;
 
-        $model->actual_start_date = $old->actual_start_date;
+        // $model->actual_start_date = $old->actual_start_date;
 
-        $model->actual_end_date = $old->actual_end_date;
-
-        $model->conclusion = $old->conclusion;
+        // $model->actual_end_date = $old->actual_end_date;
 
         $model->type_id = $old->type_id;
 
         $model->company_id = $old->company_id;
 
-        $model->progress_id = $old->progress_id;
-
-        $model->avg_rate = $old->avg_rate;
-
-        $model->total_time = $old->total_time;
-
-        $model->lead_id = $old->lead_id;
-
-        $model->old_project_id = $old->old_project_id;
-
-        $model->manager_id = $old->manager_id;
+        $model->old_project_id = $old->id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

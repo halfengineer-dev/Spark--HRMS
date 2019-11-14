@@ -44,9 +44,9 @@ class DesignationController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -67,6 +67,7 @@ class DesignationController extends TController
             ]
         ];
     }
+
     /**
      * Lists all Designation models.
      *

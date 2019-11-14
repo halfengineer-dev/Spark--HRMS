@@ -62,6 +62,14 @@ class UserStatus extends \app\components\TActiveRecord
         return parent::isAllowed();
     }
 
+    public function isEditAllowed()
+    {
+        if (($this->state_id == self::STATE_APPROVED) && ! User::isAdmin()) {
+            return false;
+        }
+        return $this->isAllowed();
+    }
+
     const STATE_DRAFT = 0;
 
     const STATE_SUBMITTED = 1;
@@ -774,14 +782,14 @@ class UserStatus extends \app\components\TActiveRecord
         foreach ($query->each() as $ticket) {
             $this->work_done .= $ticket->linkify() . '[' . $ticket->getState() . ']' . "<br/>";
         }
-        
-        return $work_time == null ? 0:$work_time;
+
+        return $work_time == null ? 0 : $work_time;
     }
-    
+
     public function todayPermissionTime()
     {
         $query = Permission::getMy();
-        
+
         $query->andWhere([
             'like',
             'DATE(`end_date`)',
@@ -795,14 +803,14 @@ class UserStatus extends \app\components\TActiveRecord
                 Permission::STATE_FIXED
             ]
         ]);
-        
+
         $work_time = $query->sum('actual_time');
-        
+
         foreach ($query->each() as $permission) {
             $this->work_done .= $permission->linkify() . '[' . $permission->getState() . ']' . "<br/>";
         }
-        
-        return $work_time == null ? 0:$work_time;
+
+        return $work_time == null ? 0 : $work_time;
     }
 }
 

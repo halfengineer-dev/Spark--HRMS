@@ -48,9 +48,9 @@ class RequestController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -191,16 +191,18 @@ class RequestController extends TController
             throw new NotFoundHttpException('The requested Project does not exist.');
         }
         $model->project_id = $project->id;
-        
-        $requestQuery = $project->getTestRequests()->andWhere([
+
+        $requestQuery = $project->getTestRequests()
+            ->andWhere([
             'not in',
             'state_id',
             Request::STATE_CLOSED
-        ])->andWhere([
-            'platform_id' => $model->platform_id,
+        ])
+            ->andWhere([
+            'platform_id' => $model->platform_id
         ]);
-        
-        if ($requestQuery->count()> 0) {
+
+        if ($requestQuery->count() > 0) {
             $model->addError('project_id', "Test request on this project already exist.");
         }
 
@@ -356,8 +358,8 @@ class RequestController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
-        if($model->state_id == Request::STATE_REJECTED){
+
+        if ($model->state_id == Request::STATE_REJECTED) {
             $model->state_id = Request::STATE_ASSIGNED;
         }
         if ($model->load($post) && $model->save()) {

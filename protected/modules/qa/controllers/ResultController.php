@@ -9,7 +9,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\modules\qa\controllers;
 
 use app\components\TActiveForm;
@@ -46,9 +45,9 @@ class ResultController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -56,7 +55,7 @@ class ResultController extends TController
                             'add',
                             'view',
                             'update',
-                            'ajax',
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [

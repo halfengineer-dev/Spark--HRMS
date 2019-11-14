@@ -9,7 +9,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\controllers;
 
 use app\components\TActiveForm;
@@ -45,7 +44,6 @@ class EmailQueueController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',
                             'delete',
                             'ajax',
                             'clear',
@@ -56,9 +54,9 @@ class EmailQueueController extends TController
                             'image'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -164,63 +162,7 @@ class EmailQueueController extends TController
         ]);
     }
 
-    /**
-     * Creates a new EmailQueue model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     *
-     * @return mixed
-     */
-    /*
-     * public function actionAdd()
-     * {
-     * $model = new EmailQueue();
-     * $model->loadDefaultValues();
-     * $model->state_id = EmailQueue::STATE_PENDING;
-     * $post = \yii::$app->request->post();
-     * if (\yii::$app->request->isAjax && $model->load($post)) {
-     * \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-     * return TActiveForm::validate($model);
-     * }
-     * if ($model->load($post) && $model->save()) {
-     * return $this->redirect([
-     * 'view',
-     * 'id' => $model->id
-     * ]);
-     * }
-     * $this->updateMenuItems();
-     * return $this->render('add', [
-     * 'model' => $model
-     * ]);
-     * }
-     */
 
-    /**
-     * Updates an existing EmailQueue model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     *
-     * @param integer $id
-     * @return mixed
-     */
-    public function actionUpdate($id)
-    {
-        $model = $this->findModel($id);
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect([
-                'view',
-                'id' => $model->id
-            ]);
-        }
-        $this->updateMenuItems($model);
-        return $this->render('update', [
-            'model' => $model
-        ]);
-    }
 
     /**
      * Deletes an existing EmailQueue model.

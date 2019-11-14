@@ -14,6 +14,7 @@ namespace app\modules\qa\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
 
 /**
  * Default controller for the `test` module
@@ -35,9 +36,9 @@ class DefaultController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]

@@ -65,9 +65,7 @@ class IssueController extends TController
                     [
                         'actions' => [
                             'index',
-
                             'clone',
-
                             'view',
                             'add',
                             'update',
