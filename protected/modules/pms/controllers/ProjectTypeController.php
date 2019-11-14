@@ -50,9 +50,9 @@ class ProjectTypeController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]

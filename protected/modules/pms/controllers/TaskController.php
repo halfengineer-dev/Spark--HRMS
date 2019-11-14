@@ -51,9 +51,9 @@ class TaskController extends TController
                             'fix-underreview'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -72,10 +72,6 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-                            'add',
-                            'update',
-                            'clone',
-                            'issue',
                             'reassign'
                         ],
                         'allow' => true,
@@ -345,15 +341,14 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
 
-        $model->estimated_time = $model->getEstimatedTime();
-
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+
         if ($model->load($post)) {
-            $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
+            $model->estimated_time = $post['Task']['estimated_time'];
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
@@ -366,17 +361,17 @@ class TaskController extends TController
 
     public function actionFixUnderreview($id)
     {
-        $models = Task::find()->where([
+        $query = Task::find()->where([
             'project_id' => $id,
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
-        if (! empty($models)) {
-            foreach ($models->each() as $model) {
-                $model->state_id = Task::STATE_FIXED;
-                $model->update('state_id');
-            }
-            Yii::$app->session->setFlash('success', 'All underreview task move to state fix');
+        foreach ($query->each() as $model) {
+            $model->state_id = Task::STATE_FIXED;
+            $model->updateAttributes([
+                'state_id'
+            ]);
         }
+        Yii::$app->session->setFlash('success', 'All underreview task move to state fix');
         $this->redirect([
             '/pms/project/view',
             'id' => $id

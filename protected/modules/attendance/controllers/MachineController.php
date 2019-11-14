@@ -44,9 +44,9 @@ class MachineController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -180,7 +180,6 @@ class MachineController extends TController
         $model = new Machine();
         $model->loadDefaultValues();
         $model->state_id = Machine::STATE_ACTIVE;
-
 
         $model->title = $old->title;
 
@@ -369,12 +368,12 @@ class MachineController extends TController
                 }
         }
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Machine::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

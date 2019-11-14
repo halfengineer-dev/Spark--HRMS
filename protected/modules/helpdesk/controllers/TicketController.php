@@ -47,7 +47,8 @@ class TicketController extends TController
                             'clear',
                             'delete',
                             'mass',
-                            'index'
+                            'index',
+                            'fix-ticket'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -69,7 +70,8 @@ class TicketController extends TController
                             'conclusion',
                             'update',
                             'pending',
-                            'convert'
+                            'convert',
+                            
                         ],
                         'allow' => true,
                         'roles' => [
@@ -203,6 +205,28 @@ class TicketController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
+        ]);
+    }
+
+    /**
+     * Closes All Under Review Tickets
+     *
+     *
+     * @return mixed
+     */
+    public function actionFixTicket()
+    {
+        $tickets = Ticket::find()->where([
+            'state_id' => Ticket::STATE_UNDERREVIEW
+        ]);
+
+        foreach ($tickets->each() as $ticket) {
+            $ticket->state_id = Ticket::STATE_FIXED;
+            $ticket->save();
+        }
+
+        return $this->redirect([
+            'index'
         ]);
     }
 
@@ -512,6 +536,17 @@ class TicketController extends TController
                             'select'
                         ]
                         // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['close-all'] = [
+                        'label' => 'Close All',
+                        'title' => Yii::t('app', 'Close Under-review'),
+                        'url' => [
+                            'fix-ticket'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to Close All Under-review Tickets??"
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

@@ -79,7 +79,7 @@ class Permission extends \app\components\TActiveRecord
             self::STATE_NEW => "New",
             self::STATE_ASSIGNED => "Assigned",
             self::STATE_INPROGRESS => "InProgress",
-            self::STATE_UNDERREVIEW => "Completed",
+            self::STATE_UNDERREVIEW => "In-review",
             self::STATE_HOLD => "Hold",
             self::STATE_FIXED => "Closed",
             self::STATE_REJECTED => "Rejected"
@@ -441,14 +441,12 @@ class Permission extends \app\components\TActiveRecord
                     return false;
                     break;
                 case self::STATE_ASSIGNED:
-                    if ( $this->createdBy->isSelf())
-                    {
+                    if ($this->createdBy->isSelf()) {
                         return false;
                     }
                     break;
                 case self::STATE_INPROGRESS:
-                    if ( !$this->assignTo->isSelf())
-                    {
+                    if (! $this->assignTo->isSelf()) {
                         return false;
                     }
                     break;
@@ -720,9 +718,12 @@ class Permission extends \app\components\TActiveRecord
 
     public function isDelayed()
     {
-        $now = strtotime(date('Y-m-d'));
-        $end = strtotime($this->end_date);
-        if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW) {
+        $now = strtotime(date('Y-m-d H:i:s'));
+        $end = strtotime('+1 hour', strtotime($this->created_on));
+        if ($now > $end && !(in_array($this->state_id, [
+            self::STATE_FIXED,
+            self::STATE_UNDERREVIEW
+        ]))) {
             return true;
         }
         return false;

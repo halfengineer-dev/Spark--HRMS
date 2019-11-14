@@ -45,7 +45,7 @@ class DeviceController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -220,7 +220,7 @@ class DeviceController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Device::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

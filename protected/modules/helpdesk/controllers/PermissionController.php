@@ -46,7 +46,8 @@ class PermissionController extends TController
                             'clear',
                             'delete',
                             'index',
-                            'mass'
+                            'mass',
+                            'fix-permission'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -174,6 +175,28 @@ class PermissionController extends TController
 
         return $this->render('conclusion', [
             'model' => $model
+        ]);
+    }
+
+    /**
+     * Closes All Under Review Permission
+     *
+     *
+     * @return mixed
+     */
+    public function actionFixPermission()
+    {
+        $permissions = Permission::find()->where([
+            'state_id' => Permission::STATE_UNDERREVIEW
+        ]);
+
+        foreach ($permissions->each() as $permission) {
+            $permission->state_id = Permission::STATE_FIXED;
+            $permission->save();
+        }
+
+        return $this->redirect([
+            'index'
         ]);
     }
 
@@ -447,6 +470,17 @@ class PermissionController extends TController
                             'ticket/select'
                         ]
                         // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['close-all'] = [
+                        'label' => 'Close All',
+                        'title' => Yii::t('app', 'Close Under-review'),
+                        'url' => [
+                            'fix-permission'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to Close All Under-review Permission??"
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

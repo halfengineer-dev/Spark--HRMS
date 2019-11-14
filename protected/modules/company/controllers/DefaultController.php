@@ -14,12 +14,14 @@ namespace app\modules\company\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
 
 /**
  * Default controller for the `company` module
  */
 class DefaultController extends TController
 {
+
     public function behaviors()
     {
         return [
@@ -34,14 +36,15 @@ class DefaultController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]
         ];
     }
+
     /**
      * Renders the index view for the module
      *

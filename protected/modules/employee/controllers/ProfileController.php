@@ -48,9 +48,9 @@ class ProfileController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -184,7 +184,7 @@ class ProfileController extends TController
         $old_image = $model->profile_image;
         if ($model->load($post)) {
             $model->profile_image = $old_image;
-            $uploaded_file = UploadedFile::getInstance($model,'profile_image');
+            $uploaded_file = UploadedFile::getInstance($model, 'profile_image');
             if ($uploaded_file != null) {
                 $file = File::add($model, $uploaded_file);
                 $model->profile_image = $file->id;
