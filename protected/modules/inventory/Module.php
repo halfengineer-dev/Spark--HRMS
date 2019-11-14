@@ -47,7 +47,7 @@ class Module extends TModule
         ];
     }
 
-    public static function transfer($from_user_id, $to_user_id = null)
+    public static function transferAll($from_user_id, $to_user_id = null)
     {
         $data = [];
 
@@ -110,6 +110,14 @@ class Module extends TModule
         }
 
         $data['Inventory type'] = $types->count();
+
+        $data = array_filter($data, function (&$item) {
+
+            if ($item == 0) {
+                return false;
+            }
+            return true;
+        });
 
         return $data;
     }

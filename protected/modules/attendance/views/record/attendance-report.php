@@ -1,0 +1,56 @@
+<?php
+use app\components\TGridView;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
+use app\modules\payroll\models\FinancialYear;
+use app\modules\payroll\models\Verification;
+use yii\helpers\Html;
+use yii\helpers\Url;
+use yii\widgets\Pjax;
+/**
+ *
+ * @var yii\web\View $this
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var app\modules\attendance\models\search\Record $searchModel
+ */
+?>
+<div class="tab-content">
+	<div id="leavetab" class=" tab-pane fade active in">
+		<div class="panel">
+			<div class="panel-body">
+
+<?php Pjax::begin(['id'=>'attendance-pjax-grid']); ?>
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'attendance-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'enableRowClick' => false,
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
+        'columns' => [
+            'id',
+            'full_name',
+            [
+                'label' => 'Absent',
+                'value' => function ($data) use ($date) {
+                    return  Record::getRecordCount($data->id,Record::STATE_ABSENT,$date);
+                }
+            ],
+            [
+                'label' => 'Leave',
+                'value' => function ($data) use ($date) {
+                return  Record::getRecordCount($data->id,Record::STATE_LEAVE,$date);
+                }
+            ]
+        ]
+    ]);
+    ?>
+<?php Pjax::end(); ?>
+                                           
+   </div>
+		</div>
+	</div>
+</div>

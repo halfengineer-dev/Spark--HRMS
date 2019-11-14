@@ -53,7 +53,9 @@ class Module extends TModule
             // 'test/category/<id:\d+>/<title>' => 'test/category/type'
         ];
     }
-
+    
+    
+    //// Work Transfer of the User
     public static function transfer($from_user_id, $to_user_id = null)
     {
         $data = [];
@@ -68,15 +70,12 @@ class Module extends TModule
         ])->andWhere([
             'created_by_id' => $from_user_id
         ]);
+        
         $data['Request Created'] = $created->count();
         if ($to_user_id != null) {
             foreach ($created->each() as $request) {
                 $request->created_by_id = $to_user_id;
-                if ($request->save()) {
-                    echo "transfered to" . $to_user_id;
-                } else {
-                    echo "failed";
-                }
+                $request->save();
             }
         }
         $assigned = Request::find()->where([
@@ -94,15 +93,9 @@ class Module extends TModule
         if ($to_user_id != null) {
             foreach ($assigned->each() as $request) {
                 $request->assign_to_id = $to_user_id;
-                if ($request->save()) {
-                    echo "transfered to" . $to_user_id;
-                } else {
-                    echo "failed";
-                }
+                $request->save();
             }
         }
-//         echo $assigned->createCommand()->rawSql;
-//         die();
         $data['Request Assigned'] = $assigned->count();
 
         $data = array_filter($data, function (&$item) {

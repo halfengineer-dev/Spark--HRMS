@@ -9,6 +9,7 @@ use app\components\TModule;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
+use yii\helpers\VarDumper;
 
 /**
  * attendance module definition class
@@ -62,43 +63,5 @@ class Module extends TModule
         Event::deleteRelatedAll([
             'user_id' => $user_id
         ]);
-    }
-
-    public static function transfer($from_user_id, $to_user_id = null)
-    {
-        $data = [];
-        // /deleting all attendance record of the user deleting
-        $records = Record::find()->where([
-            'user_id' => $from_user_id
-        ]);
-
-        foreach ($records->each() as $record) {
-            $record->delete();
-        }
-
-        $data['Attendance Records'] = $records->count();
-        // / deleting all events of the user deleting
-
-        $events = Event::find()->where([
-            'user_id' => $from_user_id
-        ]);
-
-        foreach ($events->each() as $event) {
-            $event->delete();
-        }
-
-        // / deleting all leave request of the user deleting
-
-        $leaves = LeaveRequest::find()->where([
-            'created_by_id' => $from_user_id
-        ]);
-
-        foreach ($leaves->each() as $leave) {
-            $leave->delete();
-        }
-
-        $data['Attendance Events'] = $events->count();
-
-        return $data;
     }
 }

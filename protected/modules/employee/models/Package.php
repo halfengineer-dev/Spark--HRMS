@@ -288,6 +288,7 @@ class Package extends \app\components\TActiveRecord
             'tds' => Yii::t('app', 'Tds'),
             'insurance' => Yii::t('app', 'Insurance'),
             'pt' => Yii::t('app', 'Professional Tax'),
+            'designation_id' => Yii::t('app', 'Designation'),
             'gratuity' => Yii::t('app', 'Gratuity'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),

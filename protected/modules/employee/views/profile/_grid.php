@@ -38,7 +38,8 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel)?$searchModel->getDesignationOptions():null,
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('designation_id');
+                return  isset($data->currentPackage)? $data->currentPackage->designation : '';
+                
                 }
             ],
             /* 'job_description:html',*/

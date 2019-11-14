@@ -52,12 +52,12 @@ class Module extends TModule
                   // 'finance/category/<id:\d+>/<title>' => 'finance/category/type'
         ];
     }
-
-    public static function transfer($from_user_id, $to_user_id = null)
+        
+    public static function transferAll($from_user_id, $to_user_id = null)
     {
         $data = [];
-        
-        //// Get Created Bank Summary
+
+        // // Get Created Bank Summary
         $bankSummary = BankSummary::find()->where([
             'created_by_id' => $from_user_id
         ]);
@@ -72,7 +72,7 @@ class Module extends TModule
         }
         $data['BankSummary'] = $bankSummary->count();
 
-        //// Get Created Cheques
+        // // Get Created Cheques
         $cheques = Cheque::find()->where([
             'created_by_id' => $from_user_id
         ]);
@@ -86,8 +86,8 @@ class Module extends TModule
             }
         }
         $data['Cheque'] = $cheques->count();
-        
-        //// Get Created Cheque
+
+        // // Get Created Cheque
         $chequeTemplate = ChequeTemplate::find()->where([
             'created_by_id' => $from_user_id
         ]);
@@ -100,8 +100,8 @@ class Module extends TModule
             }
         }
         $data['Cheque Template'] = $chequeTemplate->count();
-        
-        ////get Expense Type Created
+
+        // //get Expense Type Created
         $expenseType = ExpenseType::find()->where([
             'created_by_id' => $from_user_id
         ]);
@@ -113,10 +113,10 @@ class Module extends TModule
                 ]);
             }
         }
-        
+
         $data['Expense Type'] = $expenseType->count();
-        
-        //// get expense Created
+
+        // // get expense Created
         $expense = Expense::find()->where([
             'created_by_id' => $from_user_id
         ]);
@@ -129,13 +129,12 @@ class Module extends TModule
             }
         }
         $data['Expense'] = $expense->count();
-        
-        
-        //// get Income Created
+
+        // // get Income Created
         $income = Income::find()->where([
             'created_by_id' => $from_user_id
         ]);
-        
+
         if ($to_user_id != null) {
             foreach ($income->each() as $model) {
                 $model->created_by_id = $to_user_id;
@@ -144,15 +143,14 @@ class Module extends TModule
                 ]);
             }
         }
-        
+
         $data['Income'] = $income->count();
-        
-        
-        //// get Income Type Created
+
+        // // get Income Type Created
         $incomeType = IncomeType::find()->where([
             'created_by_id' => $from_user_id
         ]);
-        
+
         if ($to_user_id != null) {
             foreach ($incomeType->each() as $model) {
                 $model->created_by_id = $to_user_id;
@@ -161,15 +159,14 @@ class Module extends TModule
                 ]);
             }
         }
-        
+
         $data['Income Type'] = $incomeType->count();
-        
-        
-        //// get Projection Created
+
+        // // get Projection Created
         $projection = Projection::find()->where([
             'created_by_id' => $from_user_id
         ]);
-        
+
         if ($to_user_id != null) {
             foreach ($projection->each() as $model) {
                 $model->created_by_id = $to_user_id;
@@ -178,14 +175,14 @@ class Module extends TModule
                 ]);
             }
         }
-        
+
         $data['Projection'] = $projection->count();
-        
-        //// get Vendor Created
+
+        // // get Vendor Created
         $vendor = Vendor::find()->where([
             'created_by_id' => $from_user_id
         ]);
-        
+
         if ($to_user_id != null) {
             foreach ($vendor->each() as $model) {
                 $model->created_by_id = $to_user_id;
@@ -194,15 +191,14 @@ class Module extends TModule
                 ]);
             }
         }
-        
+
         $data['Vendor'] = $vendor->count();
-        
-        
-        //// get Vendor Type Created
+
+        // // get Vendor Type Created
         $vendorType = VendorType::find()->where([
             'created_by_id' => $from_user_id
         ]);
-        
+
         if ($to_user_id != null) {
             foreach ($vendorType->each() as $model) {
                 $model->created_by_id = $to_user_id;
@@ -211,11 +207,17 @@ class Module extends TModule
                 ]);
             }
         }
-        
+
         $data['Vendor Type'] = $vendorType->count();
-        
-        
-        
+
+        $data = array_filter($data, function (&$item) {
+
+            if ($item == 0) {
+                return false;
+            }
+            return true;
+        });
+
         return $data;
     }
 }
