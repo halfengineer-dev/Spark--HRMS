@@ -219,7 +219,47 @@ class Project extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_NEW => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_ASSIGNED => [
+                self::STATE_INPROGRESS,
+                self::STATE_HOLD,
+                self::STATE_FIXED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_INPROGRESS => [
+                self::STATE_UNDERREVIEW,
+                self::STATE_HOLD,
+                self::STATE_FIXED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_UNDERREVIEW => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_FIXED => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_HOLD => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_CLOSED => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ]
+        ];
+    }
+    public  function getActionOptions()
+    {
+        return self::getStateWorkflow()[$this->state_id];
+    }
     public static function getActionOptions()
     {
         return [
@@ -593,20 +633,6 @@ class Project extends \app\components\TActiveRecord
         return $this->hasMany(ProjectStatus::className(), [
             'project_id' => 'id'
         ])->cache();
-    }
-
-    public function getPendingProjectStatuses()
-    {
-        $query = $this->getProjectStatuses()->andWhere([
-            'in',
-            'state_id',
-            [
-                ProjectStatus::STATE_REJECTED,
-                ProjectStatus::STATE_SUBMITTED
-            ]
-        ]);
-
-        return $query->count();
     }
 
     /**
