@@ -1715,6 +1715,20 @@ class Project extends \app\components\TActiveRecord
         return implode(',', $list);
     }
 
+    public function getPendingProjectStatuses()
+    {
+        $query = $this->getProjectStatuses()->andWhere([
+            'in',
+            'state_id',
+            [
+                ProjectStatus::STATE_REJECTED,
+                ProjectStatus::STATE_SUBMITTED
+            ]
+        ]);
+
+        return $query->count();
+    }
+
     public function deleteZeroHoursMembers()
     {
         $count = 0;
