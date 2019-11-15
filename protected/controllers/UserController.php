@@ -677,7 +677,7 @@ class UserController extends TController
                             '/attendance/access-card/add',
                             'id' => $model->id
                         ],
-                        'visible' => User::hasDepartment('HR') && User::hasRole('Manager')
+                        'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
                     );
                     $this->menu['add-goal'] = array(
                         'label' => '<span class="glyphicon glyphicon-plus"></span> Goal',
@@ -686,7 +686,7 @@ class UserController extends TController
                             '/review/goal/add',
                             'id' => $model->id
                         ],
-                        'visible' => User::hasDepartment('HR') && User::hasRole('Manager')
+                        'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
                     );
                     $this->menu['employee-profile'] = array(
                         'label' => '<span class="glyphicon glyphicon-eye-open"></span> Employee Profile',

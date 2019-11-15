@@ -110,6 +110,7 @@ class Ticket extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
+
     public static function getStateWorkflow()
     {
         return [
@@ -147,9 +148,16 @@ class Ticket extends \app\components\TActiveRecord
             ]
         ];
     }
-    public  function getActionOptions()
+
+    public function getActionOptions()
     {
-        return self::getStateWorkflow()[$this->state_id];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+
+        return $allowed_states;
     }
 
     public static function getPriorityOptions()
@@ -517,14 +525,12 @@ class Ticket extends \app\components\TActiveRecord
                     return false;
                     break;
                 case self::STATE_ASSIGNED:
-                    if ( $this->createdBy->isSelf())
-                    {
+                    if ($this->createdBy->isSelf()) {
                         return false;
                     }
                     break;
                 case self::STATE_INPROGRESS:
-                    if ( !$this->assignTo->isSelf())
-                    {
+                    if (! $this->assignTo->isSelf()) {
                         return false;
                     }
                     break;
@@ -821,7 +827,7 @@ class Ticket extends \app\components\TActiveRecord
                 Ticket::STATE_INPROGRESS
             ]
         ]);
-        if (! User::isAdmin() && ! User::hasRole('Manager')) {
+        if (! User::isAdmin() && ! User::hasRankGreaterThan('1000')) {
             $query->andWhere([
                 'created_by_id' => \Yii::$app->user->id
             ]);

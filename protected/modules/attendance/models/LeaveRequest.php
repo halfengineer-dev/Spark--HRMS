@@ -72,7 +72,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
-        
+
         if (User::hasDepartment("HR") && Yii::$app->user->identity->role->rank_id > 100) {
             return true;
         }
@@ -80,11 +80,11 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->role->rank_id >= 10000) {
             return true;
         }
-        
+
         if (Yii::$app->user->identity->department->manager_id == Yii::$app->user->id) {
             return true;
         }
-        
+
         if ($this->hasAttribute('created_by_id')) {
             return ($this->created_by_id == Yii::$app->user->id);
         }
@@ -134,7 +134,13 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function getActionOptions()
     {
-        return self::getStateWorkflow()[$this->state_id];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+
+        return $allowed_states;
     }
 
     public static function getStateWorkflow()
@@ -651,7 +657,7 @@ class LeaveRequest extends \app\components\TActiveRecord
     {
         $leave = new LeaveRequest();
         $leave = LeaveRequest::findActive(LeaveRequest::STATE_PENDING);
-        if (! User::isAdmin() && ! User::hasRole('Manager')) {
+        if (! User::isAdmin() && ! User::hasRankGreaterThan('1000')) {
             $leave->andWhere([
                 'created_by_id' => \Yii::$app->user->id
             ]);

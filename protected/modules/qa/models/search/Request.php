@@ -98,7 +98,7 @@ class Request extends RequestModel
             ->joinWith('createdBy as cb')
             ->joinWith('assignTo as at');
 
-        if (! User::hasRole('Manager') && empty($this->project_id)) {
+        if (! User::hasRankGreaterThan('1000') && empty($this->project_id)) {
             $query->orWhere([
                 'or',
                 [

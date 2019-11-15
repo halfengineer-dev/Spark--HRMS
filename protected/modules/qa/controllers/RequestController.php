@@ -508,7 +508,7 @@ class RequestController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span> Re-Assign',
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign'),
-                            'visible' => User::hasRole('Manager')
+                            'visible' => User::hasRankGreaterThan('1000')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
