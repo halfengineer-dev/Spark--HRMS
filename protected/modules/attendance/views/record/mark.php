@@ -115,7 +115,7 @@ echo TGridView::widget([
             'class' => 'app\components\TActionColumn',
             'header' => '<a>Verify</a>',
             'template' => '{verify}',
-            // 'visible' => User::hasRole('Manager'),
+            // 'visible' => User::hasRankGreaterThan('1000'),
             'buttons' => [
                 'verify' => function ($url, $model, $key) {
                     if ($model->is_verified == true) {

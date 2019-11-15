@@ -692,6 +692,7 @@ class Record extends \app\components\TActiveRecord
                 'p.exit_date' => null
             ]
         ]);
+        
         {
             // update previous day attendance
             $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));

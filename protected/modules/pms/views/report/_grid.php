@@ -50,7 +50,7 @@ use yii\widgets\Pjax;
                 }
             ],
             'planned_end_date:date',
-            User::hasRole('Manager') ? [
+            User::hasRankGreaterThan('1000') ? [
                 'header' => '<a>Action</a>',
                 'class' => 'app\components\TActionColumn'
             ] : [

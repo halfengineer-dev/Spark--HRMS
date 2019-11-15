@@ -219,59 +219,58 @@ class Project extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
+
     public static function getStateWorkflow()
     {
         return [
-            self::STATE_NEW => [
-                self::STATE_ASSIGNED,
-                self::STATE_CLOSED
+            self::STATE_NSY => [
+                self::STATE_PLAN,
+                self::STATE_DEV,
+                self::STATE_MAINTANCE,
+                self::STATE_FAILED
             ],
-            self::STATE_ASSIGNED => [
-                self::STATE_INPROGRESS,
+            self::STATE_PLAN => [
+                self::STATE_DEV,
                 self::STATE_HOLD,
-                self::STATE_FIXED,
+                self::STATE_FAILED,
                 self::STATE_CLOSED
             ],
-            self::STATE_INPROGRESS => [
-                self::STATE_UNDERREVIEW,
+            self::STATE_DEV => [
+                self::STATE_MAINTANCE,
                 self::STATE_HOLD,
-                self::STATE_FIXED,
+                self::STATE_FAILED,
                 self::STATE_CLOSED
             ],
-            self::STATE_UNDERREVIEW => [
-                self::STATE_ASSIGNED,
-                self::STATE_CLOSED
-            ],
-            self::STATE_FIXED => [
-                self::STATE_ASSIGNED,
+            self::STATE_MAINTANCE => [
+                self::STATE_HOLD,
+                self::STATE_FAILED,
                 self::STATE_CLOSED
             ],
             self::STATE_HOLD => [
-                self::STATE_ASSIGNED,
-                self::STATE_CLOSED
+                self::STATE_FAILED
             ],
             self::STATE_CLOSED => [
-                self::STATE_ASSIGNED,
+                self::STATE_FAILED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_FAILED => [
+                self::STATE_CLOSED
+            ],
+            self::STATE_ARCHIVED => [
                 self::STATE_CLOSED
             ]
         ];
     }
-    public  function getActionOptions()
+
+    public function getActionOptions()
     {
-        return self::getStateWorkflow()[$this->state_id];
-    }
-    public static function getActionOptions()
-    {
-        return [
-            self::STATE_NSY => "New",
-            self::STATE_PLAN => "Planning",
-            self::STATE_DEV => "In-Progress",
-            self::STATE_MAINTANCE => "Maintenance",
-            self::STATE_HOLD => "OnHold",
-            self::STATE_CLOSED => "Complete",
-            self::STATE_FAILED => "Fail",
-            self::STATE_ARCHIVED => "Archived"
-        ];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+
+        return $allowed_states;
     }
 
     public static function getCompanyOptions()

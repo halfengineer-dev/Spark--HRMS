@@ -93,7 +93,7 @@ echo TGridView::widget([
             'class' => 'app\components\TActionColumn',
             'header' => '<a>Actions</a>',
             'template' => '{delete}',
-            'visible' => User::hasRole('Manager'),
+            'visible' => User::hasRankGreaterThan('1000'),
             'buttons' => [
                 'delete' => function ($url, $model, $key) {
 

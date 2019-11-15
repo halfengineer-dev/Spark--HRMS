@@ -383,7 +383,7 @@ class HealthCard extends \app\components\TActiveRecord
     
     public function isAllowed()
     {
-        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
             return true;
         }
         return parent::isAllowed();

@@ -70,7 +70,7 @@ use yii\helpers\Url;
 
 	<div class="col-12">
 	<?php
-if (User::hasRole('Manager') && ! User::isAdmin()) {
+if (User::hasRankGreaterThan('1000') && ! User::isAdmin()) {
     echo Html::a('Save', [
         'send'
     ], [

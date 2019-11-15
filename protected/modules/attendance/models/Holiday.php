@@ -331,7 +331,7 @@ class Holiday extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if (User::hasDepartment('HR') && User::hasRole('Manager')) {
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
             return true;
         }
         return parent::isAllowed();
