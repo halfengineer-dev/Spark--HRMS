@@ -143,7 +143,10 @@ class Task extends \app\components\TActiveRecord
             ]
         ];
     }
-
+    public  function getActionOptions()
+    {
+        return self::getStateWorkflow()[$this->state_id];
+    }
     public static function getStateOptions()
     {
         return [
@@ -1452,24 +1455,16 @@ class Task extends \app\components\TActiveRecord
         if ($this->project->isAllowed()) {
             return true;
         }
-        if ($this->project->hasAttribute('manager_id') && ($this->project->manager_id == Yii::$app->user->id)) {
-            return true;
-        }
 
         if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
 
-        if (Yii::$app->user->identity->department->type_id == $this->assignTo->department->type_id) {
-            return true;
-        }
 
         if (Yii::$app->user->identity->type_id == $this->assignTo->type_id) {
             return true;
         }
 
-        if (! User::isAdmin() && $this->project->is_public == Project::IS_PRIVATE)
-            return false;
 
         return false;
     }

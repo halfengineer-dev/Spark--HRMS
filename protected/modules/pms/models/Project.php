@@ -148,7 +148,7 @@ class Project extends \app\components\TActiveRecord
         ])) {
             return false;
         }
-        if (Yii::$app->user->identity->department->type_id == 0 && User::hasRankGreaterThan(10000)) {
+        if (User::hasRankGreaterThan(10000)) {
             return true;
         }
 

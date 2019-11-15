@@ -67,7 +67,7 @@ class TaskController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=9000'
+                            '>=5000'
                         ]
                     ],
                     [
