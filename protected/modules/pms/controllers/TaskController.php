@@ -159,7 +159,7 @@ class TaskController extends TController
         $this->updateMenuItems($searchModel);
 
         $dataProvider->query->andWhere([
-            'assign_to_id' => \Yii::$app->user->id
+            'assign_to_id' => Yii::$app->user->id
         ]);
 
         $dataProvider->query->andFilterWhere([
@@ -185,9 +185,9 @@ class TaskController extends TController
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
 
@@ -303,9 +303,9 @@ class TaskController extends TController
             'project_id' => Project::class,
             'type_id' => TaskType::class
         ]);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
 
@@ -342,9 +342,9 @@ class TaskController extends TController
         $model = $this->findModel($id);
 
         $model->estimated_time = gmdate('H:i', $model->estimated_time);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
 
@@ -424,9 +424,9 @@ class TaskController extends TController
 
         $model->actual_time = $old->actual_time;
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -449,7 +449,7 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
 
-        if (\yii::$app->request->post()) {
+        if (Yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
                 'index'
@@ -462,7 +462,7 @@ class TaskController extends TController
 
     public function actionMass($action = 'delete')
     {
-        \Yii::$app->response->format = 'json';
+        Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
 
         $status = Task::massDelete('delete');
@@ -488,7 +488,7 @@ class TaskController extends TController
         if ($truncate) {
             Task::truncate();
         }
-        \Yii::$app->session->setFlash('success', 'Task Cleared !!!');
+        Yii::$app->session->setFlash('success', 'Task Cleared !!!');
         return $this->redirect([
             'index'
         ]);
@@ -517,7 +517,7 @@ class TaskController extends TController
 
     protected function updateMenuItems($model = null)
     {
-        switch (\Yii::$app->controller->action->id) {
+        switch (Yii::$app->controller->action->id) {
 
             case 'add':
                 {
@@ -622,9 +622,9 @@ class TaskController extends TController
         $model->scenario = "conclusion";
         $model->loadDefaultValues();
         $model->actual_time = $model->getActualTime();
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {

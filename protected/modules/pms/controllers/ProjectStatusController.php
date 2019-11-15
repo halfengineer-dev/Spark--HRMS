@@ -111,7 +111,7 @@ class ProjectStatusController extends TController
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
 
-        if (\yii::$app->request->isAjax && $id != null) {
+        if (Yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
@@ -146,7 +146,7 @@ class ProjectStatusController extends TController
 
         $this->updateMenuItems($searchModel);
 
-        if (\yii::$app->request->isAjax && $id != null) {
+        if (Yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
@@ -217,7 +217,7 @@ class ProjectStatusController extends TController
 
         if (($statusCount <= self::ALLOWED_PENIDNG_STATUS_COUNT) && $statusCount > 0) {
             if ($statusCount < self::ALLOWED_PENIDNG_STATUS_COUNT)
-                \Yii::$app->session->setFlash('error', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
+                Yii::$app->session->setFlash('error', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
             if ($statusCount == self::ALLOWED_PENIDNG_STATUS_COUNT)
                 $model->addError('project_id', "You have " . $statusCount . " project status unapproved. You must get this status approved from project manager !");
         }
@@ -229,10 +229,10 @@ class ProjectStatusController extends TController
             'created_by_id' => User::class,
             'project_id' => Project::class
         ]);
-        $post = \yii::$app->request->post();
+        $post = Yii::$app->request->post();
 
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
 
@@ -265,7 +265,7 @@ class ProjectStatusController extends TController
         $this->updateMenuItems();
 
         if ($work_time != null && $work_time != "00:00:00") {
-            $model->work_time = gmdate('H:i',$work_time);
+            $model->work_time = gmdate('H:i', $work_time);
         }
 
         return $this->render('add', [
@@ -284,14 +284,14 @@ class ProjectStatusController extends TController
     {
         $model = $this->findModel($id);
 
-        if (!($model->isEditAllowed()))
+        if (! ($model->isEditAllowed()))
             throw new HttpException(403, Yii::t('app', 'You are not allowed to Update Approved Project Status.'));
 
         $model->work_time = $model->getWorkTime();
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
@@ -337,9 +337,9 @@ class ProjectStatusController extends TController
 
         $model->project_id = $old->project_id;
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -362,7 +362,7 @@ class ProjectStatusController extends TController
     {
         $model = $this->findModel($id);
 
-        if (\yii::$app->request->post()) {
+        if (Yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
                 'index'
@@ -387,7 +387,7 @@ class ProjectStatusController extends TController
             ]
         ]);
         $dataProvider->query->andWhere([
-            't.created_by_id' => \Yii::$app->user->id
+            't.created_by_id' => Yii::$app->user->id
         ]);
         $this->updateMenuItems();
         return $this->render('rejected', [
@@ -427,7 +427,7 @@ class ProjectStatusController extends TController
                 $model->delete();
             }
         }
-        \Yii::$app->session->setFlash('success', 'ProjectStatus Cleared !!!');
+        Yii::$app->session->setFlash('success', 'ProjectStatus Cleared !!!');
         return $this->redirect([
             'index'
         ]);
@@ -455,7 +455,7 @@ class ProjectStatusController extends TController
 
     protected function updateMenuItems($model = null)
     {
-        switch (\Yii::$app->controller->action->id) {
+        switch (Yii::$app->controller->action->id) {
 
             case 'add':
                 {
@@ -571,7 +571,7 @@ class ProjectStatusController extends TController
 
     public function actionMass($action = 'delete')
     {
-        \Yii::$app->response->format = 'json';
+        Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
 
         $status = ProjectStatus::massDelete('delete');
