@@ -23,6 +23,7 @@ use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\VarDumper;
 
 /**
  * UserStatusController implements the CRUD actions for UserStatus model.
@@ -286,9 +287,6 @@ class UserStatusController extends TController
 
         if (! ($model->isEditAllowed()))
             throw new HttpException(403, Yii::t('app', 'User status is in approved state, You Cannot update your user status.'));
-        $model->final_time = $model->work_time + $model->extra_time;
-        $model->work_time = $model->getWorkTime();
-        $model->extra_time = $model->getExtraTime();
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -296,8 +294,12 @@ class UserStatusController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->work_time = UserStatus::getSeconds($model->work_time);
-            $model->extra_time = UserStatus::getSeconds($model->extra_time);
+            if (isset($post['UserStatus']['work_time'])) {
+                $model->work_time = UserStatus::getSeconds($post['UserStatus']['work_time']);
+            }
+            if (isset($post['UserStatus']['extra_time'])) {
+                $model->extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
+            }
             $model->final_time = $model->work_time + $model->extra_time;
 
             if (! $model->save()) {
@@ -306,6 +308,9 @@ class UserStatusController extends TController
             }
             return $this->redirect($model->getUrl());
         }
+        $model->final_time = $model->work_time + $model->extra_time;
+        $model->work_time = gmdate('H:i', $model->work_time);
+        $model->extra_time = gmdate('H:i', $model->extra_time);
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model

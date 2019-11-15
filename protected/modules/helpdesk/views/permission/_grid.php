@@ -16,14 +16,23 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'permission-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'permission-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'rowOptions' => function ($model) {
             if ($model->isDelayed()) {
                 return [
-                    'class' => 'danger'
+                    'data-id' => $model->id,
+                    'style' => "cursor:pointer;",
+                    'class' => 'lesshour',
+                    'data-url' => $model->getUrl()
+                ];
+            } else {
+                return [
+                    'data-id' => $model->id,
+                    'style' => "cursor:pointer;",
+                    'data-url' => $model->getUrl()
                 ];
             }
         },
