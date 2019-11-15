@@ -341,6 +341,7 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
 
+        $model->estimated_time = gmdate('H:i', $model->estimated_time);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -348,11 +349,14 @@ class TaskController extends TController
         }
 
         if ($model->load($post)) {
-            $model->estimated_time = $post['Task']['estimated_time'];
+            if (isset($post['Task']['estimated_time'])) {
+                $model->estimated_time = Task::getSeconds($post['Task']['estimated_time']);
+            }
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
         }
+        $model->estimated_time = gmdate('H:i', $model->estimated_time);
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model

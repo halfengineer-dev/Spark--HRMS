@@ -143,8 +143,7 @@ class Task extends \app\components\TActiveRecord
             ]
         ];
     }
-    
-    
+
     public function getActionOptions()
     {
         $states = self::getStateOptions();
@@ -152,10 +151,10 @@ class Task extends \app\components\TActiveRecord
         foreach (self::getStateWorkflow()[$this->state_id] as $id) {
             $allowed_states[$id] = $states[$id];
         }
-        
+
         return $allowed_states;
     }
-    
+
     public static function getStateOptions()
     {
         return [
@@ -190,12 +189,6 @@ class Task extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-//     public  function getActionOptions()
-//     {
-//         return self::getStateWorkflow()[$this->state_id];
-//     }
-    
-
 
     public static function getPlatformOptions()
     {
@@ -568,6 +561,13 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasMany(Commit::className(), [
             'task_id' => 'id'
+        ]);
+    }
+
+    public function getTodaysCommits()
+    {
+        return $this->getCommits()->andWhere([
+            'DATE(created_on)' => date('Y-m-d')
         ]);
     }
 
@@ -1469,11 +1469,9 @@ class Task extends \app\components\TActiveRecord
             return true;
         }
 
-
         if (Yii::$app->user->identity->type_id == $this->assignTo->type_id) {
             return true;
         }
-
 
         return false;
     }
