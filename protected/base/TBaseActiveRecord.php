@@ -45,18 +45,18 @@ class TBaseActiveRecord extends ActiveRecord
 
             return ($this->id == Yii::$app->user->id);
         }
-        if ($this->hasAttribute('created_by_id')) {
-            return ($this->created_by_id == Yii::$app->user->id);
+        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
         }
 
-        if ($this->hasAttribute('user_id')) {
-            return ($this->user_id == Yii::$app->user->id);
+        if ($this->hasAttribute('user_id') && $this->user_id == Yii::$app->user->id) {
+            return true;
         }
-        if ($this->hasAttribute('manager_id')) {
-            return ($this->manager_id == Yii::$app->user->id);
+        if ($this->hasAttribute('manager_id') && $this->manager_id == Yii::$app->user->id) {
+            return true;
         }
-        if ($this->hasAttribute('assign_to_id')) {
-            return ($this->assign_to_id == Yii::$app->user->id);
+        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
+            return true;
         }
 
         return false;
@@ -183,11 +183,9 @@ class TBaseActiveRecord extends ActiveRecord
             Yii::debug($strings);
         }
     }
-    
+
     public static function getSeconds($times)
     {
         return (strtotime($times) - strtotime('TODAY'));
     }
-    
-
 }
