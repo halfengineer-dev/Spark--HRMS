@@ -130,7 +130,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/gitlab/event/index',
                             'id' => $model->id
                         ]));
-                        if (User::hasRole('Manager')) {
+                        if (User::hasRankGreaterThan('1000')) {
                             $this->context->addPanelUrl('Skills [' . $model->getSkillProjects()
                                 ->count() . ']', Url::toRoute([
                                 'skill-project/index',

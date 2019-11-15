@@ -521,7 +521,7 @@ class RecordController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => User::hasRole('Manager')
+                        'visible' => User::hasRankGreaterThan('1000')
                     ];
                 }
                 break;

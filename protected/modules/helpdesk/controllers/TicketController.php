@@ -632,7 +632,7 @@ class TicketController extends TController
                                 'id' => null,
                                 'ticket_id' => $model->id
                             ]),
-                            'visible' => User::hasRole('Manager')
+                            'visible' => User::hasRankGreaterThan('1000')
                         ];
                         $this->menu['reassign'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span> Re-Assign',
