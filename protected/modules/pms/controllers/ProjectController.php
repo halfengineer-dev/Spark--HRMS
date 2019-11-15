@@ -110,8 +110,7 @@ class ProjectController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
 
-        $tasksQuery = Task::find()->where([
-            'project_id' => $model->id,
+        $tasksQuery = $this->getTasks()->where([
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
 
@@ -122,7 +121,7 @@ class ProjectController extends TController
                 $task->state_id = Task::STATE_CLOSED;
                 $task->save();
             }
-            Yii::app()->session->setFlash('success', $count . '  task(s) have been marked closed successfully!');
+            Yii::$app->session->setFlash('success', $count . '  task(s) have been marked closed successfully!');
         } else {
             Yii::$app->session->setFlash('info', 'No under-review tasks found for this project!');
         }
@@ -287,9 +286,9 @@ class ProjectController extends TController
 
         $model->old_project_id = $old->id;
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = Yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -356,9 +355,9 @@ class ProjectController extends TController
             'company_id' => Company::class,
             'type_id' => ProjectType::class
         ]);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -399,12 +398,12 @@ class ProjectController extends TController
             'project_id' => Project::class,
             'user_id' => User::class
         ]);
-        $post = \yii::$app->request->post();
+        $post = Yii::$app->request->post();
         if (isset($post['Team']) && isset($post['Team']['ids'])) {
 
             $teamIds = ($post['Team']['ids']);
             if (! empty($teamIds)) {
-                \Yii::$app->response->format = 'json';
+                Yii::$app->response->format = 'json';
                 $response['status'] = 'NOK';
                 foreach ($teamIds as $teamId) {
 
@@ -432,39 +431,31 @@ class ProjectController extends TController
 
     public function actionConclusion($id)
     {
-        $model = Project::find()->where([
-            'id' => $id
-        ])->one();
+        $model = $this->findModel($id);
 
-        $tasks = $model->tasks;
-
-        if ($tasks != null) {
-            foreach ($tasks as $task) {
-                if ($task->state_id != Task::STATE_CLOSED) {
-                    $task->updateAttributes([
-                        'state_id' => Task::STATE_CLOSED,
-                        'conclusion' => "Project is Completed."
-                    ]);
-                }
+        foreach ($model->tasks as $task) {
+            if ($task->state_id != Task::STATE_CLOSED) {
+                $task->updateAttributes([
+                    'state_id' => Task::STATE_CLOSED,
+                    'conclusion' => "Project is Completed."
+                ]);
             }
         }
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
 
         if ($model->load($post)) {
-            if ($model->conclusion == null)
+            if ($model->conclusion == null) {
                 $model->conclusion = "Project is Closed.";
+            }
             $model->state_id = Project::STATE_CLOSED;
 
             if ($model->save()) {
-                $this->redirect(array(
-                    'view',
-                    'id' => $model->id
-                ));
+                $this->redirect($model->getUrl());
             }
         }
         $this->updateMenuItems($model);
@@ -480,14 +471,14 @@ class ProjectController extends TController
         $model->title = null;
         $model->description = null;
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->validate()) {
 
-            $content = \yii::$app->view->renderFile('@app/modules/pms/template/projectMeeting.php', [
+            $content = Yii::$app->view->renderFile('@app/modules/pms/template/projectMeeting.php', [
                 'model' => $this
             ]);
             $view = 'projectMeeting.php';
@@ -512,7 +503,7 @@ class ProjectController extends TController
 
     public function actionTeam()
     {
-        \Yii::$app->response->format = 'json';
+        Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
         $Ids = Yii::$app->request->post('ids');
         $projectId = Yii::$app->request->post('pId');
@@ -554,9 +545,9 @@ class ProjectController extends TController
     {
         $model = $this->findModel($id);
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -581,9 +572,9 @@ class ProjectController extends TController
     {
         $model = $this->findModel($id);
 
-        if (\yii::$app->request->post()) {
+        if (Yii::$app->request->post()) {
             $model->delete();
-            if (\Yii::$app->request->isAjax) {
+            if (Yii::$app->request->isAjax) {
                 return true;
             }
             return $this->redirect([
@@ -597,7 +588,7 @@ class ProjectController extends TController
 
     public function actionMass($action = 'delete')
     {
-        \Yii::$app->response->format = 'json';
+        Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
         $status = Project::massDelete('delete');
         if ($status == true) {
@@ -622,7 +613,7 @@ class ProjectController extends TController
         if ($truncate) {
             Project::truncate();
         }
-        \Yii::$app->session->setFlash('success', 'Project Cleared !!!');
+        Yii::$app->session->setFlash('success', 'Project Cleared !!!');
         return $this->redirect([
             'index'
         ]);
@@ -651,7 +642,7 @@ class ProjectController extends TController
 
     protected function updateMenuItems($model = null)
     {
-        switch (\Yii::$app->controller->action->id) {
+        switch (Yii::$app->controller->action->id) {
 
             case 'add':
                 {
