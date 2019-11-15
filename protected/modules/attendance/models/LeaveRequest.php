@@ -147,15 +147,15 @@ class LeaveRequest extends \app\components\TActiveRecord
     {
         return [
             self::STATE_PENDING => [
-                self::STATE_APPROVED => 'Approve',
-                self::STATE_REJECTED => 'Reject',
-                self::STATE_CANCELLED => 'Cancel'
+                self::STATE_APPROVED, 
+                self::STATE_REJECTED ,
+                self::STATE_CANCELLED 
             ],
             self::STATE_APPROVED => [
-                self::STATE_REJECTED => 'Reject'
+                self::STATE_REJECTED
             ],
             self::STATE_REJECTED => [
-                self::STATE_APPROVED => 'Approve'
+                self::STATE_APPROVED
             ],
             self::STATE_CANCELLED => []
         ];
