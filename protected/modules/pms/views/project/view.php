@@ -4,6 +4,7 @@ use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
 use yii\helpers\Url;
+use Yii;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 

@@ -459,20 +459,22 @@ class Bank extends \app\components\TActiveRecord
         $api = '/api/corporate/CIB/v1/BalanceInquiry/SV';
         $client = new \GuzzleHttp\Client();
 
-        // ApiKey : l7xx5b4126d3a6da4a85a7be02e6e4edf26d
-        // Secret Key : 303496819f9948efbcc640a4c7db59f6
-        // Test url : https://developerapi.icicibank.com:8443
-        // https://apigwuat.icicibank.com:8443
+        //"CORPORATEId": "CIBNEXTXX",
+        //"USERId": "31363XX",
+        //"AGGREGATORId": "AGGR0101XX",
+        //"UNIQUEREFERENCENumber": "A628AB4C19111EE8A7D75D45FCDBD000",
+        //"AccountNumber": "000401000887XX"
 
-        $res = $client->request('GET', $endpoint . $api, [
+        $res = $client->post( $endpoint . $api, [
             'headers' => [
                 'apikey' => 'l7xx5b4126d3a6da4a85a7be02e6e4edf26d'
             ],
-            'body' => [
-                "Service" => "Balance Enquiry",
-                "CustID" => "000401165847",
-                "AuthNum" => " 000133100",
-                "AccNum" => $this->debit_account_no
+            'json' => [
+                "CORPORATEId"=> "CIBNEXTXX",
+                "USERId"=> "31363XX",
+                "AGGREGATORId"=> "AGGR0101XX",
+                "UNIQUEREFERENCENumber"=> "A628AB4C19111EE8A7D75D45FCDBD000",
+                "AccountNumber"=> $this->debit_account_no
             ]
         ]);
         echo $res->getStatusCode();

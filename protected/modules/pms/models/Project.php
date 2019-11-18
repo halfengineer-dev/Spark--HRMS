@@ -225,8 +225,6 @@ class Project extends \app\components\TActiveRecord
         return [
             self::STATE_NSY => [
                 self::STATE_PLAN,
-                self::STATE_DEV,
-                self::STATE_MAINTANCE,
                 self::STATE_FAILED
             ],
             self::STATE_PLAN => [
@@ -247,16 +245,12 @@ class Project extends \app\components\TActiveRecord
                 self::STATE_CLOSED
             ],
             self::STATE_HOLD => [
-                self::STATE_FAILED
+                self::STATE_DEV
             ],
             self::STATE_CLOSED => [
-                self::STATE_FAILED,
-                self::STATE_CLOSED
+                self::STATE_FAILED
             ],
             self::STATE_FAILED => [
-                self::STATE_CLOSED
-            ],
-            self::STATE_ARCHIVED => [
                 self::STATE_CLOSED
             ]
         ];
