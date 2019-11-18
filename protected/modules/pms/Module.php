@@ -101,8 +101,6 @@ class Module extends TModule
                 $team->delete();
             }
         }
-
-        $data['Teams'] = $teams->count();
         $projects = Project::find()->where([
             'manager_id' => $from_user_id
         ])->andWhere([

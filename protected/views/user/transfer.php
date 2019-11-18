@@ -1,10 +1,9 @@
 <?php
-use app\base\TPageHeader;
-use app\components\TActiveForm;
-use yii\helpers\Html;
-use app\models\User;
 use app\components\Json2Table;
-use yii\helpers\VarDumper;
+use app\components\PageHeader;
+use app\components\TActiveForm;
+use app\models\User;
+use yii\helpers\Html;
 
 // $this->title = 'Change Password';
 $this->params['breadcrumbs'][] = [
@@ -20,7 +19,7 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 	<div class="user-create">
 		<div class="panel">
 			<div class="panel-body">
-    	<?=  TPageHeader::widget(); ?>
+    	<?=  PageHeader::widget(['title' => 'Transfering Work of '.$user->full_name]); ?>
     </div>
 		</div>
 	</div>
@@ -29,7 +28,7 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
 		<div class="panel-body">
-	
+	<h4>Pending :</h4>
  <?php
 echo Json2Table::arrayToHtmlTableRecursive($data);
 ?>
@@ -37,15 +36,16 @@ echo Json2Table::arrayToHtmlTableRecursive($data);
 		<div class="panel-body">
 <?php
 $form = TActiveForm::begin([
-    'layout' => 'horizontal',
+    // 'layout' => 'horizontal',
     'id' => 'user-form'
 ]);
 ?>
+<div class="col-md-6">
 <?php echo $form->field($model, 'from_user')->dropDownList(User::getActiveUsers(), ['prompt' => '---SELECT---','disabled'=>'disabled']); ?>								
-
-		
+</div>
+			<div class="col-md-6">		
 <?php echo $form->field($model, 'assign_to_id')->dropDownList(User::getActiveUsers(), ['prompt' => '---SELECT---']); ?>								
-
+</div>
 
 
 

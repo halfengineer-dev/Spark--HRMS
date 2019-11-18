@@ -53,31 +53,11 @@ class Module extends TModule
             // 'test/category/<id:\d+>/<title>' => 'test/category/type'
         ];
     }
-    
-    
-    //// Work Transfer of the User
+
+    // // Work Transfer of the User
     public static function transfer($from_user_id, $to_user_id = null)
     {
         $data = [];
-        $created = Request::find()->where([
-            'not in',
-            'state_id',
-            [
-                Request::STATE_CLOSED,
-                Request::STATE_COMPLETED,
-                Request::STATE_INREVIEW
-            ]
-        ])->andWhere([
-            'created_by_id' => $from_user_id
-        ]);
-        
-        $data['Request Created'] = $created->count();
-        if ($to_user_id != null) {
-            foreach ($created->each() as $request) {
-                $request->created_by_id = $to_user_id;
-                $request->save();
-            }
-        }
         $assigned = Request::find()->where([
             'not in',
             'state_id',
@@ -96,7 +76,7 @@ class Module extends TModule
                 $request->save();
             }
         }
-        $data['Request Assigned'] = $assigned->count();
+        $data['Request'] = $assigned->count();
 
         $data = array_filter($data, function (&$item) {
 

@@ -2701,10 +2701,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_DELETED:
-//                     $this->softDelete();
-//                     Yii::$app->response->redirect($this->getUrl('transfer'))
-//                     ->send();
-//                     return false;
+                    if ($this->profile->state_id == Profile::STATE_ACTIVE) {
+                        Yii::$app->response->redirect($this->getUrl('transfer', [
+                            'id' => $this->id,
+                            'softdelete' => true
+                        ]))
+                            ->send();
+                        return false;
+                    }
                     break;
                 case self::STATE_ACTIVE:
                     if (! User::isAdmin()) {
@@ -2722,14 +2726,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return boolean
      */
-    protected function softDelete()
+    public function softDelete()
     {
         $tickets = $this->getHelpdeskTickets()->andWhere([
             'not in',
             'state_id',
             [
                 Ticket::STATE_FIXED,
-                Ticket::STATE_UNDERREVIEW
+                Ticket::STATE_UNDERREVIEW,
+                Ticket::STATE_HOLD
             ]
         ]);
 
@@ -2745,7 +2750,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'state_id',
             [
                 Permission::STATE_FIXED,
-                Permission::STATE_UNDERREVIEW
+                Permission::STATE_UNDERREVIEW,
+                Permission::STATE_HOLD
             ]
         ]);
 
@@ -2766,5 +2772,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'state_id'
             ]);
         }
+
+        $profile = $this->profile;
+
+        $profile->state_id = Profile::STATE_DELETED;
+        $profile->exit_date = date('Y-m-d');
+
+        $profile->save();
     }
 }

@@ -188,7 +188,7 @@ class TeamController extends TController
                 ]);
             } else {
                 $dataProvider->query->andWhere([
-                    'type_id' => \Yii::$app->user->identity->type_id
+                    'd.type_id' => \Yii::$app->user->identity->type_id
                 ]);
             }
         }

@@ -67,29 +67,6 @@ class Module extends TModule
     {
         $data = [];
 
-        // / get created ticket
-        $ticketCreated = Ticket::find()->where([
-            'created_by_id' => $from_user_id
-        ])->andWhere([
-            'not in',
-            'state_id',
-            [
-                Ticket::STATE_FIXED,
-                Ticket::STATE_REJECTED,
-                Ticket::STATE_HOLD
-            ]
-        ]);
-
-        if ($to_user_id != null) {
-            foreach ($ticketCreated->each() as $model) {
-                $model->created_by_id = $to_user_id;
-                $model->updateAttributes([
-                    'created_by_id'
-                ]);
-            }
-        }
-        $data['Ticket Created'] = $ticketCreated->count();
-
         // / get assigned ticket
         $ticketAssigned = Ticket::find()->where([
             'assign_to_id' => $from_user_id
@@ -112,30 +89,7 @@ class Module extends TModule
             }
         }
 
-        $data['Ticket Assigned'] = $ticketAssigned->count();
-
-        // / get assigned permission
-        $permissionCreated = Permission::find()->where([
-            'created_by_id' => $from_user_id
-        ])->andWhere([
-            'not in',
-            'state_id',
-            [
-                Permission::STATE_FIXED,
-                Permission::STATE_REJECTED,
-                Permission::STATE_HOLD
-            ]
-        ]);
-
-        if ($to_user_id != null) {
-            foreach ($permissionCreated->each() as $model) {
-                $model->created_by_id = $to_user_id;
-                $model->updateAttributes([
-                    'created_by_id'
-                ]);
-            }
-        }
-        $data['Permission Created'] = $permissionCreated->count();
+        $data['Ticket'] = $ticketAssigned->count();
 
         // / get assigned permission
         $permissionAssigned = Permission::find()->where([
@@ -159,7 +113,7 @@ class Module extends TModule
             }
         }
 
-        $data['Permission Assigned'] = $permissionAssigned->count();
+        $data['Permission'] = $permissionAssigned->count();
 
         $data = array_filter($data, function (&$item) {
 

@@ -682,7 +682,7 @@ class Task extends \app\components\TActiveRecord
 
                     break;
                 case self::STATE_INPROGRESS:
-                    $this->start_date = date("Y-m-d H:i:s");
+                  //  $this->start_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_UNDERREVIEW:
                     if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRole("Manager"))) {

@@ -37,6 +37,7 @@ use yii\data\ActiveDataProvider;
  */
 class Record extends \app\components\TActiveRecord
 {
+    public $events;
 
     const TYPE_AUTO = 0;
 
@@ -692,7 +693,7 @@ class Record extends \app\components\TActiveRecord
                 'p.exit_date' => null
             ]
         ]);
-        
+
         {
             // update previous day attendance
             $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));

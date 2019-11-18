@@ -356,7 +356,6 @@ class TaskController extends TController
                 return $this->redirect($model->getUrl());
             }
         }
-        $model->estimated_time = gmdate('H:i', $model->estimated_time);
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
@@ -621,7 +620,7 @@ class TaskController extends TController
         $model = $this->findModel($id);
         $model->scenario = "conclusion";
         $model->loadDefaultValues();
-        $model->actual_time = $model->getActualTime();
+        $model->actual_time = gmdate('H:i', $model->actual_time);
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
