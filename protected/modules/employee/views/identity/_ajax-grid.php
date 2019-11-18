@@ -35,9 +35,9 @@ if (! empty($menu))
             'adhaar_number',
             'contact_no',
             /* 'passport_no',*/
-            /* 'pan_number',*/
-            /* 'epf_number',*/
-            /* 'esi_number',*/
+             'pan_number',
+            'epf_number',
+            'esi_number',
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },], */
             [
@@ -48,7 +48,7 @@ if (! empty($menu))
                     return $data->getStateBadge();
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
         /*     [
                 'attribute' => 'employee_id',
                 'format' => 'raw',

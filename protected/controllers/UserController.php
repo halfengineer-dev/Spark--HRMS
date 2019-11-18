@@ -377,7 +377,7 @@ class UserController extends TController
      * @return mixed
      */
     // TODO::Start Here
-    public function actionTransfer($id)
+    public function actionTransfer($id, $softdelete = false)
     {
         $user = $this->findModel($id);
         $this->updateMenuItems($user);
@@ -409,6 +409,11 @@ class UserController extends TController
                 if (method_exists($className, 'transfer')) {
                     $data = array_merge($data, $className::transfer($id, $model->assign_to_id));
                 }
+            }
+            if ($softdelete) {
+                $user->softdelete();
+                $user->state_id = User::STATE_DELETED;
+                $user->save();
             }
             \Yii::$app->getSession()->setFlash('success', "Transfer successfull !!!!");
             return $this->redirect([
@@ -624,6 +629,7 @@ class UserController extends TController
                     );
                 }
                 break;
+            case 'transfer':
             case 'add':
                 {
                     $this->menu['manage'] = array(

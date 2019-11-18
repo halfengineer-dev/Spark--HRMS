@@ -2,6 +2,7 @@
 use yii\widgets\ListView;
 use app\models\Feed;
 ?>
+<div class="wrapper">
 <div class="tab-content">
 	<div class="activity-table panel">
 		<div class="panel-body">
@@ -18,4 +19,5 @@ use app\models\Feed;
 			</table>
 		</div>
 	</div>
+</div>
 </div>

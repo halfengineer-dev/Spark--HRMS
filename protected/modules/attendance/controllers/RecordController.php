@@ -76,7 +76,7 @@ class RecordController extends TController
                             'preview-report',
                             'verify',
                             'absent-report',
-                            'attendance-record'
+                            'attendance-record',
                         ],
                         'allow' => true,
                         'groups' => [
@@ -446,6 +446,7 @@ class RecordController extends TController
                     ];
                 }
                 break;
+            case 'event-list':
             case 'index':
                 {
                     $this->menu['add'] = [
@@ -1042,7 +1043,7 @@ class RecordController extends TController
         }
         return $response;
     }
-    
+
     public function actionAbsentReport()
     {
         return $this->render('absent-report');
@@ -1050,7 +1051,7 @@ class RecordController extends TController
 
     public function actionAttendanceRecord($date = 30)
     {
-        $date = date('Y-m-d',strtotime('-'.$date.' days'));
+        $date = date('Y-m-d', strtotime('-' . $date . ' days'));
         $searchModel = new \app\modules\employee\models\search\Profile();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         $dataProvider->pagination->pageSize = 30;

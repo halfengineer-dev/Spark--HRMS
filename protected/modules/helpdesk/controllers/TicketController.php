@@ -469,7 +469,7 @@ class TicketController extends TController
         $model = $this->findModel($id);
         $model->scenario = "conclusion";
         $model->loadDefaultValues();
-        $model->actual_time = $model->getActualTime();
+        $model->actual_time = gmdate('H:i',$model->actual_time);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
