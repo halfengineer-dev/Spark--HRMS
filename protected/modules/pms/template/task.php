@@ -6,7 +6,7 @@
 <!--body-->
     <tr>
         <td align="left" style="padding:20px 40px;">
-             <h3 style="margin: 0; font-weight: 700; font-size: 20px;">Dear <span><?php echo $model->assignTo->full_name;?></span>,</h3>
+             <h3 style="margin: 0; font-weight: 700; font-size: 20px;margin-bottom:20px;">Dear <span><?php echo $model->assignTo->full_name;?></span>,</h3>
             <p style="text-align: left; margin-bottom: 8px;"><?php 
             if(! empty($content)){
                 echo $content;

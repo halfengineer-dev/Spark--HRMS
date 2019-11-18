@@ -11,8 +11,8 @@
             </p>
              <p><strong>Title :</strong>  <?php echo  $model->title;?></p>
                <p><strong>Description :</strong> <?php echo $model->description;?></p>
-               <p><strong>Created By :</strong> <?php echo $model->createdBy;?></p>
-               <p><strong>Assigned To :</strong> <?php echo $model->assignTo;?></p>
+               <p><strong>Created By :</strong><?=  $model->createdBy->linkify();?></p>
+               <p><strong>Assigned To :</strong> <?=  $model->assignTo->linkify();?></p>
          </td>
    </tr>
  <!--body end-->
