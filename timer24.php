@@ -29,7 +29,7 @@ cmd($application, 'timer/today');
 
 // PMS module
 cmd($application, 'pms/project/update');
-cmd($application, 'pms/project/update-state');
+cmd($application, 'pms/project/update-status');
 
 
 // Attendance

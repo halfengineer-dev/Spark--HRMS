@@ -18,18 +18,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class=" panel ">
-
 		<div class="expense-view panel-body">
 			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
-
-	<div class=" panel ">
-		<div class=" panel-body ">
-			<div class="row">
+	
+	<div class="panel">
+		<div class="panel-body">
+		
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -88,15 +84,10 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-
-</div>
-		</div>
-		<div class=" panel-body ">
-			<div class="row">
-				<p>
-					<strong>DESCRIPTION: </strong>
+    <br>
+			<p> <strong>DESCRIPTION: </strong>
 		<?php  echo $model->description;?> </p>
-			</div>
+			
 
 			<?php
 
@@ -109,20 +100,16 @@ echo UserAction::widget([
 
 		</div>
 	</div>
-
-
-
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="panel">
+		<div class="panel-body">
 			<div class="expense-panel">
-
-<?php
-$this->context->startPanel();
-$this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
-$this->context->endPanel();
-?>
+			 <?php
+                $this->context->startPanel();
+                $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+                $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+                
+                $this->context->endPanel();
+                ?>
 				</div>
 		</div>
 	</div>
