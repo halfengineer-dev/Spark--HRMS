@@ -27,7 +27,6 @@ $query->andWhere([
 $query->andWhere([
     'created_by_id'=>\Yii::$app->user->id,
 ]);
-//echo $query->createCommand()->getRawSql();die();
 
 $users = $query;
 foreach ($users->each() as $user) {

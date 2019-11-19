@@ -70,8 +70,7 @@ class TicketController extends TController
                             'conclusion',
                             'update',
                             'pending',
-                            'convert',
-                            
+                            'convert'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -186,9 +185,6 @@ class TicketController extends TController
                 $model->state_id = Ticket::STATE_FIXED;
                 $model->save();
                 return $this->redirect($permission->getUrl());
-            } else {
-                VarDumper::dump($permission->getErrors());
-                die();
             }
         }
     }
@@ -469,7 +465,7 @@ class TicketController extends TController
         $model = $this->findModel($id);
         $model->scenario = "conclusion";
         $model->loadDefaultValues();
-        $model->actual_time = gmdate('H:i',$model->actual_time);
+        $model->actual_time = gmdate('H:i', $model->actual_time);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

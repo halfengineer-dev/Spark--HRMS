@@ -1,20 +1,28 @@
 <?php
-
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Employees'), 'url' => ['/employee']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Profiles'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Employees'),
+    'url' => [
+        '/employee'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Profiles'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="profile-view panel-body">
+		<div class="profile-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
@@ -24,18 +32,22 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'profile-detail-view',
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'profile-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
-          //  'full_name',
+            // 'full_name',
             [
-			'attribute' => 'designation_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('designation_id'),
-			],
+                'attribute' => 'designation_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('designation_id')
+            ],
             'job_description:html',
             'emp_code',
             'joining_date:date',
@@ -46,91 +58,96 @@ $this->params['breadcrumbs'][] = (string)$model;
             'private_email:email',
             'date_of_birth:date',
             [
-			'attribute' => 'gender_type_id',
-			'value' => $model->getGenderType(),
-			],
+                'attribute' => 'gender_type_id',
+                'value' => $model->getGenderType()
+            ],
             [
-			'attribute' => 'matrial_type_id',
-			'value' => $model->getMatrialType(),
-			],
+                'attribute' => 'matrial_type_id',
+                'value' => $model->getMatrialType()
+            ],
             'notice_period_days',
-           
-           
+
             'time_tracking_required:boolean',
             'working_in_night_shift:boolean',
             [
                 'attribute' => 'working_hours',
-                'value' => $model->getWorkingType(),
+                'value' => $model->getWorkingType()
             ],
-           // 'resume_id',
-           /*  [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			], */
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            // 'resume_id',
+            /*
+             * [
+             * 'attribute' => 'type_id',
+             * 'value' => $model->getType(),
+             * ],
+             */
+            /*
+             * [
+             * 'attribute' => 'state_id',
+             * 'format'=>'raw',
+             * 'value' => $model->getStateBadge(),],
+             */
             'created_on:datetime',
             [
-			'attribute' => 'company_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('company_id'),
-			],
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('company_id')
+            ],
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
-        ],
-    ]) ?>
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
 
 
 <?php  ?>
 
 
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="profile-panel">
+		<div class=" panel-body ">
+			<div class="profile-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Addresses', 'addresses', 'Address',$model /*,null,true*/);
-	$this->context->addPanel('Attributes', 'attributes0', 'Attributes',$model /*,null,true*/);
-	$this->context->addPanel('Awards', 'awards', 'Award',$model /*,null,true*/);
-	$this->context->addPanel('Banks', 'banks', 'Bank',$model /*,null,true*/);
-	$this->context->addPanel('Documents', 'documents', 'Document',$model /*,null,true*/);
-	$this->context->addPanel('Educations', 'educations', 'Education',$model /*,null,true*/);
-	$this->context->addPanel('Families', 'families', 'Family',$model /*,null,true*/);
-	$this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness',$model /*,null,true*/);
-	$this->context->addPanel('HealthCards', 'healthCards', 'HealthCard',$model /*,null,true*/);
-	$this->context->addPanel('Entities', 'entities', 'Identity',$model /*,null,true*/);
-	$this->context->addPanel('References', 'references', 'Reference',$model /*,null,true*/);
-	$this->context->addPanel('Relieves', 'relieves', 'Relieve',$model /*,null,true*/);
-	$this->context->addPanel('Skills', 'skills', 'Skill',$model /*,null,true*/);
-	$this->context->addPanel('Warnings', 'warnings', 'Warning',$model /*,null,true*/);
-	$this->context->addPanel('Packages', 'packages', 'Package',$model /*,null,true*/);
-	$this->context->addPanel('WorkHistories', 'workHistories', 'WorkHistory',$model /*,null,true*/);
-	$this->context->addPanel('Files', 'files', 'File',$model /*,null,true*/);
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Addresses', 'addresses', 'Address', $model /* ,null,true */);
+$this->context->addPanel('Attributes', 'attributes0', 'Attributes', $model /* ,null,true */);
+$this->context->addPanel('Awards', 'awards', 'Award', $model /* ,null,true */);
+$this->context->addPanel('Banks', 'banks', 'Bank', $model /* ,null,true */);
+$this->context->addPanel('Documents', 'documents', 'Document', $model /* ,null,true */);
+$this->context->addPanel('Educations', 'educations', 'Education', $model /* ,null,true */);
+$this->context->addPanel('Families', 'families', 'Family', $model /* ,null,true */);
+$this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness', $model /* ,null,true */);
+$this->context->addPanel('HealthCards', 'healthCards', 'HealthCard', $model /* ,null,true */);
+$this->context->addPanel('Entities', 'entities', 'Identity', $model /* ,null,true */);
+$this->context->addPanel('References', 'references', 'Reference', $model /* ,null,true */);
+$this->context->addPanel('Relieves', 'relieves', 'Relieve', $model /* ,null,true */);
+$this->context->addPanel('Skills', 'skills', 'Skill', $model /* ,null,true */);
+$this->context->addPanel('Warnings', 'warnings', 'Warning', $model /* ,null,true */);
+$this->context->addPanel('Packages', 'packages', 'Package', $model /* ,null,true */);
+$this->context->addPanel('WorkHistories', 'workHistories', 'WorkHistory', $model /* ,null,true */);
+$this->context->addPanel('Access Card', 'accessCaRd', 'AccessCard', $model /* ,null,true */);
+$this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 

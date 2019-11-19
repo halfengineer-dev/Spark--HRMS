@@ -53,66 +53,65 @@ use yii\helpers\Html;
  */
 class Request extends \app\components\TActiveRecord
 {
-    
+
     public function __toString()
     {
         return 'TR-' . $this->id . ':' . $this->title;
     }
-    
+
     public function getPlatformOptions()
     {
         return $this->project->getPlatformsOptions();
     }
-    
+
     public function getPlatforms()
     {
         $list = self::getPlatformOptions();
         return isset($list[$this->platform_id]) ? $list[$this->platform_id] : 'Not Defined';
     }
-    
+
     public function getPlatform()
     {
         return $this->hasOne(Platform::className(), [
             'id' => 'platform_id'
         ]);
     }
-    
+
     public static function getTestPlanOptions()
     {
         return self::listData(TestPlan::findActive()->all());
     }
-    
-    
+
     public function getProject()
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
         ]);
     }
-    
+
     public static function getTypeOptions()
     {
         return self::listData(Type::findActive()->all());
     }
-    
+
     const STATE_REJECTED = 0;
-    
+
     const STATE_ASSIGNED = 1;
-    
+
     const STATE_INPROGRESS = 2;
-    
+
     const STATE_COMPLETED = 3;
-    
+
     const STATE_CLOSED = 4;
-    
+
     const STATE_HOLD = 5;
-    
+
     const STATE_INREVIEW = 6;
-    
+
     const RESULT_PASS = 0;
-    
+
     const RESULT_FAIL = 1;
-    
+
     public static function getStateOptions()
     {
         return [
@@ -125,13 +124,13 @@ class Request extends \app\components\TActiveRecord
             self::STATE_COMPLETED => "Completed"
         ];
     }
-    
+
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-    
+
     public function getStateBadge()
     {
         $list = [
@@ -147,7 +146,7 @@ class Request extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-    
+
     public static function getActionOptions()
     {
         if (User::hasRankGreaterThan(9000)) {
@@ -169,7 +168,7 @@ class Request extends \app\components\TActiveRecord
             self::STATE_HOLD => "Hold"
         ];
     }
-    
+
     public static function getResultOptions()
     {
         return [
@@ -177,13 +176,13 @@ class Request extends \app\components\TActiveRecord
             self::RESULT_FAIL => "Fail"
         ];
     }
-    
+
     public function getResult()
     {
         $list = self::getResultOptions();
         return isset($list[$this->result]) ? $list[$this->result] : 'Not Defined';
     }
-    
+
     public function getResultBadge()
     {
         $list = [
@@ -194,15 +193,15 @@ class Request extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->result]
         ]) : 'Not Defined';
     }
-    
+
     const PRIORITY_MEDIUM = 0;
-    
+
     const PRIORITY_LOW = 1;
-    
+
     const PRIORITY_HIGH = 2;
-    
+
     const PRIORITY_CRITICAL = 3;
-    
+
     public static function getPriorityOptions()
     {
         return [
@@ -212,13 +211,13 @@ class Request extends \app\components\TActiveRecord
             self::PRIORITY_CRITICAL => "Critical"
         ];
     }
-    
+
     public function getPriority()
     {
         $list = self::getPriorityOptions();
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
-    
+
     public static function getProgressOptions()
     {
         return [
@@ -227,13 +226,13 @@ class Request extends \app\components\TActiveRecord
             "TYPE3"
         ];
     }
-    
+
     public function getProgress()
     {
         $list = self::getProgressOptions();
         return isset($list[$this->progress_id]) ? $list[$this->progress_id] : 'Not Defined';
     }
-    
+
     public static function getAssignToOptions()
     {
         return self::listData(User::findActive()->andWhere([
@@ -242,19 +241,19 @@ class Request extends \app\components\TActiveRecord
             ->cache()
             ->all());
     }
-    
+
     public function getAssignTo()
     {
         return $this->hasOne(User::className(), [
             'id' => 'assign_to_id'
         ]);
     }
-    
+
     public function getAssignedOptions()
     {
         return User::getActiveUsers();
     }
-    
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -287,17 +286,17 @@ class Request extends \app\components\TActiveRecord
         }
         return parent::beforeValidate();
     }
-    
+
     public function getManagerId()
     {
         $manager = $this->project->manager;
-        
+
         if ($manager != null) {
             return $manager->id;
         }
         return self::getCurrentUser();
     }
-    
+
     /**
      *
      * @inheritdoc
@@ -306,7 +305,7 @@ class Request extends \app\components\TActiveRecord
     {
         return '{{%qa_request}}';
     }
-    
+
     /**
      *
      * @inheritdoc
@@ -340,12 +339,12 @@ class Request extends \app\components\TActiveRecord
                 [
                     'platform_id',
                     'test_plan_id',
-                    
+
                     'type_id',
                     'state_id',
                     'priority_id',
                     'progress_id',
-                    
+
                     'created_by_id'
                 ],
                 'integer'
@@ -442,7 +441,7 @@ class Request extends \app\components\TActiveRecord
             ]
         ];
     }
-    
+
     /**
      *
      * @inheritdoc
@@ -473,7 +472,7 @@ class Request extends \app\components\TActiveRecord
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -484,7 +483,7 @@ class Request extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -495,14 +494,14 @@ class Request extends \app\components\TActiveRecord
             'id' => 'test_plan_id'
         ]);
     }
-    
+
     public function getTasks()
     {
         return $this->hasMany(Task::className(), [
             'project_id' => 'id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -513,11 +512,11 @@ class Request extends \app\components\TActiveRecord
             'id' => 'type_id'
         ]);
     }
-    
+
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -525,7 +524,7 @@ class Request extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-    
+
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -556,7 +555,7 @@ class Request extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-    
+
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -571,7 +570,7 @@ class Request extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-    
+
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
@@ -597,18 +596,17 @@ class Request extends \app\components\TActiveRecord
                     // $this->start_date = date("Y-m-d");
                     break;
                 case self::STATE_CLOSED:
-                    // $this->end_date = date("Y-m-d H:i:s");
                     break;
             }
         }
-        
+
         return true;
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
-        
+
         if ($insert || $old_state != $this->state_id) {
             $sub = $this->getSubject();
             $content = $this->getContent($old_state);
@@ -631,30 +629,29 @@ class Request extends \app\components\TActiveRecord
                     break;
             }
         }
-        
-        
+
         return parent::afterSave($insert, $changedAttributes);
     }
-    
+
     public function getSubject()
     {
         $subject = $this . ' :moved to state:' . $this->getState();
         return $subject;
     }
-    
+
     public function getContent($old_state)
     {
         $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         $msg .= $this->linkify();
         return $msg;
     }
-    
+
     public function assignTaskMail($sub)
     {
         $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/test-request.php', [
             'model' => $this
         ]);
-        
+
         Notification::create([
             'to_user_id' => $this->assignTo->id,
             'created_by_id' => \Yii::$app->user->id,
@@ -663,7 +660,7 @@ class Request extends \app\components\TActiveRecord
             'html' => $message
         ], true);
     }
-    
+
     public function mailSendToAdmin($sub, $content)
     {
         $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/test-request.php', [
@@ -673,15 +670,15 @@ class Request extends \app\components\TActiveRecord
         EmailQueue::add([
             'to' => $to_mail,
             'subject' => $sub,
-            'html' => $message,
+            'html' => $message
         ], true);
         EmailQueue::add([
             'to' => $this->project->manager->email,
             'subject' => $sub,
-            'html' => $message,
+            'html' => $message
         ], true);
     }
-    
+
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -708,7 +705,7 @@ class Request extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -720,7 +717,7 @@ class Request extends \app\components\TActiveRecord
             }
             // testPlan
             $list = $this->testPlan;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -732,7 +729,7 @@ class Request extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -745,12 +742,12 @@ class Request extends \app\components\TActiveRecord
         }
         return $json;
     }
-    
+
     public function getControllerID()
     {
         return '/qa/' . parent::getControllerID();
     }
-    
+
     public static function getLast12Months()
     {
         $date = new \DateTime(date('Y-m'));
@@ -762,7 +759,7 @@ class Request extends \app\components\TActiveRecord
         }
         return $months;
     }
-    
+
     public static function getMonthlyClosed($month, $company_id = null)
     {
         $query = self::find()->alias('r');
@@ -771,7 +768,7 @@ class Request extends \app\components\TActiveRecord
             'end_date',
             $month
         ]);
-        
+
         $query->andWhere([
             'r.state_id' => self::STATE_CLOSED
         ]);
@@ -780,9 +777,9 @@ class Request extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        return (int)$query->count();
+        return (int) $query->count();
     }
-    
+
     public static function getMonthlyResult($month, $result, $company_id = null)
     {
         $query = self::find()->alias('r');
@@ -799,16 +796,16 @@ class Request extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        return (int)$query->count();
+        return (int) $query->count();
     }
-    
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->description = $faker->text;
             $model->build_path = $faker->text(10);
@@ -829,7 +826,7 @@ class Request extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public static function getTestingCount()
     {
         $request = Request::find()->where([
@@ -840,44 +837,46 @@ class Request extends \app\components\TActiveRecord
         ]);
         return $request->count();
     }
-    
+
     public function getTimers()
     {
         return $this->hasMany(Timer::className(), [
             'request_id' => 'id'
         ]);
     }
-    
+
     public function getIssues()
     {
         return $this->hasMany(Issue::className(), [
             'test_request_id' => 'id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
      */
     public function getActiveTimer()
     {
-        return $this->getTimers()->andWhere([
+        return $this->getTimers()
+            ->andWhere([
             'state_id' => Timer::STATE_START
-        ])->one();
+        ])
+            ->one();
     }
-    
+
     public static function reassign($assign_user_id, $id)
     {
         $requests = Request::find()->where([
             'assign_to_id' => $id
         ]);
-        
+
         foreach ($requests->each() as $request) {
             $request->assign_to_id = $assign_user_id;
             $request->save();
         }
     }
-    
+
     public function isDelayed()
     {
         $end_date = $this->end_date;
@@ -885,10 +884,10 @@ class Request extends \app\components\TActiveRecord
         $end = strtotime($end_date);
         if ($now > $end && $this->state_id < self::STATE_INREVIEW)
             return true;
-            
-            return false;
+
+        return false;
     }
-    
+
     public static function getWeeklyTestRequest($start_date, $end_date, $state = null)
     {
         $test = self::find();
@@ -896,7 +895,7 @@ class Request extends \app\components\TActiveRecord
             $start_date = date('Y-m-d', strtotime('monday this week'));
             $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
-        
+
         if ($state == null) {
             $test->andWhere([
                 '>=',
@@ -913,12 +912,12 @@ class Request extends \app\components\TActiveRecord
                 'DATE(`start_date`)',
                 $start_date
             ])
-            ->andWhere([
+                ->andWhere([
                 '<=',
                 'DATE(`start_date`)',
                 $end_date
             ])
-            ->andWhere([
+                ->andWhere([
                 'state_id' => $state
             ]);
         } elseif ($state == self::STATE_COMPLETED) {
@@ -927,23 +926,23 @@ class Request extends \app\components\TActiveRecord
                 'DATE(`end_date`)',
                 $start_date
             ])
-            ->andWhere([
+                ->andWhere([
                 '<=',
                 'DATE(`end_date`)',
                 $end_date
             ])
-            ->andWhere([
+                ->andWhere([
                 'state_id' => $state
             ]);
         }
-        
+
         return isset($test) ? (int) $test->count() : 0;
     }
-    
+
     public static function getTestRequestSummary($date, $state = null, $company_id = null)
     {
         $test = self::find()->alias("r");
-        
+
         if ($state == null) {
             $test->where([
                 'r.state_id' => self::STATE_REJECTED
@@ -969,17 +968,17 @@ class Request extends \app\components\TActiveRecord
                 $date
             ]);
         }
-        
+
         if ($company_id != null) {
             $test->joinWith('project as p');
             $test->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-        
+
         return isset($test) ? (int) $test->count() : 0;
     }
-    
+
     public function getProgressContext()
     {
         $per = $this->progress_id;
@@ -992,39 +991,39 @@ class Request extends \app\components\TActiveRecord
         }
         return $context;
     }
-    
+
     public function getWorkTime()
     {
         $this->actual_time = $this->getTimers()
-        ->where([
+            ->where([
             'state_id' => Timer::STATE_STOP
         ])
-        ->sum('work_time');
-        
+            ->sum('work_time');
+
         if (is_null($this->actual_time)) {
             $this->actual_time = 0;
         }
         $this->updateAttributes([
             'actual_time'
         ]);
-        
-        return Yii::$app->formatter->asDuration($this->actual_time);//gmdate("H:i:s", $this->actual_time);
+
+        return Yii::$app->formatter->asDuration($this->actual_time); // gmdate("H:i:s", $this->actual_time);
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment("QA"))
             return true;
-            
-            if (User::hasRankGreaterThan(1000))
-                return true;
-                
-                if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id)
-                    return true;
-                    
-                    return parent::isAllowed();
+
+        if (User::hasRankGreaterThan(1000))
+            return true;
+
+        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id)
+            return true;
+
+        return parent::isAllowed();
     }
-    
+
     public function getTimerStatus()
     {
         $timer = Timer::find()->where([
@@ -1038,7 +1037,7 @@ class Request extends \app\components\TActiveRecord
         }
         return false;
     }
-    
+
     public static function getMy($user_id = null)
     {
         if ($user_id == null) {
@@ -1054,7 +1053,25 @@ class Request extends \app\components\TActiveRecord
         $request->andWhere([
             'assign_to_id' => $user_id
         ]);
-        
+
         return $request;
+    }
+
+    public function getActualTime()
+    {
+        $this->actual_time = $this->getTimers()
+            ->where([
+            'state_id' => Timer::STATE_STOP
+        ])
+            ->sum('work_time');
+
+        if (is_null($this->actual_time)) {
+            $this->actual_time = 0;
+        }
+        $this->updateAttributes([
+            'actual_time'
+        ]);
+
+        return Yii::$app->formatter->asDuration($this->actual_time);
     }
 }

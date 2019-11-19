@@ -37,6 +37,7 @@ use yii\data\ActiveDataProvider;
  */
 class Record extends \app\components\TActiveRecord
 {
+
     public $events;
 
     const TYPE_AUTO = 0;

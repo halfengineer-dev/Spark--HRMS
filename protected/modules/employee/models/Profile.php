@@ -16,6 +16,7 @@ use app\models\File;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use app\modules\attendance\models\AccessCard;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -68,7 +69,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string)$this->user;
+        return (string) $this->user;
     }
 
     public static function getDesignationOptions()
@@ -281,7 +282,7 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
-                   // 'profile_image',
+                    // 'profile_image',
                     'private_email'
                 ],
                 'string',
@@ -639,6 +640,13 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(File::className(), [
             'id' => 'profile_image'
+        ]);
+    }
+
+    public function getAccessCard()
+    {
+        return $this->hasMany(AccessCard::className(), [
+            'user_id' => 'id'
         ]);
     }
 
