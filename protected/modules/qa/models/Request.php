@@ -663,6 +663,10 @@ class Request extends \app\components\TActiveRecord
 
     public function mailSendToAdmin($sub, $content)
     {
+        if (! isset($this->assignTo) )
+        {
+            return;
+        }
         $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/test-request.php', [
             'model' => $this
         ]);
