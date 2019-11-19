@@ -288,7 +288,7 @@ class ProjectController extends TController
 
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
-            Yii::$app->response->format = Yii\web\Response::FORMAT_JSON;
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
