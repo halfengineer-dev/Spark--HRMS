@@ -244,6 +244,7 @@ class TMigrateDataController extends TConsoleController
             $model->loadDefaultValues();
             $model->setAttributes($milestone);
             $model->id = $milestone['id'];
+            $model->code = 1;
             $model->state_id = $milestone['state_id'];
             $model->created_on = $milestone['create_time'];
             $model->created_by_id = $milestone['create_user_id'];
