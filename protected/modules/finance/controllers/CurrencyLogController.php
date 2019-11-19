@@ -12,16 +12,17 @@
 namespace app\modules\finance\controllers;
 
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\finance\models\CurrencyLog;
 use app\modules\finance\models\search\CurrencyLog as CurrencyLogSearch;
-use app\modules\finance\models\search\CurrencyLog as TController;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\web\NotFoundHttpException as AccessControl;
+use app\components\filters\AccessControl;
+
 
 /**
  * CurrencyLogController implements the CRUD actions for CurrencyLog model.

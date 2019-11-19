@@ -2,30 +2,16 @@
 namespace app\modules\pms\commands;
 
 use app\models\User;
-use app\modules\pms\models\Client;
 use app\modules\pms\models\ProjectStatus;
 use yii\base\Exception;
 use yii\console\Controller;
 
 class ProjectController extends Controller
 {
-
-    public function actionClientState()
-    {
-        $clients = Client::find();
-        foreach ($clients->each() as $client) {
-            User::log("Updating client state " . $client);
-            $client->state_id = $client->state_id + 1;
-            $client->updateAttributes([
-                'state_id'
-            ]);
-        }
-    }
-
-    /**
+     /**
      * Update all employee's project status whose project status are in submitted state and no action is performed on these status
      */
-    public function actionUpdateState()
+    public function actionUpdateStatus()
     {
         $date = date("Y-m-d", strtotime("-3 day"));
 
