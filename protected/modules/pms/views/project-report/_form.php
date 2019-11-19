@@ -33,7 +33,7 @@ use yii\helpers\Html;
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php // echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 
 
@@ -49,7 +49,7 @@ use yii\helpers\Html;
 	 		
 
 
-		 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
+		 <?php  // echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
 	 		
 
 

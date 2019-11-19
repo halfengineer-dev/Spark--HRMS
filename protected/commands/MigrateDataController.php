@@ -2015,4 +2015,120 @@ class MigrateDataController extends TMigrateDataController
             }
         }
     }
+
+    public function actionMissingProject($id)
+    {
+        self::log(__FUNCTION__);
+        $url = SERVER_URL . "/api/project/view/id/" . $id;
+        // self::log(__FUNCTION__ . ":Loading :" . $url . PHP_EOL);
+        $data_json = @file_get_contents($url);
+        $data = json_decode($data_json, true);
+        if ($data == null || empty($data['detail'])) {
+            return;
+        }
+      //  print_r($data['detail']); die;
+        $detail = $data['detail'];
+        $project = Project::find()->where([
+            'id' => $detail['id']
+        ])->one();
+
+        if ($project == null) {
+            $project = new Project();
+        }
+        
+       /// commented condition where project is created before 2019 
+//         if (defined('STATE_CHECK') && date('Y', strtotime($detail['create_time'])) < 2019) {
+//             if ($detail['state_id'] >= Project::STATE_CLOSED) {
+//                 return;
+//             }
+//         }
+
+        $project->loadDefaultValues();
+        $project->setAttributes($detail);
+
+        if (isset($project->actual_end_date) && $project->actual_end_date == "0000-00-00 00:00:00") {
+            $project->actual_end_date = null;
+        }
+        if (isset($project->actual_start_date) && $project->actual_start_date == "0000-00-00 00:00:00") {
+            $project->actual_start_date = null;
+        }
+        if (isset($project->planned_start_date) && $project->planned_start_date == "0000-00-00") {
+            $project->planned_start_date = null;
+        }
+        if (isset($project->planned_end_date) && $project->planned_end_date == "0000-00-00") {
+            $project->planned_end_date = null;
+        }
+        if ($project->planned_start_date == null && $project->planned_end_date != null) {
+            $project->planned_start_date = $project->planned_end_date;
+        }
+        if (isset($project->planned_end_date) && $project->planned_end_date != null) {
+            if (strtotime($project->planned_start_date) > strtotime($project->planned_end_date)) {
+                $project->planned_end_date = $project->planned_start_date;
+            }
+        }
+
+        $project->id = $detail['id'];
+        $project->client_id = $detail['client_id'];
+        $project->manager_id = $detail['manager_id'];
+        $manager = User::findOne($project->manager_id);
+        if ($manager == null) {
+            $project->manager_id = 3;
+        }
+        $project->created_on = $detail['create_time'];
+        $project->created_by_id = $detail['create_user_id'];
+        if (! empty($detail['create_user_id'])) {
+            ////commented code where user is created if user not exist
+//             $this->saveUserId($detail['create_user_id']);
+            $user = User::findOne($project->created_by_id);
+            if ($user == null) {
+                $project->created_by_id = 3;
+            }
+        }
+        if (! empty($detail['company'])) {
+            $this->saveCompany($detail['company']);
+        }
+        if (! empty($detail['client'])) {
+            $this->saveClient($detail['client']);
+        }
+        if (! $project->save()) {
+
+            self::log(VarDumper::dumpAsString($project));
+            
+        }
+
+        // self::log(__FUNCTION__ . ":Saved Project: " . $project . PHP_EOL);
+
+        if (! empty($detail['tasks'])) {
+            $this->saveTasks($detail['tasks']);
+        }
+        if (! empty($detail['projectMilestones'])) {
+            $this->saveProjectMilestones($detail['projectMilestones']);
+        }
+        if (! empty($detail['projectInvoices'])) {
+            $this->saveProjectInvoices($detail['projectInvoices'], $project);
+        }
+
+        if (! empty($detail['team'])) {
+            $this->saveTeam($detail['team']);
+        }
+        if (! empty($detail['testRequests'])) {
+            $this->saveTestRequests($detail['testRequests']);
+        }
+        // self::log(__FUNCTION__ . ": testRequests saved: " . PHP_EOL);
+        if (! empty($detail['platforms'])) {
+            $this->savePlatforms($detail['platforms']);
+        }
+        // self::log(__FUNCTION__ . ": platforms saved: " . PHP_EOL);
+        if (! empty($detail['projectFeedbacks'])) {
+            $this->saveprojectFeedbacks($detail['projectFeedbacks'], $project);
+        }
+        // self::log(__FUNCTION__ . ": projectFeedbacks saved: " . PHP_EOL);
+
+        if (! empty($detail['clientStatuses'])) {
+            $this->saveClientStatuses($detail['clientStatuses'], $project);
+        }
+        // self::log(__FUNCTION__ . ": clientStatuses saved: " . PHP_EOL);
+
+        $this->getFeedCommentFiles($project, 'Project');
+    }
 }

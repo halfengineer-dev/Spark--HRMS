@@ -33,9 +33,9 @@ class ProjectReportController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => \app\components\filters\AccessControl::className(),
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => \app\components\filters\AccessRule::className()
                 ],
                 'rules' => [
                     [
@@ -48,6 +48,19 @@ class ProjectReportController extends TController
                         'matchCallback' => function () {
                             return User::isAdmin();
                         }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'update',
+                            'ajax',
+                            'view'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=9000'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -72,11 +85,21 @@ class ProjectReportController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id = null)
     {
         $searchModel = new ProjectReportSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $this->updateMenuItems();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            $searchModel->project_id = $project->id;
+            $params['ProjectStatus']['project_id'] = $project->id;
+        }
+        $this->updateMenuItems($searchModel);
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -104,7 +127,7 @@ class ProjectReportController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id)
+    public function actionAdd($id)
     {
         $model = new ProjectReport();
         $model->loadDefaultValues();
@@ -112,7 +135,7 @@ class ProjectReportController extends TController
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
-            if ($project == null ) {
+            if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
             if (! $project->isActive()) {
@@ -247,14 +270,17 @@ class ProjectReportController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+                    if (isset($model->project_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

@@ -17,7 +17,10 @@ class TBaseDashBox extends TDashBox
         "green",
         "orange",
         "bg-info",
-        "bg-gray"
+        "bg-gray",
+        'bg-danger',
+        'bg-warning',
+        'bg-danger'
     ];
 
     public $icon = [
@@ -26,7 +29,11 @@ class TBaseDashBox extends TDashBox
         "clock-o",
         "file-text",
         "money",
-        "file"
+        "file",
+        "key",
+        "timer",
+        "lock"
+        
     ];
 
     public function init()
