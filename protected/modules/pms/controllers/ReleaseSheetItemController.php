@@ -57,11 +57,8 @@ class ReleaseSheetItemController extends TController
                             'project'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2',
-                            '8',
-                            '9'
+                        'ranks' => [
+                            '>=5000'
                         ]
                     ],
                     [
@@ -137,6 +134,7 @@ class ReleaseSheetItemController extends TController
         $dataProvider->query->andWhere([
             'release_date' => $date
         ]);
+        $dataProvider->query->orderBy('project_id ASC');
         $this->updateMenuItems($searchModel);
         return $this->render('today', [
             'searchModel' => $searchModel,
@@ -183,11 +181,11 @@ class ReleaseSheetItemController extends TController
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
-            'project_id' => Project::class,
+            'project_id' => Project::class
         ]);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -210,9 +208,9 @@ class ReleaseSheetItemController extends TController
     {
         $model = $this->findModel($id);
         $model->scenario = 'update';
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -242,9 +240,9 @@ class ReleaseSheetItemController extends TController
 
         $model->release_sheet_id = $old->release_sheet_id;
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -267,7 +265,7 @@ class ReleaseSheetItemController extends TController
     {
         $model = $this->findModel($id);
 
-        if (\yii::$app->request->post()) {
+        if (Yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
                 'index'
@@ -280,7 +278,7 @@ class ReleaseSheetItemController extends TController
 
     public function actionMass($action = 'delete')
     {
-        \Yii::$app->response->format = 'json';
+        Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
 
         $status = ReleaseSheetItem::massDelete('delete');
@@ -306,7 +304,7 @@ class ReleaseSheetItemController extends TController
         if ($truncate) {
             ReleaseSheetItem::truncate();
         }
-        \Yii::$app->session->setFlash('success', 'ReleaseSheetItem Cleared !!!');
+        Yii::$app->session->setFlash('success', 'ReleaseSheetItem Cleared !!!');
         return $this->redirect([
             'index'
         ]);
@@ -335,7 +333,7 @@ class ReleaseSheetItemController extends TController
 
     protected function updateMenuItems($model = null)
     {
-        switch (\Yii::$app->controller->action->id) {
+        switch (Yii::$app->controller->action->id) {
 
             case 'add':
                 {
