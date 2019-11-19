@@ -40,7 +40,6 @@ class CalendarController extends TController
                     [
                         'actions' => [
                             'index',
-                            'birthday',
                             'attendance'
                         ],
                         'allow' => true,

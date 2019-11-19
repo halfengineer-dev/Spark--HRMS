@@ -47,6 +47,7 @@ class CalendarController extends TController
                     [
                         'actions' => [
                             'index',
+                            'all',
                             'add',
                             'view',
                             'ajax',
@@ -80,12 +81,17 @@ class CalendarController extends TController
         ];
     }
 
+    public function actionIndex()
+    {
+        return $this->render('index');
+    }
+
     /**
      * Lists all Calendar models.
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionAll()
     {
         $projects = Team::find();
         $events = [];
@@ -283,7 +289,7 @@ class CalendarController extends TController
         }
 
         $this->updateMenuItems();
-        return $this->render('index', [
+        return $this->render('all', [
             'events' => $events
         ]);
     }

@@ -1,66 +1,40 @@
 <?php
-use app\base\TPageHeader;
-use yii2fullcalendar\yii2fullcalendar;
+use yii\jui\Tabs;
 use yii\helpers\Url;
-use yii\web\JsExpression;
-use function GuzzleHttp\default_user_agent;
-
-/* @var $this yii\web\View */
-/* @var $searchModel app\models\search\Calendar */
-/* @var $dataProvider yii\data\ActiveDataProvider */
-
-/* $this->title = Yii::t('app', 'Index'); */
-$this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Calendars'),
-    'url' => [
-        'index'
-    ]
-];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+use app\models\User;
 ?>
-
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<div class=" panel ">
-				<div class="calendar-index">
+	<div class="panel">
+		<header class="panel-heading head-border">   <?php echo ucwords(Yii::$app->controller->action->id); ?> </header>
+		<div class="panel-body">
+        		<?php
+        $this->context->startPanel();
+        $this->context->addPanelUrl('All', Url::toRoute([
+            'calendar/all'
+        ]));
 
-<?=  TPageHeader::widget(); ?>
-<div class="panel-body">
-						<div class="content-section clearfix">
-						
-						 <?php
-    $JSEventClick = <<<EOF
-function(calEvent, jsEvent, view) {
- window.location.href = calEvent.url;
-}
-EOF;
-    ?>
-    
-    
-	<?php
-	
-	echo yii2fullcalendar::widget([
-	    'events' => $events,
-	    'options' => [
-	        'lang' => 'eng',
-	        'ajaxEvents' => Url::to([
-	            '/timetrack/default/jsoncalendar'
-	        ]),
-	        'eventClick' => new JsExpression($JSEventClick)
-	    ]
-	]);
-?>
+        if (User::hasRankGreaterThan(5000)) {
+            $this->context->addPanelUrl('Project Calendar', Url::toRoute([
+                'pms/project/calendar'
+            ]));
+        }
 
-</div>
-					</div>
-
-
-				</div>
-			</div>
+        if (User::hasDepartment('HR')) {
+            $this->context->addPanelUrl('Attedance', Url::toRoute([
+                'attendance/calendar/attendance'
+            ]));
+            $this->context->addPanelUrl('Birthday', Url::toRoute([
+                'hris/calendar/birthday'
+            ]));
+            $this->context->addPanelUrl('Clear/Exits', Url::toRoute([
+                'hris/calendar/relieve'
+            ]));
+            $this->context->addPanelUrl('Review / Appraisal', Url::toRoute([
+                'hris/calendar/appraisal'
+            ]));
+        }
+        $this->context->endPanel();
+        ?>
 		</div>
-		<div class="page-head"></div>
-
 	</div>
 </div>
-
