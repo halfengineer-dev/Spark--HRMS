@@ -147,6 +147,7 @@ class RecordController extends TController
      * @param integer $id
      * @return mixed
      */
+    
     public function actionView($id)
     {
         $model = $this->findModel($id);
@@ -896,7 +897,7 @@ class RecordController extends TController
             $result['ExtraNotPayable'] = $user->getExtraNotPayable($month, $year);
             $result['Total Days Of Month'] = $user->getTotalDays($month, $year);
             $salary = $user->lastSalary();
-            $result['Salary'] = $salary != null ? $salary->basic : "";
+            $result['Salary'] = $salary != null ? $salary->in_hand : "";
             $result['Bank Account'] = "";
             if ($user->profile != null) {
                 $count = $user->profile->getBanks()->count();
