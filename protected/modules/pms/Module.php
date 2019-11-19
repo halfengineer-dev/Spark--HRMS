@@ -93,12 +93,11 @@ class Module extends TModule
                 $newTeam->user_id = $to_user_id;
 
                 // /// Save Assigned user to New Team
-                if (! $newTeam->save()) {
-                    print_r($newTeam->getErrors());
-                    die();
+                if ($newTeam->save()) {
+
+                    // /// Remove old user to New Team
+                    $team->delete();
                 }
-                // /// Remove old user to New Team
-                $team->delete();
             }
         }
         $projects = Project::find()->where([

@@ -77,6 +77,7 @@ class RecordController extends TController
                             'verify',
                             'absent-report',
                             'attendance-record',
+                            'event-list'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -114,6 +115,27 @@ class RecordController extends TController
         $this->updateMenuItems();
 
         return $this->render('companies', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Record models.
+     *
+     * @return mixed
+     */
+    public function actionEventList($company_id = 1)
+    {
+        $searchModel = new RecordSearch();
+
+        $searchModel->company_id = $company_id;
+
+        $dataProvider = $searchModel->searchAttendance(Yii::$app->request->queryParams);
+        
+        $this->updateMenuItems();
+
+        return $this->render('event-list', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
