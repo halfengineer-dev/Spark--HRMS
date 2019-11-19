@@ -292,7 +292,7 @@ class ProjectController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->goBack($model->getUrl());
+            return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [

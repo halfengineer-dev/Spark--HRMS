@@ -51,6 +51,7 @@ if (User::isAdmin()) {
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
+            'is_extended:boolean',
             /* 'description:html',*/
             /* 'planned_start_date:date',*/
             'planned_end_date:date',
