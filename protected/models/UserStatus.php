@@ -190,6 +190,12 @@ class UserStatus extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'work_pending'
+                ],
+                'unique'
+            ],
+            [
+                [
 
                     'state_id',
                     'type_id'

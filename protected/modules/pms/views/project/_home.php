@@ -15,17 +15,19 @@ use yii\widgets\Pjax;
 			<div class="activity-table">
 				<ul class="list-group">
 					<?php
-   /*  Pjax::begin([
-        'id' => 'feed-list-view-project',
-        'enablePushState' => false,
-        'enableReplaceState' => false
-    ]); */
+    /*
+     * Pjax::begin([
+     * 'id' => 'feed-list-view-project',
+     * 'enablePushState' => false,
+     * 'enableReplaceState' => false
+     * ]);
+     */
     echo ListView::widget([
         'dataProvider' => Feed::getRecentFeeds($model->id, true),
         'layout' => "{summary}\n\n{items}",
         'itemView' => '//feed/_list'
     ]);
-    //Pjax::end();
+    // Pjax::end();
     ?>	
 				</ul>
 			</div>
@@ -50,9 +52,32 @@ use yii\widgets\Pjax;
                         ],
                         [
                             'url' => Url::toRoute([
+                                '/pms/task/project',
+                                'id' => $model->id
+                            ]),
+                            'data' => $model->getUnderReview()->count(),
+                            'header' => 'In-Review Tasks'
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/pms/project-status/project',
+                                'id'=> $model->id
+                            ]),
+                            'data' => $model->getPendingProjectStatuses(),
+                            'header' => 'Pending Status'
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/qa/request/index',
+                                'id' => $model->id
+                            ]),
+                            'data' => $model->getPendingProjectStatuses(),
+                            'header' => 'Test-Request'
+                        ],
+                        [
+                            'url' => Url::toRoute([
                                 '/pms/timer/index'
                             ]),
-
                             'data' => $model->getTotalTime(),
                             'header' => 'Total Hours'
                         ],
@@ -63,7 +88,7 @@ use yii\widgets\Pjax;
 
                             'data' => $model->getMilestonesTotal() . ' USD',
                             'header' => 'Total',
-                            'visible' => User::hasRankGreaterThan(9000),
+                            'visible' => User::hasRankGreaterThan(9000)
                         ],
                         [
                             'url' => Url::toRoute([
@@ -72,7 +97,7 @@ use yii\widgets\Pjax;
 
                             'data' => $model->getPaidInvoices() . ' USD',
                             'header' => 'Paid',
-                            'visible' => User::hasRankGreaterThan(9000),
+                            'visible' => User::hasRankGreaterThan(9000)
                         ],
                         [
                             'url' => Url::toRoute([
@@ -81,7 +106,7 @@ use yii\widgets\Pjax;
 
                             'data' => $model->getPendingInvoices() . ' USD',
                             'header' => 'Expected',
-                            'visible' => User::hasRankGreaterThan(9000),
+                            'visible' => User::hasRankGreaterThan(9000)
                         ]
                     ]
                 ]);

@@ -5,6 +5,7 @@ use app\components\TBaseWidget;
 use app\models\UserStatus;
 use app\modules\attendance\models\Record;
 use Yii;
+use app\models\User;
 
 class Summary extends TBaseWidget
 {
@@ -21,6 +22,10 @@ class Summary extends TBaseWidget
 
         if (! isset($this->visible)) {
             $this->visible = true;
+        }
+        
+        if(User::isAdmin()){
+            $this->visible = false;
         }
         $this->_rejectedUserStatus = $this->getRejectedUserSatus();
         $this->_workingHours = $this->getUserWorkingHour();

@@ -293,6 +293,33 @@ class AccessCard extends \app\components\TActiveRecord
         return true;
     }
 
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        if ($insert || $old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_INACTIVE:
+                    break;
+                case self::STATE_ACTIVE:
+                    $cards = self::findActive()->andWhere([
+                        'user_id' => $this->user_id,
+                        'state_id' => self::STATE_ACTIVE
+                    ])->all();
+                    foreach ($cards as $card) {
+                        if ($card->id == $this->id) {
+                            continue;
+                        }
+                        $card->state_id = self::STATE_INACTIVE;
+                        $card->updateAttributes([
+                            'state_id'
+                        ]);
+                    }
+                    break;
+            }
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
     public function asJson($with_relations = false)
     {
         $json = [];

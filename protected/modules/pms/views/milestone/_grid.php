@@ -43,7 +43,7 @@ if (User::isAdmin()) {
 
             'id',
             'title',
-//             'code',
+            'code',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',

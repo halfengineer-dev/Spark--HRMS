@@ -10,6 +10,7 @@ use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Record;
 use app\modules\employee\models\Profile;
 use app\modules\attendance\models\LeaveRequest;
+use app\models\UserStatus;
 
 class RecordController extends TConsoleController
 {
@@ -55,7 +56,7 @@ class RecordController extends TConsoleController
      */
     public function actionTimeReport()
     {
-        $date = date('Y-m-d', strtotime('-1 day', strtotime(date("Y-m-d"))));
+        $date = date('Y-m-d', strtotime('-4 day'));
 
         $active_users = User::findActive()->andWhere([
             '!=',
@@ -65,8 +66,9 @@ class RecordController extends TConsoleController
         $attends = [];
 
         foreach ($active_users->each() as $user) {
-            $attendence = $attendence = Record::findOne([
+            $attendence = Record::findOne([
                 'day' => $date,
+                'state_id' => Record::STATE_PRESENT,
                 'user_id' => $user->id
             ]);
             if ($attendence != null) {
@@ -90,10 +92,14 @@ class RecordController extends TConsoleController
                     'subject' => $sub,
                     'html' => $message
                 ], true);
+
+                $userStatus = UserStatus::find()->where(['date' => $date,'created_by_id' => 676])->count();
+                if($userStatus == 0){
+                    $status[] = $user;
+                }
             }
         }
-        {
-
+        if (! empty($attends)) {
             $to = \Yii::$app->params['hr_email'];
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence-report.php', [
                 'models' => $attends,
@@ -101,6 +107,20 @@ class RecordController extends TConsoleController
             ]);
             $sub = '[Attendance]' . "Attendance Report - " . $date;
 
+            EmailQueue::add([
+                'to' => $to,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+        }
+        if (! empty($status)) {
+            $to = \Yii::$app->params['hr_email'];
+            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/status-report.php', [
+                'models' => $status,
+                'date' => $date
+            ]);
+            $sub = '[Daily Status]' . "Report - " . $date;
+            
             EmailQueue::add([
                 'to' => $to,
                 'subject' => $sub,
@@ -235,7 +255,7 @@ class RecordController extends TConsoleController
             ]);
         }
     }
-    
+
     /**
      * Auto Cancellation of Leave request after 1 for date of create if in pending state
      *
@@ -244,7 +264,7 @@ class RecordController extends TConsoleController
     public function actionCanelLeave()
     {
         $date = date('Y-m-d', strtotime('-1 day'));
-        
+
         $leaves = LeaveRequest::find()->where([
             'state_id' => LeaveRequest::STATE_PENDING
         ])->andWhere([
@@ -253,10 +273,10 @@ class RecordController extends TConsoleController
             $date
         ]);
         self::log('Getting Leaves created before ' . $date);
-        
+
         foreach ($leaves->each() as $leave) {
             $leave->state_id = LeaveRequest::STATE_REJECTED;
-            $leave->save();    
+            $leave->save();
         }
     }
 }

@@ -251,7 +251,7 @@ class Project extends \app\components\TActiveRecord
             self::STATE_CLOSED => [
                 self::STATE_DEV,
                 self::STATE_MAINTANCE,
-                self::STATE_FAILED,
+                self::STATE_FAILED
             ],
             self::STATE_FAILED => [
                 self::STATE_CLOSED
@@ -705,6 +705,17 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProjectReports()
+    {
+        return $this->hasMany(ProjectReport::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+
     public function getEvents()
     {
         return $this->hasMany(Event::className(), [
@@ -1115,9 +1126,9 @@ class Project extends \app\components\TActiveRecord
                 case self::STATE_FAILED:
                 case self::STATE_CLOSED:
 
-                    if (empty($this->conclusion)) {
+                    if ($this->getProjectReports()->count() == 0) {
                         Yii::$app->response->redirect([
-                            'pms/project/conclusion',
+                            'pms/project-report/add',
                             'id' => $this->id
                         ])->send();
                         return false;

@@ -56,6 +56,7 @@ use yii\web\NotFoundHttpException;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\helpdesk\models\Permission;
 use app\modules\attendance\models\LeaveRequest;
+use app\modules\asset\models\Log;
 
 /**
  * This is the model class for table "tbl_user".
@@ -1335,6 +1336,28 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Feed::className(), [
             'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAssignedDevices()
+    {
+        return $this->hasMany(Log::className(), [
+            'user_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveDevices()
+    {
+        return $this->getAssignedDevices()->andWhere([
+            'state_id' => Log::STATE_ACTIVE
         ]);
     }
 

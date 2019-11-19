@@ -126,13 +126,6 @@ class AccessCardController extends TController
             if ($user == null) {
                 throw new NotFoundHttpException('The requested user does not exist.');
             }
-            $accessCard = AccessCard::findOne([
-                'user_id' => $user->id
-            ]);
-            if (isset($accessCard)) {
-                Yii::$app->getSession()->setFlash('danger', 'The employee access card already exist.');
-                return $this->redirect(Yii::$app->request->referrer);
-            }
             $model->user_id = $id;
         }
 

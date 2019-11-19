@@ -334,7 +334,7 @@ class ReleaseSheetItemController extends TController
     protected function updateMenuItems($model = null)
     {
         switch (Yii::$app->controller->action->id) {
-
+            case 'today':
             case 'add':
                 {
                     $this->menu['manage'] = [

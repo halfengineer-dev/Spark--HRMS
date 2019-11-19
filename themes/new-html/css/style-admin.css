@@ -2437,6 +2437,16 @@ div#team-grid-view ul li a {
 {
 	z-index:99;
 }
+.alert.alert-danger .btn
+{
+	color:#a94442 !important;
+}
+.user-actions-view .btn.btn-success
+{
+	margin-bottom:0;
+	margin-left:5px;
+}
+
 @media screen and (max-width: 1400px) and (min-width:991px) {
 	.widget-overview h3 {
 		font-size: 16px !important;
