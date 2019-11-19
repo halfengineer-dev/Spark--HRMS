@@ -25,7 +25,6 @@ use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\models\UserStatus;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -128,7 +127,7 @@ class TeamController extends TController
 
         $this->updateMenuItems($searchModel);
 
-        if (\yii::$app->request->isAjax && $id != null) {
+        if (Yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider
@@ -146,7 +145,7 @@ class TeamController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $dataProvider->query->andWhere([
-            'c.type_id' => \Yii::$app->user->identity->type_id
+            'c.type_id' => Yii::$app->user->identity->type_id
         ]);
 
         return $this->render('project-status', [
@@ -161,7 +160,7 @@ class TeamController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $dataProvider->query->andWhere([
-            'u.type_id' => \Yii::$app->user->identity->type_id
+            'u.type_id' => Yii::$app->user->identity->type_id
         ]);
 
         return $this->render('user-status', [
@@ -181,14 +180,14 @@ class TeamController extends TController
 
         // techincal Team Work
         if (! User::isAdmin()) {
-            if (\Yii::$app->user->identity->department->type_id == 0) {
+            if (Yii::$app->user->identity->department->type_id == 0) {
 
                 $dataProvider->query->andWhere([
                     'd.type_id' => 0
                 ]);
             } else {
                 $dataProvider->query->andWhere([
-                    'd.type_id' => \Yii::$app->user->identity->type_id
+                    'd.type_id' => Yii::$app->user->identity->type_id
                 ]);
             }
         }
@@ -208,7 +207,7 @@ class TeamController extends TController
         ]);
 
         $dataProvider->query->andWhere([
-            'u.type_id' => \Yii::$app->user->identity->type_id
+            'u.type_id' => Yii::$app->user->identity->type_id
         ]);
 
         return $this->render('todo', [
@@ -223,7 +222,7 @@ class TeamController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $dataProvider->query->andWhere([
-            'u.id' => \Yii::$app->user->id
+            'u.id' => Yii::$app->user->id
         ]);
 
         return $this->render('todo', [
@@ -282,7 +281,7 @@ class TeamController extends TController
             'project_id' => Project::class,
             'user_id' => User::class
         ]);
-        $post = \yii::$app->request->post();
+        $post = Yii::$app->request->post();
 
         if (isset($post['Team']) && isset($post['Team']['ids'])) {
 
@@ -322,9 +321,9 @@ class TeamController extends TController
     {
         $model = $this->findModel($id);
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -347,9 +346,9 @@ class TeamController extends TController
 
         $model->role_id = $old->role_id;
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -372,7 +371,7 @@ class TeamController extends TController
     {
         $model = $this->findModel($id);
 
-        if (\yii::$app->request->post()) {
+        if (Yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
                 'index'
@@ -392,7 +391,7 @@ class TeamController extends TController
         ]);
         if (! User::isAdmin() || ! User::hasRole("GeneralManager")) {
             $dataProvider->query->andWhere([
-                'type_id' => \Yii::$app->user->identity->type_id
+                'type_id' => Yii::$app->user->identity->type_id
             ]);
         }
         Team::todo($dataProvider->query);
@@ -416,7 +415,7 @@ class TeamController extends TController
         if ($truncate) {
             Team::truncate();
         }
-        \Yii::$app->session->setFlash('success', 'Team Cleared !!!');
+        Yii::$app->session->setFlash('success', 'Team Cleared !!!');
         return $this->redirect([
             'index'
         ]);
@@ -445,7 +444,7 @@ class TeamController extends TController
 
     protected function updateMenuItems($model = null)
     {
-        switch (\Yii::$app->controller->action->id) {
+        switch (Yii::$app->controller->action->id) {
 
             case 'add':
                 {
@@ -547,7 +546,7 @@ class TeamController extends TController
 
     public function actionMass($action = 'delete')
     {
-        \Yii::$app->response->format = 'json';
+        Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
 
         $status = Team::massDelete('delete');

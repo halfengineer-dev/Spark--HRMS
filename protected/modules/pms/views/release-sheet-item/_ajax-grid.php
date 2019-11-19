@@ -43,17 +43,16 @@ use yii\widgets\Pjax;
                             'attribute' => 'platform_id',
                             'format' => 'raw',
                             'value' => function ($data) {
-                            return $data->platform;
+                                return $data->platform;
                             }
-                            ],
+                        ],
                         [
                             'attribute' => 'Project Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
-                                return $data->getProjectTasks($data->project_id, $data->platform_id);
+                                return $data->getProjectTasks();
                             }
                         ],
-                        /* 'platform_id',*/
                         [
                             'attribute' => 'type_id',
                             'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,

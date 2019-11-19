@@ -434,10 +434,10 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         }
     }
 
-    public function getProjectTasks($id, $platform_id)
+    public function getProjectTasks()
     {
         $query = Task::find()->where([
-            'project_id' => $id
+            'project_id' => $this->project_id
         ]);
 
         $query->andWhere([
@@ -448,32 +448,28 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 Task::STATE_INPROGRESS
             ]
         ]);
-
+        $query->orderBy('priority_id  DESC');
+        
         $query->andWhere([
-            'platform_id' => $platform_id
+            'platform_id' => $this->platform_id
         ]);
 
-        if ($query != null) {
+        $value = '<ul>';
 
-            $value = '<ul>';
+        foreach ($query->each() as $task) {
 
-            foreach ($query->each() as $task) {
+            $timer_state = $task->getTimerStatus();
 
-                $timer_state = $task->getTimerStatus();
-
-                if ($timer_state != null) {
-                    $timer = "&nbsp;<span class='label label-success'> Timer Running </span>";
-                } else {
-                    $timer = null;
-                }
-                $value .= '<li>' . $task->linkify() . ' (' . $task->getState($task->state_id) . ') - ' . $task->assignTo . $timer . '</li>';
+            if ($timer_state != null) {
+                $timer = "&nbsp;<span class='label label-success'> Timer Running </span>";
+            } else {
+                $timer = null;
             }
-            $value .= '</ul>';
-
-            return $value;
-        } else {
-            return null;
+            $value .= '<li>' . $task->linkify() . ' (' . $task->getState($task->state_id) . ') - ' . $task->assignTo . $timer . '</li>';
         }
+        $value .= '</ul>';
+
+        return $value;
     }
 
     public function getTestingCount()
