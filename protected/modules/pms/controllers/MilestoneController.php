@@ -83,7 +83,6 @@ class MilestoneController extends TController
                         'allow' => true,
                         'roles' => [
                             '@',
-                            '3'
                         ]
                     ]
                 ]

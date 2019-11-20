@@ -161,8 +161,7 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Bugs', 'issues', 'Issue', $model);
-$this->context->addPanelPage('UnderReview Tasks [' . $model->project->getUnderReview()
-    ->count() . ']', $model, 'under-review');
+$this->context->addPanel('Tasks', 'requestTasks', 'Task', $model /* ,null,true */);
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);

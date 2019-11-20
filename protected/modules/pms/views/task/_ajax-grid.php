@@ -1,8 +1,6 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -16,22 +14,6 @@ use yii\widgets\Pjax;
 <div class="panel">
 	<div class="panel-body position-relative">
 
-		<div class="row mr0 position-relative">
-			<div class="col-sm-12 ">
-				<br>
-				<ul class="btn-group list-inline">
-					<li>
-			<?php
-
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
-?>				</li>
-					<li> <?php if (User::isManager()) echo Html::a('Close In-Review',Url::toRoute(['fix-underreview','id' => isset($searchModel)?$searchModel->project_id:""]),['class'=>'glyphicon glyphicon-check btn btn-success']);?>
-					</li>
-
-				</ul>
-			</div>
-		</div>
 		<div class="col-sm-12">
 <?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php

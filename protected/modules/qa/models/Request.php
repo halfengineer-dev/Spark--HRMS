@@ -663,8 +663,7 @@ class Request extends \app\components\TActiveRecord
 
     public function mailSendToAdmin($sub, $content)
     {
-        if (! isset($this->assignTo) )
-        {
+        if (! isset($this->assignTo)) {
             return;
         }
         $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/test-request.php', [
@@ -852,6 +851,13 @@ class Request extends \app\components\TActiveRecord
     public function getIssues()
     {
         return $this->hasMany(Issue::className(), [
+            'test_request_id' => 'id'
+        ]);
+    }
+
+    public function getRequestTasks()
+    {
+        return $this->hasMany(Task::className(), [
             'test_request_id' => 'id'
         ]);
     }
