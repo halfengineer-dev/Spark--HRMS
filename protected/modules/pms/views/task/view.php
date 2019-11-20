@@ -94,6 +94,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'start_date:date',
             'end_date:date',
             'estimatedTime',
+            'test_request_id',
             [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',

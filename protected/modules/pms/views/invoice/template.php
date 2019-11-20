@@ -66,11 +66,16 @@ $client = $model->client;
 						<th width="15%" style="white-space:nowrap;">Invoice no.</th>
 						<th  width="15%"  style="white-space:nowrap;">Date</th>
 						<?php if(isset( $model->gst)){?><th  width="15%" style="white-space:nowrap;">GST</th><?php }?>
+						<?php if(isset( $model->type)){?><th  width="15%" style="white-space:nowrap;">Type</th><?php }?>
+						<?php if(isset( $model->transaction)){?><th  width="15%" style="white-space:nowrap;">Transaction Number</th><?php }?>
 					</tr>
 					<tr style="text-align: center;">
 						<td  style="white-space:nowrap;text-align: center;"><?= $model->code?></td>
 						<td  style="white-space:nowrap;text-align: center;"><?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium');?></td>
 						<?php if(isset( $model->gst)){?><td  style="white-space:nowrap;text-align: center;"><?= $model->gst?></td><?php }?>
+						<?php if(isset( $model->type)){?><td  style="white-space:nowrap;text-align: center;"><?= $model->getType()?></td><?php }?>
+						<?php if(isset( $model->transaction)){?><td  style="white-space:nowrap;text-align: center;"><?= $model->transaction?></td><?php }?>
+						
 					</tr>
 
 				</table> <!-- rightside table end-->
