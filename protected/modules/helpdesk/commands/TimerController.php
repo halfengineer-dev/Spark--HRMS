@@ -6,6 +6,7 @@ use app\models\EmailQueue;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
 use app\components\helpers\TEmailTemplateHelper;
+use app\modules\helpdesk\models\Permission;
 
 class TimerController extends TConsoleController
 {
@@ -28,15 +29,15 @@ class TimerController extends TConsoleController
      */
     public function actionExpirePermissions()
     {
-        $query = Ticket::find()->where([
+        $query = Permission::find()->where([
             'in',
             'state_id',
             [
-                Ticket::STATE_UNDERREVIEW
+                Permission::STATE_UNDERREVIEW
             ]
         ]);
         $query->andWhere([
-            'DATE(`created_on`)' => date('Y-m-d', strtotime('-30 days'))
+            'DATE(`expired_date`)' => date('Y-m-d', strtotime('-1 days'))
         ]);
 
         if ($query->count() > 0) {
@@ -45,7 +46,7 @@ class TimerController extends TConsoleController
                 'tickets' => $query->all()
             ]);
 
-            $sub = '[Tickets] :' . 'Permissions Expiring Soon:' . $query->count();
+            $sub = '[Permission] :' . ' Expiring Soon:' . $query->count();
 
             EmailQueue::add([
                 'to' => $this->manager->email,
@@ -68,7 +69,7 @@ class TimerController extends TConsoleController
             ]
         ]);
         $query->andWhere([
-            'DATE(`expired_date`)' => date('Y-m-d', strtotime('-30 days'))
+            'DATE(`created_on`)' => date('Y-m-d', strtotime('-30 days'))
         ]);
         foreach ($query->each() as $ticket) {
             $ticket->state_id = Ticket::STATE_FIXED;
