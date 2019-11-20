@@ -138,7 +138,8 @@ class Milestone extends \app\components\TActiveRecord
                     'title',
                     'project_id',
                     'created_by_id',
-                    'description'
+                    'description',
+                    'code'
                 ],
                 'required'
             ],
@@ -149,7 +150,8 @@ class Milestone extends \app\components\TActiveRecord
                     'currency_type_id',
                     'amount',
                     'created_by_id',
-                    'is_extended'
+                    'is_extended',
+                    'code'
                 ],
                 'integer'
             ],
@@ -252,6 +254,7 @@ class Milestone extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'currency_type_id' => Yii::t('app', 'Currency Type'),
             'amount' => Yii::t('app', 'Amount'),
+            'code' => Yii::t('app', 'Code'),
             'is_extended' => Yii::t('app', 'Extended Milestone'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
