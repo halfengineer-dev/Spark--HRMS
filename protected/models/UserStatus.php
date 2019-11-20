@@ -323,6 +323,10 @@ class UserStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
+                    if ($this->areAllProjectStatusApproved()) {
+                        $this->addError('date', 'Project status not improved');
+                        return false;
+                    }
                     if (! (Yii::$app->user->identity->hasRank(10000) || User::hasDepartment("HR"))) {
                         return false;
                     }
@@ -339,14 +343,16 @@ class UserStatus extends \app\components\TActiveRecord
             }
         }
         if (! defined('MIGRATION_IN_PROGRESS')) {
-           /*  if ($this->isNewRecord) {
-                // check work time is more than 8 hours
-                if ($this->work_time >= (8 * 3600)) {
-                    $this->state_id = UserStatus::STATE_APPROVED;
-                } else {
-                    $this->state_id = UserStatus::STATE_REJECTED;
-                }
-            } */
+            /*
+             * if ($this->isNewRecord) {
+             * // check work time is more than 8 hours
+             * if ($this->work_time >= (8 * 3600)) {
+             * $this->state_id = UserStatus::STATE_APPROVED;
+             * } else {
+             * $this->state_id = UserStatus::STATE_REJECTED;
+             * }
+             * }
+             */
         }
 
         return true;
@@ -824,6 +830,7 @@ class UserStatus extends \app\components\TActiveRecord
 
         return $work_time == null ? 0 : $work_time;
     }
+
     public function areAllProjectStatusApproved()
     {
         $query = ProjectStatus::find()->where([
@@ -834,7 +841,6 @@ class UserStatus extends \app\components\TActiveRecord
             if ($project->state_id != ProjectStatus::STATE_APPROVED) {
                 return false;
             }
-            
         }
         return true;
     }

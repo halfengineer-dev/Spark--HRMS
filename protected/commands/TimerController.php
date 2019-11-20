@@ -7,8 +7,6 @@
 namespace app\commands;
 
 use app\components\TConsoleController;
-use app\modules\pms\models\ProjectStatus;
-use Yii;
 use app\models\UserStatus;
 
 class TimerController extends TConsoleController
@@ -34,7 +32,7 @@ class TimerController extends TConsoleController
         ]);
 
         foreach ($query->each() as $dayStatus) {
-            if ($dayStatus->areAllProjectStatusApproved()) {
+            if ($dayStatus->areAllProjectStatusApproved() && $dayStatus->work_time >= (8.5 * 3600)) {
                 $dayStatus->state_id = UserStatus::STATE_APPROVED;
                 $dayStatus->save();
             }
