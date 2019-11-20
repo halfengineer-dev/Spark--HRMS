@@ -190,7 +190,12 @@ class TaskController extends TController
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-
+        $oldEndDate = strtotime($model->end_date);
+        $currentDate = strtotime(date('Y-m-d'));
+        if($oldEndDate < $currentDate){
+            
+            $model->end_date = date('Y-m-d',strtotime('+1 day'));
+        }
         if ($model->load($post)) {
             if ($model->state_id == Task::STATE_NEW) {
                 $model->state_id = Task::STATE_ASSIGNED;
@@ -415,11 +420,11 @@ class TaskController extends TController
 
         $model->priority_id = $old->priority_id;
 
-        $model->start_date = $old->start_date;
+        $model->start_date = date('Y-m-d');
 
-        $model->end_date = $old->end_date;
+        $model->end_date = date('Y-m-d',strtotime('+1 day'));
 
-        $model->estimated_time = $old->estimated_time;
+        $model->estimated_time = gmdate('H:i',$old->estimated_time);
 
         $model->actual_time = $old->actual_time;
 

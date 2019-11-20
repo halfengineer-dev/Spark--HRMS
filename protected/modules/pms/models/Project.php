@@ -1147,11 +1147,10 @@ class Project extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        // $old_manager_id = isset($this->oldAttributes['manager_id']) ? $this->oldAttributes['manager_id'] : $this->manager_id;
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        if ($insert || $old_state != $this->state_id) {
-            $subject = $this->getSubject();
+        if (! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
+            $sub = $this->getSubject();
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_CLOSED:
@@ -1174,10 +1173,10 @@ class Project extends \app\components\TActiveRecord
                 default:
                     break;
             }
-            $this->sendMailToTeam($subject, $content);
-            $this->updateHistory($subject);
-        }
 
+            $this->sendMailToTeam($sub, $content);
+            $this->updateHistory($sub);
+        }
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -1205,12 +1204,17 @@ class Project extends \app\components\TActiveRecord
 
     public function getProgressTasks()
     {
-        $models = Task::find()->where([
+        $query = Task::find()->where([
             'project_id' => $this->id
         ])->andWhere([
-            'state_id' => Task::STATE_INPROGRESS || Task::STATE_ASSIGNED
+            'in',
+            'state_id',
+            [
+                Task::STATE_INPROGRESS,
+                Task::STATE_ASSIGNED
+            ]
         ]);
-        foreach ($models->each() as $model) {
+        foreach ($query->each() as $model) {
             $model->state_id = Task::STATE_HOLD;
             $model->updateAttributes([
                 'state_id'

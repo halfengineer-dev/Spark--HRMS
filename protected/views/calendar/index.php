@@ -9,18 +9,18 @@ use app\models\User;
 		<div class="panel-body">
         		<?php
         $this->context->startPanel();
-        $this->context->addPanelUrl('All', Url::toRoute([
-            'calendar/all'
+        $this->context->addPanelUrl('My', Url::toRoute([
+            'calendar/my'
         ]));
 
-        if (User::hasRankGreaterThan(5000)) {
+        if (User::hasRankGreaterThan(9000)) {
             $this->context->addPanelUrl('Project Calendar', Url::toRoute([
                 'pms/project/calendar'
             ]));
         }
 
         if (User::hasDepartment('HR')) {
-            $this->context->addPanelUrl('Attedance', Url::toRoute([
+            $this->context->addPanelUrl('Attendance', Url::toRoute([
                 'attendance/calendar/attendance'
             ]));
             $this->context->addPanelUrl('Birthday', Url::toRoute([
@@ -29,7 +29,7 @@ use app\models\User;
             $this->context->addPanelUrl('Clear/Exits', Url::toRoute([
                 'hris/calendar/relieve'
             ]));
-            $this->context->addPanelUrl('Review / Appraisal', Url::toRoute([
+            $this->context->addPanelUrl('Review/Appraisal', Url::toRoute([
                 'hris/calendar/appraisal'
             ]));
         }
