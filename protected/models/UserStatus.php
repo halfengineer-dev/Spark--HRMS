@@ -193,7 +193,12 @@ class UserStatus extends \app\components\TActiveRecord
                 [
                     'work_pending'
                 ],
-                'unique'
+                'unique',
+                'skipOnError' => true,
+                'targetAttribute' => [
+                    'work_pending',
+                    'created_by_id'
+                ]
             ],
             [
                 [
