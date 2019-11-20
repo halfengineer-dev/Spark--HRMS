@@ -2435,7 +2435,7 @@ div#team-grid-view ul li a {
 }
 .ui-datepicker
 {
-	z-index:99;
+	z-index:99 !important;
 }
 .alert.alert-danger .btn
 {

@@ -117,7 +117,7 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification">
 						<ul class="notification-menu">
-							<li><?php //echo FavoriteNavbar::widget(['visible'=>true]);?></li>
+							<li><?php echo FavoriteNavbar::widget(['visible'=>true]);?></li>
 							<li><?php //echo NotificationWidget::widget();?></li>
 							<li><?php echo QuickLinks::widget(['visible'=>true]);?></li>
 							<li><a

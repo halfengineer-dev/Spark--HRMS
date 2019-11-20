@@ -47,7 +47,7 @@ class CalendarController extends TController
                     [
                         'actions' => [
                             'index',
-                            'all',
+                            'my',
                             'add',
                             'view',
                             'ajax',
@@ -91,7 +91,7 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function actionAll()
+    public function actionMy()
     {
         $projects = Team::find();
         $events = [];

@@ -53,7 +53,8 @@ use yii\widgets\Pjax;
                         [
                             'url' => Url::toRoute([
                                 '/pms/task/project',
-                                'id' => $model->id
+                                'id' => $model->id,
+                                'Task[state_id]' => 3
                             ]),
                             'data' => $model->getUnderReview()->count(),
                             'header' => 'In-Review Tasks'
@@ -61,7 +62,8 @@ use yii\widgets\Pjax;
                         [
                             'url' => Url::toRoute([
                                 '/pms/project-status/project',
-                                'id'=> $model->id
+                                'id' => $model->id,
+                                'ProjectStatus[state_id]' => 1
                             ]),
                             'data' => $model->getPendingProjectStatuses(),
                             'header' => 'Pending Status'
@@ -71,7 +73,7 @@ use yii\widgets\Pjax;
                                 '/qa/request/index',
                                 'id' => $model->id
                             ]),
-                            'data' => $model->getPendingProjectStatuses(),
+                            'data' => $model->getTestRequests()->count(),
                             'header' => 'Test-Request'
                         ],
                         [
