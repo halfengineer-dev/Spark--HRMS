@@ -58,11 +58,8 @@ class MilestoneController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2',
-                            '8',
-                            '9'
+                        'ranks' => [
+                           '>=9000'
                         ]
                     ],
                     [

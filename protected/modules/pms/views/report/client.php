@@ -60,22 +60,20 @@ echo Tabs::widget([
             'content' => $this->render('active-client', [
                 'tab' => 1,
                 'dataProvider' => Client::activeClients(false,$company_id),
-                'searchModel' => $searchModel
             ])
         ],
-        [
-            'label' => 'Country-wise Client\'s Count',
-            'content' => $this->render('country', [
-                'tab' => 2,
-                'dataProvider' =>  Client::countryCount($company_id)
-            ])
-        ],
+//         [
+//             'label' => 'Country-wise Client\'s Count',
+//             'content' => $this->render('country', [
+//                 'tab' => 2,
+//                 'dataProvider' =>  Client::countryCount($company_id)
+//             ])
+//         ],
         [
             'label' => 'Amount Spent Wise',
             'content' => $this->render('amount', [
                 'tab' => 3,
                 'dataProvider' => Client::amountCount($company_id),
-                'searchModel' => $searchModel
             ])
         ]
     ],
