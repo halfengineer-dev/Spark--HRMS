@@ -1,40 +1,41 @@
 <?php
 namespace app\modules\qa\commands;
 
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
 use app\modules\qa\models\Request;
-use yii\base\Exception;
-use yii\console\Controller;
+use app\components\TConsoleController;
 
-class RequestController extends Controller
+class RequestController extends TConsoleController
 {
 
     const MAX_ATTEMPTS = 5;
 
     /**
-     * Sync request
+     * Report on request completed today
      */
-    public function actionSync($reset = false)
+    public function actionReport()
     {
-        Request::log("Sync request");
-        $accounts = Request::find()->where([
-            'state_id' => Request::STATE_INREVIEW
-        ])
-            ->limit(1)
-            ->orderBy('updated_on asc')
-            ->all();
+        $date = date('Y-m-d', strtotime('-1 day'));
+        self::log('Report on request :' . $date);
 
-        foreach ($accounts as $account) {
-            Request::log("Syncing request :" . $account);
-            try {
-                $done = $account->sync($reset);
-                if (! $done)
-                    $account->sync(true);
-            } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
-            }
-        }
+        $query = Request::find()->where([
+            'DATE(update_time)' => $date
+        ])->orderBy('update_time asc');
+
+        $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/report.php', [
+            'query' => $query
+        ]);
+
+        $subject = '[Report] Test Requests :' . ' [ ' . $date . ' ]';
+
+        $to_mails = 'pc@toxsltech.com';
+
+        EmailQueue::add([
+            'to' => $to_mails,
+            'subject' => $subject,
+            'html' => $message
+        ], true);
     }
-
-   }
+}
 

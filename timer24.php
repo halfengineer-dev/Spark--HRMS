@@ -24,11 +24,8 @@ function cmd($application, $cmd)
     }
 }
 
-cmd($application, 'timer/expire');
-cmd($application, 'timer/today');
 
 // PMS module
-cmd($application, 'pms/project/update');
 cmd($application, 'pms/project/update-status');
 
 
@@ -38,7 +35,7 @@ cmd($application, 'pms/project/update-status');
 cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/birthday-post');
 cmd($application, 'attendance/record/verify');
-cmd($application, 'attendance/record/canel-leave');
+cmd($application, 'attendance/record/cancel-leave');
 
 // Helpdesk
 cmd($application, 'helpdesk/timer/reminder');
@@ -48,11 +45,14 @@ cmd($application, 'helpdesk/timer/expire-permissions');
 
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
-cmd($application, 'clear/email-queue');
+
 
 
 //Finance 
 cmd($application, 'finance/currency/sync');
 
 
+cmd($application, 'timer/today');
+cmd($application, 'timer/user-status');
+cmd($application, 'clear/email-queue');
 cmd($application, 'backup/timer');

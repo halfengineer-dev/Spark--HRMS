@@ -261,7 +261,7 @@ class RecordController extends TConsoleController
      *
      * @return boolean
      */
-    public function actionCanelLeave()
+    public function actionCancelLeave()
     {
         $date = date('Y-m-d', strtotime('-1 day'));
 

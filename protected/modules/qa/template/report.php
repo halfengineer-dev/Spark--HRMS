@@ -1,0 +1,31 @@
+
+<tr>
+	<td style="padding: 20px 40px;">
+		<h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hello Team,</h3>
+		<p>Test Request List</p>
+		<table cellspacing="0" cellpadding="0" border="1"
+			class="release_sheet" width="100%">
+			<thead>
+				<tr>
+					<th>Request</th>
+					<th>Status</th>
+				</tr>
+			</thead>
+			<tbody>
+			
+			
+			<tbody>
+			<?php
+foreach ($query->each() as $request) {
+    ?>
+			<tr>
+					<td><?php echo $request->linkify(); ?></td>
+					<td><?php echo $request->result;?></td>
+				</tr>
+  			<?php } ?>
+		</tbody>
+			</tbody>
+		</table>
+	</td>
+</tr>
+

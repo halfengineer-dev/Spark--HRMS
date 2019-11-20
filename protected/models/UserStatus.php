@@ -20,6 +20,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\modules\pms\models\ProjectStatus;
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -333,14 +334,14 @@ class UserStatus extends \app\components\TActiveRecord
             }
         }
         if (! defined('MIGRATION_IN_PROGRESS')) {
-            if ($this->isNewRecord) {
+           /*  if ($this->isNewRecord) {
                 // check work time is more than 8 hours
                 if ($this->work_time >= (8 * 3600)) {
                     $this->state_id = UserStatus::STATE_APPROVED;
                 } else {
                     $this->state_id = UserStatus::STATE_REJECTED;
                 }
-            }
+            } */
         }
 
         return true;
@@ -817,6 +818,20 @@ class UserStatus extends \app\components\TActiveRecord
         }
 
         return $work_time == null ? 0 : $work_time;
+    }
+    public function areAllProjectStatusApproved()
+    {
+        $query = ProjectStatus::find()->where([
+            'created_by_id' => Yii::$app->user->id,
+            'date' => $this->date
+        ]);
+        foreach ($query->each() as $project) {
+            if ($project->state_id != ProjectStatus::STATE_APPROVED) {
+                return false;
+            }
+            
+        }
+        return true;
     }
 }
 

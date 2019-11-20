@@ -193,16 +193,14 @@ class UserStatusController extends TController
             'date' => date('Y-m-d')
         ]);
 
-        if ($projects != null) {
-            $time = '0';
-            foreach ($projects->each() as $project) {
-                if (! empty($project->work_done))
-                    $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->workTime . "]" . "</h3>" . $project->work_done;
-                if (! empty($project->work_pending))
-                    $model->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
+        $time = 0;
+        foreach ($projects->each() as $project) {
+            if (! empty($project->work_done))
+                $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->workTime . "]" . "</h3>" . $project->work_done;
+            if (! empty($project->work_pending))
+                $model->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
 
-                $time += $project->work_time;
-            }
+            $time += $project->work_time;
         }
 
         $time += $model->todayTicketTime();

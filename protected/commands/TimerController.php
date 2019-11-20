@@ -7,58 +7,46 @@
 namespace app\commands;
 
 use app\components\TConsoleController;
-use app\modules\backup\helpers\MysqlBackup;
-use app\modules\massemailer\models\EmailQueue;
+use app\modules\pms\models\ProjectStatus;
+use Yii;
+use app\models\UserStatus;
 
 class TimerController extends TConsoleController
 {
 
     const MAX_ATTEMPTS = 5;
 
-
     /**
      * Send pending emails
+     *
      * @return string
      */
-    public function actionEmail()
+    public function actionUserStatus()
     {
-        $mails = EmailQueue::findActive(\app\models\EmailQueue::STATE_PENDING)->limit(50)
-        ->orderBy('id asc')
-        ->all();
-        foreach ($mails as $mail) {
-            $mail->sendNow();
+        $query = UserStatus::find()->where([
+            'not',
+            'state_id',
+            UserStatus::STATE_APPROVED
+        ])->andWhere([
+            '>',
+            'date',
+            date('Y-m-d', strtotime('-7 days'))
+        ]);
+
+        foreach ($query->each() as $dayStatus) {
+            if ($dayStatus->areAllProjectStatusApproved()) {
+                $dayStatus->state_id = UserStatus::STATE_APPROVED;
+                $dayStatus->save();
+            }
         }
+
         return true;
     }
+
 /**
- * create backup of database 
+ * create backup of database
+ *
  * @return string
  */
-    public function actionBackup()
-    {
-        $sql = new MysqlBackup();
-        $backup_interval = $settings->getValue('db_backup', '7');
-        $last_backup = $settings->getValue('last_backup', '2017-10-10');
-        $last_backup_time = strtotime($last_backup);
-        $next_backup_time = strtotime("+" . $backup_interval . "days", $last_backup_time);
-        self::log(__FUNCTION__ . ":last_backup_time = $last_backup_time  and next_backup_time=$next_backup_time");
-        if (time() >= $next_backup_time) {
-            $settings->setValue('last_backup', date("Y-m-d H:i:s"));
-            if (! $sql->startBackup()) {
-                self::log(__FUNCTION__ . ":Started");
-            }
-            $tables = $sql->getTables();
-            foreach ($tables as $tableName) {
-                $sql->getColumns($tableName);
-            }
-            foreach ($tables as $tableName) {
-                $sql->getData($tableName);
-            }
-            
-            $sqlFile = $sql->endBackup();
-            self::log(__FUNCTION__ . ":Finished : " . $sqlFile);
-            return $sqlFile;
-        }
-    }
 }
 

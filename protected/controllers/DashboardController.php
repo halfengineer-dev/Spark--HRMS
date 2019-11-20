@@ -115,6 +115,26 @@ class DashboardController extends TController
         \Yii::$app->session->setFlash('success', 'Done !!!' . $msg);
         return $this->redirect(\Yii::$app->request->referrer);
     }
-
+    public function actionAdmin()
+    {
+        
+        $this->updateMenuItems();
+        
+        $items = [];
+        
+        if ( User::isAdmin())
+        {
+            $items['balance-sheet'] = [
+             'label' => 'balance-sheet',
+             'url' => Url::toRoute('/report/summary/balance-sheet')
+             ];
+        }
+        
+ 
+        
+        return $this->render('admin', [
+            'items' => $items
+        ]);
+    }
 }
 

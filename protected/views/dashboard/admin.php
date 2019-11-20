@@ -28,7 +28,7 @@ echo TBaseDashBox::widget([
                 '/pms/task/index'
             ]),
 
-            'data' => Task::getMy()->count(),
+            'data' => Task::get,
             'header' => "Pending Tasks"
         ],
         [
