@@ -34,7 +34,7 @@ echo TGridView::widget([
             'id',
             'date:date',
             /* 'work_done:html',*/
-            /* 'work_pending:html',*/
+            'work_pending:html',
             'workTime',
             /* 'extra_work:html',*/
             'extraTime',
