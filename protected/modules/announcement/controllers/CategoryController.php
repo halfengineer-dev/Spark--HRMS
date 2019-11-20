@@ -50,9 +50,9 @@ class CategoryController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]
@@ -235,7 +235,7 @@ class CategoryController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Category::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

@@ -44,7 +44,6 @@ class DepartmentController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'allow' => true,
                         'matchCallback' => function () {
                             return User::isAdmin();
                         }

@@ -24,8 +24,9 @@ echo \yii\widgets\ListView::widget([
     ]
 ]);
 ?>
+<?php if ( $dataProvider->getCount() > 5){?>
 <span><?=Html::a('Show More ... ', Url::toRoute('/announcement/post'), ['class' => 'btn btn-success']);?></span>
-
+<?php }?>
 		</div>
 
 	</div>

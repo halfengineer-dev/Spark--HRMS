@@ -46,9 +46,9 @@ class PostController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -59,8 +59,8 @@ class PostController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Directors',
-                            'HR'
+                            '8',
+                            '5'
                         ]
                     ],
                     [
@@ -369,7 +369,7 @@ class PostController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Post::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
