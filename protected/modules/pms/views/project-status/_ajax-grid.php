@@ -72,7 +72,8 @@ if (! empty($menu))
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('created_by_id');
-                            }
+                            },
+                            'visible' => !empty($menu)
                         ],
                         'created_on:datetime',
 

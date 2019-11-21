@@ -21,12 +21,12 @@ use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\TaskType;
+use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\qa\models\Issue;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Team;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -192,9 +192,9 @@ class TaskController extends TController
         }
         $oldEndDate = strtotime($model->end_date);
         $currentDate = strtotime(date('Y-m-d'));
-        if($oldEndDate < $currentDate){
-            
-            $model->end_date = date('Y-m-d',strtotime('+1 day'));
+        if ($oldEndDate < $currentDate) {
+
+            $model->end_date = date('Y-m-d', strtotime('+1 day'));
         }
         if ($model->load($post)) {
             if ($model->state_id == Task::STATE_NEW) {
@@ -420,21 +420,29 @@ class TaskController extends TController
 
         $model->priority_id = $old->priority_id;
 
-        $model->start_date = date('Y-m-d');
+        $model->start_date = $old->start_date;
+        $model->end_date = $old->end_date;
+        if (strtotime($model->end_date) < time()) {
 
-        $model->end_date = date('Y-m-d',strtotime('+1 day'));
-
+            $model->start_date = date('Y-m-d');
+            $model->end_date = date('Y-m-d', strtotime('+1 day'));
+        }
         $model->estimated_time = gmdate('H:i',$old->estimated_time);
 
-        $model->actual_time = $old->actual_time;
+        // $model->actual_time = $old->actual_time;
 
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            if (isset($post['Task']['estimated_time'])) {
+                $model->estimated_time = Task::getSeconds($post['Task']['estimated_time']);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
