@@ -94,7 +94,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'start_date:date',
             'end_date:date',
             'estimatedTime',
-            'test_request_id',
+
             [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
@@ -123,7 +123,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id')
             ],
-            'test_request_id',
+            [
+                'attribute' => 'test_request_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('test_request_id')
+            ],
             'duplicate_id'
             // 'conclusion',
         ]

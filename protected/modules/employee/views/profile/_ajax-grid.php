@@ -55,15 +55,15 @@ if (! empty($menu))
             /* 'resume_id',*/
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
-            /* [
+             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],*/
+			'value' => function ($data) { return $data->getStateBadge();  },],
              'created_on:datetime',
-            /* [
+             [
 				'attribute' => 'company_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
-				],*/
+				],
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

@@ -8,23 +8,8 @@ namespace app\modules\employee;
 use app\components\TController;
 use app\components\TModule;
 use app\models\User;
-use app\modules\employee\models\Address;
-use app\modules\employee\models\Award;
-use app\modules\employee\models\Attributes;
 use app\modules\employee\models\AwardType;
-use app\modules\employee\models\Bank;
 use app\modules\employee\models\Designation;
-use app\modules\employee\models\Document;
-use app\modules\employee\models\Education;
-use app\modules\employee\models\Family;
-use app\modules\employee\models\Fitness;
-use app\modules\employee\models\HealthCard;
-use app\modules\employee\models\Identity;
-use app\modules\employee\models\Reference;
-use app\modules\employee\models\Relieve;
-use app\modules\employee\models\Skill;
-use app\modules\employee\models\Warning;
-use app\modules\employee\models\WorkHistory;
 use app\modules\employee\models\Profile;
 
 /**

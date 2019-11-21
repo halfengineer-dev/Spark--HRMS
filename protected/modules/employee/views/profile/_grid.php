@@ -44,7 +44,7 @@ use yii\widgets\Pjax;
             ],
             /* 'job_description:html',*/
             'joining_date:date',
-            /* 'emp_code',*/
+             'emp_code',
             /* 'profile_image',*/
             'contact_no',
             /* 'private_email:email',*/
@@ -62,9 +62,9 @@ use yii\widgets\Pjax;
             /* 'resume_id',*/
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
-            /* [
+             [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],*/
+			'value' => function ($data) { return $data->getStateBadge();  },],
              'created_on:datetime',
             [
                 'attribute' => 'company_id',
