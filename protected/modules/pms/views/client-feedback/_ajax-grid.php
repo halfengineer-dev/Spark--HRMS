@@ -42,23 +42,37 @@ if (! empty($menu))
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
                         'id',
-                      /*   [
-            				'attribute' => 'project_id',
-            				'format'=>'raw',
-            				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
-            				],
-                        'content:html',
                         [
-            			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-            			'value' => function ($data) { return $data->getStateBadge();  },],
-                        ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-            			'value' => function ($data) { return $data->getType();  },],*/
+                            'attribute' => 'project_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getRelatedDataLink('project_id');
+                            },
+                            'visible' => empty($menu)
+                        ],
+                       // 'content:html',
+                        [
+                            'attribute' => 'state_id',
+                            'format' => 'raw',
+                            'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                            'value' => function ($data) {
+                                return $data->getStateBadge();
+                            }
+                        ],
+                        [
+                            'attribute' => 'type_id',
+                            'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                            'value' => function ($data) {
+                                return $data->getType();
+                            }
+                        ],
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('created_by_id');
-                            }
+                            },
+                            'visible' => !empty($menu)
                         ],
                         'created_on:datetime',
 

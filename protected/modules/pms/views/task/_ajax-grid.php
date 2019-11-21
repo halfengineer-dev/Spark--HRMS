@@ -75,7 +75,8 @@ use yii\widgets\Pjax;
                 // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
                 'value' => function ($data) {
                     return isset($data->milestone) ? $data->milestone : '';
-                }
+                },
+                'visible' => empty($menu)
             ],
             [
                 'header' => '<a>Timer Status</a>',
@@ -95,7 +96,7 @@ use yii\widgets\Pjax;
 
             'estimatedTime',
             'actualTime',
-            'end_date:date',
+          //  'end_date:date',
 
             'created_on:datetime',
 
