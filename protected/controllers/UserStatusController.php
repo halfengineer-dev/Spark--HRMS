@@ -23,7 +23,6 @@ use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\VarDumper;
 
 /**
  * UserStatusController implements the CRUD actions for UserStatus model.
@@ -44,7 +43,8 @@ class UserStatusController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
+                            'mass',
+                            'index'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -62,8 +62,8 @@ class UserStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
+                            'my',
                             'view',
                             'update',
                             'ajax',
@@ -93,30 +93,31 @@ class UserStatusController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id = null)
+    public function actionMy()
     {
         $searchModel = new UserStatusSearch();
-        $params = Yii::$app->request->queryParams;
-        if (is_numeric($id)) {
-            $user = User::findOne($id);
-            if (is_null($user)) {
-                throw new NotFoundHttpException('The requested user does not exist.');
-            }
-            $searchModel->created_by_id = $user->id;
-            $params['UserStatus']['created_by_id'] = $user->id;
-        }
-        $dataProvider = $searchModel->search($params);
-        $this->updateMenuItems($searchModel);
-        if (\yii::$app->request->isAjax && $id != null) {
-            return $this->renderAjax('_ajax-grid', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider
-            ]);
-        }
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
             't.created_by_id' => \Yii::$app->user->id
         ]);
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all UserStatus models.
+     *
+     * @return mixed
+     */
+    public function actionIndex()
+    {
+        $searchModel = new UserStatusSearch();
+
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
