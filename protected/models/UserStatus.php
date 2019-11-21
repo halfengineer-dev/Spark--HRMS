@@ -323,7 +323,7 @@ class UserStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if ($this->created_by_id == Yii::$app->user->id)
                         return false;
-                    if ($this->areAllProjectStatusApproved()) {
+                    if (! $this->areAllProjectStatusApproved()) {
                         $this->addError('date', 'Project status not improved');
                         return false;
                     }
@@ -837,6 +837,7 @@ class UserStatus extends \app\components\TActiveRecord
             'created_by_id' => $this->created_by_id,
             'date' => $this->date
         ]);
+        
         foreach ($query->each() as $project) {
             if ($project->state_id != ProjectStatus::STATE_APPROVED) {
                 return false;
