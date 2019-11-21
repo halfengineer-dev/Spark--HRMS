@@ -834,7 +834,7 @@ class UserStatus extends \app\components\TActiveRecord
     public function areAllProjectStatusApproved()
     {
         $query = ProjectStatus::find()->where([
-            'created_by_id' => Yii::$app->user->id,
+            'created_by_id' => $this->created_by_id,
             'date' => $this->date
         ]);
         foreach ($query->each() as $project) {
