@@ -79,7 +79,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'id' => $model->id
                         ]));
 
-                        if (User::hasDepartment('PC')) {
+                        if (User::hasRankGreaterThan(9000)) {
 
                             $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
                                 ->count() . ']', Url::toRoute([

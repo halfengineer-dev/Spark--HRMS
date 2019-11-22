@@ -500,6 +500,9 @@ class RequestController extends TController
                     ];
                 }
                 break;
+            case 'project':
+            case 'pending':
+            case 'my':
             case 'index':
                 {
                     if (isset($model->project_id)) {
