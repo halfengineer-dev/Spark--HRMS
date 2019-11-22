@@ -29,8 +29,9 @@ class TimerController extends TConsoleController
             'date',
             date('Y-m-d', strtotime('-7 days'))
         ]);
-
+        self::log('Status Found: ' . $query->count());
         foreach ($query->each() as $dayStatus) {
+            self::log('Status: ' . $dayStatus->createdBy);
             if ($dayStatus->areAllProjectStatusApproved() && $dayStatus->work_time >= (8.5 * 3600)) {
                 $dayStatus->state_id = UserStatus::STATE_APPROVED;
                 $dayStatus->save();
