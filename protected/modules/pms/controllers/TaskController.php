@@ -82,6 +82,7 @@ class TaskController extends TController
                     [
                         'actions' => [
                             'project',
+                            'pending',
                             'view',
                             'more',
                             'conclusion',
@@ -176,6 +177,26 @@ class TaskController extends TController
             ]
         ]);
 
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionPending()
+    {
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_ASSIGNED
+            ]
+        ]);
+
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -427,7 +448,7 @@ class TaskController extends TController
             $model->start_date = date('Y-m-d');
             $model->end_date = date('Y-m-d', strtotime('+1 day'));
         }
-        $model->estimated_time = gmdate('H:i',$old->estimated_time);
+        $model->estimated_time = gmdate('H:i', $old->estimated_time);
 
         // $model->actual_time = $old->actual_time;
 

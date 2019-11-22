@@ -17,6 +17,7 @@ use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
 use app\modules\qa\models\Request;
 use app\modules\qa\models\TestPlan;
 use app\modules\qa\models\Type;
@@ -24,7 +25,6 @@ use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Task;
 
 /**
  * RequestController implements the CRUD actions for Request model.
@@ -43,6 +43,7 @@ class RequestController extends TController
                 'rules' => [
                     [
                         'actions' => [
+                            'index',
                             'clear',
                             'delete',
                             'mass'
@@ -74,7 +75,9 @@ class RequestController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
+                            'project',
+                            'my',
+                            'pending',
                             'add',
                             'update',
                             'view',
@@ -97,7 +100,26 @@ class RequestController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id = null)
+    public function actionIndex()
+    {
+        $searchModel = new RequestSearch();
+        $params = Yii::$app->request->queryParams;
+
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Request models.
+     *
+     * @return mixed
+     */
+    public function actionProject($id)
     {
         $searchModel = new RequestSearch();
         $params = Yii::$app->request->queryParams;
@@ -121,6 +143,54 @@ class RequestController extends TController
                 'menu' => $this->menu['add']
             ]);
         }
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionMy()
+    {
+        $searchModel = new RequestSearch();
+        $params = Yii::$app->request->queryParams;
+
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+
+        $dataProvider->query->andWhere([
+            'assign_to_id' => Yii::$app->user->id
+        ]);
+
+        $dataProvider->query->andFilterWhere([
+            'in',
+            'r.state_id',
+            [
+                Request::STATE_ASSIGNED,
+                Request::STATE_INPROGRESS,
+                Request::STATE_HOLD
+            ]
+        ]);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionPending()
+    {
+        $searchModel = new RequestSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            'r.state_id',
+            [
+                Request::STATE_ASSIGNED
+            ]
+        ]);
+
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

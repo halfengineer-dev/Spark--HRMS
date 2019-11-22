@@ -502,6 +502,20 @@ class Request extends \app\components\TActiveRecord
         ]);
     }
 
+    public static function getPendingRequest()
+    {
+        $query = Request::find()->where([
+            'in',
+            'state_id',
+            [
+                Request::STATE_INPROGRESS,
+                Request::STATE_HOLD,
+                Request::STATE_ASSIGNED
+            ]
+        ]);
+        return $query;
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery

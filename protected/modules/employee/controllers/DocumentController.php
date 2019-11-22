@@ -184,10 +184,14 @@ class DocumentController extends TController
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
-        $content = HTMLPurifier::process($model->content);
+        $content = $model->content;
         $mpdf = new TPdfWriter([
-            'tempDir' => Yii::getAlias("@runtime")
+            'mode' => 'c',
+            'format' => 'A4',
+            'fontsize' => '11',
+            
         ]);
+        
         $mpdf->WriteHTML($content);
         $mpdf->Output($model . '.pdf', 'D');
     }

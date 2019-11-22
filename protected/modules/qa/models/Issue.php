@@ -263,6 +263,18 @@ class Issue extends \app\components\TActiveRecord
         ]);
     }
 
+    public static function getPendingIssues()
+    {
+        $query = Issue::find()->where([
+            'in',
+            'state_id',
+            [
+                Issue::STATE_ACTIVE
+            ]
+        ]);
+        return $query;
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery

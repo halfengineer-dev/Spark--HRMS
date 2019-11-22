@@ -23,7 +23,7 @@ foreach ($query->each() as $request) {
 			<tr>
 					<td><?php echo $request->linkify(); ?></td>
 					<td><?php echo $request->getIssues()->count();?></td>
-					<td><?php echo $request->assignedTo->linkify();?></td>
+					<td><?php echo $request->assignTo->linkify();?></td>
 					<td><?php echo $request->getResultBadge();?></td>
 				</tr>
   			<?php } ?>
