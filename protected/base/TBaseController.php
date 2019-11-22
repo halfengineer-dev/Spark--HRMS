@@ -117,17 +117,17 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'lock', User::hasRole('Employee'))
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
-                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//pms/team/user-status', 'ban', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Team TODO'), '//pms/team/todo', 'pencil', (! User::isGuest())),
-                self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Team Monthly Feedback'), '///review/feedback/team-monthly-review', 'flag', User::hasRankGreaterThan('1000')),
+                self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Team Monthly Feedback'), '///review/feedback/team-monthly-review', 'flag', User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', (! User::isGuest()))
             ]),
-            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasDepartment("HR") && User::hasRankGreaterThan('1000'), [
-                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
+            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
+                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'feed', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isAdmin()),
@@ -180,7 +180,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock',User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Calendar'), '//pms/project/calendar', 'calendar', User::hasRankGreaterThan(9000))
             ]);
         }
@@ -218,32 +218,32 @@ abstract class TBaseController extends Controller
         }
 
         if (yii::$app->hasModule('hris')) {
-            $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::hasDepartment("HR") && User::hasRankGreaterThan('1000'), [
-                self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock', User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Templates'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Calendar'), '//hris/calendar', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
+            $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
+                self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Templates'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Calendar'), '//hris/calendar', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'lock', User::isAdmin())
             ]);
         }
         if (yii::$app->hasModule('finance')) {
-            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'key ', User::hasDepartment("HR") && User::hasRankGreaterThan('1000'), [
+            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'key ', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
+                self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
+                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000')),
-                self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan('1000'))
+                self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000))
             ]);
         }
 
