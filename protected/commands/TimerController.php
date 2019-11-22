@@ -22,8 +22,11 @@ class TimerController extends TConsoleController
     public function actionUserStatus()
     {
         $query = UserStatus::find()->where([
-            'not',
-            'state_id' => UserStatus::STATE_APPROVED
+            'in',
+            'state_id',
+            [
+                UserStatus::STATE_SUBMITTED
+            ]
         ])->andWhere([
             '>',
             'date',
