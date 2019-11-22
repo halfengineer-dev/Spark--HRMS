@@ -40,7 +40,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
         // 'layout' => 'horizontal',
         'id' => 'monthly-feedback-form'
     ]);
-    
+
     echo $form->errorSummary($model);
     ?>
 
@@ -75,7 +75,7 @@ echo $form->field($model, 'goal_id')->widget(Select2::classname(), [
 	</div>
 
 			<div class="form-group">
-				<div
+         	<div
 					class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Add') : Yii::t('app', 'Update'), ['id'=> 'monthly-feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
@@ -86,3 +86,4 @@ echo $form->field($model, 'goal_id')->widget(Select2::classname(), [
 </div>
 
 	</div>
+</div>

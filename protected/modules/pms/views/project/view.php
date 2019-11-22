@@ -115,7 +115,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         ]));
                         $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
                             ->count() . ']', Url::toRoute([
-                            '/qa/request/index',
+                            '/qa/request/project',
                             'id' => $model->id
                         ]));
                         $this->context->addPanelUrl('Project Status [' . $model->getProjectStatuses()

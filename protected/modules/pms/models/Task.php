@@ -535,6 +535,19 @@ class Task extends \app\components\TActiveRecord
             'link_task_id' => 'id'
         ]);
     }
+    public static function getPendingTask()
+    {
+        $query = Task::find()->where([
+            'in',
+            'state_id',
+            [
+                Task::STATE_INPROGRESS,
+            //    Task::STATE_HOLD,
+                Task::STATE_ASSIGNED
+            ]
+        ]);
+        return $query;
+    }
 
     /**
      *

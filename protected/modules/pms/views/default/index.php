@@ -7,9 +7,7 @@ use app\base\TBaseDashBox;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
-use app\modules\pms\models\Team;
 use miloschuman\highcharts\Highcharts;
-use miloschuman\highcharts\Highmaps;
 use yii\helpers\Url;
 
 $this->params['breadcrumbs'][] = [
@@ -40,6 +38,14 @@ echo TBaseDashBox::widget([
 
             'data' => Project::find()->count(),
             'header' => Project::label(2)
+        ],
+        [
+            'url' => Url::toRoute([
+                '/pms/task/pending'
+            ]),
+
+            'data' => Task::getPendingTask()->count(),
+            'header' => "Pending" . Task::label(2)
         ],
         [
             'url' => Url::toRoute([
