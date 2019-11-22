@@ -115,6 +115,7 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Project Status', 'currentProjectStatus', 'ProjectStatus', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
