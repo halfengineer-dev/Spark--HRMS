@@ -28,7 +28,7 @@ use yii\widgets\Pjax;
             if (($model->isDelayed()))
                 return [
                     'data-id' => $model->id,
-                    'style' => "cursor:pointer;" ,
+                    'style' => "cursor:pointer;",
                     'class' => 'lesshour',
                     'data-url' => $model->getUrl()
                 ];
@@ -56,17 +56,19 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
-//                 'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
+                // 'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
                 'value' => function ($data) {
                     return $data->platform;
                 }
             ],
-            /* [
-				'attribute' => 'test_plan_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('test_plan_id');  },
-				], */
-				[
+            [
+                'attribute' => 'issues',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getIssues()->count();
+                }
+            ],
+            [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -105,9 +107,9 @@ use yii\widgets\Pjax;
                 'header' => '<a>Timer Status</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTimerStatus();
+                    return $data->getTimerStatus();
                 }
-                ],
+            ],
             /* 'update_time:datetime',*/
              [
                 'attribute' => 'assign_to_id',

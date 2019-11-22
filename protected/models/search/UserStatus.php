@@ -39,9 +39,9 @@ class UserStatus extends UserStatusModel
                 'created_by_id',
                 'integer',
                 'when' => function ($model) {
-                return is_numeric($model->created_by_id);
+                    return is_numeric($model->created_by_id);
                 }
-                ],
+            ],
             [
                 [
                     'date',
@@ -102,10 +102,10 @@ class UserStatus extends UserStatusModel
             't.state_id' => $this->state_id,
             't.type_id' => $this->type_id
         ]);
-        
+
         if (is_numeric($this->created_by_id)) {
             $query->andFilterWhere([
-                'u.id' =>  $this->created_by_id
+                'u.id' => $this->created_by_id
             ]);
         } else {
             $query->andFilterWhere([
@@ -114,7 +114,6 @@ class UserStatus extends UserStatusModel
                 $this->created_by_id
             ]);
         }
-        
 
         $query->andFilterWhere([
             'like',

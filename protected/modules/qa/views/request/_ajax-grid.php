@@ -78,13 +78,13 @@ if (! empty($menu))
                     return $data->platform;
                 }
             ], 
-     /*        [
-                'attribute' => 'test_plan_id',
+            [
+                'attribute' => 'issues',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('test_plan_id');
+                return $data->getIssues()->count();
                 }
-            ], */
+                ],
             [
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
