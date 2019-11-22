@@ -276,6 +276,20 @@ class UserStatus extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getProjectStatus()
+    {
+        return $this->hasMany(ProjectStatus::className(), [
+            'created_by_id' => 'created_by_id'
+        ]);
+    }
+    
+    public function getCurrentProjectStatus()
+    {
+        return $this->getProjectStatus()->andWhere([
+           'date' => $this->date 
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -837,7 +851,7 @@ class UserStatus extends \app\components\TActiveRecord
             'created_by_id' => $this->created_by_id,
             'date' => $this->date
         ]);
-        
+
         foreach ($query->each() as $project) {
             if ($project->state_id != ProjectStatus::STATE_APPROVED) {
                 return false;
