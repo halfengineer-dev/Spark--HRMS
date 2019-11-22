@@ -4,9 +4,8 @@
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 use app\base\TBaseDashBox;
-use app\modules\qa\models\Device;
+use app\modules\qa\models\Issue;
 use app\modules\qa\models\Request;
-use app\modules\qa\models\Type;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
 
@@ -19,7 +18,7 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 	<div class="panel">
-     <div class="panel-body pb-0">  
+		<div class="panel-body pb-0">  
      
 <?php
 echo TBaseDashBox::widget([
@@ -34,26 +33,31 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/qa/type/index'
+                '/qa/request/my'
             ]),
-
-            'data' => Type::find()->count(),
-            'header' => Type::label(2)
+            'data' => Request::getMy()->count(),
+            'header' => "My" . Request::label(2)
         ],
         [
             'url' => Url::toRoute([
-                '/qa/device/index'
+                '/qa/request/pending'
             ]),
-
-            'data' => Device::find()->count(),
-            'header' => Device::label(2)
+            'data' => Request::getPendingRequest()->count(),
+            'header' => "Pending" . Request::label(2)
+        ],
+        [
+            'url' => Url::toRoute([
+                '/qa/issue/index'
+            ]),
+            'data' => Issue::getPendingIssues()->count(),
+            'header' => "Pending Issues"
         ]
     ]
 ]);
 ?>
 
  </div>
-    </div>
+	</div>
 
 	<div class="panel">
 		<div class="panel-body">
