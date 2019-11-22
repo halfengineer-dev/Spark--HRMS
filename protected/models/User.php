@@ -2354,11 +2354,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $date = date('Y-m-d');
 
-        $event = Event::find()->where([
+        $query = Event::find()->where([
             'created_by_id' => $this->id,
             'date' => $date
-        ])->one();
+        ])->orderBy('created_on DESC');
 
+        $event = $query->one();
+        
         $status = "Unknown";
         $class = "default";
 

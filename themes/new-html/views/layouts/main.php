@@ -117,7 +117,13 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification">
 						<ul class="notification-menu">
-							<li><?php echo FavoriteNavbar::widget(['visible'=>true]);?></li>
+							<li><a
+								href="<?php
+        echo Url::toRoute([
+            '/favorite/item'
+        ]);
+        ?>"> <span class="fa fa-star"></span>
+							</a></li>
 							<li><?php //echo NotificationWidget::widget();?></li>
 							<li><?php echo QuickLinks::widget(['visible'=>true]);?></li>
 							<li><a

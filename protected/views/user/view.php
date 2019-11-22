@@ -34,7 +34,6 @@ echo BasePageHeader::widget([
 				<div class="col-md-3 pr0">
 					<div class="panel profile-panel1">
 						<div class="panel-body">
-							<div class="profileimage">
                         
     
                 <?php
@@ -120,7 +119,6 @@ echo BasePageHeader::widget([
                  */
                 ]
             ])?>
-                </div>
 						</div>
 					</div>
 
