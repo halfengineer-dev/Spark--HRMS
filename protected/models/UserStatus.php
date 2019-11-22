@@ -282,11 +282,11 @@ class UserStatus extends \app\components\TActiveRecord
             'created_by_id' => 'created_by_id'
         ]);
     }
-    
+
     public function getCurrentProjectStatus()
     {
         return $this->getProjectStatus()->andWhere([
-           'date' => $this->date 
+            'date' => $this->date
         ]);
     }
 
@@ -328,6 +328,8 @@ class UserStatus extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+        if (\Yii::$app instanceof yii\console\Application)
+            return true;
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
