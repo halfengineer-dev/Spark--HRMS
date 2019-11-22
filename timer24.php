@@ -46,7 +46,8 @@ cmd($application, 'helpdesk/timer/expire-permissions');
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
 
-
+//qa
+cmd($application, 'qa/request/report');
 
 //Finance 
 cmd($application, 'finance/currency/sync');
