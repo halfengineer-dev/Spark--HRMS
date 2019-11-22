@@ -4,6 +4,7 @@
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
 use app\base\TBaseDashBox;
+use app\models\User;
 use app\modules\qa\models\Issue;
 use app\modules\qa\models\Request;
 use miloschuman\highcharts\Highcharts;
@@ -71,9 +72,8 @@ echo TBaseDashBox::widget([
 
 	<div class="panel">
 
-		<div class="panel-body">
-
-						<?php
+	<?php
+if (User::isAdmin()) {
     $data = Request::monthly();
     echo Highcharts::widget([
         'options' => [
@@ -103,8 +103,9 @@ echo TBaseDashBox::widget([
             ]
         ]
     ]);
-    ?>
-		</div>
+}
+?>
+	
 
 	</div>
 	<div class="clearfix"></div>
