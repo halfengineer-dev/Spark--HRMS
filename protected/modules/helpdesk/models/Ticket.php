@@ -49,7 +49,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Ticket-' . $this->id . ':' . $this->title;
+        return (string) 'Ticket-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
     }
 
     public static function getHelpdeskOptions()
@@ -960,7 +960,7 @@ class Ticket extends \app\components\TActiveRecord
                 if ($ticket->isDelayed()) {
                     $html .= "<span class='label label-danger'> Delayed </span> &nbsp;";
                 }
-                $html .= $ticket->linkify() . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' ' . $badge . '</li>';
+                $html .= $ticket->linkify() . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' ' . $badge . $ticket->getStateBadge() . '</li>';
             }
             $html .= '</ul>';
         }

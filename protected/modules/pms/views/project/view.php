@@ -92,16 +92,17 @@ $this->params['breadcrumbs'][] = (string) $model;
                             // 'agreement/index',
                             // 'id' => $model->id
                             // ]));
-                            $this->context->addPanelUrl('Project Report', Url::toRoute([
+                            //
+                            $this->context->addPanelUrl('Project Report[' . $model->getProjectReports()
+                                ->count() . ']', Url::toRoute([
                                 'project-report/index',
-                                'id' => $model->id
+                                'ProjectReport[project_id]' => $model->id
                             ]));
                             $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
                                 ->count() . ']', Url::toRoute([
                                 'client-feedback/index',
                                 'id' => $model->id
                             ]));
-
                             $this->context->addPanelUrl('Client Status [' . $model->getClientStatuses()
                                 ->count() . ']', Url::toRoute([
                                 'client-status/index',

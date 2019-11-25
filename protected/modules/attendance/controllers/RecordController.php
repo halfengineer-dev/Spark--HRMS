@@ -28,7 +28,6 @@ use app\modules\employee\models\Profile;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\VarDumper;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -132,7 +131,7 @@ class RecordController extends TController
         $searchModel->company_id = $company_id;
 
         $dataProvider = $searchModel->searchAttendance(Yii::$app->request->queryParams);
-        
+
         $this->updateMenuItems();
 
         return $this->render('event-list', [
@@ -147,7 +146,6 @@ class RecordController extends TController
      * @param integer $id
      * @return mixed
      */
-    
     public function actionView($id)
     {
         $model = $this->findModel($id);
@@ -719,22 +717,22 @@ class RecordController extends TController
         $mpdf->Output($filename, 'D');
     }
 
-    public function actionToday($id = null, $email = null)
+    public function actionToday($company_id = null, $email = null)
     {
         $model = new Record();
-        if ($id === null) {
-            $id = Company::findActive()->one();
+        if ($company_id === null) {
+            $company_id = Company::findActive()->one();
         }
         $model->day = date('Y-m-d');
-        $output = $this->previewReport($model->day, $id, true, $email);
+        $output = $this->previewReport($model->day, $company_id, true, $email);
         return $this->render('today-report', [
             'model' => $model,
             'output' => $output,
-            'id' => $id
+            'company_id' => $company_id
         ]);
     }
 
-    public function previewReport($date = null, $company_id = 1, $ret = false, $email = null)
+    public function previewReport($date = null, $company_id, $ret = false, $email = null)
     {
         $company = Company::findOne($company_id);
         $day = ($date != null) ? $date : date('Y-m-d');

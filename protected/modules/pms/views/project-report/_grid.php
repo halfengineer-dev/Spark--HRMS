@@ -57,7 +57,8 @@ echo TGridView::widget([
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
-                }
+                },
+               'visible' => !empty($menu)
             ],
              'created_on:datetime',
             [

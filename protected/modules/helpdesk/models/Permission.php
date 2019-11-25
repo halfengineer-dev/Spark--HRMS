@@ -11,6 +11,7 @@
  */
 namespace app\modules\helpdesk\models;
 
+use Mpdf\QrCode\Output\Html;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
 use app\models\EmailQueue;
@@ -46,7 +47,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Permission-' . $this->id . ':' . $this->title;
+        return (string) 'Permission-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
     }
 
     public static function getHelpdeskOptions()
@@ -716,11 +717,25 @@ class Permission extends \app\components\TActiveRecord
         return $dataProvider;
     }
 
+    public function getTimerStatus()
+    {
+        $timer = Timer::find()->where([
+            'helpdesk_id' => $this->id,
+            'state_id' => Timer::STATE_START
+        ])->one();
+        if ($timer != null) {
+            return Html::tag('span', 'Running', [
+                'class' => 'label label-success'
+            ]);
+        }
+        return false;
+    }
+
     public function isDelayed()
     {
         $now = strtotime(date('Y-m-d H:i:s'));
         $end = strtotime('+1 hour', strtotime($this->created_on));
-        if ($now > $end && !(in_array($this->state_id, [
+        if ($now > $end && ! (in_array($this->state_id, [
             self::STATE_FIXED,
             self::STATE_UNDERREVIEW
         ]))) {
@@ -746,11 +761,12 @@ class Permission extends \app\components\TActiveRecord
             $html .= '<h4> Permission </h4>';
             $html .= '<ul>';
             foreach ($data->each() as $permission) {
+                $badge = $permission->getTimerStatus();
                 $html .= '<li>';
                 if ($permission->isDelayed()) {
                     $html .= "<span class='label label-danger'> Delayed </span> &nbsp;";
                 }
-                $html .= $permission->linkify() . ' [' . $permission->type . '] ' . ' - ' . $permission->title . '</li>';
+                $html .= $permission->linkify() . ' [' . $permission->type . '] ' . ' - ' . $permission->title . ' ' . $badge . $permission->getStateBadge() . '</li>';
             }
             $html .= '</ul>';
         }
