@@ -23,15 +23,16 @@ class Summary extends TBaseWidget
         if (! isset($this->visible)) {
             $this->visible = true;
         }
-        
-        if(User::isAdmin()){
-            $this->visible = false;
-        }
+
         $this->_rejectedUserStatus = $this->getRejectedUserSatus();
         $this->_workingHours = $this->getUserWorkingHour();
         $this->_submittedStatus = $this->getStatusSubmitted();
 
         if (($this->_rejectedUserStatus <= 0) && (($this->_workingHours > '33480' && $this->_submittedStatus != 0) || (date('l', strtotime('-1 day')) == 'Sunday'))) {
+            $this->visible = false;
+        }
+
+        if (User::isAdmin()) {
             $this->visible = false;
         }
     }
@@ -63,8 +64,14 @@ class Summary extends TBaseWidget
     protected function getRejectedUserSatus()
     {
         $query = UserStatus::find()->where([
-            'created_by_id' => Yii::$app->user->id,
-            'state_id' => UserStatus::STATE_REJECTED
+            'created_by_id' => Yii::$app->user->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                UserStatus::STATE_SUBMITTED,
+                UserStatus::STATE_REJECTED
+            ]
         ]);
 
         return $query->count();
