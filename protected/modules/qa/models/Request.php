@@ -56,7 +56,7 @@ class Request extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'TR-' . $this->id . ':' . $this->title;
+        return 'TR-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
     }
 
     public function getPlatformOptions()

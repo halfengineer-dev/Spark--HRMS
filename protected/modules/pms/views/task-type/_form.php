@@ -20,13 +20,16 @@ use yii\helpers\Html;
     ]);
     ?>
 
-<div class="col-md-3">
+<div class="col-md-9">
 	<?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+	
+		<?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
+	
+</div>
+	<div class="col-md-3">
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>
-</div>
-	<div class="col-md-9">
-	<?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
+
 </div>
 
  <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>

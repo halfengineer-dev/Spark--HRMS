@@ -1,8 +1,8 @@
 <?php
 use app\components\TActiveForm;
 use app\models\User;
-use yii\helpers\Html;
 use kartik\date\DatePicker;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\LeaveRequest */
@@ -15,11 +15,11 @@ use kartik\date\DatePicker;
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'leave-request-form'
     ]);
-    
-   // echo $form->errorSummary($model);
+
+    // echo $form->errorSummary($model);
     ?>
 
 
@@ -42,10 +42,11 @@ use kartik\date\DatePicker;
  * 'changeMonth' => true,'changeYear' => true ] ])
  */
 ?>
+ <div class="col-md-9">
 	 		<?php
-    
+
     echo $form->field($model, 'start_date')->widget(DatePicker::class, [
-        
+
         'options' => [
             'class' => 'form-control',
             'placeholder' => 'Click inside! to select multiple dates.'
@@ -54,8 +55,7 @@ use kartik\date\DatePicker;
             'format' => 'yyyy-mm-dd',
             'todayHighlight' => true,
             'multidate' => true,
-            'startDate'=> date('d-m-Y H:i',time()),
-            
+            'startDate' => date('d-m-Y H:i', time())
         ]
     ])?>
 
@@ -68,11 +68,16 @@ use kartik\date\DatePicker;
 	 		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-    
-
-		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); ?>
+		<?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); ?>
 	 		
+</div>
+
+	<div class="col-md-3">
+ 
+         <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+ 
+ 
+  </div>
 
 
 	<?php if(User::isAdmin()){?>	 <?php //echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>

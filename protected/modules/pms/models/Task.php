@@ -535,6 +535,7 @@ class Task extends \app\components\TActiveRecord
             'link_task_id' => 'id'
         ]);
     }
+
     public static function getPendingTask()
     {
         $query = Task::find()->where([
@@ -542,7 +543,7 @@ class Task extends \app\components\TActiveRecord
             'state_id',
             [
                 Task::STATE_INPROGRESS,
-            //    Task::STATE_HOLD,
+                // Task::STATE_HOLD,
                 Task::STATE_ASSIGNED
             ]
         ]);
@@ -993,9 +994,9 @@ class Task extends \app\components\TActiveRecord
                 $badge = $task->getTimerStatus();
                 if ($task->hasAttribute('project_id')) {
                     if ($task->isDelayed()) {
-                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
                     } else {
-                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
                     }
                 }
             }
@@ -1009,9 +1010,9 @@ class Task extends \app\components\TActiveRecord
                 $badge = $task->getTimerStatus();
                 if ($task->hasAttribute('project_id')) {
                     if ($task->isDelayed()) {
-                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
                     } else {
-                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
                     }
                 }
             }
