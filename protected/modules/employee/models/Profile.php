@@ -142,13 +142,16 @@ class Profile extends \app\components\TActiveRecord
 
     const STATE_ACTIVE = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_BANNED = 2;
+
+    const STATE_DELETED = 3;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
+            self::STATE_INACTIVE => "Inactive",
             self::STATE_ACTIVE => "Active",
+            self::STATE_BANNED => "Banned",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -164,20 +167,12 @@ class Profile extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "default",
             self::STATE_ACTIVE => "success",
+            self::STATE_BANNED => "warning",
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
-    }
-
-    public static function getActionOptions()
-    {
-        return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
-        ];
     }
 
     public static function getCompanyOptions()

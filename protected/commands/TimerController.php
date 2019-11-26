@@ -8,11 +8,13 @@ namespace app\commands;
 
 use app\components\TConsoleController;
 use app\models\UserStatus;
+use app\models\User;
+use app\modules\employee\models\Profile;
 
 class TimerController extends TConsoleController
 {
 
-    const MAX_ATTEMPTS = 5;
+ 
 
     /**
      * Send pending emails

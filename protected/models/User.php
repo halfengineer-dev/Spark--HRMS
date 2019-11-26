@@ -209,7 +209,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function getActiveUsers()
     {
         return self::listData(User::findActive()->orderBy('full_name ASC')
-            ->cache(1)
+            ->cache(10)
             ->all());
     }
 
@@ -1324,7 +1324,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if (! isset($user->profile_file) || ! file_exists($image_path))
             throw new NotFoundHttpException(Yii::t('app', "File not found"));
 
-        return \yii::$app->response->sendFile($image_path, $user->profile_file);
+        return Yii::$app->response->sendFile($image_path, $user->profile_file);
     }
 
     public function isActive()
