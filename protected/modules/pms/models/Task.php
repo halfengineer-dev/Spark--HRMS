@@ -710,8 +710,7 @@ class Task extends \app\components\TActiveRecord
                             ->send();
                         return false;
                     }
-
-                    $this->end_date = date('Y-m-d H:i:s');
+                  $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
                     // $this->end_date = date("Y-m-d H:i:s");
@@ -720,7 +719,9 @@ class Task extends \app\components\TActiveRecord
                     // $this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_CLOSED:
-                    // $this->end_date = date("Y-m-d H:i:s");
+                    if (! User::isAdmin()) {
+                        return false;
+                    }
                     break;
             }
         }

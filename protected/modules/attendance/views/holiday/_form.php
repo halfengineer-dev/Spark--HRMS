@@ -14,7 +14,7 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
+   //     'layout' => 'horizontal',
         'id' => 'holiday-form'
     ]);
 
@@ -23,7 +23,7 @@ use yii\helpers\Html;
 
 
 
-
+<div class="col-md-6">
 
 		 <?php
 
@@ -48,9 +48,26 @@ echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
 
 		 <?php echo $form->field($model, 'is_working')->checkbox()//$form->field($model, 'is_working')->widget(kartik\widgets\SwitchInput::class,[]) ?>
 	 		
+</div>
+<div class="col-md-6">
+			<div class="panel task-conclusion">
+				<h3>Guidelines:</h3>
+    			<div class="panel-body">
+    				<ul>
+    					<li>Mention day when the holiday occurs..</li>
+            			<li>Mention title of holiday..</li>
+            			<li>Mention whether the office is working or not..</li>
+            			
+            		</ul>
+    			</div>
+			</div>
+			
+			
+			
+			
+			</div>
 
-
-	<?php if(User::isAdmin()){?>	 <?php /*echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) */ ?>
+  <?php if(User::isAdmin()){?>	 <?php /*echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) */ ?>
 	 <?php }?>		
 
 
