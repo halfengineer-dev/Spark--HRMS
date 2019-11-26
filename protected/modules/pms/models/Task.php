@@ -989,7 +989,6 @@ class Task extends \app\components\TActiveRecord
         $data = self::getMy($user_id);
         $html = '';
         if ($data->count()) {
-            $html .= '<h4> Tasks </h4>';
             $html .= '<ul>';
             foreach ($data->each() as $task) {
                 $badge = $task->getTimerStatus();
@@ -1002,6 +1001,8 @@ class Task extends \app\components\TActiveRecord
                 }
             }
             $html .= '</ul>';
+            
+            $html = '<h4> Tasks ['.gmdate('H:i',$data->sum('estimated_time')).'] </h4>' . $html;
         }
         $request = Request::getMy($user_id);
         if ($request->count()) {

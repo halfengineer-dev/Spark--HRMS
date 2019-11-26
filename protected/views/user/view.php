@@ -132,7 +132,7 @@ $this->context->addPanelPage('Profile', $model, 'userProfile');
 $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model);
 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);
-$this->context->addPanel('Project Status', 'pmsProjectStatuses', 'ProjectStatus', $model, null,false);
+$this->context->addPanel('Project Status', 'pmsProjectStatuses', 'ProjectStatus', $model, null, false);
 $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model);
 $this->context->addPanel('Project Feedback', 'pmsClientFeedbacks', 'ClientFeedback', $model, null, false);
 $this->context->addPanel('Leave Requests', 'attendanceLeaveRequests', 'LeaveRequest', $model);
@@ -141,6 +141,9 @@ $this->context->addPanel('Files', 'userFiles', 'File', $model);
 $this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
 $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
 $this->context->addPanel('User Feedback', 'reviewFeedbacks', 'Feedback', $model);
+$this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
+$this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
+$this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->endPanel();
 ?>

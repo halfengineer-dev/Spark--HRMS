@@ -53,10 +53,10 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\ProjectStatus;
 use app\modules\helpdesk\models\Permission;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\asset\models\Log;
+use app\modules\attendance\models\AccessCard;
 
 /**
  * This is the model class for table "tbl_user".
@@ -1546,6 +1546,20 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
+    public function getEmployeePackages()
+    {
+        return $this->hasOne(Package::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    public function getAccessCards()
+    {
+        return $this->hasOne(AccessCard::className(), [
+            'user_id' => 'id'
+        ]);
+    }
+
     public function getTeam()
     {
         return $this->hasMany(Team::className(), [
@@ -2360,7 +2374,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ])->orderBy('created_on DESC');
 
         $event = $query->one();
-        
+
         $status = "Unknown";
         $class = "default";
 
@@ -2449,7 +2463,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getReviewGoals0()
+    public function getManagedReviewGoals()
     {
         return $this->hasMany(ReviewGoal::className(), [
             'manager_id' => 'id'
@@ -2460,7 +2474,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getReviewGoals1()
+    public function getMyReviewGoals()
     {
         return $this->hasMany(ReviewGoal::className(), [
             'user_id' => 'id'

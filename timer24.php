@@ -31,6 +31,9 @@ cmd($application, 'pms/project/update-status');
 // Employee
 cmd($application, 'employee/profile/birthday-post');
 
+//Report
+cmd($application, 'report/assignment/daily');
+
 // Attendance
 //cmd($application, 'attendance/record/sync-attendence');
 //cmd($application, 'attendance/record/time-report');
