@@ -952,7 +952,7 @@ class Ticket extends \app\components\TActiveRecord
         ]);
         $html = '';
         if ($data->count()) {
-            $html .= '<h4> Tickets </h4>';
+
             $html .= '<ul>';
             foreach ($data->each() as $ticket) {
                 $badge = $ticket->getTimerStatus();
@@ -963,6 +963,8 @@ class Ticket extends \app\components\TActiveRecord
                 $html .= $ticket->linkify() . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' ' . $badge . $ticket->getStateBadge() . '</li>';
             }
             $html .= '</ul>';
+
+            $html = '<h4> Tickets [' . gmdate('H:i', $data->sum('estimated_time')) . ']</h4>' . $html;
         }
 
         return $html;
