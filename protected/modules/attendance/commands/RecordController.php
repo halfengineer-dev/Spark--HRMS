@@ -193,40 +193,7 @@ class RecordController extends TConsoleController
         }
     }
 
-    /**
-     * create birthday post
-     *
-     * @return string
-     */
-    public function actionBirthdayPost()
-    {
-        self::log(__FUNCTION__);
-        $cur_mnth_date = '-' . date('m-d');
 
-        $query = User::find()->alias('u')
-            ->active()
-            ->joinWith('profile as p');
-        $query->where([
-            'like',
-            'p.date_of_birth',
-            $cur_mnth_date
-        ]);
-
-        foreach ($query->each() as $user) {
-            $title = "Happy Birthday " . $user . ' !';
-            self::log($title);
-            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/birthday.php', [
-                'user' => $user
-            ]);
-            EmailQueue::add([
-                'to' => $user->email,
-                'subject' => $title,
-                'html' => $message
-            ], true);
-
-            AnnouncementPost::addAnnouncement($title, $message);
-        }
-    }
 
     /**
      * Auto verify attendance create three day ago

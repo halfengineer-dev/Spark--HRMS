@@ -96,6 +96,9 @@ $config['modules']['emailreader'] = [
 $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'
 ];
+$config['modules']['employee'] = [
+    'class' => 'app\modules\employee\Module'
+];
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
 ];

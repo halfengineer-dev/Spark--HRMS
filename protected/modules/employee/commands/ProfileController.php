@@ -1,5 +1,5 @@
 <?php
-namespace app\modules\attendance\commands;
+namespace app\modules\employee\commands;
 
 use app\components\TConsoleController;
 use app\components\helpers\TEmailTemplateHelper;
