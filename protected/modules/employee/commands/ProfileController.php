@@ -72,7 +72,7 @@ class ProfileController extends TConsoleController
             'in',
             'state_id',
             [
-                User::STATE_ACTIVE
+                User::STATE_DELETED
             ]
         ]);
 
@@ -80,7 +80,7 @@ class ProfileController extends TConsoleController
         foreach ($query->each() as $user) {
             self::log('user: ' . $user);
             if ($user->profile->isActive()) {
-                $user->profile->state_id = Profile::STATE_ACTIVE;
+                $user->profile->state_id = Profile::STATE_DELETED;
                 $user->profile->save();
             }
         }
