@@ -964,7 +964,7 @@ class Ticket extends \app\components\TActiveRecord
             }
             $html .= '</ul>';
 
-            $html = '<h4> Tickets [' . gmdate('H:i', $data->sum('estimated_time')) . ']</h4>' . $html;
+            $html = '<h4> Tickets [' . \Yii::$app->formatter->asDuration($data->sum('estimated_time')). ']</h4>' . $html;
         }
 
         return $html;
