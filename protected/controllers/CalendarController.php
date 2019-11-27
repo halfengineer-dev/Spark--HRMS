@@ -28,6 +28,7 @@ use Yii;
 use yii2fullcalendar\models\Event;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\base\RandomColor;
 
 /**
  * CalendarController implements the CRUD actions for Calendar model.
@@ -51,7 +52,8 @@ class CalendarController extends TController
                             'add',
                             'view',
                             'ajax',
-                            'review'
+                            'review',
+                            'training'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -290,6 +292,33 @@ class CalendarController extends TController
 
         $this->updateMenuItems();
         return $this->render('all', [
+            'events' => $events
+        ]);
+    }
+
+    /**
+     * Lists all birtday Calendar models.
+     *
+     * @return mixed
+     */
+    public function actionTraining()
+    {
+        $training = Session::findActive()->andWhere([
+            'state_id' => Session::STATE_SCHEDULED
+        ]);
+        $events = [];
+        $cur_year = date('Y');
+        foreach ($training->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = "Training  [" . $model->department.' ]';
+            $event->url = $model->url;
+            $event->start = $model->date;
+            $event->backgroundColor = RandomColor::fromText($model);
+            $events[] = $event;
+        }
+
+        return $this->render('training', [
             'events' => $events
         ]);
     }
