@@ -57,6 +57,7 @@ use app\modules\helpdesk\models\Permission;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\asset\models\Log;
 use app\modules\attendance\models\AccessCard;
+use app\modules\pms\models\ProjectStatus;
 
 /**
  * This is the model class for table "tbl_user".
@@ -2264,6 +2265,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
+    public function getPendingUserStatuses()
+    {
+        return $this->getUserStatuses()->andWhere([
+            'state_id' => UserStatus::STATE_SUBMITTED
+        ]);
+    }
+
     public function getAttendanceRecords()
     {
         return $this->hasMany(AttendanceRecord::className(), [
@@ -2599,6 +2607,18 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(PmsProjectStatus::className(), [
             'created_by_id' => 'id'
+        ]);
+    }
+
+    public function getPendingProjectStatuses()
+    {
+        return $this->getPmsProjectStatuses()->andWhere([
+            'in',
+            'state_id',
+            [
+                ProjectStatus::STATE_REJECTED,
+                ProjectStatus::STATE_SUBMITTED
+            ]
         ]);
     }
 

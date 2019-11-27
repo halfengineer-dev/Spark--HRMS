@@ -55,6 +55,21 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
+            [
+                'header' => 'User Status',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingUserStatuses()->count();
+                }
+            ],
+            [
+                'attribute' => 'Project Status',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPendingProjectStatuses()->count();
+                }
+            ],
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
             /* 'last_visit_time:datetime',*/

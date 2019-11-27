@@ -18,6 +18,9 @@ use app\models\User;
                 'pms/project/calendar'
             ]));
         }
+        $this->context->addPanelUrl('Trainings', Url::toRoute([
+            'calendar/training'
+        ]));
 
         if (User::hasDepartment('HR')) {
             $this->context->addPanelUrl('Attendance', Url::toRoute([
