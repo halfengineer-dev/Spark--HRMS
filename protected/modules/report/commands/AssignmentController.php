@@ -1,0 +1,58 @@
+<?php
+namespace app\modules\report\commands;
+
+use app\components\TConsoleController;
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
+use app\models\User;
+
+class AssignmentController extends TConsoleController
+{
+
+    public $force = false;
+
+    public function options($actionID)
+    {
+        return [
+            'date',
+            'force'
+        ];
+    }
+
+    public function optionAliases()
+    {
+        return [
+            'd' => 'date',
+            'f' => 'force'
+        ];
+    }
+    
+    /**
+     * User To Generate Daily User Assignment Report 
+     */
+    public function actionDaily()
+    {
+        $query = User::find()->alias('u')
+            ->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ])
+            ->andWhere([
+            'not in',
+            'u.role_id',
+            User::ROLE_ADMIN
+        ])
+            ->joinWith('profile as p');
+
+        $html = TEmailTemplateHelper::renderFile('@app/modules/report/template/daily-report.php', [
+            'query' => $query
+        ]);
+        $to = \Yii::$app->params['pc_email'];
+        $sub = '[Daily Assignment]' . "Report ";
+        EmailQueue::add([
+            'to' => $to,
+            'subject' => $sub,
+            'html' => $html
+        ], true);
+    }
+}
+
