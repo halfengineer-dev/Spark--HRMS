@@ -56,7 +56,7 @@ class RecordController extends TConsoleController
      */
     public function actionTimeReport()
     {
-        $date = date('Y-m-d', strtotime('-4 day'));
+        $date = date('Y-m-d', strtotime('-1 day'));
 
         $active_users = User::findActive()->andWhere([
             '!=',

@@ -1002,7 +1002,7 @@ class Task extends \app\components\TActiveRecord
             }
             $html .= '</ul>';
             
-            $html = '<h4> Tasks ['.gmdate('H:i',$data->sum('estimated_time')).'] </h4>' . $html;
+            $html = '<h4> Tasks ['.  \Yii::$app->formatter->asDuration($data->sum('estimated_time')).'] </h4>' . $html;
         }
         $request = Request::getMy($user_id);
         if ($request->count()) {
