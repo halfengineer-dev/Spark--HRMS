@@ -762,4 +762,51 @@ class Expense extends \app\components\TActiveRecord
 
         return parent::isAllowed();
     }
+
+    public static function getExportColumn()
+    {
+        return [
+            'id',
+            'title',
+            [
+                'attribute' => 'amount',
+                'value' => function ($data) {
+                    return $data->amountCurrency;
+                }
+            ],
+            'day:date',
+            'due_date:date',
+            [
+                'attribute' => 'check_id',
+                'value' => function ($data) {
+                    return $data->check;
+                }
+            ],
+            [
+                'attribute' => 'type_id',
+                'value' => function ($data) {
+                    return $data->getCheck();
+                }
+            ],
+            [
+                'attribute' => 'state_id',
+                'value' => function ($data) {
+                    return $data->getState();
+                }
+            ],
+            [
+                'attribute' => 'company_id',
+                'value' => function ($data) {
+                    return $data->company;
+                }
+            ],
+            'created_on:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'value' => function ($data) {
+                    return $data->createdBy;
+                }
+            ]
+        ];
+    }
 }

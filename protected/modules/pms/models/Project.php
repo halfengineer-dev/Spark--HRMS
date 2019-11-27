@@ -1748,20 +1748,26 @@ class Project extends \app\components\TActiveRecord
         $team_members = $this->getTeamUsers();
 
         if (! empty($team_members)) {
-            foreach ($team_members as $team_member) {
-
-                $work_time = $team_member->getWorkTime();
+            foreach ($team_members as $user_id => $team_member) {
+                $count = 0;
+                $user = User::findIdentity($user_id);
+                if ($user->role_id == User::ROLE_ADMIN) {
+                    continue;
+                }
+                $projectTaskTime = $this->getTasks()
+                    ->andWhere([
+                    'assign_to_id' => $user_id
+                ])
+                    ->sum('actual_time');
                 $zero_time = 0;
-                $user = User::findIdentity($team_member->user_id);
-
-                if (($work_time == $zero_time || $work_time == null)) {
-                    $count += 1;
-                    $error = '';
-                    if (! $team_member->delete()) {
-                        foreach ($team_member->errors as $e) {
-                            $error .= implode(', ', $e);
-                        }
-                        Yii::$app->session->setFlash('error', "Task id : " . $task->id . " Error : " . $error);
+                if (($projectTaskTime == $zero_time || $projectTaskTime == null)) {
+                    $count++;
+                    $userTeam = Team::find()->where([
+                        'project_id' => $this->id,
+                        'user_id' => $user_id
+                    ])->one();
+                    if ($userTeam) {
+                        $userTeam->delete();
                     }
                 }
             }
