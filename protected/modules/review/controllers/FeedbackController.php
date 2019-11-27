@@ -274,8 +274,8 @@ class FeedbackController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        $model->manager_id = $this->goal->manager_id;
-        $model->department_id = $this->goal->user->type_id;
+        $model->manager_id = $model->goal->manager_id;
+        $model->department_id = $model->goal->user->type_id;
         
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
