@@ -4,6 +4,7 @@ use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
+use app\modules\finance\models\Expense;
 /**
  *
  * @var yii\web\View $this
@@ -19,6 +20,8 @@ use yii\widgets\Pjax;
     echo TGridView::widget([
         'id' => 'expense-grid-view',
         'dataProvider' => $dataProvider,
+        'exportable' => true,
+        'exportColumns' => Expense::getExportColumn(),
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
@@ -38,9 +41,9 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel : null,
                 'value' => function ($data) {
-                return $data->amountCurrency;
+                    return $data->amountCurrency;
                 }
-                ],
+            ],
             'day:date',
             'due_date:date',
             [

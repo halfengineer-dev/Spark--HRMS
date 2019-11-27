@@ -292,6 +292,17 @@ class Milestone extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getTask()
+    {
+        return $this->hasMany(Task::className(), [
+            'milestone_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getProject()
     {
         return $this->hasOne(Project::className(), [

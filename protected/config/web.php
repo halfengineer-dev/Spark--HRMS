@@ -289,7 +289,8 @@ $config['modules']['favorite'] = [
     'class' => 'app\modules\favorite\Module'
 ];
 $config['modules']['logger'] = [
-    'class' => 'app\modules\logger\Module'
+    'class' => 'app\modules\logger\Module',
+    'contactToSupportEmail' => 'support@jiwebtech.com'
 ];
 $config['modules']['payroll'] = [
     'class' => 'app\modules\payroll\Module'
