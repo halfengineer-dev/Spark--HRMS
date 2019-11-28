@@ -447,7 +447,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getBanks()
     {
-        return $this->hasMany(Bank::className(), [
+        return $this->hasOne(Bank::className(), [
             'employee_id' => 'id'
         ]);
     }
@@ -513,7 +513,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getEntities()
     {
-        return $this->hasMany(Identity::className(), [
+        return $this->hasOne(Identity::className(), [
             'employee_id' => 'id'
         ]);
     }
