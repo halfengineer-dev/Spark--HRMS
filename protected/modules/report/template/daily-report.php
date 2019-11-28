@@ -1,5 +1,6 @@
 <?php
 use app\modules\pms\models\Task;
+use yii\helpers\VarDumper;
 
 /**
  *
@@ -30,24 +31,27 @@ use app\modules\pms\models\Task;
 <table width="100%" class="table" style="margin-top: 20px;" border="1">
 	<thead>
 		<tr>
-			<th>Full Name</th>
-			<th>Details</th>
+			<th>Work</th>
+			<th>Completed Today</th>
+			<th>Actual Time</th>
 		</tr>
 	</thead>
 	<tbody>
 	<?php
-foreach ($query->each() as $user) {
-    $taskCount = Task::getMy($user->id)->count();
-    $taskTime = Task::getMy($user->id)->sum('estimated_time');
-    if ($taskCount < 4 || $taskTime < (8 * 3600)) {
-
-        ?>
-			<tr class="<?php echo $taskTime < (8 * 3600) ? 'less' : '' ?> ">
-			<td><?php echo $user->full_name .' ['.$user->department.']'; ?></td>
-			<td><?php echo Task::getMyTasksFormatted($user->id);?></td>
-		</tr>
+	
+foreach ($data as $name =>$values) {
+    ?>
+   
+			<tr>
+			<td><?= $name ?></td>
+			<?php foreach($values as $key => $value){ 
+			    ?>
+			
+			<td><?= $value?></td>
+			
+			<?php } ?>
+			</tr>
   			<?php
-    }
 }
 ?>
 	
