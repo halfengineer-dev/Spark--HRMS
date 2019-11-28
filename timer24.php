@@ -27,12 +27,15 @@ function cmd($application, $cmd)
 
 // PMS module
 cmd($application, 'pms/project/update-status');
+cmd($application, 'pms/task/delay-report');
+
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
 
 //Report
 cmd($application, 'report/assignment/daily');
+cmd($application, 'report/timer/summary');
 
 // Attendance
 //cmd($application, 'attendance/record/sync-attendence');
