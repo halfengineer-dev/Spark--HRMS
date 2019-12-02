@@ -1,48 +1,30 @@
 <?php
 namespace app\modules\pms\commands;
 
-use app\models\User;
-use app\modules\pms\models\ProjectStatus;
-use yii\base\Exception;
-use yii\console\Controller;
 
-class ProjectController extends Controller
+use app\components\TConsoleController;
+use app\modules\pms\models\ProjectStatus;
+
+class ProjectController extends TConsoleController
 {
-     /**
+
+    /**
      * Update all employee's project status whose project status are in submitted state and no action is performed on these status
      */
     public function actionUpdateStatus()
     {
-        $date = date("Y-m-d", strtotime("-3 day"));
-
-        $users = User::findActive();
-        foreach ($users->each() as $user) {
-            User::log("Updating user status " . $user);
-            try {
-                $query = ProjectStatus::find()->where([
-                    'state_id' => ProjectStatus::STATE_SUBMITTED,
-                    'created_by_id' => $user->id
-                ])
-                    ->andWhere([
-                    '<=',
-                    'date',
-                    $date
-                ])
-                    ->orderBy('id asc')
-                    ->count();
-
-                if ($query >= 2) {
-                    ProjectStatus::updateAll([
-                        'state_id' => ProjectStatus::STATE_REJECTED
-                    ], [
-                        'state_id' => ProjectStatus::STATE_SUBMITTED,
-                        'created_by_id' => $user->id
-                    ]);
-                }
-            } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
-            }
+        $query = ProjectStatus::find()->where([
+            'state_id' => ProjectStatus::STATE_SUBMITTED
+        ])->andWhere([
+            '>',
+            'date',
+            date('Y-m-d', strtotime('-7 days'))
+        ]);
+        self::log('Project Status Found: ' . $query->count());
+        foreach ($query->each() as $projectStatus) {
+            self::log('Status: ' . $projectStatus->createdBy);
+            $projectStatus->state_id = ProjectStatus::STATE_APPROVED;
+            $projectStatus->save();
         }
     }
 }

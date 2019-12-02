@@ -95,7 +95,9 @@ class CalendarController extends TController
      */
     public function actionBirthday()
     {
-        $birthdays = Profile::findActive();
+        $birthdays = Profile::findActive()->andWhere([
+            'exit_date' => null            
+        ]);
         $events = [];
         $cur_year = date('Y');
         foreach ($birthdays->each() as $model) {

@@ -141,9 +141,12 @@ $this->context->addPanel('Files', 'userFiles', 'File', $model);
 $this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
 $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
 $this->context->addPanel('User Feedback', 'reviewFeedbacks', 'Feedback', $model);
-$this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
-$this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
-$this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
+
+if (User::isAdmin()) {
+    $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
+    $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
+    $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
+}
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->endPanel();
 ?>

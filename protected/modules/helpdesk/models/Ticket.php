@@ -453,7 +453,7 @@ class Ticket extends \app\components\TActiveRecord
             return true;
         }
 
-        if ($this->assign_to_id == Yii::$app->user->id) {
+        if (User::hasDepartment('IT')) {
             return true;
         }
 
