@@ -24,6 +24,7 @@ use app\modules\review\models\search\Feedback as FeedbackSearch;
 use app\modules\review\models\search\Goal as GoalSearch;
 use app\modules\review\models\search\My as MySearch;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -60,6 +61,9 @@ class GoalController extends TController
                             'preview',
                             'edit',
                             'final-review',
+                            'pending-goals',
+                            'pending-reviews',
+                            'self-feedback',
                             'manage',
                             'clone',
                             'index',
@@ -104,7 +108,6 @@ class GoalController extends TController
      *
      * @return mixed
      */
-    
     public function actionIndex()
     {
         $searchModel = new GoalSearch();
@@ -211,7 +214,7 @@ class GoalController extends TController
         $model->loadDefaultValues();
         $model->state_id = Goal::STATE_INACTIVE;
         $model->start_date = date('Y-m-d');
-        
+
         if (is_numeric($id)) {
             $user = User::findOne($id);
             if ($user == null) {
@@ -220,13 +223,13 @@ class GoalController extends TController
             $goal = Goal::findOne([
                 'user_id' => $user->id
             ]);
-            if(isset($goal)){
+            if (isset($goal)) {
                 Yii::$app->getSession()->setFlash('danger', 'The employee goal already exist.');
                 return $this->redirect(Yii::$app->request->referrer);
             }
             $model->user_id = $id;
         }
-        
+
         $model->checkRelatedData([
             'user_id' => User::class
         ]);
@@ -239,7 +242,7 @@ class GoalController extends TController
         if ($model->load($post)) {
             $model->primary_targets = isset($post['Goal']['primary_targets']) ? $post['Goal']['primary_targets'] : "";
             $model->secondary_targets = isset($post['Goal']['secondary_targets']) ? $post['Goal']['secondary_targets'] : "";
-            
+
             if ($model->save()) {
                 $model->sendGoalMailtoManger();
                 return $this->redirect($model->getUrl('view', $model->id));
@@ -355,11 +358,95 @@ class GoalController extends TController
         ]);
     }
 
+    public function actionPendingGoals()
+    {
+        $query = User::find();
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $users = User::getActiveUsers();
+
+        $user_id = [];
+
+        if (! empty($users)) {
+            foreach ($users as $key => $user) {
+                $user_id[] = $key;
+            }
+        }
+
+        $goal_users = Goal::getCompletedGoals();
+        $goal_user_id = [];
+        if (! empty($goal_users)) {
+            foreach ($goal_users->each() as $goal_user) {
+                $goal_user_id[] = $goal_user->user_id;
+            }
+        }
+
+        $left_user = array_diff($user_id, $goal_user_id);
+        $query->andWhere([
+            'in',
+            'id',
+            $left_user
+        ]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => 't.id DESC'
+            ]
+        ]);
+
+        return $this->render('pending_goals', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionPendingReviews()
+    {
+        $now = date('m');
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $month_end = date('m', strtotime('-1  month'));
+        $query = Goal::find()->alias('t')
+            ->where([
+            'YEAR(`end_date`)' => date('Y')
+        ])
+            ->andFilterWhere([
+            'between',
+            'MONTH(`end_date`)',
+            $month_end,
+            $now
+        ])
+            ->andFilterWhere([
+            'not',
+            [
+                't.state_id' => GOAL::STATE_COMPLETED
+            ]
+        ])
+            ->joinWith('user as u')
+            ->andwhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'end_date' => SORT_DESC
+                ]
+            ]
+        ]);
+
+        return $this->render('pending_reviews', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Goal::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -434,7 +521,7 @@ class GoalController extends TController
         $dataProvider->query->andWhere([
             'g.manager_id' => \Yii::$app->user->id
         ]);
-        
+
         $this->updateMenuItems();
 
         return $this->render('team-review', [
@@ -452,6 +539,17 @@ class GoalController extends TController
         return $this->render('review', [
             'model' => $model,
             'output' => $output
+        ]);
+    }
+
+    public function actionSelfFeedback()
+    {
+        $searchModel = new MySearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        return $this->render('self_feedback', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -529,14 +627,16 @@ class GoalController extends TController
                 break;
             case 'index':
                 {
-              /*       $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'Add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -552,14 +652,16 @@ class GoalController extends TController
                 break;
             case 'update':
                 {
-                   /*  $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -626,13 +728,15 @@ class GoalController extends TController
                         ]
                         // 'visible' => User::isManager(),,
                     ];
-              /*       $this->menu[] = [
-                        'label' => '<span><i class="fa fa-plus"></i> Add Goal</span>',
-                        'title' => Yii::t('app', 'Add Goal'),
-                        'url' => [
-                            'add'
-                        ]
-                    ]; */
+                    /*
+                     * $this->menu[] = [
+                     * 'label' => '<span><i class="fa fa-plus"></i> Add Goal</span>',
+                     * 'title' => Yii::t('app', 'Add Goal'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * ];
+                     */
                     $this->menu[] = [
                         'label' => Yii::t('app', 'Monthly Feedback'),
                         'url' => [
