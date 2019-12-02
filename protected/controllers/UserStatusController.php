@@ -211,17 +211,6 @@ class UserStatusController extends TController
             $model->addError('work_time', 'Please submit your project status first.');
         }
 
-        $query = UserStatus::find();
-        $query->andWhere([
-            'created_by_id' => Yii::$app->user->id,
-            'state_id' => UserStatus::STATE_REJECTED
-        ]);
-
-        $statusCount = $query->count();
-        if ($statusCount >= 2) {
-            $model->addError('date', "You have " . $statusCount . " user status unapproved. You must get this status approved from project manager !");
-        }
-
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -229,41 +218,39 @@ class UserStatusController extends TController
         }
 
         $worktime_minutes = gmdate('H:i', $time);
-        if ($statusCount <= 1) {
 
-            if ($model->load($post)) {
+        if ($model->load($post)) {
 
-                $query = LeaveRequest::find()->andWhere([
-                    'created_by_id' => Yii::$app->user->id,
-                    'state_id' => LeaveRequest::STATE_APPROVED,
-                    'start_date' => date('Y-m-d')
-                ])
-                    ->andWhere([
-                    '!=',
-                    'is_halfday',
-                    '0'
-                ])
-                    ->one();
-                // / TODO
-                $leave_id = null;
-                $max_time = UserStatus::getSeconds("08:30:00");
-                if (! empty($query)) {
-                    $max_time = UserStatus::getSeconds("05:30:00");
-                    $leave_id = $query->id;
-                }
-                $model->work_time = UserStatus::getSeconds($worktime_minutes);
-                $extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
-                $model->extra_time = $extra_time;
+            $query = LeaveRequest::find()->andWhere([
+                'created_by_id' => Yii::$app->user->id,
+                'state_id' => LeaveRequest::STATE_APPROVED,
+                'start_date' => date('Y-m-d')
+            ])
+                ->andWhere([
+                '!=',
+                'is_halfday',
+                '0'
+            ])
+                ->one();
+            // / TODO
+            $leave_id = null;
+            $max_time = UserStatus::getSeconds("08:30:00");
+            if (! empty($query)) {
+                $max_time = UserStatus::getSeconds("05:30:00");
+                $leave_id = $query->id;
+            }
+            $model->work_time = UserStatus::getSeconds($worktime_minutes);
+            $extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
+            $model->extra_time = $extra_time;
 
-                $model->final_time = $model->work_time + $extra_time;
+            $model->final_time = $model->work_time + $extra_time;
 
-                if ($model->save()) {
-                    $this->redirect([
-                        'view',
-                        'id' => $model->id,
-                        'on_leave' => $leave_id
-                    ]);
-                }
+            if ($model->save()) {
+                $this->redirect([
+                    'view',
+                    'id' => $model->id,
+                    'on_leave' => $leave_id
+                ]);
             }
         }
         $model->work_time = $worktime_minutes;

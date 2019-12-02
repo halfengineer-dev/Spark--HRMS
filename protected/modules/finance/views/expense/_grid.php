@@ -58,7 +58,7 @@ use app\modules\finance\models\Expense;
 			'value' => function ($data) { return $data->getFileOptions($data->bill_file);  },],*/
             /* ['attribute' => 'check_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->check_file);  },],*/
-            /* 'check_no',*/
+           'check_no',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,

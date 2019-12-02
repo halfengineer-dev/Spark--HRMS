@@ -37,19 +37,42 @@ class TimerController extends TConsoleController
             ]
         ]);
         $query->andWhere([
-            'DATE(`expired_date`)' => date('Y-m-d', strtotime('-1 days'))
+            'DATE(`expired_date`)' => date('Y-m-d', strtotime('+1 days'))
         ]);
 
-        if ($query->count() > 0) {
+        $itPermission = $query->andWhere([
+            'helpdesk_id' => 5
+        ]);
+
+        if ($itPermission->count() > 0) {
 
             $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
-                'tickets' => $query->all()
+                'tickets' => $itPermission
             ]);
 
             $sub = '[Permission] :' . ' Expiring Soon:' . $query->count();
 
             EmailQueue::add([
-                'to' => $this->manager->email,
+                'to' => \Yii::$app->params['it_email'],
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+        }
+
+        $hrPermission = $query->andWhere([
+            'helpdesk_id' => 6
+        ]);
+
+        if ($hrPermission->count() > 0) {
+
+            $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
+                'tickets' => $hrPermission
+            ]);
+
+            $sub = '[Permission] :' . ' Expiring Soon:' . $query->count();
+
+            EmailQueue::add([
+                'to' => \Yii::$app->params['hr_email'],
                 'subject' => $sub,
                 'html' => $message
             ], true);
