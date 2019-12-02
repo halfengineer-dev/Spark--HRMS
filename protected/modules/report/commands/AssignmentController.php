@@ -47,7 +47,7 @@ class AssignmentController extends TConsoleController
             'query' => $query
         ]);
         $to = \Yii::$app->params['pc_email'];
-        $sub = '[Daily Assignment]' . "Report ";
+        $sub = '[Report]' . " Daily Assignment ";
         EmailQueue::add([
             'to' => $to,
             'subject' => $sub,
