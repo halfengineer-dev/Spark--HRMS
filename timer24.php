@@ -28,7 +28,7 @@ function cmd($application, $cmd)
 // PMS module
 cmd($application, 'pms/project/update-status');
 cmd($application, 'pms/task/delay-report');
-
+cmd($application, 'pms/timer/summary');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
