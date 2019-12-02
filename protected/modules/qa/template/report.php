@@ -14,8 +14,6 @@
 				</tr>
 			</thead>
 			<tbody>
-			
-			
 			<tbody>
 			<?php
 foreach ($query->each() as $request) {
