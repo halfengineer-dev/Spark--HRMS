@@ -12,8 +12,10 @@
 namespace app\modules\review\models;
 
 use app\components\helpers\TEmailTemplateHelper;
+use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
+use app\models\UserRole;
 use app\models\UserStatus;
 use app\modules\attendance\models\Record;
 use app\modules\helpdesk\models\Ticket;
@@ -24,6 +26,7 @@ use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Query;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_review_goal".
@@ -96,6 +99,11 @@ class Goal extends \app\components\TActiveRecord
             self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Deleted"
         ];
+    }
+
+    public static function getDepartmentOptions()
+    {
+        return ArrayHelper::Map(Department::findActive()->cache()->all(), 'id', 'title');
     }
 
     public function getState()
@@ -770,43 +778,6 @@ class Goal extends \app\components\TActiveRecord
         return $absent_count;
     }
 
-    public static function getPendingReviews()
-    {
-        $now = date('m');
-        $month_end = date('m', strtotime('-1  month'));
-        $query = Goal::find()->alias('t')
-            ->where([
-            'YEAR(`end_date`)' => date('Y')
-        ])
-            ->andFilterWhere([
-            'between',
-            'MONTH(`end_date`)',
-            $month_end,
-            $now
-        ])
-            ->andFilterWhere([
-            'not',
-            [
-                't.state_id' => self::STATE_COMPLETED
-            ]
-        ])
-            ->joinWith('user as u')
-            ->andwhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ]);
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'end_date' => SORT_DESC
-                ]
-            ]
-        ]);
-
-        return $dataProvider;
-    }
-
     public static function getCompleteReviews()
     {
         $query = Goal::findActive()->alias('t')
@@ -847,49 +818,17 @@ class Goal extends \app\components\TActiveRecord
         return $model;
     }
 
-    public static function getPendingGoals()
-    {
-        $query = User::find();
-        $users = User::getActiveUsers();
-
-        $user_id = [];
-
-        if (! empty($users)) {
-            foreach ($users as $key => $user) {
-                $user_id[] = $key;
-            }
-        }
-
-        $goal_users = self::getCompletedGoals();
-        $goal_user_id = [];
-        if (! empty($goal_users)) {
-            foreach ($goal_users->each() as $goal_user) {
-                $goal_user_id[] = $goal_user->user_id;
-            }
-        }
-
-        $left_user = array_diff($user_id, $goal_user_id);
-        $query->andWhere([
-            'in',
-            'id',
-            $left_user
-        ]);
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => 't.id DESC'
-            ]
-        ]);
-
-        return $dataProvider;
-    }
-
     public static function getCompletedGoals()
     {
         $query = Goal::find()->where([
             'state_id' => Goal::STATE_COMPLETED
         ]);
         return $query;
+    }
+
+    public static function getRoleOptions()
+    {
+        return self::listData(UserRole::findActive()->OrderBy('rank_id DESC')->all(), 'id', 'title');
     }
 
     public function getCompletedTasks($start_date, $end_date, $model_type)

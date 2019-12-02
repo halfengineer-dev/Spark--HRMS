@@ -1,6 +1,7 @@
 <?php
 use app\modules\review\models\Goal;
 use yii\jui\Tabs;
+use PharIo\Manifest\Url;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\review\models\search\Goal */
@@ -15,6 +16,7 @@ $this->params['breadcrumbs'][] = [
 ];
 
 ?>
+
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
@@ -25,46 +27,22 @@ $this->params['breadcrumbs'][] = [
 		<div class="panel panel-margin">
 			<div class="panel-body">
 				<div class="content-section clearfix">
-			
 <?php
 
 echo Tabs::widget([
     'items' => [
         [
             'label' => 'Pending Goals',
-            'content' => $this->render('_goal-grid', [
-                'dataProvider' => Goal::getPendingGoals(),
-                'searchModel' => $userModel,
-                'tab' => "tab3"
-            ])
+            'url' => $searchModel->getUrl('pending-goals')
         ],
         [
             'label' => 'Pending Reviews',
-            'content' => $this->render('/goal/_grid', [
-                'dataProvider' => Goal::getPendingReviews(),
-                'searchModel' => $searchModel,
-                'tab' => "tab1"
-            ])
+            'url' => $searchModel->getUrl('pending-reviews')
         ],
         [
             'label' => 'Self Feedback',
-            'content' => $this->render('/my/_grid', [
-                'dataProvider' => $dataProviderMy,
-                'searchModel' => $searchModelMy
-            ])
+            'url' => $searchModel->getUrl('self-feedback')
         ]
-    ],
-    'options' => [
-        'tag' => 'div'
-    ],
-    'itemOptions' => [
-        'tag' => 'div'
-    ],
-    'headerOptions' => [
-        'class' => 'my-class'
-    ],
-    'clientOptions' => [
-        'collapsible' => false
     ]
 ]);
 ?>
@@ -74,4 +52,3 @@ echo Tabs::widget([
 	</div>
 
 </div>
-
