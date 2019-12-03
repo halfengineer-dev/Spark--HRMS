@@ -59,7 +59,6 @@ class TaskController extends TController
                         'actions' => [
 
                             'index',
-                            'add',
                             'update',
                             'clone',
                             'issue',
@@ -87,7 +86,8 @@ class TaskController extends TController
                             'more',
                             'conclusion',
                             'ajax',
-                            'my'
+                            'my',
+                            'add'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -206,6 +206,8 @@ class TaskController extends TController
     public function actionReassign($id)
     {
         $model = $this->findModel($id);
+        if ($model->state_id == Task::STATE_CLOSED)
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to Reassign Close Task.'));
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -214,7 +216,6 @@ class TaskController extends TController
         $oldEndDate = strtotime($model->end_date);
         $currentDate = strtotime(date('Y-m-d'));
         if ($oldEndDate < $currentDate) {
-
             $model->end_date = date('Y-m-d', strtotime('+1 day'));
         }
         if ($model->load($post)) {

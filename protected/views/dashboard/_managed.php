@@ -1,0 +1,82 @@
+<?php
+use app\base\TBaseDashBox;
+use app\modules\pms\models\ProjectStatus;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
+use yii\helpers\Url;
+
+$user = Yii::$app->user->identity;
+$query = $user->getProjectsManaged();
+
+if ($query->count() > 0) {
+    echo TBaseDashBox::widget([
+        'items' => [
+            [
+                'url' => Url::toRoute([
+                    '/pms/project/my'
+                ]),
+                'data' => $query->count(),
+                'header' => "Managed Project"
+            ],
+            [
+                'url' => Url::toRoute([
+                    '/pms/team/project-status'
+                ]),
+
+                'data' => ProjectStatus::find()->where([
+                    'in',
+                    'project_id',
+                    $query->select('id')
+                ])
+                    ->andWhere([
+                    'state_id' => ProjectStatus::STATE_SUBMITTED
+                ])
+                    ->count(),
+                'header' => "Pending Project Status"
+            ],
+            [
+                'url' => Url::toRoute([
+                    '/pms/task/my'
+                ]),
+
+                'data' => Task::find()->where([
+                    'in',
+                    'state_id',
+                    [
+                        Task::STATE_INPROGRESS,
+                        Task::STATE_NEW,
+                        Task::STATE_ASSIGNED
+                    ]
+                ])
+                    ->andWhere([
+                    'in',
+                    'project_id',
+                    $query->select('id')
+                ])
+                    ->count(),
+                'header' => "Pending Task"
+            ],
+            [
+                'url' => Url::toRoute([
+                    '/pms/project/my'
+                ]),
+
+                'data' => Request::find()->where([
+                    'in',
+                    'state_id',
+                    [
+                        Request::STATE_INPROGRESS,
+                        Request::STATE_ASSIGNED
+                    ]
+                ])
+                    ->andWhere([
+                    'in',
+                    'project_id',
+                    $query->select('id')
+                ])
+                    ->count(),
+                'header' => "Pending Test-Request"
+            ]
+        ]
+    ]);
+}

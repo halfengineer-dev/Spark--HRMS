@@ -18,6 +18,9 @@ use yii\helpers\Url;
 use yii\jui\Tabs;
 use yii\bootstrap4\Accordion;
 use app\base\TDashboard;
+use app\models\User;
+use app\modules\pms\models\ProjectStatus;
+use app\modules\qa\models\Request;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -25,51 +28,17 @@ $this->params['breadcrumbs'][] = [
 ?>
 
 <div class="wrapper">
-    <div class="panel">
-        <div class="panel-body pb-0">
+	<div class="panel">
+		<div class="panel-body pb-0">
             
       
-<?php
-echo TBaseDashBox::widget([
-    'items' => [
-        [
-            'url' => Url::toRoute([
-                '/pms/task/my'
-            ]),
 
-            'data' => Task::getMy()->count(),
-            'header' => "Pending Tasks"
-        ],
-        [
-            'url' => Url::toRoute([
-                '/pms/project/my'
-            ]),
+<?= $this->render ( '_my' )?>
+<?= $this->render ( '_managed')?>
 
-            'data' => Project::getMy()->count(),
-            'header' => "Projects"
-        ],
-        [
-            'url' => Url::toRoute([
-                '/helpdesk/ticket/my'
-            ]),
 
-            'data' => Ticket::getMy()->count(),
-            'header' => "Tickets"
-        ],
-        [
-            'url' => Url::toRoute([
-                '/attendance/leave-request'
-            ]),
-
-            'data' => LeaveRequest::getMy()->count(),
-            'header' => "Leave Requests"
-        ]
-    ]
-]);
-
-?>
   </div>
-    </div>
+	</div>
 
 	<div class="panel">
 

@@ -328,7 +328,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         return $this->hasOne(Client::className(), [
             'id' => 'client_id'
-        ])->cache();
+        ]);
     }
 
     /**

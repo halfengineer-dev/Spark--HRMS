@@ -46,6 +46,10 @@ class AssignmentController extends TConsoleController
         $html = TEmailTemplateHelper::renderFile('@app/modules/report/template/daily-report.php', [
             'query' => $query
         ]);
+        
+        if(strlen($html) < 65000){
+            $html = strip_tags($html);
+        }
         $to = \Yii::$app->params['pc_email'];
         $sub = '[Report]' . " Daily Assignment ";
         EmailQueue::add([

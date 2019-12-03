@@ -45,11 +45,5 @@ class TimerController extends TConsoleController
 
         return true;
     }
-
-/**
- * create backup of database
- *
- * @return string
- */
 }
 

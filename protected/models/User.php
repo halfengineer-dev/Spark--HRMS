@@ -340,6 +340,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Project::className(), [
             'manager_id' => 'id'
+        ])->andWhere([
+            'not in',
+            'state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
         ]);
     }
 
