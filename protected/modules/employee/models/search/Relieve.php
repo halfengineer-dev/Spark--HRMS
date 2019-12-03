@@ -27,7 +27,6 @@ class Relieve extends RelieveModel
                     'id',
                     'type_id',
                     'state_id',
-                    'created_by_id'
                 ],
                 'integer'
             ],
@@ -44,7 +43,8 @@ class Relieve extends RelieveModel
                     'reference_no',
                     'clearance_list',
                     'conclusion',
-                    'created_on'
+                    'created_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -75,7 +75,9 @@ class Relieve extends RelieveModel
      */
     public function search($params)
     {
-        $query = RelieveModel::find()->alias('r')->joinWith('employee as e');
+        $query = RelieveModel::find()->alias('r')
+        ->joinWith('employee as e')
+        ->joinWith("createdBy as cb");
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -93,7 +95,6 @@ class Relieve extends RelieveModel
         $query->andFilterWhere([
             'r.type_id' => $this->type_id,
             'r.state_id' => $this->state_id,
-            'r.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
@@ -125,6 +126,11 @@ class Relieve extends RelieveModel
             'like',
             'r.last_working_date',
             $this->last_working_date
+        ])
+        ->andFilterWhere ( [
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ])
             ->andFilterWhere([
             'like',
