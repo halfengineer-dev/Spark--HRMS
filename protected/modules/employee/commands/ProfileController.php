@@ -51,6 +51,9 @@ class ProfileController extends TConsoleController
         ]);
 
         foreach ($query->each() as $user) {
+            if (! $user->isActive()) {
+                continue;
+            }
             $title = "Happy Birthday " . $user . ' !';
             self::log($title);
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/birthday.php', [
