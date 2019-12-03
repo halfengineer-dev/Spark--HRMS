@@ -60,7 +60,6 @@ cmd($application, 'qa/request/report');
 cmd($application, 'finance/currency/sync');
 
 
-cmd($application, 'timer/today');
 cmd($application, 'timer/user-status');
 cmd($application, 'clear/email-queue');
 cmd($application, 'backup/timer');

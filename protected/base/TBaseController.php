@@ -164,7 +164,7 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('company')) {
             $nav_left['company'] = \app\modules\company\Module::subNav();
         }
-        if (TModule::isAllowed('pms')) {
+        if (yii::$app->hasModule('pms')) {
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'key ', User::hasRole('Employee'), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRankGreaterThan(9000)),
