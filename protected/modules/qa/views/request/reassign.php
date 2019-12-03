@@ -1,4 +1,5 @@
 <?php
+use app\base\BasePageHeader;
 use app\components\TActiveForm;
 use yii\helpers\Html;
 
@@ -26,12 +27,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<div class=" panel ">
 
 			<div class="request-index">
-				<div class="project-status-view panel-body">
-					<h2>
-			<?php echo Yii::t('app','Reassign')?>
 			
-			</h2>
-				</div>
+			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
+			
 			</div>
 		</div>
 
@@ -52,8 +50,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="col-md-6">
 
 	     <?php //echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => 'true']) ?>
+	     
+	  		<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignedOptions(),['disabled' => 'disabled']) ?>
 	    
-		 <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignedOptions(), ['prompt' => '']) ?>
+           <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignedOptions(), ['prompt' => '']) ?>
 	 			</div>
 
 						<div class="form-group">
