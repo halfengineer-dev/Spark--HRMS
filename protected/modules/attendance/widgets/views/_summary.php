@@ -22,7 +22,8 @@ use yii\helpers\Url;
 						09:30 yesteraday.</div>
 				</div>
 				<?php }?>
-				<?php if($submittedStatus == 0 && date('l', strtotime(date('Y-m-d','-1 day'))) != "Sunday") {?>
+				<?php
+				if($submittedStatus == 0 && date('l', strtotime('-1 day')) != "Sunday") {?>
 				<div class="alert-wrapper mb-10">
 					<div class="alert alert-danger">You did not submit the user-status
 						Yesterday.</div>
