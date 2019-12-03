@@ -898,19 +898,7 @@ class RecordController extends TController
             $result['Salary'] = $salary != null ? $salary->in_hand : "";
             $result['Bank Account'] = "";
             if ($user->profile != null) {
-                $count = $user->profile->getBanks()->count();
-                if (! empty($user->profile->banks && $count > 0)) {
-                    $i = 1;
-                    ;
-                    foreach ($user->profile->banks as $userBank) {
-                        $bank_account .= $userBank->account;
-                        if ($count != $i) {
-                            $bank_account .= ', ';
-                        }
-                        ++ $i;
-                    }
-                }
-                $result['Bank Account'] = $bank_account;
+                $result['Bank Account'] = isset($user->profile->banks) ?  $user->profile->banks->account : '';
             }
             $result['CTC'] = $salary != null ? $salary->ctc : "";
             $data[] = $result;
