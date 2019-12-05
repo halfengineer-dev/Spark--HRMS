@@ -32,6 +32,7 @@ class AssignmentController extends TConsoleController
      */
     public function actionDaily()
     {
+        self::log( __FUNCTION__. ' Send Assignment report');
         $query = User::find()->alias('u')
             ->andWhere([
             'u.state_id' => User::STATE_ACTIVE
@@ -46,8 +47,8 @@ class AssignmentController extends TConsoleController
         $html = TEmailTemplateHelper::renderFile('@app/modules/report/template/daily-report.php', [
             'query' => $query
         ]);
-        
-        if(strlen($html) < 65000){
+        self::log( __FUNCTION__ . strlen($html));
+        if(strlen($html) > 65000){
             $html = strip_tags($html);
         }
         $to = \Yii::$app->params['pc_email'];

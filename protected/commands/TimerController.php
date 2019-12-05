@@ -23,6 +23,7 @@ class TimerController extends TConsoleController
      */
     public function actionUserStatus()
     {
+        self::log( __FUNCTION__. ' Updating  User Status');
         $query = UserStatus::find()->where([
             'in',
             'state_id',

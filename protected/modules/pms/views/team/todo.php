@@ -44,7 +44,7 @@ use yii\helpers\Url;
                 'header' => '<a>User</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->linkify() . $data->getIsPresent();
+                return $data . $data->getIsPresent();
                 }
             ],
             [

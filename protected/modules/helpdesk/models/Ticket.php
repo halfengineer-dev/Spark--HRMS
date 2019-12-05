@@ -950,6 +950,11 @@ class Ticket extends \app\components\TActiveRecord
                 Ticket::STATE_INPROGRESS
             ]
         ]);
+        $data->andWhere([
+            '<=',
+            'start_date',
+            date('Y-m-d')
+        ]);
         $html = '';
         if ($data->count()) {
 
@@ -957,14 +962,17 @@ class Ticket extends \app\components\TActiveRecord
             foreach ($data->each() as $ticket) {
                 $badge = $ticket->getTimerStatus();
                 $html .= '<li>';
+
+                $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {
-                    $html .= "<span class='label label-danger'> Delayed </span> &nbsp;";
+                    $html .= " <span class='label label-danger'> Delayed </span> &nbsp;";
                 }
-                $html .= $ticket->linkify() . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' ' . $badge . $ticket->getStateBadge() . '</li>';
+
+                $html .= '</li>';
             }
             $html .= '</ul>';
 
-            $html = '<h4> Tickets [' . \Yii::$app->formatter->asDuration($data->sum('estimated_time')). ']</h4>' . $html;
+            $html = '<h4> Tickets [' . \Yii::$app->formatter->asDuration($data->sum('estimated_time')) . ']</h4>' . $html;
         }
 
         return $html;

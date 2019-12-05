@@ -15,6 +15,7 @@ if ($query->count() > 0) {
                 'url' => Url::toRoute([
                     '/pms/project/my'
                 ]),
+                'color' => 'green',
                 'data' => $query->count(),
                 'header' => "Managed Project"
             ],
@@ -22,7 +23,7 @@ if ($query->count() > 0) {
                 'url' => Url::toRoute([
                     '/pms/project-status/team-status'
                 ]),
-
+                'color' => 'orange',
                 'data' => ProjectStatus::find()->where([
                     'in',
                     'project_id',
@@ -38,7 +39,7 @@ if ($query->count() > 0) {
                 'url' => Url::toRoute([
                     '/pms/task/team-tasks'
                 ]),
-
+                'color' => 'red',
                 'data' => Task::find()->where([
                     'in',
                     'state_id',
@@ -60,7 +61,7 @@ if ($query->count() > 0) {
                 'url' => Url::toRoute([
                     '/qa/request/team-request'
                 ]),
-
+                'color' => 'bg-primary',
                 'data' => Request::find()->where([
                     'in',
                     'state_id',

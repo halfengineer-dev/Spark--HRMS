@@ -33,16 +33,17 @@ class TBaseDashBox extends TDashBox
         "key",
         "timer",
         "lock"
-        
     ];
 
     public function init()
     {
         foreach ($this->items as $key => &$item) {
-            if (! isset($item['color'])) {
+
+            if (!isset($item['color'])) {
+  
                 $item['color'] = $this->color[$key];
-                $item['icon'] = $this->icon[$key];
             }
+            $item['icon'] = $this->icon[$key];
             if (! isset($item['visible'])) {
                 $item['visible'] = true;
             }
@@ -59,8 +60,7 @@ class TBaseDashBox extends TDashBox
 
 <div class="row state-overview">
 	<?php
-
-foreach ($this->items as $item) {
+        foreach ($this->items as $item) {
 
             if (! $item['visible'])
                 continue;

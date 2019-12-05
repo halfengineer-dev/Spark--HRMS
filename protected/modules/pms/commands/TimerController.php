@@ -11,6 +11,8 @@ class TimerController extends TConsoleController
 
     public function actionSummary()
     {
+        
+        self::log( __FUNCTION__. ' Sending Invoice Summary');
         $date = date('Y-m-d', strtotime('-1 day'));
 
         $query = Invoice::find()->alias('t')

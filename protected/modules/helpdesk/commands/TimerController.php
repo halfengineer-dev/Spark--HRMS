@@ -16,6 +16,7 @@ class TimerController extends TConsoleController
      */
     public function actionReminder()
     {
+        self::log( __FUNCTION__. ' Send Reminder of ticket and permission');
         $types = Type::findActive()->all();
         foreach ($types as $helpdesk) {
 
@@ -29,6 +30,7 @@ class TimerController extends TConsoleController
      */
     public function actionExpirePermissions()
     {
+        self::log( __FUNCTION__. 'Send Expire Notification');
         $query = Permission::find()->where([
             'in',
             'state_id',

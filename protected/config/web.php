@@ -290,7 +290,7 @@ $config['modules']['favorite'] = [
 ];
 $config['modules']['logger'] = [
     'class' => 'app\modules\logger\Module',
-    'sendLogEmailsTo' => 'support@jiwebtech.com'
+    'sendLogEmailsTo' => 'it@toxsl.com'
 ];
 $config['modules']['payroll'] = [
     'class' => 'app\modules\payroll\Module'

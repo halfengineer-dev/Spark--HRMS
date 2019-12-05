@@ -710,7 +710,7 @@ class Task extends \app\components\TActiveRecord
                             ->send();
                         return false;
                     }
-                  $this->end_date = date('Y-m-d H:i:s');
+                    $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
                     // $this->end_date = date("Y-m-d H:i:s");
@@ -987,6 +987,12 @@ class Task extends \app\components\TActiveRecord
     public static function getMyTasksFormatted($user_id)
     {
         $data = self::getMy($user_id);
+        $data->andWhere([
+            '<=',
+            'start_date',
+            date('Y-m-d')
+        ]);
+
         $html = '';
         if ($data->count()) {
             $html .= '<ul>';
@@ -994,17 +1000,22 @@ class Task extends \app\components\TActiveRecord
                 $badge = $task->getTimerStatus();
                 if ($task->hasAttribute('project_id')) {
                     if ($task->isDelayed()) {
-                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
+                        $html .= '<li>' . $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . ' <span class="label label-danger"> Delayed </span> </li>';
                     } else {
-                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
+                        $html .= '<li>' . $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . ' </li>';
                     }
                 }
             }
             $html .= '</ul>';
-            
-            $html = '<h4> Tasks ['.  \Yii::$app->formatter->asDuration($data->sum('estimated_time')).'] </h4>' . $html;
+
+            $html = '<h4> Tasks [' . \Yii::$app->formatter->asDuration($data->sum('estimated_time')) . '] </h4>' . $html;
         }
         $request = Request::getMy($user_id);
+        $request->andWhere([
+            '>=',
+            'start_date',
+            date('Y-m-d')
+        ]);
         if ($request->count()) {
             $html .= '<h4> Test Requests </h4>';
             $html .= '<ul>';
@@ -1012,9 +1023,9 @@ class Task extends \app\components\TActiveRecord
                 $badge = $task->getTimerStatus();
                 if ($task->hasAttribute('project_id')) {
                     if ($task->isDelayed()) {
-                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
+                        $html .= '<li>' . $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '<span class="label label-danger"> Delayed </span> </li>';
                     } else {
-                        $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
+                        $html .= '<li>' . $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
                     }
                 }
             }

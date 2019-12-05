@@ -10,6 +10,7 @@ class CurrencyController extends TConsoleController
 
     public function actionSync($reset = false)
     {
+        self::log( __FUNCTION__. 'Sync Currency');
         self::log("Sync ");
 
         if (date('d') == '01') {
@@ -24,6 +25,7 @@ class CurrencyController extends TConsoleController
 
     public function actionClear($truncate = false)
     {
+        self::log( __FUNCTION__. 'Clear Currency');
         $query = Currency::find();
 
         foreach ($query->batch() as $models) {

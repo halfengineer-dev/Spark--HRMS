@@ -12,6 +12,7 @@ class TaskController extends TConsoleController
 
     public function actionDelayReport()
     {
+        self::log( __FUNCTION__. ' Sending Delay Task Report');
         $date = date("Y-m-d", strtotime("-1 day"));
         $query = User::findActive()->andWhere([
             '!=',
@@ -26,7 +27,7 @@ class TaskController extends TConsoleController
 
         $subject = '[Report]  Delay Task :' . ' [ ' . $date . ' ]';
 
-        $to_mails = 'hr@toxsltech.com';
+        $to_mails = 'pc@toxsltech.com';
 
         EmailQueue::add([
             'to' => $to_mails,
