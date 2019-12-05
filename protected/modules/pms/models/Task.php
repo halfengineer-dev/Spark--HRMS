@@ -998,13 +998,12 @@ class Task extends \app\components\TActiveRecord
             $html .= '<ul>';
             foreach ($data->each() as $task) {
                 $badge = $task->getTimerStatus();
-                if ($task->hasAttribute('project_id')) {
-                    if ($task->isDelayed()) {
-                        $html .= '<li>' . $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . ' <span class="label label-danger"> Delayed </span> </li>';
-                    } else {
-                        $html .= '<li>' . $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . ' </li>';
-                    }
+                $html .= '<li>';
+                if ($task->isDelayed()) {
+                    $html .= '<span class="label label-danger"> Delayed </span> ';
                 }
+                $html .= $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->start_date)) . ' => ' . date('Y-m-d', strtotime($task->end_date)) . ' ] [' . \Yii::$app->formatter->asDuration($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
+                $html .= '</li>';
             }
             $html .= '</ul>';
 
@@ -1012,22 +1011,21 @@ class Task extends \app\components\TActiveRecord
         }
         $request = Request::getMy($user_id);
         $request->andWhere([
-            '>=',
+            '<=',
             'start_date',
             date('Y-m-d')
         ]);
         if ($request->count()) {
             $html .= '<h4> Test Requests </h4>';
             $html .= '<ul>';
-            foreach ($request->each() as $task) {
-                $badge = $task->getTimerStatus();
-                if ($task->hasAttribute('project_id')) {
-                    if ($task->isDelayed()) {
-                        $html .= '<li>' . $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '<span class="label label-danger"> Delayed </span> </li>';
-                    } else {
-                        $html .= '<li>' . $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . $task->getStateBadge() . '</li>';
-                    }
+            foreach ($request->each() as $request) {
+                $badge = $request->getTimerStatus();
+                $html .= '<li>';
+                if ($request->isDelayed()) {
+                    $html .= '<span class="label label-danger"> Delayed </span> ';
                 }
+                $html .= $request->linkify('Request -' . $task->id) . ' [' . $request->type . '] ' . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->start_date)) . ' => ' . date('Y-m-d', strtotime($request->end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= '</li>';
             }
             $html .= '</ul>';
         }
