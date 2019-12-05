@@ -703,14 +703,14 @@ class Record extends \app\components\TActiveRecord
             // update previous day attendance
             $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
 
-            if (date('l', strtotime($previousDate)) != "Sunday") {
+            foreach ($active_users->each() as $active_user) {
 
-                foreach ($active_users->each() as $active_user) {
-
-                    $attendence = Record::findOne([
-                        'day' => $previousDate,
-                        'user_id' => $active_user->id
-                    ]);
+                $attendence = Record::findOne([
+                    'day' => $previousDate,
+                    'user_id' => $active_user->id
+                ]);
+                $previousDateDay = date('l', strtotime($previousDate));
+                if ($previousDateDay != "Sunday") {
 
                     if ($attendence != null && ! ($attendence->is_verified)) {
                         self::log("Updating user :$active_user  Attandance date: " . $previousDate);
@@ -719,6 +719,36 @@ class Record extends \app\components\TActiveRecord
                         $attendence->getTotalTime();
                         $attendence->save();
                         // }
+                    }
+                }
+                if ($previousDateDay == "Sunday") {
+                    if ($attendence->state_id == Record::STATE_ABSENT) {
+                        $getSaturday = date('Y-m-d', strtotime('-2 day', strtotime($previousDate)));
+                        $attendence = Record::findOne([
+                            'day' => $getSaturday,
+                            'state_id' =>Record::STATE_ABSENT,
+                            'user_id' => $active_user->id
+                        ])->one();
+                        
+                        
+                        if($attendence){
+                            $attendence->state_id = '';
+                        }
+                    }
+                }
+                elseif ($previousDateDay == "Monday") {
+                    if ($attendence->state_id == Record::STATE_ABSENT) {
+                        $getSaturday = date('Y-m-d', strtotime('-2 day', strtotime($previousDate)));
+                        $attendence = Record::findOne([
+                            'day' => $getSaturday,
+                            'state_id' =>Record::STATE_ABSENT,
+                            'user_id' => $active_user->id
+                        ])->one();
+                        
+                        
+                        if($attendence){
+                            $attendence->state_id = '';
+                        }
                     }
                 }
             }
