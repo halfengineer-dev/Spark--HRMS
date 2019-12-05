@@ -16,6 +16,7 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
+use app\modules\pms\models\Team;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
@@ -78,7 +79,8 @@ class ProjectStatusController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'pending'
+                            'pending',
+                            'team-status'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -388,6 +390,32 @@ class ProjectStatusController extends TController
         ]);
         $dataProvider->query->andWhere([
             't.created_by_id' => Yii::$app->user->id
+        ]);
+        $this->updateMenuItems();
+        return $this->render('rejected', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionTeamStatus()
+    {
+        $user = \Yii::$app->user->identity;
+        $managedProject = $user->getProjectsManaged()->select('id');
+        $searchModel = new ProjectStatusSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                ProjectStatus::STATE_SUBMITTED,
+                ProjectStatus::STATE_REJECTED
+            ]
+        ])->andWhere([
+            'in',
+            'project_id',
+            $managedProject
         ]);
         $this->updateMenuItems();
         return $this->render('rejected', [

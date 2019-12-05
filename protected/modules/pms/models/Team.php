@@ -300,6 +300,22 @@ class Team extends \app\components\TActiveRecord
         ]);
         return $query;
     }
+    
+    public static function managedProjects()
+    {
+        $query = self::find()->select('project_id')->andWhere([
+            'manager_id' => Yii::$app->user->id
+        ]);
+        return $query;
+    }
+    
+    public static function pendingStatus()
+    {
+        $query = ProjectStatus::find()->select('project_id')->andwhere([
+            'manager_id' => Yii::$app->user->id,
+        ]);
+        return $query;
+    }
 
     public static function addData($data)
     {

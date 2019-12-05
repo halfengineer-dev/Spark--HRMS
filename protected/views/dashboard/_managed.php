@@ -20,7 +20,7 @@ if ($query->count() > 0) {
             ],
             [
                 'url' => Url::toRoute([
-                    '/pms/team/project-status'
+                    '/pms/project-status/team-status'
                 ]),
 
                 'data' => ProjectStatus::find()->where([
@@ -32,11 +32,11 @@ if ($query->count() > 0) {
                     'state_id' => ProjectStatus::STATE_SUBMITTED
                 ])
                     ->count(),
-                'header' => "Pending Project Status"
+                'header' => "Pending Status"
             ],
             [
                 'url' => Url::toRoute([
-                    '/pms/task/my'
+                    '/pms/task/team-tasks'
                 ]),
 
                 'data' => Task::find()->where([
@@ -58,7 +58,7 @@ if ($query->count() > 0) {
             ],
             [
                 'url' => Url::toRoute([
-                    '/pms/project/my'
+                    '/qa/request/team-request'
                 ]),
 
                 'data' => Request::find()->where([
