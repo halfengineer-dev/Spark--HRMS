@@ -630,6 +630,12 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ])->cache();
     }
+    public function getPendingStatuses()
+    {
+        return $this->hasMany(ProjectStatus::className(), [
+            'manager_id' => 'id'
+        ])->cache();
+    }
 
     /**
      *

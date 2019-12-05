@@ -78,6 +78,7 @@ class RequestController extends TController
                             'project',
                             'my',
                             'pending',
+                            'team-request',
                             'add',
                             'update',
                             'view',
@@ -190,6 +191,28 @@ class RequestController extends TController
             ]
         ]);
 
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    public function actionTeamRequest()
+    {
+        $searchModel = new RequestSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            'r.state_id',
+            [
+                Request::STATE_INPROGRESS,
+                Request::STATE_ASSIGNED
+            ]
+        ])->andWhere([
+            'manager_id' => Yii::$app->user->id
+        ]);
+        
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,

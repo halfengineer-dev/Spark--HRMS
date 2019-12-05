@@ -82,6 +82,7 @@ class TaskController extends TController
                         'actions' => [
                             'project',
                             'pending',
+                            'team-tasks',
                             'view',
                             'more',
                             'conclusion',
@@ -202,6 +203,36 @@ class TaskController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+    
+    public function actionTeamTasks()
+    {
+        $user = \Yii::$app->user->identity;
+        $managedProject = $user->getProjectsManaged()->select('id');
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW,
+                Task::STATE_ASSIGNED
+            ]
+        ])
+        ->andWhere([
+            'in',
+            'project_id',
+            $managedProject
+        ]);
+        
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
 
     public function actionReassign($id)
     {

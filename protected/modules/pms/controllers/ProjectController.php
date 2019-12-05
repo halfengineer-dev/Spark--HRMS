@@ -93,7 +93,9 @@ class ProjectController extends TController
                         'actions' => [
                             'view',
                             'calendar',
-                            'my'
+                            'my',
+                            'managed',
+                            'pending'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -223,6 +225,21 @@ class ProjectController extends TController
             Team::myProjects()
         ]);
         return $this->render('my-project', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionManaged()
+    {
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'in',
+            't.id',
+            Team::managedProjects()
+        ]);
+        return $this->render('managed-project', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
