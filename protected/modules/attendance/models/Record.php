@@ -678,7 +678,7 @@ class Record extends \app\components\TActiveRecord
         ]);
         // / to ignore user user joined later than this date and exit before this date
         $active_users->andWhere([
-            '=<',
+            '<=',
             'p.joining_date',
             $date
         ]);
