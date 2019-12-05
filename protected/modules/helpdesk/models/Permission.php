@@ -756,6 +756,11 @@ class Permission extends \app\components\TActiveRecord
                 Permission::STATE_INPROGRESS
             ]
         ]);
+        $data->andWhere([
+            '<=',
+            'start_date',
+            date('Y-m-d')
+        ]);
         $html = '';
         if ($data->count()) {
             $html .= '<h4> Permission </h4>';
@@ -766,8 +771,10 @@ class Permission extends \app\components\TActiveRecord
                 if ($permission->isDelayed()) {
                     $html .= "<span class='label label-danger'> Delayed </span> &nbsp;";
                 }
-                $html .= $permission->linkify() . ' [' . $permission->type . '] ' . ' - ' . $permission->title . ' ' . $badge . $permission->getStateBadge() . '</li>';
+                $html .= $permission->linkify('Permission -' . $permission->id) . ' [' . $permission->type . '] ' . ' - ' . $permission->title . ' ' . $badge . $permission->getStateBadge();
             }
+
+            $html .= '<li>';
             $html .= '</ul>';
         }
 

@@ -71,6 +71,11 @@ ul li {
     font-size: 13px;
     margin-bottom: 4px;
 }
+a
+{
+	outline:none !important;
+	text-decoration:none !important;
+}
 /*custom css*/
 .right-section.col-sm-10 p {
 	margin-top: 20px;

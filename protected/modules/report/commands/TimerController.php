@@ -15,6 +15,7 @@ class TimerController extends TConsoleController
 
     public function actionSummary()
     {
+        self::log( __FUNCTION__. ' Send Summary  of ticket ,request , premission,task');
         $date = date('Y-m-d', strtotime('-1 day'));
         $models = [
             'app\modules\pms\models\Task' => [

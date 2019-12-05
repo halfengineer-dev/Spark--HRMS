@@ -43,7 +43,7 @@ foreach ($query->each() as $user) {
 
         ?>
 			<tr class="<?php echo $taskTime < (8 * 3600) ? 'less' : '' ?> ">
-			<td><?php echo $user->full_name .' ['.$user->department.']'; ?></td>
+			<td><?php echo $user->full_name; ?></td>
 			<td><?php echo Task::getMyTasksFormatted($user->id);?></td>
 		</tr>
   			<?php

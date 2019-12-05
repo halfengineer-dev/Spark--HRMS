@@ -13,6 +13,7 @@ class ProjectController extends TConsoleController
      */
     public function actionUpdateStatus()
     {
+        self::log( __FUNCTION__. ' Updating Project Status');
         $query = ProjectStatus::find()->where([
             'state_id' => ProjectStatus::STATE_SUBMITTED
         ])->andWhere([
@@ -21,6 +22,7 @@ class ProjectController extends TConsoleController
             date('Y-m-d', strtotime('-7 days'))
         ]);
         self::log('Project Status Found: ' . $query->count());
+        
         foreach ($query->each() as $projectStatus) {
             self::log('Status: ' . $projectStatus->createdBy);
             $projectStatus->state_id = ProjectStatus::STATE_APPROVED;

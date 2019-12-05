@@ -1,4 +1,7 @@
 <?php
+use yii\base\Exception;
+use yii\base\ErrorException;
+
 require 'common.php';
 
 $config = require (DB_CONFIG_PATH . '/console.php');
@@ -17,13 +20,16 @@ function cmd($application, $cmd)
 {
     try {
         $application->runAction($cmd);
-    } catch (\Exception $ex) {
+    } catch (Exception $ex) {
+        dlog('Command Failed:' . $cmd);
+        dlog($ex->getMessage());
+        dlog($ex->getTraceAsString());
+    } catch (ErrorException $ex) {
         dlog('Command Failed:' . $cmd);
         dlog($ex->getMessage());
         dlog($ex->getTraceAsString());
     }
 }
-
 
 // PMS module
 cmd($application, 'pms/project/update-status');
@@ -33,13 +39,13 @@ cmd($application, 'pms/timer/summary');
 // Employee
 cmd($application, 'employee/profile/birthday-post');
 
-//Report
+// Report
 cmd($application, 'report/assignment/daily');
 cmd($application, 'report/timer/summary');
 
 // Attendance
-//cmd($application, 'attendance/record/sync-attendence');
-//cmd($application, 'attendance/record/time-report');
+// cmd($application, 'attendance/record/sync-attendence');
+// cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/verify');
 cmd($application, 'attendance/record/cancel-leave');
@@ -49,16 +55,14 @@ cmd($application, 'helpdesk/timer/reminder');
 cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
 
-
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
 
-//qa
+// qa
 cmd($application, 'qa/request/report');
 
-//Finance 
+// Finance
 cmd($application, 'finance/currency/sync');
-
 
 cmd($application, 'timer/user-status');
 cmd($application, 'clear/email-queue');

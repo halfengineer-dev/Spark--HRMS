@@ -381,6 +381,10 @@ class Record extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+
+        if ($this->is_verified && ! User::isAdmin()) {
+            return false;
+        }
         // TODO : start here
 
         return true;

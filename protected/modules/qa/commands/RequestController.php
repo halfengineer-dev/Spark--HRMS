@@ -16,6 +16,7 @@ class RequestController extends TConsoleController
      */
     public function actionReport()
     {
+        self::log( __FUNCTION__. ' Send QA Report');
         $date = date('Y-m-d', strtotime('-1 day'));
         self::log('Report on request :' . $date);
 

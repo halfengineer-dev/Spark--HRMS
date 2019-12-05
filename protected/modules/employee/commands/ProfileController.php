@@ -38,7 +38,7 @@ class ProfileController extends TConsoleController
      */
     public function actionBirthdayPost()
     {
-        self::log(__FUNCTION__);
+        self::log( __FUNCTION__. 'Sending Birthday Mail');
         $cur_mnth_date = '-' . date('m-d');
 
         $query = User::find()->alias('u')

@@ -10,6 +10,7 @@ class BankController extends TConsoleController
 
     public function actionSync($reset = false)
     {
+        self::log( __FUNCTION__. 'Sync Bank');
         self::log("Sync ");
         $banks = Bank::find()->active()->all();
         foreach ( $banks  as $bank)

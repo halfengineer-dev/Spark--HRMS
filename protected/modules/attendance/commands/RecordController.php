@@ -46,6 +46,7 @@ class RecordController extends TConsoleController
      */
     public function actionSync()
     {
+        self::log(__FUNCTION__ . ' Syncing Attendance');
         $date = $this->date != null ? $this->date : date('Y-m-d');
 
         Record::sync($date);
@@ -56,6 +57,7 @@ class RecordController extends TConsoleController
      */
     public function actionTimeReport()
     {
+        self::log(__FUNCTION__ . 'Generating Attendance report');
         $date = date('Y-m-d', strtotime('-1 day'));
 
         $active_users = User::findActive()->andWhere([
@@ -93,8 +95,11 @@ class RecordController extends TConsoleController
                     'html' => $message
                 ], true);
 
-                $userStatus = UserStatus::find()->where(['date' => $date,'created_by_id' => 676])->count();
-                if($userStatus == 0){
+                $userStatus = UserStatus::find()->where([
+                    'date' => $date,
+                    'created_by_id' => $user->id
+                ])->count();
+                if ($userStatus == 0) {
                     $status[] = $user;
                 }
             }
@@ -120,7 +125,7 @@ class RecordController extends TConsoleController
                 'date' => $date
             ]);
             $sub = '[Daily Status]' . "Report - " . $date;
-            
+
             EmailQueue::add([
                 'to' => $to,
                 'subject' => $sub,
@@ -134,6 +139,8 @@ class RecordController extends TConsoleController
      */
     public function actionBreakReport()
     {
+        
+        self::log( __FUNCTION__. 'Generating Break report');
         $date = date("Y-m-d");
         $active_users = User::findActive();
         $attends = [];
@@ -193,8 +200,6 @@ class RecordController extends TConsoleController
         }
     }
 
-
-
     /**
      * Auto verify attendance create three day ago
      *
@@ -202,6 +207,7 @@ class RecordController extends TConsoleController
      */
     public function actionVerify()
     {
+        self::log(__FUNCTION__ . 'Locking Attendance');
         $date = date('Y-m-d', strtotime('-3 day'));
 
         $records = Record::find()->where([
