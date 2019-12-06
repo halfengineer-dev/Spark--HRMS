@@ -1071,7 +1071,8 @@ class Request extends \app\components\TActiveRecord
             'not in',
             'state_id',
             [
-                self::STATE_CLOSED
+                self::STATE_CLOSED,
+                self::STATE_COMPLETED
             ]
         ]);
         $request->andWhere([
