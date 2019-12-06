@@ -17,10 +17,11 @@ class ProjectController extends TConsoleController
         $query = ProjectStatus::find()->where([
             'state_id' => ProjectStatus::STATE_SUBMITTED
         ])->andWhere([
-            '>',
+            '<',
             'date',
             date('Y-m-d', strtotime('-7 days'))
         ]);
+        
         self::log('Project Status Found: ' . $query->count());
         
         foreach ($query->each() as $projectStatus) {
