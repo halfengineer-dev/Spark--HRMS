@@ -1132,11 +1132,7 @@ class Profile extends \app\components\TActiveRecord
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->company_id = $company[rand(0, count($company) - 1)];
-            if (! $model->save()) {
-                print_R($model->getErrors());
-            }
-
-            // $model->save();
+            $model->save();
         }
     }
 

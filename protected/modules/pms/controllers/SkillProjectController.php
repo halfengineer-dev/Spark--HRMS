@@ -172,9 +172,7 @@ class SkillProjectController extends TController
                     $newSkill->loadDefaultValues();
                     $newSkill->project_id = $id;
                     $newSkill->skill_id = $skill;
-                    if (! $newSkill->save()) {
-                        print_r($newSkill->getErrors());
-                    }
+                    $newSkill->save();
                 }
                 return $this->redirect([
                     '/pms/project/view',
@@ -273,7 +271,6 @@ class SkillProjectController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-
         $status = SkillProject::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
