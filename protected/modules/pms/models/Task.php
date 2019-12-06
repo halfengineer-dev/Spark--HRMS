@@ -1024,7 +1024,7 @@ class Task extends \app\components\TActiveRecord
                 if ($request->isDelayed()) {
                     $html .= '<span class="label label-danger"> Delayed </span> ';
                 }
-                $html .= $request->linkify('Request -' . $task->id) . ' [' . $request->type . '] ' . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->start_date)) . ' => ' . date('Y-m-d', strtotime($request->end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= $request->linkify('Request -' . $request->id) . ' [' . $request->type . '] ' . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->start_date)) . ' => ' . date('Y-m-d', strtotime($request->end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
