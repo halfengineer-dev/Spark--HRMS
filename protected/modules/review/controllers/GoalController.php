@@ -63,6 +63,7 @@ class GoalController extends TController
                             'final-review',
                             'pending-goals',
                             'pending-reviews',
+                            'all-reviews',
                             'self-feedback',
                             'manage',
                             'clone',
@@ -437,6 +438,51 @@ class GoalController extends TController
         ]);
 
         return $this->render('pending_reviews', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionAllReviews()
+    {
+        $now = date('m');
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $month_end = date('m', strtotime('-1  month'));
+        $query = Goal::find()->alias('t')
+            ->where([
+            'YEAR(`end_date`)' => date('Y')
+        ])
+            ->andFilterWhere([
+            'between',
+            'MONTH(`end_date`)',
+            $month_end,
+            $now
+        ])
+            ->andWhere([
+            't.state_id' => [
+                GOAL::STATE_COMPLETED,
+                GOAL::STATE_DEFINED,
+                GOAL::STATE_DELETED,
+                GOAL::STATE_INACTIVE,
+                GOAL::STATE_INREVIEW
+            ]
+        ])
+            ->joinWith('user as u')
+            ->andwhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'end_date' => SORT_DESC
+                ]
+            ]
+        ]);
+
+        return $this->render('all_reviews', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

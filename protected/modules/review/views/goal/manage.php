@@ -1,7 +1,5 @@
 <?php
-use app\modules\review\models\Goal;
 use yii\jui\Tabs;
-use PharIo\Manifest\Url;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\review\models\search\Goal */
@@ -16,7 +14,6 @@ $this->params['breadcrumbs'][] = [
 ];
 
 ?>
-
 <div class="wrapper">
 	<div class="user-index">
 		<div class=" panel ">
@@ -27,6 +24,7 @@ $this->params['breadcrumbs'][] = [
 		<div class="panel panel-margin">
 			<div class="panel-body">
 				<div class="content-section clearfix">
+
 <?php
 
 echo Tabs::widget([
@@ -34,6 +32,10 @@ echo Tabs::widget([
         [
             'label' => 'Pending Goals',
             'url' => $searchModel->getUrl('pending-goals')
+        ],
+        [
+            'label' => 'All Reviews',
+            'url' => $searchModel->getUrl('all-reviews')
         ],
         [
             'label' => 'Pending Reviews',
