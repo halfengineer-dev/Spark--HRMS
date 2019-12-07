@@ -12,26 +12,68 @@ START TRANSACTION;
 -- -------------------------------------------
 
 -- -------------------------------------------
--- TABLE `tbl_hris_announcement`
+-- TABLE `tbl_hris_claim`
 -- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_hris_announcement`;
-CREATE TABLE IF NOT EXISTS `tbl_hris_announcement` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `content` text COLLATE utf8_unicode_ci NOT NULL,
-  `department_id` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `is_sticky` tinyint(1) NOT NULL,
-  `type_id` int(11) DEFAULT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `end_time` datetime DEFAULT NULL,
-  `company_id` int(11) DEFAULT NULL,
-  `create_time` datetime DEFAULT NULL,
-  `created_by_id` int(11) NOT NULL,
+ DROP TABLE IF EXISTS `tbl_hris_claim`;
+ CREATE TABLE IF NOT EXISTS `tbl_hris_claim` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+ `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
+ `benefit_id` int(11) NOT NULL,
+ `user_id` int(11) DEFAULT NULL,
+ `amount` int(11) DEFAULT NULL,
+ `state_id` int(11) NOT NULL DEFAULT '0',
+ `type_id`  int(11) NOT NULL DEFAULT '0',
+ `created_on` datetime NOT NULL,
+ `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_hris_announcement_created_by_id` (`created_by_id`),
-  CONSTRAINT `fk_hris_announcement_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+  KEY `fk_hris_claim_created_by_id` (`created_by_id`),
+  KEY `fk_hris_claim_benefit_id` (`benefit_id`),
+  CONSTRAINT `fk_hris_claim_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_hris_claim_benefit_id` FOREIGN KEY (`benefit_id`) REFERENCES `tbl_hris_benefit` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+
+-- -------------------------------------------
+-- TABLE `tbl_hris_benefit`
+-- -------------------------------------------
+  DROP TABLE IF EXISTS `tbl_hris_benefit`;
+  CREATE TABLE IF NOT EXISTS `tbl_hris_benefit` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+ `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
+ `terms_and_conditions` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+ `validity` int(11) NOT NULL,
+ `amount` int(11) DEFAULT NULL,
+ `state_id` int(11) NOT NULL DEFAULT '0',
+ `type_id`  int(11) NOT NULL DEFAULT '0',
+ `created_on` datetime NOT NULL,
+ `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_hris_benefit_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_hris_benefit_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+
+
+-- -------------------------------------------
+-- TABLE `tbl_hris_fine`
+-- -------------------------------------------
+  DROP TABLE IF EXISTS `tbl_hris_fine`;
+  CREATE TABLE IF NOT EXISTS `tbl_hris_fine` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+ `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
+ `end_time` datetime DEFAULT NULL,
+ `amount` int(11) DEFAULT NULL,
+ `state_id` int(11) NOT NULL DEFAULT '0',
+ `type_id`  int(11) NOT NULL DEFAULT '0',
+ `created_on` datetime NOT NULL,
+ `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_hris_fine_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_hris_fine_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
 COMMIT;
