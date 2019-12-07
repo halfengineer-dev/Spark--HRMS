@@ -205,7 +205,7 @@ class RecordController extends TConsoleController
         $date = date('Y-m', strtotime('-30 days'));
         
         $records = Record::find()->where([
-            'is_verified' => Record::IS_VERIFED
+            'is_verified' => Record::IS_VERIFIED
         ])->andWhere([
             '>=',
             'day',
