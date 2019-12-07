@@ -199,7 +199,29 @@ class RecordController extends TConsoleController
             $i ++;
         }
     }
-
+    public function actionUnlock()
+    {
+        self::log(__FUNCTION__ . 'Locking Attendance');
+        $date = date('Y-m', strtotime('-30 days'));
+        
+        $records = Record::find()->where([
+            'is_verified' => Record::IS_VERIFED
+        ])->andWhere([
+            '>=',
+            'day',
+            $date .'-01'
+        ]);
+        self::log('Getting Attendance of date ' . $date);
+        
+        foreach ($records->each() as $record) {
+            self::log('Unlock Verify Attendance of user ' . $record->user_id . ' for date ' . $record->day);
+            $record->is_verified = Record::IS_NOT_VERIFED;
+            
+            $record->updateAttributes([
+                'is_verified'
+            ]);
+        }
+    }
     /**
      * Auto verify attendance create three day ago
      *
