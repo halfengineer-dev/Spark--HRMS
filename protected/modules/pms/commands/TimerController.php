@@ -23,11 +23,11 @@ class TimerController extends TConsoleController
             'DATE(t.paid_on)' => $date
         ]);
 
-        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/daily-report.php', [
+        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/daily-report.php',[
             'query' => $query
         ]);
         $to = \Yii::$app->params['pc_email'];
-        $sub = '[Report]' . "Invoice Daily Summary ";
+        $sub = '[Report]' . "Invoice Summary" . ' [ ' . $date . ' ]';
         EmailQueue::add([
             'to' => $to,
             'subject' => $sub,
