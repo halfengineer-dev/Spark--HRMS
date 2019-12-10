@@ -6,7 +6,6 @@
 namespace app\modules\attendance\models\search;
 
 use app\modules\attendance\models\LeaveRequest as LeaveRequestModel;
-use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 
@@ -71,16 +70,6 @@ class LeaveRequest extends LeaveRequestModel
     public function search($params)
     {
         $query = LeaveRequestModel::find()->alias('l')->joinWith('createdBy as u');
-
-        if (\Yii::$app->user->identity->hasRank(100000) || \Yii::$app->user->identity->type_id == '5') {} elseif (\Yii::$app->user->identity->hasRank(1000)) {
-            $query->andWhere([
-                'u.type_id' => \Yii::$app->user->identity->type_id
-            ]);
-        } else {
-            $query->andWhere([
-                'l.created_by_id' => Yii::$app->user->id
-            ]);
-        }
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

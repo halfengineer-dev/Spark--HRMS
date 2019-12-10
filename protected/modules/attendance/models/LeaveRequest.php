@@ -11,12 +11,12 @@
  */
 namespace app\modules\attendance\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
-use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_attendance_leave_request".
@@ -147,9 +147,9 @@ class LeaveRequest extends \app\components\TActiveRecord
     {
         return [
             self::STATE_PENDING => [
-                self::STATE_APPROVED, 
-                self::STATE_REJECTED ,
-                self::STATE_CANCELLED 
+                self::STATE_APPROVED,
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED
             ],
             self::STATE_APPROVED => [
                 self::STATE_REJECTED

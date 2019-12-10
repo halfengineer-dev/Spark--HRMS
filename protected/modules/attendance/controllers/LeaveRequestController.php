@@ -13,17 +13,18 @@ namespace app\modules\attendance\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\Department;
 use app\models\User;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
 use app\modules\attendance\models\search\Record as RecordSearch;
 use Yii;
+use yii\helpers\ArrayHelper;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use yii\helpers\ArrayHelper;
 
 /**
  * LeaveRequestController implements the CRUD actions for LeaveRequest model.
@@ -85,6 +86,17 @@ class LeaveRequestController extends TController
         if ($my) {
             $dataProvider->query->andWhere([
                 'l.created_by_id' => Yii::$app->user->id
+            ]);
+        }
+        if (User::hasRankGreaterThan(10000) && ! User::isAdmin()) {
+
+            $dataProvider->query->andWhere([
+                'in',
+                'u.type_id',
+                Department::find()->select('id')
+                    ->where([
+                    'type_id' => Yii::$app->user->identity->department->type_id
+                ])
             ]);
         }
         $this->updateMenuItems();
