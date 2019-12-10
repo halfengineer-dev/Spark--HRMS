@@ -77,7 +77,10 @@ class Feedback extends \app\components\TActiveRecord
         if (User::hasDepartment('HR') && User::hasRankGreaterThan(1000)) {
             return true;
         }
-
+        if (User::hasRole('GeneralManager'))
+        {
+            return true;
+        }
         if (User::hasRankGreaterThan(1000)) {
             return ($this->goal->user->type_id == Yii::$app->user->identity->type_id);
         }

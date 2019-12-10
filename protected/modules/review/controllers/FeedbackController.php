@@ -51,6 +51,17 @@ class FeedbackController extends TController
                     ],
                     [
                         'actions' => [
+                            'view',
+                            'update'
+                           
+                        ],
+                        'allow' => false,
+                        'ranks' => [
+                            '=50000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'add',
                             'update',
                             'clone',
@@ -411,7 +422,7 @@ class FeedbackController extends TController
     {
         if (($model = Feedback::findOne($id)) !== null) {
 
-            if ($accessCheck && ! ($model->isAllowed()))
+            if ($accessCheck &&  !($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
