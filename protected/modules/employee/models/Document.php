@@ -412,7 +412,7 @@ class Document extends \app\components\TActiveRecord
         if ($user != null) {
             $salary = $user->lastSalary();
             if ($salary != null) {
-                return date('j<\s\up>S</\s\up>  F Y', strtotime($salary->created_on));
+                return date('j<\s\up>S</\s\up>  F Y', strtotime($salary->effective_from_date));
             }
         }
 
@@ -428,7 +428,7 @@ class Document extends \app\components\TActiveRecord
         if ($user != null) {
             $salary = $user->lastSalary();
             if ($salary != null) {
-                return date('j<\s\up>S</\s\up>  F Y', strtotime($salary->created_on));
+                return date('j<\s\up>S</\s\up>  F Y', strtotime($salary->next_review_date));
             }
         }
 
