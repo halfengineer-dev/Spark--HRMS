@@ -189,9 +189,12 @@ class DocumentController extends TController
             'mode' => 'c',
             'format' => 'A4',
             'fontsize' => '11',
-            
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'margin_top' => 10,
+            'margin_bottom' => 10
         ]);
-        
+
         $mpdf->WriteHTML($content);
         $mpdf->Output($model . '.pdf', 'D');
     }
