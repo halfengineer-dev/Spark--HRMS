@@ -482,7 +482,7 @@ class TaskController extends TController
         }
         $model->estimated_time = gmdate('H:i', $old->estimated_time);
 
-        // $model->actual_time = $old->actual_time;
+         $model->actual_time = 0;
 
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
