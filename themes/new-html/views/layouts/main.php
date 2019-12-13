@@ -3,9 +3,8 @@ use app\assets\AppAsset;
 use app\components\FlashMessage;
 use app\components\TActiveForm;
 use app\modules\announcement\widgets\Announcements;
-use app\modules\favorite\widgets\FavoriteNavbar;
+use app\modules\attendance\widgets\Summary;
 use app\modules\favorite\widgets\QuickLinks;
-use app\modules\notification\widgets\NotificationWidget;
 use app\modules\shadow\components\ShadowWidget;
 use app\modules\workflow\widgets\Workflow;
 use app\widgets\TopNavbar;
@@ -13,9 +12,6 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
-use app\modules\attendance\widgets\Status;
-use app\modules\attendance\widgets\StatusNotification;
-use app\modules\attendance\widgets\Summary;
 
 $user = Yii::$app->user->identity;
 
@@ -117,6 +113,12 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification">
 						<ul class="notification-menu">
+							<li><a
+								href="<?php
+        echo Url::toRoute([
+            '/asset/intercom/list'
+        ]);
+        ?>"><span class="font-size-16">Intercom</span> </a></li>
 							<li><a
 								href="<?php
         echo Url::toRoute([
