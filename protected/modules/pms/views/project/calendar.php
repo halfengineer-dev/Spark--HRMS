@@ -171,6 +171,7 @@ foreach ($projects->each() as $model) {
 		 <?php
 
 echo yii2fullcalendar::widget([
+    'id' => 'project_calender',
     'events' => $events,
     'options' => [
         'lang' => 'eng',

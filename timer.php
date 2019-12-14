@@ -27,12 +27,7 @@ function cmd($application, $cmd)
         dlog($ex->getTraceAsString());
     }
 }
-$hr = date('H');
-$min = date('i');
-if ( $hr == '09' && $min == '30') {
-    cmd($application, 'attendance/record/sync');
-    cmd($application, 'attendance/record/time-report');
-}
+
 cmd($application, '/emailreader/email/read');
 cmd($application, '/emailreader/email/sync');
 cmd($application, '/emailreader/email/clean');

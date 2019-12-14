@@ -30,5 +30,12 @@ function cmd($application, $cmd)
         dlog($ex->getTraceAsString());
     }
 }
+$hr = date('H');
+$min = date('i');
+if ( $hr == '09' && $min == '30') {
+    cmd($application, 'attendance/record/sync');
+    cmd($application, 'attendance/record/time-report');
+}
+
 cmd($application, 'timer/user-status');
 cmd($application, 'clear/email-queue');

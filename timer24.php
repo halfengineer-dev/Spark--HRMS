@@ -67,7 +67,4 @@ cmd($application, 'report/assignment/daily');
 cmd($application, 'report/timer/summary');
 
 
-cmd($application, 'timer/user-status');
-cmd($application, 'clear/email-queue');
-
 cmd($application, 'backup/timer');
