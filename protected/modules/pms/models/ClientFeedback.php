@@ -347,4 +347,31 @@ class ClientFeedback extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
+    public function isAllowed($manager = false)
+    {
+        if (User::isAdmin())
+            return true;
+
+        if ($this->project->isInTeam()) {
+            return true;
+        }
+        if ($this->hasAttribute('manager_id') && ($this->manager_id == Yii::$app->user->id)) {
+            return true;
+        }
+        if (! User::isAdmin() && $this->project->is_public == self::IS_PRIVATE) {
+            return false;
+        }
+        if (User::hasRankGreaterThan(10000)) {
+            return true;
+        }
+        if (Yii::$app->user->identity->department->type_id == 0 && in_array($this->type_id, [
+            5,
+            6
+        ])) {
+            return false;
+        }
+
+        return false;
+    }
 }
