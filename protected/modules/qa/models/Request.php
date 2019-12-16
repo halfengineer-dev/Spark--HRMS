@@ -115,7 +115,7 @@ class Request extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_REJECTED => "New",
+            self::STATE_REJECTED => "Rejected",
             self::STATE_ASSIGNED => "Assigned",
             self::STATE_INPROGRESS => "InProgress",
             self::STATE_INREVIEW => "InReview",
