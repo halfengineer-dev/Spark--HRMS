@@ -61,6 +61,7 @@ class ClientFeedbackController extends TController
                         'roles' => [
                             '1',
                             '2',
+                            '4',
                             '8',
                             '9'
                         ]

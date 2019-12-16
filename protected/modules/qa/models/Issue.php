@@ -59,17 +59,17 @@ class Issue extends \app\components\TActiveRecord
 
     const STATE_DISCARD = 3;
 
-    const STATE_CONVERTED = 4;
+    const STATE_ACCEPTED = 4;
 
-    const STATE_CLOSE = 5;
+    const STATE_DEFERRED = 5;
 
     public static function getStateOptions()
     {
         return [
             self::STATE_ACTIVE => "New",
-            self::STATE_DISCARD => "Discard",
-            self::STATE_CONVERTED => "Converted",
-            self::STATE_CLOSE => "Close"
+            self::STATE_DISCARD => "Invalid",
+            self::STATE_ACCEPTED => "Will Be Fixed",
+            self::STATE_DEFERRED => "Deferred"
         ];
     }
 
@@ -83,9 +83,9 @@ class Issue extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_ACTIVE => "success",
-            self::STATE_DISCARD => "default",
-            self::STATE_CONVERTED => "success",
-            self::STATE_CLOSE => "danger"
+            self::STATE_DISCARD => "danger",
+            self::STATE_ACCEPTED => "success",
+            self::STATE_DEFERRED => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -97,15 +97,19 @@ class Issue extends \app\components\TActiveRecord
         return [
             self::STATE_ACTIVE => [
                 self::STATE_DISCARD,
-                self::STATE_CONVERTED
+                self::STATE_DEFERRED,
+                self::STATE_ACCEPTED
+            ],
+            self::STATE_ACCEPTED => [
+                self::STATE_DEFERRED
+            ],
+            self::STATE_DEFERRED => [
+                self::STATE_ACCEPTED
             ],
             self::STATE_DISCARD => [
-                self::STATE_CLOSE
-            ],
-            self::STATE_CONVERTED => [
-                self::STATE_CLOSE
-            ],
-            self::STATE_CLOSE => []
+                self::STATE_ACCEPTED,
+                self::STATE_DEFERRED
+            ]
         ];
     }
 
