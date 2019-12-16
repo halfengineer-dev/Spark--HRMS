@@ -57,12 +57,19 @@ class Issue extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    const STATE_DISCARD = 3;
+
+    const STATE_CONVERTED = 4;
+
+    const STATE_CLOSE = 5;
+
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_ACTIVE => "New",
+            self::STATE_DISCARD => "Discard",
+            self::STATE_CONVERTED => "Converted",
+            self::STATE_CLOSE => "Close"
         ];
     }
 
@@ -75,22 +82,42 @@ class Issue extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DISCARD => "default",
+            self::STATE_CONVERTED => "success",
+            self::STATE_CLOSE => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_ACTIVE => [
+                self::STATE_DISCARD,
+                self::STATE_CONVERTED
+            ],
+            self::STATE_DISCARD => [
+                self::STATE_CLOSE
+            ],
+            self::STATE_CONVERTED => [
+                self::STATE_CLOSE
+            ],
+            self::STATE_CLOSE => []
         ];
+    }
+
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+
+        return $allowed_states;
     }
 
     const PRIORITY_MEDIUM = 0;

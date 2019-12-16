@@ -203,7 +203,7 @@ class TaskController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionTeamTasks()
     {
         $user = \Yii::$app->user->identity;
@@ -219,20 +219,18 @@ class TaskController extends TController
                 Task::STATE_NEW,
                 Task::STATE_ASSIGNED
             ]
-        ])
-        ->andWhere([
+        ])->andWhere([
             'in',
             'project_id',
             $managedProject
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
 
     public function actionReassign($id)
     {
@@ -350,10 +348,17 @@ class TaskController extends TController
             if ($issue == null) {
                 throw new NotFoundHttpException('The requested Issue does not exist.');
             }
+
+            if ($issue->state_id == Issue::STATE_DISCARD) {
+                throw new HttpException(403, Yii::t('app', 'Discarded bug cannot be converted to task.'));
+            }
             $model->title = $issue->title;
             $model->description = $issue->description;
             $model->test_request_id = $issue->test_request_id;
             $model->project_id = $issue->testRequest->project->id;
+
+            $issue->state_id = Issue::STATE_CONVERTED;
+            $issue->save();
         }
         $model->checkRelatedData([
             'assign_to_id' => User::class,
@@ -482,7 +487,7 @@ class TaskController extends TController
         }
         $model->estimated_time = gmdate('H:i', $old->estimated_time);
 
-         $model->actual_time = 0;
+        $model->actual_time = 0;
 
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
