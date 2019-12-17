@@ -807,9 +807,9 @@ class RecordController extends TController
     {
         $month = date('m', strtotime("last month"));
         $year = date('Y', strtotime("last month"));
-        $post = \yii::$app->request->post('date');
-        if ($post != null) {
-            $ndate = $post . '-01';
+        $date = \yii::$app->request->post('date');
+        if ($date != null) {
+            $ndate = $date . '-01';
             $month = date('m', strtotime($ndate));
             $year = date('Y', strtotime($ndate));
         }
@@ -833,13 +833,15 @@ class RecordController extends TController
                 [
                     '>=',
                     'exit_date',
-                    date('Y-m', strtotime('-1 month'))
+                    date('Y-m', strtotime($date))
                 ],
                 [
 
                     'exit_date' => null
                 ]
             ]);
+
+          
             if (! empty($profile)) {
                 foreach ($profile->each() as $user) {
                     $user_ids[] = $user->resume_id;
@@ -862,6 +864,7 @@ class RecordController extends TController
 
         foreach ($query->each() as $user) {
             $bank_account = '';
+            $result['user_id'] = $user->profile->resume_id != null ? $user->profile->resume_id : "";
             $result['emp_code'] = $user->profile != null ? $user->profile->emp_code : "";
             $result['full_name'] = $user->full_name;
             $result['date_of_birth'] = $user->profile != null ? $user->profile->date_of_birth : "";
@@ -898,7 +901,7 @@ class RecordController extends TController
             $result['Salary'] = $salary != null ? $salary->in_hand : "";
             $result['Bank Account'] = "";
             if ($user->profile != null) {
-                $result['Bank Account'] = isset($user->profile->banks) ?  $user->profile->banks->account : '';
+                $result['Bank Account'] = isset($user->profile->banks) ? $user->profile->banks->account : '';
             }
             $result['CTC'] = $salary != null ? $salary->ctc : "";
             $data[] = $result;
