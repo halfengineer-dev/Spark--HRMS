@@ -77,8 +77,7 @@ class Feedback extends \app\components\TActiveRecord
         if (User::hasDepartment('HR') && User::hasRankGreaterThan(1000)) {
             return true;
         }
-        if (User::hasRole('GeneralManager'))
-        {
+        if (User::hasRole('GeneralManager')) {
             return true;
         }
         if (User::hasRankGreaterThan(1000)) {
@@ -96,6 +95,39 @@ class Feedback extends \app\components\TActiveRecord
             "TYPE_HALFYEARLY",
             "TYPE_YEARLY"
         ];
+    }
+
+    public function getProjectStatuses()
+    {
+        $new = $this->goal->user->getPmsProjectStatuses();
+        $query = $new->andwhere([
+            'like',
+            'date',
+            date('Y-m', strtotime($this->month_year))
+        ]);
+        return $query;
+    }
+
+    public function getUserStatuses()
+    {
+        $new = $this->goal->user->getUserStatuses();
+        $query = $new->andwhere([
+            'like',
+            'date',
+            date('Y-m', strtotime($this->month_year))
+        ]);
+        return $query;
+    }
+
+    public function getAttendanceRecordsUser()
+    {
+        $new = $this->goal->user->getAttendanceRecordsUser();
+        $query = $new->andwhere([
+            'like',
+            'day',
+            date('Y-m', strtotime($this->month_year))
+        ]);
+        return $query;
     }
 
     public function getType()

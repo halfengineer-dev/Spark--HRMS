@@ -18,7 +18,7 @@ use yii\helpers\Html;
         // 'layout' => 'horizontal',
         'id' => 'feedback-form'
     ]);
-    
+
     echo $form->errorSummary($model);
     ?>
 
@@ -26,6 +26,7 @@ use yii\helpers\Html;
 		 <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
          <?php echo  $form->field($model, 'training_required')->textarea(['rows' => 6]);  ?>
 	     <?php echo $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
+
 	 	
 	</div>
 	<div class="col-md-6">
@@ -42,7 +43,6 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
         'min' => 0,
         'max' => 10
     ]
-
 ]);
 ?>
 			
@@ -58,7 +58,6 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
             'min' => 0,
             'max' => 10
         ]
-    
     ]);
     ?> 
 	 		
@@ -74,7 +73,6 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
             'min' => 0,
             'max' => 10
         ]
-    
     ]);
     ?> 
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
@@ -82,9 +80,10 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
 	 			</div>
 
 
+
+
 	<div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
