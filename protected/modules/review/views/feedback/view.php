@@ -155,8 +155,10 @@ if (User::isAdmin()) {
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Project Status', 'projectStatuses', 'ProjectStatus', $model, null, false);
+$this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model, null, false);
+$this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model, null, false);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
 				</div>
