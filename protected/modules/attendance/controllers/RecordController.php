@@ -841,8 +841,7 @@ class RecordController extends TController
                 ]
             ]);
 
-            User::logQuery($profile);
-            die();
+          
             if (! empty($profile)) {
                 foreach ($profile->each() as $user) {
                     $user_ids[] = $user->resume_id;
