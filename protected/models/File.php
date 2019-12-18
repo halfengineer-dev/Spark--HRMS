@@ -410,7 +410,7 @@ class File extends \app\components\TActiveRecord
         if ($this->getModel()->isAllowed()) {
             return true;
         }
-        return parent::isAllowed();
+        return false;
     }
 
     public static function findByKey($id)

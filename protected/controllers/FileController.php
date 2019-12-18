@@ -177,7 +177,7 @@ class FileController extends TController
      */
     public function actionView($id)
     {
-        $model = $this->findModel($id, false);
+        $model = $this->findModel($id);
         $file = $model->getFullPath();
 
         if (file_exists($file))
