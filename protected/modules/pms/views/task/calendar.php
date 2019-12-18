@@ -107,6 +107,7 @@ foreach ($query->each() as $model) {
 		 <?php
 
 echo yii2fullcalendar::widget([
+    'id' => 'task-' . Yii::$app->controller->action->id,
     'events' => $events,
     'options' => [
         'lang' => 'eng',

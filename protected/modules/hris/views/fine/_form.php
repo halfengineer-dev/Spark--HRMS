@@ -1,6 +1,5 @@
 <?php
 use app\components\TActiveForm;
-use app\models\User;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
@@ -53,14 +52,16 @@ echo $form->field($model, 'end_time')->widget(yii\jui\DatePicker::class, [
 ])?>
 
 		 <?php echo $form->field($model, 'amount')->textInput()  ?>
+		 	 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => ''/*, 'disabled' => true]*/])  ?>
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php }?>		
+	<?php //if(User::isAdmin()){?>	 
+	<?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	 <?php //}?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 </div>
 

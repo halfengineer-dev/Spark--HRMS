@@ -1,20 +1,28 @@
 <?php
-
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Relieve */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Employees'), 'url' => ['/employee']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Relieves'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Employees'),
+    'url' => [
+        '/employee'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Relieves'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="relieve-view panel-body">
+		<div class="relieve-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
@@ -24,18 +32,22 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'relieve-detail-view',
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'relieve-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
-           // 'title',
+            // 'title',
             [
-			'attribute' => 'employee_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('employee_id'),
-			],
+                'attribute' => 'employee_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('employee_id')
+            ],
             'submit_date:date',
             'reason:html',
             'last_working_date:date',
@@ -55,43 +67,45 @@ $this->params['breadcrumbs'][] = (string)$model;
             'conclusion:html',
             'created_on:datetime',
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
-        ],
-    ]) ?>
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
 
 
 <?php  ?>
 
 
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="relieve-panel">
+		<div class=" panel-body ">
+			<div class="relieve-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 		<?php echo CommentsWidget::widget(['model'=>$model]); ?>

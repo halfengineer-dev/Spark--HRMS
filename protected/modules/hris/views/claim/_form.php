@@ -36,14 +36,14 @@ use yii\helpers\Html;
  <?php echo $form->field($model, 'benefit_id')->dropDownList($model->getBenefitOptions(), ['prompt' => '']) ?>
 	 		
  <?php echo $form->field($model, 'amount')->textInput()  ?>
-
-		 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => ''])  ?>
-
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+<?php if(User::isAdmin()){?> 
+<?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => ''])  ?>
+	 <?php }?>	
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 </div>
 

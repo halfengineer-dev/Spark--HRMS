@@ -23,6 +23,7 @@ use Yii;
  * @property string $end_time
  * @property integer $amount
  * @property integer $state_id
+ * @property integer $user_id
  * @property integer $type_id
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
@@ -45,9 +46,9 @@ class Fine extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
+            self::STATE_INACTIVE => "Wave Off",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Completed"
         ];
     }
 
@@ -60,9 +61,9 @@ class Fine extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
+            self::STATE_INACTIVE => "danger",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -74,7 +75,7 @@ class Fine extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DELETED => "Completed"
         ];
     }
 
@@ -91,6 +92,17 @@ class Fine extends \app\components\TActiveRecord
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    public static function getUserOptions()
+    {
+        return self::listData(User::findActive()->all(), 'id', 'full_name');
+    }
+
+    public function getUser()
+    {
+        $list = self::getUserOptions();
+        return isset($list[$this->user_id]) ? $list[$this->user_id] : 'Not Defined';
     }
 
     public function beforeValidate()
@@ -126,6 +138,7 @@ class Fine extends \app\components\TActiveRecord
                 [
                     'title',
                     'created_on',
+                    'user_id',
                     'end_time',
                     'amount',
                     'created_by_id'
@@ -149,6 +162,7 @@ class Fine extends \app\components\TActiveRecord
                 [
                     'amount',
                     'state_id',
+                    'user_id',
                     'type_id',
                     'created_by_id'
                 ],
@@ -205,6 +219,7 @@ class Fine extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
             'description' => Yii::t('app', 'Description'),
+            'user_id' => Yii::t('app', 'User'),
             'end_time' => Yii::t('app', 'End Time'),
             'amount' => Yii::t('app', 'Amount'),
             'state_id' => Yii::t('app', 'State'),
@@ -225,6 +240,13 @@ class Fine extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getUserDetail()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'user_id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -242,6 +264,11 @@ class Fine extends \app\components\TActiveRecord
         $relations = [];
         $relations['created_by_id'] = [
             'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['user_id'] = [
+            'userDetail',
             'User',
             'id'
         ];
@@ -266,13 +293,36 @@ class Fine extends \app\components\TActiveRecord
 
         return true;
     }
-
+    
+    public function isAllowed()
+    {
+     
+        if (User::isAdmin())
+            return true;
+        
+            if (User::hasDepartment("HR")) {
+                return true;
+            }
+         
+            if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+                return true;
+            }
+            
+            if ($this->hasAttribute('user_id') && $this->user_id == Yii::$app->user->id) {
+                return true;
+            }
+            
+            return false;
+       
+    }
+    
     public function asJson($with_relations = false)
     {
         $json = [];
         $json['id'] = $this->id;
         $json['title'] = $this->title;
         $json['description'] = $this->description;
+        $json['user_id'] = $this->user_id;
         $json['end_time'] = $this->end_time;
         $json['amount'] = $this->amount;
         $json['state_id'] = $this->state_id;
@@ -310,6 +360,7 @@ class Fine extends \app\components\TActiveRecord
 
             $model->title = $faker->text(10);
             $model->description = $faker->text;
+            $model->user_id = 1;
             $model->end_time = $faker->dateTime($max = 'now', $timezone = null);
             $model->amount = $faker->text(10);
             $model->state_id = $states[rand(0, count($states))];
@@ -329,6 +380,7 @@ class Fine extends \app\components\TActiveRecord
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
 
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+            $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
 
             $model->end_time = isset($item['end_time']) ? $item['end_time'] : $faker->dateTime($max = 'now', $timezone = null);
 

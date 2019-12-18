@@ -51,6 +51,7 @@ class Benefit extends \app\components\TActiveRecord
             self::STATE_ACTIVE => "Active",
             self::STATE_DELETED => "Deleted"
         ];
+      
     }
 
     public function getState()
@@ -62,7 +63,7 @@ class Benefit extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
+           self::STATE_INACTIVE => "default",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
@@ -74,7 +75,7 @@ class Benefit extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
+           self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
             self::STATE_DELETED => "Delete"
         ];
@@ -145,7 +146,7 @@ class Benefit extends \app\components\TActiveRecord
                     'validity',
                     'amount',
                     'state_id',
-                    'type_id',
+                   // 'type_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -379,4 +380,13 @@ class Benefit extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public function isAllowed()
+    {
+        {
+            if (User::hasRole('Employee'))
+                return true;
+                
+        }
+        return false;
+}
 }

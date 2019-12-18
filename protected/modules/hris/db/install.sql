@@ -64,6 +64,7 @@ START TRANSACTION;
  `id` int(11) NOT NULL AUTO_INCREMENT,
  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
  `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
+ `user_id` int(11) DEFAULT NULL,
  `end_time` datetime DEFAULT NULL,
  `amount` int(11) DEFAULT NULL,
  `state_id` int(11) NOT NULL DEFAULT '0',

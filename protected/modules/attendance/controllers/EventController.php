@@ -54,7 +54,6 @@ class EventController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',
                             'clone',
                             'ajax',
                             'user-events'

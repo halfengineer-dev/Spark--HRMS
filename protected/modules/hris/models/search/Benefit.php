@@ -11,6 +11,7 @@
  */
 namespace app\modules\hris\models\search;
 
+use app\models\User;
 use app\modules\hris\models\Benefit as BenefitModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
@@ -34,8 +35,7 @@ class Benefit extends BenefitModel
                     'validity',
                     'amount',
                     'state_id',
-                    'type_id',
-                    'created_by_id'
+                    'type_id'
                 ],
                 'integer'
             ],
@@ -44,7 +44,8 @@ class Benefit extends BenefitModel
                     'title',
                     'description',
                     'terms_and_conditions',
-                    'created_on'
+                    'created_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -65,7 +66,7 @@ class Benefit extends BenefitModel
     {
         return true;
     }
-
+   
     /**
      * Creates data provider instance with search query applied
      *
@@ -75,7 +76,7 @@ class Benefit extends BenefitModel
      */
     public function search($params)
     {
-        $query = BenefitModel::find();
+        $query = BenefitModel::find()->alias('b')->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -85,42 +86,46 @@ class Benefit extends BenefitModel
                 ]
             ]
         ]);
-
+       
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'validity' => $this->validity,
-            'amount' => $this->amount,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id
+            'b.validity' => $this->validity,
+            'b.amount' => $this->amount,
+            'b.state_id' => $this->state_id,
+            'b.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'b.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'b.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'description',
+            'b.description',
             $this->description
         ])
             ->andFilterWhere([
             'like',
-            'terms_and_conditions',
+            'b.terms_and_conditions',
             $this->terms_and_conditions
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'b.created_on',
             $this->created_on
         ]);
 

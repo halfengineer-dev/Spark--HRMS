@@ -11,12 +11,10 @@
  */
 namespace app\base;
 
-use app\components\TModule;
 use app\models\User;
 use app\modules\pms\models\Client;
 use Yii;
 use yii\web\Controller;
-use yii\web\HttpException;
 
 abstract class TBaseController extends Controller
 {
@@ -218,18 +216,19 @@ abstract class TBaseController extends Controller
         }
 
         if (yii::$app->hasModule('hris')) {
-            $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
+            $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', (! User::isGuest()), [
                 self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o',  User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock',  User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Templates'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Calendar'), '//hris/calendar', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Benefits'), '//hris/benefit', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Fine'), '//hris/fine', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Benefits'), '//hris/benefit', 'lock', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Benefits'), '//hris/benefit/active', 'lock', User::hasRankGreaterThan(100) && !User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'lock', ! User::isGuest()),
+                self::addMenu(Yii::t('app', 'Fine'), '//hris/fine', 'lock', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'lock', User::isAdmin())
             ]);
         }
