@@ -29,15 +29,14 @@ use yii\helpers\Html;
 
 
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
-	 				 <?php echo $form->field($model, 'terms_and_conditions')->textInput(['maxlength' => 256]) ?>
+		 
+         <?php echo $form->field($model, 'terms_and_conditions')->textInput(['maxlength' => 256]) ?>
+         
 </div>
+
 	<div class="col-md-3">
 
-	 		
-
-
 		 <?php echo $form->field($model, 'validity')->textInput() ?>
-	 		
 
 
 		 <?php echo $form->field($model, 'amount')->textInput()  ?>
@@ -49,7 +48,7 @@ use yii\helpers\Html;
 	 <?php //}?>		
 
 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
 </div>
 

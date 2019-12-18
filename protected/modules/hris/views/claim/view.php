@@ -1,20 +1,29 @@
 <?php
-
 use app\components\useraction\UserAction;
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\Claim */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Hris'), 'url' => ['/hris']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Claims'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Hris'),
+    'url' => [
+        '/hris'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Claims'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
 	<div class=" panel ">
 
-		<div
-			class="claim-view panel-body">
+		<div class="claim-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 
 
@@ -24,68 +33,74 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'claim-detail-view',
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'claim-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
             /*'title',*/
             /*'description:html',*/
             [
-			'attribute' => 'benefit_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('benefit_id'),
-			],
+                'attribute' => 'benefit_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('benefit_id')
+            ],
             'user_id',
             'amount',
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
-            [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			],
+//             [
+// 			'attribute' => 'type_id',
+// 			'value' => $model->getType(),
+// 			],
             'created_on:datetime',
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
-        ],
-    ]) ?>
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
 
 
 <?php  echo $model->description;?>
 
 
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+		<?php
+
+     echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions(),
+    'visible' => User::isAdmin()
+]);
+?>
 
 		</div>
-</div>
- 
+	</div>
+
 
 
 	<div class=" panel ">
-				<div class=" panel-body ">
-					<div
-						class="claim-panel">
+		<div class=" panel-body ">
+			<div class="claim-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">

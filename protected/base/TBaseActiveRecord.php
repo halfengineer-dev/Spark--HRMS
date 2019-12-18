@@ -37,7 +37,6 @@ class TBaseActiveRecord extends ActiveRecord
         if (User::isAdmin()) {
             return true;
         }
-
         if (Yii::$app->controller->module->id == 'employee' && ! User::hasDepartment('HR')) {
             return false;
         }

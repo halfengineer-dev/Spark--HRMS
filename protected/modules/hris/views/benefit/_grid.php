@@ -45,13 +45,13 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            [
-                'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ],
+//             [
+//                 'attribute' => 'type_id',
+//                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+//                 'value' => function ($data) {
+//                     return $data->getType();
+//                 }
+//             ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -61,13 +61,15 @@ echo TGridView::widget([
                 }
             ],
 
+
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
-            ]
-        ]
+                'header' => '<a>Actions</a>',
+                'template' => '{view}',
+               ]
+        ] 
     ]);
-    ?>
+?>
 <?php Pjax::end(); ?>
 <script> 
 $('#bulk_delete_benefit-grid').click(function(e) {
@@ -95,5 +97,6 @@ $('#bulk_delete_benefit-grid').click(function(e) {
 		alert('Please select items to delete');
 	 }
 });
+
 </script>
 

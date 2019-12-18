@@ -11,28 +11,49 @@
  */
 namespace app\modules\hris\models\search;
 
-use Yii;
+use app\models\User;
+use app\modules\hris\models\Claim as ClaimModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\hris\models\Claim as ClaimModel;
 
 /**
  * Claim represents the model behind the search form about `app\modules\hris\models\Claim`.
  */
 class Claim extends ClaimModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'benefit_id', 'user_id', 'amount', 'state_id', 'type_id', 'created_by_id'], 'integer'],
-            [['title', 'description', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'amount',
+                    'state_id',
+                    'type_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'user_id',
+                    'description',
+                    'created_on',
+                    'created_by_id',
+                    'benefit_id'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -40,9 +61,12 @@ class Claim extends ClaimModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -52,34 +76,60 @@ class Claim extends ClaimModel
      */
     public function search($params)
     {
-        $query = ClaimModel::find();
+        $query = ClaimModel::find()->alias('c')
+            ->joinWith('createdBy as cb')
+            ->joinWith('benefit as b');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'benefit_id' => $this->benefit_id,
-            'user_id' => $this->user_id,
-            'amount' => $this->amount,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id,
+            'c.user_id' => $this->user_id,
+            'c.amount' => $this->amount,
+            'c.state_id' => $this->state_id,
+            'c.type_id' => $this->type_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'c.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.description',
+            $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'b.title',
+            $this->benefit_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.created_on',
+            $this->created_on
+        ]);
 
         return $dataProvider;
     }

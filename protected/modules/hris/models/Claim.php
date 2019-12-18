@@ -41,17 +41,13 @@ class Claim extends \app\components\TActiveRecord
 
     public static function getBenefitOptions()
     {
-//         return [
-//             "TYPE1",
-//             "TYPE2",
-//             "TYPE3"
-//         ];
-         return ArrayHelper::Map ( Benefit::findActive ()->all (), 'id', 'title' );
+ 
+        return self::listData(Benefit::findActive()->all(), 'id', 'title');
     }
 
     public static function getUserOptions()
     {
-        return User::getActiveUsers();
+        return self::listData(User::findActive()->all(), 'id', 'full_name');
     }
 
     public function getUser()
@@ -69,9 +65,9 @@ class Claim extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
+            self::STATE_INACTIVE => "Unapproved",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Approved"
         ];
     }
 
@@ -81,12 +77,21 @@ class Claim extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
+    public function isEditAllowed()
+    {
+        if (($this->state_id == self::STATE_INACTIVE || $this->state_id == self::STATE_DELETED) && ! User::isAdmin()) {
+            return false;
+        }
+
+        return $this->isAllowed();
+    }
+
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
+            self::STATE_INACTIVE => "danger",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'label label-' . $list[$this->state_id]
@@ -98,7 +103,7 @@ class Claim extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DELETED => "Approved"
         ];
     }
 
@@ -120,9 +125,6 @@ class Claim extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->user_id)) {
-                $this->user_id = self::getCurrentUser();
-            }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }

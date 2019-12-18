@@ -171,8 +171,8 @@ foreach ($projects->each() as $model) {
 		 <?php
 
 echo yii2fullcalendar::widget([
-    'id' => 'project_calender',
-    'events' => $events,
+ 'id' => 'project-' . Yii::$app->controller->action->id,
+  'events' => $events,
     'options' => [
         'lang' => 'eng',
         'ajaxEvents' => Url::to([

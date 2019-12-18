@@ -36,6 +36,7 @@ EOF;
 			 <?php
 
     echo yii2fullcalendar::widget([
+        'id' => 'record-' . Yii::$app->controller->action->id,
         'events' => Url::toRoute(['calendar-events','date'=> strtotime($date), 'user_id' => $user_id]),
         'options' => [
             'lang' => 'eng',

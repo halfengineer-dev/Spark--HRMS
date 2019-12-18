@@ -41,6 +41,7 @@ EOF;
 	<?php
 	
 	echo yii2fullcalendar::widget([
+	    'id' => 'calendar-' . Yii::$app->controller->action->id,
 	    'events' => $events,
 	    'options' => [
 	        'lang' => 'eng',
