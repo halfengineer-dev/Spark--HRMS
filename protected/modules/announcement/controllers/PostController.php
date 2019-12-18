@@ -288,10 +288,18 @@ class PostController extends TController
      */
     public function actionClone($id)
     {
-        $old = $this->findModel($id);
-
         $model = new Post();
-        $model->loadDefaultValues();
+        $old = $this->findModel($id);
+        $ids = [];
+        if (! empty($model->postUsers)) {
+            foreach ($model->postUsers as $id) {
+                $ids[] = $id->department_id;
+            }
+        }
+        $dept = new PostUser();
+        $dept->department_id = $ids;
+        
+        $dept->loadDefaultValues();
 
         $model->title = $old->title;
 
@@ -317,7 +325,8 @@ class PostController extends TController
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model
+            'model' => $model,
+            'department' => $dept
         ]);
     }
 
