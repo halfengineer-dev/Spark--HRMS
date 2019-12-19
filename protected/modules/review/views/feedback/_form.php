@@ -75,6 +75,21 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
         ]
     ]);
     ?> 
+    
+    <?php
+    echo $form->field($model, 'rating')->widget(RangeInput::classname(), [
+        'options' => [
+            'placeholder' => '(0 - 10)'
+        ],
+        'html5Container' => [
+            'style' => '90%'
+        ],
+        'html5Options' => [
+            'min' => 0,
+            'max' => 10
+        ]
+    ]);
+    ?> 
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>
 	 			</div>

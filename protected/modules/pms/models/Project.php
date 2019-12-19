@@ -672,20 +672,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getTasksCount()
     {
-        return $this->getTasks()
-            ->andWhere([
-            '!=',
-            'type_id',
-            Task::TYPE_ISSUE
-        ])
-            ->count();
-    }
-
-    public function getIssues()
-    {
-        return $this->getTasks()->andWhere([
-            'type_id' => Task::TYPE_ISSUE
-        ]);
+        return $this->getTasks()->count();
     }
 
     public function getUnderReview()
