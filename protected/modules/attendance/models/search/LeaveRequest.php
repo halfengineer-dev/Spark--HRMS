@@ -115,7 +115,7 @@ class LeaveRequest extends LeaveRequestModel
             'l.description',
             $this->description
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'l.created_on',
             $this->created_on

@@ -4,6 +4,7 @@ use app\modules\attendance\models\LeaveRequest;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
+use app\models\User;
 use yii\helpers\Url;
 
 echo TBaseDashBox::widget([
@@ -38,9 +39,20 @@ echo TBaseDashBox::widget([
             ]),
             
             'data' => LeaveRequest::getMy()->count(),
-            'header' => "Leave Requests"
+            'header' => "Leave Requests",
+            'visible' =>  User::hasRankGreaterThan(500)
+       
+        ],
+        [
+            'url' => Url::toRoute([
+                '/attendance/leave-request/my'
+            ]),
+            
+            'data' => LeaveRequest::getMy()->count(),
+            'header' => "Leave Requests",
+            'visible' => User::hasRole('Employee') && ! User::hasRankGreaterThan(500)
         ]
-    ]
+      ]
 ]);
 
 ?>

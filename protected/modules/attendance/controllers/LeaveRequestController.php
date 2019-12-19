@@ -59,6 +59,7 @@ class LeaveRequestController extends TController
                             'view',
                             'update',
                             'clone',
+                            'my',
                             'ajax',
                             'pending',
                             'monthwise-leave',
@@ -81,6 +82,7 @@ class LeaveRequestController extends TController
      */
     public function actionIndex($my = false)
     {
+       
         $searchModel = new LeaveRequestSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         if ($my) {
@@ -88,17 +90,20 @@ class LeaveRequestController extends TController
                 'l.created_by_id' => Yii::$app->user->id
             ]);
         }
-        if (User::hasRankGreaterThan(10000) && ! User::isAdmin()) {
+        if (! User::isAdmin()) {
+            if (User::hasRankGreaterThan(9000)) {
 
-            $dataProvider->query->andWhere([
-                'in',
-                'u.type_id',
-                Department::find()->select('id')
-                    ->where([
-                    'type_id' => Yii::$app->user->identity->department->type_id
-                ])
-            ]);
+                $dataProvider->query->andWhere([
+                    'in',
+                    'u.type_id',
+                    Department::find()->select('id')
+                        ->where([
+                        'type_id' => Yii::$app->user->identity->department->type_id
+                    ])
+                ]);
+            }
         }
+ 
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -126,11 +131,28 @@ class LeaveRequestController extends TController
         $dataProvider->query->andWhere([
             'l.created_by_id' => Yii::$app->user->id
         ]);
-
+        
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionMy()
+    {
+ 
+        $searchModel = new LeaveRequestSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'l.created_by_id' => Yii::$app->user->id
+        ]);
+
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+        
         ]);
     }
 
@@ -352,7 +374,6 @@ class LeaveRequestController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-
         $model = new LeaveRequest();
         $model->loadDefaultValues();
         $model->state_id = LeaveRequest::STATE_ACTIVE;
@@ -438,7 +459,6 @@ class LeaveRequestController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = LeaveRequest::findOne($id)) !== null) {
-
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
@@ -465,6 +485,7 @@ class LeaveRequestController extends TController
                 }
                 break;
             case 'pending':
+            case 'my':
             case 'index':
                 {
                     $this->menu['add'] = [
@@ -544,8 +565,8 @@ class LeaveRequestController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(

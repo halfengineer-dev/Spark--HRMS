@@ -1,5 +1,5 @@
 <?php
-
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Url;
@@ -28,19 +28,19 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="panel-body">
 
 			<div class="col-md-6">
-                <div class="panel-heading">
-                    <h4>Description :</h4>
-                </div>
-                <div class="panel-body">
-                <p>
+				<div class="panel-heading">
+					<h4>Description :</h4>
+				</div>
+				<div class="panel-body">
+					<p>
                     <?php  echo $model->description;?>
                 </p>
-			 </div>
-		</div>
+				</div>
+			</div>
 
 			<div class="col-md-6">	
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'id' => 'leave-request-detail-view',
         'model' => $model,
@@ -72,9 +72,9 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-</div>
-</div>
-<div class="panel">
+		</div>
+	</div>
+	<div class="panel">
 
 
 		<?php
@@ -82,7 +82,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
+    'states' => $model->getStateOptions(),
+    'visible' => User::hasDepartment("HR") || User::hasRankGreaterThan(9000)
 ]);
 ?>
 
@@ -95,13 +96,32 @@ echo UserAction::widget([
 			<div class="leave-request-panel">
 
 <?php
-$this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
-$this->context->addPanelUrl('Leaves - Last 30 days',Url::toRoute(['leave-request/monthwise-leave','id'=>$model->id,"month"=>1]));
-$this->context->addPanelUrl('Leaves - Last 12 months',Url::toRoute(['leave-request/monthwise-leave','id'=>$model->id,"month"=>6]));
-$this->context->addPanelUrl('Attendance - Last 30 days',Url::toRoute(['leave-request/monthwise-attendance','id'=>$model->created_by_id,"month"=>1]));
-$this->context->addPanelUrl('Attendance - Last 12 months',Url::toRoute(['leave-request/monthwise-attendance','id'=>$model->created_by_id,"month"=>12]));
-$this->context->endPanel();
+if (User::hasRankGreaterThan(500)) {
+    $this->context->startPanel();
+    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->addPanelUrl('Leaves - Last 30 days', Url::toRoute([
+        'leave-request/monthwise-leave',
+        'id' => $model->id,
+        "month" => 1
+    ]));
+    $this->context->addPanelUrl('Leaves - Last 12 months', Url::toRoute([
+        'leave-request/monthwise-leave',
+        'id' => $model->id,
+        "month" => 6
+    ]));
+    $this->context->addPanelUrl('Attendance - Last 30 days', Url::toRoute([
+        'leave-request/monthwise-attendance',
+        'id' => $model->created_by_id,
+        "month" => 1
+    ]));
+    $this->context->addPanelUrl('Attendance - Last 12 months', Url::toRoute([
+        'leave-request/monthwise-attendance',
+        'id' => $model->created_by_id,
+        "month" => 12
+    ]));
+    $this->context->addPanel('Team Leaves', 'teamLeaves', 'LeaveRequest', $model, null, false);
+    $this->context->endPanel();
+}
 ?>
 				</div>
 		</div>

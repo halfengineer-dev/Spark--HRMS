@@ -80,6 +80,9 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->role->rank_id >= 10000) {
             return true;
         }
+        if (Yii::$app->user->identity->role->rank_id >= 9000) {
+            return true;
+        }
 
         if (Yii::$app->user->identity->department->manager_id == Yii::$app->user->id) {
             return true;
@@ -325,6 +328,19 @@ class LeaveRequest extends \app\components\TActiveRecord
             'id'
         ];
         return $relations;
+    }
+
+    public function getTeamLeaves()
+    {
+        $leaves = self::find()->alias('l')
+            ->joinWith('createdBy as u')
+            ->where([
+            'in',
+            'u.type_id',
+            $this->createdBy->type_id
+        ]);
+
+        return $leaves;
     }
 
     public function getOneMonthLeaves()
@@ -704,6 +720,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         $past_leave_ids = self::getFutureLeaves(true);
         $future_leave_ids = self::getFutureLeaves();
         $total_leave_ids = array_merge($past_leave_ids, $future_leave_ids);
+
         $query = LeaveRequest::find()->andWhere([
             'in',
             'id',
