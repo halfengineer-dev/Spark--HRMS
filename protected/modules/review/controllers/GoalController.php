@@ -361,7 +361,18 @@ class GoalController extends TController
 
     public function actionPendingGoals()
     {
+        $ids = Goal::find()->select('user_id')
+            ->where([
+            'state_id' => Goal::STATE_INACTIVE
+        ])
+            ->distinct('user_id')
+            ->column();
         $query = User::find();
+        $query = $query->andWhere([
+            'not in',
+            'id',
+            $ids
+        ]);
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $users = User::getActiveUsers();
@@ -420,7 +431,7 @@ class GoalController extends TController
             ->andFilterWhere([
             'not',
             [
-                't.state_id' => GOAL::STATE_COMPLETED
+                't.state_id' => GOAL::STATE_DELETED
             ]
         ])
             ->joinWith('user as u')

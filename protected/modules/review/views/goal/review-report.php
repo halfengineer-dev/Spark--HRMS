@@ -113,7 +113,7 @@ use yii\helpers\VarDumper;
 					<tr style="border: 1px solid #999">
 						<td width="15%" style="border: 1px solid #999"><b>Average Working
 								Hours </b></td>
-						<td width="15%" style="border: 1px solid #999"><?php if(!empty($review_data)){ echo $review_data['working_hour']; }?> Hours</td>
+						<td width="15%" style="border: 1px solid #999"><?php if(!empty($review_data)){ echo $review_data['working_hour']; }?></td>
 						<td width="15%" style="border: 1px solid #999"><b> Average Morning
 								time</b></td>
 						<td width="15%" style="border: 1px solid #999"><?php echo $avg ?></td>

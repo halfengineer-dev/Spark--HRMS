@@ -488,8 +488,10 @@ class Record extends \app\components\TActiveRecord
             ->orderBy('created_on ASC')
             ->one();
         if ($event != null) {
+           
             $this->in_time = strtotime($event->time);
         }
+      
         return $this->in_time;
     }
 
@@ -501,6 +503,7 @@ class Record extends \app\components\TActiveRecord
         if ($event != null) {
             $this->out_time = strtotime($event->time);
         }
+       
         return $this->out_time;
     }
 
@@ -516,6 +519,7 @@ class Record extends \app\components\TActiveRecord
         if ($this->type_id == Record::TYPE_AUTO) {
             $in_time = $this->getInTimeOptions();
             $out_time = $this->getOutTimeOptions();
+          
             if ($out_time) {
                 $this->total_time = (integer) $out_time - (integer) $in_time;
                 return $this->total_time;

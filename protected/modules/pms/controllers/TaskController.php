@@ -140,11 +140,6 @@ class TaskController extends TController
         }
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
-        $dataProvider->query->andWhere([
-            '!=',
-            't.type_id',
-            Task::TYPE_ISSUE
-        ]);
 
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -259,30 +254,6 @@ class TaskController extends TController
         $this->updateMenuItems();
         return $this->render('reassign', [
             'model' => $model
-        ]);
-    }
-
-    public function actionIssue($id)
-    {
-        $searchModel = new TaskSearch();
-        $params = Yii::$app->request->queryParams;
-
-        if (is_numeric($id)) {
-            $project = Project::findOne($id);
-            if (is_null($project)) {
-                throw new NotFoundHttpException('The requested project does not exist.');
-            }
-            $searchModel->project_id = $project->id;
-            $params['Task']['project_id'] = $project->id;
-        }
-        $dataProvider = $searchModel->search($params);
-        $dataProvider->query->andWhere([
-            't.type_id' => Task::TYPE_ISSUE
-        ]);
-        $this->updateMenuItems();
-        return $this->renderAjax('issues', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
         ]);
     }
 
