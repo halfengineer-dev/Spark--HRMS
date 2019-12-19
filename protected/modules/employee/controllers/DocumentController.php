@@ -186,6 +186,7 @@ class DocumentController extends TController
         $model = $this->findModel($id);
         $content = $model->content;
         $mpdf = new TPdfWriter([
+            'mode' => 'c',
             'format' => 'A4',
             'fontsize' => '11',
             'margin_left' => 10,
