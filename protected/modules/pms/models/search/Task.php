@@ -25,12 +25,13 @@ class Task extends TaskModel
             [
                 [
                     'id',
+                    'type_id',
                     'state_id',
                     'platform_id',
                     'test_request_id',
                     'duplicate_id',
                     'estimated_time',
-                    'actual_time',
+                    'actual_time'
                 ],
                 'integer'
             ],
@@ -38,8 +39,7 @@ class Task extends TaskModel
                 [
                     'created_by_id',
                     'assign_to_id',
-                    'type_id',
-                    'priority_id',
+                    'priority_id'
                 ],
                 'string'
             ],
@@ -91,9 +91,7 @@ class Task extends TaskModel
         $query = TaskModel::find()->alias('t')
             ->joinWith('project as p')
             ->joinWith('createdBy as u')
-            ->joinWith('assignTo as a')
-            ->joinWith('type as tp');
-
+            ->joinWith('assignTo as a');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -130,7 +128,7 @@ class Task extends TaskModel
         ])
             ->andFilterWhere([
             'like',
-            'tp.title',
+            't.type_id',
             $this->type_id
         ])
             ->andFilterWhere([
@@ -143,8 +141,7 @@ class Task extends TaskModel
             't.conclusion',
             $this->conclusion
         ])
-            ->
-        andFilterWhere([
+            ->andFilterWhere([
             'like',
             'u.full_name',
             $this->created_by_id
