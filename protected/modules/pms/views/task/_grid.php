@@ -75,9 +75,16 @@ if (User::isAdmin()) {
                 }
             ],
             [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getTypes();
+                }
+            ],
+            [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
-                //'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
+                // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
                 'value' => function ($data) {
                     return isset($data->milestone) ? $data->milestone : '';
                 }

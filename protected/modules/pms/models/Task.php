@@ -106,6 +106,12 @@ class Task extends \app\components\TActiveRecord
         return self::listData(TaskType::findActive()->all());
     }
 
+    public function getTypes()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+    
     public static function getStateWorkflow()
     {
         return [
@@ -524,7 +530,7 @@ class Task extends \app\components\TActiveRecord
             'id' => 'type_id'
         ]);
     }
-
+   
     /**
      *
      * @return \yii\db\ActiveQuery
