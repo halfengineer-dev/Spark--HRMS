@@ -83,14 +83,11 @@ echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
     'states' => $model->getStateOptions(),
-    'visible' => User::hasDepartment("HR") || User::hasRankGreaterThan(9000)
+    'visible' => User::hasDepartment("HR") || User::hasRankGreaterThan(10000)
 ]);
 ?>
 
 	</div>
-
-
-
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="leave-request-panel">
