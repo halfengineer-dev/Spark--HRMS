@@ -2,6 +2,7 @@
 use app\components\TGridView;
 use app\models\User;
 use app\modules\pms\models\Task;
+use app\modules\todo\widgets\TodoFormListWidget;
 use yii\helpers\Html;
 use yii\helpers\Url;
 /**
@@ -109,4 +110,5 @@ $('#bulk_delete_team-grid').click(function(e) {
 </script>
 		</div>
 	</div>
+<?= TodoFormListWidget::widget(['page' => 5]); ?>
 </div>

@@ -1,7 +1,7 @@
 <?php
-use app\components\useraction\UserAction;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\Fine */
 
@@ -46,7 +46,11 @@ echo \app\components\TDetailView::widget([
             /*'title',*/
             /*'description:html',*/
             'end_time:datetime',
-            'user_id',
+            [
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('user_id')
+            ],
             'amount',
             /*[
 			'attribute' => 'state_id',

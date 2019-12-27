@@ -277,6 +277,13 @@ class Claim extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
+    
+    public function getUserDetail()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'user_id'
+        ]);
+    }
 
     public static function getHasManyRelations()
     {
@@ -287,7 +294,6 @@ class Claim extends \app\components\TActiveRecord
             'Feed',
             'model_id'
         ];
-        return $relations;
     }
 
     public static function getHasOneRelations()
@@ -300,6 +306,11 @@ class Claim extends \app\components\TActiveRecord
         ];
         $relations['created_by_id'] = [
             'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['user_id'] = [
+            'userDetail',
             'User',
             'id'
         ];

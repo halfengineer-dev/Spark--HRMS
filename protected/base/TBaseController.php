@@ -156,7 +156,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'QA'), '//qa/type', 'question', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor-type', 'question', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/type', 'lock', User::isAdmin())
+                self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/type', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Categories'), '//todo/category', 'lock', User::isAdmin())
             ])
         ];
         if (yii::$app->hasModule('company')) {
