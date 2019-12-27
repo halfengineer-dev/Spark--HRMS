@@ -46,7 +46,7 @@ use yii\helpers\Html;
  * @property string $update_time
  * @property integer $assign_to_id
  * @property integer $created_by_id === Related data ===
- * @property User $createdBy
+ * @property User $createdByhttp://192.168.10.21/yii2/promis-one-1066/merge_requests/400
  * @property TestPlan $testPlan
  * @property Type $type
  * @property Project $project
@@ -146,29 +146,56 @@ class Request extends \app\components\TActiveRecord
             'class' => 'label label-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
-    public static function getActionOptions()
+    
+    public function getActionOptions()
     {
-        if (User::hasRankGreaterThan(9000)) {
-            return [
-                self::STATE_REJECTED => "Reject",
-                self::STATE_ASSIGNED => "Assign",
-                self::STATE_INPROGRESS => "InProgress",
-                self::STATE_INREVIEW => "InReview",
-                self::STATE_CLOSED => "Close",
-                self::STATE_HOLD => "Hold",
-                self::STATE_COMPLETED => "Completed"
-            ];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
         }
+        
+        return $allowed_states;
+    }
+    
+    public static function getStateWorkflow()
+    {
         return [
-            self::STATE_REJECTED => "Reject",
-            self::STATE_ASSIGNED => "Assign",
-            self::STATE_INPROGRESS => "InProgress",
-            self::STATE_INREVIEW => "InReview",
-            self::STATE_HOLD => "Hold"
+            self::STATE_REJECTED => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_ASSIGNED => [
+                self::STATE_INPROGRESS,
+                self::STATE_HOLD,
+                self::STATE_COMPLETED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_INPROGRESS => [
+                self::STATE_INREVIEW,
+                self::STATE_HOLD,
+                self::STATE_COMPLETED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_INREVIEW => [
+                self::STATE_ASSIGNED,
+                self::STATE_COMPLETED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_COMPLETED => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_HOLD => [
+                self::STATE_ASSIGNED,
+                self::STATE_CLOSED
+            ],
+            self::STATE_CLOSED => [
+                self::STATE_ASSIGNED
+            ]
         ];
     }
-
+    
     public static function getResultOptions()
     {
         return [

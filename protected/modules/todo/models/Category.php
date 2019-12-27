@@ -12,7 +12,6 @@
 namespace app\modules\todo\models;
 
 use app\models\User;
-use app\modules\todo\models\search\Task;
 use Yii;
 
 /**
