@@ -46,7 +46,7 @@ use yii\helpers\Html;
  * @property string $update_time
  * @property integer $assign_to_id
  * @property integer $created_by_id === Related data ===
- * @property User $createdBy
+ * @property User $createdByhttp://192.168.10.21/yii2/promis-one-1066/merge_requests/400
  * @property TestPlan $testPlan
  * @property Type $type
  * @property Project $project
@@ -191,8 +191,7 @@ class Request extends \app\components\TActiveRecord
                 self::STATE_CLOSED
             ],
             self::STATE_CLOSED => [
-                self::STATE_ASSIGNED,
-                self::STATE_CLOSED
+                self::STATE_ASSIGNED
             ]
         ];
     }
