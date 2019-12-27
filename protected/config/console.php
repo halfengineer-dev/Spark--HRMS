@@ -153,4 +153,7 @@ $config['modules']['helpdesk'] = [
 $config['modules']['announcement'] = [
     'class' => 'app\modules\announcement\Module'
 ];
+$config['modules']['todo'] = [
+    'class' => 'app\modules\todo\Module'
+];
 return $config;

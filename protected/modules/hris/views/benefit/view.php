@@ -1,7 +1,7 @@
 <?php
-use app\components\useraction\UserAction;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\Benefit */
 

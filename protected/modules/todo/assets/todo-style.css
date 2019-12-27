@@ -1,0 +1,32 @@
+.strike-through {
+	text-decoration: line-through;
+}
+
+.d-flex {
+	display: flex;
+}
+
+.team-list.chat-list-side.info li .inline {
+	padding-left: 15px !important;
+}
+
+.mt-10 {
+	margin-top: 10px
+}
+
+.mt-0 {
+	margin-top: 0px !important;
+}
+
+.pb-0 {
+	padding-bottom: 0px !important;
+}
+
+.strike-through span.name a, .strike-through .menu-info a {
+	color: #00a65a99;
+}
+.content-section #task-form
+{
+	width:70%;
+	margin:auto;
+}
