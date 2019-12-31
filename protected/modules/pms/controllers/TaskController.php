@@ -331,7 +331,12 @@ class TaskController extends TController
                 throw new HttpException(403, Yii::t('app', 'Discarded bug cannot be converted to task.'));
             }
             $model->title = $issue->title;
+
             $model->description = $issue->description;
+            if(! empty($issue->getFiles()))
+            foreach ($issue->getFiles()->each() as $file) {
+                $model->description .= $file->linkify();
+            }
             $model->test_request_id = $issue->test_request_id;
             $model->project_id = $issue->testRequest->project->id;
 

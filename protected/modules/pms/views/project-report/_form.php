@@ -14,13 +14,14 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
+        //'layout' => 'horizontal',
         'id' => 'project-report-form'
     ]);
 
     echo $form->errorSummary($model);
     ?>
 
+<div class="col-md-9">
         <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		
 
@@ -31,9 +32,9 @@ use yii\helpers\Html;
 
 		 <?php echo  $form->field($model, 'learnings')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'learnings')->textarea(['rows' => 6]); ?>
 	 		
-
-
-		 <?php // echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+</div>
+<div class="col-md-3">
+		 <?php  echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
 
 
@@ -51,7 +52,7 @@ use yii\helpers\Html;
 
 		 <?php  // echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
 	 		
-
+</div>
 
 	   <div class="form-group">
 		<div
