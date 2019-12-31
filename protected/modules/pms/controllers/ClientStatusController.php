@@ -87,6 +87,10 @@ class ClientStatusController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
+            if (!$project->isAllowed())
+            {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
             $searchModel->project_id = $project->id;
             $params['ClientStatus']['project_id'] = $project->id;
         }

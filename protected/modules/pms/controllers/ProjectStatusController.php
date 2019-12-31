@@ -107,6 +107,9 @@ class ProjectStatusController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
             $searchModel->project_id = $project->id;
             $params['ProjectStatus']['project_id'] = $project->id;
         }
@@ -140,6 +143,9 @@ class ProjectStatusController extends TController
             $project = Project::findOne($id);
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $searchModel->project_id = $project->id;
             $params['ProjectStatus']['project_id'] = $project->id;
@@ -197,6 +203,9 @@ class ProjectStatusController extends TController
             }
             if (! $project->isActive()) {
                 throw new NotFoundHttpException('The requested Project is not in a valid state.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $model->project_id = $id;
         }

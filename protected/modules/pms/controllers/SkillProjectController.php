@@ -96,6 +96,9 @@ class SkillProjectController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
             $searchModel->project_id = $project->id;
             $params['SkillProject']['project_id'] = $project->id;
         }
@@ -147,6 +150,9 @@ class SkillProjectController extends TController
             $project = Project::findOne($id);
             if ($project == null) {
                 throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $model->project_id = $id;
         }

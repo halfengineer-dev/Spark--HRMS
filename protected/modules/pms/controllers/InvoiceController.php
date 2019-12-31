@@ -93,6 +93,10 @@ class InvoiceController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
+            if (!$project->isAllowed())
+            {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
             $searchModel->project_id = $project->id;
             $params['Invoice']['project_id'] = $project->id;
         }
@@ -148,6 +152,10 @@ class InvoiceController extends TController
             $project = Project::findOne($id);
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            if (!$project->isAllowed())
+            {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
 
             $model->project_id = $id;

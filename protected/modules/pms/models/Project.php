@@ -674,6 +674,20 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->getTasks()->count();
     }
+    
+    
+    public function getMeetings()
+    {
+        return $this->hasMany(Meeting::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+    
+    public function getMeetingsCount()
+    {
+        return $this->getMeetings()->count();
+    }
+    
 
     public function getUnderReview()
     {
