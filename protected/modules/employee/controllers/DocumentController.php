@@ -134,9 +134,12 @@ class DocumentController extends TController
         }
         if ($model->load($post)) {
             $model->title = $model->type . '-' . $employee->full_name;
-            $model->updateContent();
-            if ($model->save()) {
 
+            if ($model->save()) {
+                $model->updateContent();
+                $model->updateAttributes([
+                    'content'
+                ]);
                 return $this->redirect([
                     'view',
                     'id' => $model->id
