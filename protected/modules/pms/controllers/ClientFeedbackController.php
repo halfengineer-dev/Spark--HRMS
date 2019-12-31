@@ -96,6 +96,9 @@ class ClientFeedbackController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
             $searchModel->project_id = $project->id;
             $params['ClientFeedback']['project_id'] = $project->id;
         }
@@ -146,10 +149,14 @@ class ClientFeedbackController extends TController
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
+
             if ($project) {
                 $model->project_id = $id;
             } else {
                 throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
         }
 

@@ -130,6 +130,9 @@ class RequestController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
             $searchModel->project_id = $project->id;
             $params['Request']['project_id'] = $project->id;
         }
@@ -197,6 +200,7 @@ class RequestController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+
     public function actionTeamRequest()
     {
         $searchModel = new RequestSearch();
@@ -212,7 +216,7 @@ class RequestController extends TController
         ])->andWhere([
             'manager_id' => Yii::$app->user->id
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -282,6 +286,9 @@ class RequestController extends TController
         $project = Project::findOne($id);
         if ($project == null) {
             throw new NotFoundHttpException('The requested Project does not exist.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
         $model->project_id = $project->id;
 

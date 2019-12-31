@@ -99,21 +99,21 @@ class FileController extends TController
                         'allow' => true,
                         'roles' => [
                             '@'
-                            ]
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'mass',
+                            'clear',
+                            'delete'
                         ],
-                        [
-                            'actions' => [
-                                'mass',
-                                'clear',
-                                'delete'
-                            ],
-                            'allow' => true,
-                            'groups' => [
-                                'Directors'
-                            ]
+                        'allow' => true,
+                        'groups' => [
+                            'Directors'
                         ]
                     ]
-                ],
+                ]
+            ],
             'verbs' => [
                 'class' => \yii\filters\VerbFilter::class,
                 'actions' => [
@@ -130,7 +130,7 @@ class FileController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id=null)
+    public function actionIndex($id = null)
     {
         $searchModel = new FileSearch();
         $params = Yii::$app->request->queryParams;
@@ -138,6 +138,9 @@ class FileController extends TController
             $project = Project::findOne($id);
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $searchModel->project_id = $project->id;
             $params['File']['project_id'] = $project->id;
@@ -158,7 +161,6 @@ class FileController extends TController
 
     public function actionFiles($file)
     {
-        
         if (strstr($file, '..')) {
             throw new NotFoundHttpException(\Yii::t('app', "File not found"));
         }

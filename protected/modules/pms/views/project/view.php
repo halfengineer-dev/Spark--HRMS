@@ -58,7 +58,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'task/project',
                             'id' => $model->id
                         ]));
-                    
+
                         $this->context->addPanelUrl('Teams [' . $model->getTeams()
                             ->count() . ']', Url::toRoute([
                             'team/index',
@@ -137,6 +137,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
+                      
+                        $this->context->addPanelUrl('Meetings [' . $model->getMeetingsCount() . ']', Url::toRoute([
+                                '/pms/meeting/project/',
+                                'id' => $model->id
+                            ]));
+                       
 
                         $this->context->endPanel();
                         ?>

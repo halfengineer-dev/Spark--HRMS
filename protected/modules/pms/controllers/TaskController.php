@@ -130,10 +130,14 @@ class TaskController extends TController
     {
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $searchModel->project_id = $project->id;
             $params['Task']['project_id'] = $project->id;
@@ -293,6 +297,9 @@ class TaskController extends TController
             $project = Project::findOne($id);
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
