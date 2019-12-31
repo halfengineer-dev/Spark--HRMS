@@ -46,7 +46,7 @@ class ResponseController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -115,6 +115,11 @@ class ResponseController extends TController
      */
     public function actionAdd($id)
     {
+        return $this->redirect([
+            'post/response',
+            'id' => $id
+        ]);
+
         $model = new Response();
         $model->loadDefaultValues();
         $model->state_id = Response::STATE_ACTIVE;
@@ -229,7 +234,7 @@ class ResponseController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Response::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

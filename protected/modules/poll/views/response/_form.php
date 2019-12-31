@@ -32,7 +32,7 @@ echo $form->errorSummary($model);
      <?php  echo $form->field($model, 'answer')->radioList(Response::getQuestionOptions($model->question_id), ['prompt' => '']) ->label(false) ?>
      
       
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+	<?php if(User::isAdmin()){?>	 <?php //echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 

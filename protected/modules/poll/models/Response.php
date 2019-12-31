@@ -113,23 +113,19 @@ class Response extends \app\components\TActiveRecord
         return isset($list[$answer_id]) ? $list[$answer_id] : 'Not Defined';
     }
 
-    public static function calculatePercentage($question_id, $answer_id)
+    public static function total($question_id)
     {
-        $answersCount = Response::find()->where([
+        return Response::find()->where([
+            'question_id' => $question_id
+        ])->count();
+    }
+
+    public static function calculate($question_id, $answer_id)
+    {
+        return Response::find()->where([
             'question_id' => $question_id,
             'answer' => $answer_id
         ])->count();
-
-        $totalAnswers = Response::find()->where([
-            'question_id' => $question_id
-        ])->count();
-        if (! empty($totalAnswers)) {
-
-            $average = $answersCount * 100 / $totalAnswers;
-
-            return round($average);
-        } else
-            return 0;
     }
 
     public function beforeValidate()
@@ -206,6 +202,16 @@ class Response extends \app\components\TActiveRecord
                 'targetClass' => Post::className(),
                 'targetAttribute' => [
                     'question_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'question_id'
+                ],
+                'unique',
+                'targetAttribute' => [
+                    'question_id',
+                    'created_by_id'
                 ]
             ],
             [

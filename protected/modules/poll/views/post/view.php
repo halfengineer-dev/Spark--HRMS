@@ -33,21 +33,41 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
 			<div class="col-md-6">
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'id' => 'post-detail-view',
         'model' => $model,
+        'columns'=>1,
         'options' => [
             'class' => 'table table-bordered'
         ],
         'attributes' => [
             'id',
             'question',
-            'option_1',
-            'option_2',
-            'option_3',
-            'option_4',
-            'option_5',
+            [
+                'attribute' => 'option_1',
+                'format' => 'raw',
+                'value' => $model->option_1 . ' [ '. Response::calculate($model->id, 0) . ' ] '
+            ],
+            [
+                'attribute' => 'option_2',
+                'format' => 'raw',
+                'value' => $model->option_2 . ' [ '. Response::calculate($model->id, 1) . ' ] '
+            ],
+            [
+                'attribute' => 'option_3',
+                'format' => 'raw',
+                'value' => $model->option_3 . ' [ '. Response::calculate($model->id, 2) . ' ] '
+            ],
+            [
+                'attribute' => 'option_4',
+                'format' => 'raw',
+                'value' => $model->option_4 . ' [ '. Response::calculate($model->id, 3) . ' ] '
+            ], [
+                'attribute' => 'option_5',
+                'format' => 'raw',
+                'value' => $model->option_5 . ' [ '. Response::calculate($model->id, 4) . ' ] '
+            ],
             /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -72,12 +92,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php
 
 $response = Response::getQuestionOptions($model->id);
-
+$total = Response::total($model->id);
 $result = [];
 foreach ($response as $key => $data) {
     $result[] = [
         'name' => $data,
-        'y' => Response::calculatePercentage($model->id, $key),
+        'y' => Response::calculate($model->id, $key) * 100 / $total,
         'colorByPoint' => true
     ];
 }
@@ -87,7 +107,7 @@ echo Highcharts::widget([
         'highcharts-3d',
         'modules/exporting'
     ],
-    
+
     'options' => [
         'credits' => array(
             'enabled' => false
@@ -115,7 +135,7 @@ echo Highcharts::widget([
                 'showInLegend' => true
             ]
         ],
-        
+
         'htmlOptions' => [
             'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
         ],
@@ -123,7 +143,7 @@ echo Highcharts::widget([
             [
                 'name' => 'Total Count',
                 'colorByPoint' => true,
-                
+
                 'data' => $result
             ]
         ]
@@ -153,9 +173,9 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Users', 'users', 'PollUser', $model /*,null,true*/);
-$this->context->addPanel('Responses', 'responses', 'Response', $model /*,null,true*/);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
+$this->context->addPanel('Responses', 'responses', 'Response', $model /* ,null,true */);
+$this->context->addPanel('Users', 'users', 'PollUser', $model /* ,null,true */);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
