@@ -42,9 +42,10 @@ class ProjectReport extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Success",
+            "Progress",
+            "Closure",
+            "Failure",
         ];
     }
 
@@ -222,8 +223,8 @@ class ProjectReport extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
-            'content' => Yii::t('app', 'Content'),
-            'learnings' => Yii::t('app', 'Learnings'),
+            'content' => Yii::t('app', 'Status'),
+            'learnings' => Yii::t('app', 'Action Items'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'show_in_portfolio' => Yii::t('app', 'Show In Portfolio'),

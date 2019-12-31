@@ -62,7 +62,6 @@ class File extends \app\components\TActiveRecord
             self::TYPE_URL => "URL"
         ];
     }
-
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -115,6 +114,7 @@ class File extends \app\components\TActiveRecord
                     'type_id',
                     'created_by_id'
                 ],
+
                 'required'
             ],
             [
@@ -156,13 +156,26 @@ class File extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'name'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'name',
                     'key',
                     'model_type'
                 ],
                 'trim'
             ],
-
+            [
+                [
+                    'type'
+                ],
+                'file',
+                'skipOnEmpty' => true,
+                'extensions' => 'png,jpg,jpeg,pdf'
+            ],
             [
                 [
                     'type_id'
@@ -351,7 +364,7 @@ class File extends \app\components\TActiveRecord
         $attachment->key = $filename;
 
         if (! $attachment->save()) {
-           
+
             return null;
         }
         return $attachment;
