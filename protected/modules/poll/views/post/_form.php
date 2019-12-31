@@ -22,12 +22,12 @@ $form = TActiveForm::begin([
 						
 //echo $form->errorSummary($model);	
 ?>
+ <?php echo $form->field($model, 'question')->textInput(['maxlength' => 255]) ?>
 
 
+<div class="col-md-6">
 
-
-
-		 <?php echo $form->field($model, 'question')->textInput(['maxlength' => 255]) ?>
+		
 	 		
 
 
@@ -40,8 +40,12 @@ $form = TActiveForm::begin([
 
 
 		 <?php echo $form->field($model, 'option_3')->textInput(['maxlength' => 255])  ?>
+		 
+		 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+	 <?php }?>		
+		 </div>
 	 		
-
+<div class="col-md-6">
 
 		 <?php echo $form->field($model, 'option_4')->textInput(['maxlength' => 255])  ?>
 	 		
@@ -51,14 +55,10 @@ $form = TActiveForm::begin([
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-	 <?php }?>		
-
-
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
 
-
+</div>
 	   <div class="form-group">
 		<div
 			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">

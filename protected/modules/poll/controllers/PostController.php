@@ -52,7 +52,7 @@ class PostController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
                     ],
                     [
@@ -64,8 +64,7 @@ class PostController extends TController
                             'ajax',
                             'assign',
                             'clone',
-                            'export',
-
+                            'export'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -78,7 +77,7 @@ class PostController extends TController
                             'view'
                         ],
                         'allow' => true,
-                        'ranks' => [
+                        'roles' => [
                             '@'
                         ]
                     ]
@@ -376,7 +375,7 @@ class PostController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Post::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -503,6 +502,13 @@ class PostController extends TController
                         ]
                     ];
                     if ($model != null) {
+
+                        $this->menu['response'] = [
+                            'label' => '<span class="glyphicon glyphicon-pencil"> Response</span>',
+                            'title' => Yii::t('app', 'Response'),
+                            'url' => $model->getUrl('response')
+                        ];
+
                         $this->menu['export'] = array(
                             'label' => '<span class="fa fa-cloud-download">Export</span>',
                             'title' => Yii::t('app', 'Export'),
@@ -515,10 +521,7 @@ class PostController extends TController
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('clone')
                         );
 
                         $this->menu['update'] = [
