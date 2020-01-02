@@ -867,22 +867,22 @@ class RecordController extends TController
             $result['user_id'] = $user->resume_id != null ? $user->resume_id : "";
             $result['emp_code'] = $user != null ? $user->emp_code : "";
             $result['full_name'] = $user->user->full_name;
-            $result['date_of_birth'] = $user->profile != null ? $user->date_of_birth : "";
-            $result['joining_date'] = $user->profile != null ? $user->joining_date : "";
+            $result['date_of_birth'] = $user != null ? $user->date_of_birth : "";
+            $result['joining_date'] = $user != null ? $user->joining_date : "";
             $result['Department'] = $user->user->department != null ? $user->user->department : null;
-            $result['Designation'] = $user->profile != null ? $user->designation : "Trainee";
+            $result['Designation'] = $user != null ? $user->designation : "Trainee";
 
-            $result['Current Status'] = $user->getUserExitInProgress() ? "Resigned" : $user->getState();
-            if ($user->isAfterJoinDate($year, $month)) {
+            $result['Current Status'] = $user->user->getUserExitInProgress() ? "Resigned" : $user->getState();
+            if ($user->user->isAfterJoinDate($year, $month)) {
                 $result['Current Status'] = "New Joinee";
             }
             $number = cal_days_in_month(CAL_GREGORIAN, $month, $year);
             for ($i = 1; $i <= $number; $i ++) {
 
                 $mark = null;
-                $state = $user->getAttandanceState($i, $month, $year, $user->id);
+                $state = $user->user->getAttandanceState($i, $month, $year, $user->id);
                 if ($state == "P") {
-                    $attendance = $user->getAttendanceModel($i, $month, $year);
+                    $attendance = $user->user->getAttendanceModel($i, $month, $year);
                     if ($attendance != null && $attendance->isDelayed()) {
                         $mark = $attendance->getTotalWorkHours();
                     }
@@ -890,18 +890,18 @@ class RecordController extends TController
                 $result[$i] = $state . $mark;
             }
 
-            $result['Present'] = $user->getPresentDays($month, $year);
-            $result['WeeklyOff'] = $user->getWeeklyOff($month, $year);
-            $result['OfficialOff'] = $user->getOfficialOff($month, $year);
-            $result['Leaves'] = $user->getTotalLeaves($month, $year);
-            $result['ExtraPayable'] = $user->getExtraPayable($month, $year);
-            $result['ExtraNotPayable'] = $user->getExtraNotPayable($month, $year);
-            $result['Total Days Of Month'] = $user->getTotalDays($month, $year);
-            $salary = $user->lastSalary();
+            $result['Present'] = $user->user->getPresentDays($month, $year);
+            $result['WeeklyOff'] = $user->user->getWeeklyOff($month, $year);
+            $result['OfficialOff'] = $user->user->getOfficialOff($month, $year);
+            $result['Leaves'] = $user->user->getTotalLeaves($month, $year);
+            $result['ExtraPayable'] = $user->user->getExtraPayable($month, $year);
+            $result['ExtraNotPayable'] = $user->user->getExtraNotPayable($month, $year);
+            $result['Total Days Of Month'] = $user->user->getTotalDays($month, $year);
+            $salary = $user->user->lastSalary();
             $result['Salary'] = $salary != null ? $salary->in_hand : "";
             $result['Bank Account'] = "";
-            if ($user->profile != null) {
-                $result['Bank Account'] = isset($user->profile->banks) ? $user->profile->banks->account : '';
+            if ($user != null) {
+                $result['Bank Account'] = isset($user->banks) ? $user->banks->account : '';
             }
             $result['CTC'] = $salary != null ? $salary->ctc : "";
             $data[] = $result;
