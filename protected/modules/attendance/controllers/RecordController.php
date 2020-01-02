@@ -814,13 +814,13 @@ class RecordController extends TController
             $year = date('Y', strtotime($ndate));
         }
 
-        $query = User::find()->andWhere([
-            'not in',
-            'role_id',
-            [
-                User::ROLE_ADMIN
-            ]
-        ]);
+//         $query = User::find()->andWhere([
+//             'not in',
+//             'role_id',
+//             [
+//                 User::ROLE_ADMIN
+//             ]
+//         ]);
         $result = [];
         $data = [];
         $user_ids = [];
@@ -840,37 +840,37 @@ class RecordController extends TController
                     'exit_date' => null
                 ]
             ]);
-
+            
           
-            if (! empty($profile)) {
-                foreach ($profile->each() as $user) {
-                    $user_ids[] = $user->resume_id;
-                }
-            }
-            $query = $query->andWhere([
-                'in',
-                'id',
-                $user_ids
-            ])
-                ->andWhere([
-                '!=',
-                'role_id',
-                User::ROLE_ADMIN
-            ])
-                ->orderBy([
-                'full_name' => SORT_ASC
-            ]);
+//             if (! empty($profile)) {
+//                 foreach ($profile->each() as $user) {
+//                     $user_ids[] = $user->resume_id;
+//                 }
+//             }
+//             $query = $query->andWhere([
+//                 'in',
+//                 'id',
+//                 $user_ids
+//             ])
+//                 ->andWhere([
+//                 '!=',
+//                 'role_id',
+//                 User::ROLE_ADMIN
+//             ])
+//                 ->orderBy([
+//                 'full_name' => SORT_ASC
+//             ]);
         }
 
-        foreach ($query->each() as $user) {
+        foreach ($profile->each() as $user) {
             $bank_account = '';
-            $result['user_id'] = $user->profile->resume_id != null ? $user->profile->resume_id : "";
-            $result['emp_code'] = $user->profile != null ? $user->profile->emp_code : "";
-            $result['full_name'] = $user->full_name;
-            $result['date_of_birth'] = $user->profile != null ? $user->profile->date_of_birth : "";
-            $result['joining_date'] = $user->profile != null ? $user->profile->joining_date : "";
-            $result['Department'] = $user->department != null ? $user->department : null;
-            $result['Designation'] = $user->profile != null ? $user->profile->designation : "Trainee";
+            $result['user_id'] = $user->resume_id != null ? $user->resume_id : "";
+            $result['emp_code'] = $user != null ? $user->emp_code : "";
+            $result['full_name'] = $user->user->full_name;
+            $result['date_of_birth'] = $user->profile != null ? $user->date_of_birth : "";
+            $result['joining_date'] = $user->profile != null ? $user->joining_date : "";
+            $result['Department'] = $user->user->department != null ? $user->user->department : null;
+            $result['Designation'] = $user->profile != null ? $user->designation : "Trainee";
 
             $result['Current Status'] = $user->getUserExitInProgress() ? "Resigned" : $user->getState();
             if ($user->isAfterJoinDate($year, $month)) {
