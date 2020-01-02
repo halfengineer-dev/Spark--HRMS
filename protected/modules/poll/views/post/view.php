@@ -1,10 +1,10 @@
 <?php
+use app\base\BasePageHeader;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\poll\models\Response;
 use app\modules\workflow\widgets\UserAction;
 use miloschuman\highcharts\Highcharts;
-use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\poll\models\Post */
 
@@ -37,7 +37,7 @@ $this->params['breadcrumbs'][] = (string) $model;
     echo \app\components\TDetailView::widget([
         'id' => 'post-detail-view',
         'model' => $model,
-        'columns'=>1,
+        'columns' => 1,
         'options' => [
             'class' => 'table table-bordered'
         ],
@@ -47,26 +47,27 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'option_1',
                 'format' => 'raw',
-                'value' => $model->option_1 . ' [ '. Response::calculate($model->id, 0) . ' ] '
+                'value' => $model->option_1 . ' [ ' . Response::calculate($model->id, 1) . ' ] '
             ],
             [
                 'attribute' => 'option_2',
                 'format' => 'raw',
-                'value' => $model->option_2 . ' [ '. Response::calculate($model->id, 1) . ' ] '
+                'value' => $model->option_2 . ' [ ' . Response::calculate($model->id, 2) . ' ] '
             ],
             [
                 'attribute' => 'option_3',
                 'format' => 'raw',
-                'value' => $model->option_3 . ' [ '. Response::calculate($model->id, 2) . ' ] '
+                'value' => $model->option_3 . ' [ ' . Response::calculate($model->id, 3) . ' ] '
             ],
             [
                 'attribute' => 'option_4',
                 'format' => 'raw',
-                'value' => $model->option_4 . ' [ '. Response::calculate($model->id, 3) . ' ] '
-            ], [
+                'value' => $model->option_4 . ' [ ' . Response::calculate($model->id, 4) . ' ] '
+            ],
+            [
                 'attribute' => 'option_5',
                 'format' => 'raw',
-                'value' => $model->option_5 . ' [ '. Response::calculate($model->id, 4) . ' ] '
+                'value' => $model->option_5 . ' [ ' . Response::calculate($model->id, 5) . ' ] '
             ],
             /* [
                 'attribute' => 'state_id',
@@ -97,7 +98,7 @@ $result = [];
 foreach ($response as $key => $data) {
     $result[] = [
         'name' => $data,
-        'y' => Response::calculate($model->id, $key) * 100 / $total,
+        'y' => ($total != 0) ? Response::calculate($model->id, $key) * 100 / $total : 0,
         'colorByPoint' => true
     ];
 }
