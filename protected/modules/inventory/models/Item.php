@@ -198,6 +198,17 @@ class Item extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'company_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Company::className(),
+                'targetAttribute' => [
+                    'company_id' => 'id'
+                ]
+            ],
+            [
+                [
                     'title'
                 ],
                 'trim'
@@ -271,7 +282,7 @@ class Item extends \app\components\TActiveRecord
             'id' => 'type_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -318,6 +329,11 @@ class Item extends \app\components\TActiveRecord
         $relations['type_id'] = [
             'type',
             'Type',
+            'id'
+        ];
+        $relations['company_id'] = [
+            'company',
+            'Company',
             'id'
         ];
         return $relations;
@@ -514,5 +530,21 @@ class Item extends \app\components\TActiveRecord
             $date
         ]);
         return isset($inventory) ? (int) $inventory->count() : 0;
+    }
+    
+    public function isAllowed()
+    { 
+        if (User::isAdmin())
+            return true;
+            
+            if (User::hasDepartment("HR")) {
+                return true;
+            }
+            
+            if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+                return true;
+            }
+            
+            return false;    
     }
 }

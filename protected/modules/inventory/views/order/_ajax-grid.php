@@ -37,7 +37,13 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('inventory_item_id');
                 }
             ],
-            'vendor_id',
+            [
+                'attribute' => 'vendor_id',
+                'filter' => isset($searchModel) ? $searchModel->getVendorOptions() : null,
+                'value' => function ($data) {
+                return $data->getVendor();
+                }
+                ],
             'quantity',
             /* 'expected_date:date',*/
             [

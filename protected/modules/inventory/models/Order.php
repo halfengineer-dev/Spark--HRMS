@@ -268,7 +268,7 @@ class Order extends \app\components\TActiveRecord
             'id' => 'inventory_item_id'
         ]);
     }
-
+    
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -407,5 +407,21 @@ class Order extends \app\components\TActiveRecord
 
             $model->save();
         }
+    }
+    
+    public function isAllowed()
+    {  
+        if (User::isAdmin())
+            return true;
+            
+            if (User::hasDepartment("HR")) {
+                return true;
+            }
+            
+            if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+                return true;
+            }
+           
+            return false;
     }
 }
