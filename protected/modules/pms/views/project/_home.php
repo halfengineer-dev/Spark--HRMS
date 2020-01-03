@@ -68,20 +68,27 @@ use yii\widgets\Pjax;
                             'data' => $model->getPendingProjectStatuses(),
                             'header' => 'Pending Status'
                         ],
+                        // [
+                        // 'url' => Url::toRoute([
+                        // '/qa/request/index',
+                        // 'id' => $model->id
+                        // ]),
+                        // 'data' => $model->getTestRequests()->count(),
+                        // 'header' => 'Test-Request'
+                        // ],
                         [
                             'url' => Url::toRoute([
-                                '/qa/request/index',
-                                'id' => $model->id
+                                '/pms/task/index'
                             ]),
-                            'data' => $model->getTestRequests()->count(),
-                            'header' => 'Test-Request'
+                            'data' => $model->getTotalTime(),
+                            'header' => 'Total Hours'
                         ],
                         [
                             'url' => Url::toRoute([
                                 '/pms/timer/index'
                             ]),
-                            'data' => $model->getTotalTime(),
-                            'header' => 'Total Hours'
+                            'data' => $model->getBugsTotalTime(),
+                            'header' => 'Total Bug Hours'
                         ],
                         [
                             'url' => Url::toRoute([

@@ -630,6 +630,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ])->cache();
     }
+
     public function getPendingStatuses()
     {
         return $this->hasMany(ProjectStatus::className(), [
@@ -674,20 +675,18 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->getTasks()->count();
     }
-    
-    
+
     public function getMeetings()
     {
         return $this->hasMany(Meeting::className(), [
             'project_id' => 'id'
         ]);
     }
-    
+
     public function getMeetingsCount()
     {
         return $this->getMeetings()->count();
     }
-    
 
     public function getUnderReview()
     {
@@ -1675,6 +1674,22 @@ class Project extends \app\components\TActiveRecord
         return round($hours);
     }
 
+    public function getBugsTotalTime()
+    {
+        $bugsTask = $this->getTasks()
+            ->select('id')
+            ->andWhere([
+            'type_id' => Task::TYPE_ISSUE
+        ]);
+        $timeInSeconds = Timer::find()->where([
+            'in',
+            'task_id',
+            $bugsTask
+        ])->sum('work_time');
+        $hours = $timeInSeconds / 3600;
+        return round($hours);
+    }
+
     public function getLastReleases($data = false)
     {
         $dataProvider = new ActiveDataProvider([
@@ -1768,7 +1783,7 @@ class Project extends \app\components\TActiveRecord
                     ->sum('actual_time');
                 $zero_time = 0;
                 if (($projectTaskTime == $zero_time || $projectTaskTime == null)) {
-                    $count++;
+                    $count ++;
                     $userTeam = Team::find()->where([
                         'project_id' => $this->id,
                         'user_id' => $user_id
