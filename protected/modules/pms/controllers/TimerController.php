@@ -119,7 +119,6 @@ class TimerController extends TController
         $model = new Timer();
         $model->loadDefaultValues();
         $model->state_id = Timer::STATE_ACTIVE;
-
         /*
          * if (is_numeric($id)) {
          * $resume = Resume::findOne($id);
