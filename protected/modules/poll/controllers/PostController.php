@@ -74,7 +74,8 @@ class PostController extends TController
                     [
                         'actions' => [
                             'response',
-                            'view'
+                            'view',
+                            'thankyou'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -569,8 +570,9 @@ class PostController extends TController
         if ($model->load($post)) {
             $model->answer = $post['Response']['answer'];
             if ($model->save()) {
-                Yii::$app->session->setFlash('success', 'Your answer is saved successfully.Thank you !');
-                return $this->redirect(Yii::$app->request->referrer);
+                return $this->redirect([
+                    'thankyou'
+                ]);
             }
         }
 
@@ -580,4 +582,11 @@ class PostController extends TController
             'question' => $poll
         ]);
     }
+
+    public function actionThankyou()
+    {
+        return $this->render('thankyou');
+    }
 }
+
+
