@@ -14,16 +14,15 @@ namespace app\modules\employee\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\employee\models\Document;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\search\Document as DocumentSearch;
 use Yii;
-use yii\helpers\HtmlPurifier;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * DocumentController implements the CRUD actions for Document model.
@@ -134,7 +133,9 @@ class DocumentController extends TController
         }
         if ($model->load($post)) {
             $model->title = $model->type . '-' . $employee->full_name;
-
+            
+            // setting Test in content because content cannot be blank
+            $model->content = 'Demo Content';
             if ($model->save()) {
                 $model->updateContent();
                 $model->updateAttributes([
@@ -144,6 +145,8 @@ class DocumentController extends TController
                     'view',
                     'id' => $model->id
                 ]);
+            } else {
+                \Yii::$app->getSession()->setFlash('error', "Error !!" . $model->getErrorsString());
             }
             return $this->redirect($employee->getUrl());
         }
