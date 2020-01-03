@@ -8,6 +8,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
+use app\modules\pms\models\Task;
 ?>
 <div class="panel">
 	<div class="panel-body">
@@ -40,11 +41,6 @@ use yii\widgets\Pjax;
 
                 echo TBaseDashBox::widget([
                     'items' => [
-                        [
-                            'url' => $model->getUrl('tasks'),
-                            'data' => $model->getTasks()->count(),
-                            'header' => 'Total Tasks'
-                        ],
                         [
                             'url' => $model->getUrl('tasks'),
                             'data' => $model->getPendingTasks(),
@@ -85,7 +81,9 @@ use yii\widgets\Pjax;
                         ],
                         [
                             'url' => Url::toRoute([
-                                '/pms/timer/index'
+                                '/pms/task/index',
+                                'Task[project_id]' => $model->id,
+                                'Task[type_id]' => Task::TYPE_ISSUE
                             ]),
                             'data' => $model->getBugsTotalTime(),
                             'header' => 'Total Bug Hours'
@@ -148,8 +146,7 @@ use yii\widgets\Pjax;
 </div>
 <div class="panel">
 
-	
-	<?php
+<?php
 echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
