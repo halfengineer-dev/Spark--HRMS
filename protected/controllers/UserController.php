@@ -588,7 +588,7 @@ class UserController extends TController
                     if ($user) {
                         try {
 
-                            $user->changePassword($newModel->oldPassword, $newModel->newPassword);
+                            $user->changePassword($newModel->oldPassword, $newModel->newPassword, true);
                         } catch (AdldapException $e) {
                             $msg =  $e->getMessage();
                         } catch (UserPasswordIncorrectException $e) {
