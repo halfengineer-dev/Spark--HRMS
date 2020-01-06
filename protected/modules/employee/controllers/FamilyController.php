@@ -133,6 +133,9 @@ class FamilyController extends TController
         if (! isset($employee)) {
             throw new NotFoundHttpException('The requested employee does not exist.');
         }
+        if (! $employee->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         $model->employee_id = $employee->id;
 
         $model->checkRelatedData([
