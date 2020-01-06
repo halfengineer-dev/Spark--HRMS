@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 	
   
     <?php
-    
+
     $form = ActiveForm::begin([
         'id' => 'changepassword-form',
         'enableAjaxValidation' => true,
@@ -40,13 +40,12 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
                 'class' => 'col-lg-4 control-label'
             ]
         ]
-    
     ]);
     // 'action'=>['api/user/change-password'],
-    
+
     ?>
         
-     <?php //echo$form->field ( $model, 'oldPassword', [ 'inputOptions' => [ 'placeholder' => '','value' => '' ] ] )->label ()->passwordInput ()?>
+     <?php echo$form->field ( $model, 'oldPassword', [ 'inputOptions' => [ 'placeholder' => '','value' => '' ] ] )->label ()->passwordInput ()?>
             
             <?=$form->field ( $model, 'newPassword', [ 'inputOptions' => [ 'placeholder' => '','value' => '' ] ] )->label ()->passwordInput ()?>
          

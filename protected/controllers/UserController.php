@@ -27,8 +27,9 @@ use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
-use yii\helpers\VarDumper;
-use Adldap\Exceptions\AdldapException;
+use Adldap\AdldapException;
+use Adldap\Models\UserPasswordPolicyException;
+use Adldap\Models\UserPasswordIncorrectException;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -581,19 +582,23 @@ class UserController extends TController
             $model->setPassword($newModel->newPassword);
             $model->last_password_change = date('Y-m-d h:i:s');
             if ($model->save()) {
+                $msg =  'Password Changed';
                 if (defined('ENABLE_LDAP')) {
-                    $username = $model->email;
-                    if (strstr($username, '@')) {
-                        $username = substr($username, 0, strpos($username, '@'));
-                    }
-                    try {
-                        Yii::$app->ldap->setUseSSL(true);
-                        Yii::$app->ldap->user()->password($username, $model->password);
-                    } catch (AdldapException $e) {
-                        echo $e->getTraceAsString();
+                    $user = $model->findLdapUser();
+                    if ($user) {
+                        try {
+
+                            $user->changePassword($newModel->oldPassword, $newModel->newPassword);
+                        } catch (AdldapException $e) {
+                            $msg =  $e->getMessage();
+                        } catch (UserPasswordIncorrectException $e) {
+                            $msg =  $e->getMessage();
+                        } catch (UserPasswordPolicyException $e) {
+                            $msg =  $e->getMessage();
+                        }
                     }
                 }
-                Yii::$app->getSession()->setFlash('success', 'Password Changed');
+                Yii::$app->getSession()->setFlash('success', $msg);
                 return $this->redirect([
                     'dashboard/index'
                 ]);

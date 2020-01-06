@@ -12,43 +12,53 @@ use yii\base\Model;
 /**
  * LoginForm is the model behind the login form.
  */
-class LoginForm extends Model {
-	public $username;
-	public $password;
-	public $rememberMe = true;
-	private $_user = false;
-	public $device_token;
-	public $device_type;
-	public function asJson() {
-		$Json = [ ];
-		$Json ['username'] = $this->username;
-		$Json ['device_token'] = $this->device_token;
-		$Json ['device_type'] = $this->device_type;
-		return $Json;
-	}
+class LoginForm extends Model
+{
 
-	/**
-	 *
-	 * @return array the validation rules.
-	 */
-	public function rules() {
-		return [
-				// username and password are both required
-				[
-						[
-								'username',
-								'password'
-						],
-						'required'
-				],
-				[
-						[
-								'username',
-								'password'
-						],
-						'filter',
-						'filter' => 'trim'
-				],
+    public $username;
+
+    public $password;
+
+    public $rememberMe = true;
+
+    private $_user = false;
+
+    public $device_token;
+
+    public $device_type;
+
+    public function asJson()
+    {
+        $Json = [];
+        $Json['username'] = $this->username;
+        $Json['device_token'] = $this->device_token;
+        $Json['device_type'] = $this->device_type;
+        return $Json;
+    }
+
+    /**
+     *
+     * @return array the validation rules.
+     */
+    public function rules()
+    {
+        return [
+            // username and password are both required
+            [
+                [
+                    'username',
+                    'password'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'username',
+                    'password'
+                ],
+                'filter',
+                'filter' => 'trim'
+            ],
 			/* 	[
 						[
 								'username'
@@ -58,87 +68,101 @@ class LoginForm extends Model {
 				], */
 				// rememberMe must be a boolean value
 				[
-						'rememberMe',
-						'boolean'
-				],
-				[
-						[
-								'device_token',
-								'device_type'
-						],
-						'safe'
-				],
-				// password is validated by validatePassword()
-				[
-						'password',
-						'validatePassword'
-				]
-		];
-	}
+                'rememberMe',
+                'boolean'
+            ],
+            [
+                [
+                    'device_token',
+                    'device_type'
+                ],
+                'safe'
+            ],
+            // password is validated by validatePassword()
+            [
+                'password',
+                'validatePassword'
+            ]
+        ];
+    }
 
-	/**
-	 * Validates the password.
-	 * This method serves as the inline validation for password.
-	 *
-	 * @param string $attribute
-	 *        	the attribute currently being validated
-	 * @param array $params
-	 *        	the additional name-value pairs given in the rule
-	 */
-	public function validatePassword($attribute, $params) {
-		if (! $this->hasErrors ()) {
-			$user = $this->getUser ();
+    /**
+     * Validates the password.
+     * This method serves as the inline validation for password.
+     *
+     * @param string $attribute
+     *            the attribute currently being validated
+     * @param array $params
+     *            the additional name-value pairs given in the rule
+     */
+    public function validatePassword($attribute, $params)
+    {
+        if (! $this->hasErrors()) {
+            $user = $this->getUser();
 
-			if ($user == null)
-			{
-				$this->addError ( $attribute, 'Incorrect email' );
-				return false;
-			}
-			if (defined ( 'ENABLE_LDAP' )) {
-				$username = $this->username;
-				if (strstr ( $this->username, '@' )) {
-					$username = substr ( $this->username, 0, strpos ( $this->username, '@' ) );
-				}
-				if (! Yii::$app->ldap->authenticate ( $username, $this->password )) {
-					$this->addError ( $attribute, 'Incorrect AD email or password.' );
-					return false;
-				}
-				// TODO Sync local password
-				$user->setPassword ( $this->password );
-				$user->updateAttributes ( ['password' ]);
-			} else if (! $user->validatePassword ( $this->password )) {
-				$this->addError ( $attribute, 'Incorrect email or password.' );
-			}
-		}
-	}
+            if ($user == null) {
+                $this->addError($attribute, 'Incorrect email');
+                return false;
+            }
+            if (defined('ENABLE_LDAP')) {
+                $username = $this->username;
+                if (strstr($this->username, '@')) {
+                    $username = substr($this->username, 0, strpos($this->username, '@'));
+                }
+                try {
 
-	/**
-	 * Logs in a user using the provided username and password.
-	 *
-	 * @return boolean whether the user is logged in successfully
-	 */
-	public function login() {
-		if ($this->validate ()) {
-			$user = $this->getUser ();
-			LoginHistory::add ( true, $user, null );
-			return Yii::$app->user->login ( $user, $this->rememberMe ? 3600 * 24 * 30 : 0 );
-		}
+                    if (! Yii::$app->ldap->getDefaultProvider()
+                        ->auth()
+                        ->attempt($username, $this->password)) {
+                        $this->addError($attribute, 'Incorrect AD email or password.');
+                        return false;
+                    }
+                } catch (\Adldap\Auth\UsernameRequiredException $e) {
+                    $this->addError($attribute, 'Email required');
+                    // The user didn't supply a username.
+                } catch (\Adldap\Auth\PasswordRequiredException $e) {
+                    // The user didn't supply a password.
+                    $this->addError($attribute, 'Password required.');
+                }
+                // TODO Sync local password
+                $user->setPassword($this->password);
+                $user->updateAttributes([
+                    'password'
+                ]);
+            } else if (! $user->validatePassword($this->password)) {
+                $this->addError($attribute, 'Incorrect email or password.');
+            }
+        }
+    }
 
-		LoginHistory::add ( false, $this->getUser (), $this->errors );
-		return false;
-	}
+    /**
+     * Logs in a user using the provided username and password.
+     *
+     * @return boolean whether the user is logged in successfully
+     */
+    public function login()
+    {
+        if ($this->validate()) {
+            $user = $this->getUser();
+            LoginHistory::add(true, $user, null);
+            return Yii::$app->user->login($user, $this->rememberMe ? 3600 * 24 * 30 : 0);
+        }
 
-	/**
-	 * Finds user by [[username]]
-	 *
-	 * @return User|null
-	 */
-	public function getUser() {
-		if ($this->_user === false) {
-			$this->_user = User::findByUsername ( $this->username );
-		}
+        LoginHistory::add(false, $this->getUser(), $this->errors);
+        return false;
+    }
 
-		return $this->_user;
-	}
+    /**
+     * Finds user by [[username]]
+     *
+     * @return User|null
+     */
+    public function getUser()
+    {
+        if ($this->_user === false) {
+            $this->_user = User::findByUsername($this->username);
+        }
 
+        return $this->_user;
+    }
 }

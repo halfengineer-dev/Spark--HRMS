@@ -2486,15 +2486,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function afterStateChange($old_state_id, $state_id)
     {
         if (defined('ENABLE_LDAP')) {
-            $username = $this->email;
-            if (strstr($this->email, '@')) {
-                $username = substr($this->username, 0, strpos($this->username, '@'));
-            }
-            $user = Yii::$app->ldap->search()
-                ->users()
-                ->find("$username");
-            self::log("Searching user : $username");
-            if ($user->exists) {
+            $user = $this->findLdapUser();
+            if ($user) {
                 $ac = $user->getUserAccountControlObject();
                 self::log('getUserAccountControlObject  : ' . $this->getStateBadge());
                 // Mark the account as enabled (normal).
@@ -2510,6 +2503,24 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
 
         parent::afterStateChange($old_state_id, $state_id);
+    }
+
+    /**
+     */
+    public function findLdapUser()
+    {
+        $username = $this->email;
+        if (strstr($this->email, '@')) {
+            $username = substr($this->email, 0, strpos($this->email, '@'));
+        }
+        Yii::$app->ldap->getDefaultProvider()->connect();
+        $search = Yii::$app->ldap->getDefaultProvider()->search();
+
+        self::log("Searching user : $username");
+
+        $user = $search->findBy('samaccountname', $username);
+
+        return $user;
     }
 
     public function checkPasswordDuration()
