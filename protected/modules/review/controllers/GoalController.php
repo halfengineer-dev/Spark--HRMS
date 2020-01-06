@@ -419,25 +419,18 @@ class GoalController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $month_end = date('m', strtotime('-1  month'));
         $query = Goal::find()->alias('t')
-            ->where([
-            'YEAR(`end_date`)' => date('Y')
-        ])
-            ->andFilterWhere([
-            'between',
-            'MONTH(`end_date`)',
-            $month_end,
-            $now
-        ])
-            ->andFilterWhere([
+            
+        ->andFilterWhere([
             'not',
             [
-                't.state_id' => GOAL::STATE_DELETED
+                't.state_id' => GOAL::STATE_COMPLETED
             ]
         ])
             ->joinWith('user as u')
             ->andwhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
+     
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -461,16 +454,7 @@ class GoalController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $month_end = date('m', strtotime('-1  month'));
         $query = Goal::find()->alias('t')
-            ->where([
-            'YEAR(`end_date`)' => date('Y')
-        ])
-            ->andFilterWhere([
-            'between',
-            'MONTH(`end_date`)',
-            $month_end,
-            $now
-        ])
-            ->andWhere([
+        ->where([
             't.state_id' => [
                 GOAL::STATE_COMPLETED,
                 GOAL::STATE_DEFINED,
@@ -479,7 +463,7 @@ class GoalController extends TController
                 GOAL::STATE_INREVIEW
             ]
         ])
-            ->joinWith('user as u')
+        ->joinWith('user as u')
             ->andwhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);

@@ -133,6 +133,9 @@ class ProfileController extends TController
         if (! isset($employee)) {
             throw new NotFoundHttpException('The requested employee does not exist.');
         }
+        if (! $employee->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         $employees = Profile::findOne([
             $model->resume_id = $employee->id
         ]);
