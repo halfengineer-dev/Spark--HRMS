@@ -583,8 +583,8 @@ class UserController extends TController
             if ($model->save()) {
                 if (defined('ENABLE_LDAP')) {
                     $username = $model->email;
-                    if (strstr($model->email, '@')) {
-                        $username = substr($model->username, 0, strpos($model->username, '@'));
+                    if (strstr($username, '@')) {
+                        $username = substr($username, 0, strpos($username, '@'));
                     }
                     try {
                         Yii::app()->adldap->setUseSSL(true);
