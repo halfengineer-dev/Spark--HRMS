@@ -28,6 +28,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\helpers\VarDumper;
+use Adldap\Exceptions\AdldapException;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -580,6 +581,18 @@ class UserController extends TController
             $model->setPassword($newModel->newPassword);
             $model->last_password_change = date('Y-m-d h:i:s');
             if ($model->save()) {
+                if (defined('ENABLE_LDAP')) {
+                    $username = $model->email;
+                    if (strstr($model->email, '@')) {
+                        $username = substr($model->username, 0, strpos($model->username, '@'));
+                    }
+                    try {
+                        Yii::app()->adldap->setUseSSL(true);
+                        Yii::app()->adldap->user()->password($username, $model->password);
+                    } catch (AdldapException $e) {
+                        echo $e->getTraceAsString();
+                    }
+                }
                 Yii::$app->getSession()->setFlash('success', 'Password Changed');
                 return $this->redirect([
                     'dashboard/index'
