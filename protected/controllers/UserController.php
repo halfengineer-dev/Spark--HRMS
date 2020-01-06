@@ -587,8 +587,8 @@ class UserController extends TController
                         $username = substr($username, 0, strpos($username, '@'));
                     }
                     try {
-                        Yii::app()->adldap->setUseSSL(true);
-                        Yii::app()->adldap->user()->password($username, $model->password);
+                        Yii::$app->ldap->setUseSSL(true);
+                        Yii::$app->ldap->user()->password($username, $model->password);
                     } catch (AdldapException $e) {
                         echo $e->getTraceAsString();
                     }
