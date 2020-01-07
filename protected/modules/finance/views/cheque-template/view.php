@@ -24,23 +24,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		<div class="cheque-template-view panel-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+</div>
 	</div>
 
 	<div class=" panel ">
 		<div class=" panel-body ">
-		
-		<div class="col-md-6">
-		<?php echo $model->content;?>
-		</div>
-		
-		<div class="col-md-6">
+
+			<div class="col-md-12">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'cheque-template-detail-view',
         'model' => $model,
         'options' => [
@@ -49,7 +42,7 @@ echo \app\components\TDetailView::widget([
         'attributes' => [
             'id',
             /*'title',*/
-            'content_file',
+           /* 'content_file',*/
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
@@ -68,6 +61,9 @@ echo \app\components\TDetailView::widget([
     ])?>
 
 </div>
+
+<?php  echo $model->content;?>
+
 		<?php
 
 echo UserAction::widget([
@@ -80,16 +76,13 @@ echo UserAction::widget([
 		</div>
 	</div>
 
-
-
 	<div class=" panel ">
 		<div class=" panel-body ">
 			<div class="cheque-template-panel">
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>

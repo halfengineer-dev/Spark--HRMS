@@ -112,7 +112,7 @@ class ChequeController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd(/*$id*/)
     {
         $model = new Cheque();
         $model->loadDefaultValues();
@@ -140,10 +140,16 @@ class ChequeController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            $model->updateContent();
-            $model->saveUploadedFileModel($model, 'image_file');
-            return $this->redirect($model->getUrl());
+
+        if ($model->load($post)) {
+            $model->saveUploadedFile($model, 'image_file');
+            if ($model->save()) {
+                $model->updateContent();
+                $model->updateAttributes([
+                    'content'
+                ]);
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -277,7 +283,7 @@ class ChequeController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Cheque::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -312,6 +318,7 @@ class ChequeController extends TController
         $model = $this->findModel($id);
         $tpdf = new TPdfWriter();
         $filename = Cheque::convertToFilename($model->issued_to) . '.pdf';
+
         $tpdf->WriteHTML($this->renderPartial('_cheque', [
             'model' => $model
         ]));

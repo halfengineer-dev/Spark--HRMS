@@ -2499,7 +2499,9 @@ div#team-grid-view ul li a {
 .poll-thanks h1 {
 	color: #1fae66;
 }
-
+#leave-request-grid-view tr td:nth-child(4) {
+		word-break: break-all;
+}
 @media screen and (max-width: 1400px) and (min-width:991px) {
 	.widget-overview h3 {
 		font-size: 16px !important;

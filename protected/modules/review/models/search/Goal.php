@@ -9,6 +9,7 @@ use app\modules\review\models\Goal as GoalModel;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use app\models\User;
 
 /**
  * Goal represents the model behind the search form about `app\modules\review\models\Goal`.
@@ -86,7 +87,11 @@ class Goal extends GoalModel
         $query = GoalModel::find()->alias('g')
             ->joinWith('user as u')
             ->joinWith('manager as m')
-            ->joinWith('createdBy as cb');
+            ->joinWith('createdBy as cb')
+            ->joinWith('user as u')
+            ->andwhere([
+                'u.state_id' => User::STATE_ACTIVE
+            ]);
         /*
          * if(!User::isAdmin() && User::hasRole("Manager")){
          * $query->andWhere([
