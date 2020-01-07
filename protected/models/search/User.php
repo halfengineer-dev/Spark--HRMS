@@ -104,7 +104,7 @@ class User extends UserModel
         }
 
         $query->andFilterWhere([
-            //'u.id' => $this->id,
+            // 'u.id' => $this->id,
             'u.date_of_birth' => $this->date_of_birth,
             'u.gender' => $this->gender,
             'u.tos' => $this->tos,
@@ -115,7 +115,7 @@ class User extends UserModel
             'u.last_action_time' => $this->last_action_time,
             'u.last_password_change' => $this->last_password_change,
             'u.login_error_count' => $this->login_error_count,
-            //'u.updated_on' => $this->updated_on,
+            // 'u.updated_on' => $this->updated_on,
             'u.created_by_id' => $this->created_by_id
         ]);
 
@@ -174,8 +174,7 @@ class User extends UserModel
             'u.language',
             $this->language
         ])
-            ->
-        andFilterWhere([
+            ->andFilterWhere([
             'like',
             'u.created_on',
             $this->created_on
