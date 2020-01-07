@@ -372,7 +372,8 @@ class GoalController extends TController
             'id',
             $ids
         ]);
-        $searchModel = new GoalSearch();
+
+        $searchModel = new UserSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $users = User::getActiveUsers();
 
@@ -398,13 +399,9 @@ class GoalController extends TController
             'id',
             $left_user
         ]);
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => 't.id DESC'
-            ]
+        $dataProvider->query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
         ]);
-
         return $this->render('pending_goals', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -413,7 +410,6 @@ class GoalController extends TController
 
     public function actionAllReviews()
     {
-     
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         return $this->render('all_reviews', [
