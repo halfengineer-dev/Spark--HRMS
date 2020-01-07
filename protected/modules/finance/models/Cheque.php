@@ -14,6 +14,7 @@ namespace app\modules\finance\models;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use yii\helpers\Html;
 
 /**
  * This is the model class for table "tbl_finance_cheque".
@@ -105,6 +106,30 @@ class Cheque extends \app\components\TActiveRecord
     public static function getCompanyOptions()
     {
         return self::listData(Company::findActive()->all());
+    }
+
+    public static function getKeys()
+    {
+        return [
+            'PayeeName' => 'Payee Name',
+            'Date' => 'Payable date',
+            'Amount' => 'Payable Amount'
+        ];
+    }
+
+    public function getDate()
+    {
+        return Html::encode($this->date);
+    }
+
+    public function getAmount()
+    {
+        return Html::encode($this->amount);
+    }
+
+    public function getPayeeName()
+    {
+        return Html::encode($this->issued_to);
     }
 
     public function beforeValidate()
@@ -233,8 +258,7 @@ class Cheque extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'issued_to',
-                    'image_file'
+                    'issued_to'
                 ],
                 'trim'
             ],
@@ -517,5 +541,23 @@ class Cheque extends \app\components\TActiveRecord
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 100;
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+    }
+
+    public static function convertToFilename($string)
+    {
+        // Replace spaces with underscores and makes the string lowercase
+        $string = str_replace(" ", "_", $string);
+
+        $string = str_replace("..", ".", $string);
+        $string = strtolower($string);
+
+        // Match any character that is not in our whitelist
+        preg_match_all("/[^0-9^a-z^_^.]/", $string, $matches);
+
+        // Loop through the matches with foreach
+        foreach ($matches[0] as $value) {
+            $string = str_replace($value, "", $string);
+        }
+        return $string;
     }
 }
