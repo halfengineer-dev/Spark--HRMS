@@ -38,8 +38,7 @@ class ChequeTemplate extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "ICICI TOXSL",
-            "ICICI OZVID"
+            "ICICI"
         ];
     }
 

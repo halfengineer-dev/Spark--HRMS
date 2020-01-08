@@ -5,13 +5,13 @@
 	}
 	body {
 		margin: 0.8cm;
-		font-weight:bold;
+		font-weight: bold;
 	}
 }
 </style>
 
 <div class="" style="width: 100%;">
-	<div class = "panel">
+	<div class="panel">
 		<?php echo $model->content;?>
 	</div>
 </div>
