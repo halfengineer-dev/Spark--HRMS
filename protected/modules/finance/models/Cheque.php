@@ -264,14 +264,6 @@ class Cheque extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'image_file'
-                ],
-                'file',
-                'skipOnEmpty' => true,
-                'extensions' => 'png, jpg,jpeg'
-            ],
-            [
-                [
                     'type_id'
                 ],
                 'in',

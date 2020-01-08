@@ -42,7 +42,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             /*'title',*/
-           /* 'content_file',*/
+            'content_file',
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
