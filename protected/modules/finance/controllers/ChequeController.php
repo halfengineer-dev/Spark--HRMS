@@ -62,7 +62,8 @@ class ChequeController extends TController
                             'clone',
                             'ajax',
                             'pdf',
-                            'image'
+                            'image',
+                            'export-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -313,6 +314,24 @@ class ChequeController extends TController
         ]);
     }
 
+    public function actionExportPdf($id)
+    {
+        $model = $this->findModel($id);
+        $content = $model->content;
+        $mpdf = new TPdfWriter([
+            'mode' => 'c',
+            'format' => 'A4',
+            'fontsize' => '11',
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'margin_top' => 10,
+            'margin_bottom' => 10
+        ]);
+
+        $mpdf->WriteHTML($content);
+        $mpdf->Output($model . '.pdf', 'D');
+    }
+
     public function actionPdf($id)
     {
         $model = $this->findModel($id);
@@ -410,6 +429,15 @@ class ChequeController extends TController
             default:
             case 'view':
                 {
+                    $this->menu['pdf'] = [
+                        'label' => '<span class="fa fa-file-pdf-o">Pdf</span>',
+                        'title' => Yii::t('app', 'pdf'),
+                        'url' => [
+                            'export-pdf',
+                            'id' => $model->id
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

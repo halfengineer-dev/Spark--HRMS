@@ -32,7 +32,7 @@ use yii\widgets\Pjax;
             'name',
             'size:shortSize',
             //'key',
-            // 'model_type',
+             'model_type',
             // 'model_id',
             /*
              * [

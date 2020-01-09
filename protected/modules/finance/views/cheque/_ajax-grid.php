@@ -22,7 +22,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'cheque-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'cheque-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -61,7 +61,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
             /* [
 				'attribute' => 'company_id',
 				'format'=>'raw',
