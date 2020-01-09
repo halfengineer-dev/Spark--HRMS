@@ -9,11 +9,14 @@
 				<tr>
 					<th>Request</th>
 					<th>Bugs</th>
+					<th>State</th>
 					<th>AssignedTo</th>
 					<th>Status</th>
 				</tr>
 			</thead>
 			<tbody>
+			
+			
 			<tbody>
 			<?php
 foreach ($query->each() as $request) {
@@ -21,6 +24,7 @@ foreach ($query->each() as $request) {
 			<tr>
 					<td><?php echo $request->linkify(); ?></td>
 					<td><?php echo $request->getIssues()->count();?></td>
+					<td><?php echo $request->getState();?></td>
 					<td><?php echo $request->assignTo->linkify();?></td>
 					<td><?php echo $request->getResultBadge();?></td>
 				</tr>

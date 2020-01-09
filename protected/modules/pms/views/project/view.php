@@ -54,12 +54,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                         $this->context->startPanel();
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');
-                        $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
+                        $this->context->addPanelUrl('Task [' . $model->getTasksCount() . ']', Url::toRoute([
                             'task/project',
                             'id' => $model->id
                         ]));
 
-                        $this->context->addPanelUrl('Teams [' . $model->getTeams()
+                        $this->context->addPanelUrl('Team [' . $model->getTeams()
                             ->count() . ']', Url::toRoute([
                             'team/index',
                             'id' => $model->id
@@ -77,7 +77,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
                         if (User::hasRankGreaterThan(9000)) {
 
-                            $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
+                            $this->context->addPanelUrl('Invoice [' . $model->getInvoices()
                                 ->count() . ']', Url::toRoute([
                                 'invoice/index',
                                 'id' => $model->id
@@ -105,12 +105,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-                        $this->context->addPanelUrl('Platforms [' . $model->getProjectPlatforms()
+                        $this->context->addPanelUrl('Platform [' . $model->getProjectPlatforms()
                             ->count() . ']', Url::toRoute([
                             'project-platform/index',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
+                        $this->context->addPanelUrl('TestRequest [' . $model->getTestRequests()
                             ->count() . ']', Url::toRoute([
                             '/qa/request/project',
                             'id' => $model->id
@@ -120,7 +120,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'project-status/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('ReleaseSheets [' . $model->getReleaseSheetItems()
+                        $this->context->addPanelUrl('ReleaseSheet [' . $model->getReleaseSheetItems()
                             ->count() . ']', Url::toRoute([
                             'release-sheet-item/project',
                             'id' => $model->id
@@ -137,12 +137,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-                      
+
                         $this->context->addPanelUrl('Meetings [' . $model->getMeetingsCount() . ']', Url::toRoute([
-                                '/pms/meeting/project/',
-                                'id' => $model->id
-                            ]));
-                       
+                            '/pms/meeting/project/',
+                            'id' => $model->id
+                        ]));
 
                         $this->context->endPanel();
                         ?>

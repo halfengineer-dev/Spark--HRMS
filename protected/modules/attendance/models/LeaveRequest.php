@@ -206,23 +206,17 @@ class LeaveRequest extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'start_date'
-                ],
-                'unique'
-            ],
-            [
-                [
                     // 'start_date',
                     'description'
                 ],
                 'string'
             ],
-            /* [
+            [
                 [
                     'start_date'
                 ],
                 'validateLeave'
-            ], */
+            ],
             [
                 [
                     'end_date',

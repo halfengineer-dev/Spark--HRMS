@@ -22,7 +22,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'cheque-template-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'cheque-template-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -36,7 +36,7 @@ echo TGridView::widget([
             'title',
             /* ['attribute' => 'content_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->content_file);  },],*/
-            /* 'content:html',*/
+            /*'content:html',*/
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -52,7 +52,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
