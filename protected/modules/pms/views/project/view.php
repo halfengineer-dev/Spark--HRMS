@@ -54,7 +54,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         $this->context->startPanel();
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');
-                        $this->context->addPanelUrl('Task [' . $model->getTasksCount() . ']', Url::toRoute([
+                        $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
                             'task/project',
                             'id' => $model->id
                         ]));
@@ -69,7 +69,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/file/index',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('Milestone [' . $model->getMilestones()
+                        $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
                             ->count() . ']', Url::toRoute([
                             'milestone/index',
                             'id' => $model->id
@@ -77,7 +77,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
                         if (User::hasRankGreaterThan(9000)) {
 
-                            $this->context->addPanelUrl('Invoice [' . $model->getInvoices()
+                            $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
                                 ->count() . ']', Url::toRoute([
                                 'invoice/index',
                                 'id' => $model->id
@@ -89,7 +89,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             // 'id' => $model->id
                             // ]));
                             //
-                            $this->context->addPanelUrl('Project Report[' . $model->getProjectReports()
+                            $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
                                 ->count() . ']', Url::toRoute([
                                 'project-report/index',
                                 'ProjectReport[project_id]' => $model->id
@@ -110,7 +110,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'project-platform/index',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('TestRequest [' . $model->getTestRequests()
+                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
                             ->count() . ']', Url::toRoute([
                             '/qa/request/project',
                             'id' => $model->id
@@ -120,12 +120,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'project-status/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('ReleaseSheet [' . $model->getReleaseSheetItems()
+                        $this->context->addPanelUrl('ReleaseSheets [' . $model->getReleaseSheetItems()
                             ->count() . ']', Url::toRoute([
                             'release-sheet-item/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('GIT [' . $model->getEvents()
+                        $this->context->addPanelUrl('GIT Events[' . $model->getEvents()
                             ->count() . ']', Url::toRoute([
                             '/gitlab/event/index',
                             'id' => $model->id
