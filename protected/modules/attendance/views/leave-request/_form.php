@@ -60,7 +60,7 @@ use yii\helpers\Html;
     ])?>
 
 
-		 <?php echo $form->field($model, 'is_halfday')->checkbox()//$form->field($model, 'is_halfday')->widget(kartik\widgets\SwitchInput::class,[]) ?>
+	
 	 		
 
 
@@ -75,6 +75,8 @@ use yii\helpers\Html;
 	<div class="col-md-3">
  
          <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+         
+         	 <?php echo $form->field($model, 'is_halfday')->checkbox()//$form->field($model, 'is_halfday')->widget(kartik\widgets\SwitchInput::class,[]) ?>
  
  
   </div>

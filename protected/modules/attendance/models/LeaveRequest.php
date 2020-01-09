@@ -80,6 +80,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->role->rank_id >= 10000) {
             return true;
         }
+
         if (Yii::$app->user->identity->role->rank_id >= 9000) {
             return true;
         }
@@ -155,10 +156,12 @@ class LeaveRequest extends \app\components\TActiveRecord
                 self::STATE_CANCELLED
             ],
             self::STATE_APPROVED => [
-                self::STATE_REJECTED
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED
             ],
             self::STATE_REJECTED => [
-                self::STATE_APPROVED
+                self::STATE_APPROVED,
+                self::STATE_CANCELLED
             ],
             self::STATE_CANCELLED => []
         ];
@@ -200,6 +203,12 @@ class LeaveRequest extends \app\components\TActiveRecord
                     'created_by_id'
                 ],
                 'required'
+            ],
+            [
+                [
+                    'start_date'
+                ],
+                'unique'
             ],
             [
                 [
@@ -510,25 +519,27 @@ class LeaveRequest extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PENDING:
-
                 case self::STATE_CANCELLED:
                     if (in_array($old_state, [
                         self::STATE_APPROVED,
                         self::STATE_REJECTED
                     ])) {
-                        return false;
+                        return true;
                     }
 
                     break;
 
                 case self::STATE_APPROVED:
-                    if (User::isAdmin() || User::hasDepartment('HR')) {
-                        return true;
+                    if ($this->createdBy->isSelf()) {
+                        return false;
+                    }
+                    if (! (User::isAdmin() || User::hasDepartment('HR'))) {
+                        return false;
                     }
                     break;
                 case self::STATE_REJECTED:
-                    if (User::isAdmin() || User::hasDepartment('HR')) {
-                        return true;
+                    if (! (User::isAdmin() || User::hasDepartment('HR'))) {
+                        return false;
                     }
                     break;
             }

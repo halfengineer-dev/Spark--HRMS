@@ -2,6 +2,8 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
+use app\modules\finance\models\ChequeTemplate;
+use app\modules\finance\models\Cheque;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\ChequeTemplate */
@@ -24,14 +26,22 @@ use yii\helpers\Html;
 		<div class="row">
 			<div class="col-md-9">
     <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-    <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); */ ?>
     </div>
 			<div class="col-md-3">
      <?php echo $form->field($model, 'content_file')->fileInput()  ?>
      <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-     <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-	 <?php }?>	
+    	
     </div>
+			<div class="col-md-4">
+				<p class="help-block" align="left">Allowed templete keys are:</p>
+				<ul>
+		<?php
+foreach (Cheque::getKeys() as $key => $value) {
+    echo "<li> {{$key}} => $value ";
+}
+?>
+</ul>
+			</div>
 
 
 			<div class="form-group">

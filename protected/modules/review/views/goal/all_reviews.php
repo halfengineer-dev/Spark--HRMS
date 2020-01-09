@@ -13,11 +13,11 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_goal-grid"])?>
-<?php Pjax::begin(['id'=>'goal-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false.(isset($tab)?$tab:"")]); ?>
+<?php Pjax::begin(['id'=>'review-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([
-        'id' => 'goal-grid-view' . (isset($tab) ? $tab : ""),
+        'id' => 'review-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
@@ -89,7 +89,7 @@ use yii\widgets\Pjax;
 <script> 
 $('#bulk_delete_goal-grid').click(function(e) {
 	e.preventDefault();
-	 var keys = $('#goal-grid-view').yiiGridView('getSelectedRows');
+	 var keys = $('#review-grid-view').yiiGridView('getSelectedRows');
 
 	 if ( keys != '' ) {
 		var ok = confirm("Do you really want to delete these items?");
@@ -103,7 +103,7 @@ $('#bulk_delete_goal-grid').click(function(e) {
 				},
 				success : function( response ) {
 					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#goal-pjax-grid'});
+						 $.pjax.reload({container: '#review-pjax-grid'});
 					}
 				}
 		     });
