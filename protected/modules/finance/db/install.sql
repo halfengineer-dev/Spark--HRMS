@@ -219,6 +219,7 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_cheque` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `issued_to` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `amount` int(32) NOT NULL,
+  `amount_in_words` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `is_payee` int(11) NOT NULL DEFAULT '0',
   `image_file` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `expense_id` int(11) DEFAULT NULL,

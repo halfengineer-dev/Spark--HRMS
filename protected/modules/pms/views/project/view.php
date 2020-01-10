@@ -59,7 +59,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'id' => $model->id
                         ]));
 
-                        $this->context->addPanelUrl('Teams [' . $model->getTeams()
+                        $this->context->addPanelUrl('Team [' . $model->getTeams()
                             ->count() . ']', Url::toRoute([
                             'team/index',
                             'id' => $model->id
@@ -69,7 +69,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/file/index',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('Milestone [' . $model->getMilestones()
+                        $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
                             ->count() . ']', Url::toRoute([
                             'milestone/index',
                             'id' => $model->id
@@ -89,7 +89,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             // 'id' => $model->id
                             // ]));
                             //
-                            $this->context->addPanelUrl('Project Report[' . $model->getProjectReports()
+                            $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
                                 ->count() . ']', Url::toRoute([
                                 'project-report/index',
                                 'ProjectReport[project_id]' => $model->id
@@ -105,7 +105,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-                        $this->context->addPanelUrl('Platforms [' . $model->getProjectPlatforms()
+                        $this->context->addPanelUrl('Platform [' . $model->getProjectPlatforms()
                             ->count() . ']', Url::toRoute([
                             'project-platform/index',
                             'id' => $model->id
@@ -125,7 +125,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'release-sheet-item/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('GIT [' . $model->getEvents()
+                        $this->context->addPanelUrl('GIT Events[' . $model->getEvents()
                             ->count() . ']', Url::toRoute([
                             '/gitlab/event/index',
                             'id' => $model->id
@@ -137,12 +137,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-                      
+
                         $this->context->addPanelUrl('Meetings [' . $model->getMeetingsCount() . ']', Url::toRoute([
-                                '/pms/meeting/project/',
-                                'id' => $model->id
-                            ]));
-                       
+                            '/pms/meeting/project/',
+                            'id' => $model->id
+                        ]));
 
                         $this->context->endPanel();
                         ?>

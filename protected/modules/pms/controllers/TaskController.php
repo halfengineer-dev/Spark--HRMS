@@ -62,7 +62,8 @@ class TaskController extends TController
                             'update',
                             'clone',
                             'issue',
-                            'reassign'
+                            'reassign',
+                            'managed-tasks'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -121,6 +122,30 @@ class TaskController extends TController
         $this->updateMenuItems($searchModel);
 
         return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionManagedTasks()
+    {
+        $user = \Yii::$app->user->identity;
+        $managedProject = $user->getProjectsManaged()->select('id');
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            'project_id',
+            $managedProject
+        ]);
+
+        $dataProvider->query->andWhere([
+            't.created_by_id' => Yii::$app->user->id
+        ]);
+
+        $this->updateMenuItems();
+        return $this->render('managed-tasks', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
@@ -333,10 +358,10 @@ class TaskController extends TController
             $model->title = $issue->title;
 
             $model->description = $issue->description;
-            if(! empty($issue->getFiles()))
-            foreach ($issue->getFiles()->each() as $file) {
-                $model->description .= $file->linkify();
-            }
+            if (! empty($issue->getFiles()))
+                foreach ($issue->getFiles()->each() as $file) {
+                    $model->description .= $file->linkify();
+                }
             $model->test_request_id = $issue->test_request_id;
             $model->project_id = $issue->testRequest->project->id;
 
@@ -585,6 +610,7 @@ class TaskController extends TController
                 }
                 break;
             case 'project':
+            case 'managed-tasks':
             case 'my':
             case 'index':
                 {

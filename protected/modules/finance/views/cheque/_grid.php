@@ -19,7 +19,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'cheque-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'cheque-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -39,20 +39,26 @@ echo TGridView::widget([
             'amount',
             [
                 'attribute' => 'company_id',
-                'format'=>'raw',
-                'value' => function ($data) { return $data->getRelatedDataLink('company_id');  },
-                ],
-           // 'is_payee:boolean',
-            /* ['attribute' => 'image_file','filter'=>$searchModel->getFileOptions(),
-			'value' => function ($data) { return $data->getFileOptions($data->image_file);  },],*/
-            /* [
-				'attribute' => 'expense_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('expense_id');  },
-				],*/
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('company_id');
+                }
+            ],
+            // 'is_payee:boolean',
+            /*
+             * ['attribute' => 'image_file','filter'=>$searchModel->getFileOptions(),
+             * 'value' => function ($data) { return $data->getFileOptions($data->image_file); },],
+             */
+            /*
+             * [
+             * 'attribute' => 'expense_id',
+             * 'format'=>'raw',
+             * 'value' => function ($data) { return $data->getRelatedDataLink('expense_id'); },
+             * ],
+             */
             // 'date:date',
-            /* 'content:html',*/
-           // 'check_no',
+            /* 'content:html', */
+            // 'check_no',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -68,7 +74,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

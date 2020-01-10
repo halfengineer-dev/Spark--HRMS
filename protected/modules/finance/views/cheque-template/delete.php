@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'cheque-template-detail-view',
         'model' => $model,
         'options' => [
@@ -101,8 +101,7 @@ echo $form->errorSummary($model);
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>

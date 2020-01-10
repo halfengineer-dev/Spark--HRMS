@@ -113,7 +113,8 @@ class Cheque extends \app\components\TActiveRecord
         return [
             'PayeeName' => 'Payee Name',
             'Date' => 'Payable date',
-            'Amount' => 'Payable Amount'
+            'Amount' => 'Payable Amount',
+            'ConvertNumberToWords' => 'Payable Amount In Words'
         ];
     }
 
@@ -130,6 +131,11 @@ class Cheque extends \app\components\TActiveRecord
     public function getPayeeName()
     {
         return Html::encode($this->issued_to);
+    }
+
+    public function getConvertNumberToWords()
+    {
+        return Yii::$app->formatter->asSpellout($this->amount) . ' ' . 'Only';
     }
 
     public function beforeValidate()
