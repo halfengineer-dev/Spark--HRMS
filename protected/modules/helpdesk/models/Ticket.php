@@ -292,6 +292,10 @@ class Ticket extends \app\components\TActiveRecord
                 'max' => 256
             ],
             [
+                'conclusion',
+                'app\components\validators\TKeywordValidator'
+            ],
+            [
                 [
                     'conclusion'
                 ],
@@ -963,7 +967,7 @@ class Ticket extends \app\components\TActiveRecord
                 $badge = $ticket->getTimerStatus();
                 $html .= '<li>';
 
-                $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [ ' . date('Y-m-d', strtotime($ticket->start_date)) . ' => ' . date('Y-m-d', strtotime($ticket->start_date)) .  ' ] [' . \Yii::$app->formatter->asDuration($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . $badge . $ticket->getStateBadge();
+                $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [ ' . date('Y-m-d', strtotime($ticket->start_date)) . ' => ' . date('Y-m-d', strtotime($ticket->start_date)) . ' ] [' . \Yii::$app->formatter->asDuration($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {
                     $html .= " <span class='label label-danger'> Delayed </span> &nbsp;";
                 }
