@@ -931,7 +931,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ],
             [
                 'newPassword',
-                'app\components\TPasswordValidator'
+                'app\components\validators\TPasswordValidator'
             ],
             [
                 [
@@ -954,7 +954,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ],
             [
                 'password',
-                'app\components\TPasswordValidator'
+                'app\components\validators\TPasswordValidator'
             ],
 
             [

@@ -224,7 +224,7 @@ class Client extends \app\components\TActiveRecord
                 [
                     'name'
                 ],
-                'app\components\TNameValidator'
+                'app\components\validators\TNameValidator'
             ],
             [
                 [
@@ -236,7 +236,7 @@ class Client extends \app\components\TActiveRecord
                 [
                     'company_name'
                 ],
-                'app\components\TNameValidator'
+                'app\components\validators\TNameValidator'
             ], */
             [
                 [

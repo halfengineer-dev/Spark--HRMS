@@ -202,7 +202,7 @@ class Reference extends \app\components\TActiveRecord
                 [
                     'name'
                 ],
-                'app\components\TNameValidator'
+                'app\components\validators\TNameValidator'
             ],
             [
                 [

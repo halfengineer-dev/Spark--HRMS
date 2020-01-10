@@ -52,7 +52,6 @@ class SearchController extends TController
             }
         }
         if (preg_match('/(.*)-(\d+)/i', $q, $matches)) {
-            VarDumper::dump($matches);
             if ($matches[2] != null && is_numeric($matches[2])) {
                 $searchModel = $matches[1];
                 $id = $matches[2];
