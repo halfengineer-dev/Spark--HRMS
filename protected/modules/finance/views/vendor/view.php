@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             /*'title',*/
             'full_name',
             'contact_no',
-            'email:email',
+            //'email:email',
             /*'description:html',*/
             [
 			'attribute' => 'type_id',

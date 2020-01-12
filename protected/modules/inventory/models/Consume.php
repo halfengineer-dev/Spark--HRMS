@@ -105,6 +105,9 @@ class Consume extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = User::getCurrentUser();
             }
+            if (empty($this->type_id)) {
+                $this->type_id = 0;
+            }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
@@ -132,7 +135,7 @@ class Consume extends \app\components\TActiveRecord
                 [
                     'inventory_item_id',
                     'quantity',
-                    'type_id',
+                    //'type_id',
                     'state_id',
                     'created_by_id',
                     'created_on'
@@ -371,5 +374,21 @@ class Consume extends \app\components\TActiveRecord
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }
+    }
+    
+    public function isAllowed()
+    {
+        if (User::isAdmin())
+            return true;
+            
+            if (User::hasDepartment("HR")) {
+                return true;
+            }
+            
+            if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+                return true;
+            }
+            
+            return false;    
     }
 }

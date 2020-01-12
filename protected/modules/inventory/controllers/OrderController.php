@@ -106,21 +106,20 @@ class OrderController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new Order();
         $model->loadDefaultValues();
         $model->state_id = Order::STATE_ACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
+        if (is_numeric($id)) {
+            $item = Item::findOne($id);
+            if ($item == null) {
+                throw new NotFoundHttpException('The requested item does not exist.');
+            }
+            
+            $model->inventory_item_id = $id;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,

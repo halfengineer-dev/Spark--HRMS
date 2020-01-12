@@ -48,7 +48,11 @@ echo \app\components\TDetailView::widget([
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),], */
             'current_stock',
-            'company_id',
+            [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('company_id')
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
