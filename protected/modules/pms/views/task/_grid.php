@@ -81,6 +81,15 @@ if (User::isAdmin()) {
                     return $data->getTypes();
                 }
             ],
+
+            [
+                'attribute' => 'number_of_commits',
+                'filter' => isset($searchModel) ? $searchModel->getCommits() : null,
+                'value' => function ($data) {
+                    return $data->getCommits()->count();
+                }
+            ],
+
             [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',

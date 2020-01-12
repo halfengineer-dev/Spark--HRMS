@@ -25,6 +25,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		<div class="task-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
+			
+		<div class="text-red">
+				<h4><?= $message ?></h4>
+			</div>
+			
 
       </div>
 	</div>

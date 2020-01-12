@@ -112,7 +112,7 @@ class ProjectController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
 
-        $tasksQuery = $this->getTasks()->where([
+        $tasksQuery = $model->getTasks()->where([
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
 
