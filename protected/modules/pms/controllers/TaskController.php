@@ -140,10 +140,6 @@ class TaskController extends TController
             $managedProject
         ]);
 
-        $dataProvider->query->andWhere([
-            't.created_by_id' => Yii::$app->user->id
-        ]);
-
         $this->updateMenuItems();
         return $this->render('managed-tasks', [
             'searchModel' => $searchModel,
@@ -169,6 +165,13 @@ class TaskController extends TController
         }
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
+        if (Yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
+            ]);
+        }
 
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -296,8 +299,14 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
+        $message = "";
+        if ($model->commits == null) {
+            if ($model->actual_time != null)
+                $message = '** Work Has Done But No Commit Is There';
+        }
         return $this->render('view', [
-            'model' => $model
+            'model' => $model,
+            'message' => $message
         ]);
     }
 
@@ -616,7 +625,7 @@ class TaskController extends TController
                 {
                     if (isset($model->project_id)) {
                         $this->menu['add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
                                 'add',
@@ -654,7 +663,7 @@ class TaskController extends TController
 
                         if (isset($model->project_id)) {
                             $this->menu['add'] = [
-                                'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                                'label' => '<span class="glyphicon glyphicon-plus "></span>',
                                 'title' => Yii::t('app', 'Add'),
                                 'url' => [
                                     'add',

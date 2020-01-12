@@ -177,8 +177,13 @@ class ProjectStatusController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
+        $message = "";
+        if ($model->commits == null) {
+            $message = '** Work Has Done On Task But No Commit Is There';
+        }
         return $this->render('view', [
-            'model' => $model
+            'model' => $model,
+            'message' => $message
         ]);
     }
 
@@ -192,9 +197,14 @@ class ProjectStatusController extends TController
     {
         $model = new ProjectStatus();
         $model->loadDefaultValues();
+
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
         $model->date = date('Y-m-d');
         $model->work_time = "00:00:00";
+        $message = "";
+        if ($model->commits == null) {
+            $message = '** Work Has Done On Task But No Commit Is There';
+        }
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -280,7 +290,8 @@ class ProjectStatusController extends TController
         }
 
         return $this->render('add', [
-            'model' => $model
+            'model' => $model,
+            'message' => $message
         ]);
     }
 

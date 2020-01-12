@@ -34,15 +34,12 @@ function cmd($application, $cmd)
 // qa
 cmd($application, 'qa/request/report');
 
-
 // PMS module
 cmd($application, 'pms/project/update-status');
-cmd($application, 'pms/task/delay-report');
 cmd($application, 'pms/timer/summary');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
-
 
 // Attendance
 // cmd($application, 'attendance/record/sync-attendence');
@@ -65,6 +62,5 @@ cmd($application, 'finance/currency/sync');
 // Report
 cmd($application, 'report/assignment/daily');
 cmd($application, 'report/timer/summary');
-
 
 cmd($application, 'backup/timer');

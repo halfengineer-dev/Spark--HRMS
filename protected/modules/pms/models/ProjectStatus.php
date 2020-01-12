@@ -17,6 +17,8 @@ use app\modules\pms\models\Timer as PmsTimer;
 use app\modules\qa\models\Timer as QaTimer;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\modules\gitlab\models\Commit;
+use app\modules\helpdesk\models\Timer;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -311,6 +313,13 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getCommits()
+    {
+        return $this->hasMany(Commit::className(), [
+            'task_id' => 'id'
+        ]);
+    }
+    
     public static function getHasManyRelations()
     {
         $relations = [];

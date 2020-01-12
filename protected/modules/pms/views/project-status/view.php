@@ -21,7 +21,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="project-status-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
        </div>
+		<div class="text-red">
+			<h4><?= $message ?></h4>
+		</div>
+
 	</div>
+
 
 	<div class=" panel ">
 		<div class=" panel-body ">
@@ -66,18 +71,18 @@ $this->params['breadcrumbs'][] = (string) $model;
 </div>
 	</div>
 	<div class="panel">
-		
-						<div class="panel-heading">
-							<h4 class="my-0">Work Done</h4>
-						</div>
-						<div class="panel-body">
-							<p>
+
+		<div class="panel-heading">
+			<h4 class="my-0">Work Done</h4>
+		</div>
+		<div class="panel-body">
+			<p>
                         <?php
                         echo $model->work_done;
                         ?>
                 </p>
-						</div>
-			
+		</div>
+
 	</div>
             
 <?php

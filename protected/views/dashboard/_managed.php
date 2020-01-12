@@ -55,7 +55,7 @@ if ($query->count() > 0) {
                     $query->select('id')
                 ])
                     ->count(),
-                'header' => "Pending Task"
+                'header' => "Pending Tasks"
             ],
             [
                 'url' => Url::toRoute([
@@ -76,7 +76,7 @@ if ($query->count() > 0) {
                     $query->select('id')
                 ])
                     ->count(),
-                'header' => "Pending Test-Request"
+                'header' => "Pending Test-Requests"
             ]
         ]
     ]);
