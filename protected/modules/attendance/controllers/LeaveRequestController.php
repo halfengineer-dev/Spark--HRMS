@@ -82,7 +82,6 @@ class LeaveRequestController extends TController
      */
     public function actionIndex($my = false)
     {
-       
         $searchModel = new LeaveRequestSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         if ($my) {
@@ -103,7 +102,7 @@ class LeaveRequestController extends TController
                 ]);
             }
         }
- 
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -131,17 +130,16 @@ class LeaveRequestController extends TController
         $dataProvider->query->andWhere([
             'l.created_by_id' => Yii::$app->user->id
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionMy()
     {
- 
         $searchModel = new LeaveRequestSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
@@ -151,8 +149,7 @@ class LeaveRequestController extends TController
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-        
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -316,6 +313,7 @@ class LeaveRequestController extends TController
             if (! ($is_halfday)) {
                 $havetoapplyon = date('Y-m-d', strtotime($dates[0] . ' - 3 day'));
                 $model->start_date = $new_date;
+
                 $model->end_date = $end_date;
                 if ($model->save()) {
                     if ($current_date <= $havetoapplyon) {
@@ -357,14 +355,49 @@ class LeaveRequestController extends TController
     {
         $model = $this->findModel($id);
         $model->scenario = 'update';
+        $current_date = date('Y-m-d');
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if (! ($model->isEditAllowed()))
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to Update Approved Leaves.'));
+
+        if ($model->load($post)) {
+            $new_date = $post['LeaveRequest']['start_date'];
+            $is_halfday = $post['LeaveRequest']['is_halfday'];
+            $dates = explode(",", $new_date);
+            $count = count($dates);
+            $end_date = ArrayHelper::getValue($dates, ($count - 1));
+            if (! ($is_halfday)) {
+                $havetoapplyon = date('Y-m-d', strtotime($dates[0] . ' - 3 day'));
+                $model->start_date = $new_date;
+                $model->is_halfday = LeaveRequest::IS_HALF_DAY_NO;
+                $model->end_date = $end_date;
+                if ($model->save()) {
+                    if ($current_date <= $havetoapplyon) {
+                        Yii::$app->session->setFlash('success', 'Your leave request has been updated successfully!');
+                    } else {
+                        Yii::$app->session->setFlash('success', 'You must apply 3 days before.');
+                    }
+                    return $this->redirect($model->getUrl());
+                }
+            } elseif ($is_halfday) {
+                $havetoapplyon = date('Y-m-d', strtotime($new_date . ' -1 day'));
+                $model->start_date = $new_date;
+                $model->is_halfday = LeaveRequest::IS_HALF_DAY_YES;
+                if ($model->save()) {
+                    if ($current_date <= $havetoapplyon) {
+                        Yii::$app->session->setFlash('success', 'Your leave request has been update successfully!');
+                    } else {
+                        Yii::$app->session->setFlash('success', 'You must apply 1 day before.');
+                    }
+                    return $this->redirect($model->getUrl());
+                }
+            }
         }
+
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
