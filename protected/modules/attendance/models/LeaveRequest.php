@@ -52,6 +52,10 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     const STATE_REJECTED = 3;
 
+    const IS_HALF_DAY_NO = 0;
+
+    const IS_HALF_DAY_YES = 1;
+
     public function __toString()
     {
         return 'LeaveRequest-' . $this->id . ': ' . $this->start_date;
@@ -165,6 +169,14 @@ class LeaveRequest extends \app\components\TActiveRecord
             ],
             self::STATE_CANCELLED => []
         ];
+    }
+
+    public function isEditAllowed()
+    {
+        if (($this->state_id == self::STATE_APPROVED) && ! User::isAdmin()) {
+            return false;
+        }
+        return $this->isAllowed();
     }
 
     public function beforeValidate()
@@ -338,6 +350,11 @@ class LeaveRequest extends \app\components\TActiveRecord
         $leaves = self::find()->alias('l')
             ->joinWith('createdBy as u')
             ->where([
+            '>=',
+            'start_date',
+            date('Y-m-d')
+        ])
+            ->andWhere([
             'in',
             'u.type_id',
             $this->createdBy->type_id
@@ -761,7 +778,6 @@ class LeaveRequest extends \app\components\TActiveRecord
                 'state_id',
                 self::STATE_CANCELLED
             ]);
-
             if ($this->scenario == 'update') {
                 $leave->andWhere([
                     '!=',
@@ -773,7 +789,6 @@ class LeaveRequest extends \app\components\TActiveRecord
             $expression = new Expression('CONCAT(",", `start_date`, ",") REGEXP "(' . $value . ')" ');
             $leave->andWhere($expression);
             $past_leaves_dates = $leave->all();
-
             if ($past_leaves_dates != null) {
 
                 $this->addError($attribute, $this->getAttributeLabel($value . "Leave applied for past dates"));
