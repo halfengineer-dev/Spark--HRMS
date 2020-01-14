@@ -341,7 +341,7 @@ class Profile extends \app\components\TActiveRecord
                 [
                     'full_name'
                 ],
-                'app\components\TNameValidator'
+                'app\components\validators\TNameValidator'
             ],
             [
                 [

@@ -1,6 +1,9 @@
 <?php
 use app\components\TGridView;
 use yii\widgets\Pjax;
+use app\models\User;
+use yii\helpers\Html;
+use yii\helpers\Url;
 /**
  *
  * @var yii\web\View $this
@@ -101,4 +104,18 @@ use yii\widgets\Pjax;
         </div>
 	</div>
 </div>
+<div class="col-12">
+	<?php
+if (User::hasRankGreaterThan('9000') || User::isAdmin()) {
+    echo Html::a('Save', Url::toRoute([
+        'today',
+        'send' => true
+    ]), [
+        'class' => 'btn btn-success'
+    ]);
+}
+?>
+	</div>
+
+
 

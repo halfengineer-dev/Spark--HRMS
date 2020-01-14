@@ -245,6 +245,10 @@ class Permission extends \app\components\TActiveRecord
                 'max' => 256
             ],
             [
+                'conclusion',
+                'app\components\validators\TKeywordValidator'
+            ],
+            [
                 [
                     'assign_to_id'
                 ],

@@ -205,13 +205,13 @@ class Bank extends \app\components\TActiveRecord
                 [
                     'name'
                 ],
-                'app\components\TNameValidator'
+                'app\components\validators\TNameValidator'
             ],
             [
                 [
                     'passbook_name'
                 ],
-                'app\components\TNameValidator'
+                'app\components\validators\TNameValidator'
             ],
             [
                 [

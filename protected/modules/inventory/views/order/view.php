@@ -40,7 +40,10 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('inventory_item_id')
             ],
-            'vendor_id',
+            [
+                'attribute' => 'vendor_id',
+                'value' => $model->getVendor()
+            ],
             'quantity',
             'expected_date:date',
             [

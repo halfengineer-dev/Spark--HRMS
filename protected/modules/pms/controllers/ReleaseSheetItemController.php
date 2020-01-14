@@ -22,6 +22,9 @@ use app\modules\pms\models\search\ReleaseSheetItem as ReleaseSheetItemSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\models\Department;
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
 
 /**
  * ReleaseSheetItemController implements the CRUD actions for ReleaseSheetItem model.
@@ -123,7 +126,7 @@ class ReleaseSheetItemController extends TController
         ]);
     }
 
-    public function actionToday($date = null)
+    public function actionToday($date = null, $send = false)
     {
         $searchModel = new ReleaseSheetItemSearch();
         $params = Yii::$app->request->queryParams;
@@ -139,6 +142,33 @@ class ReleaseSheetItemController extends TController
         ]);
         $dataProvider->query->orderBy('project_id ASC');
         $this->updateMenuItems($searchModel);
+
+        if ($send) {
+            $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/releaseSheet.php', [
+                'query' => $dataProvider->query
+            ]);
+
+            $subject = "[ReleaseSheet]  [ " . $date . " ]";
+
+            $query = Department::find()->active()->andWhere([
+                'in',
+                'type_id',
+                [
+                    Department::TYPE_TECHNICAL
+                ]
+            ]);
+            foreach ($query->each() as $to) {
+                $response = EmailQueue::add([
+                    'from' => Yii::$app->params['adminEmail'],
+                    'to' => $to,
+                    'subject' => $subject,
+                    'html' => $message
+                ], true);
+            }
+            Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Release Sheet has been sent successfully.');
+            return $this->redirect('today');
+        }
+
         return $this->render('today', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,

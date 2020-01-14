@@ -1,6 +1,7 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
+use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
  *
@@ -13,6 +14,14 @@ use yii\widgets\Pjax;
 
 <div class="panel">
 	<div class="panel-body position-relative">
+		<div class="row mr0">
+			<div class="col-md-12">
+<?php
+if (! empty($menu))
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+?>
+</div>
+		</div>
 
 		<div class="col-sm-12">
 <?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
@@ -54,6 +63,13 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'number_of_commits',
+                'filter' => isset($searchModel) ? $searchModel->getCommits() : null,
+                'value' => function ($data) {
+                    return $data->getCommits()->count();
+                }
+            ],
+            [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
@@ -86,17 +102,18 @@ use yii\widgets\Pjax;
                 }
             ],
             /* 'description:html',*/
-           /*  [
+             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
-                }
-            ], */
+                },
+                'visible' => empty($menu)
+            ],
 
             'estimatedTime',
             'actualTime',
-          //  'end_date:date',
+            // 'end_date:date',
 
             'created_on:datetime',
 

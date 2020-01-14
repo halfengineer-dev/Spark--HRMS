@@ -25,8 +25,7 @@
 				</thead>
 				<tbody>
 		    <?php
-    $items = $model->releaseSheetItems;
-    foreach ($items as $item) {
+    foreach ($query->each() as $item) {
         if ($item->type_id == 0) {
             $class = null;
             $type = "Medium";
