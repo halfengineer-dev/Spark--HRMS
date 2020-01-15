@@ -96,7 +96,7 @@ class CalendarController extends TController
     public function actionBirthday()
     {
         $birthdays = Profile::findActive()->andWhere([
-            'exit_date' => null            
+            'exit_date' => null
         ]);
         $events = [];
         $cur_year = date('Y');
@@ -128,15 +128,32 @@ class CalendarController extends TController
             'last_working_date',
             date('Y-m')
         ]);
+
+        $clearance = Relieve::find()->where([
+            '>=',
+            'settlement_date',
+            date('Y-m')
+        ]);
         $events = [];
         foreach ($relieves->each() as $model) {
             $department = isset($model->employee) ? $model->employee->user->department : '';
             $event = new Event();
             $event->id = $model->id;
-            $event->title = "Relieve " . $model->employee->full_name . '[' . $department . ']';
+            $event->title = "Relieve  of " . $model->employee->full_name . '[' . $department . ']';
             $event->url = $model->url;
             $event->start = date('Y-m-d', strtotime($model->last_working_date));
-            $event->backgroundColor = RandomColor::fromText($model);
+            $event->backgroundColor = '#1fae66';
+            $events[] = $event;
+        }
+
+        foreach ($clearance->each() as $model) {
+            $department = isset($model->employee) ? $model->employee->user->department : '';
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = "Clearance  of " . $model->employee->full_name . '[' . $department . ']';
+            $event->url = $model->url;
+            $event->start = date('Y-m-d', strtotime($model->settlement_date));
+            $event->backgroundColor = '#e55957';
             $events[] = $event;
         }
 
