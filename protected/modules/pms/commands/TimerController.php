@@ -5,14 +5,14 @@ use app\components\TConsoleController;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\modules\pms\models\Invoice;
+use app\models\User;
 
 class TimerController extends TConsoleController
 {
 
     public function actionSummary()
     {
-        
-        self::log( __FUNCTION__. ' Sending Invoice Summary');
+        self::log(__FUNCTION__ . ' Sending Invoice Summary');
         $date = date('Y-m-d', strtotime('-1 day'));
 
         $query = Invoice::find()->alias('t')
@@ -23,15 +23,17 @@ class TimerController extends TConsoleController
             'DATE(t.paid_on)' => $date
         ]);
 
-        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/daily-report.php',[
+        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/daily-report.php', [
             'query' => $query
         ]);
-        $to = \Yii::$app->params['pc_email'];
+        $managersQuery = User::getUsersByRank(10000);
         $sub = '[Report]' . "Invoice Summary" . ' [ ' . $date . ' ]';
-        EmailQueue::add([
-            'to' => $to,
-            'subject' => $sub,
-            'html' => $html
-        ], true);
+        foreach ($managersQuery->each() as $manager) {
+            EmailQueue::add([
+                'to' => $manager->email,
+                'subject' => $sub,
+                'html' => $html
+            ], false);
+        }
     }
 }
