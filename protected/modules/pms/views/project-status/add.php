@@ -20,11 +20,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 	<?=  \app\components\PageHeader::widget(["model"=>$model->project]); ?>
 </div>
 
-<div class="text-red">
-				<h4><?= $message ?></h4>
-			</div>
-
-	</div>
+</div>
 
 	<div class="content-section clearfix panel">
 

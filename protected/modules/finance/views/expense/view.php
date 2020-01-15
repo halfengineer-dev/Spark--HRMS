@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
 		</div>
 	</div>
-	
+
 	<div class="panel">
 		<div class="panel-body">
 		
@@ -50,16 +50,19 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->check
             ],
-            [
-                'attribute' => 'bill_file',
-                'format' => 'raw',
-                'value' => ($model->bill_file != null) ? File::findByKey($model->bill_file)->linkify() : ""
-            ],
-            [
-                'attribute' => 'check_file',
-                'format' => 'raw',
-                'value' => ($model->check_file != null) ? File::findByKey($model->check_file)->linkify() : ""
-            ],
+            'bill_file',
+            'check_file',
+
+//             [
+//                 'attribute' => 'bill_file',
+//                 'format' => 'raw',
+//                 'value' => ($model->bill_file != null) ? File::findByKey($model->bill_file)->linkify() : ""
+//             ],
+//             [
+//             'attribute' => 'check_file',
+//             'format' => 'raw',
+//             'value' => ($model->check_file != null) ? File::findByKey($model->check_file)->linkify() : ""
+//             ],
             'check_no',
             [
                 'attribute' => 'type_id',
@@ -85,7 +88,8 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
     <br>
-			<p> <strong>DESCRIPTION: </strong>
+			<p>
+				<strong>DESCRIPTION: </strong>
 		<?php  echo $model->description;?> </p>
 			
 
@@ -104,12 +108,12 @@ echo UserAction::widget([
 		<div class="panel-body">
 			<div class="expense-panel">
 			 <?php
-                $this->context->startPanel();
-                $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
-                $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-                
-                $this->context->endPanel();
-                ?>
+    $this->context->startPanel();
+    $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+
+    $this->context->endPanel();
+    ?>
 				</div>
 		</div>
 	</div>
