@@ -18,7 +18,9 @@ use yii\widgets\Pjax;
 			<div class="col-md-12">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+    echo Html::a($menu['label'], $menu['url'], [
+        'class' => ' btn btn-success'
+    ]);
 ?>
 </div>
 		</div>
@@ -125,6 +127,7 @@ if (! empty($menu))
         ]
     ]);
     ?>
+ 
 <?php Pjax::end(); ?>
 </div>
 	</div>
