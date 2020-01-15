@@ -223,12 +223,14 @@ class LeaveRequest extends \app\components\TActiveRecord
                 ],
                 'string'
             ],
+
             [
                 [
                     'start_date'
                 ],
                 'validateLeave'
             ],
+
             [
                 [
                     'end_date',
@@ -760,47 +762,50 @@ class LeaveRequest extends \app\components\TActiveRecord
         return $dataProvider;
     }
 
+  
+
     public function validateLeave($attribute, $params)
     {
-        if (defined('MIGRATION_IN_PROGRESS')) {
-            return true;
-        }
-        $valid = true;
-        $new_date = $this->start_date;
-        $dates = explode(",", $new_date);
-        $count = count($dates);
-        $past_leaves_dates = [];
-        foreach ($dates as $key => $value) {
-            $leave = self::find()->where([
-                'created_by_id' => \Yii::$app->user->id
-            ])->andWhere([
-                '!=',
-                'state_id',
-                self::STATE_CANCELLED
-            ]);
-            if ($this->scenario == 'update') {
-                $leave->andWhere([
-                    '!=',
-                    'id',
-                    $this->id
-                ]);
-            }
+    if (defined('MIGRATION_IN_PROGRESS')) {
+    return true;
+    }
+    $valid = true;
+    $new_date = $this->start_date;
+    $dates = explode(",", $new_date);
+    $count = count($dates);
+    $past_leaves_dates = [];
+    foreach ($dates as $key => $value) {
+    $leave = self::find()->where([
+    'created_by_id' => \Yii::$app->user->id
+    ])->andWhere([
+    '!=',
+    'state_id',
+    self::STATE_CANCELLED
+    ]);
 
-            $expression = new Expression('CONCAT(",", `start_date`, ",") REGEXP "(' . $value . ')" ');
-            $leave->andWhere($expression);
-            $past_leaves_dates = $leave->all();
-            if ($past_leaves_dates != null) {
+    if ($this->scenario == 'update') {
+    $leave->andWhere([
+    '!=',
+    'id',
+    $this->id
+    ]);
+    }
 
-                $this->addError($attribute, $this->getAttributeLabel($value . "Leave applied for past dates"));
-                $valid = false;
-            }
-            if ($count > 1) {
-                if ($this->is_halfday == 1 || $this->is_shortleave == 1) {
-                    $this->addError($attribute, $this->getAttributeLabel(" Please apply separately for separate days in case of halfday."));
-                    $valid = false;
-                }
-            }
-        }
-        return $valid;
+    $expression = new Expression('CONCAT(",", `start_date`, ",") REGEXP "(' . $value . ')" ');
+    $leave->andWhere($expression);
+    $past_leaves_dates = $leave->all();
+    if ($past_leaves_dates != null) {
+
+    $this->addError($attribute, $this->getAttributeLabel($value . "Leave applied for past dates"));
+    $valid = true;
+    }
+    if ($count > 1) {
+    if ($this->is_halfday == 1 || $this->is_shortleave == 1) {
+    $this->addError($attribute, $this->getAttributeLabel(" Please apply separately for separate days in case of halfday."));
+    $valid = false;
+    }
+    }
+    }
+    return $valid;
     }
 }

@@ -43,7 +43,7 @@ class DashboardController extends TController
                         'actions' => [
                             'index',
                             'welcome',
-                            'default-data',
+                            'default-data'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -64,23 +64,23 @@ class DashboardController extends TController
 
     public function actionIndex()
     {
-       
         $this->updateMenuItems();
-        
+
         $items = [];
-        
-        if ( User::isAdmin())
-        {
+
+        if (User::isAdmin()) {
             $items['invoice'] = [
                 'label' => 'invoice',
                 'url' => Url::toRoute('/pms/report/invoice')
             ];
-    /*         $items['balance-sheet'] = [
-                'label' => 'balance-sheet',
-                'url' => Url::toRoute('/report/summary/balance-sheet')
-            ]; */
+            /*
+             * $items['balance-sheet'] = [
+             * 'label' => 'balance-sheet',
+             * 'url' => Url::toRoute('/report/summary/balance-sheet')
+             * ];
+             */
         }
-        
+
         $items['todo'] = [
             'label' => 'TODO',
             'url' => Url::toRoute('/pms/team/my-todo')
@@ -99,9 +99,9 @@ class DashboardController extends TController
         ];
         $items['feed'] = [
             'label' => 'Recent Activities',
-            'url' => Url::toRoute('/feed/more',true)
+            'url' => Url::toRoute('/feed/more', true)
         ];
-        
+
         return $this->render('index', [
             'items' => $items
         ]);
@@ -115,23 +115,20 @@ class DashboardController extends TController
         \Yii::$app->session->setFlash('success', 'Done !!!' . $msg);
         return $this->redirect(\Yii::$app->request->referrer);
     }
+
     public function actionAdmin()
     {
-        
         $this->updateMenuItems();
-        
+
         $items = [];
-        
-        if ( User::isAdmin())
-        {
+
+        if (User::isAdmin()) {
             $items['balance-sheet'] = [
-             'label' => 'balance-sheet',
-             'url' => Url::toRoute('/report/summary/balance-sheet')
-             ];
+                'label' => 'balance-sheet',
+                'url' => Url::toRoute('/report/summary/balance-sheet')
+            ];
         }
-        
- 
-        
+
         return $this->render('admin', [
             'items' => $items
         ]);
