@@ -53,7 +53,7 @@ class Module extends TModule
         ];
     }
         
-    public static function transferAll($from_user_id, $to_user_id = null)
+    public static function transferAll($from_user_id, $to_user_id = null,$softdelete)
     {
         $data = [];
 
