@@ -394,7 +394,7 @@ class UserController extends TController
         foreach ($list as $item) {
             $className = $item['class'];
             if (method_exists($className, 'transfer')) {
-                $data = array_merge($data, $className::transfer($id), null, $softdelete);
+                $data = array_merge($data, $className::transfer($id, null, $softdelete));
             }
         }
         $model = new UserTransferForm();
