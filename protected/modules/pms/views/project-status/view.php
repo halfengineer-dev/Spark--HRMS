@@ -21,9 +21,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="project-status-view panel-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
        </div>
-		<div class="text-red">
-			<h4><?= $message ?></h4>
-		</div>
+	
 
 	</div>
 

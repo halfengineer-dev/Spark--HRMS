@@ -409,7 +409,7 @@ class UserController extends TController
             foreach ($list as $item) {
                 $className = $item['class'];
                 if (method_exists($className, 'transfer')) {
-                    $data = array_merge($data, $className::transfer($id, $model->assign_to_id));
+                    $data = array_merge($data, $className::transfer($id, $model->assign_to_id, $softdelete));
                 }
             }
             if ($softdelete) {
@@ -582,7 +582,7 @@ class UserController extends TController
             $model->setPassword($newModel->newPassword);
             $model->last_password_change = date('Y-m-d h:i:s');
             if ($model->save()) {
-                $msg =  'Password Changed';
+                $msg = 'Password Changed';
                 if (defined('ENABLE_LDAP')) {
                     $user = $model->findLdapUser();
                     if ($user) {
@@ -590,11 +590,11 @@ class UserController extends TController
 
                             $user->changePassword($newModel->oldPassword, $newModel->newPassword, true);
                         } catch (AdldapException $e) {
-                            $msg =  $e->getMessage();
+                            $msg = $e->getMessage();
                         } catch (UserPasswordIncorrectException $e) {
-                            $msg =  $e->getMessage();
+                            $msg = $e->getMessage();
                         } catch (UserPasswordPolicyException $e) {
-                            $msg =  $e->getMessage();
+                            $msg = $e->getMessage();
                         }
                     }
                 }

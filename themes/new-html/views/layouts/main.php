@@ -5,6 +5,7 @@ use app\components\TActiveForm;
 use app\modules\announcement\widgets\Announcements;
 use app\modules\attendance\widgets\Summary;
 use app\modules\favorite\widgets\QuickLinks;
+use app\modules\help\widgets\RemoteHelpWidget;
 use app\modules\shadow\components\ShadowWidget;
 use app\modules\workflow\widgets\Workflow;
 use app\widgets\TopNavbar;
@@ -113,6 +114,11 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification">
 						<ul class="notification-menu">
+
+							<li class="dropdown"><span> <a href="#" id="show-help"><i
+										class="fa fa-question-circle mr-5"></i> Help</a>
+							</span></li>
+
 							<li><a
 								href="<?php
         echo Url::toRoute([
@@ -173,6 +179,7 @@ $this->beginPage()?>
 			<!-- header section end-->
 			<!-- page head start-->
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
+            
             <!--body wrapper start-->
 			<section class="main_wrapper">
 				<div><?= ShadowWidget::widget ()?>
@@ -180,6 +187,8 @@ $this->beginPage()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>			
                   <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
+                  <?= RemoteHelpWidget::widget();?>
+              
                </div>
 				<!--content section start-->
                <?=$content;?>

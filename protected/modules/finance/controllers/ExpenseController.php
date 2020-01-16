@@ -116,8 +116,8 @@ class ExpenseController extends TController
         $model->loadDefaultValues();
         $model->state_id = Expense::STATE_UNPAID;
         $model->check_id = Expense::PAYMENT_CASH;
-        
-        $model->currency_id  = 5;
+
+        $model->currency_id = 5;
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -130,26 +130,17 @@ class ExpenseController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            $image = UploadedFile::getInstance($model, 'bill_file');
-            $checkFile = UploadedFile::getInstance($model, 'check_file');
-            
-            if ($image != null) {
-                $attachment = File::add($model, $image);
-                $model->bill_file = $attachment->id;
-                $model->updateAttributes([
-                    'bill_file'
-                ]);
+
+        if ($model->load($post)) {
+            $model->saveUploadedFile($model, 'bill_file');
+
+            $model->saveUploadedFile($model, 'check_file');
+
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
             }
-            if ($checkFile != null) {
-                $checkFileAttachment = File::add($model, $checkFile);
-                $model->check_file = $checkFileAttachment->id;
-                $model->updateAttributes([
-                    'check_file'
-                ]);
-            }
-            return $this->redirect($model->getUrl());
         }
+
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
@@ -173,13 +164,18 @@ class ExpenseController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+
+        if ($model->load($post)) {
+
             $model->bill_file = $old_image;
             $model->check_file = $oldCheckFile;
-            $model->saveUploadedFileModel($model, 'bill_file');
-            $model->saveUploadedFileModel($model, 'check_file');
-            return $this->redirect($model->getUrl());
+            $model->saveUploadedFile($model, 'bill_file');
+            $model->saveUploadedFile($model, 'check_file');
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
+
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
