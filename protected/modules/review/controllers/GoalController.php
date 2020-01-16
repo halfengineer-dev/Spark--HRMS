@@ -362,46 +362,30 @@ class GoalController extends TController
     {
         $ids = Goal::find()->select('user_id')
             ->where([
-            'state_id' => Goal::STATE_INACTIVE
-        ])
+            'in',
+            'state_id',
+            [
+                Goal::STATE_INACTIVE,
+                Goal::STATE_DEFINED,
+                Goal::STATE_DELETED,
+                Goal::STATE_INREVIEW
+            ]
+            ])
             ->distinct('user_id')
             ->column();
-        $query = User::find();
-        $query = $query->andWhere([
+
+        $searchModel = new UserSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'state_id' => User::STATE_ACTIVE
+        ]); 
+        
+        $dataProvider->query->andWhere([
             'not in',
             'id',
             $ids
         ]);
-
-        $searchModel = new UserSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $users = User::getActiveUsers();
-
-        $user_id = [];
-
-        if (! empty($users)) {
-            foreach ($users as $key => $user) {
-                $user_id[] = $key;
-            }
-        }
-
-        $goal_users = Goal::getCompletedGoals();
-        $goal_user_id = [];
-        if (! empty($goal_users)) {
-            foreach ($goal_users->each() as $goal_user) {
-                $goal_user_id[] = $goal_user->user_id;
-            }
-        }
-
-        $left_user = array_diff($user_id, $goal_user_id);
-        $query->andWhere([
-            'in',
-            'id',
-            $left_user
-        ]);
-        $dataProvider->query->andWhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ]);
+        
         return $this->render('pending_goals', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
