@@ -55,7 +55,7 @@ class Module extends TModule
     }
 
     // // Work Transfer of the User
-    public static function transfer($from_user_id, $to_user_id = null, $softdelete)
+    public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)
     {
         $data = [];
         $assigned = Request::find()->where([

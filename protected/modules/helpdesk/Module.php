@@ -63,7 +63,7 @@ class Module extends TModule
     }
 
     //// Work Transfer of ticket and Permission 
-    public static function transfer($from_user_id, $to_user_id = null)
+    public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)
     {
         $data = [];
 
