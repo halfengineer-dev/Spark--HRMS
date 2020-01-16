@@ -92,6 +92,7 @@ $this->context->startPanel();
 $this->context->addPanel('Agreements', 'agreements', 'Agreement', $model /* ,null,true */);
 $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model /* ,null,true */);
 $this->context->addPanel('Projects', 'projects', 'Project', $model /* ,null,true */);
+$this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
