@@ -39,8 +39,8 @@ class TBaseDashBox extends TDashBox
     {
         foreach ($this->items as $key => &$item) {
 
-            if (!isset($item['color'])) {
-  
+            if (! isset($item['color'])) {
+
                 $item['color'] = $this->color[$key];
             }
             $item['icon'] = $this->icon[$key];
@@ -48,7 +48,10 @@ class TBaseDashBox extends TDashBox
                 $item['visible'] = true;
             }
         }
-
+        $this->view->registerJs('$(".dashboox").click(function(){
+                     window.location=$(this).find("a").attr("href"); 
+                     return false;
+                 });');
         parent::init();
     }
 
@@ -60,32 +63,30 @@ class TBaseDashBox extends TDashBox
 
 <div class="row state-overview">
 	<?php
-        foreach ($this->items as $item) {
+        foreach ($this->items as $key => $item) {
 
             if (! $item['visible'])
                 continue;
 
             ?>
 	
-<a href="<?php echo $item['url']?>">
+
 		<div class="col-md-3">
-			<div class="<?php echo $item['color']?> widget-overview">
-				<div class="value-view">
-					<h3>
+		<div class="<?php echo $item['color']?> dashboox widget-overview">
+			<div class="value-view">
+				<h3>
 					<?php echo $item['data']?>	
 				</h3>
-				</div>
-				<div class="content-view">
-					<p>
-					<?php echo $item['header']?>
-				</p>
-				</div>
-
 			</div>
-	
-	</a>
-</div>
+			<div class="content-view">
+					<?php echo $item['header']?>
+				<a href="<?php echo $item['url']?>">
+					</a>
+			</div>
 
+		</div>
+
+	</div>
 
 <?php }?>
 </div>

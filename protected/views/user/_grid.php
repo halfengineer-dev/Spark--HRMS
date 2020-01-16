@@ -89,6 +89,21 @@ if (User::isAdmin()) {
                     return $data->getRelatedDataLink('type_id');
                 }
             ],
+            [
+                'header' => 'User Status',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingUserStatuses()->count();
+                }
+            ],
+            [
+                'attribute' => 'Project Status',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPendingProjectStatuses()->count();
+                }
+            ],
             /* 'last_visit_time:datetime',*/
             /* 'last_action_time:datetime',*/
             /* 'last_password_change:datetime',*/

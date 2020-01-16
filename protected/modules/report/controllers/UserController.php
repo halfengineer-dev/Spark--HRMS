@@ -158,7 +158,7 @@ class UserController extends TController
         return $this->render('employee');
     }
 
-    public function actionReport($duration = 'yearly', $company_id = null, $year = null)
+    public function actionReport($duration = null, $company_id = null, $year = null)
     {
         if ($duration != "yearly") {
             $year = isset($year) ? $year : date('Y-m');
