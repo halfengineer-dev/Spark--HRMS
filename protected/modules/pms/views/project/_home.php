@@ -64,14 +64,14 @@ use app\modules\pms\models\Task;
                             'data' => $model->getPendingProjectStatuses(),
                             'header' => 'Pending Status'
                         ],
-                        // [
-                        // 'url' => Url::toRoute([
-                        // '/qa/request/index',
-                        // 'id' => $model->id
-                        // ]),
-                        // 'data' => $model->getTestRequests()->count(),
-                        // 'header' => 'Test-Request'
-                        // ],
+                        [
+                            'url' => Url::toRoute([
+                        '/qa/request/index',
+                        'id' => $model->id
+                        ]),
+                        'data' => $model->getTestRequests()->count(),
+                        'header' => 'Test-Request'
+                        ],
                         [
                             'url' => Url::toRoute([
                                 '/pms/task/index'

@@ -33,7 +33,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->type_id;
+        return (string) $this->type . '-' . $this->project->id;
     }
 
     public static function getTypeOptions()

@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'platform-detail-view',
         'model' => $model,
         'options' => [
@@ -77,6 +77,8 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanel('Projects', 'projects', 'Project', $model /* ,null,true */);
+$this->context->addPanel('Tasks', 'tasks', 'Task', $model /* ,null,true */);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();

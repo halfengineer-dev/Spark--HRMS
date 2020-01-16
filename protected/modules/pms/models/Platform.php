@@ -91,13 +91,18 @@ class Platform extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    public function getProject()
+    public function getProjects()
     {
-        return $this->hasOne(ProjectPlatform::className(), [
-            'type_id' => 'id'
+        return Project::find()->joinWith('projectPlatforms as pl')->where( [
+            'pl.type_id' => $this->id
         ]);
     }
-
+    public function getTasks()
+    {
+        return $this->hasMany(Task::className(), [
+            'platform_id' => 'id'
+        ]);
+    }
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -229,10 +234,20 @@ class Platform extends \app\components\TActiveRecord
     {
         $relations = [];
 
-        $relations['id'] = [
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
+        ];
+        $relations['tasks'] = [
+            'tasks',
+            'Task',
+            'platform_id'
+        ];
+        $relations['projects'] = [
+            'projects',
+            'ProjectPlatform',
+            'type_id'
         ];
         return $relations;
     }
