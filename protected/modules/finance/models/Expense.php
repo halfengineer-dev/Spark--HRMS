@@ -212,14 +212,6 @@ class Expense extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'bill_file',
-                    'check_file'
-                ],
-                'string',
-                'max' => 1024
-            ],
-            [
-                [
                     'created_by_id'
                 ],
                 'exist',
