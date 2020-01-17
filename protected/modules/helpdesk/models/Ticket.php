@@ -619,6 +619,18 @@ class Ticket extends \app\components\TActiveRecord
         ], true);
     }
 
+    public function getTickets()
+    {
+        $query = self::find()->alias('l')
+            ->joinWith('createdBy as u')
+            ->Where([
+            'in',
+            'u.type_id',
+            $this->createdBy->type_id
+        ]);
+        return $query;
+    }
+
     public function mailSendToAssignUser($sub, $content)
     {
         $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [

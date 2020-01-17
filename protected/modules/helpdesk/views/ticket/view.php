@@ -1,4 +1,5 @@
 <?php
+use app\models\search\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\helpdesk\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
@@ -33,26 +34,28 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class=" panel-body ">
 			<div class="col-sm-6">
 				<div class="row">
-			<div class="col-sm-12">
+					<div class="col-sm-12">
 				<?php
-            if ($model->conclusion != null) {
-                ?>		<div class="panel-heading">
-    			<h4>Conclusion : </h4>
-   			 </div>
-   			 <div class="panel-body">
-   			 	 <p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
-   			 </div>
-					
-				<hr />
+    if ($model->conclusion != null) {
+        ?>		<div class="panel-heading">
+							<h4>Conclusion :</h4>
+						</div>
+						<div class="panel-body">
+							<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+						</div>
+
+						<hr />
 						<?php }?>
 				
-				<div class="panel-heading"><h4>Description : </h4></div>
-					 <div class="panel-body">
+				<div class="panel-heading">
+							<h4>Description :</h4>
+						</div>
+						<div class="panel-body">
 						<?php  echo HtmlPurifier::process($model->description);?>
 						</div>
-		
-			</div>
-			</div>
+
+					</div>
+				</div>
 			</div>
 
 			<div class="col-sm-6">
@@ -113,10 +116,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 </div>
 
 
-</div>
-	
+		</div>
+
 	</div>
-    <div class="panel">
+	<div class="panel">
         
        <?php
 
@@ -136,6 +139,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
+if (User::isAdmin())
+    $this->context->addPanel('Tickets', 'tickets', 'Ticket', $model, null, false);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
