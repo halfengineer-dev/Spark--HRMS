@@ -764,6 +764,16 @@ class Invoice extends \app\components\TActiveRecord
         return $msg;
     }
 
+    public static function getTotal($dataprovider, $amountCurrency)
+    {
+        $total = 0;
+        foreach ($dataprovider as $result) {
+
+            $total += $result->currency->getExchanged($result->amount);
+        }
+        return $total;
+    }
+
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
