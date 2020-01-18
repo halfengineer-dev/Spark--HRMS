@@ -13,8 +13,8 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 ?>
 
 <div class="wrapper">
-	<div class="panel clearfix">
-		<header class="panel-heading"> Please fill out the following fields to
+	<div class="card clearfix">
+		<header class="card-header"> Please fill out the following fields to
 			change password</header>
 		<div class="col-md-6 col-md-offset-3">
 

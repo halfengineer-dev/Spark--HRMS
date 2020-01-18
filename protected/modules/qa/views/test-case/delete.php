@@ -21,17 +21,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 		<div class="text-center">
 			<h2>Are you sure you want to delete this item? All related data is
 				deleted</h2>
 		</div>
-		<div class="test-case-view panel-body">
+		<div class="test-case-view card-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
     <?php
 
 echo \app\components\TDetailView::widget([
@@ -89,8 +89,8 @@ echo $form->errorSummary($model);
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="test-case-panel">
 
 <?php
@@ -104,10 +104,8 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+
 </div>

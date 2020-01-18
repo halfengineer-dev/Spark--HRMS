@@ -11,8 +11,8 @@ use yii\widgets\Pjax;
 
 ?>
 
-<div class="panel">
-	<div class="panel-body">
+<div class="card">
+	<div class="card-body">
 
 		<div class="row mr0">
 			<div class="col-sm-12 ">

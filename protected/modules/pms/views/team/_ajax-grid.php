@@ -18,15 +18,15 @@ use yii\widgets\Pjax;
 // echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions'])? $menu['htmlOptions']:null);
 ?>
 <div class="wrapper">
-	<div class="panel panel-margin">
-		<div class="panel-body position-relative">
+	<div class="card ">
+		<div class="card-body position-relative">
 
 			<div class="row mr0">
 				<div class="col-md-12">
 					<ul class="btn-group list-inline">
-						<li> <?php echo Html::a('Manage Users',Url::toRoute(['project/assign','id' => $searchModel->project_id]),['class'=>'glyphicon glyphicon-plus btn btn-warning'])?>
+						<li> <?php echo Html::a('<i class="glyphicon glyphicon-plus"></i> Manage Users',Url::toRoute(['project/assign','id' => $searchModel->project_id]),['class'=>' btn btn-warning'])?>
 					</li>
-						<li><?php echo Html::a('Delete Users',Url::toRoute(['project/delete-user','id' => $searchModel->project_id]),['class'=>'glyphicon glyphicon-trash btn btn-warning'])?>
+						<li><?php echo Html::a('<i class="glyphicon glyphicon-trash"></i> Delete Users',Url::toRoute(['project/delete-user','id' => $searchModel->project_id]),['class'=>'btn btn-warning'])?>
 					</li>
 					</ul>
 				</div>

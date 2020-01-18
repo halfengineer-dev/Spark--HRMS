@@ -12,8 +12,8 @@ use yii\widgets\Pjax;
 ?>
 
 
-<div class="panel">
-	<div class="panel-body">
+<div class="card">
+	<div class="card-body">
 		<div class="col-sm-12">
 <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'page-pjax-grid']); ?>
     <?php

@@ -1,8 +1,8 @@
 <?php 
 use app\modules\attendance\models\LeaveRequest;
 ?>
-	<div class="panel panel-margin">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			<div class="content-section clearfix">
 				
 <div><h4 class="text-center" style="text-align:center;"><strong><u>Attendance Sheet</u></strong></h4></div>

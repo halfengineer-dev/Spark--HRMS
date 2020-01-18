@@ -13,7 +13,7 @@ use yii\widgets\Pjax;
 $session = $_GET['id']?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
+		<div class="card">
 
 			<div class="session-index">
 
@@ -22,8 +22,8 @@ $session = $_GET['id']?>
 
   </div>
   </div>
-  <div class="panel">
-  <div class="panel-body">
+  <div class="card">
+  <div class="card-body">
   <?php if (User::isManager()) echo Html::a('','#',['class'=>'fa fa-plus btn-success btn','id'=>"bulk_delete_session-grid"])?>
 <?php Pjax::begin(['id'=>'session-pjax-grid']); ?>
 

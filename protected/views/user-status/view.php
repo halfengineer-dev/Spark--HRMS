@@ -15,9 +15,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 
-		<div class="user-status-view panel-body">
+		<div class="user-status-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
@@ -25,8 +25,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 	</div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -56,11 +56,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class="row">
 		<div class="col-md-4">
-			<div class="panel">
-				<div class="panel-heading">
+			<div class="card">
+				<div class="card-header">
 					<h4 class="my-0">Work Done</h4>
 				</div>
-				<div class="panel-body">
+				<div class="card-body">
 					<p>
                       <?php
                     echo $model->work_done;
@@ -70,11 +70,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 			</div>
 		</div>
 		<div class="col-md-4">
-			<div class="panel">
-				<div class="panel-heading">
+			<div class="card">
+				<div class="card-header">
 					<h4 class="my-0">Extra Work</h4>
 				</div>
-				<div class="panel-body">
+				<div class="card-body">
 					<p>
                    <?php
 
@@ -85,11 +85,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 			</div>
 		</div>
 		<div class="col-md-4">
-			<div class="panel">
-				<div class="panel-heading">
+			<div class="card">
+				<div class="card-header">
 					<h4 class="my-0">I Learned Today</h4>
 				</div>
-				<div class="panel-body">
+				<div class="card-body">
 					<p>
                       <?php
                     echo $model->work_pending;
@@ -108,8 +108,8 @@ echo UserAction::widget([
     'visible' => Yii::$app->user->identity->hasRole('Manager')
 ]);
 ?>
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="user-status-panel">
 
 <?php
@@ -123,10 +123,7 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+
 </div>

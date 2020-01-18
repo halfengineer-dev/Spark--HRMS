@@ -16,59 +16,53 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="client-feedback-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+	<div class="card">
+        <div class="client-feedback-view">
+        	<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+        </div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-
+	<div class="card">
+		<div class="card-body">
+            <div class="row">
 			<div class="col-sm-6">
-				<p>
-					<strong>CONTENT : </strong><?php  echo HtmlPurifier::process($model->content);?></p>
+				<p><strong>CONTENT : </strong><?php  echo HtmlPurifier::process($model->content);?></p>
 			</div>
+        <div class="col-sm-6">
+                <?php
 
-			<div class="col-sm-6">
-    <?php
-
-echo \app\components\TDetailView::widget([
-        'id' => 'client-feedback-detail-view',
-        'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
-        'attributes' => [
-            'id',
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id')
-            ],
-            /*'content:html',*/
-           /*  [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),], */
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
-            ],
-            'created_on:datetime'
-        ]
-    ])?>
+            echo \app\components\TDetailView::widget([
+                    'id' => 'client-feedback-detail-view',
+                    'model' => $model,
+                    'options' => [
+                        'class' => 'table table-bordered'
+                    ],
+                    'attributes' => [
+                        'id',
+                        [
+                            'attribute' => 'project_id',
+                            'format' => 'raw',
+                            'value' => $model->getRelatedDataLink('project_id')
+                        ],
+                        /*'content:html',*/
+                       /*  [
+            			'attribute' => 'state_id',
+            			'format'=>'raw',
+            			'value' => $model->getStateBadge(),], */
+                        [
+                            'attribute' => 'type_id',
+                            'value' => $model->getType()
+                        ],
+                        [
+                            'attribute' => 'created_by_id',
+                            'format' => 'raw',
+                            'value' => $model->getRelatedDataLink('created_by_id')
+                        ],
+                        'created_on:datetime'
+                    ]
+                ])?>
 </div>
-
+</div>
 
 		<?php
 
@@ -84,8 +78,8 @@ echo UserAction::widget([
 
 
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="client-feedback-panel">
 
 <?php
@@ -99,10 +93,8 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 			</div>
-	</div>
-</div>
+

@@ -7,18 +7,24 @@
    /* @var $model app\modules\finance\models\Expense */
    /* @var $form yii\widgets\ActiveForm */
    ?>
-<header class="panel-heading">
+<header class="card-header">
    <?php echo strtoupper(Yii::$app->controller->action->id); ?>
 </header>
-<div class="panel-body">
+<div class="card-body">
    <?php
       $form = TActiveForm::begin([
           // 'layout' => 'horizontal',
-          'id' => 'expense-form'
+          'id' => 'expense-form',
+          'options'=>[
+                    'class'=>'row'
+                  ]
       ]);
-      
-      echo $form->errorSummary($model);
+   ?>
+  <div class="col-md-12">
+     <?php   
+     echo $form->errorSummary($model);
       ?>
+  </div>
    <div class="col-md-9">
       <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
       <?php echo  $form->field($model, 'description')->textarea(['rows' => 8]);  ?>
@@ -64,11 +70,9 @@
       <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
       <?php }?>		
    </div>
-   <div class="form-group">
-      <div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
-         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'expense-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-      </div>
-   </div>
+   <div class="form-group col-md-12 text-right">
+     <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'expense-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+       </div>
    <?php TActiveForm::end(); ?>
 </div>
 <script>

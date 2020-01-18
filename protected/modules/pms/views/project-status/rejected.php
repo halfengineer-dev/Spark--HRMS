@@ -19,9 +19,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
-		<div class="project-status-view panel-body">
+		<div class="project-status-view card-body">
 			<h2>
 			<?php echo Yii::t('app','Pending Project Status')?>
 			
@@ -29,8 +29,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_project-status-grid"])?>
 <?php Pjax::begin(['id'=>'project-status-pjax-grid']); ?>
     <?php

@@ -17,8 +17,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 
 <div class="wrapper">
-<div class="panel">
-		<div class="panel-body pb-0">
+<div class="card">
+		<div class="card-body pb-0">
 <?php
 $today = date('Y-m-d');
 
@@ -67,20 +67,19 @@ echo TBaseDashBox::widget([
 </div>
 </div>
 
-<div class="panel">
-		<div class="panel-body">
+<div class="card">
+		<div class="card-body">
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
-
-
-		</div>
+        </div>
 	</div>
 
 
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body">
+		<div class="card-body">
+            <div class="row">
 			<div class="col-md-6">
 
 <?php
@@ -129,9 +128,7 @@ echo Highcharts::widget([
 ?>
 
 </div>
-
-
-			<div class="col-md-6">
+<div class="col-md-6">
 
 <?php
 
@@ -229,17 +226,15 @@ echo Highcharts::widget([
 ]);
 
 ?>
-
-
-
-			</div>
+</div>
+</div>
 		</div>
 
 	</div>
 	<div class="clearfix"></div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 <?php
 /*
  * $searchModel = new Session();

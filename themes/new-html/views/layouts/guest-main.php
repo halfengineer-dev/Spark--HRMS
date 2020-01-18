@@ -35,36 +35,19 @@
       data-active="login-page " data-smooth-scrolling="1">
       <?php $this->beginBody()?>
       <!-- Header Start -->
-      <header class="header-2" id="header">
-         <div class="top-menu-wrapper bg-white light-top-menu">
-            <div class="container-fluid custom">
-               <div class="header-container">
-                  <div class="row">
-                     <div class="top-nav nav-width  no-padd col-sm-4  ">
-                        <div class="panel-header">
-                           <div class="logo">
-                              <a href="<?= Url::home();?>"> ProMIS.<span>ONE</span>
-                              </a>
-                           </div>
-                        </div>
-                        <!-- panel-header -->
-                     </div>
-                     <div class="mega-menu-wrapper horizontal-menu">
-                        <!--Navbar-->
-                        <nav class="navbar navbar-light light-blue lighten-4">
-                           <!-- Navbar brand -->
-                           <!-- Collapse button -->
-                           <button class="navbar-toggler toggler-example" type="button"
-                              data-toggle="collapse" data-target="#navbarSupportedContent1"
-                              aria-controls="navbarSupportedContent1" aria-expanded="false"
-                              aria-label="Toggle navigation">
-                           <i class="fa fa-bars fa-1x"></i>
-                           </button>
-                           <!-- Collapsible content -->
-                           <div class="collapse navbar-collapse"
-                              id="navbarSupportedContent1">
-                              <div class="mega-menu id=navbarSupportedContent1">
-                                 <ul class="mega-ul nav custom-nav">
+<header class="header-2" id="header">
+<nav class="navbar navbar-expand-md bg-white">
+  <div class="container-fluid">
+
+    <div class="logo">
+               <a href="<?= Url::home();?>" class="navbar-brand" > ProMIS.<span>ONE</span>
+            </a>
+     </div>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="collapsibleNavbar">
+      <ul class="nav navbar-nav ml-auto text-sm-center text-xs-center">
                                     <li class=""><a href="<?= Url::home();?>" class="mega-link">
                                        <span class="menu-text">Home</span>
                                        </a>
@@ -83,18 +66,15 @@
                                        </a>
                                     </li>
                                  </ul>
-                                 <!-- Head menu search form ends -->
-                              </div>
-                           </div>
-                        </nav>
-                     </div>
-                  </div>
-               </div>
-               <!-- container -->
-            </div>
-            <!-- primary-menu-wrapper -->
-         </div>
-      </header>
+  </div>  
+</div>
+</nav>
+
+
+
+</header>
+
+  
       <!-- Header Ends -->
       <!-- body content start-->
       <div class="main_wrapper">
@@ -127,13 +107,15 @@
                         <li><a href="<?= Yii::$app->params['youtube']?>"><i
                            class="fa fa-youtube"></i></a></li>
                      </ul>
-                      <div class="row text-center">
+                      <div class="row">
+                        <div class="col-md-12 text-center">
                      <p class="mb-0">&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
                         href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All
                         Rights Reserved. Powered By <a target="_blank"
                            href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
                      </p>
-             </div>
+                   </div>
+                 </div>
                   </div>
                   
                   <!--/ End Copyright -->

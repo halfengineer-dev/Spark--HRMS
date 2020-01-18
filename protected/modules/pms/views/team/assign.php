@@ -12,13 +12,10 @@ use yii\widgets\Pjax;
  */
 $project = $_GET['id']?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-
-			<div class="team-index">
-
-<?=  \app\components\PageHeader::widget(); ?>
- </div>
+		<div class="card">
+            <div class="team-index">
+            <?=  \app\components\PageHeader::widget(); ?>
+             </div>
 		
 <?php if (User::hasRankGreaterThan('1000')) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-plus','id'=>"bulk_delete_team-grid"])?>
 <?php Pjax::begin(['id'=>'team-pjax-grid']); ?>
@@ -79,7 +76,7 @@ echo TGridView::widget([
 <?php Pjax::end(); ?>
 </div>
 	</div>
-</div>
+
 <script> 
 $('#bulk_delete_team-grid').click(function(e) {
 	 e.preventDefault();

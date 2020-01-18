@@ -673,7 +673,7 @@ class TaskController extends TController
                             ];
                         }
                         $this->menu['reassign'] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                            'label' => '<span class="glyphicon glyphicon-pencil"></span> Re-Assign',
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign')
                         ];

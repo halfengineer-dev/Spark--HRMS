@@ -19,17 +19,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Transaction Number');
 ?>
 
 <div class="wrapper">
-	<div class="panel panel-info">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
-	<div class="panel">
-		<header class="panel-heading">
+	<div class="card">
+		<header class="card-header">
                  <?php echo strtoupper('Add Transaction Number'); ?>
                </header>
 
-		<div class="panel-body">
+		<div class="card-body">
 <?php
 $form = TActiveForm::begin([
     'id' => 'invoice-form',

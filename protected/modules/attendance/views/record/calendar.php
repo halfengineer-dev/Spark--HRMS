@@ -4,26 +4,24 @@ use yii\helpers\Url;
 use yii\web\JsExpression;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<div class=" panel ">
-				<div class="calendar-index">
-				
+	<div class="card">
+		<div class="calendar-index">
+						
 
-<?=  \app\components\PageHeader::widget(); ?>
+		<?=  \app\components\PageHeader::widget(); ?>
 
-    <?php
-    $JSEventClick = <<<EOF
-function(calEvent, jsEvent, view) {
- window.location.href = calEvent.url;
-}
-EOF;
-    ?>
+		    <?php
+		    $JSEventClick = <<<EOF
+		function(calEvent, jsEvent, view) {
+		 window.location.href = calEvent.url;
+		}
+		EOF;
+		    ?>
 
 
 
-  </div>
-			</div>
+		  </div>
+
 		</div>
 		<div class="page-head">
 			<div class="text-right">
@@ -53,6 +51,5 @@ EOF;
     ?>
 </div>
 
-	</div>
 </div>
 

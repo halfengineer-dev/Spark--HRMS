@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = [
 		<?php if(User::isAdmin()){?>
 		<a href="<?php echo Url::toRoute(['/poll/type/index']);?>">
 			<div class="col-md-2">
-				<section class="panel green ">
+				<section class="card green ">
 					<div class="symbol">
 						<i class="fa fa-users"></i>
 					</div>
@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = [
 		
 		<a href="<?php echo Url::toRoute(['/poll/post']);?>">
 			<div class="col-md-2">
-				<section class="panel green">
+				<section class="card green">
 					<div class="symbol green-color">
 						<i class="fa fa-list"></i>
 					</div>
@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = [
 
 		</a> <a href="<?php echo Url::toRoute(['/poll/response']);?>">
 			<div class="col-md-2">
-				<section class="panel green">
+				<section class="card green">
 					<div class="symbol green-color">
 						<i class="fa fa-list"></i>
 					</div>
@@ -67,8 +67,8 @@ $this->params['breadcrumbs'][] = [
 
 
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
@@ -77,10 +77,10 @@ $this->params['breadcrumbs'][] = [
 		</div>
 	</div>
 
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body">
-			<div class="panel-heading">
+		<div class="card-body">
+			<div class="card-header">
 				<span class="tools pull-right"> </span>
 			</div>
 
@@ -122,8 +122,8 @@ $this->params['breadcrumbs'][] = [
 	</div>
 	<div class="clearfix"></div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 				<?php
     $searchModel = new \app\modules\poll\models\search\Post();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

@@ -8,59 +8,37 @@ use app\models\User;
 /* @var $model app\modules\helpdesk\models\Permission */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php 
 $form = TActiveForm::begin([
 					// 'layout' => 'horizontal',
 						'id'	=> 'permission-form',
+						'options'=>[
+				        	'class'=>'row'
+				        ]
 						]);
 						
 						
 //echo $form->errorSummary($model);	
 ?>
-
-
-
-
-
 <div class="col-md-9">
-
-	
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
+ <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
+<?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
+ <?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
+</div>
+<div class="col-md-3">
+<?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
+<?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
-
-
-		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
-	 		
-
-		 <?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
-	 		
-
-	</div>
-	<div class="col-md-3">
-
-
- <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-	 		
-
-
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
-
-		
-		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
+ <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 	 		
-
-
-		 <?php /*echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
+<?php /*echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
@@ -69,10 +47,7 @@ $form = TActiveForm::begin([
 			'minDate' => date('Y-m-d'),
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
-	 		
-
-
-		 <?php /*echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
+ <?php /*echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
@@ -81,10 +56,7 @@ $form = TActiveForm::begin([
 			'minDate' => date('Y-m-d'),
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) */ ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'expired_date')->widget(yii\jui\DatePicker::class,
+ <?php echo $form->field($model, 'expired_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
@@ -94,21 +66,12 @@ $form = TActiveForm::begin([
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ])  ?>
 	 		
-
-
-		 <?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+ <?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
 	 			</div>
 
-	
-
-
-	   <div class="form-group">
-		<div
-			class="col-md-12 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'permission-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+ <div class="form-group col-md-12 text-right">
+	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'permission-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
-
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>

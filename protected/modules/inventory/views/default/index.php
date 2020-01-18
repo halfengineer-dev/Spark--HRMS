@@ -16,14 +16,14 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 	<!--state overview start-->
-<div class="panel">
-	<div class="panel-body pb-0">
+<div class="card">
+	<div class="card-body pb-0">
 		
 	
 	<div class="row state-overview">
 		<?php if(User::isAdmin()){?>
-		<a href="<?php echo Url::toRoute(['/inventory']);?>">
-			<div class="col-md-3">
+		<div class="col-md-3">
+				<a href="<?php echo Url::toRoute(['/inventory']);?>">
 				<div class="widget-overview red ">
 					<div class="value-view">
 						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php echo Item::find()->where(['state_id' => Item::STATE_LOW])->count ();?></h3>
@@ -33,15 +33,16 @@ $this->params['breadcrumbs'][] = [
 					</div>
 
 				</div>
+				</a>
 			</div>
 
-		</a>	<?php }?>
+			<?php }?>
 		</div>
 
 </div>
 	</div>
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
@@ -50,8 +51,8 @@ $this->params['breadcrumbs'][] = [
 		</div>
 	</div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 	<?php
 $searchModel = new \app\modules\inventory\models\search\Item();
 $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

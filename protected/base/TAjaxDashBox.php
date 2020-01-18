@@ -28,10 +28,10 @@ class TAjaxDashBox extends TBaseWidget
         $this->view->registerJs("$('#" . $this->id . "').load('" . $this->url . "');");
 
         ?>
-<div class="panel">
+<div class="card">
 	
 
-	<div class="panel-body">
+	<div class="card-body">
             	
       <?php echo Html::tag('div', 'Loading', $this->options);?>
             	

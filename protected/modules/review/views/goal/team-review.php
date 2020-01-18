@@ -25,9 +25,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Team Review');
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
+		<div class="card">
 
-			<div class="goal-index panel-body">
+			<div class="goal-index">
 <h3>
 <?php echo Yii::t('app','Reviews');?>
 </h3>
@@ -35,8 +35,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Team Review');
   </div>
 		</div>
 		
-		<div class="panel panel-margin">
-			<div class="panel-body">
+		<div class="card ">
+			<div class="card-body">
 				<div class="content-section clearfix">
 				
 <?php Pjax::begin(['id'=>'goal-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>

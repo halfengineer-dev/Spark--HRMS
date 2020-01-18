@@ -13,15 +13,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 
 <div class="todo-index">
 
-<div class="content-section clearfix panel">
+<div class="content-section clearfix card">
     <?php  echo $this->render('_form', ['model' => $model]); ?>
 </div>
 
-<div class="panel">
+<div class="card">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
-<div class="panel">
-			<div class="panel-body">
+<div class="card">
+			<div class="card-body">
 		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 		</div>
 		</div>

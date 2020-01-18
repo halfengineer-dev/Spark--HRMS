@@ -4,9 +4,9 @@ use yii\helpers\Url;
 use app\models\User;
 ?>
 <div class="wrapper">
-	<div class="panel">
-		<header class="panel-heading head-border">   <?php echo ucwords(Yii::$app->controller->action->id); ?> </header>
-		<div class="panel-body">
+	<div class="card">
+		<header class="card-header head-border">   <?php echo ucwords(Yii::$app->controller->action->id); ?> </header>
+		<div class="card-body">
         		<?php
         $this->context->startPanel();
         $this->context->addPanelUrl('My', Url::toRoute([

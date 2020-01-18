@@ -18,16 +18,15 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
+		<div class="card">
 			<div class="setting-index">
 				<?= TPageHeader::widget(); ?>
   			</div>
 		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
+		<div class="card ">
+			<div class="card-body">
 				<div class="content-section clearfix">
-					<div class="panel-group" id="accordion" role="tablist"
+					<div class="card-group" id="accordion" role="tablist"
 						aria-multiselectable="true">
 					<?php
     if (! empty($model)) {
@@ -35,19 +34,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             $key = $config->key;
             $setConfig = \Yii::$app->settings->$key;
             ?>
-							<div class="panel panel-default">
-							<div class="panel-heading" role="tab"
+							<div class="card card-default">
+							<div class="card-header" role="tab"
 								id="headingOne_<?= $config->key?>">
-								<strong class="panel-title"> <a role="button"
+								<strong class="card-title"> <a role="button"
 									data-toggle="collapse" data-parent="#accordion"
 									href="#collapseOne_<?= $config->key ?>" aria-expanded="true"
 									aria-controls="collapseOne"> <?= $setConfig->title ?> </a>
 								</strong>
 							</div>
 							<div id="collapseOne_<?= $config->key ?>"
-								class="panel-collapse collapse in" role="tabpanel"
+								class="card-collapse collapse in" role="tabcard"
 								aria-labelledby="headingOne_<?= $config->key ?>">
-								<div class="panel-body">
+								<div class="card-body">
 								<?php
             $defaultSetting = Setting::getDefault($key);
             $defaultConfig = array_merge($defaultSetting['value'], \Yii::$app->settings->$key->asArray);
@@ -83,7 +82,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				</div>
 			</div>
 		</div>
-	</div>
+	
 </div>
 
 <?php

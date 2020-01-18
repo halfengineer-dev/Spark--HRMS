@@ -18,13 +18,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
-			<header class="panel-heading head-border"> <?php echo Yii::t('app','Balance Sheet Report');?> </header>
-			<div class="task-index panel-body">
-				<div class=" row mb-20">
+		<div class="card">
+			<header class="card-header head-border"> <?php echo Yii::t('app','Balance Sheet Report');?> </header>
+			<div class="task-index card-body">
+				<div class="mb-20">
 							 <?php
         $form = TActiveForm::begin([
-            'method' => "GET"
+            'method' => "GET",
+            'options'=>[
+                'class'=>'row'
+            ]
         ]);
         ?>
      	<div class="col-sm-6">

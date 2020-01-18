@@ -487,7 +487,7 @@ class FeedbackController extends TController
                 {
 
                     $this->menu[''] = [
-                        'label' => '<span class="glyphicon glyphicon-plus">Create Monthly Feedback</span>',
+                        'label' => '<span class="glyphicon glyphicon-plus"></span> Create Monthly Feedback',
                         'title' => Yii::t('app', 'Create Monthly Feedback'),
                         'url' => [
                             'monthly-feedback'

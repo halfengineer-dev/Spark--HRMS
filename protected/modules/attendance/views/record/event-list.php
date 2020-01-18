@@ -15,9 +15,9 @@ use app\modules\company\models\Company;
  */
 ?>
 <div class="wrapper">
-	<div class="panel">
-		<div class="panel-body">
-			<div class="col-sm-6">
+	<div class="card">
+		<div class="card-body">
+			<div class="col-sm-4">
 		<?php
 $form = TActiveForm::begin([
     'id' => 'my-submit-form',
@@ -77,8 +77,8 @@ $form = TActiveForm::begin([
         
 		</div>
 	</div>
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 <?php Pjax::begin(['id'=>'record-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 

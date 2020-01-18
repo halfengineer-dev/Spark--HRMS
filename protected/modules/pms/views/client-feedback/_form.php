@@ -7,42 +7,31 @@ use yii\helpers\Html;
 /* @var $model app\modules\pms\models\ClientFeedback */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
-                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
-                        </header>
-<div class="panel-body">
+<header class="card-header">
+      <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+ </header>
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
-        'id' => 'client-feedback-form'
+       'id' => 'client-feedback-form',
+        'options'=>[
+             'class'=>'row'
+         ]
     ]);
-
-    echo $form->errorSummary($model);
     ?>
-
-		 <?php // echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => true]) ?>
-	 		
-
-
-		 <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); ?>
-	 		
-
-
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+    <div class="col-md-6 offset-md-3">
+	 	 <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); ?>
+	 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-	 		
-
-
-	   <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'client-feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	<?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+	  <div class="form-group text-center">
+		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'client-feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+  	</div>
     </div>
-	</div>
+
+		 
 
     <?php TActiveForm::end(); ?>
 

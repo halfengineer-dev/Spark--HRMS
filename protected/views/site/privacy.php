@@ -10,7 +10,7 @@ use yii\helpers\HtmlPurifier;
 ?>
 <section class="inner-section background-banner  clearfix slide-waypoint">
 	<div id="heading">
-		<div class="container">
+		<div class="container-fluid">
 			<div class="row">
 				<div class="col-md-12">
 					<h2 class="h1 font-size-44 bottomline">
@@ -21,7 +21,7 @@ use yii\helpers\HtmlPurifier;
 		</div>
 	</div>
 	<div class="site-about">
-		<div class="container">
+		<div class="container-fluid">
 			<div class="row other-wrapper ">
 				<div class="col-sm-12">
 	<?php

@@ -20,18 +20,15 @@ $this->params['breadcrumbs'][] = [
 
 ?>
 <div class="wrapper">
-	<div class="user-index"></div>
-
-	<div class="panel-body  table-responsive">
-		<a href="<?php echo $model->getUrl('pdf',$model->id)?>
-			class=" btn
-			 btn-xs btn-success pull-right"> <i
+	<div class="card-body  table-responsive">
+		<a href="<?php echo $model->getUrl('pdf',$model->id)?>"
+			class=" btn btn-xs btn-success pull-right"> <i
 			class="fa fa-download append-icon"></i> PDF
 		</a>
 
 	</div>
-	<div class="panel panel-margin">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			<div class="content-section clearfix">
 				 <?php echo $output; ?>
 

@@ -16,8 +16,8 @@ if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 ?>
 
-<div class="panel">
-	<div class="panel-body">
+<div class="card">
+	<div class="card-body">
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'platform-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php

@@ -27,8 +27,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Reassign');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
+        <div class="card">
 
 			<div class="task-index">
 
@@ -38,47 +37,40 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Reassign');
   </div>
 
 		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
-				<div class="content-section clearfix">
-					<div class="panel-body">
+		<div class="card ">
+			<div class="content-section clearfix">
+					<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'ticket-form'
+        'id' => 'ticket-form',
+        'options'=>[
+            'class'=>'row'
+        ]
     ]);
 
-    echo $form->errorSummary($model);
+   // echo $form->errorSummary($model);
     ?>
 
-
-
-
-
-<div class="col-md-6">
-		<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(),['disabled' => 'disabled']) ?>
-
-
-		<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
-
-	</div>
-
-
-						<div class="form-group">
-							<div
-								class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+    <div class="col-md-6 offset-md-3">
+        <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(),['disabled' => 'disabled']) ?>
+        <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
+        <div class="form-group text-center">
+    <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+ </div>
     </div>
-						</div>
+
+		
+
+	
+
 
     <?php TActiveForm::end(); ?>
 
 </div>
-				</div>
-			</div>
-		</div>
-	</div>
-
+</div>
+			
+</div>
 </div>
 

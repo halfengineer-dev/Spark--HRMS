@@ -16,20 +16,21 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="milestone-view panel-body">
+	<div class="card">
+        <div class="milestone-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
+            <div class="row">
 			<div class="col-md-6">
-				<p>
-					<strong>DESCRIPTION: </strong>
-		<?php  echo $model->description;?></p>
-			</div>
+                <div class="card-header">
+                    <h4>Description :</h4>
+                </div>
+				<p>	<?php  echo $model->description;?></p>
+                	</div>
 
 			<div class="col-md-6">
     <?php
@@ -84,9 +85,10 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
+</div>
 		</div>
 	</div>
-	<div class="panel">
+
 		<?php
 echo UserAction::widget([
     'model' => $model,
@@ -96,10 +98,9 @@ echo UserAction::widget([
 ]);
 ?>
 
-</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="milestone-panel">
 
 <?php
@@ -114,10 +115,8 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-	
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
 
 </div>

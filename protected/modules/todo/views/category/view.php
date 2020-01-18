@@ -13,13 +13,13 @@ $this->params['breadcrumbs'][] = (string)$model;
 <div class="wrapper">
 	<div class="vd_content-section clearfix ">
 
-		<div class=" panel widget light-widget ">
+		<div class="card widget light-widget ">
 			
               <?=  \app\components\PageHeader::widget(['model' => $model]); ?>
           </div>
 
-          <div class="panel">
-			<div class="driver-view panel-body">
+          <div class="card">
+			<div class="driver-view card-body">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'category-detail-view',
         'model' => $model,
@@ -52,8 +52,8 @@ $this->params['breadcrumbs'][] = (string)$model;
  
 
 
-	<div class=" panel ">
-				<div class=" panel-body ">
+	<div class="card">
+				<div class="card-body">
 					<div
 						class="category-panel student-view">
 

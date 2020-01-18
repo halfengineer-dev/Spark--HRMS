@@ -15,8 +15,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 <?php
 
 echo TBaseDashBox::widget([
@@ -36,8 +36,8 @@ echo TBaseDashBox::widget([
 </div>
 	</div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
@@ -46,21 +46,10 @@ echo TBaseDashBox::widget([
 		</div>
 	</div>
 
-
-	<div class="panel">
-
-		<div class="panel-body">
-			<div class="col-md-6"></div>
-
-
-			<div class="col-md-6"></div>
-		</div>
-
-	</div>
 	<div class="clearfix"></div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 <?php
 
 $searchModel = new \app\modules\company\models\search\Company();

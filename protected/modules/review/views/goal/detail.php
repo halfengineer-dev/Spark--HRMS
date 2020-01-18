@@ -21,19 +21,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 
-		<div class="goal-create panel-body">
+		<div class="goal-create">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
 
 	</div>
 
-	<div class="content-section clearfix panel">
-		<header class="panel-heading">
+	<div class="content-section clearfix card">
+		<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-		<div class="panel-body">
+		<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([

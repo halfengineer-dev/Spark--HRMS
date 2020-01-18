@@ -6,59 +6,44 @@ use yii\helpers\Html;
 /* @var $model app\modules\employee\models\WorkHistory */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'work-history-form'
+        'id' => 'work-history-form',
+         'options'=>[
+             'class'=>'row'
+          ]
     ]);
-
+?>
+<div class="col-md-12">
+    <?php
     echo $form->errorSummary($model);
     ?>
+</div>
 
 <div class="col-md-9">
          <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
-	
-			
+		
         <?php echo  $form->field($model, 'work_description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'work_description')->textarea(['rows' => 6]); */ ?>
-
-
-        <?php echo  $form->field($model, 'projects_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'projects_done')->textarea(['rows' => 6]); */ ?>
+<?php echo  $form->field($model, 'projects_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'projects_done')->textarea(['rows' => 6]); */ ?>
 		
 </div>
 
-	<div class="col-md-3">
-
-	 	
-		
-		 <?php echo $form->field($model, 'company_name')->textInput(['maxlength' => 255]) ?>
+<div class="col-md-3">
+<?php echo $form->field($model, 'company_name')->textInput(['maxlength' => 255]) ?>
+<?php echo $form->field($model, 'is_current_job')->checkbox()//$form->field($model, 'is_current_job')->widget(kartik\widgets\SwitchInput::class,[]) ?>
+<?php echo $form->field($model, 'designation')->textInput(['maxlength' => 255])  ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'is_current_job')->checkbox()//$form->field($model, 'is_current_job')->widget(kartik\widgets\SwitchInput::class,[]) ?>
+ <?php echo $form->field($model, 'relieving_type_id')->dropDownList($model->getRelievingTypeOptions(), ['prompt' => '']) ?>
+ <?php echo $form->field($model, 'salary')->textInput(['maxlength' => 255])  ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'designation')->textInput(['maxlength' => 255])  ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'relieving_type_id')->dropDownList($model->getRelievingTypeOptions(), ['prompt' => '']) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'salary')->textInput(['maxlength' => 255])  ?>
-	 		
-
-        <?php echo $form->field($model, 'leaving_reason')->textInput(['maxlength' => 255])  ?>
-	 		
-
-
-		 <?php
+ <?php echo $form->field($model, 'leaving_reason')->textInput(['maxlength' => 255])  ?>
+ <?php
 
 echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -72,9 +57,7 @@ echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
     ]
 ])?>
 	 		
-
-
-		 <?php
+ <?php
 
 echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -89,14 +72,10 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 ])?>
 		 
 </div>
-
-	<div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'work-history-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+<div class="form-group col-md-12 text-center">
+	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'work-history-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
 
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>

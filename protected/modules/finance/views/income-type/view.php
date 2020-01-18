@@ -11,23 +11,20 @@ $this->params['breadcrumbs'][] = (string)$model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
 		<div
-			class="income-type-view panel-body">
+			class="income-type-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'income-type-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options'=>['class'=>'table table-bordered table-striped'],
         'attributes' => [
             'id',
             'title',
@@ -46,24 +43,20 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 
 <?php  ?>
-
-
-		<?php				echo UserAction::widget ( [
+</div>
+</div>
+ 
+<?php				echo UserAction::widget ( [
 						'model' => $model,
 						'attribute' => 'state_id',
 						'states' => $model->getStateOptions ()
 				] );
 				?>
 
-		</div>
-</div>
- 
-
-
-	<div class=" panel ">
-				<div class=" panel-body ">
+	<div class="card">
+				<div class="card-body">
 					<div
-						class="income-type-panel">
+						class="income-type-card">
 
 <?php
 $this->context->startPanel();
@@ -76,10 +69,5 @@ $this->context->endPanel();
 				</div>
 			</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
 </div>
