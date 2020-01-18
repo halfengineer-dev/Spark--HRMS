@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = [
 		<?php if(User::isAdmin()){?>
 		<a href="<?php echo Url::toRoute(['profile/index']);?>">
 			<div class="col-md-3">
-				<section class="panel red ">
+				<section class="card red ">
 					<div class="symbol">
 						<i class="fa fa-users"></i>
 					</div>
@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = [
 		
 		<a href="<?php echo Url::toRoute(['skill/index']);?>">
 			<div class="col-md-2">
-				<section class="panel green ">
+				<section class="card green ">
 					<div class="symbol">
 						<i class="fa fa-home"></i>
 					</div>
@@ -57,8 +57,8 @@ $this->params['breadcrumbs'][] = [
 
 
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
@@ -67,10 +67,10 @@ $this->params['breadcrumbs'][] = [
 		</div>
 	</div>
 
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body">
-			<div class="panel-heading">
+		<div class="card-body">
+			<div class="card-header">
 				<span class="tools pull-right"> </span>
 			</div>
 
@@ -168,8 +168,8 @@ echo Highcharts::widget([
 	</div>
 	<div class="clearfix"></div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 				<?php
     $searchModel = new \app\modules\employee\models\search\Profile();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

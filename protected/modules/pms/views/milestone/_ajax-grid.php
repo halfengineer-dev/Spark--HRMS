@@ -12,8 +12,8 @@ use app\modules\pms\models\Milestone;
  */
 
 ?>
-<div class="panel">
-	<div class="panel-body position-relative">
+<div class="card">
+	<div class="card-body position-relative">
 		<div class="row mr0">
 			<div class="col-md-12">
 <?php

@@ -12,9 +12,7 @@ use yii\helpers\Url;
  */
 
 ?>
-<div class="panel">
-	<div class="panel-body">
-		<div class="col-sm-12">
+
             <?php Pjax::begin(['id'=>'release-sheet-item-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
 
@@ -101,9 +99,7 @@ use yii\helpers\Url;
                 ]);
                 ?>
             <?php Pjax::end(); ?>
-        </div>
-	</div>
-</div>
+      
 <div class="col-12">
 	<?php
 if (User::hasRankGreaterThan('9000') || User::isAdmin()) {

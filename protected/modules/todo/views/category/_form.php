@@ -6,23 +6,24 @@ use yii\helpers\Html;
 /* @var $model app\modules\todo\models\Category */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">  <?php echo strtoupper(Yii::$app->controller->action->id); ?></header>
-<div class="panel-body">
+<header class="card-header">  <?php echo strtoupper(Yii::$app->controller->action->id); ?></header>
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
-        'id' => 'category-form'
+        'id' => 'category-form',
+        'options'=>[
+            'class'=>'row'
+        ]
     ]);
 
     ?>
+    <div class="col-md-6 offset-md-3">
 
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 150]) ?>
 	 		
-	   <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-center">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'category-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	   <div class="form-group text-center">
+		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'category-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
 

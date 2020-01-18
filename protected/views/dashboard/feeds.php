@@ -12,8 +12,8 @@ use yii\widgets\Pjax;
 ?>
 
 
-<div class="panel">
-	<div class="panel-body pd0">
+<div class="card">
+	<div class="card-body pd0">
 		<div class="col-md-6 admin-comments">
 			<div class="activity-table">
 				<ul class="list-group">

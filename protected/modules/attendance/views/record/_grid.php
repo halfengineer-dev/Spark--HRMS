@@ -30,13 +30,14 @@ if (User::isAdmin()) {
 }
 ?>
 <div class="row">
-	<div class="col-sm-6">
+	<div class="col-sm-3">
 		<label>Company&nbsp;&nbsp;</label>
             <?php
 
 echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
             ?>
         </div>
+        <div class="col-sm-9">
 				 <?php
     $form = TActiveForm::begin([
         'id' => 'my-submit-form',
@@ -48,7 +49,7 @@ echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()
     ]);
     ?>
 		<div class="col-sm-6">
-		<div class="">
+		
 
 			<label>Month&nbsp;&nbsp;</label> <br>
             <?php
@@ -75,9 +76,10 @@ echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()
                 'class' => 'btn btn-success'
             ]);
             ?>   
-        </div>
+      
 
 	</div>
+</div>
 <?php TActiveForm::end(); ?>
         
 </div>

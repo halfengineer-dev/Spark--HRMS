@@ -17,21 +17,21 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="page-view panel-body">
+	<div class="card">
+        <div class="page-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
-
-
-		</div>
+    </div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
+            <div class="row">
 		<div class="col-md-6">
-						<p><strong>DESCRIPTION: </strong><?php echo $model->description; ?></p>
-						</div>
+            <div class="card-header">
+				<h4>DESCRIPTION:</h4>
+			</div>
+            <p><?php echo $model->description; ?></p></div>
 						<div class="col-md-6">
     <?php
     
@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         'id' => 'page-detail-view',
         'model' => $model,
         'options' => [
-            'class' => 'table table-bordered'
+            'class' => 'table table-bordered table-striped'
         ],
         'attributes' => [
             'id',
@@ -66,7 +66,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-				<?php
+	</div>			<?php
     
     /*
      * TRichTextEditorInline::begin ( [
@@ -82,7 +82,12 @@ $this->params['breadcrumbs'][] = (string) $model;
     /* TRichTextEditorInline::end (); */
     ?>
  			<div>
-		<?php
+
+
+		</div>
+		</div>
+	</div>
+            <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -90,12 +95,8 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
-		</div>
-	</div>
-	<div class=" panel ">
-				<div class=" panel-body ">
+	<div class="card">
+				<div class="card-body">
 <?php
 $this->context->startPanel();
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model);
@@ -104,10 +105,9 @@ $this->context->endPanel();
 ?>
 				</div>
 				</div>
-	<div class=" panel ">
-		<div class=" panel-body ">
+	
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+		
 </div>

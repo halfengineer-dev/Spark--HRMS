@@ -728,7 +728,7 @@ class GoalController extends TController
                             'visible' => User::hasDepartment("HR")
                         );
                         $this->menu['review'] = [
-                            'label' => '<span class="glyphicon glyphicon-edit">Review Report</span>',
+                            'label' => '<span class="glyphicon glyphicon-edit"></span> Review Report',
                             'title' => Yii::t('app', 'Review Report'),
                             'url' => [
                                 'review',
@@ -740,7 +740,7 @@ class GoalController extends TController
                             ])
                         ];
                         $this->menu[] = [
-                            'label' => '<span class="glyphicon glyphicon-comment">Add New Goal</span>',
+                            'label' => '<span class="glyphicon glyphicon-comment"></span> Add New Goal',
                             'title' => Yii::t('app', 'Add New Goal'),
                             'url' => [
                                 'add',
@@ -750,7 +750,7 @@ class GoalController extends TController
                             'visible' => User::hasDepartment("HR") && $model->state_id == Goal::STATE_COMPLETED
                         ];
                         $this->menu[] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil">Target</span>',
+                            'label' => '<span class="glyphicon glyphicon-pencil"></span> Target',
                             'title' => Yii::t('app', 'Target'),
                             'url' => [
                                 'target',
@@ -762,7 +762,7 @@ class GoalController extends TController
                             ])
                         ];
                         $this->menu[] = [
-                            'label' => '<span class="glyphicon glyphicon-comment">Feedback</span>',
+                            'label' => '<span class="glyphicon glyphicon-comment"></span> Feedback',
                             'title' => Yii::t('app', 'Feedback'),
                             'url' => [
                                 'feedback/add',
@@ -774,7 +774,7 @@ class GoalController extends TController
                             ])
                         ];
                         $this->menu[] = [
-                            'label' => '<span class="glyphicon glyphicon-comment">Final Review</span>',
+                            'label' => '<span class="glyphicon glyphicon-comment"></span> Final Review',
                             'title' => Yii::t('app', 'Final Review'),
                             'url' => [
                                 'final-review',

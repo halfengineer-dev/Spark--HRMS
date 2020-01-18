@@ -31,7 +31,7 @@ use app\modules\emailreader\models\EmailAccount;
 		<!--state overview start-->
 		<div class="row state-overview">
 			<div class="col-lg-3 col-sm-6">
-				<section class="panel purple">
+				<section class="card purple">
 					<div class="symbol">
 						<i class="fa fa-user"></i>
 					</div>
@@ -46,7 +46,7 @@ use app\modules\emailreader\models\EmailAccount;
 
 			<div class="row state-overview">
 				<div class="col-lg-3 col-sm-6">
-					<section class="panel purple">
+					<section class="card purple">
 						<div class="symbol">
 							<i class="fa fa-envelope"></i>
 						</div>
@@ -61,7 +61,7 @@ use app\modules\emailreader\models\EmailAccount;
 
 
 				<div class="col-lg-12 col-sm-6">
-					<section class="panel panel-body">
+					<section class="card card-body">
 				
 		<?php
 /*
@@ -145,7 +145,7 @@ use app\modules\emailreader\models\EmailAccount;
 
 				<!--  
 		<div class="col-lg-3 col-sm-6">
-			<section class="panel ">
+			<section class="card ">
 				<div class="symbol purple-color">
 					<i class="fa fa-rss"></i>
 				</div>
@@ -159,7 +159,7 @@ use app\modules\emailreader\models\EmailAccount;
 			</section>
 		</div>
 		<div class="col-lg-3 col-sm-6">
-			<section class="panel green">
+			<section class="card green">
 				<div class="symbol ">
 					<i class="fa fa-laptop"></i>
 				</div>
@@ -172,7 +172,7 @@ use app\modules\emailreader\models\EmailAccount;
 			</section>
 		</div>
 		<div class="col-lg-3 col-sm-6">
-			<section class="panel panel-body">
+			<section class="card card-body">
 				<div class="symbol green-color">
 					<i class="fa fa-list"></i>
 				</div>
@@ -186,8 +186,8 @@ use app\modules\emailreader\models\EmailAccount;
 			</section>
 		</div>-->
 				<div class="clearfix"></div>
-				<!-- <div class="panel panel-body">
-	<div class="panel-body"> -->
+				<!-- <div class="card card-body">
+	<div class="card-body"> -->
 		<?php
 /*
  * $query = User::find();

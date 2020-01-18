@@ -20,48 +20,43 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<div class=" panel ">
-				<div class="calendar-index">
-
-<?=  TPageHeader::widget(); ?>
-<div class="panel-body">
-						<div class="content-section clearfix">
-						
-						 <?php
-    $JSEventClick = <<<EOF
-function(calEvent, jsEvent, view) {
- window.location.href = calEvent.url;
-}
-EOF;
-    ?>
-    
-    
-	<?php
-	
-	echo yii2fullcalendar::widget([
-	    'id' => 'calendar-' . Yii::$app->controller->action->id,
-	    'events' => $events,
-	    'options' => [
-	        'lang' => 'eng',
-	        'ajaxEvents' => Url::to([
-	            '/timetrack/default/jsoncalendar'
-	        ]),
-	        'eventClick' => new JsExpression($JSEventClick)
-	    ]
-	]);
-?>
-
-</div>
-					</div>
-
-
-				</div>
+		<div class="card">
+			<div class="calendar-index">
+				<?=  TPageHeader::widget(); ?>
 			</div>
 		</div>
-		<div class="page-head"></div>
+		<div class="card">
+			<div class="card-body">
+				<div class="content-section clearfix">
+						
+						 <?php
+						    $JSEventClick = <<<EOF
+						function(calEvent, jsEvent, view) {
+						 window.location.href = calEvent.url;
+						}
+						EOF;
+						    ?>
+						    
+						    
+							<?php
+							
+							echo yii2fullcalendar::widget([
+							    'id' => 'calendar-' . Yii::$app->controller->action->id,
+							    'events' => $events,
+							    'options' => [
+							        'lang' => 'eng',
+							        'ajaxEvents' => Url::to([
+							            '/timetrack/default/jsoncalendar'
+							        ]),
+							        'eventClick' => new JsExpression($JSEventClick)
+							    ]
+							]);
+						?>
 
-	</div>
-</div>
+					</div>
+				</div>
+		</div>
+			
+		</div>
+
 

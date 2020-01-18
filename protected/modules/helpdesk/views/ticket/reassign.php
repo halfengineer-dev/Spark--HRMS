@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
+		<div class="card">
 
 			<div class="ticket-index">
 
@@ -37,10 +37,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
   </div>
 
 		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
+		<div class="card ">
+			<div class="card-body">
 				<div class="content-section clearfix">
-					<div class="panel-body">
+					<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([

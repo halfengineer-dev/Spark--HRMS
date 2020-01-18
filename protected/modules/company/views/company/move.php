@@ -16,13 +16,13 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 
 <div class="wrapper">
-<div class="panel">
-<header class="panel-heading">
+<div class="card">
+<header class="card-header">
    <span class="menu-icon"> <i class="fa fa-th-large"></i> </span>   
 			  <?php echo "Move Users to : " . $model->title; ?>
                     </header>
                     </div>
-<div class="panel-body">
+<div class="card-body">
 
     <?php 
 $form = TActiveForm::begin([

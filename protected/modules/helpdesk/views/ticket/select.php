@@ -23,8 +23,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			<div class="page-head">
 				<h1 class="pull-left"><?php echo Yii::t('app','Helpdesk');?> </h1>
 			</div>
@@ -34,8 +34,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		</div>
 	</div>
 	<?php foreach($items as $item){?>
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			<a href="<?=  $item['url']?>">
 				<div class="row mr0 green">
 					<div class="left-section col-sm-2">

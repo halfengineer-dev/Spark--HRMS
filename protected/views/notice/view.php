@@ -16,10 +16,10 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = (string) $model;
 ?>
+<div class="wrapper">
+	<div class="card">
 
-	<div class=" panel ">
-
-		<div class="notice-view panel-body">
+		<div class="notice-view card-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
@@ -27,8 +27,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 		
 			<div class="col-md-6">
 		<?php  echo HtmlPurifier::process($model->content);?>
@@ -81,8 +81,8 @@ echo UserAction::widget([
 
 		</div>
 	</div>
-<div class=" panel ">
-				<div class=" panel-body ">
+<div class="card">
+				<div class="card-body">
 <?php
 $this->context->startPanel();
 	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model);
@@ -91,10 +91,8 @@ $this->context->endPanel();
 ?>
 				</div>
 				</div>
-	<div class=" panel ">
-		<div class=" panel-body ">
+	
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
-
+		
+</div>

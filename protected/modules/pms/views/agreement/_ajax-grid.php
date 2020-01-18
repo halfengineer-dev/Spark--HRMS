@@ -11,8 +11,8 @@ use yii\widgets\Pjax;
 
 ?>
 
-<div class="panel">
-	<div class="panel-body position-relative">
+<div class="card">
+	<div class="card-body position-relative">
 		<div class="row mr0 ">
 			<div class="col-sm-12">
 				<ul class="btn-group list-inline">

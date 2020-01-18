@@ -8,66 +8,45 @@ use app\models\User;
 /* @var $model app\modules\employee\models\Reference */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php 
 $form = TActiveForm::begin([
 					// 'layout' => 'horizontal',
 						'id'	=> 'reference-form',
+						  'options'=>[
+							 'class'=>'row'
+						   ]
 						]);
-						
-						
-echo $form->errorSummary($model);	
 ?>
+<div class="col-md-12">
+	<?php echo $form->errorSummary($model);	
+?>
+</div>
+
 <div class="col-md-6">
-
-	     <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
-
-
-		 <?php echo $form->field($model, 'name')->textInput(['maxlength' => 255]) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'company')->textInput(['maxlength' => 255])  ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'designation')->textInput(['maxlength' => 255])  ?>
+	<?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
+	<?php echo $form->field($model, 'name')->textInput(['maxlength' => 255]) ?>
+		 		
+	<?php echo $form->field($model, 'company')->textInput(['maxlength' => 255])  ?>
+	 <?php echo $form->field($model, 'designation')->textInput(['maxlength' => 255])  ?>
 	 		
 </div>
 
 <div class="col-md-6">
-
-		 <?php echo $form->field($model, 'contact')->textInput(['maxlength' => 255]) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'relation')->textInput(['maxlength' => 255])  ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-	 		
-
-
+	<?php echo $form->field($model, 'contact')->textInput(['maxlength' => 255]) ?>
+	 <?php echo $form->field($model, 'relation')->textInput(['maxlength' => 255])  ?>
+	<?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php }?>		
-
-
-		 <?php //echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>
-	 </div>		
-
-
-	   <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'reference-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+		 <?php }?>		
+	 <?php //echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>
+ </div>		
+ <div class="form-group col-md-12 text-right">
+	 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'reference-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
-
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>

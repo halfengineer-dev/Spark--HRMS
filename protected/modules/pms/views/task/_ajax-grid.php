@@ -12,10 +12,10 @@ use yii\widgets\Pjax;
 
 ?>
 
-<div class="panel">
-	<div class="panel-body position-relative">
-		<div class="row mr0">
-			<div class="col-md-12">
+<div class="card">
+    <div class="card-body position-relative">
+        <div class="row mr0">
+            <div class="col-md-12">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], [
@@ -23,9 +23,9 @@ if (! empty($menu))
     ]);
 ?>
 </div>
-		</div>
+        </div>
 
-		<div class="col-sm-12">
+        <div class="col-sm-12">
 <?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -130,5 +130,5 @@ if (! empty($menu))
  
 <?php Pjax::end(); ?>
 </div>
-	</div>
+    </div>
 </div>

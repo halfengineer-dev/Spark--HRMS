@@ -8,29 +8,32 @@ use yii\helpers\Html;
 /* @var $model app\modules\review\models\Feedback */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
-                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
-                        </header>
-<div class="panel-body">
+<header class="card-header">
+      <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+ </header>
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-        // 'layout' => 'horizontal',
-        'id' => 'feedback-form'
+     'id' => 'feedback-form',
+     'options'=>[
+        'class'=>'row'
+     ]
     ]);
-
-    echo $form->errorSummary($model);
     ?>
+    <div class="col-md-12">
+    <?php echo $form->errorSummary($model);
+    ?></div>
 
 <div class="col-md-6">
-		 <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
+         <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
          <?php echo  $form->field($model, 'training_required')->textarea(['rows' => 6]);  ?>
-	     <?php echo $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
+         <?php echo $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
 
-	 	
-	</div>
-	<div class="col-md-6">
-	 <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
+        
+    </div>
+    <div class="col-md-6">
+     <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
 <?php
 echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
     'options' => [
@@ -45,7 +48,7 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
     ]
 ]);
 ?>
-			
+            
        <?php
     echo $form->field($model, 'skill')->widget(RangeInput::classname(), [
         'options' => [
@@ -60,8 +63,8 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
         ]
     ]);
     ?> 
-	 		
-	     <?php
+            
+         <?php
     echo $form->field($model, 'hardwork')->widget(RangeInput::classname(), [
         'options' => [
             'placeholder' => '(0 - 10)'
@@ -90,19 +93,16 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
         ]
     ]);
     ?> 
-<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php }?>
-	 			</div>
+<?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+     <?php }?>
+                </div>
 
 
 
 
-	<div class="form-group">
-		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+    <div class="form-group col-md-12  text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
-
     <?php TActiveForm::end(); ?>
 
 </div>

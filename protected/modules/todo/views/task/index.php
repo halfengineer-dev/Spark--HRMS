@@ -22,13 +22,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="todo-task-index">
 
 	<div class="wrapper">
-		<div class="panel">
+		<div class="card">
 <?=  \app\components\PageHeader::widget(); ?>
 		
 </div>
-<div class="panel">
+<div class="card">
 
-			<div class="panel-body">
+			<div class="card-body">
 		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 		</div>
 		</div>

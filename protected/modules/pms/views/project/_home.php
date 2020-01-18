@@ -10,8 +10,9 @@ use yii\widgets\ListView;
 use yii\widgets\Pjax;
 use app\modules\pms\models\Task;
 ?>
-<div class="panel">
-	<div class="panel-body">
+<div class="card">
+	<div class="card-body">
+        <div class="row">
 		<div class="col-md-6 admin-comments">
 			<div class="activity-table">
 				<ul class="list-group">
@@ -142,9 +143,10 @@ use app\modules\pms\models\Task;
                     ?>
     				</div>
 		</div>
+    </div>
 	</div>
 </div>
-<div class="panel">
+<div class="card">
 
 <?php
 echo UserAction::widget([

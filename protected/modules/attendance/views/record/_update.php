@@ -10,12 +10,15 @@ use yii\helpers\Html;
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'record-form'
+        'id' => 'record-form',
+        'options'=>[
+            'class'=>'row'
+        ]
     ]);
 
     ?>
 
-<div class="col-md-8 col-md-offset-2">
+<div class="col-md-8 offse-md-2">
 	<div class="row">
 		<div class="col-md-6">
 			  <?php
@@ -45,14 +48,14 @@ use yii\helpers\Html;
     ]);
     ?> 
 		</div>
+        <div class="col-md-12 text-right">
+        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'record-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+    </div>
 	</div>
 </div>
 
-<div class="form-group">
-	<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'record-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-    </div>
-</div>
+
+	
 
 <?php TActiveForm::end(); ?>
 

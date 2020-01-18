@@ -16,16 +16,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
-		<div class="email-queue-view panel-body">
+		<div class="email-queue-view">
 			<?php echo TPageHeader::widget(['model'=>$model]); ?>
 
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="email-queue">
     <?php
     
@@ -68,16 +68,16 @@ echo UserAction::widget([
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 
 			<iframe src="<?php echo $model->getUrl('show')?>" width="80%"
 				height="500px" ></iframe>
 		</div>
 
 	</div>
-		<div class=" panel ">
-		<div class=" panel-body ">
+		<div class="card">
+		<div class="card-body">
 			<div class="project-panel">
 
 <?php

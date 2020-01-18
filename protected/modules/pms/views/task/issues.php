@@ -12,8 +12,8 @@ use yii\widgets\Pjax;
 
 ?>
 
-<div class="panel">
-	<div class="panel-body">
+<div class="card">
+	<div class="card-body">
 
 		<div class="row mr0">
 			<div class="col-sm-12 ">
@@ -27,7 +27,7 @@ use yii\widgets\Pjax;
 </li>
 				</ul>
 			</div>
-		</div>
+		
 		<div class="col-sm-12">
 <?php Pjax::begin(['id'=>'issue-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
@@ -108,6 +108,7 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
+</div>
 </div>
 	</div>
 </div>

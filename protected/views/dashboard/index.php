@@ -28,8 +28,8 @@ $this->params['breadcrumbs'][] = [
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-		<div class="panel-body pb-0">
+	<div class="card">
+		<div class="card-body pb-0">
             
       
 
@@ -40,9 +40,9 @@ $this->params['breadcrumbs'][] = [
   </div>
 	</div>
 
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body">
+		<div class="card-body">
 			Welcome <strong>
 				<?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>

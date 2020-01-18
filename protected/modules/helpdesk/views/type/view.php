@@ -23,25 +23,23 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="type-view panel-body">
+	<div class="card">
+    <div class="type-view">
 			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
        </div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-
+	<div class="card">
+		<div class="card-body">
+            <div class="row">
 			<div class="col-md-6">
-			<div class="panel-heading panel-bg">
-				<h5><strong>DESCRIPTION : </strong></h5>
-			</div>
-			<div class="panel-body">
-			<p> <?php  echo HtmlPurifier::process($model->description);?> </p>
-			</div>
-				
-			</div>
+    			<div class="card-header">
+    				<h4>Description : </h4>
+    			</div>
+                <div class="card-body">
+                <p> <?php  echo HtmlPurifier::process($model->description);?> </p>
+    		  </div>
+            </div>
 
 			<div class="col-md-6">
     <?php
@@ -50,7 +48,7 @@ echo \app\components\TDetailView::widget([
         'id' => 'type-detail-view',
         'model' => $model,
         'options' => [
-            'class' => 'table table-bordered'
+            'class' => 'table table-bordered table-striped'
         ],
         'attributes' => [
             'id',
@@ -77,7 +75,10 @@ echo \app\components\TDetailView::widget([
         ]
     ])?>
 </div>
-<?php
+</div>
+</div>
+	</div>
+    <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -86,10 +87,8 @@ echo UserAction::widget([
 ]);
 ?>
 
-		</div>
-	</div>
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="type-panel">
 
 <?php
@@ -105,10 +104,6 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+
 </div>

@@ -13,9 +13,9 @@ use app\base\BasePageHeader;
  */
 ?>
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
-		<div class="platform-view panel-body">
+		<div class="platform-view card-body">
 				<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
@@ -24,8 +24,8 @@ use app\base\BasePageHeader;
 		<div class="flash-success alert-link">Team Updated</div>
 	</div>
 
-	<div class=" panel ">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			<div class="team-index"></div>
 		
 <?php if (User::hasRankGreaterThan('1000')) echo Html::a('Add User',"#",['class'=>'btn btn-info','id'=>"bulk_delete_team-grid"])?>

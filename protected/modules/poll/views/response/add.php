@@ -12,7 +12,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 
 		<div
 			class="response-create">
@@ -21,8 +21,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 	</div>
 
-	<div class="content-section clearfix panel">
-	 <div class="panel-body">
+	<div class="content-section clearfix card">
+	 <div class="card-body">
 	<?php if( isset($question) && $question->closed() ){?>
  				
  					<div class="alert alert-success">

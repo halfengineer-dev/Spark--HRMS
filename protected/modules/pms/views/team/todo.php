@@ -14,9 +14,8 @@ use yii\helpers\Url;
 
 ?>
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="panel-body">
+	<div class="card">
+        <div class="card-body">
 			<h3>
 			<?php echo Yii::t('app','Today Work')?>
 			
@@ -24,9 +23,12 @@ use yii\helpers\Url;
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-	<?php echo Yii::t('app','Pending Work')?>
+	<div class="card">
+        <div class="card-header">
+                <?php echo Yii::t('app','Pending Work')?>
+        </div>
+		<div class="card-body">
+
     <?php
 
     echo TGridView::widget([

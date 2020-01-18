@@ -3,12 +3,12 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 ?>
 <div class="wrapper">
-	<div class="panel widget notice-view">
-		<div class="panel-heading ">
-			<h3 class="panel-title">Summary</h3>
+	<div class="card widget notice-view">
+		<div class="card-header ">
+			<h3 class="card-title">Summary</h3>
 		</div>
-		<div id='summary' class="panel-body-list">
-			<div class="content-list panel-body">
+		<div id='summary' class="card-body-list">
+			<div class="content-list card-body">
 					<?php if($rejectedUserStatus > 0) {?>
 					<div class="alert-wrapper mb-10">
 					<div class="alert alert-danger">

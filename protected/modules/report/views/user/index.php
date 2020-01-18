@@ -24,6 +24,8 @@ $this->params['breadcrumbs'][] = [
 ];
 ?>
 <div class="wrapper">
+    <div class="card">
+        <div class="card-body pb-0">
 <?php
 echo TBaseDashBox::widget([
     'items' => [
@@ -41,22 +43,26 @@ echo TBaseDashBox::widget([
 ]);
 
 ?>
+</div>
+</div>
 
-
-	<div class="panel">
-		<header class="panel-heading head-border"> <?php echo Yii::t('app','Assignment');?> </header>
-		<div class="panel-body">
-			<div class=" row mb-20">
+	<div class="card">
+		<header class="card-header head-border"> <?php echo Yii::t('app','Assignment');?> </header>
+		<div class="card-body">
+			<div class=" mb-20">
 							 <?php
         $form = TActiveForm::begin([
             'action' => [
                 '/report/user/index'
             ],
-            'method' => "GET"
+            'method' => "GET",
+            'options'=>[
+                'class'=>'row'
+            ]
         ]);
         ?>
      	
-			<div class="col-sm-6">
+			<div class="col-sm-4">
 					<label>Company</label>
             <?php
 

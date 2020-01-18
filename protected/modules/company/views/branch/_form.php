@@ -8,28 +8,24 @@ use app\models\User;
 /* @var $model app\modules\company\models\Branch */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php 
 $form = TActiveForm::begin([
-					 'layout' => 'horizontal',
+					// 'layout' => 'horizontal',
 						'id'	=> 'branch-form',
+						'options'=>[
+				          	'class'=>'row'
+				          ]
 						]);
 						
 ?>
-
-
-
-
-
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'open_date')->widget(yii\jui\DatePicker::class,
+<div class="col-md-6">
+	<?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+	<?php echo $form->field($model, 'open_date')->widget(yii\jui\DatePicker::class,
 			[
 					//'dateFormat' => 'php:Y-m-d',
 	 				'options' => [ 'class' => 'form-control' ],
@@ -38,18 +34,11 @@ $form = TActiveForm::begin([
 			'minDate' => date('Y-m-d'),
             'maxDate' => date('Y-m-d',strtotime('+30 days')),
 			'changeMonth' => true,'changeYear' => true ] ]) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255])  ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'country')->textInput(['maxlength' => 255]) ?>
-	 		
-
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+<?php echo $form->field($model, 'address')->textInput(['maxlength' => 255])  ?>
+<?php echo $form->field($model, 'country')->textInput(['maxlength' => 255]) ?>
+</div>
+<div class="col-md-6">
+<?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 		
 
 
@@ -58,15 +47,12 @@ $form = TActiveForm::begin([
 
 
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
-	 		
+	 	
+</div>
 
-
-	   <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'branch-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-    </div>
-	</div>
+ <div class="form-group col-md-12  text-right">
+	 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'branch-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+  	</div>
 
     <?php TActiveForm::end(); ?>
 

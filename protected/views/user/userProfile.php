@@ -2,8 +2,8 @@
 ?>
 <div class="wrapper">
 
-	<div class=" panel ">
-		<div class=" panel-body about-body">
+	<div class="card">
+		<div class=" card-body about-body">
 		<div class="row">
 			<div class="col-sm-12">
 			<h3 class="mb-20"><i class="fa fa-user"></i> About</h3></div>

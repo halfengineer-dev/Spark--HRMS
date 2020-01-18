@@ -5,8 +5,8 @@ use miloschuman\highcharts\Highcharts;
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
-			<div class="panel-body">
+		<div class="card">
+			<div class="card-body">
 <?php
 $data = Project::monthly();
 echo Highcharts::widget([

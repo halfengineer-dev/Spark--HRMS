@@ -7,32 +7,30 @@ use app\models\User;
 /* @var $model app\modules\finance\models\Cheque */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-        // 'layout' => 'horizontal',
-        'id' => 'cheque-form'
+     'id' => 'cheque-form',
+     'options'=>[
+     	'class'=>'row'
+     ]
     ]);
+    ?>
+    <div class="col-md-12">
+    <?php
 
     echo $form->errorSummary($model);
     ?>
-
-
-
-
-
+</div>
 <div class="col-md-6">
 
-	
-		 <?php echo $form->field($model, 'issued_to')->textInput(['maxlength' => 255]) ?>
+	 <?php echo $form->field($model, 'issued_to')->textInput(['maxlength' => 255]) ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'amount')->textInput() ?>
+	 <?php echo $form->field($model, 'amount')->textInput() ?>
 	 		
 	 		
 
@@ -43,15 +41,9 @@ echo $form->field($model, 'image_file', [
     'enableClientValidation' => true
 ])->fileInput();
 ?>
-
+ <?php echo $form->field($model, 'expense_id')->dropDownList($model->getExpenseOptions())  ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'expense_id')->dropDownList($model->getExpenseOptions())  ?>
-	 		
-
-
-		 <?php
+ <?php
 
 echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -69,12 +61,6 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 
 	</div>
 	<div class="col-md-6">
-
-		
-		 <?php /*echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); */ ?>
-	 		
-
-
 		 <?php echo $form->field($model, 'check_no')->textInput() ?>
 	 		
 
@@ -96,12 +82,10 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 
 
 
-	<div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'cheque-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	<div class="form-group col-md-12 text-right">
+		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'cheque-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
+	
 
     <?php TActiveForm::end(); ?>
 

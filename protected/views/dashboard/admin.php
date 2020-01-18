@@ -60,8 +60,8 @@ echo TBaseDashBox::widget([
 
 ?>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
@@ -72,11 +72,11 @@ echo TBaseDashBox::widget([
 
 	<div class="clearfix"></div>
 
-	<div class="panel">
-		<div class="goal-index panel-heading">
+	<div class="card">
+		<div class="goal-index card-header">
 			<header><?php echo "Panel"?></header>
 		</div>
-		<div class="panel-body">
+		<div class="card-body">
 			<div class="content-section clearfix">
 				<?php
 //     $this->context->startPanel();

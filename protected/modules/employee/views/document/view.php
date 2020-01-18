@@ -11,19 +11,15 @@ $this->params['breadcrumbs'][] = (string)$model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
-		<div
-			class="document-view panel-body">
+		<div class="document-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'document-detail-view',
         'model' => $model,
@@ -70,8 +66,8 @@ $this->params['breadcrumbs'][] = (string)$model;
  
 
 
-	<div class=" panel ">
-				<div class=" panel-body ">
+	<div class="card">
+				<div class="card-body">
 					<div
 						class="document-panel">
 
@@ -85,7 +81,7 @@ $this->context->endPanel();
 				</div>
 			</div>
 
-	<div class=" panel ">
 		<?php echo CommentsWidget::widget(['model'=>$model]); ?>
 	</div>
-</div>
+
+

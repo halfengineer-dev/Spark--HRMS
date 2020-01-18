@@ -86,8 +86,8 @@ foreach ($query->each() as $model) {
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
-			<div class=" panel ">
+		<div class="card">
+			<div class="card-body">
 				<div class="calendar-index">
 <?=  \app\components\PageHeader::widget(); ?>
 

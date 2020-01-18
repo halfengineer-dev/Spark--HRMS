@@ -25,10 +25,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<header class="panel-heading head-border"> <?php echo Yii::t('app','Expenses Report');?> </header>
-			<div class="task-index panel-body">
+		<div class="card">
+			<header class="card-header head-border"> <?php echo Yii::t('app','Expenses Report');?> </header>
+			<div class="task-index card-body">
 					<ul class="nav nav-tabs">
 						<li <?php if($duration == 'yearly'){?> class="active" <?php }?>><a
 							href="<?=Url::to(['index', 'duration' => 'yearly','id'=> $company_id])?>">Yearly</a></li>
@@ -37,11 +36,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
 
 					</ul>
 				
-				<div class="row mt-20 mb-20">
+				<div class="mt-20 mb-20">
             	 <?php
             $form = TActiveForm::begin([
                 'id' => 'expense-form',
-                'method' => "GET"
+                'method' => "GET",
+                'options'=>[
+                    'class'=>'row'
+                ]
             ]);
             ?>
             <div class="col-sm-3">
@@ -178,5 +180,3 @@ echo Highcharts::widget([
 			</div>
 		</div>
 	</div>
-
-</div>

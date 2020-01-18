@@ -16,15 +16,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ;
 ?>
 <div class="wrapper">
-	<div class=" panel ">
-		<div class="panel-body">
+	<div class="card">
 		<?=  \app\components\PageHeader::widget(['title'=>'Timers']); ?>			
-		
-		</div>
+	
 	</div>
 
-	<div class="panel panel-margin">
-		<div class="panel-body">
+	<div class="card ">
+		<div class="card-body">
 
 			<div class="content-section clearfix">
     <?php

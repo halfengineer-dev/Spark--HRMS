@@ -26,53 +26,39 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-
-			<div class="ticket-index">
-
-<?=  \app\components\PageHeader::widget(['title' => 'Permission']); ?>
-
-
-  </div>
+<div class="card">
+			<div class="ticket-inde">
+			<?=  \app\components\PageHeader::widget(['title' => 'Permission']); ?>
+			 </div>
 
 		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
+		<div class="card ">
+			<div class="card-body">
 				<div class="content-section clearfix">
-					<div class="panel-body">
+					<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'ticket-form'
-    ]);
-
-    echo $form->errorSummary($model);
+        'id' => 'ticket-form',
+        'options'=>[
+        	'class'=>'row'
+        ]
+    ]);?>
+    <
+<div class="col-md-12">
+    <?php
+	 echo $form->errorSummary($model);
     ?>
-
-
-
-
+</div>
 
 <div class="col-md-6">
+<?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(),['disabled' => true]) ?>
+<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
 
-	
-
-
-		 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(),['disabled' => true]) ?>
-	 		
-
-
-		<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
-
-	</div>
-
-
-						<div class="form-group">
-							<div
-								class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+</div>
+<div class="form-group col-md-12">
+	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 						</div>
 
@@ -81,8 +67,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 </div>
 				</div>
 			</div>
-		</div>
+
 	</div>
 
-</div>
+
 

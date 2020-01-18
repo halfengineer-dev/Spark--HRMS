@@ -18,8 +18,8 @@ $this->params['breadcrumbs'][] = [
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-		<div class="panel-body pb-0">  
+	<div class="card">
+		<div class="card-body pb-0">  
      
 <?php
 echo TBaseDashBox::widget([
@@ -60,8 +60,8 @@ echo TBaseDashBox::widget([
  </div>
 	</div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
@@ -70,7 +70,7 @@ echo TBaseDashBox::widget([
 		</div>
 	</div>
 
-	<div class="panel">
+	<div class="card">
 
 	<?php
 if (User::isAdmin()) {
@@ -110,8 +110,8 @@ if (User::isAdmin()) {
 	</div>
 	<div class="clearfix"></div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 				<?php
     $searchModel = new \app\modules\qa\models\search\Request();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

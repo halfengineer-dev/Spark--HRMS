@@ -21,14 +21,14 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 		<div class="agreement-update">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>
 
 
-	<div class="content-section clearfix panel">
+	<div class="content-section clearfix card">
 	 <?php
 $form = TActiveForm::begin([
     'id' => 'agreement-form'

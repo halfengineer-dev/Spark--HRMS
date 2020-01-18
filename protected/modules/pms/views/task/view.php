@@ -21,9 +21,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
-		<div class="task-view panel-body">
+		<div class="task-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 			
 		<div class="text-red">
@@ -39,17 +39,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state</h3>
 	</div>
 		<?php } ?>
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
+            <div class="row">
 			<div class="col-sm-6">
-				<div class="row">
-					<div class="col-sm-12">
-            				<?php
+				<?php
                 if ($model->conclusion != null) {
-                    ?>		<div class="panel-heading">
+                    ?>		<div class="card-header">
 							<h4>Conclusion : </h4>
 						</div>
-						<div class="panel-body">
+						<div class="card-body">
 							<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
 						</div>
 
@@ -57,17 +56,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 						<?php }?>
 						
 					
-					<div class="panel-heading">
+					<div class="card-header">
 							<h4>Description :</h4>
 						</div>
-						<div class="panel-body">
+						<div class="card-body">
 							<p> <?php  echo HtmlPurifier::process($model->description);?></p>
 						</div>
-					</div>
-				</div>
-
-
-			</div>
+		</div>
 
 			<div class="col-sm-6">
     <?php
@@ -138,7 +133,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-
+</div>
 
 		</div>
 	</div>
@@ -150,8 +145,8 @@ $this->params['breadcrumbs'][] = (string) $model;
         'states' => $model->getStateOptions()
     ]);
     ?>
-<div class=" panel ">
-		<div class=" panel-body ">
+<div class="card">
+		<div class="card-body">
 			<div class="task-panel">
 <?php
 $this->context->startPanel();
@@ -167,9 +162,6 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
 </div>
 
