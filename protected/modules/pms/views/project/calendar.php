@@ -131,10 +131,8 @@ foreach ($projects->each() as $model) {
 
 
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<div class=" panel ">
-				<div class="calendar-index">
+		<div class="card">
+        <div class="calendar-index">
 				
 
 <?=  \app\components\PageHeader::widget(); ?>
@@ -148,11 +146,7 @@ foreach ($projects->each() as $model) {
    // }
    // EOF;
     ?>
-
-
-
-  </div>
-			</div>
+</div>
 		</div>
 		<div class="page-head">
 			<div class="text-right">
@@ -185,6 +179,5 @@ echo yii2fullcalendar::widget([
 		
 	</div>
 
-	</div>
 </div>
 

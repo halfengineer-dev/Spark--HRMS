@@ -16,31 +16,29 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-
+	<div class="card">
 		<div class="project-create">
-	<?=  \app\components\PageHeader::widget(['title' =>'Send Message to Project Team ']); ?>
-</div>
+			<?=  \app\components\PageHeader::widget(['title' =>'Send Message to Project Team ']); ?>
+		</div>
 
 	</div>
 
-	<div class="content-section clearfix panel">
+	<div class="content-section clearfix card">
 
-		<div class="panel-body">
+		<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-        // 'layout' => 'horizontal',
-        'id' => 'project-form'
+       'id' => 'project-form',
+       'options'=>[
+       	'class'=>'row'
+       ]
     ]);
-
+?>
+<div class="col-md-12">
+<?php
     echo $form->errorSummary($model);
-    ?>
-
-
-
-
-
+    ?></div>
 <div class="col-md-12">
 
 	

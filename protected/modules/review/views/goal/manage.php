@@ -7,7 +7,7 @@ use yii\jui\Tabs;
 
 /* $this->title = Yii::t('app', 'Index'); */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Reviews Panel'),
+    'label' => Yii::t('app', 'Reviews card'),
     'url' => [
         '/review'
     ]
@@ -16,13 +16,13 @@ $this->params['breadcrumbs'][] = [
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
-			<div class="goal-index panel-body">
+		<div class="card">
+			<div class="goal-index">
 				<?=  \app\components\PageHeader::widget(['title' =>'Review']); ?>
 			</div>
 		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
+		<div class="card ">
+			<div class="card-body">
 				<div class="content-section clearfix">
 
 <?php

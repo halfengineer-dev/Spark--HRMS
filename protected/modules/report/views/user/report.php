@@ -34,21 +34,23 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<header class="panel-heading head-border"> <?php echo Yii::t('app','Users');?> </header>
-			<div class="task-index panel-body">
+		<div class="card">
+			<header class="card-header head-border"> <?php echo Yii::t('app','Users');?> </header>
+			<div class="task-index card-body">
 
 
-		<div class=" row mb-20 mt-20">
+		<div class="mb-20 mt-20">
 							 <?php
         $form = TActiveForm::begin([
             'action' => Url::toRoute('/report/user/report'),
             'id' => 'user-form',
-            'method' => "GET"
+            'method' => "GET",
+            'options'=>[
+                'class'=>'row'
+            ]
         ]);
         ?>
-   			<div class="col-md-4">
+   			<div class="col-md-3">
 						<label>Company</label>
             <?php
 
@@ -58,7 +60,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
             ]);
             ?>
         </div>  	
-			<div class="col-md-4">
+			<div class="col-md-3">
 						<label>Durtaion</label>
             <?php
 
@@ -69,7 +71,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
             ?>
         </div>
 
-					<div class="col-md-4">
+					<div class="col-md-3">
 						<label><?php echo ($duration == 'yearly')? 'Year':'Month'?></label>
 <?php
 echo DatePicker::widget([
@@ -176,4 +178,4 @@ echo Tabs::widget([
 		</div>
 
 	</div>
-</div>
+

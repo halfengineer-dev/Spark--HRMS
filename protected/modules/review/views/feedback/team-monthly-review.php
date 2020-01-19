@@ -12,7 +12,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
+		<div class="card">
 			
 				<div
 					class="feedback-index">
@@ -23,8 +23,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
   </div>
 			
 		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
+		<div class="card">
+			<div class="card-body">
 				<div class="content-section clearfix">
 		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>

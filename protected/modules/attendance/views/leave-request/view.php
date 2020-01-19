@@ -17,28 +17,28 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+    <div class="card">
 
-		<div class="leave-request-view panel-body">
-			<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
-		</div>
-	</div>
+        <div class="leave-request-view">
+            <?=  \app\components\PageHeader::widget(['model' => $model]); ?>
+        </div>
+    </div>
 
-	<div class=" panel ">
-		<div class="panel-body">
-
-			<div class="col-md-6">
-				<div class="panel-heading">
-					<h4>Description :</h4>
-				</div>
-				<div class="panel-body">
-					<p>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+            <div class="col-md-6">
+                <div class="panel-heading">
+                    <h4>Description :</h4>
+                </div>
+                <div class="panel-body">
+                    <p>
                     <?php  echo $model->description;?>
                 </p>
-				</div>
-			</div>
+                </div>
+            </div>
 
-			<div class="col-md-6">	
+            <div class="col-md-6">  
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -72,12 +72,13 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-		</div>
-	</div>
-	<div class="panel">
+</div>
+        </div>
+    </div>
+    <div class="card">
 
 
-		<?php
+        <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -87,10 +88,10 @@ echo UserAction::widget([
 ]);
 ?>
 
-	</div>
-	<div class=" panel ">
-		<div class=" panel-body ">
-			<div class="leave-request-panel">
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="leave-request-panel">
 
 <?php
 if (User::hasRankGreaterThan(500)) {
@@ -120,11 +121,11 @@ if (User::hasRankGreaterThan(500)) {
     $this->context->endPanel();
 }
 ?>
-				</div>
-		</div>
-	</div>
+                </div>
+        </div>
+    </div>
 
-	<div class=" panel ">
-		<?php echo CommentsWidget::widget(['model'=>$model]); ?>
-	</div>
+   
+        <?php echo CommentsWidget::widget(['model'=>$model]); ?>
+  
 </div>

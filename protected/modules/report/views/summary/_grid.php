@@ -4,9 +4,9 @@ use yii\grid\GridView;
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel "></div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
+		<div class="card"></div>
+		<div class="card ">
+			<div class="card-body">
 				<div class="table-responsive">
 			
 			<?php

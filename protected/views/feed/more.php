@@ -4,8 +4,8 @@ use app\models\Feed;
 ?>
 <div class="wrapper">
 <div class="tab-content">
-	<div class="activity-table panel">
-		<div class="panel-body">
+	<div class="activity-table card">
+		<div class="card-body">
 			<table class="table">
 				<tbody>
                     <?php

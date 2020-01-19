@@ -17,9 +17,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ;
 ?>
 <div class="wrapper">
-	<div class=" panel ">
-	<header class="panel-heading head-border"> <?php echo Yii::t('app','Detailed Report');?> </header>
-		<div class="panel-body">
+	<div class="card">
+	<header class="card-header head-border"> <?php echo Yii::t('app','Detailed Report');?> </header>
+		<div class="card-body">
 			    <?php
     echo Tabs::widget([
         'items' => [

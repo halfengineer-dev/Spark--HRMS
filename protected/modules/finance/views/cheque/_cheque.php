@@ -10,8 +10,8 @@
 }
 </style>
 
-<div class="" style="width: 100%;">
-	<div class="panel">
+<div style="width: 100%;">
+	<div class="card">
 		<?php echo $model->content;?>
 	</div>
 </div>

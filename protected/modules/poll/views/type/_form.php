@@ -8,40 +8,32 @@ use app\models\User;
 /* @var $model app\modules\poll\models\Type */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php 
 $form = TActiveForm::begin([
-					 'layout' => 'horizontal',
+					 //'layout' => 'horizontal',
 						'id'	=> 'type-form',
+						'options'=>[
+							'class'=>'row'
+						]
 						]);
 						
 						
 //echo $form->errorSummary($model);	
 ?>
-
-
-
-
-
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
-	 		
-
-
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+<div class="col-md-6 offset-md-3">
+	<?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
+<div class="form-group text-center">
+	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'type-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+ </div>
+</div>
 
-
-	   <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'type-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-    </div>
-	</div>
-
-    <?php TActiveForm::end(); ?>
+ <?php TActiveForm::end(); ?>
 
 </div>

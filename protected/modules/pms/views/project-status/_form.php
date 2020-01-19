@@ -8,23 +8,26 @@ use yii\helpers\Html;
 /* @var $model app\modules\pms\models\ProjectStatus */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo Yii::t("app","Project Status") ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'project-status-form'
+        'id' => 'project-status-form',
+        'options'=>[
+             'class'=>'row'
+         ]
     ]);
-
-    echo $form->errorSummary($model);
-
     ?>
-   <div class="col-md-12">
-		<div class="row">
-			<div class="col-md-9">
+    <div class="col-md-12">
+            <?php
+echo $form->errorSummary($model);
+ ?>
+    </div>
+<div class="col-md-9">
 	   <?php
     echo $form->field($model, 'work_time')->widget(TimePicker::className(), [
         'pluginOptions' => [
@@ -58,18 +61,11 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
      <?php }?>
-	 	</div>
-		</div>
-
-		<div class="form-group">
-			<div
-				class="col-md-3 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-status-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-    </div>
-
-		</div>
-
-    <?php TActiveForm::end(); ?>
-
+	 	
 </div>
+<div class="form-group col-md-12 text-right">
+	 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-status-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+ </div>
+<?php TActiveForm::end(); ?>
+
 </div>

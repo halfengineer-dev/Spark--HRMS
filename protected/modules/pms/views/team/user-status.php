@@ -13,9 +13,8 @@ use yii\widgets\Pjax;
 
 ?>
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="project-status-view panel-body">
+	<div class="card">
+        <div class="project-status-view card-body">
 			<h3>
 			<?php echo Yii::t('app','User Status')?>
 			
@@ -23,8 +22,8 @@ use yii\widgets\Pjax;
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_user-status-grid"])?>
 <?php Pjax::begin(['id'=>'user-status-pjax-grid']); ?>
     <?php

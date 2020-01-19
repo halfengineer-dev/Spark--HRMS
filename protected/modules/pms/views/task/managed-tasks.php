@@ -21,11 +21,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 ?>
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 		<?=  \app\components\PageHeader::widget(); ?>
 	</div>
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 <?php Pjax::begin(['id'=>'task-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 

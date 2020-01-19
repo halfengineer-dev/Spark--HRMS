@@ -7,16 +7,20 @@ use yii\helpers\Html;
 /* @var $model app\modules\pms\models\TaskType */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
         'id' => 'task-type-form',
-        'enableClientValidation' => false
+        'enableClientValidation' => false,
+          'options'=>[
+            'class'=>'row'
+        ]
+
     ]);
     ?>
 
@@ -33,11 +37,9 @@ use yii\helpers\Html;
 </div>
 
  <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
- <div class="form-group">
-		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-type-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-    </div>
-	</div>
+ <div class="form-group col-md-12 text-right">
+	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-type-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+</div>
 
     <?php TActiveForm::end(); ?>
 

@@ -4,8 +4,8 @@ use yii\helpers\Url;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
 ?>
-<div class=" panel ">
-	<div class=" panel-body ">
+<div class="card">
+	<div class="card-body">
 		<div class="col-md-12">
 
 			<div class="activity-table">

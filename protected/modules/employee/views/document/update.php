@@ -10,15 +10,14 @@ $this->params['breadcrumbs'][] = ['label' => $model->title, 'url' => ['view', 'i
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="wrapper">
-	<div class=" panel ">
-		<div
-			class="document-update">
+	<div class="card">
+		<div class="document-update">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>
 
 
-	<div class="content-section clearfix panel">
+	<div class="content-section clearfix card">
 		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
 </div>
 

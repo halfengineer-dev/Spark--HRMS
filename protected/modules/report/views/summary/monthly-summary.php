@@ -18,10 +18,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<header class="panel-heading head-border"> <?php echo Yii::t('app','Summary Report');?> </header>
-			<div class="task-index panel-body">
+		<div class="card">
+			<header class="card-header head-border"> <?php echo Yii::t('app','Summary Report');?> </header>
+			<div class="task-index card-body">
 				<ul class="nav nav-tabs">
 						<li><a href="<?php echo Url::toRoute(['index'])?>">Daily Summary</a></li>
 						<li><a class="" href="<?php echo Url::toRoute(['weekly'])?>">Weekly
@@ -32,15 +31,18 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 								Summary</a></li>
 					</ul>
 				
-				<div class="row mb-20 mt-20">
+				<div class="mb-20 mt-20">
             		<?php
             $form = TActiveForm::begin([
                 'id' => 'daily-form',
-                'method' => "GET"
+                'method' => "GET",
+                'options'=>[
+                    'class'=>'row'
+                ]
             ]);
 
             ?>
-			<div class="col-md-4">
+			<div class="col-md-3">
 
                 <?php
                 echo DatePicker::widget([
@@ -77,7 +79,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 					</div>
 				</div>
 
-			</div>
+		
 			<?php
 
 echo GridView::widget([
@@ -90,9 +92,9 @@ echo GridView::widget([
     ])
 ]);
 ?>
+</div>
 
 		</div>
 
 	</div>
-</div>
 

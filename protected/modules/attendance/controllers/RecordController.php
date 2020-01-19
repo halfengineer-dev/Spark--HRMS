@@ -593,7 +593,7 @@ class RecordController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     $this->menu['verify'] = [
-                        'label' => '<span class="glyphicon glyphicon-ok">Verify</span>',
+                        'label' => '<span class="glyphicon glyphicon-ok"></span> Verify',
                         'title' => Yii::t('app', 'Verify'),
                         'url' => [
                             'verify',
@@ -611,7 +611,7 @@ class RecordController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     $this->menu['report'] = [
-                        'label' => '<span class="glyphicon glyphicon-file">Attendance Report</span>',
+                        'label' => '<span class="glyphicon glyphicon-file"></span> Attendance Report',
                         'title' => Yii::t('app', 'Attendance Report'),
                         'url' => [
                             'report',

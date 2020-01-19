@@ -35,11 +35,11 @@
 <div class="wrapper">
 	<div class="container">
 		<div class="clearfix">
-			<div class="col-md-offset-3 col-md-6">
-				<div class="content-view-section clearfix panel">
+			<div class="offset-md-3 col-md-6">
+				<div class="content-view-section clearfix card">
 
-					<div class="panel-body">
-						<div class="email-list-view panel-body">
+					<div class="card-body">
+						<div class="email-list-view card-body">
 							<h1>Thank You</h1>
 							<p>We are happy to see you back</p>
 							<hr />

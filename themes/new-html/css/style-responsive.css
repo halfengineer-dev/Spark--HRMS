@@ -6,6 +6,14 @@
 }
 
 @media screen and (max-width: 1024px) {
+	.search-form form input[type="text"]
+		{
+			width: 50px;
+		}
+		.search-form form input[type="text"]:focus {
+			width: 100px;
+			
+		}
 	body {
 		position: relative;
 	}
@@ -83,14 +91,7 @@
 	{
 		float: left !important;
 	}
-		.search-form form input[type="text"]
-		{
-			width: 50px;
-		}
-		.search-form form input[type="text"]:focus {
-			width: 100px;
-			
-		}
+		
 			
 	.sticky-header .body-content {
     padding-top: 120px;

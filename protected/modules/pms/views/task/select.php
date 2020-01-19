@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 
 		<div class="task-create">
 	<?=  \app\components\PageHeader::widget(); ?>
@@ -27,8 +27,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 	</div>
 
-	<div class="content-section clearfix panel">
-<div class="panel-body">
+	<div class="content-section clearfix card">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([

@@ -4,13 +4,13 @@ use yii\helpers\Url;
 
 ?>
 <div class="wrapper">
-<div class="panel widget notice-view">
-	<div class="panel-heading ">
-		<h3 class="panel-title">Announcements</h3>
+<div class="card widget notice-view">
+	<div class="card-header ">
+		<h3 class="card-title">Announcements</h3>
 	</div>
-	<div id='announcement' class="panel-body-list">
+	<div id='announcement' class="card-body-list">
 
-		<div class="content-list panel-body">
+		<div class="content-list card-body">
 
 <?php
 echo \yii\widgets\ListView::widget([

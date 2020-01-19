@@ -18,20 +18,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-
-			<div class="project-index panel-body">
-
-<?=  \app\components\PageHeader::widget(); ?>
-
-
-  </div>
+		<div class="card">
+            <div class="project-index">
+            <?=  \app\components\PageHeader::widget(); ?>
+             </div>
 
 		</div>
-		<div class="panel panel-margin">
-            <header class="panel-heading head-border"> <?php echo Yii::t('app','Projects'); ?></header>
-			<div class="panel-body">
+		<div class="card">
+            <header class="card-header head-border"> <?php echo Yii::t('app','Projects'); ?></header>
+			<div class="card-body">
 				<div class="content-section clearfix">
 					
 		<?php Pjax::begin(['id'=>'project-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
@@ -99,7 +94,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		</div>
 	</div>
 
-</div>
 
 
 

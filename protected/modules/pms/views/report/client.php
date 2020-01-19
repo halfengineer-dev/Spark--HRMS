@@ -22,20 +22,23 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Clients');
 ;
 ?>
 <div class="wrapper">
-	<div class=" panel ">
-		<header class="panel-heading head-border"> <?php echo Yii::t('app','Clients');?> </header>
-		<div class="panel-body">
-			<div class=" row mb-20">
+	<div class="card">
+		<header class="card-header head-border"> <?php echo Yii::t('app','Clients');?> </header>
+		<div class="card-body">
+			<div class="mb-20">
 		 <?php
 $form = TActiveForm::begin([
     'action' => [
         '/pms/report/client'
     ],
-    'method' => "GET"
+    'method' => "GET",
+     'options'=>[
+                'class'=>'row'
+            ]
 ]);
 ?>
      	
-			<div class="col-sm-6">
+			<div class="col-sm-4">
 					<label>Company</label>
             <?php
 

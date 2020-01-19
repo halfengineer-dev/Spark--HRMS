@@ -5,9 +5,9 @@ use miloschuman\highcharts\Highcharts;
 ?>
 
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body">
+		<div class="card-body">
 <?php
 echo TDashBox::widget([
     'items' => [
@@ -41,10 +41,10 @@ echo TDashBox::widget([
 	</div>
 
 
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body">
-			<div class="panel-heading">
+		<div class="card-body">
+			<div class="card-header">
 				<span class="tools pull-right"> </span>
 			</div>
 
@@ -150,8 +150,8 @@ echo Highcharts::widget([
 	</div>
 	<div class="clearfix"></div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 <?php
     $searchModel = new Post();
     $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

@@ -24,24 +24,22 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 	<div class="ticket-index">
 
-		<div class="panel">
-			<div class="panel-body">
+		<div class="card">
+	
 		<?=  \app\components\PageHeader::widget(); ?>
+	
 		</div>
-		</div>
-		<div class=" panel ">
+		<div class="card">
 
 			<div class="ticket-index">
-
-				<div class="panel panel-margin">
-					<header class="panel-heading head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
-					<div class="panel-body">
+			<header class="card-header head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+					<div class="card-body">
 						<div class="content-section clearfix">
 							
 							<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 						</div>
 					</div>
-				</div>
+				
 			</div>
 
 		</div>

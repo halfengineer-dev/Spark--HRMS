@@ -7,15 +7,18 @@ use yii\helpers\Html;
 /* @var $model app\modules\attendance\models\Record */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'record-form'
+        'id' => 'record-form',
+        'options'=>[
+          'class'=>'row'
+           ]
     ]);
 
     ?>
@@ -51,12 +54,9 @@ echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
 	 <?php echo $form->field($model, 'total_time')->textInput(['maxlength' => 255]) ?>
 </div>
 
-	<div class="form-group">
-		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'record-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	<div class="form-group col-md-12 text-right">
+	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'record-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
-
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>

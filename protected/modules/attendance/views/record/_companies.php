@@ -30,7 +30,7 @@ if (User::isAdmin()) {
 }
 ?>
 <div class="row">
-	<div class="col-sm-6">
+	<div class="col-sm-3">
 		<?php
 $form = TActiveForm::begin([
     'id' => 'my-submit-form',
@@ -50,9 +50,13 @@ $form = TActiveForm::begin([
             <?php TActiveForm::end(); ?>
                       
      </div>
+     <div class="col-sm-9">
             	 <?php
             $form = TActiveForm::begin([
                 'id' => 'my-submit-form',
+                'options'=>[
+                    'class'=>'row'
+                ],
                 'action' => [
                     'export',
                     'company_id' => $searchModel->company_id,
@@ -61,7 +65,7 @@ $form = TActiveForm::begin([
             ]);
             ?>
     
-	<div class="col-sm-6">
+	<div class="col-sm-5">
 
 		<label>Month&nbsp;&nbsp;</label> <br>
 		<div class="row">
@@ -98,19 +102,20 @@ $form = TActiveForm::begin([
 		</div>
 
 	</div>
+</div>
 <?php TActiveForm::end(); ?>
         
 </div>
 <div class="state-information">
 
 	<ul class="btn-group list-inline">
-		<li> <?php echo Html::a('Attendance Sheet',Url::toRoute(['sheet','company_id' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning attendance'])?>
+		<li> <?php echo Html::a('<i class="glyphicon glyphicon-download"></i> Attendance Sheet',Url::toRoute(['sheet','company_id' => $searchModel->company_id]),['class'=>'btn btn-warning attendance'])?>
 					</li>
-		<li><?php echo Html::a('Export Monthly',Url::toRoute(['export','export'=>1,'company_id' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-file btn btn-warning export'])?>
+		<li><?php echo Html::a('<i class="glyphicon glyphicon-file"></i> Export Monthly',Url::toRoute(['export','export'=>1,'company_id' => $searchModel->company_id]),['class'=>'btn btn-warning export'])?>
 					</li>
-		<li><?php echo Html::a(' Mark Attendance',Url::toRoute(['mark','cid' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning mark'])?>
+		<li><?php echo Html::a('<i class="glyphicon glyphicon-download"></i> Mark Attendance',Url::toRoute(['mark','cid' => $searchModel->company_id]),['class'=>' btn btn-warning mark'])?>
 					</li>
-		<li><?php echo Html::a('Today Attendance',Url::toRoute(['today','company_id' => $searchModel->company_id]),['class'=>'glyphicon glyphicon-download btn btn-warning today'])?>
+		<li><?php echo Html::a('<i class="glyphicon glyphicon-download"></i> Today Attendance',Url::toRoute(['today','company_id' => $searchModel->company_id]),['class'=>'btn btn-warning today'])?>
 					</li>
 
 		<li><?php echo Html::a('Event List',Url::toRoute(['event-list','company_id' => $searchModel->company_id]),['class'=>'btn btn-warning'])?>

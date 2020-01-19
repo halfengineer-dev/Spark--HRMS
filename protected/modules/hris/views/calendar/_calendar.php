@@ -11,17 +11,11 @@ use yii\helpers\Url;
 ?>
 
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<div class=" panel-body">
+		<div class="card">
 				<div class="calendar-index">
 
 					<h2><?= ucwords( Yii::$app->controller->action->id)?> Calendar</h2>
-
-
-
-				</div>
-			</div>
+</div>
 		</div>
 		<div class="page-head">
 		 <?php
@@ -38,5 +32,3 @@ echo yii2fullcalendar::widget([
 	</div>
 
 	</div>
-</div>
-

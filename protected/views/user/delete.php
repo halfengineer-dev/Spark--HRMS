@@ -13,17 +13,18 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->controller->action->id);
 ?>
-<div class="user-create">
-	<div class="panel">
+
+<div class="wrapper">
+	<div class="user-create">
+	<div class="card">
     	<?=  TPageHeader::widget(); ?>
     </div>
 </div>
-<div class="wrapper">
-	<div class="content-section clearfix panel">
-		<header class="panel-heading">
+	<div class="content-section clearfix card">
+		<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-		<div class="panel-body">
+		<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([

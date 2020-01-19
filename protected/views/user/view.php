@@ -19,21 +19,21 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-<?php
+	<div class="card">
+        <?php
 
-echo BasePageHeader::widget([
-    'model' => $model
-]);
-?>
+        echo BasePageHeader::widget([
+            'model' => $model
+        ]);
+        ?>
 </div>
 
 	<div class="widget light-widget ">
 		<div class="user-view">
 			<div class="row">
 				<div class="col-md-3 pr0">
-					<div class="panel profile-panel1">
-						<div class="panel-body">
+					<div class="card profile-panel1">
+						<div class="card-body">
                         
     
                 <?php
@@ -124,8 +124,8 @@ echo BasePageHeader::widget([
 
 				</div>
 				<div class="col-md-9">
-					<div class="panel">
-						<div class=" panel-body profile-panel">
+					<div class="card">
+						<div class=" card-body profile-panel">
 <?php
 $this->context->startPanel();
 $this->context->addPanelPage('Profile', $model, 'userProfile');
@@ -164,7 +164,7 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
+	<div class="card">
 		<div class="row">
 			<div class="col-sm-12">
 								<?php
@@ -179,12 +179,7 @@ $this->context->endPanel();
 				</div>
 		</div>
 	</div>
+	<?php echo  \app\modules\comment\widgets\CommentsWidget::widget(['model'=>$model]); ?>
 
-	<div class=" panel ">
-
-				<?php echo  \app\modules\comment\widgets\CommentsWidget::widget(['model'=>$model]); ?>
-
-
-			</div>
 </div>
 

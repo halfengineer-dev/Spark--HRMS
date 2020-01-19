@@ -6,17 +6,23 @@ use yii\helpers\Html;
 /* @var $model app\modules\todo\models\Task */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<div class="panel">
-<div class="panel-body">
+<div class="card">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
-        'id' => 'task-form'
+      'id' => 'task-form',
+      'options'=>[
+        'class'=>'row'
+      ]
     ]);
+    ?>
+    <div class="col-md-12">
+    <?php
 
     echo $form->errorSummary($model);
-    ?>
+    ?></div>
+    <div class="col-md-6 offset-md-3">
 
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		
@@ -36,10 +42,8 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
     ]
 ])?>
 
-	   <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	   <div class="form-group text-center">
+		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>
 

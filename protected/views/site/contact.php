@@ -5,10 +5,8 @@ use app\modules\contact\widgets\ContactWidget;
 // $this->title = "Contact Us ";
 
 ?>
-<br>
-<br>
-<section id="contact-main" class="contact-main section">
-	<div class="container text-center">
+<section id="contact-main" class="contact-main">
+	<div class="container-fluid text-center">
 		<h2 class="h1 font-size-44 bottomline-center">
 			<strong>Get in </strong>
 			<span class="font-light">touch</span>
@@ -18,9 +16,11 @@ use app\modules\contact\widgets\ContactWidget;
 	</div>
 </section>
 
-<section class="container contact-form-section clearfix">
+<section class="contact-main-form clearfix">
+	<div class="container-fluid">
+		<div class="row">
 	<div class="col-md-12">
-		<div class="contact-main section padding-0">
+		<div class=" section padding-0">
 			<div class="row">
 				<div class="col-sm-4">
 					<div class="single-contact-option text-center">
@@ -53,9 +53,8 @@ use app\modules\contact\widgets\ContactWidget;
 	<div class="col-md-12">
 		<div class="contact-form-bg">
 
-
-			<div class="contact-form panel">
-				<div class="panel-body">
+			<div class="contact-form card">
+				<div class="card-body">
 					<div class="form-outer padd-lt">
 						<br>
 						<h3 class="title text-center">Contact Form</h3>
@@ -68,4 +67,6 @@ use app\modules\contact\widgets\ContactWidget;
 
 		</div>
 	</div>
+</div>
+</div>
 </section>

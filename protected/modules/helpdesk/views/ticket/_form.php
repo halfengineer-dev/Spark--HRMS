@@ -8,44 +8,39 @@ use yii\helpers\Html;
 /* @var $model app\modules\helpdesk\models\Ticket */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'ticket-form'
+        'id' => 'ticket-form',
+        'options'=>[
+            'class'=>'row'
+        ]
     ]);
 
-    // echo $form->errorSummary($model);
-    ?>
+
+?>
+
 <div class="col-md-9">
-
-	
-		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
+  <?php
+    echo $form->errorSummary($model);
+    ?>
+</div>
+<div class="col-md-9">
+ <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		
-
-
-		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
-	 
-	 
-	 
-		 <?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
-	 		
-
-	</div>
+<?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
+	<?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
+</div>
 	<div class="col-md-3">
-	
-	    <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
-
-		
-		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
+	 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
+ <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 	 		
-
-
-		 <?php
+<?php
 
 echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -119,11 +114,10 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
 	 <?php }?>	
 	 
 	 			</div>
-	<div class="form-group">
-		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	<div class="form-group col-md-12 text-right">
+	 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
+
 
     <?php TActiveForm::end(); ?>
 

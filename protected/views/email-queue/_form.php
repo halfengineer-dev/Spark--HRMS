@@ -6,42 +6,29 @@ use app\components\TActiveForm;
 /* @var $model app\models\EmailQueue */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
-        'id' => 'email-queue-form'
+        //'layout' => 'horizontal',
+        'id' => 'email-queue-form',
+        'options'=>[
+     'class'=>'row'
+     ]
+
     ]);
     ?>
 
-
-
-
-
 <div class="col-md-6">
-
-	
-		 <?php /*echo $form->field($model, 'from_email')->textInput(['maxlength' => 128]) */ ?>
+ <?php /*echo $form->field($model, 'from_email')->textInput(['maxlength' => 128]) */ ?>
+	 <?php /*echo $form->field($model, 'to_email')->textInput(['maxlength' => 128]) */ ?>
+	<?php /*echo  $form->field($model, 'message')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'message')->textarea(['rows' => 6]); */ ?>
 	 		
-
-
-		 <?php /*echo $form->field($model, 'to_email')->textInput(['maxlength' => 128]) */ ?>
-	 		
-
-
-		 <?php /*echo  $form->field($model, 'message')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'message')->textarea(['rows' => 6]); */ ?>
-	 		
-
-
-		 <?php /*echo $form->field($model, 'subject')->textInput(['maxlength' => 255]) */ ?>
-	 		
-
-
-		 <?php 
+<?php /*echo $form->field($model, 'subject')->textInput(['maxlength' => 255]) */ ?>
+	<?php 
 /*
        * echo $form->field($model, 'date_published')->widget(yii\jui\DatePicker::class,
        * [
@@ -53,10 +40,7 @@ use app\components\TActiveForm;
        * 'changeMonth' => true,'changeYear' => true ] ])
        */
 ?>
-	 		
-
-
-		 <?php 
+	 <?php 
 /*
        * echo $form->field($model, 'last_attempt')->widget(yii\jui\DatePicker::class,
        * [
@@ -107,13 +91,9 @@ use app\components\TActiveForm;
 
 
 
-	<div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'email-queue-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	<div class="form-group col-md-12 text-right">
+		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'email-queue-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
-
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>

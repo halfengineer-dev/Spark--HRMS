@@ -22,26 +22,27 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+      <div class="card">
+        <div class="feedback-view">
+          <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+        </div>
+      </div>
 
-		<div class="feedback-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-		</div>
-	</div>
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+      <?php if (User::isAdmin()) {?>
+    <?php if( $model->data != null ) { ?>
+    <div class="col-md-3">
+      <?php echo $model->getFormattedContent(); ?>    
+    </div>
+        <div class="col-md-9">
+    <?php } else{?>
+  <div class="col-md-12">
+  <?php }} ?>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-			<div class="row">
-			<?php if (User::isAdmin()) {?>
-		<?php if( $model->data != null ) { ?>
-		<div class="col-md-3">
-			<?php echo $model->getFormattedContent(); ?>		
-		</div>
-				<div class="col-md-9">
-		<?php } else{?>
-	<div class="col-md-12">
-	<?php }} ?>
-	 <?php
+
+   <?php
 
 echo \app\components\TDetailView::widget([
     'id' => 'feedback-detail-view',
@@ -132,10 +133,13 @@ echo \app\components\TDetailView::widget([
         'created_on:datetime'
     ]
 ])?>
-	</div>
-				
-	
-		<?php
+  </div>
+      </div>   
+          </div>
+      </div>
+
+  
+    <?php
 if (User::isAdmin()) {
     echo UserAction::widget([
         'model' => $model,
@@ -146,29 +150,24 @@ if (User::isAdmin()) {
 
 ?>
 
-		</div>
-			</div>
+     
 
-			<div class=" panel ">
-				<div class=" panel-body ">
-					<div class="feedback-panel">
+      <div class="card">
+        <div class="card-body">
+          <div class="feedback-panel">
 
-<?php
-$this->context->startPanel();
-$this->context->addPanel('Project Status', 'projectStatuses', 'ProjectStatus', $model, null, false);
-$this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model, null, false);
-$this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model, null, false);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-$this->context->endPanel();
-?>
-				</div>
-				</div>
-			</div>
-
-			<div class=" panel ">
-				<div class=" panel-body ">
+                <?php
+                $this->context->startPanel();
+                $this->context->addPanel('Project Status', 'projectStatuses', 'ProjectStatus', $model, null, false);
+                $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model, null, false);
+                $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model, null, false);
+                $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+                $this->context->endPanel();
+                ?>
+        </div>
+        </div>
+      </div>
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-			</div>
-		</div>
+
+    </div>

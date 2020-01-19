@@ -24,27 +24,33 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 <div class="wrapper">
-	<div class="panel">
-		<div class="goal-create">
+	<div class="card">
+		<div class="goal-create e">
         	<?=  \app\components\PageHeader::widget(['title'=>'Add Feedback']); ?>
         </div>
 
 	</div>
 
-	<div class="content-section clearfix panel">
+	<div class="content-section clearfix card">
 
-		<div class="panel-body">
+		<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'monthly-feedback-form'
+        'id' => 'monthly-feedback-form',
+        'options'=>[
+            'class'=>'row'
+        ]
     ]);
-
+    ?>
+    <div class="col-md-12">
+    <?php
     echo $form->errorSummary($model);
     ?>
+    </div>
 
-<div class="col-md-8">
+<div class="col-md-6 offset-md-3">
 
 	 <?php
 
@@ -71,17 +77,12 @@ echo $form->field($model, 'goal_id')->widget(Select2::classname(), [
 ]);
 
 ?>
-
-	</div>
-
-			<div class="form-group">
-         	<div
-					class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Add') : Yii::t('app', 'Update'), ['id'=> 'monthly-feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+<div class="form-group text-center">
+   <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Add') : Yii::t('app', 'Update'), ['id'=> 'monthly-feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-			</div>
+</div>
 
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>
 

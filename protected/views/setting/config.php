@@ -10,13 +10,13 @@ use app\base\TPageHeader;
 ?>
 <div class="wrapper">
 	<div class="user-index">
-		<div class=" panel ">
+		<div class="card">
 			<div class="setting-index">
 				<?= TPageHeader::widget(); ?>
   			</div>
 		</div>
-		<div class="panel panel-margin">
-			<div class="panel-body">
+		<div class="card ">
+			<div class="card-body">
 
     			<?php
 							$form = TActiveForm::begin ( [ 
