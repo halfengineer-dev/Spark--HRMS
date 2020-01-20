@@ -22,9 +22,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body">
+		<div class="card-body">
 
 			<h2>
 			<?php echo Yii::t('app','Category')?>
@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 		</div>
 	</div>
-	<div class="panel">
+	<div class="card">
 		<a href="<?= Url::toRoute(['permission/add', 'id' => $model->id])?>">
 			<div class="row mr0 green">
 				<div class="left-section col-sm-2 text-center">
@@ -46,7 +46,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			</div>
 		</a>
 	</div>
-	<div class="panel">
+	<div class="card">
 		<a href="<?= Url::toRoute(['ticket/add', 'id' => $model->id])?>">
 			<div class="row mr0 green">
 				<div class="left-section col-sm-2 text-center">

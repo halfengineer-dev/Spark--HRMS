@@ -8,9 +8,9 @@ use app\models\User;
 ?>
 <div class="row">
 	<div class="col-md-6">
-			<div class="events-side panel">
-		<header class="panel-heading head-border">Add TODO </header>
-		<div class="panel-body">
+			<div class="events-side card">
+		<header class="card-header head-border">Add TODO </header>
+		<div class="card-body">
 <?php
  if(Yii::$app->controller->id=="task" && Yii::$app->controller->action->id=="add"){
      $action = 'task/add';
@@ -64,10 +64,10 @@ echo $form->errorSummary($model);
 		
 	</div>
 	<div class="col-md-6">
-	<div class="panel">
+	<div class="card">
 
-<header class="panel-heading head-border">TODO </header>
-<div class="panel-body">
+<header class="card-header head-border">TODO </header>
+<div class="card-body">
 <ul class="list-unstyled">
 <?php foreach($task as $data){
     if($data->state_id==Task::STATE_DONE){

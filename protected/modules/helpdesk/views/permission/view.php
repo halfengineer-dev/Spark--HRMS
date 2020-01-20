@@ -12,20 +12,15 @@ $this->params['breadcrumbs'][] = (string)$model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div
-			class="permission-view panel-body">
+	<div class="card">
+		<div class="permission-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-		
+	<div class="card">
+		<div class="card-body">
+		<div class="row">
 			<div class="col-sm-6">
 			<?php if($model->conclusion){ ?>
 			<p>
@@ -80,7 +75,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 </div>
-
+</div>
 
 		<?php				echo UserAction::widget ( [
 						'model' => $model,
@@ -93,8 +88,8 @@ $this->params['breadcrumbs'][] = (string)$model;
  </div>
 </div>
 
-	<div class=" panel ">
-				<div class=" panel-body ">
+	<div class="card">
+				<div class="card-body">
 					<div
 						class="permission-panel">
 
@@ -108,9 +103,7 @@ $this->context->endPanel();
 				</div>
 			</div>
 
-	<div class=" panel ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
-	</div>
 </div>

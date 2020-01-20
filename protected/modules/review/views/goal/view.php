@@ -22,20 +22,20 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-		<div class="goal-view panel-body">
+	<div class="card">
+		<div class="goal-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="row mr0">
 			<?php if (!empty($model->reviewFeed)){?>
 					<?php if( $model->reviewFeed->data != null ) { ?>
 				<div class="col-3">
 					<?php echo $model->reviewFeed->getFormattedContent(); ?>			
-		</div>
+		      </div>
 				<div class="col-md-9">
 		<?php } else { ?>
 		<div class="col-md-12">
@@ -85,8 +85,9 @@ echo \app\components\TDetailView::widget([
 	
 		</div>
 		</div>
-		
-   		<div class=" panel ">
+		</div>
+    
+
 		<?php
 
 echo UserAction::widget([
@@ -96,10 +97,9 @@ echo UserAction::widget([
 ]);
 ?>
 
-		</div>
 
-			<div class=" panel ">
-				<div class=" panel-body ">
+			<div class="card">
+				<div class="card-body">
 					<div class="goal-panel">
 
 <?php
@@ -113,10 +113,8 @@ $this->context->endPanel();
 				</div>
 			</div>
 
-			<div class=" panel ">
 
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-		
-			</div>
+
 		</div>

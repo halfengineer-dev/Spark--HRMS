@@ -15,7 +15,7 @@ use yii\helpers\Url;
 				<i class="fa fa-play fa-fw"></i>
 			</button>
 			<button id="event-add" type="button"
-				class="btn dropdown-toggle bg-danger text-white remove-timer-btn hidden">
+				class="btn dropdown-toggle bg-danger text-white remove-timer-btn d-none">
 				<i class="fa fa-stop fa-fw"></i>
 			</button>
 
@@ -63,8 +63,8 @@ function start($bool)
 			seconds : start_time_seconds
         });
        
-		$('.start-timer-btn').addClass('hidden');
-		$('.remove-timer-btn').removeClass('hidden');
+		$('.start-timer-btn').addClass('d-none');
+		$('.remove-timer-btn').removeClass('d-none');
 		
 		if($bool) {
 		 $.ajax({
@@ -84,8 +84,8 @@ function stop(){
 		hasTimer = false;
 		var time = $('.timer').val();
 		$('.timer').timer('remove');
-		$('.remove-timer-btn').addClass('hidden');
-		$('.start-timer-btn').removeClass('hidden');
+		$('.remove-timer-btn').addClass('d-none');
+		$('.start-timer-btn').removeClass('d-none');
 		 $.ajax({
 	            'url': '<?php echo Url::toRoute(['timer/stop','id'=>$model->id])?>',
 	            'success':function(response) {

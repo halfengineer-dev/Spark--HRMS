@@ -69,7 +69,7 @@ AppAsset::register($this);
 
 <div data-waypoint="services" class="inner-section clearfix slide-waypoint pt-0" id="front-1-services">
 	<div class="background-banner bg-red clearfix pd-10 banner-bottom">
-		<div class="container">
+		<div class="container-fluid">
 			<div class="content clearfix">
 				<div class="row">
 					<div class="col-lg-12 col-md-12 mgbt-sm-12 mgbt-md-0">
@@ -85,7 +85,7 @@ AppAsset::register($this);
 	</div>
 	<br>
 	<br>
-	<div class="container">
+	<div class="container-fluid">
 		<div class="content clearfix">
 			<div class="row mgtp-20">
 				<div class="col-md-4 mgbt-sm-20">
@@ -154,7 +154,7 @@ AppAsset::register($this);
 
 <div id="front-1-features" 	class="inner-section background-banner clearfix slide-waypoint istsection bg-white"
 	data-waypoint="features">
-	<div class="container">
+	<div class="container-fluid">
 		<div class="content clearfix">
 			<div class="row">
 				<div class="col-md-5 mgbt-xs-20">
@@ -175,7 +175,7 @@ AppAsset::register($this);
 							href="https://promis.one/user/login"> Get Started Now </a> <br />
 					</p>
 				</div>
-				<div class="col-md-6 col-md-offset-1">
+				<div class="col-md-6 offset-md-1">
 
 					<div class="text-center shadowbox">
 						<iframe width="100%" height="280"
@@ -190,11 +190,11 @@ AppAsset::register($this);
 	</div>
 </div>
 <section class="inner-section">
-	<div class="container">
+	<div class="container-fluid">
 		<div class="row">
 				<div class="col-md-6 mgbt-xs-20">
 					<div class="text-center">
-						<img src="<?php echo $this->theme->getUrl ('img/banner/responsive-device.png' )?>"class="fix-width" />
+						<img class="img-fluid" src="<?php echo $this->theme->getUrl ('img/banner/responsive-device.png' )?>"class="fix-width" />
 					</div>
 				</div>
 				<div class="col-md-6">
@@ -207,7 +207,7 @@ AppAsset::register($this);
 					clients across the world. We combine powerful project planning and scheduling
 					features with our influential collaboration teams. Our tool helps users to plan 
 					small as well as large complex projects and manage them in an interactive way. 
-					Our software is easy to onboard and offers a user-friendly panel for easy flow 
+					Our software is easy to onboard and offers a user-friendly card for easy flow 
 					of information amongst the team. ProMIS.ONE takes project management and planning 
 					to the next level and assists businesses to reach their organizational goals in 
 					real-time.</p>

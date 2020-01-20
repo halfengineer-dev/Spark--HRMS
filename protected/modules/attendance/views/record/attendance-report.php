@@ -16,8 +16,8 @@ use yii\widgets\Pjax;
 ?>
 <div class="tab-content">
 	<div id="leavetab" class=" tab-pane fade active in">
-		<div class="panel">
-			<div class="panel-body">
+		<div class="card">
+			<div class="card-body">
 
 <?php Pjax::begin(['id'=>'attendance-pjax-grid']); ?>
     <?php

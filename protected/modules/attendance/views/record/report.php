@@ -10,13 +10,11 @@ use yii\helpers\Url;
 		<div class="row">
 			<div class="col-md-12">
 
-				<div class=" panel ">
-					<div class=" panel-body ">
-					<div class=" panel ">
-					<div class="panel-heading head-border">Attendance Report: <?php echo ($model != null)? $model->full_name:"";?></div>
-					<div class=" panel-body ">
-
-						<div id="page">
+				<div class="card">
+					<div class="card-body">
+					
+					<div class="card-header head-border">Attendance Report: <?php echo ($model != null)? $model->full_name:"";?></div>
+					<div id="page">
 							<div class="table-responsive">
 								<table align="center" width="100%" border="1" cellspacing="0"
 									cellpadding="5px" class="table table-bordered">
@@ -45,9 +43,10 @@ use yii\helpers\Url;
 		</table>
 							</div>
 						</div>
-					</div>
-				</div>
+				
 			</div>
 		</div>
 	</div>
+</div>
+</div>
 </div>

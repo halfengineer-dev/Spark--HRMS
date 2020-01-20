@@ -12,16 +12,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-
-		<div
-			class="reference-create">
-	<?=  \app\components\PageHeader::widget(); ?>
-</div>
+	<div class="card">
+		<div class="reference-create">
+			<?=  \app\components\PageHeader::widget(); ?>
+		</div>
 
 	</div>
 
-	<div class="content-section clearfix panel">
+	<div class="content-section clearfix card">
 
 		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
 </div>

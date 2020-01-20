@@ -11,16 +11,13 @@
  */
 namespace app\modules\attendance\controllers;
 
-use app\base\RandomColor;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
-use app\modules\employee\models\Profile;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
-use app\modules\attendance\models\LeaveRequest;
-use yii\helpers\VarDumper;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -123,6 +120,16 @@ class CalendarController extends TController
                 } else {
                     $state = 'Rejected';
                 }
+
+                $records = Record::find()->where([
+                    'day' => $leaveday,
+                    'user_id' => $leave->created_by_id
+                ])->one();
+                if ($records) {
+                    // skip if already part of attendance
+                    continue;
+                }
+
                 $event = new Event();
                 $event->id = $leave->id;
                 $event->title = $leave->createdBy->full_name . '[ Leave ' . $state . ']';

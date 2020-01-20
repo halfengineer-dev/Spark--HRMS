@@ -5,7 +5,7 @@ use yii\helpers\Url;
 <br>
 <!-- ******PRICE PLAN****** -->
 <section id="price-plan" class="price-plan section">
-	<div class="container ">
+	<div class="container-fluid ">
 		<h2 class="h1 font-size-44 bottomline-center text-center">
 			<strong>Find a plan </strong> <span class="font-light">that’s right for you..</span>
 		</h2>

@@ -72,7 +72,7 @@ class Module extends TModule
         ]);
     }
 
-    public static function transfer($from_user_id, $to_user_id = null, $softdelete)
+    public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)
     {
         $data = [];
 

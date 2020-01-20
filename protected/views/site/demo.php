@@ -22,7 +22,7 @@
 		<!-- row -->
 		<div class="row">
 			<div class="col-md-6">
-				<div class="panel">
+				<div class="card">
 					<div class="bg-white">
 						<div class="login-info animated fadeInLeftBig">
 							<div class="login-screen">

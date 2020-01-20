@@ -13,6 +13,7 @@ use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use yii\web\HttpException;
 
 /**
  * This is the model class for table "tbl_file".
@@ -62,6 +63,7 @@ class File extends \app\components\TActiveRecord
             self::TYPE_URL => "URL"
         ];
     }
+
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -364,7 +366,7 @@ class File extends \app\components\TActiveRecord
         $attachment->key = $filename;
 
         if (! $attachment->save()) {
-
+            throw new HttpException(400, Yii::t('app', $attachment->getErrorsString()));
             return null;
         }
         return $attachment;

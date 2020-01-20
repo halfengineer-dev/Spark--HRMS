@@ -21,9 +21,14 @@ body {
 {
    position: relative;
   	min-height:80vh;
-   background: #e0f0e0b3 !important;
+   background: #e0f0e063 !important
 }
-
+.container-fluid {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 5%;
+    overflow: hidden;
+}
 h1, h2, h3, h4, h5, h6 {
 	margin: 0 0 10px;
 	font-weight: normal;
@@ -69,11 +74,11 @@ img {
 }
 
 .menu-text.login {
-	width: 100%;
+	
 	display: inline-block;
 	background: #1fae66;
 	color: white;
-	padding: 5px 20px;
+	padding: 5px 15px;
 	font-size: 14px;
 	border-radius: 4px;
 }
@@ -649,7 +654,10 @@ select {
 	.mega-menu>ul>li {
 	transition: all .3s ease 0s
 }
-
+.navbar-toggler-icon {
+    background-image: url(../img/menu.png);
+    background-size: 30px;
+}
 #menu-info {
 	margin-left: 20px;
 }
@@ -1402,12 +1410,7 @@ body.sticky-menu-active header {
 	color: #000;
 }
 
-.mega-menu .custom-nav li {
-	display: inline-block;
-	margin: 7px 0;
-}
-
-.mega-menu .custom-nav li a {
+.nav.navbar-nav li a{
 
     color: #000;
     font-size: 16px;
@@ -1424,15 +1427,6 @@ body.sticky-menu-active header {
 	border-radius: 4px;
 }
 
-.d-flex .form-control {
-	background: transparent;
-	border-radius: 20px;
-	min-height: 40px;
-	margin: 20px auto;
-	color: #fff;
-	padding: 0 15px;
-	border-color: #f79b2c;
-}
 .service-icon {
 	background-color: #f79b2c;
 	width: 145px;
@@ -1552,15 +1546,6 @@ footer#footer {
 	.font-size-14 {
 		text-align: justify;
 	}
-	.menu-text.login {
-		width: 100%;
-		display: inline-block;
-		background: #1fae66;
-		color: white;
-		padding: 5px 6px !important;
-		font-size: 14px;
-		border-radius: 4px;
-	}
 	.content-bottom p.style {
 		margin-left: 19% !important;
 	}
@@ -1630,7 +1615,13 @@ footer#footer {
 }
 
 @media screen and (max-width:767px) {
-	
+	ul.nav.navbar-nav li {
+    padding: 10px 0px;
+}
+	.text-xs-center
+	{
+		text-align: center;
+	}
 	.login-box
 	{
 		padding:15px !important;
@@ -1707,15 +1698,6 @@ footer#footer {
 	img.fix-width {
 		padding-bottom: 50px;
 	}
-	.menu-text.login {
-		width: 25%;
-		display: inline-block;
-		background: #1fae66;
-		color: white;
-		padding: 5px;
-		font-size: 15px;
-		border-radius: 5px;
-	}
 	.navbar {
 		border: none;
 	}
@@ -1762,16 +1744,15 @@ footer#footer {
 	.navbar-collapse {
 		width: 100% !important;
 		padding: 0 !important;
+		background: #fff;
+		z-index: 99
 	}
+
 	.custom-nav li {
 		display: none;
 	}
 	.navbar {
 		margin-bottom: 0 !important;
-	}
-	.navbar-collapse {
-		width: 100% !important;
-		padding: 0 !important;
 	}
 	.mainmenu ul {
 		display: block !important;
@@ -2079,6 +2060,10 @@ footer#footer {
     padding: 40px;
     box-shadow: 0 10px 20px -10px rgba(0,0,0,.2);
 }
+.login-box .form-group
+{
+	position: relative;
+}
 .login-title
 {
 	color: #1fae66;
@@ -2287,8 +2272,10 @@ ul {
 	line-height: inherit;
 }
 
-section.features-section {
-	padding: 50px 0;
+section.features-section,.contact-main
+{
+
+padding: 50px 0;
 }
 
 .mt-0
@@ -2305,9 +2292,9 @@ section.features-section {
 	padding: 50px 0px 0;
 	position: relative;
 }
-
 article.blog-post {
-	margin: 25px 0px;
+    margin: 25px 0px;
+    padding: 20px;
 }
 
 .cx-blog-section .portfolio-filter-1 li a, .cx-blog-section .blog-categories ul li a
@@ -2336,11 +2323,6 @@ article.blog-post {
 	background-color: #1fae66;
 	border-color: #1fae66;
 }
-
-.logo {
-	margin-top: 8px;
-}
-
 .single-contact-option {
 	box-shadow: 0 0 0 0 rgba(96, 98, 104, 0.1), 0 5px 20px 0
 		rgba(56, 58, 63, 0.1);
@@ -2511,8 +2493,8 @@ svg {
 	position: relative;
 	display: inline-block;
 	vertical-align: top;
-	width: 2rem;
-	height: 2rem;
+	width: 20px;
+	height: 20px;
 	margin: 0 0.5rem;
 	border-radius: 50%;
 	border: 2px solid #1fae66;
@@ -2524,8 +2506,8 @@ svg {
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 1.2rem;
-	height: 1.2rem;
+	width: 10px;
+	height: 10px;
 	background: #1fae66;
 	border-radius: 50%;
 	transition: transform 0.3s, -webkit-transform 0.3s;
@@ -2745,24 +2727,23 @@ svg {
 }
 @media ( max-width : 991px) {
 	.slide__text {
-		left: 0;
-		bottom: 0;
-		width: 100%;
-		height: 20rem;
-		text-align: center;
-		-webkit-transform: translateY(50%);
-		transform: translateY(50%);
-		transition: opacity 0.5s 0.5s, -webkit-transform 0.5s 0.5s;
-		transition: transform 0.5s 0.5s, opacity 0.5s 0.5s;
-		transition: transform 0.5s 0.5s, opacity 0.5s 0.5s, -webkit-transform
-			0.5s 0.5s;
-		padding: 10px 20px;
-	}
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 13rem;
+    text-align: center;
+    -webkit-transform: translateY(50%);
+    transform: translateY(50%);
+    transition: opacity 0.5s 0.5s, -webkit-transform 0.5s 0.5s;
+    transition: transform 0.5s 0.5s, opacity 0.5s 0.5s;
+    transition: transform 0.5s 0.5s, opacity 0.5s 0.5s, -webkit-transform 0.5s 0.5s;
+    padding: 18px 20px;
+}
 
 }
 
 .slide__text-heading {
-	font-size: 6rem;
+	font-size: 54px;
 	margin-bottom: 2rem;
 	color: #f85d2c;
 }
@@ -2770,7 +2751,7 @@ svg {
 @media ( max-width : 991px) {
 	.slide__text-heading {
 		line-height: 46px;
-		font-size: 3.5rem;
+		font-size: 40px;
 		text-align: left;
 		margin-bottom: 0px;
 	}
@@ -2807,7 +2788,7 @@ svg {
 		min-height: 600px !important;
 	}
 	.slide__text-heading {
-		font-size: 5rem;
+		font-size: 30px;
 	}
 	.slider-image {
 		width: 500px;
@@ -2849,4 +2830,40 @@ svg {
 .mb-0
 {
 	margin-bottom: 0;
+}
+.portfolio-filter-1 li ,.blog-categories ul li{
+    margin-bottom: 10px;
+    display: inline-block;
+}
+.label-primary {
+    background-color: #337ab7;
+}
+.label-success {
+    background-color: #1fae66;
+}
+.card
+{
+	margin-bottom: 20px;
+}
+.card-header {
+    background: #1fae66;
+    color: #fff;
+    border: 0;
+    border-radius: 0;
+}
+.box-header
+{
+	height: 80vh;
+}
+.contact-main-form
+{
+	padding-bottom: 50px;
+}
+.help-block 
+{
+	color: red;
+}
+.cx-blog-section .footer-social-menu li a
+{
+	margin: 0 2px;
 }

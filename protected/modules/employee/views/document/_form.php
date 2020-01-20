@@ -7,37 +7,33 @@ use yii\helpers\Html;
 /* @var $model app\modules\employee\models\Document */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'document-form'
+        'id' => 'document-form',
+        'options'=>[
+             'class'=>'row'
+       ]
     ]);
-
+?>
+<div class="col-md-12">
+    <?php
     echo $form->errorSummary($model);
     ?>
-
-
+</div>
 
 <div class="col-md-6">
 
 		 <?php //echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 		 <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
-	 	
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-	 		
-
-
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+ <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
-
-
-		
 	 		
 </div>
 	<div class="col-md-6">
@@ -53,14 +49,9 @@ if (! $model->isNewRecord)
     ]); // $form->field($model, 'content')->textarea(['rows' => 6]); ?>
  
 </div>
-
-	<div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'document-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+<div class="form-group col-md-12 text-right">
+<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'document-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
-
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>

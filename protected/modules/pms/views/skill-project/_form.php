@@ -7,21 +7,25 @@ use yii\helpers\Html;
 /* @var $model app\modules\pms\models\SkillProject */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-        'layout' => 'horizontal',
-        'id' => 'skill-project-form'
+       // 'layout' => 'horizontal',
+        'id' => 'skill-project-form',
+        'options'=>[
+             'class'=>'row'
+         ]
     ]);
-
-    echo $form->errorSummary($model);
+?>
+    <div class="col-md-6 offset-md-3">
+        <?php
+   echo $form->errorSummary($model);
     ?>
- <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '',"disabled" => "disabled"]) ?>
-	 		
+         <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '',"disabled" => "disabled"]) ?>
    <?php
 
 echo $form->field($model, 'skill_id')->widget(Select2::classname(), [
@@ -35,16 +39,11 @@ echo $form->field($model, 'skill_id')->widget(Select2::classname(), [
     ]
 ]);
 ?>
-	 		
-    <?php echo $form->field($model, 'skill_level')->textInput() ?>
-	 		
-      <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'skill-project-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+ <?php echo $form->field($model, 'skill_level')->textInput() ?>
+ <div class="form-group text-center">
+<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'skill-project-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+</div>
     </div>
-	</div>
-
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>

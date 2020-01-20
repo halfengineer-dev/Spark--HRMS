@@ -16,18 +16,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="project-status-view panel-body">
-			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
+    <div class="card">
+        <div class="project-status-view">
+            <?php echo  BasePageHeader::widget(['model'=>$model]); ?>
        </div>
-	
-
-	</div>
+    </div>
 
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+    <div class="card">
+        <div class="card-body">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -67,21 +64,21 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-	</div>
-	<div class="panel">
+    </div>
+    <div class="card">
 
-		<div class="panel-heading">
-			<h4 class="my-0">Work Done</h4>
-		</div>
-		<div class="panel-body">
-			<p>
+        <div class="card-header">
+            <h4 class="my-0">Work Done</h4>
+        </div>
+        <div class="card-body">
+            <p>
                         <?php
                         echo $model->work_done;
                         ?>
                 </p>
-		</div>
+        </div>
 
-	</div>
+    </div>
             
 <?php
 
@@ -93,9 +90,9 @@ echo UserAction::widget([
 ]);
 ?>
 
-<div class=" panel ">
-		<div class=" panel-body ">
-			<div class="project-status-panel">
+<div class="card">
+        <div class="card-body">
+            <div class="project-status-panel">
 
 <?php
 $this->context->startPanel();
@@ -104,12 +101,10 @@ $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
-				</div>
-		</div>
-	</div>
+                </div>
+        </div>
+    </div>
 
-	<div class=" panel ">
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-		
-	</div>
+
 </div>

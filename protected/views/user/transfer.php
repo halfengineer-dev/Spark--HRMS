@@ -17,23 +17,23 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 
 <div class="wrapper">
 	<div class="user-create">
-		<div class="panel">
-			<div class="panel-body">
+		<div class="card">
+			<div class="card-body">
     	<?=  PageHeader::widget(['title' => 'Transfering Work of '.$user->full_name]); ?>
     </div>
 		</div>
 	</div>
-	<div class="content-section clearfix panel">
-		<header class="panel-heading">
+	<div class="content-section clearfix card">
+		<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-		<div class="panel-body">
+		<div class="card-body">
 	<h4>Pending :</h4>
  <?php
 echo Json2Table::arrayToHtmlTableRecursive($data);
 ?>
 </div>
-		<div class="panel-body">
+		<div class="card-body">
 <?php
 $form = TActiveForm::begin([
     // 'layout' => 'horizontal',

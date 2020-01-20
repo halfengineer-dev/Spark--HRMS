@@ -19,18 +19,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="post-view panel-body">
+	<div class="card">
+        <div class="post-view">
 			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
+        </div>
+	   </div>
 
-
-
-		</div>
-	</div>
-
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
+            <div class="row">
 			<div class="col-md-6">
     <?php
 
@@ -151,10 +148,13 @@ echo Highcharts::widget([
     ]
 ]);
 ?></div>
+</div>
 <?php  ?>
 
+</div>
+	</div>
 
-		<?php
+    <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -163,13 +163,8 @@ echo UserAction::widget([
 ]);
 ?>
 
-		</div>
-	</div>
-
-
-
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="post-panel">
 
 <?php
@@ -184,10 +179,7 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+
 </div>

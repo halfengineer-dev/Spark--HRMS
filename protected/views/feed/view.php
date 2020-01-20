@@ -18,9 +18,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
-		<div class="feed-view panel-body">
+		<div class="feed-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
 
@@ -28,11 +28,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
+            <div class="row">
 		<div class="col-md-6">
 		<p> <strong>CONTENT : </strong> <?php echo $model->content;?></p>
 		</div>
+       
 		<div class="col-md-6">
     <?php
     
@@ -40,7 +42,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         'id' => 'feed-detail-view',
         'model' => $model,
         'options' => [
-            'class' => 'table table-bordered'
+            'class' => 'table table-bordered table-striped'
         ],
         'attributes' => [
             'id',
@@ -72,7 +74,11 @@ $this->params['breadcrumbs'][] = (string) $model;
     ])?>
 
  		</div>	
-		<?php
+</div>
+		</div>
+
+	</div>
+        <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -81,13 +87,7 @@ echo UserAction::widget([
 ]);
 ?>
 
-		</div>
-
-	</div>
-	<div class=" panel ">
-		<div class=" panel-body ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+	
 </div>

@@ -13,13 +13,15 @@ use yii\jui\Tabs;
 ?>
 
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<div class=" panel ">
+	<div class="card">
+		<?=  \app\components\PageHeader::widget(); ?>
+	</div>
+		<div class="card">
+			<div class="card-body">
 				<div class="calendar-index">
 				
 
-<?=  \app\components\PageHeader::widget(); ?>
+
 
     <?php
     echo Tabs::widget([
@@ -34,5 +36,4 @@ use yii\jui\Tabs;
 			</div>
 		</div>
 	</div>
-</div>
 

@@ -132,13 +132,19 @@ class ExpenseController extends TController
         }
 
         if ($model->load($post)) {
-            $model->saveUploadedFile($model, 'bill_file');
+            $image = UploadedFile::getInstance($model, 'bill_file');
+            $checkFile = UploadedFile::getInstance($model, 'check_file');
 
-            $model->saveUploadedFile($model, 'check_file');
-
-            if ($model->save()) {
-                return $this->redirect($model->getUrl());
+            if ($image != null) {
+                $attachment = File::add($model, $image);
+                $model->bill_file = $attachment->id;
             }
+            if ($checkFile != null) {
+                $checkFileAttachment = File::add($model, $checkFile);
+                $model->check_file = $checkFileAttachment->id;
+            }
+            $model->save();
+            return $this->redirect($model->getUrl());
         }
 
         $this->updateMenuItems();
@@ -166,11 +172,21 @@ class ExpenseController extends TController
         }
 
         if ($model->load($post)) {
+            $image = UploadedFile::getInstance($model, 'bill_file');
+            $checkFile = UploadedFile::getInstance($model, 'check_file');
 
-            $model->bill_file = $old_image;
-            $model->check_file = $oldCheckFile;
-            $model->saveUploadedFile($model, 'bill_file');
-            $model->saveUploadedFile($model, 'check_file');
+            if ($image != null) {
+                $attachment = File::add($model, $image);
+                $model->bill_file = $attachment->id;
+            } else {
+                $model->bill_file = $old_image;
+            }
+            if ($checkFile != null) {
+                $checkFileAttachment = File::add($model, $checkFile);
+                $model->check_file = $checkFileAttachment->id;
+            } else {
+                $model->check_file = $oldCheckFile;
+            }
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }

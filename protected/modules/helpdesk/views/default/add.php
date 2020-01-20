@@ -15,7 +15,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 
 		<div class="type-create">
 	<?=  \app\components\PageHeader::widget(); ?>
@@ -23,11 +23,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 	</div>
 
-	<div class="content-section clearfix panel">
+	<div class="content-section clearfix card">
 
 		<?php echo Html::a('Ticket', ['ticket/add'], ['class'=>'btn btn-primary']);?>
 		</div>
-	<div class="content-section clearfix panel">
+	<div class="content-section clearfix card">
 
 		<?php echo Html::a('Permission', ['permission/add'], ['class'=>'btn btn-primary']);?>
 		</div>

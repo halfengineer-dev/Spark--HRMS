@@ -8,7 +8,7 @@ use app\models\Setting;
 $i = 1;
 $defaultConfig = (Setting::getDefaultConfig());
 ?>
-<div class="panel-body">
+<div class="card-body">
     <?php
     $form = TActiveForm::begin([
         'layout' => 'horizontal',

@@ -4,6 +4,7 @@ use app\components\TGridView;
 use app\models\User;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
+use app\modules\pms\models\Milestone;
 /**
  *
  * @var yii\web\View $this
@@ -30,8 +31,12 @@ if (User::isAdmin()) {
         'id' => 'milestone-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'showFooter' => true,
         'tableOptions' => [
             'class' => 'table table-bordered'
+        ],
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
@@ -67,12 +72,11 @@ if (User::isAdmin()) {
                 }
             ],
             [
+
                 'attribute' => 'amount',
                 'format' => 'raw',
                 'visible' => User::hasRankGreaterThan(10000),
-                'value' => function ($data) {
-                    return $data->amountCurrency;
-                }
+                'footer' => Milestone::getTotal($dataProvider->models, 'amount')
             ],
             'created_on:datetime',
             [

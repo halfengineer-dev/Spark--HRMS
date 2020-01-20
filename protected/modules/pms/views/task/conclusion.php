@@ -18,18 +18,18 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'conclusion');
 ?>
 
 <div class="wrapper">
-	<div class="panel panel-info">
-	<div class="panel-body">
+	<div class="card">
+	<div class="card-body">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
-	 <div class="panel">
-	 <header class="panel-heading">
+	 <div class="card">
+	 <header class="card-header">
                  <?php echo strtoupper('Add '.Yii::$app->controller->action->id); ?>
      </header>
 	
      
-<div class="panel-body">
+<div class="card-body">
 <?php
 $form = TActiveForm::begin([
     'id' => 'task-form',
@@ -57,9 +57,9 @@ $form = TActiveForm::begin([
 			</div>
 			
 			<div class="col-md-6">
-			<div class="panel task-conclusion">
+			<div class="card task-conclusion">
 				<h3>Guidelines:</h3>
-    			<div class="panel-body">
+    			<div class="card-body">
     				<ul>
     					<li>Describe briefly the work which you performed in the task.</li>
             			<li>Mention your Actual time of the performed task.

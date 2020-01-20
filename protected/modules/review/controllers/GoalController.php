@@ -362,46 +362,30 @@ class GoalController extends TController
     {
         $ids = Goal::find()->select('user_id')
             ->where([
-            'state_id' => Goal::STATE_INACTIVE
-        ])
+            'in',
+            'state_id',
+            [
+                Goal::STATE_INACTIVE,
+                Goal::STATE_DEFINED,
+                Goal::STATE_DELETED,
+                Goal::STATE_INREVIEW
+            ]
+            ])
             ->distinct('user_id')
             ->column();
-        $query = User::find();
-        $query = $query->andWhere([
+
+        $searchModel = new UserSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'state_id' => User::STATE_ACTIVE
+        ]); 
+        
+        $dataProvider->query->andWhere([
             'not in',
             'id',
             $ids
         ]);
-
-        $searchModel = new UserSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $users = User::getActiveUsers();
-
-        $user_id = [];
-
-        if (! empty($users)) {
-            foreach ($users as $key => $user) {
-                $user_id[] = $key;
-            }
-        }
-
-        $goal_users = Goal::getCompletedGoals();
-        $goal_user_id = [];
-        if (! empty($goal_users)) {
-            foreach ($goal_users->each() as $goal_user) {
-                $goal_user_id[] = $goal_user->user_id;
-            }
-        }
-
-        $left_user = array_diff($user_id, $goal_user_id);
-        $query->andWhere([
-            'in',
-            'id',
-            $left_user
-        ]);
-        $dataProvider->query->andWhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ]);
+        
         return $this->render('pending_goals', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -744,7 +728,7 @@ class GoalController extends TController
                             'visible' => User::hasDepartment("HR")
                         );
                         $this->menu['review'] = [
-                            'label' => '<span class="glyphicon glyphicon-edit">Review Report</span>',
+                            'label' => '<span class="glyphicon glyphicon-edit"></span> Review Report',
                             'title' => Yii::t('app', 'Review Report'),
                             'url' => [
                                 'review',
@@ -756,7 +740,7 @@ class GoalController extends TController
                             ])
                         ];
                         $this->menu[] = [
-                            'label' => '<span class="glyphicon glyphicon-comment">Add New Goal</span>',
+                            'label' => '<span class="glyphicon glyphicon-comment"></span> Add New Goal',
                             'title' => Yii::t('app', 'Add New Goal'),
                             'url' => [
                                 'add',
@@ -766,7 +750,7 @@ class GoalController extends TController
                             'visible' => User::hasDepartment("HR") && $model->state_id == Goal::STATE_COMPLETED
                         ];
                         $this->menu[] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil">Target</span>',
+                            'label' => '<span class="glyphicon glyphicon-pencil"></span> Target',
                             'title' => Yii::t('app', 'Target'),
                             'url' => [
                                 'target',
@@ -778,7 +762,7 @@ class GoalController extends TController
                             ])
                         ];
                         $this->menu[] = [
-                            'label' => '<span class="glyphicon glyphicon-comment">Feedback</span>',
+                            'label' => '<span class="glyphicon glyphicon-comment"></span> Feedback',
                             'title' => Yii::t('app', 'Feedback'),
                             'url' => [
                                 'feedback/add',
@@ -790,7 +774,7 @@ class GoalController extends TController
                             ])
                         ];
                         $this->menu[] = [
-                            'label' => '<span class="glyphicon glyphicon-comment">Final Review</span>',
+                            'label' => '<span class="glyphicon glyphicon-comment"></span> Final Review',
                             'title' => Yii::t('app', 'Final Review'),
                             'url' => [
                                 'final-review',

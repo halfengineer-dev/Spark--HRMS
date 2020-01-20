@@ -8,19 +8,26 @@ use yii\helpers\Html;
 /* @var $model app\modules\attendance\models\Event */
 /* @var $form yii\widgets\ActiveForm */
 ?>
-<header class="panel-heading">
+<header class="card-header">
     <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'event-form'
+        'id' => 'event-form',
+        'options'=>[
+          'class'=>'row'
+           ]
     ]);
-
-    // echo $form->errorSummary($model);
+?>
+<div class="col-md-12">
+    <?php
+    echo $form->errorSummary($model);
     ?>
+</div>
+
 <div class="col-md-6">
 	<?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 <?php
@@ -56,12 +63,9 @@ echo $form->field($model, 'time')->widget(TimePicker::classname(), [
 ?> 
     <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) ?>
 </div>
-	<div class="form-group">
-		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'event-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	<div class="form-group col-md-12 text-right">
+	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'event-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
-
-    <?php TActiveForm::end(); ?>
+<?php TActiveForm::end(); ?>
 
 </div>

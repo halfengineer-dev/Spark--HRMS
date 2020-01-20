@@ -3,6 +3,7 @@ use app\components\TGridView;
 use app\models\User;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use app\modules\pms\models\Invoice;
 /**
  *
  * @var yii\web\View $this
@@ -12,8 +13,8 @@ use yii\widgets\Pjax;
 
 ?>
 
-<div class="panel">
-	<div class="panel-body position-relative">
+<div class="card">
+	<div class="card-body position-relative">
 		<div class="row mr0">
 			<div class="col-md-12">
 <?php
@@ -31,8 +32,12 @@ if (! empty($menu))
                     'id' => 'invoice-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
+                    'showFooter' => true,
                     'tableOptions' => [
                         'class' => 'table table-bordered'
+                    ],
+                    'footerRowOptions' => [
+                        'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
                     ],
                     'columns' => [
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
@@ -60,7 +65,12 @@ if (! empty($menu))
                                 return $data->currency;
                             }
                         ], */
-                            'amountCurrency',
+                            [
+                                
+                                'attribute' => 'amountCurrency',
+                                'format' => 'raw',
+                                'footer' => Invoice::getTotal($dataProvider->models, 'amountCurrency')
+                            ],
                         'transaction',
                         /* 'gst',*/
                         [

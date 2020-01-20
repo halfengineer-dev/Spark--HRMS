@@ -15,19 +15,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
-		<div class="invoice-view panel-body">
+		<div class="invoice-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+        </div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-
+	<div class="card">
+		<div class="card-body">
+            <div class="row">
 			<div class="col-md-6">
 				<p>
 					<strong>DESCRIPTION :</strong><?php  echo $model->description;?></p>
@@ -73,6 +70,7 @@ $this->params['breadcrumbs'][] = (string) $model;
     ])?>
 
 </div>
+</div>
 		</div>
 	</div>
 	<div class="panel">
@@ -89,8 +87,8 @@ echo UserAction::widget([
 
 </div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 
 			<iframe src="<?php echo $model->getUrl('preview')?>" width="90%"
 				height="500px" ></iframe>
@@ -98,8 +96,8 @@ echo UserAction::widget([
 
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="invoice-panel">
 
 <?php
@@ -113,10 +111,7 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+	
 </div>

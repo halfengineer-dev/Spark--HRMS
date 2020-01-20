@@ -10,8 +10,8 @@ use yii\helpers\Url;
 		<div class="row">
 			<div class="col-md-12">
 
-				<div class=" panel ">
-					<div class=" panel-body ">
+				<div class="card">
+					<div class="card-body">
 <?php
 
 $form = TActiveForm::begin([
@@ -55,9 +55,9 @@ echo Html::button('OK', [
 				</div>
 
 
-				<div class=" panel ">
-					<div class="panel-heading head-border">Attendance Sheet</div>
-					<div class=" panel-body ">
+				<div class="card">
+					<div class="card-header head-border">Attendance Sheet</div>
+					<div class="card-body">
 
 						<div id="page">
 							<div class="table-responsive">

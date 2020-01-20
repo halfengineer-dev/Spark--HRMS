@@ -1,4 +1,5 @@
 <?php
+use app\models\search\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\helpdesk\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
@@ -22,41 +23,44 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
+    <div class="card">
 
-		<div class="ticket-view panel-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+        <div class="ticket-view card-body">
+            <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
-	</div>
+    </div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-			<div class="col-sm-6">
-				<div class="row">
-			<div class="col-sm-12">
-				<?php
-            if ($model->conclusion != null) {
-                ?>		<div class="panel-heading">
-    			<h4>Conclusion : </h4>
-   			 </div>
-   			 <div class="panel-body">
-   			 	 <p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
-   			 </div>
-					
-				<hr />
-						<?php }?>
-				
-				<div class="panel-heading"><h4>Description : </h4></div>
-					 <div class="panel-body">
-						<?php  echo HtmlPurifier::process($model->description);?>
-						</div>
-		
-			</div>
-			</div>
-			</div>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-sm-12">
+                <?php
+    if ($model->conclusion != null) {
+        ?>      <div class="panel-heading">
+                            <h4>Conclusion :</h4>
+                        </div>
+                        <div class="panel-body">
+                            <p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+                        </div>
 
-			<div class="col-sm-6">
-		
+                        <hr />
+                        <?php }?>
+                
+                <div class="panel-heading">
+                            <h4>Description :</h4>
+                        </div>
+                        <div class="panel-body">
+                        <?php  echo HtmlPurifier::process($model->description);?>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+        
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -79,9 +83,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getRelatedDataLink('type_id')
             ],
             /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            'attribute' => 'state_id',
+            'format'=>'raw',
+            'value' => $model->getStateBadge(),],*/
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
@@ -111,12 +115,12 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-
-
 </div>
-	
-	</div>
-    <div class="panel">
+
+        </div>
+
+    </div>
+    <div class="card">
         
        <?php
 
@@ -129,24 +133,24 @@ $this->params['breadcrumbs'][] = (string) $model;
 
     </div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
-			<div class="ticket-panel">
+    <div class="card">
+        <div class="card-body">
+            <div class="ticket-panel">
 
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
+if (User::isAdmin())
+    $this->context->addPanel('Tickets', 'tickets', 'Ticket', $model, null, false);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
-				</div>
-		</div>
-	</div>
+                </div>
+        </div>
+    </div>
 
-	<div class=" panel ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
-	</div>
 </div>

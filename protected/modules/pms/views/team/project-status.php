@@ -10,9 +10,8 @@ use yii\widgets\Pjax;
 
 ?>
 <div class="wrapper">
-	<div class=" panel ">
-
-		<div class="project-status-view panel-body">
+	<div class="card">
+        <div class="project-status-view card-body">
 			<h3>
 			<?php echo Yii::t('app','Project Status')?>
 			
@@ -20,8 +19,8 @@ use yii\widgets\Pjax;
 		</div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 
 <?php Pjax::begin(['id'=>'project-status-pjax-grid']); ?>
     <?php

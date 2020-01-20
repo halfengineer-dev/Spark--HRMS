@@ -18,13 +18,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-	<div class=" panel ">
-		<div class="project-view panel-body">
+	<div class="card">
+		<div class="project-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+        </div>
 	</div>
 	<div class="row">
 		<div class="col-sm-12"></div>
@@ -46,8 +43,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 			<div class="project-panel">
 
                         <?php
@@ -149,12 +146,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 	</div>
 	<!-- comment start here -->
-	<div class="wrapper">
-		<div class=" panel ">
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
-	</div>
-	</div>
+	
 	<!-- comment end here -->
 </div>

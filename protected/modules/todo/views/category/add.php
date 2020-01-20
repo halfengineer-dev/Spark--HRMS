@@ -11,11 +11,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
-	<div class="panel">
-
+	<div class="card">
 		<div class="category-create">
-	<?=  \app\components\PageHeader::widget(); ?>
-</div>
+			<?=  \app\components\PageHeader::widget(); ?>
+		</div>
 
 	</div>
 

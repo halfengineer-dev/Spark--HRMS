@@ -25,19 +25,20 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class=" panel ">
-			<header class="panel-heading head-border"> <?php echo Yii::t('app','Invoice Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
-			<div class="task-index panel-body">
-				<div class="row">
+		<div class="card">
+			<header class="card-header head-border"> <?php echo Yii::t('app','Invoice Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
+			<div class="task-index card-body">
+				<div>
 							 <?php
         TActiveForm::begin([
             'method' => "GET",
             'action' => Url::to([
-                '/pms/report/invoice'
+                '/pms/report/invoice',
+                
             ])
         ]);
         ?>
+        <div class="row">
 					<div class="col-sm-3">
 						<label>Company&nbsp;&nbsp;</label>
             <?php
@@ -89,6 +90,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 
 						</div>
 					</div>
+                </div>
 				</div>
 
 
@@ -101,6 +103,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 				</ul>
 
 				<div class='row'>
+                    <div class="col-md-12">
 				<?php
 
     echo Highcharts::widget([
@@ -139,6 +142,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 
     ?>
 				</div>
+            </div>
 				
 		<?php echo $this->render('/invoice/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 				
@@ -148,4 +152,3 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 			</div>
 		</div>
 	</div>
-</div>

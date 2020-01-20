@@ -86,7 +86,7 @@
 							</div>
 							<div class="menu-text">
 								<h3 class="font-semibold mgbt-xs-10 feature-text font-size-18">Employee
-									Panel</h3>
+									card</h3>
 								<p class="para-faetures  font-size-14">ProMIS.ONE provides you
 									to all information regarding to the Employee Profile, Appraisal
 									History , Family, Bank, Attendance etc.</p>

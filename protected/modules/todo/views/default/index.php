@@ -8,9 +8,9 @@ use app\base\TBaseDashBox;
 ?>
 
 <div class="wrapper">
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body pb-0">
+		<div class="card-body pb-0">
 <?php
 echo TBaseDashBox::widget([
     'items' => [
@@ -38,9 +38,9 @@ echo TBaseDashBox::widget([
 	</div>
 
 
-	<div class="panel">
+	<div class="card">
 
-		<div class="panel-body">
+		<div class="card-body">
 			<div class="row">
 
 				<div class="col-md-12">
@@ -83,8 +83,8 @@ echo Highcharts::widget([
 	</div>
 	<div class="clearfix"></div>
 
-	<div class="panel">
-		<div class="panel-body">
+	<div class="card">
+		<div class="card-body">
 <?php
 $searchModel = new \app\modules\todo\models\search\Task();
 $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

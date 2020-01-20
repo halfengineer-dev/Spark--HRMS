@@ -9,27 +9,30 @@ use yii\helpers\Html;
 /* @var $form yii\widgets\ActiveForm */
 
 ?>
-<header class="panel-heading">
+<header class="card-header">
                             <?php echo strtoupper(Yii::$app->controller->action->id); ?>
                         </header>
-<div class="panel-body">
+<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
-        'id' => 'task-form'
+        'id' => 'task-form',
+         'options'=>[
+             'class'=>'row'
+         ]
     ]);
 
-    // echo $form->errorSummary($model);
+   ?>
+  <div class="col-md-12">
+       <?php echo $form->errorSummary($model);
     ?>
+  </div>
 <div class="col-md-9">
 
 	
 		 <?php echo $form->field($model, 'title',['errorOptions' => ['encode' => false]])->textInput(['maxlength' => 256]) ?>
-	 		
-
-
-		 <?php
+	 	 <?php
 
 echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
     'options' => [
@@ -117,11 +120,9 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]) ?>
 	
 	 			</div>
-	<div class="form-group">
-		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-    </div>
-	</div>
+	<div class="form-group col-md-12 text-center">
+	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+   	</div>
 
     <?php TActiveForm::end(); ?>
 

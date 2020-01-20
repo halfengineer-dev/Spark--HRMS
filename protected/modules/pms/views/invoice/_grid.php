@@ -4,6 +4,7 @@ use app\components\TGridView;
 use app\models\User;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
+use app\modules\pms\models\Invoice;
 /**
  *
  * @var yii\web\View $this
@@ -30,8 +31,12 @@ use yii\widgets\Pjax;
         'id' => 'invoice-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'showFooter' => true,
         'tableOptions' => [
             'class' => 'table table-bordered'
+        ],
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
@@ -42,7 +47,12 @@ use yii\widgets\Pjax;
             ],
 
             'id',
-            'amountCurrency',
+            [
+
+                'attribute' => 'amountCurrency',
+                'format' => 'raw',
+                'footer' => Invoice::getTotal($dataProvider->models, 'amountCurrency')
+            ],
             'transaction',
 
             'invoiced_on:date',

@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
 <div class="wrapper">
-	<div class=" panel ">
+	<div class="card">
 
 		<div class="release-sheet-item-index">
 
@@ -29,8 +29,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
   </div>
 	</div>
 
-	<div class=" panel ">
-		<div class=" panel-body ">
+	<div class="card">
+		<div class="card-body">
 
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_user-status-grid"])?>
 <?php Pjax::begin(['id'=>'user-status-pjax-grid']); ?>

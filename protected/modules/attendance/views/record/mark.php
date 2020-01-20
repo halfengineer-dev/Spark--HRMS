@@ -9,16 +9,16 @@ use yii\widgets\Pjax;
 	<div class="content-section clearfix">
 		<div class="row">
 			<div class="col-md-12">
-				<div class="panel">
-					<div class="panel-heading">
-						<h3 class="panel-title">
+				<div class="card">
+					<div class="card-header">
+						<h3 class="card-title">
 							<span class="menu-icon"> <i class="fa fa-th-large"></i>
 							</span><?php echo "Mark attendance : ".$date; ?>
 						
 					</h3>
 					</div>
 
-					<div class="panel-body">
+					<div class="card-body">
 
 <?php
 $form = TActiveForm::begin([
