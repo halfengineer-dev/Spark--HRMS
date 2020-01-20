@@ -39,11 +39,11 @@ $this->params['breadcrumbs'][] = [
 			<div class="content-section clearfix">
 <?php Pjax::begin(['id'=>'search-pjax-ajax-tabs','enablePushState'=>false]); ?>			
 			<?php
-$this->context->startcard();
+$this->context->startPanel();
 foreach ($items as $item) {
-    $this->context->addcardUrl($item['title'], $item['url']);
+    $this->context->addPanelUrl($item['title'], $item['url']);
 }
-$this->context->endcard();
+$this->context->endPanel();
 ?>
 <?php Pjax::end(); ?>
 			</div>

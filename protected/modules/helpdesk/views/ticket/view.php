@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     <div class="col-sm-12">
                 <?php
     if ($model->conclusion != null) {
-        ?>      <div class="panel-heading">
+        ?>      <div class="card-header">
                             <h4>Conclusion :</h4>
                         </div>
                         <div class="panel-body">
@@ -48,10 +48,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                         <hr />
                         <?php }?>
                 
-                <div class="panel-heading">
+                <div class="card-header">
                             <h4>Description :</h4>
                         </div>
-                        <div class="panel-body">
+                        <div class="card-body">
                         <?php  echo HtmlPurifier::process($model->description);?>
                         </div>
 
