@@ -63,7 +63,7 @@ echo $form->errorSummary($model);
 
 	 <div class="form-group">
 				<div
-					class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+					class="col-md-6 offset-md-3 text-right">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'team-form-submit','class' =>'btn btn-success']) ?>
     </div>

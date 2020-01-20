@@ -233,27 +233,5 @@ echo Highcharts::widget([
 	</div>
 	<div class="clearfix"></div>
 
-	<div class="card">
-		<div class="card-body">
-<?php
-/*
- * $searchModel = new Session();
- * $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- * // $dataProvider->pagination->pageSize = 5;
- *
- *
- * echo $this->render('/session/_grid', [
- * 'dataProvider' => $dataProvider,
- * 'searchModel' => $searchModel
- * ]);
- */
-
-?>
-
-
-
-	</div>
-
-	</div>
 
 </div>

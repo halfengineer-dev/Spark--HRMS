@@ -54,7 +54,7 @@ a,button
 }
 
 .text-red {
-	color: red;
+	color: #dc3545;
 }
 
 .border-0,.ui-tabs,.ui-tabs-nav {
@@ -2510,7 +2510,15 @@ div#comments .menu-text a.label {
 .label-success {
 	background-color: #1fae66;
 }
-
+.label-default {
+    background-color: #777777;
+}
+.label-primary {
+    background-color: #337ab7;
+}
+.label-warning {
+    background-color: #f0ad4e;
+}
 div#team-grid-view ul li a {
 	color: #1fae66;
 }

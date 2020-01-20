@@ -11,7 +11,6 @@ use yii\helpers\Url;
 ?>
 
 <div class="wrapper">
-	<div class="user-index">
 		<div class="card">
 			<div class=" card-body">
 				<div class="calendar-index">
@@ -37,5 +36,5 @@ echo yii2fullcalendar::widget([
 	</div>
 
 	</div>
-</div>
+
 

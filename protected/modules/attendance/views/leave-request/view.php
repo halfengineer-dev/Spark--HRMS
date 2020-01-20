@@ -28,10 +28,10 @@ $this->params['breadcrumbs'][] = (string) $model;
         <div class="card-body">
             <div class="row">
             <div class="col-md-6">
-                <div class="panel-heading">
+                <div class="card-header">
                     <h4>Description :</h4>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     <p>
                     <?php  echo $model->description;?>
                 </p>
