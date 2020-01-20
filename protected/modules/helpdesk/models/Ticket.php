@@ -98,16 +98,16 @@ class Ticket extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_NEW => "default",
+            self::STATE_NEW => "secondary",
             self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
-            self::STATE_UNDERREVIEW => "default",
+            self::STATE_UNDERREVIEW => "secondary",
             self::STATE_HOLD => "warning",
             self::STATE_FIXED => "success",
             self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -938,7 +938,7 @@ class Ticket extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'label label-success'
+                'class' => 'badge badge-success'
             ]);
         }
         return false;
@@ -981,7 +981,7 @@ class Ticket extends \app\components\TActiveRecord
 
                 $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [ ' . date('Y-m-d', strtotime($ticket->start_date)) . ' => ' . date('Y-m-d', strtotime($ticket->start_date)) . ' ] [' . \Yii::$app->formatter->asDuration($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {
-                    $html .= " <span class='label label-danger'> Delayed </span> &nbsp;";
+                    $html .= " <span class='badge badge-danger'> Delayed </span> &nbsp;";
                 }
 
                 $html .= '</li>';

@@ -17,11 +17,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-		<div class="text-center">
-			<h2>Are you sure you want to delete this item? All related data is
-				deleted</h2>
-		</div>
-		<div class="team-view">
+		
+		<div class="team-view card-body">
+            <h4 class="text-danger">Are you sure you want to delete this item? All related data is
+                deleted</h4>
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
        </div>
 	</div>
@@ -63,7 +62,7 @@ echo $form->errorSummary($model);
 
 	 <div class="form-group">
 				<div
-					class="col-md-6 offset-md-3 text-right">
+					class="col-md-12 mt-2 text-right">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'team-form-submit','class' =>'btn btn-success']) ?>
     </div>

@@ -13,12 +13,8 @@ $this->params['breadcrumbs'][] = (string)$model;
 <div class="wrapper">
 	<div class="card">
 
-		<div
-			class="bank-view card-body">
+		<div class="bank-view card-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
 
@@ -87,10 +83,6 @@ $this->context->endPanel();
 				</div>
 			</div>
 
-	<div class="card">
-		<div class="card-body">
-
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-	</div>
-</div>
+
 </div>

@@ -122,14 +122,14 @@ class Meeting extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_NEW => "default",
+            self::STATE_NEW => "secondary",
             self::STATE_SCHEDULED => "success",
             self::STATE_COMPLETED => "info",
             self::STATE_CANCELLED => "danger",
             self::STATE_ESCALATED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 

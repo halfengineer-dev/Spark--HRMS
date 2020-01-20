@@ -134,16 +134,16 @@ class Request extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_REJECTED => "default",
+            self::STATE_REJECTED => "secondary",
             self::STATE_ASSIGNED => "info",
             self::STATE_INPROGRESS => "primary",
-            self::STATE_INREVIEW => "default",
+            self::STATE_INREVIEW => "secondary",
             self::STATE_CLOSED => "danger",
             self::STATE_HOLD => "warning",
             self::STATE_COMPLETED => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
     
@@ -217,7 +217,7 @@ class Request extends \app\components\TActiveRecord
             self::RESULT_FAIL => "danger"
         ];
         return isset($list[$this->result]) ? \yii\helpers\Html::tag('span', $this->getResult(), [
-            'class' => 'label label-' . $list[$this->result]
+            'class' => 'badge badge-' . $list[$this->result]
         ]) : 'Not Defined';
     }
 
@@ -1083,7 +1083,7 @@ class Request extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'label label-success'
+                'class' => 'badge badge-success'
             ]);
         }
         return false;
