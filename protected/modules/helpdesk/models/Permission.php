@@ -96,16 +96,16 @@ class Permission extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_NEW => "default",
+            self::STATE_NEW => "secondary",
             self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
-            self::STATE_UNDERREVIEW => "default",
+            self::STATE_UNDERREVIEW => "secondary",
             self::STATE_HOLD => "warning",
             self::STATE_FIXED => "success",
             self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -729,7 +729,7 @@ class Permission extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'label label-success'
+                'class' => 'badge badge-success'
             ]);
         }
         return false;
@@ -773,7 +773,7 @@ class Permission extends \app\components\TActiveRecord
                 $badge = $permission->getTimerStatus();
                 $html .= '<li>';
                 if ($permission->isDelayed()) {
-                    $html .= "<span class='label label-danger'> Delayed </span> &nbsp;";
+                    $html .= "<span class='badge badge-danger'> Delayed </span> &nbsp;";
                 }
                 $html .= $permission->linkify('Permission -' . $permission->id) . ' [' . $permission->type . '] ' . ' - ' . $permission->title . ' [ ' . date('Y-m-d', strtotime($permission->start_date)) . ' => ' . date('Y-m-d', strtotime($permission->end_date)) . ' ] ' . $permission->getPriority() . '] ' . $badge . $permission->getStateBadge();
             }

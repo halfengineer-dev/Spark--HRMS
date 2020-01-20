@@ -109,12 +109,12 @@ class Expense extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_UNPAID => "default",
+            self::STATE_UNPAID => "secondary",
             self::STATE_PAID => "success",
             self::STATE_CANCELLED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 

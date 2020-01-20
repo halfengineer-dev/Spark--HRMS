@@ -73,12 +73,12 @@ class Post extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_DRAFT => "default",
+            self::STATE_DRAFT => "secondary",
             self::STATE_PUBLISHED => "success",
             self::STATE_PUBLISHING => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 

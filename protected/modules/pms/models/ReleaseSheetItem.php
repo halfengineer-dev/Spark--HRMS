@@ -87,12 +87,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_PENDING => "default",
+            self::STATE_PENDING => "secondary",
             self::STATE_RELEASED => "success",
             self::STATE_NOT_RELEASED => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -461,7 +461,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             $timer_state = $task->getTimerStatus();
 
             if ($timer_state != null) {
-                $timer = "&nbsp;<span class='label label-success'> Timer Running </span>";
+                $timer = "&nbsp;<span class='badge badge-success'> Timer Running </span>";
             } else {
                 $timer = null;
             }

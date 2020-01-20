@@ -18,23 +18,15 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 
-
-	<div class="card">
+<div class="card">
 		<div class="card-body">
 			Search for <strong>
                     <?php echo $q; ?>
 							</strong>
 
 		</div>
-	</div>
-
-
-	<div class="clearfix"></div>
-
-	<div class="card">
-		<div class="search-index card-header">
-			<header><?php echo "card"?></header>
-		</div>
+</div>
+<div class="card">
 		<div class="card-body">
 			<div class="content-section clearfix">
 <?php Pjax::begin(['id'=>'search-pjax-ajax-tabs','enablePushState'=>false]); ?>			

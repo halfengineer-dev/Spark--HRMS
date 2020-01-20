@@ -15,14 +15,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <div class="wrapper">
 	<div class="card">
-<div class="text-center">
-		<h2>Are you sure you want to delete this item? All related data is deleted</h2></div>
-		<div
+	<div
 			class="favorite-view card-body">
+			<h4 class="text-danger">Are you sure you want to delete this item? All related data is deleted</h4>
 			<?php echo  TPageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
 	<div class="card">
@@ -58,20 +54,21 @@ $this->params['breadcrumbs'][] = (string)$model;
 $form = TActiveForm::begin([
 					
 						'id'	=> 'favorite-form',
+						'options'=>[
+							'class'=>'row'
+						]
 						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+						?>
+						<div class="col-md-12">
+						<?php echo $form->errorSummary($model);	?>
+					</div>
 
-	 <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+	 
+		<div class="col-md-12 mt-2 text-right">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'favorite-form-submit','class' =>'btn btn-success']) ?>
     </div>
-	</div>
-
+	
     <?php TActiveForm::end(); ?>
 
 		</div>
@@ -94,10 +91,6 @@ $this->context->endPanel();
 				</div>
 			</div>
 
-	<div class="card">
-		<div class="card-body">
-
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+
 </div>

@@ -98,13 +98,13 @@ class UserStatus extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_DRAFT => "default",
+            self::STATE_DRAFT => "secondary",
             self::STATE_SUBMITTED => "success",
             self::STATE_APPROVED => "primary",
             self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -567,13 +567,13 @@ class UserStatus extends \app\components\TActiveRecord
                 $badge = $task->getTimerStatus();
                 if ($task->hasAttribute('project_id')) {
                     if ($end_date <= time()) {
-                        $html .= '<li>' . "<span class='label label-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
+                        $html .= '<li>' . "<span class='badge badge-danger'> Delayed </span> &nbsp;" . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
                     } else {
                         $html .= '<li>' . $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project->title . ' ' . $badge . '</li>';
                     }
                 } else {
                     if ($end_date <= time()) {
-                        $html .= '<li>' . $task->linkify() . ' ' . $badge . "&nbsp;<span class='label label-danger'> Delayed </span>" . '</li>';
+                        $html .= '<li>' . $task->linkify() . ' ' . $badge . "&nbsp;<span class='badge badge-danger'> Delayed </span>" . '</li>';
                     } else {
                         $html .= '<li>' . $task->linkify() . ' ' . $badge . '</li>';
                     }

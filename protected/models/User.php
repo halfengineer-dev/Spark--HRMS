@@ -211,14 +211,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getUserStateBadge()
     {
         $list = [
-            self::STATE_ABSENT => "default",
+            self::STATE_ABSENT => "secondary",
             self::STATE_PRESENT => "success",
             self::STATE_OFFICIAL_OFF => "primary",
             self::STATE_LEAVE => "info",
             self::STATE_HALFDAY => "info",
             self::STATE_SHORTLEAVE => "success",
             self::STATE_REVIEW => "danger",
-            self::STATE_WEEKLY_OFF => "default",
+            self::STATE_WEEKLY_OFF => "secondary",
             self::STATE_EXTRA_PAYABLE => "primary",
             self::STATE_EPH => "danger",
             self::STATE_UNAPPROVED_HD => "primary",
@@ -226,7 +226,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             self::STATE_NOT_EXTRA_PAYABLE => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getUserState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -245,14 +245,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
+            self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_BANNED => "warning",
             self::STATE_DELETED => "danger"
         ];
         // return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'badge bg-' . $list[$this->state_id]]):'Not Defined';
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -2480,7 +2480,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
         }
 
-        return "<span class='label label-" . $class . "'>" . $status . "</span>";
+        return "<span class='badge badge-" . $class . "'>" . $status . "</span>";
     }
 
     public function afterStateChange($old_state_id, $state_id)

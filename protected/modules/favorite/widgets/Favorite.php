@@ -16,7 +16,7 @@ class Favorite extends TBaseWidget
     { ?>
     
       <span id="favorite-item">
-        	&nbsp;<?php echo ($this->getIsFavorite()->getCount())?'<span class="label label-warning"> Starred <i class="fa fa-star"></i></span>':'<span class="label label-default"> Not Starred <i class="fa fa-star"></i></span>' ?></span>
+        	&nbsp;<?php echo ($this->getIsFavorite()->getCount())?'<span class="badge badge-warning"> Starred <i class="fa fa-star"></i></span>':'<span class="badge badge-default"> Not Starred <i class="fa fa-star"></i></span>' ?></span>
        
 <?php
 $url = Url::toRoute(['/favorite/item/add']);

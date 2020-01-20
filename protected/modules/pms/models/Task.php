@@ -184,16 +184,16 @@ class Task extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_NEW => "default",
+            self::STATE_NEW => "secondary",
             self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
-            self::STATE_UNDERREVIEW => "default",
+            self::STATE_UNDERREVIEW => "secondary",
             self::STATE_FIXED => "success",
             self::STATE_HOLD => "warning",
             self::STATE_CLOSED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -787,7 +787,7 @@ class Task extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'label label-success'
+                'class' => 'badge badge-success'
             ]);
         }
         return false;
@@ -1010,7 +1010,7 @@ class Task extends \app\components\TActiveRecord
                 $badge = $task->getTimerStatus();
                 $html .= '<li>';
                 if ($task->isDelayed()) {
-                    $html .= '<span class="label label-danger"> Delayed </span> ';
+                    $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
                 $html .= $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->start_date)) . ' => ' . date('Y-m-d', strtotime($task->end_date)) . ' ] [' . \Yii::$app->formatter->asDuration($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
                 $html .= '</li>';
@@ -1032,7 +1032,7 @@ class Task extends \app\components\TActiveRecord
                 $badge = $request->getTimerStatus();
                 $html .= '<li>';
                 if ($request->isDelayed()) {
-                    $html .= '<span class="label label-danger"> Delayed </span> ';
+                    $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
                 $html .= $request->linkify('Request -' . $request->id) . ' [' . $request->type . '] ' . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->start_date)) . ' => ' . date('Y-m-d', strtotime($request->end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
