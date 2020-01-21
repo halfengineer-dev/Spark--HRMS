@@ -248,7 +248,7 @@ ul.pagination {
     border: 0;
     background: #fff;
 }
-.label {
+.badge,.label {
     display: inline;
     padding: 0.2em 0.6em 0.3em;
     font-size: 75%;
@@ -2510,16 +2510,16 @@ div#comments .menu-text a.label {
 	border-color: #1fae66;
 }
 
-.label-success {
+.badge-success {
 	background-color: #1fae66;
 }
-.label-default {
+.badge-default {
     background-color: #777777;
 }
-.label-primary {
+.badge-primary {
     background-color: #337ab7;
 }
-.label-warning {
+.badge-warning {
     background-color: #f0ad4e;
 }
 div#team-grid-view ul li a {
@@ -2785,7 +2785,7 @@ div#team-grid-view ul li a {
     background-color: #fff;
     border-color: #ccc;
 }
-.label-danger {
+.badge-danger {
     background-color: #d9534f;
 }
 div#team-grid-view table td h4 {
