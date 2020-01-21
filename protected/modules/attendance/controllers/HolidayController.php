@@ -118,17 +118,18 @@ class HolidayController extends TController
         $model = new Holiday();
         $model->loadDefaultValues();
         $model->state_id = Holiday::STATE_ACTIVE;
-        
-        /*  if (is_numeric($id)) {
-         $post = Post::findOne($id);
-          if ($post == null)
-          {
-          throw new NotFoundHttpException('The requested post does not exist.');
-          }
-          $model->id = $id;
-         
-          }*/
-         
+        /*
+         * if (is_numeric($id)) {
+         * $post = Post::findOne($id);
+         * if ($post == null)
+         * {
+         * throw new NotFoundHttpException('The requested post does not exist.');
+         * }
+         * $model->id = $id;
+         *
+         * }
+         */
+
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
