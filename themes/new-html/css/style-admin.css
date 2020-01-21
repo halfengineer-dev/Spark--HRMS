@@ -54,7 +54,7 @@ a,button
 }
 
 .text-red {
-	color: red;
+	color: #dc3545;
 }
 
 .border-0,.ui-tabs,.ui-tabs-nav {
@@ -248,7 +248,7 @@ ul.pagination {
     border: 0;
     background: #fff;
 }
-.label {
+.badge,.label {
     display: inline;
     padding: 0.2em 0.6em 0.3em;
     font-size: 75%;
@@ -517,11 +517,14 @@ ul.pagination {
 /*---------------------
     sidebar collapsed
 -----------------------*/
-.sidebar-collapsed .logo, .sidebar-collapsed .side-navigation>li.nav-active>a:after,
+ .sidebar-collapsed .side-navigation>li.nav-active>a:after,
 	.sidebar-collapsed .side-navigation>li.menu-list>a:after {
 	display: none;
 }
-
+.sidebar-collapsed .logo
+{
+	display: none !important
+}
 .sidebar-collapsed .header-section {
 	margin-left: 0px;
 }
@@ -2507,10 +2510,18 @@ div#comments .menu-text a.label {
 	border-color: #1fae66;
 }
 
-.label-success {
+.badge-success {
 	background-color: #1fae66;
 }
-
+.badge-default {
+    background-color: #777777;
+}
+.badge-primary {
+    background-color: #337ab7;
+}
+.badge-warning {
+    background-color: #f0ad4e;
+}
 div#team-grid-view ul li a {
 	color: #1fae66;
 }
@@ -2774,7 +2785,7 @@ div#team-grid-view ul li a {
     background-color: #fff;
     border-color: #ccc;
 }
-.label-danger {
+.badge-danger {
     background-color: #d9534f;
 }
 div#team-grid-view table td h4 {

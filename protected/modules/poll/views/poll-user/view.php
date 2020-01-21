@@ -87,10 +87,8 @@ $this->context->endPanel();
 				</div>
 			</div>
 
-	<div class="card">
-		<div class="card-body">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+
 </div>

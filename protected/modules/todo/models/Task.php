@@ -69,13 +69,13 @@ class Task extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "default",
+            self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger",
             self::STATE_DONE => "info"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 

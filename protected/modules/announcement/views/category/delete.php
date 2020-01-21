@@ -14,15 +14,10 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <div class="wrapper">
 	<div class="card">
-<div class="text-center">
-		<h2>Are you sure you want to delete this item? All related data is deleted</h2></div>
-		<div
-			class="category-view card-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+	<div class="category-view card-body">
+		<h4 class="text-red">Are you sure you want to delete this item? All related data is deleted</h4>
+		<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+	</div>
 	</div>
 	<div class="card">
 		<div class="card-body">
@@ -56,19 +51,17 @@ $this->params['breadcrumbs'][] = (string)$model;
 $form = TActiveForm::begin([
 					
 						'id'	=> 'category-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
-
-	 <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
-			
-        <?= Html::submitButton('Confirm', ['id'=> 'category-form-submit','class' =>'btn btn-success']) ?>
-    </div>
-	</div>
+						'options'=>[
+							'class'=>'row'
+						]
+						]);?>
+						<div class="col-md-12">
+						<?php echo $form->errorSummary($model);?>
+					</div>
+		<div class="col-md-12 text-center mt-2">
+			<?= Html::submitButton('Confirm', ['id'=> 'category-form-submit','class' =>'btn btn-success']) ?>
+   		 </div>
+	
 
     <?php TActiveForm::end(); ?>
 

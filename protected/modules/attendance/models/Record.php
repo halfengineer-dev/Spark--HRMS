@@ -131,14 +131,14 @@ class Record extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_ABSENT => "default",
+            self::STATE_ABSENT => "secondary",
             self::STATE_PRESENT => "success",
             self::STATE_OFFICIAL_OFF => "primary",
             self::STATE_LEAVE => "info",
             self::STATE_HALFDAY => "info",
             self::STATE_SHORTLEAVE => "success",
             self::STATE_REVIEW => "danger",
-            self::STATE_WEEKLY_OFF => "default",
+            self::STATE_WEEKLY_OFF => "secondary",
             self::STATE_EXTRA_PAYABLE => "primary",
             self::STATE_EPH => "danger",
             self::STATE_UNAPPROVED_HD => "primary",
@@ -146,7 +146,7 @@ class Record extends \app\components\TActiveRecord
             self::STATE_NOT_EXTRA_PAYABLE => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 

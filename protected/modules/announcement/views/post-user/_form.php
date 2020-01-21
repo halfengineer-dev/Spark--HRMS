@@ -14,8 +14,7 @@ use app\models\User;
 
     <?php
     $form = TActiveForm::begin([
-       // 'layout' => 'horizontal',
-        'id' => 'post-user-form',
+      'id' => 'post-user-form',
         'options'=>[
           'class'=>'row'
            ]

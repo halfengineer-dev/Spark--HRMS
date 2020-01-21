@@ -102,13 +102,13 @@ class ProjectStatus extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_DRAFT => "default",
+            self::STATE_DRAFT => "secondary",
             self::STATE_SUBMITTED => "success",
             self::STATE_APPROVED => "primary",
             self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 

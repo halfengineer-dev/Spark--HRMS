@@ -14,14 +14,9 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <div class="wrapper">
 	<div class="card">
-<div class="text-center">
-		<h2>Are you sure you want to delete this item? All related data is deleted</h2></div>
-		<div
-			class="relieve-view card-body">
+		<div class="relieve-view card-body">
+			<h4 class="text-danger">Are you sure you want to delete this item? All related data is deleted</h4>
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
 	<div class="card">
@@ -73,19 +68,23 @@ $this->params['breadcrumbs'][] = (string)$model;
 $form = TActiveForm::begin([
 					
 						'id'	=> 'relieve-form',
+						'options'=>[
+							'class'=>'row'
+						]
 						]);
 						
-						
+						?>
+						<div class="col-md-12">
+						<?php
 echo $form->errorSummary($model);	
 ?>
-
-	 <div class="form-group">
-		<div
-			class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+</div>
+	<div
+			class="col-md-12 mt-2 text-right">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'relieve-form-submit','class' =>'btn btn-success']) ?>
     </div>
-	</div>
+
 
     <?php TActiveForm::end(); ?>
 

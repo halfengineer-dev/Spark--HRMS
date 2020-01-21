@@ -71,7 +71,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 						<div class="form-group">
 							<div
-								class="col-md-6 col-md-offset-3 bottom-admin-button btn-space-bottom text-right">
+								class="col-md-12 mt-2 text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 						</div>

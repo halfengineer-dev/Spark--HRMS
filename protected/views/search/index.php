@@ -18,32 +18,24 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 
-
-	<div class="card">
+<div class="card">
 		<div class="card-body">
 			Search for <strong>
                     <?php echo $q; ?>
 							</strong>
 
 		</div>
-	</div>
-
-
-	<div class="clearfix"></div>
-
-	<div class="card">
-		<div class="search-index card-header">
-			<header><?php echo "card"?></header>
-		</div>
+</div>
+<div class="card">
 		<div class="card-body">
 			<div class="content-section clearfix">
 <?php Pjax::begin(['id'=>'search-pjax-ajax-tabs','enablePushState'=>false]); ?>			
 			<?php
-$this->context->startcard();
+$this->context->startPanel();
 foreach ($items as $item) {
-    $this->context->addcardUrl($item['title'], $item['url']);
+    $this->context->addPanelUrl($item['title'], $item['url']);
 }
-$this->context->endcard();
+$this->context->endPanel();
 ?>
 <?php Pjax::end(); ?>
 			</div>

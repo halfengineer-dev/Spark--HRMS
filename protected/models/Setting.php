@@ -185,7 +185,7 @@ class Setting extends \app\components\TActiveRecord
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -475,11 +475,11 @@ class Setting extends \app\components\TActiveRecord
             case self::KEY_TYPE_BOOL:
                 if (! empty($value)) {
                     $val = \yii\helpers\Html::tag('span', 'ON', [
-                        'class' => 'label label-success'
+                        'class' => 'badge badge-success'
                     ]);
                 } else {
                     $val = \yii\helpers\Html::tag('span', 'OFF', [
-                        'class' => 'label label-danger'
+                        'class' => 'badge badge-danger'
                     ]);
                 }
                 break;
