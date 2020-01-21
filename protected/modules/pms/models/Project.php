@@ -206,7 +206,7 @@ class Project extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_NSY => "default",
+            self::STATE_NSY => "secondary",
             self::STATE_PLAN => "success",
             self::STATE_DEV => "primary",
             self::STATE_MAINTANCE => "info",
@@ -216,7 +216,7 @@ class Project extends \app\components\TActiveRecord
             self::STATE_ARCHIVED => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'label label-' . $list[$this->state_id]
+            'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
