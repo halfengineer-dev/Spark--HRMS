@@ -7,12 +7,13 @@
 namespace app\commands;
 
 use app\components\TConsoleController;
+use app\models\User;
 
 class TestController extends TConsoleController
 {
 
     private $models = [
-       
+
         'app\modules\blog\models\Category',
         'app\modules\blog\models\Post',
         'app\modules\company\models\Company',
@@ -31,7 +32,7 @@ class TestController extends TConsoleController
         'app\modules\skill\models\Skill',
         'app\modules\training\models\Session',
         'app\modules\training\models\Feedback',
-        'app\modules\training\models\Skill', 
+        'app\modules\training\models\Skill',
         'app\modules\employee\models\Designation',
         'app\modules\employee\models\Profile',
         'app\modules\employee\models\Address',
@@ -52,7 +53,7 @@ class TestController extends TConsoleController
         'app\modules\employee\models\Skill',
         'app\modules\poll\models\Type',
         'app\modules\poll\models\Post',
-        'app\modules\poll\models\Response'        
+        'app\modules\poll\models\Response'
     ];
 
     public static function log($string)
@@ -78,6 +79,7 @@ class TestController extends TConsoleController
             }
         }
     }
+
     /**
      * Add data
      */
@@ -87,6 +89,25 @@ class TestController extends TConsoleController
             self::log("adding " . $model);
             if (method_exists($model, 'addTestData')) {
                 $model::addTestData($count);
+            }
+        }
+    }
+
+    public function actionCorrectProfile()
+    {
+        $query = User::find();
+
+        foreach ($query->each() as $user) {
+
+            $profile = $user->profile;
+
+            if ($profile) {
+                if ($profile->full_name != $user->full_name) {
+                    echo "Name Not Macth User ID :" . $user->id . " Profile Id :" . $profile->id . PHP_EOL;
+                    if ($profile->id != $profile->resume_id) {
+                        echo "Profile resume_id mis_match " . $profile->id . PHP_EOL;
+                    }
+                }
             }
         }
     }

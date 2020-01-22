@@ -43,22 +43,20 @@
                     'due_date:date',
                     [
                         'attribute' => 'check_id',
-                        'format' => 'raw',
-                        'value' => $model->check
-                    ],
-                    'bill_file',
-                    'check_file',
-            
-            //             [
-            //                 'attribute' => 'bill_file',
-            //                 'format' => 'raw',
-            //                 'value' => ($model->bill_file != null) ? File::findByKey($model->bill_file)->linkify() : ""
-            //             ],
-            //             [
-            //             'attribute' => 'check_file',
-            //             'format' => 'raw',
-            //             'value' => ($model->check_file != null) ? File::findByKey($model->check_file)->linkify() : ""
-            //             ],
+                    'format' => 'raw',
+                    'value' => $model->check
+                ],
+
+                [
+                    'attribute' => 'bill_file',
+                    'format' => 'raw',
+                    'value' => ($model->bill_file != null) ? File::findByKey($model->bill_file)->linkify() : ""
+                ],
+                [
+                    'attribute' => 'check_file',
+                    'format' => 'raw',
+                        'value' => ($model->check_file != null) ? File::findByKey($model->check_file)->linkify() : ""
+                        ],
                     'check_no',
                     [
                         'attribute' => 'type_id',
