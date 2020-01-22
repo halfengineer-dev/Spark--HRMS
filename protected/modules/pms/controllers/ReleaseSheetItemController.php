@@ -159,7 +159,7 @@ class ReleaseSheetItemController extends TController
             ]);
             foreach ($query->each() as $to) {
                 $response = EmailQueue::add([
-                    'from' => Yii::$app->params['adminEmail'],
+                    'from' => Yii::$app->user->identity->email,
                     'to' => $to,
                     'subject' => $subject,
                     'html' => $message

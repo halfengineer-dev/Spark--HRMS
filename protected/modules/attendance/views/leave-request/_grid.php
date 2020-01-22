@@ -29,7 +29,7 @@ if (User::isAdmin()) {
 ?>
 <?php Pjax::begin(['id'=>'leave-request-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-    
+
     echo TGridView::widget([
         'id' => 'leave-request-grid-view',
         'dataProvider' => $dataProvider,
@@ -44,7 +44,7 @@ if (User::isAdmin()) {
                 'class' => 'yii\grid\CheckboxColumn',
                 'visible' => User::isAdmin()
             ],
-            
+
             'id',
             [
                 'attribute' => 'created_by_id',
@@ -53,8 +53,15 @@ if (User::isAdmin()) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            'start_date:html',
-            
+            [
+                'attribute' => 'start_date',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return str_replace(',', ', ', $data->start_date);
+                }
+            ],
+           // 'start_date:html',
+
             [
                 'header' => "<a> No. of Days </a>",
                 'value' => function ($data) {
@@ -80,7 +87,7 @@ if (User::isAdmin()) {
                     return $data->getStateBadge();
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
