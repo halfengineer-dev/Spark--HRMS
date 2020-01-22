@@ -1481,6 +1481,10 @@ pre {
 ----------------*/
 .form-control:focus {
 	box-shadow: none;
+	color:#555555;
+	-webkit-box-shadow: none;
+	border-color: #dfdfdf;
+	text-shadow: none !important;
 }
 
 .input-group-btn>.btn {
@@ -2690,6 +2694,12 @@ div#team-grid-view ul li a {
     color: #ccc;
     content: "/\00a0";
 }
+.input-group.date,.bootstrap-timepicker.input-group {
+    position: relative;
+    width: 100%;
+  	 display: flex;
+    border-collapse: separate;
+}
 .input-group {
     position: relative;
     display: -ms-table;
@@ -2753,11 +2763,7 @@ div#team-grid-view ul li a {
 .progress {
     height: 20px;
     }
-.input-group-prepend, .input-group-append {
-   
-    display: table-cell;
-    width: 30px;
-}
+
 .kv-type-range .input-group-prepend,.kv-type-range .input-group-append
 {
 	display: grid;

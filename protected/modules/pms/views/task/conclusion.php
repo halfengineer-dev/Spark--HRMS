@@ -33,6 +33,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'conclusion');
 <?php
 $form = TActiveForm::begin([
     'id' => 'task-form',
+    'options'=>[
+        'class'=>'row'
+    ],
     'enableClientValidation' => false
 ]);
 ?>

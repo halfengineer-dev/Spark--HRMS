@@ -32,8 +32,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
     <?php
     $form = TActiveForm::begin([
-        // 'layout' => 'horizontal',
-        'id' => 'task-form'
+        'id' => 'task-form',
+        'options'=>[
+            'class'=>'row'
+        ]
     ]);
 
     // echo $form->errorSummary($model);
@@ -133,11 +135,11 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 	     <?php //echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
 	
 	 			</div>
-	<div class="form-group">
-		<div class="col-md-12 bottom-admin-button btn-space-bottom text-right">
+	
+		<div class="col-md-12 text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-	</div>
+	
 
     <?php TActiveForm::end(); ?>
 

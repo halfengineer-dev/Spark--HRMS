@@ -197,7 +197,7 @@
                   <?= Workflow::widget()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>			
-                  <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
+                 <div class="wrapper py-0"> <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> </div>
                   <?= RemoteHelpWidget::widget();?>
                </div>
                <!--content section start-->
