@@ -140,7 +140,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
-if (User::isAdmin())
+if (User::isAdmin() || User::hasDepartment("HR") || User::hasDepartment("IT"))
     $this->context->addPanel('Tickets', 'tickets', 'Ticket', $model, null, false);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
