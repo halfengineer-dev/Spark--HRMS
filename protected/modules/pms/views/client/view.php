@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-        <div class="client-view">
+		<div class="client-view">
     			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
         </div>
 	</div>
@@ -45,7 +45,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'amount',
                 'format' => 'raw',
-                'value' => $model->getTotalSpend(). ' USD',
+                'value' => $model->getTotalSpend() . ' USD'
             ],
             [
                 'attribute' => 'company_id',
@@ -85,7 +85,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Agreements', 'agreements', 'Agreement', $model /* ,null,true */);
+// $this->context->addPanel('Agreements', 'agreements', 'Agreement', $model /* ,null,true */);
 $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model /* ,null,true */);
 $this->context->addPanel('Projects', 'projects', 'Project', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);
@@ -96,6 +96,6 @@ $this->context->endPanel();
 				</div>
 		</div>
 	</div>
-
+<?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
 </div>

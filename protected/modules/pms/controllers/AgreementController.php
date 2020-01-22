@@ -141,7 +141,7 @@ class AgreementController extends TController
     public function actionAdd($id)
     {
         $agreement = Agreement::find()->where([
-            'project_id' => $id
+            'client_id' => $id
         ])->one();
 
         if ($agreement != null) {
@@ -155,15 +155,6 @@ class AgreementController extends TController
         $model->loadDefaultValues();
         $model->state_id = Agreement::STATE_INACTIVE;
 
-        if (is_numeric($id)) {
-            $project = Project::findOne($id);
-            if ($project == null) {
-                throw new NotFoundHttpException('The requested project does not exist.');
-            }
-
-            $model->project_id = $id;
-            $model->client_id = $project->client_id;
-        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
