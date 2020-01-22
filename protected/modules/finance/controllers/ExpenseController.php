@@ -135,15 +135,23 @@ class ExpenseController extends TController
             $image = UploadedFile::getInstance($model, 'bill_file');
             $checkFile = UploadedFile::getInstance($model, 'check_file');
 
-            if ($image != null) {
-                $attachment = File::add($model, $image);
-                $model->bill_file = $attachment->id;
+            if ($model->save()) {
+                if ($image != null) {
+                    $attachment = File::add($model, $image);
+                    $model->bill_file = $attachment->id;
+
+                    $model->updateAttributes([
+                        'bill_file'
+                    ]);
+                }
+                if ($checkFile != null) {
+                    $checkFileAttachment = File::add($model, $checkFile);
+                    $model->check_file = $checkFileAttachment->id;
+                    $model->updateAttributes([
+                        'check_file'
+                    ]);
+                }
             }
-            if ($checkFile != null) {
-                $checkFileAttachment = File::add($model, $checkFile);
-                $model->check_file = $checkFileAttachment->id;
-            }
-            $model->save();
             return $this->redirect($model->getUrl());
         }
 

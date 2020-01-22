@@ -139,8 +139,17 @@ class ReleaseSheetItemController extends TController
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
             'release_date' => $date
+        ])->andWhere([
+            'not in',
+            'p.state_id',
+            [
+                Project::STATE_HOLD,
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
         ]);
         $dataProvider->query->orderBy('project_id ASC');
+       
         $this->updateMenuItems($searchModel);
 
         if ($send) {
@@ -159,7 +168,7 @@ class ReleaseSheetItemController extends TController
             ]);
             foreach ($query->each() as $to) {
                 $response = EmailQueue::add([
-                    'from' => Yii::$app->params['adminEmail'],
+                    'from' => Yii::$app->user->identity->email,
                     'to' => $to,
                     'subject' => $subject,
                     'html' => $message

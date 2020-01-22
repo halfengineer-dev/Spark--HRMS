@@ -48,7 +48,13 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            'start_date:html',
+            [
+                'attribute' => 'start_date',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return str_replace(',', ', ', $data->start_date);
+                }
+            ],
             [
                 'header' => "<a> No. of Days </a>",
                 'value' => function ($data) {

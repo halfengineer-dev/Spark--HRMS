@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_event` (
 DROP TABLE IF EXISTS `tbl_attendance_holiday`;
 CREATE TABLE IF NOT EXISTS `tbl_attendance_holiday` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `type_id` int(11) NOT NULL,
+ `type_id` int(11) NOT NULL DEFAULT '0',
   `day` date NOT NULL,
   `title` varchar(256) NOT NULL,
   `is_working` tinyint(1) NOT NULL DEFAULT '0',

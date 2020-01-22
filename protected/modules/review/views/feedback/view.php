@@ -23,120 +23,125 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
       <div class="card">
-        <div class="feedback-view">
-          <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-        </div>
+            <div class="feedback-view">
+              <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+            </div>
       </div>
 
-  <div class="card">
-    <div class="card-body">
-      <div class="row">
-      <?php if (User::isAdmin()) {?>
-    <?php if( $model->data != null ) { ?>
-    <div class="col-md-3">
-      <?php echo $model->getFormattedContent(); ?>    
-    </div>
-        <div class="col-md-9">
-    <?php } else{?>
-  <div class="col-md-12">
-  <?php }} ?>
+       <div class="card">
+            <div class="card-body">
+
+                 <div class="row">
+
+              <?php if (User::isAdmin()) {?>
+
+                 <?php if( $model->data != null ) { ?>
+                        <div class="col-md-3">
+                          <?php echo $model->getFormattedContent(); ?>    
+                        </div>
+                 <?php } 
+                else{?>
+                <div class="col-md-12">
+                </div>
+                <?php }} ?>
+            </div>
 
 
-   <?php
+                       <?php
 
-echo \app\components\TDetailView::widget([
-    'id' => 'feedback-detail-view',
-    'model' => $model,
-    'options' => [
-        'class' => 'table table-bordered'
-    ],
-    'attributes' => [
-        'id',
-        [
-            'attribute' => 'month_year',
-            'value' => $model->getMonthYear()
-        ],
+                    echo \app\components\TDetailView::widget([
+                        'id' => 'feedback-detail-view',
+                        'model' => $model,
+                        'options' => [
+                            'class' => 'table table-bordered'
+                        ],
+                        'attributes' => [
+                            'id',
+                            [
+                                'attribute' => 'month_year',
+                                'value' => $model->getMonthYear()
+                            ],
 
-        [
-            'attribute' => 'goal_id',
-            'format' => 'raw',
-            'value' => $model->getRelatedDataLink('goal_id')
-        ],
+                            [
+                                'attribute' => 'goal_id',
+                                'format' => 'raw',
+                                'value' => $model->getRelatedDataLink('goal_id')
+                            ],
 
-        [
-            'attribute' => 'start_date',
-            'type' => 'date',
-            'value' => $model->goal->start_date
-        ],
-        [
-            'attribute' => 'end_date',
-            'type' => 'date',
-            'value' => $model->goal->end_date
-        ],
-        [
-            'attribute' => 'performance',
-            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-        ],
-        [
-            'attribute' => 'skill',
-            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-        ],
-        [
-            'attribute' => 'hardwork',
-            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-        ],
-        [
-            'attribute' => 'rating',
-            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-        ],
+                            [
+                                'attribute' => 'start_date',
+                                'type' => 'date',
+                                'value' => $model->goal->start_date
+                            ],
+                            [
+                                'attribute' => 'end_date',
+                                'type' => 'date',
+                                'value' => $model->goal->end_date
+                            ],
+                            [
+                                'attribute' => 'performance',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
+                                'attribute' => 'skill',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
+                                'attribute' => 'hardwork',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
+                                'attribute' => 'rating',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
 
-        [
-            'attribute' => 'type',
-            'value' => $model->goal->type
-        ],
+                            [
+                                'attribute' => 'type',
+                                'value' => $model->goal->type
+                            ],
 
-        [
-            'attribute' => 'others',
-            'type' => 'html',
-            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-        ],
-        [
-            'attribute' => 'comment',
-            'type' => 'html',
-            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-        ],
-        [
-            'attribute' => 'training_required',
-            'type' => 'html',
-            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-        ],
+                            [
+                                'attribute' => 'others',
+                                'type' => 'html',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
+                                'attribute' => 'comment',
+                                'type' => 'html',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
+                                'attribute' => 'training_required',
+                                'type' => 'html',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
 
-        [
-            'attribute' => 'user_id',
-            'value' => $model->goal->user->full_name
-        ],
+                            [
+                                'attribute' => 'user_id',
+                                'value' => $model->goal->user->full_name
+                            ],
 
-        [
-            'attribute' => 'manager_id',
-            'format' => 'raw',
-            'value' => $model->getRelatedDataLink('manager_id')
-        ],
-        [
-            'attribute' => 'department_id',
-            'value' => $model->goal->user->department
-        ],
-        [
-            'attribute' => 'created_by_id',
-            'format' => 'raw',
-            'value' => $model->getRelatedDataLink('created_by_id')
-        ],
-        'created_on:datetime'
-    ]
-])?>
-  </div>
+                            [
+                                'attribute' => 'manager_id',
+                                'format' => 'raw',
+                                'value' => $model->getRelatedDataLink('manager_id')
+                            ],
+                            [
+                                'attribute' => 'department_id',
+                                'value' => $model->goal->user->department
+                            ],
+                            [
+                                'attribute' => 'created_by_id',
+                                'format' => 'raw',
+                                'value' => $model->getRelatedDataLink('created_by_id')
+                            ],
+                            'created_on:datetime'
+                        ]
+                    ])?>
+                </div>
       </div>   
-          </div>
-      </div>
+        
+   
 
   
     <?php

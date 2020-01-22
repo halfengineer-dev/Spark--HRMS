@@ -621,12 +621,9 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getTickets()
     {
-        $query = self::find()->alias('l')
-            ->joinWith('createdBy as u')
-            ->Where([
-            'in',
-            'u.type_id',
-            $this->createdBy->type_id
+        $query = self::find()->alias('l')->where([
+            'created_by_id' => $this->createdBy->id,
+            'helpdesk_id' => $this->helpdesk_id
         ]);
         return $query;
     }
