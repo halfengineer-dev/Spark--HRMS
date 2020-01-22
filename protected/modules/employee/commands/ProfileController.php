@@ -82,7 +82,7 @@ class ProfileController extends TConsoleController
         self::log('User Found: ' . $query->count());
         foreach ($query->each() as $user) {
             self::log('user: ' . $user);
-            if ($user->profile && $user->profile->isActive()) {
+            if ($user->profile && $user->profile->state_id != Profile::STATE_DELETED) {
                 $user->profile->state_id = Profile::STATE_DELETED;
                 $user->profile->save();
             }
