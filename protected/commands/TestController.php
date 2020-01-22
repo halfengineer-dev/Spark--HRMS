@@ -92,24 +92,5 @@ class TestController extends TConsoleController
             }
         }
     }
-
-    public function actionCorrectProfile()
-    {
-        $query = User::find();
-
-        foreach ($query->each() as $user) {
-
-            $profile = $user->profile;
-
-            if ($profile) {
-                if ($profile->full_name != $user->full_name) {
-                    echo "Name Not Macth User ID :" . $user->id . " Profile Id :" . $profile->id . PHP_EOL;
-                    if ($profile->id != $profile->resume_id) {
-                        echo "Profile resume_id mis_match " . $profile->id . PHP_EOL;
-                    }
-                }
-            }
-        }
-    }
 }
 

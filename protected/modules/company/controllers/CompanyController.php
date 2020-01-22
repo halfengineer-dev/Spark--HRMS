@@ -261,7 +261,7 @@ class CompanyController extends TController
         $ids = [];
         if (! empty($model->employeeProfiles)) {
             foreach ($model->employeeProfiles as $id) {
-                $ids[] = $id->resume_id;
+                $ids[] = $id->id;
             }
         }
         $model->user_id = $ids;
@@ -278,7 +278,7 @@ class CompanyController extends TController
             if (! empty($companyIds)) {
                 foreach ($companyIds as $cmpnyId) {
                     $companyIds = Profile::findActive()->andWhere([
-                        'resume_id' => $cmpnyId
+                        'id' => $cmpnyId
                     ])->one();
                     if (! empty($companyIds)) {
                         $companyIds->company_id = $model->id;

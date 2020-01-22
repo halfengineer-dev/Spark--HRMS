@@ -254,7 +254,7 @@ class CalendarController extends TController
             'date("m")'
         ]);
         $query->andWhere([
-            'resume_id' => \Yii::$app->user->id
+            'id' => \Yii::$app->user->id
         ]);
 
         $users = $query->one();
