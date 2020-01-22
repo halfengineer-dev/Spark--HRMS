@@ -704,7 +704,7 @@ class UserStatus extends \app\components\TActiveRecord
         $ids = [];
         $user_ids = [];
         $profiles = Profile::find()->alias('p')
-            ->select('p.resume_id')
+            ->select('p.id')
             ->andWhere([
             '<=',
             'p.joining_date',
@@ -723,7 +723,7 @@ class UserStatus extends \app\components\TActiveRecord
         ]);
         if ($profiles != null) {
             foreach ($profiles->each() as $profile) {
-                $user_ids[] = $profile->resume_id;
+                $user_ids[] = $profile->id;
             }
         }
         $models = self::find()->alias('s')

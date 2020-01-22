@@ -373,7 +373,7 @@ class RecordController extends TController
         if (! empty($id)) {
             if (($model = User::findOne($id)) !== null) {
                 $profile = Profile::find()->where([
-                    'resume_id' => $id
+                    'id' => $id
                 ])->one();
             } else {
                 throw new NotFoundHttpException('The requested page does not exist.');
@@ -814,13 +814,6 @@ class RecordController extends TController
             $year = date('Y', strtotime($ndate));
         }
 
-//         $query = User::find()->andWhere([
-//             'not in',
-//             'role_id',
-//             [
-//                 User::ROLE_ADMIN
-//             ]
-//         ]);
         $result = [];
         $data = [];
         $user_ids = [];
@@ -842,29 +835,11 @@ class RecordController extends TController
             ]);
             
           
-//             if (! empty($profile)) {
-//                 foreach ($profile->each() as $user) {
-//                     $user_ids[] = $user->resume_id;
-//                 }
-//             }
-//             $query = $query->andWhere([
-//                 'in',
-//                 'id',
-//                 $user_ids
-//             ])
-//                 ->andWhere([
-//                 '!=',
-//                 'role_id',
-//                 User::ROLE_ADMIN
-//             ])
-//                 ->orderBy([
-//                 'full_name' => SORT_ASC
-//             ]);
         }
 
         foreach ($profile->each() as $user) {
             $bank_account = '';
-            $result['user_id'] = $user->resume_id != null ? $user->resume_id : "";
+            $result['user_id'] = $user->id != null ? $user->id : "";
             $result['emp_code'] = $user != null ? $user->emp_code : "";
             $result['full_name'] = $user->user->full_name;
             $result['date_of_birth'] = $user != null ? $user->date_of_birth : "";
@@ -957,7 +932,7 @@ class RecordController extends TController
             if (! empty($profile)) {
                 foreach ($profile->each() as $user) {
                     $user = User::find()->where([
-                        'id' => $user->resume_id,
+                        'id' => $user->id,
                         'state_id' => User::STATE_ACTIVE
                     ])
                         ->andWhere([
