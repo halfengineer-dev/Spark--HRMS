@@ -14,6 +14,7 @@ namespace app\modules\employee\models;
 use app\models\User;
 use Yii;
 use yii\helpers\Html;
+use app\modules\attendance\models\Record;
 
 /**
  * This is the model class for table "tbl_employee_document".
@@ -346,6 +347,12 @@ class Document extends \app\components\TActiveRecord
             'full_name' => 'User Full Name',
             'JoiningDate' => 'User Joining Date',
             'Date' => 'Today\'s date',
+            'gender' => 'd/o Or s/o',
+            'dob' => 'Date of Birth',
+            'currentAddress' => 'Current Address',
+            'annualAbsent' => 'Annual Absent',
+            'stipend' => 'Stipend',
+            'age' => 'Age',
             'designation' => 'User Designation',
             'IncrementDate' => 'User Increment Date',
             'NextIncrementDate' => 'User Next Increment Date',
@@ -400,7 +407,7 @@ class Document extends \app\components\TActiveRecord
                 return Html::encode($user->profile->designation);
             }
         }
-        return $user->department . ' ' . $user->role;
+        return $user->profile->designation;
     }
 
     public function getIncrementDate()
@@ -438,9 +445,59 @@ class Document extends \app\components\TActiveRecord
     public function getHis()
     {
         if (isset($this->employee)) {
-            $this->employee->genderType == 0 ? 'his' : 'her';
+            $this->employee->gender_type_id == 0 ? 'her' : 'his';
         }
         return "{his}";
+    }
+
+    public function getGender()
+    {
+        if (isset($this->employee)) {
+            return ($this->employee->gender_type_id == 0) ? 'S/o' : 'D/o';
+        }
+        return "{gender}";
+    }
+
+    public function getAnnualAbsent()
+    {
+        $absent = Record::find()->where([
+            'user_id' => $this->employee_id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_ABSENT,
+                Record::STATE_LEAVE
+            ]
+        ]);
+
+        return $absent->count();
+    }
+
+    public function getStipend()
+    {
+        if (isset($this->employee)) {
+            return ($this->employee->currentPackage) ? $this->employee->currentPackage : 'Not-set';
+        }
+        return "{stipen}";
+    }
+
+    public function getDob()
+    {
+        if (isset($this->employee)) {
+            return date('j<\s\up>S</\s\up>  F Y' ,strtotime($this->employee->date_of_birth));
+        }
+        return "{dob}";
+    }
+
+    public function getAge()
+    {
+        if (isset($this->employee)) {
+            $dob = $this->employee->date_of_birth;
+            $diff = (date('Y') - date('Y', strtotime($dob)));
+            return $diff;
+        }
+        return "{age}";
     }
 
     public function getAnnual()
@@ -473,6 +530,21 @@ class Document extends \app\components\TActiveRecord
             }
         } else {
             return "{Address}";
+        }
+    }
+
+    public function getCurrentAddress()
+    {
+        $profile = $this->employee;
+        if ($profile != null) {
+            if (! empty($profile->addresses)) {
+
+                foreach ($profile->addresses as $address) {
+                    return Html::encode($address->address1);
+                }
+            }
+        } else {
+            return "{currentAddress}";
         }
     }
 
