@@ -407,7 +407,7 @@ class Document extends \app\components\TActiveRecord
                 return Html::encode($user->profile->designation);
             }
         }
-        return $user->department . ' ' . $user->role;
+        return $user->profile->designation;
     }
 
     public function getIncrementDate()
@@ -453,7 +453,7 @@ class Document extends \app\components\TActiveRecord
     public function getGender()
     {
         if (isset($this->employee)) {
-            return ($this->employee->gender_type_id == 0) ? 's/o' : 'd/o';
+            return ($this->employee->gender_type_id == 0) ? 'S/o' : 'D/o';
         }
         return "{gender}";
     }
@@ -485,7 +485,7 @@ class Document extends \app\components\TActiveRecord
     public function getDob()
     {
         if (isset($this->employee)) {
-            return $this->employee->date_of_birth;
+            return date('j<\s\up>S</\s\up>  F Y' ,strtotime($this->employee->date_of_birth));
         }
         return "{dob}";
     }

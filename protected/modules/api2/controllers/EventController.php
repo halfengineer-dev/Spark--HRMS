@@ -57,11 +57,11 @@ class EventController extends ApiTxController
             'state_id' => AccessCard::STATE_ACTIVE
         ])->one();
         if (empty($card) || ! $card->user->isActive()) {
-            $response['error'] = 'Not Allowed, AccessCard is not active';
+            $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
             if (! empty($card)) {
-                $response['error'] = 'User is Currently Banned';
+                $response['msg'] = 'Your user account is banned. Please contact HR department';
                 if ($card->user->state_id == User::STATE_INACTIVE) {
-                    $response['error'] = 'User is Currently inactive';
+                    $response['msg'] = 'Your user account is inactive. Please contact HR department';
                 }
             }
             $response['status'] = '400';
@@ -81,7 +81,7 @@ class EventController extends ApiTxController
         ])->one();
 
         if (empty($gate)) {
-            $response['error'] = 'Not Allowed, Gate is not active or Invalid.';
+            $response['msg'] = 'Not Allowed, Gate is not active or Invalid.';
             $response['status'] = '400';
             return $response;
         }
@@ -112,11 +112,24 @@ class EventController extends ApiTxController
             date("Y-m-d H:i:s", strtotime("-60 seconds"))
         ]);
         $prev = $query->one();
+        $response['msg'] = 'Welcome';
         if (! empty($prev)) {
             $response['prev'] = $prev;
         } else {
             $model->time = date('H:i:s');
             $model->date = date("Y-m-d");
+            $firstPunch = Event::find()->where([
+                'user_id' => $model->user_id,
+                'date' => date("Y-m-d")
+            ])->one();
+            if (empty($firstPunch)) {
+                $today = date('Y-m-d') . " " . '09:30';
+                $lateDuration = strtotime(date('Y-m-d H:i')) - strtotime($today);
+                if ($lateDuration > 0) {
+                    $late = \Yii::$app->formatter->asDuration($lateDuration);
+                    $response['msg'] = 'You are ' . $late . " late";
+                }
+            }
             $model->save();
             $response['event'] = $model;
         }
