@@ -276,7 +276,6 @@ class RequestController extends TController
         $model->state_id = Request::STATE_REJECTED;
         $model->start_date = date('Y-m-d');
         $model->end_date = date('Y-m-d', strtotime("+1 day"));
-        $model->platform_id = 1;
         $model->type_id = 1;
         $model->result = '-';
 
@@ -296,12 +295,8 @@ class RequestController extends TController
             ->andWhere([
             'not in',
             'state_id',
-            Request::STATE_CLOSED
-        ])
-            ->andWhere([
-            'platform_id' => $model->platform_id
+            Request::STATE_COMPLETED
         ]);
-
         if ($requestQuery->count() > 0) {
             $model->addError('project_id', "Test request on this project already exist.");
         }
