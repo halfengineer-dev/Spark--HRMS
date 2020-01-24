@@ -358,7 +358,7 @@ class Template extends \app\components\TActiveRecord
             }
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {

@@ -347,7 +347,7 @@ class Document extends \app\components\TActiveRecord
             'full_name' => 'User Full Name',
             'JoiningDate' => 'User Joining Date',
             'Date' => 'Today\'s date',
-            'gender' => 'd/o Or s/o',
+            'employeeRelation' => 'D/o Or S/o',
             'dob' => 'Date of Birth',
             'currentAddress' => 'Current Address',
             'annualAbsent' => 'Annual Absent',
@@ -364,6 +364,8 @@ class Document extends \app\components\TActiveRecord
             'FatherName' => 'User Father Name',
             'NoticePeriod' => 'User Notice Period',
             'his' => 'his/her',
+            'him' => 'Him/Her',
+            'himself' => 'herself/himself',
             'ReferenceNumber' => 'Reference Code'
         ];
     }
@@ -445,17 +447,25 @@ class Document extends \app\components\TActiveRecord
     public function getHis()
     {
         if (isset($this->employee)) {
-            $this->employee->gender_type_id == 0 ? 'her' : 'his';
+            return $this->employee->gender_type_id == 0 ? 'his' : 'her';
+        }
+        return "{his}";
+    }
+    
+    public function getHim()
+    {
+        if (isset($this->employee)) {
+            return $this->employee->gender_type_id == 0 ? 'him' : 'her';
         }
         return "{his}";
     }
 
-    public function getGender()
+    public function getEmployeeRelation()
     {
         if (isset($this->employee)) {
             return ($this->employee->gender_type_id == 0) ? 'S/o' : 'D/o';
         }
-        return "{gender}";
+        return "{relation}";
     }
 
     public function getAnnualAbsent()
@@ -485,7 +495,7 @@ class Document extends \app\components\TActiveRecord
     public function getDob()
     {
         if (isset($this->employee)) {
-            return date('j<\s\up>S</\s\up>  F Y' ,strtotime($this->employee->date_of_birth));
+            return date('j<\s\up>S</\s\up>  F Y', strtotime($this->employee->date_of_birth));
         }
         return "{dob}";
     }
@@ -494,10 +504,19 @@ class Document extends \app\components\TActiveRecord
     {
         if (isset($this->employee)) {
             $dob = $this->employee->date_of_birth;
-            $diff = (date('Y') - date('Y', strtotime($dob)));
-            return $diff;
+            $birthday = new \DateTime($dob);
+            $interval = $birthday->diff(new \DateTime());
+            return $interval->y;
         }
         return "{age}";
+    }
+
+    public function getHimSelf()
+    {
+        if (isset($this->employee)) {
+            return $this->employee->gender_type_id == 0 ? 'herself' : 'himself';
+        }
+        return "{himself}";
     }
 
     public function getAnnual()
