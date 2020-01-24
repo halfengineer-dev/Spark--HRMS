@@ -23,12 +23,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 
-		<div class="claim-view card-body">
+		<div class="claim-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+        </div>
 	</div>
 
 	<div class="card">
@@ -78,7 +75,11 @@ echo \app\components\TDetailView::widget([
 <?php  echo $model->description;?>
 
 
-		<?php
+	
+
+		</div>
+	</div>
+    <?php
 
      echo UserAction::widget([
     'model' => $model,
@@ -87,10 +88,6 @@ echo \app\components\TDetailView::widget([
     'visible' => User::isAdmin()
 ]);
 ?>
-
-		</div>
-	</div>
-
 
 
 	<div class="card">

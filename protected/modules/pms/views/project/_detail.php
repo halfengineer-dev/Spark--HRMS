@@ -6,16 +6,23 @@ use app\models\User;
 <div class="card">
 	<div class="card-body">
 
-		<div class=" row ">
+		<div class="row">
 		<?php if( $model->description != null || $model->conclusion != null){?>
 		
 			<div class="col-md-6">
-				<p>
-					<strong>CONCLUSION : </strong> <?php echo $model->conclusion; ?> </p>
+                <div class="card-header">
+                    <h4>Conclusion</h4>
+                </div>
+                <div class="card-body">
+                    <?php echo $model->conclusion; ?>
+                </div>
+				
 				<hr />
-				<p>
-					<strong>DESCRIPTION : </strong> <?php echo $model->description; ?> </p>
-
+                <div class="card-header"><h4>Description</h4></div>
+                <div class="card-body">
+                    <?php echo $model->description; ?> 
+                </div>
+				
 			</div>
 
 			<div class="col-md-6">
@@ -100,5 +107,3 @@ use app\models\User;
 	</div>
 	<br>
 </div>
-
-			<div class="clearfix"></div>

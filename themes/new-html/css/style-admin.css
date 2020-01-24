@@ -254,7 +254,7 @@ ul.pagination {
     font-size: 75%;
     font-weight: 700;
     line-height: 1;
-    color: #fff;
+    color: #fff !important;
     text-align: center;
     white-space: nowrap;
     vertical-align: baseline;
@@ -2800,4 +2800,13 @@ div#team-grid-view table td h4 {
 .panel-header .logo a span, .logo a span {
 	color: #F79B2C;
 
+}
+div#attendance-grid-view table th,div#attendance-grid-view table td {
+    white-space: inherit;
+        padding: 5px;
+}
+div#attendance-grid-view table th:nth-child(3),div#attendance-grid-view table th:nth-child(2),
+div#attendance-grid-view table td:nth-child(3),div#attendance-grid-view table td:nth-child(2)
+{
+	width: 15%;
 }

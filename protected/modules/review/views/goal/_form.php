@@ -25,14 +25,14 @@ use yii\helpers\Html;
     echo $form->errorSummary($model);
     ?>
 </div>
-<div class="col-md-9">
+<div class="col-md-6">
 		 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '','disabled' => 'disabled']) ?>
 		 
 		  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 
 		 <?php echo $form->field($model, 'manager_id')->dropDownList($model->getManagerOptions(), ['prompt' => '']) ?>
  </div>
- <div class="col-md-3">
+ <div class="col-md-6">
      <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
             
     <?php

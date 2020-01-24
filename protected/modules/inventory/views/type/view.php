@@ -51,8 +51,7 @@ echo \app\components\TDetailView::widget([
 <?php  ?>
 </div>
 	</div>
-    <div class="card">
-	<div class="card-body">
+   
 <?php
 
 echo UserAction::widget([
@@ -61,8 +60,7 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-</div>
-</div>
+
 	<div class="card">
 		<div class="card-body">
 			<div class="type-panel">
@@ -78,8 +76,7 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class="card">
-<div class="card-body">	
+
 	<?php echo CommentsWidget::widget(['model'=>$model]); ?>
-	</div></div>
+
 </div>
