@@ -347,7 +347,7 @@ class Document extends \app\components\TActiveRecord
             'full_name' => 'User Full Name',
             'JoiningDate' => 'User Joining Date',
             'Date' => 'Today\'s date',
-            'relation' => 'D/o Or S/o',
+            'employeeRelation' => 'D/o Or S/o',
             'dob' => 'Date of Birth',
             'himself' => 'herself/himself',
             'currentAddress' => 'Current Address',
@@ -451,7 +451,7 @@ class Document extends \app\components\TActiveRecord
         return "{his}";
     }
 
-    public function getRelation()
+    public function getEmployeeRelation()
     {
         if (isset($this->employee)) {
             return ($this->employee->gender_type_id == 0) ? 'S/o' : 'D/o';
