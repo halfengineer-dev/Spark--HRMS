@@ -349,7 +349,6 @@ class Document extends \app\components\TActiveRecord
             'Date' => 'Today\'s date',
             'employeeRelation' => 'D/o Or S/o',
             'dob' => 'Date of Birth',
-            'himself' => 'herself/himself',
             'currentAddress' => 'Current Address',
             'annualAbsent' => 'Annual Absent',
             'stipend' => 'Stipend',
@@ -365,6 +364,8 @@ class Document extends \app\components\TActiveRecord
             'FatherName' => 'User Father Name',
             'NoticePeriod' => 'User Notice Period',
             'his' => 'his/her',
+            'him' => 'Him/Her',
+            'himself' => 'herself/himself',
             'ReferenceNumber' => 'Reference Code'
         ];
     }
@@ -446,7 +447,15 @@ class Document extends \app\components\TActiveRecord
     public function getHis()
     {
         if (isset($this->employee)) {
-            return $this->employee->gender_type_id == 0 ? 'her' : 'his';
+            return $this->employee->gender_type_id == 0 ? 'his' : 'her';
+        }
+        return "{his}";
+    }
+    
+    public function getHim()
+    {
+        if (isset($this->employee)) {
+            return $this->employee->gender_type_id == 0 ? 'him' : 'her';
         }
         return "{his}";
     }
