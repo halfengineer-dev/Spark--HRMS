@@ -101,12 +101,6 @@ class Milestone extends \app\components\TActiveRecord
             if (empty($this->planned_end_date)) {
                 $this->planned_end_date = date('Y-m-d');
             }
-            if (empty($this->actual_start_date)) {
-                $this->actual_start_date = date('Y-m-d');
-            }
-            if (empty($this->actual_end_date)) {
-                $this->actual_end_date = date('Y-m-d');
-            }
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
