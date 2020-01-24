@@ -514,7 +514,7 @@ class Document extends \app\components\TActiveRecord
     public function getHimSelf()
     {
         if (isset($this->employee)) {
-            return $this->employee->gender_type_id == 0 ? 'herself' : 'himself';
+            return $this->employee->gender_type_id == 0 ? 'himself' : 'herself';
         }
         return "{himself}";
     }
