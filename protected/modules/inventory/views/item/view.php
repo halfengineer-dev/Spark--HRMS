@@ -63,7 +63,7 @@ echo \app\components\TDetailView::widget([
 
 </div>
 	</div>
-	<div class="panel">
+	
 		<?php
 
 echo UserAction::widget([
@@ -73,7 +73,7 @@ echo UserAction::widget([
 ]);
 ?>
 
-</div>
+
 	<div class="card">
 		<div class="card-body">
 			<div class="item-panel">
@@ -90,9 +90,7 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class="card">
-        <div class="card-body">
+
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-	</div>
-</div>
+
 </div>

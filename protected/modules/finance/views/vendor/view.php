@@ -19,8 +19,12 @@
       <div class="card-body">
       	<div class="row">
          <div class="col-md-6">
-            <p><strong>DESCRIPTION: </strong><?php  echo $model->description;?></p>
-         </div>
+          <div class="card-header"><h4> Description :</h4></div>
+           <div class="card-body">
+           <?php  echo $model->description;?>
+            </div>
+    
+        </div>
          <div class="col-md-6">
             <?php echo \app\components\TDetailView::widget([
                'id'	=> 'vendor-detail-view',
@@ -52,14 +56,15 @@
                ]) ?>
          </div>
      </div>
-         <?php				echo UserAction::widget ( [
+        
+      </div>
+   </div>
+    <?php       echo UserAction::widget ( [
             'model' => $model,
             'attribute' => 'state_id',
             'states' => $model->getStateOptions ()
             ] );
             ?>
-      </div>
-   </div>
    <div class="card">
       <div class="card-body">
          <div

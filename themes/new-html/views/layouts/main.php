@@ -123,12 +123,16 @@
                            <a href="#" id="show-help" title="Help"><i class="fa fa-question-circle f-20"></i></a>
                            </span>
                         </li>
-                        <li><a
-                           href="<?php
-                              echo Url::toRoute([
-                                  '/asset/intercom/list'
-                              ]);
-                              ?>"><span class="font-size-16">Intercom</span> </a></li>
+                        <li>
+                           <span class="d-none d-xl-block"> 
+                           <a href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>" title="Intercom">
+                           <i class="fab fa-intercom"></i> Intercom</a>
+                        </span>
+                         <span class="d-block d-xl-none"> 
+                           <a href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>" title="Intercom">
+                           <i class="fab fa-intercom f-20"></i></a>
+                        </span>
+                        </li>
                         <li><a
                            href="<?php
                               echo Url::toRoute([

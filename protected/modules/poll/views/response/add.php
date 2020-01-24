@@ -32,9 +32,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 					</div>
 				
  				<?php }?>
-				
+				<?= $this->render ( '_form', [ 'model' => $model,'question' => $question ] )?></div>
 				</div>
-		<?= $this->render ( '_form', [ 'model' => $model,'question' => $question ] )?></div>
+		
 </div>
 
 

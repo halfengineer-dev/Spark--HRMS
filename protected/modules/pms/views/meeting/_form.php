@@ -57,7 +57,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 	 		
 </div>
 
-	<div class="form-group col-md-12 text-center">
+	<div class="form-group col-md-12 text-right">
 		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'meeting-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 <?php TActiveForm::end(); ?>

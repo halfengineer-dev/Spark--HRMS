@@ -85,7 +85,10 @@ echo \app\components\TDetailView::widget([
 
 </div>
 </div>
-<?php
+
+</div>
+	</div>
+    <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -93,8 +96,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-</div>
-	</div>
 	<div class="card">
 		<div class="card-body">
 			<div class="issue-panel">

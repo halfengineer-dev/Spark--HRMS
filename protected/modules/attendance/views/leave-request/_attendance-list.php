@@ -21,7 +21,9 @@ use yii\widgets\Pjax;
 					<li>
 			<?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+    echo Html::a($menu['label'], $menu['url'],[
+        'class' => ' btn btn-success'
+    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>				</li>
 				</ul>
 			</div>

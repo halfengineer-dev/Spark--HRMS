@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 
-		<div class="machine-view card-body">
+		<div class="machine-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
         </div>
 	</div>
@@ -70,7 +70,12 @@ echo \app\components\TDetailView::widget([
 <?php  ?>
 
 
-		<?php
+
+
+		</div>
+	</div>
+
+        <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -78,11 +83,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
-	</div>
-
-
 
 	<div class="card">
 		<div class="card-body">

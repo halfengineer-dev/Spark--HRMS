@@ -24,7 +24,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         </div>
 	</div>
 	<div class="row">
-		<div class="col-sm-12"></div>
+		<div class="col-md-12">
 		       <?php if($model->state_id == Project::STATE_HOLD){?>
 		       <div class="alert alert-danger"
 			style="text-align: center; color: red;">
@@ -40,6 +40,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<p>Read Only.Please do not create anything.</p>
 		</div>
 		   <?php }?>
+           </div>
 	</div>
 
 

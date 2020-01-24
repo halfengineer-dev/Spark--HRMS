@@ -22,30 +22,31 @@ $this->params['breadcrumbs'][] = (string)$model;
 			  <?php echo "Move Users to : " . $model->title; ?>
                     </header>
                     </div>
+                    <div class="card">
 <div class="card-body">
 
     <?php 
 $form = TActiveForm::begin([
-					 //'layout' => 'horizontal',
+					 	'options'=>[
+					 		'class'=>'row'
+					 	],
 						'id'	=> 'move-form',
-						]);
-						
-						
-echo $form->errorSummary($model);	
-?>
+						]);?>
+						<div class="col-md-12">
+						<?php echo $form->errorSummary($model);	?>
+					</div>
 
 
 <div class="col-md-4">
 
 	    <?php echo $form->field($model, 'user_id')->checkboxList(User::getActiveUsers()) ?>
 		   </div>
-	   <div class="form-group">
-		<div
-			class="col-md-12 mt-2 text-right">
+<div class="col-md-12 mt-2 text-right">
         <?= Html::submitButton(Yii::t('app', 'Save'), ['id'=> 'post-form-submit','class' =>  'btn btn-success']) ?>
     </div>
-	</div>
+	
 
     <?php TActiveForm::end(); ?>
+</div>
 </div>
 </div>

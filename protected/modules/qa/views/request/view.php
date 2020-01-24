@@ -36,15 +36,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class="card">
 		<div class="card-body">
-            <div class="col-sm-6">
-			<div class="row">
-		<div class="col-sm-12">
-				<div class="card-header"><h4> Description :</h4></div>
+            <div class="row">
+            <div class="col-md-6">
+			
+		<div class="card-header"><h4> Description :</h4></div>
 					 <div class="card-body">
 						<?php  echo HtmlPurifier::process($model->description);?>
 						</div>
-		</div>
-			</div>
+		
 			</div>
 			
 			<div class="col-md-6">
@@ -143,8 +142,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 			
 </div>
 </div>
+</div>
 
-<?php
+
+	</div>
+    <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -152,7 +154,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-	</div>
 	
 	<div class="card">
 		<div class="card-body">
