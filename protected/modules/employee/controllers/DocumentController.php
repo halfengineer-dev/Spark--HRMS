@@ -23,6 +23,7 @@ use app\modules\employee\models\search\Document as DocumentSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\employee\models\Template;
 
 /**
  * DocumentController implements the CRUD actions for Document model.
@@ -58,7 +59,8 @@ class DocumentController extends TController
                             'update',
                             'ajax',
                             'view',
-                            'export-pdf'
+                            'export-pdf',
+                            'export-document'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -194,6 +196,7 @@ class DocumentController extends TController
     {
         $model = $this->findModel($id);
         $content = $model->content;
+
         $mpdf = new TPdfWriter([
             'mode' => 'c',
             'format' => 'A4',
@@ -206,6 +209,20 @@ class DocumentController extends TController
 
         $mpdf->WriteHTML($content);
         $mpdf->Output($model . '.pdf', 'D');
+    }
+
+    public function actionExportDocument($id)
+    {
+        $model = $this->findModel($id);
+        $content = $model->content;
+
+        $path = UPLOAD_PATH . str_replace(' ', '_', $model) . ".odt";
+        if (is_file($path)) {
+            unlink($path);
+        }
+
+        file_put_contents($path, $content);
+        return \yii::$app->response->sendFile($path);
     }
 
     /**
@@ -411,6 +428,15 @@ class DocumentController extends TController
                             'title' => Yii::t('app', 'pdf'),
                             'url' => [
                                 'export-pdf',
+                                'id' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['document'] = [
+                            'label' => '<span class="fa fa-file-pdf-o">Document</span>',
+                            'title' => Yii::t('app', 'Download Document'),
+                            'url' => [
+                                'export-document',
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
