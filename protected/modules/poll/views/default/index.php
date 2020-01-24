@@ -18,12 +18,14 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 	<!--state overview start-->
-
+<div class="card">
+	<div class="card-body">
 	<div class="row state-overview">
 		<?php if(User::isAdmin()){?>
-		<a href="<?php echo Url::toRoute(['/poll/type/index']);?>">
+		
 			<div class="col-md-2">
-				<section class="card green ">
+				<a href="<?php echo Url::toRoute(['/poll/type/index']);?>">
+				<section class="green ">
 					<div class="symbol">
 						<i class="fa fa-users"></i>
 					</div>
@@ -32,13 +34,15 @@ $this->params['breadcrumbs'][] = [
 						<p><?php echo Type::label(2)?></p>
 					</div>
 				</section>
+				</a>
 			</div>
 
-		</a>	<?php }?>
+			<?php }?>
 		
-		<a href="<?php echo Url::toRoute(['/poll/post']);?>">
+	
 			<div class="col-md-2">
-				<section class="card green">
+					<a href="<?php echo Url::toRoute(['/poll/post']);?>">
+				<section class="green">
 					<div class="symbol green-color">
 						<i class="fa fa-list"></i>
 					</div>
@@ -47,11 +51,13 @@ $this->params['breadcrumbs'][] = [
 						<p><?php echo Post::label(2);?></p>
 					</div>
 				</section>
+				</a>
 			</div>
 
-		</a> <a href="<?php echo Url::toRoute(['/poll/response']);?>">
+		
 			<div class="col-md-2">
-				<section class="card green">
+				 <a href="<?php echo Url::toRoute(['/poll/response']);?>">
+				<section class="green">
 					<div class="symbol green-color">
 						<i class="fa fa-list"></i>
 					</div>
@@ -60,11 +66,13 @@ $this->params['breadcrumbs'][] = [
 						<p><?php echo Response::label(2);?></p>
 					</div>
 				</section>
+				</a>
 			</div>
 
-		</a>
+		
 	</div>
-
+</div>
+</div>
 
 
 	<div class="card">
@@ -80,11 +88,7 @@ $this->params['breadcrumbs'][] = [
 	<div class="card">
 
 		<div class="card-body">
-			<div class="card-header">
-				<span class="tools pull-right"> </span>
-			</div>
-
-						<?php
+			<?php
     $data = Post::monthly();
     echo Highcharts::widget([
         'options' => [

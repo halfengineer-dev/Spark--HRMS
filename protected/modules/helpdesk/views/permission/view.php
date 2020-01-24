@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			<p>
 					<strong>CONCLUSION : </strong> <?php echo $model->conclusion;?>  </p> 
 					<?php }?>
-						<hr />
+				
 					<?php  echo HtmlPurifier::process($model->description);?>
 		</div>
 		<div class="col-sm-6">
@@ -77,17 +77,17 @@ $this->params['breadcrumbs'][] = (string)$model;
 </div>
 </div>
 
-		<?php				echo UserAction::widget ( [
+		
+
+
+ </div>
+</div>
+<?php				echo UserAction::widget ( [
 						'model' => $model,
 						'attribute' => 'state_id',
 						'states' => $model->getStateOptions ()
 				] );
 				?>
-
-
- </div>
-</div>
-
 	<div class="card">
 				<div class="card-body">
 					<div

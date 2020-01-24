@@ -21,23 +21,24 @@ use yii\helpers\Html;
 
     ]);
     ?>
-
-    <div class="col-md-6 offset-md-3">
+    <div class="col-md-12">
         <?php
    echo $form->errorSummary($model);
     ?>
-        <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '--SELECT---']) ?>
+    </div>
+<div class="col-md-6">
+     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '--SELECT---']) ?>
         <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
+</div>
+<div class="col-md-6">
+    
          <?php echo $form->field($model, 'repo_url')->textInput(['maxlength' => 256]) ?>
     <?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-     <?php }?>      
-     <div class="form-group text-center">
+     <?php }?>    
+</div>
+ <div class="form-group text-right col-md-12">
             <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-platform-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
      </div>
-
-    </div>
-
-         
-    <?php TActiveForm::end(); ?>
+ <?php TActiveForm::end(); ?>
 
 </div>

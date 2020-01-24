@@ -27,6 +27,3 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 			</div>
 		</div>
 	</div>
-
-</div>
-

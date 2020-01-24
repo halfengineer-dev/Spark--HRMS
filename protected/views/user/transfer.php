@@ -18,10 +18,8 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 <div class="wrapper">
 	<div class="user-create">
 		<div class="card">
-			<div class="card-body">
     	<?=  PageHeader::widget(['title' => 'Transfering Work of '.$user->full_name]); ?>
-    </div>
-		</div>
+   	</div>
 	</div>
 	<div class="content-section clearfix card">
 		<header class="card-header">
@@ -36,7 +34,9 @@ echo Json2Table::arrayToHtmlTableRecursive($data);
 		<div class="card-body">
 <?php
 $form = TActiveForm::begin([
-    // 'layout' => 'horizontal',
+    'options'=>[
+    	'class'=>'row'
+    ],
     'id' => 'user-form'
 ]);
 ?>
@@ -47,15 +47,10 @@ $form = TActiveForm::begin([
 <?php echo $form->field($model, 'assign_to_id')->dropDownList(User::getActiveUsers(), ['prompt' => '---SELECT---']); ?>								
 </div>
 
-
-
-
-			<div class="form-group">
-				<div
-					class="col-md-12 mt-2 text-right">
+<div class="col-md-12 mt-2 text-right">
         <?= Html::submitButton(Yii::t('app', 'Save'), ['id'=> 'profile-form-submit','class' => 'btn btn-success']) ?>
     </div>
-			</div>
+		
 
     <?php TActiveForm::end(); ?>
 

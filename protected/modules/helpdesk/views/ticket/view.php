@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ?>      <div class="card-header">
                             <h4>Conclusion :</h4>
                         </div>
-                        <div class="panel-body">
+                        <div class="card-body">
                             <p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
                         </div>
 

@@ -609,7 +609,7 @@ class TicketController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['convert'] = [
-                            'label' => '<span class="glyphicon glyphicon-copy">Convert</span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span> Convert',
                             'title' => Yii::t('app', 'Convert to permission'),
                             'url' => $model->getUrl('convert')
                             // 'visible' => User::isAdmin ()

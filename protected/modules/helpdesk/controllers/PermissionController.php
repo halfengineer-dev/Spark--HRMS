@@ -536,13 +536,13 @@ class PermissionController extends TController
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['convert'] = [
-                            'label' => '<span class="glyphicon glyphicon-list">Convert</span>',
+                            'label' => '<span class="glyphicon glyphicon-list"></span> Convert',
                             'title' => Yii::t('app', 'Convert To Ticket'),
                             'url' => $model->getUrl('convert')
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus">Add to Task</span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Add to Task',
                             'title' => Yii::t('app', 'Add to Task'),
                             'url' => Url::toRoute([
                                 '/pms/task/add',
@@ -552,7 +552,7 @@ class PermissionController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['reassign'] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil">Re-Assign</span>',
+                            'label' => '<span class="glyphicon glyphicon-pencil"></span> Re-Assign',
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign')
                         ];

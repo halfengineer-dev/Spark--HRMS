@@ -26,7 +26,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
 <div class="wrapper">
-	<div class="user-index">
 		<div class="card">
 
 			<div class="ticket-index">
@@ -44,37 +43,26 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
     <?php
     $form = TActiveForm::begin([
-        // 'layout' => 'horizontal',
-        'id' => 'ticket-form'
+        'id' => 'ticket-form',
+        'options'=>[
+        	'class'=>'row'
+        ]
     ]);
-
+?>
+<div class="col-md-12">
+<?php
     echo $form->errorSummary($model);
     ?>
-
-
-
-
-
-<div class="col-md-6">
-
-	
-
-
-		 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(),['disabled' => true]) ?>
-	 		
-
-
-		<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
-
-	</div>
-
-
-						<div class="form-group">
-							<div
-								class="col-md-12 mt-2 text-right">
+</div>
+	<div class="col-md-6 offset-md-3">
+	<?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(),['disabled' => true]) ?>
+	<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
+	<div class="text-center">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
-						</div>
+			
+	</div>
+			
 
     <?php TActiveForm::end(); ?>
 
@@ -84,5 +72,5 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		</div>
 	</div>
 
-</div>
+
 

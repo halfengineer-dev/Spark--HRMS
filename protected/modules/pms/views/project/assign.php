@@ -15,7 +15,7 @@ use app\base\BasePageHeader;
 <div class="wrapper">
 	<div class="card">
 
-		<div class="platform-view card-body">
+		<div class="platform-view">
 				<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 	</div>
 	</div>
