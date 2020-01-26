@@ -587,7 +587,20 @@ class Client extends \app\components\TActiveRecord
         ]);
         return Yii::$app->formatter->asCurrency(Invoice::getTotalAmount($query), 'USD');
     }
+    public function getCountry()
+    {
+        if (! is_numeric($this->country)) {
+            return $this->country;
+        }
+        $countries = World::countries();
+        return $countries[$this->country];
+    }
 
+    public static function getCountryOptions()
+    {
+        $countries = World::countries();
+        return array_combine($countries, $countries);
+    }
     public function isAllowed()
     {
         if (User::hasRankGreaterThan(10000)) {
