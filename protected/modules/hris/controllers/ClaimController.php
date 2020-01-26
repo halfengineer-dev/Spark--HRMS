@@ -182,6 +182,8 @@ class ClaimController extends TController
         $model->state_id = Claim::STATE_ACTIVE;
 
         $model->title = $old->title;
+        
+        $model->date = $old->date;
 
         $model->description = $old->description;
 

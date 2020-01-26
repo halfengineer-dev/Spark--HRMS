@@ -173,6 +173,10 @@ class CalendarController extends TController
             '>=',
             'next_review_date',
             date('Y-m')
+        ])->andWhere([
+            'in',
+            'state_id',
+            Package::STATE_ACTIVE
         ]);
         $events = [];
         foreach ($reviews->each() as $model) {

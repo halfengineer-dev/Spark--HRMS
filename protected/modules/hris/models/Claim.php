@@ -22,6 +22,7 @@ use yii\helpers\ArrayHelper;
  * @property string $title
  * @property string $description
  * @property integer $benefit_id
+ * @property string $date
  * @property integer $user_id
  * @property integer $amount
  * @property integer $state_id
@@ -41,7 +42,6 @@ class Claim extends \app\components\TActiveRecord
 
     public static function getBenefitOptions()
     {
- 
         return self::listData(Benefit::findActive()->all(), 'id', 'title');
     }
 
@@ -154,6 +154,7 @@ class Claim extends \app\components\TActiveRecord
             [
                 [
                     'title',
+                    'date',
                     'created_on',
                     'benefit_id',
                     'user_id',
@@ -180,7 +181,8 @@ class Claim extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'date'
                 ],
                 'safe'
             ],
@@ -247,6 +249,7 @@ class Claim extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'description' => Yii::t('app', 'Description'),
             'benefit_id' => Yii::t('app', 'Benefit'),
+            'date' => Yii::t('app', 'Date'),
             'user_id' => Yii::t('app', 'User'),
             'amount' => Yii::t('app', 'Amount'),
             'state_id' => Yii::t('app', 'State'),
@@ -277,7 +280,7 @@ class Claim extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-    
+
     public function getUserDetail()
     {
         return $this->hasOne(User::className(), [
@@ -343,6 +346,7 @@ class Claim extends \app\components\TActiveRecord
         $json['title'] = $this->title;
         $json['description'] = $this->description;
         $json['benefit_id'] = $this->benefit_id;
+        $json['date'] = $this->date;
         $json['user_id'] = $this->user_id;
         $json['amount'] = $this->amount;
         $json['state_id'] = $this->state_id;
@@ -393,6 +397,7 @@ class Claim extends \app\components\TActiveRecord
             $model->title = $faker->text(10);
             $model->description = $faker->text;
             $model->benefit_id = 1;
+            $model->date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->user_id = 1;
             $model->amount = $faker->text(10);
             $model->state_id = $states[rand(0, count($states))];
@@ -414,6 +419,8 @@ class Claim extends \app\components\TActiveRecord
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
 
             $model->benefit_id = isset($item['benefit_id']) ? $item['benefit_id'] : 1;
+
+            $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
 
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
 
