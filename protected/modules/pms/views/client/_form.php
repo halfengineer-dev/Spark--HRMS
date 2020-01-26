@@ -36,7 +36,7 @@
    <div class="col-md-6">
       <?php echo $form->field($model, 'skype_id')->textInput(['maxlength' => 128]) ?>
       <?php echo $form->field($model, 'address')->textInput(['maxlength' => 128]) ?>
-      <?php echo $form->field($model, 'country')->dropDownList(World::countries(), ['prompt' => '']) ?>
+     <?php echo $form->field($model, 'country')->dropDownList($model->getCountryOptions(), ['prompt' => '']) ?>
       <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
       <?php }?>		
       <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions()) ?>
