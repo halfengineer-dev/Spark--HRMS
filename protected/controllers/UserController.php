@@ -21,6 +21,7 @@ use app\models\LoginForm;
 use app\models\User;
 use app\models\UserRole;
 use app\models\UserTransferForm;
+use app\modules\attendance\models\Record;
 use app\models\search\User as UserSearch;
 use Yii;
 use yii\imagine\Image;
@@ -30,6 +31,7 @@ use yii\web\Response;
 use Adldap\AdldapException;
 use Adldap\Models\UserPasswordPolicyException;
 use Adldap\Models\UserPasswordIncorrectException;
+use app\modules\attendance\models\LeaveRequest;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -69,7 +71,8 @@ class UserController extends TController
                             'shadow',
                             'final-delete',
                             'delete',
-                            'clear'
+                            'clear',
+                            'summary'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -158,6 +161,39 @@ class UserController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
+        ]);
+    }
+
+    public function actionSummary($id)
+    {
+        $dataArray = [];
+        $month = date('');
+        $year = date('');
+        $user = User::findOne($id);
+
+        if (! empty($user)) {
+
+            $absent = $user->getAbsentDays($month, $year, true);
+            $approved = $user->getApprovedLeaves()->count();
+            $hours = $user->getTotalWorkingHours() != null ? $user->getTotalWorkingHours() : 0;
+            $sal = $user->lastSalary();
+            $total = $user->getTask()->count();
+            $ticket = $user->getTickets()->count();
+            $columns = [];
+            $columns['Id'] = $user->id;
+            $columns['Name'] = $user->full_name;
+            $columns['Absent Days'] = $absent;
+            $columns['Approved Leaves'] = $approved;
+            $columns['Toatal Working Hours'] = $hours;
+            $columns['Current Salary'] = $sal;
+            $columns['Tasks'] = $total;
+            $columns['Tickets'] = $ticket;
+
+            $dataArray[] = $columns;
+        }
+
+        return $this->render('userPerformance', [
+            'items' => $dataArray
         ]);
     }
 

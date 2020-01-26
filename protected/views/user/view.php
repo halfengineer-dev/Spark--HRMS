@@ -144,6 +144,10 @@ $this->context->addPanel('User Feedback', 'reviewFeedbacks', 'Feedback', $model)
 
 if (User::isAdmin()) {
     $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
+    $this->context->addPanelUrl('Performance', Url::toRoute([
+        'user/summary',
+        'id' => $model->id
+    ]));
     $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
     $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
 }
