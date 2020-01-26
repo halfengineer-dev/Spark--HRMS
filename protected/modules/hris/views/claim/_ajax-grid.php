@@ -41,6 +41,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('benefit_id');
                 }
             ],
+            'date:date',
             /* [
 			'attribute' => 'user_id',
 			'format'=>'raw',

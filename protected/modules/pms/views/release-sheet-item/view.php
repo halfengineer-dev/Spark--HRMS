@@ -70,12 +70,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
         <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+        echo UserAction::widget([
+            'model' => $model,
+            'attribute' => 'state_id',
+            'states' => $model->getStateOptions()
+        ]);
+        ?>
 	<div class="card">
 		<div class="card-body">
 			<div class="release-sheet-item-panel">
@@ -83,6 +83,9 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);
+$this->context->addPanel('Test Requests', 'testRequests', 'Request', $model, null, false);
+
 
 $this->context->endPanel();
 ?>

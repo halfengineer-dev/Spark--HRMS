@@ -34,6 +34,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('benefit_id'),
 			],
+            'date:date',
             'user_id',
             'amount',
             /*[

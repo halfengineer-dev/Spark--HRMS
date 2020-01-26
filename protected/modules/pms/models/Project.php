@@ -1681,12 +1681,15 @@ class Project extends \app\components\TActiveRecord
             ->andWhere([
             'type_id' => Task::TYPE_ISSUE
         ]);
+
         $timeInSeconds = Timer::find()->where([
             'in',
             'task_id',
             $bugsTask
         ])->sum('work_time');
+
         $hours = $timeInSeconds / 3600;
+
         return round($hours);
     }
 

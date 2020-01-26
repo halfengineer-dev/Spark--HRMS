@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'claim-detail-view',
         'model' => $model,
         'options' => [
@@ -47,6 +47,7 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('benefit_id')
             ],
+            'date:date',
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
@@ -81,13 +82,13 @@ echo \app\components\TDetailView::widget([
 	</div>
     <?php
 
-     echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions(),
-    'visible' => User::isAdmin()
-]);
-?>
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions(),
+        'visible' => User::isAdmin()
+    ]);
+    ?>
 
 
 	<div class="card">

@@ -15,6 +15,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\qa\models\Request;
 use Yii;
+use app\modules\gitlab\models\search\Commit;
 
 /**
  * This is the model class for table "tbl_pms_release_sheet_item".
@@ -311,6 +312,24 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return $relations;
     }
 
+    public function getTasks()
+    {
+        $query = Task::find()->where([
+            'project_id' => $this->project_id
+        ])->orderBy('state_id ASC');
+
+        return $query;
+    }
+
+    public function getTestRequests()
+    {
+        $query = Request::find()->where([
+            'project_id' => $this->project_id
+        ]);
+
+        return $query;
+    }
+
     public function getFeeds()
     {
         return $this->hasMany(Feed::class, [
@@ -449,8 +468,9 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             ]
         ]);
         $query->orderBy('priority_id  DESC');
-        
+
         $query->andWhere([
+
             'platform_id' => $this->platform_id
         ]);
 

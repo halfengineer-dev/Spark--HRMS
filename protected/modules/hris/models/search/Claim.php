@@ -42,6 +42,7 @@ class Claim extends ClaimModel
                 [
                     'title',
                     'user_id',
+                    'date',
                     'description',
                     'created_on',
                     'created_by_id',
@@ -109,6 +110,11 @@ class Claim extends ClaimModel
             'like',
             'c.title',
             $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.date',
+            $this->date
         ])
             ->andFilterWhere([
             'like',

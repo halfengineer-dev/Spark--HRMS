@@ -65,7 +65,7 @@ if (! empty($menu))
                 }
             ],
             [
-                'attribute' => 'number_of_commits',
+                'attribute' => 'commits',
                 'filter' => isset($searchModel) ? $searchModel->getCommits() : null,
                 'value' => function ($data) {
                     return $data->getCommits()->count();

@@ -20,6 +20,7 @@ START TRANSACTION;
  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
  `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
  `benefit_id` int(11) NOT NULL,
+ `date` date DEFAULT NULL,
  `user_id` int(11) DEFAULT NULL,
  `amount` int(11) DEFAULT NULL,
  `state_id` int(11) NOT NULL DEFAULT '0',
