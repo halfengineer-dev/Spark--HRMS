@@ -18,13 +18,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 
-		<div class="consume-view card-body">
+		<div class="consume-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
        </div>
 	</div>
 
 	<div class="card">
 		<div class="card-body">
+		<div class="row">
 			<div class="col-md-6">
 				<p>
 					<strong> DESCRIPTION: </strong> <?php echo HtmlPurifier::process($model->description);?></p>
@@ -64,7 +65,10 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-<?php
+</div>
+</div>
+	</div>
+	<?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -72,8 +76,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-</div>
-	</div>
 	<div class="card">
 		<div class="card-body">
 			<div class="consume-panel">
@@ -88,10 +90,8 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	<div class="card">
-		<div class="card-body">
+
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-			</div>
-	</div>
+
 </div>

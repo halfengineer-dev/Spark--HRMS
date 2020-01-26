@@ -34,7 +34,7 @@ class Consume extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->inventory_item_id;
+        return (string) $this->inventoryItem;
     }
 
     public static function getInventoryItemOptions()

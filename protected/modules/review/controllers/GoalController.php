@@ -220,9 +220,15 @@ class GoalController extends TController
             if ($user == null) {
                 throw new NotFoundHttpException('The requested user does not exist.');
             }
-            $goal = Goal::findOne([
+            $goal = Goal::find()->where([
                 'user_id' => $user->id
-            ]);
+            ])
+                ->andWhere([
+                '!=',
+                'state_id',
+                Goal::STATE_COMPLETED
+            ])
+                ->one();
             if (isset($goal)) {
                 Yii::$app->getSession()->setFlash('danger', 'The employee goal already exist.');
                 return $this->redirect(Yii::$app->request->referrer);
@@ -370,7 +376,7 @@ class GoalController extends TController
                 Goal::STATE_DELETED,
                 Goal::STATE_INREVIEW
             ]
-            ])
+        ])
             ->distinct('user_id')
             ->column();
 
@@ -378,14 +384,14 @@ class GoalController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
             'state_id' => User::STATE_ACTIVE
-        ]); 
-        
+        ]);
+
         $dataProvider->query->andWhere([
             'not in',
             'id',
             $ids
         ]);
-        
+
         return $this->render('pending_goals', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
