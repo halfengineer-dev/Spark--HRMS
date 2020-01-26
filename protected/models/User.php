@@ -2228,6 +2228,42 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $count;
     }
 
+    public function getApprovedLeaves()
+    {
+        $leaves = LeaveRequest::find()->where([
+            'created_by_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                LeaveRequest::STATE_APPROVED
+            ]
+        ]);
+        return $leaves;
+    }
+
+    public function getTask()
+    {
+        $task = Task::find()->where([
+            'assign_to_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_UNDERREVIEW
+            ]
+        ]);
+        return $task;
+    }
+
+    public function getTickets()
+    {
+        $ticket = Ticket::find()->where([
+            'created_by_id' => $this->id
+        ]);
+        return $ticket;
+    }
+
     public static function getWeeklyUserSummary($start_date, $end_date, $rank_id = null)
     {
         $count = 0;
