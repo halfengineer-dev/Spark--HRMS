@@ -65,6 +65,15 @@ class RequestController extends TController
                     ],
                     [
                         'actions' => [
+                            'update-result'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=100'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'update-result',
                             'reassign'
                         ],
@@ -291,8 +300,7 @@ class RequestController extends TController
         }
         $model->project_id = $project->id;
 
-        $requestQuery = $project->getTestRequests()
-            ->andWhere([
+        $requestQuery = $project->getTestRequests()->andWhere([
             'not in',
             'state_id',
             Request::STATE_COMPLETED
