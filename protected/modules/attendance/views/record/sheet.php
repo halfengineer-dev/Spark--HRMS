@@ -12,17 +12,19 @@ use yii\helpers\Url;
 
 				<div class="card">
 					<div class="card-body">
-<?php
+					<div class="row">
+					<div class="col-md-4">
+					<?php
 
 $form = TActiveForm::begin([
-    // 'layout' => 'horizontal',
+    'options'=>[
+        'class'=>'row'
+    ],
     'id' => 'template-form',
     'method' => 'GET'
 ]);
 ?>
-
-
-<div class="col-sm-6 col-sm-offset-3">
+<div class="col-md-10">
 <?php
 echo $form->field($model, 'day')
     ->widget(yii\jui\DatePicker::class, [
@@ -34,10 +36,13 @@ echo $form->field($model, 'day')
         'changeYear' => true
     ]
 ])
-    ->label('Date');
+    ->label('Date');?>
+</div>
+<div class="col-md-2">
+  <?php 
 
 echo Html::button('OK', [
-    'class' => 'btn-success btn btn-sm pull-right',
+    'class' => 'btn-success btn btn-sm mt-4',
     'id' => 'mark-btn',
     'name' => 'ok',
     'type' => 'submit'
@@ -45,12 +50,17 @@ echo Html::button('OK', [
 
 ?>
 </div>
-             <?php TActiveForm::end(); ?>
-        <a
-							href="<?php echo Url::toRoute(['download-pdf','date'=>$date,'id'=> $company->id])?>"
-							class="btn btn-success vd_btn btn-xs text-success vd_bg-green pull-right">
-							<i class="fa fa-download append-icon text-success"></i> PDF
+  <?php TActiveForm::end(); ?>
+					</div>
+					<div class="col-md-4 pl-0">
+					  <a href="<?php echo Url::toRoute(['download-pdf','date'=>$date,'id'=> $company->id])?>"
+							class="btn btn-success vd_btn btn-sm text-success mt-4">
+							<i class="fa fa-download append-icon"></i> PDF
 						</a>
+					</div>
+					</div>
+
+      
 					</div>
 				</div>
 

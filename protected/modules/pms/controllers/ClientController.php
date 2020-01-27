@@ -133,8 +133,7 @@ class ClientController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $countries = World::countries();
-            $model->country = $countries[$post['Client']['country']];
+            $model->country = $post['Client']['country'];
             $model->save();
             return $this->redirect($model->getUrl());
         }
