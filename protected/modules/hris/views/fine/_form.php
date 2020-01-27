@@ -1,6 +1,7 @@
 <?php
 use app\components\TActiveForm;
 use yii\helpers\Html;
+use app\models\User;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\Fine */
@@ -13,22 +14,23 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-      'id' => 'fine-form',
-      'options'=>[
-        'class'=>'row'
-      ]
-    ]);?>
+        'id' => 'fine-form',
+        'options' => [
+            'class' => 'row'
+        ]
+    ]);
+    ?>
     <div class="col-md-12">
     <?php
 
     echo $form->errorSummary($model);
     ?></div>
 
-<div class="col-md-9">
+	<div class="col-md-9">
     <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
     <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
 </div>
-<div class="col-md-3">
+	<div class="col-md-3">
 	 <?php
 
 echo $form->field($model, 'end_time')->widget(yii\jui\DatePicker::class, [
@@ -49,9 +51,9 @@ echo $form->field($model, 'end_time')->widget(yii\jui\DatePicker::class, [
 	 		
 
 
-	<?php //if(User::isAdmin()){?>	 
+	<?php if(User::isAdmin()){?>	 
 	<?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php //}?>		
+	 <?php }?>		
 
 
 		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>

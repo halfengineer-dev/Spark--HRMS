@@ -142,7 +142,7 @@ class CalendarController extends TController
             $event->title = "Relieve  of " . $model->employee->full_name . '[' . $department . ']';
             $event->url = $model->url;
             $event->start = date('Y-m-d', strtotime($model->last_working_date));
-            $event->backgroundColor = '#1fae66';
+            $event->backgroundColor = '#6b8e23';
             $events[] = $event;
         }
 
@@ -153,7 +153,7 @@ class CalendarController extends TController
             $event->title = "Clearance  of " . $model->employee->full_name . '[' . $department . ']';
             $event->url = $model->url;
             $event->start = date('Y-m-d', strtotime($model->settlement_date));
-            $event->backgroundColor = '#e55957';
+            $event->backgroundColor = '#f96';
             $events[] = $event;
         }
 
@@ -169,14 +169,19 @@ class CalendarController extends TController
      */
     public function actionAppraisal()
     {
-        $reviews = Package::find()->where([
+        $reviews = Package::find()->alias('p')
+            ->joinWith('employee as e')
+            ->where([
             '>=',
-            'next_review_date',
+            'p.next_review_date',
             date('Y-m')
-        ])->andWhere([
+        ])
+            ->andWhere([
             'in',
-            'state_id',
-            Package::STATE_ACTIVE
+            'e.state_id',
+            [
+                Profile::STATE_ACTIVE
+            ]
         ]);
         $events = [];
         foreach ($reviews->each() as $model) {

@@ -60,7 +60,7 @@ class ClaimController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                           
+
                             '@'
                         ]
                     ]
@@ -79,7 +79,7 @@ class ClaimController extends TController
         $searchModel = new ClaimSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         if (! User::isAdmin()) {
-        $dataProvider->query->andWhere([
+            $dataProvider->query->andWhere([
                 'c.created_by_id' => \Yii::$app->user->id
             ]);
         }
@@ -116,7 +116,7 @@ class ClaimController extends TController
         $user = \Yii::$app->user->identity;
         $model = new Claim();
         $model->loadDefaultValues();
-        $model->state_id = Claim::STATE_ACTIVE;
+        $model->state_id = Claim::STATE_SUBMITTED;
         $model->benefit_id = Benefit::STATE_ACTIVE;
         $model->user_id = $user->id;
         $model->checkRelatedData([
@@ -182,13 +182,13 @@ class ClaimController extends TController
         $model->state_id = Claim::STATE_ACTIVE;
 
         $model->title = $old->title;
-        
+
         $model->date = $old->date;
 
         $model->description = $old->description;
 
         $model->benefit_id = $old->benefit_id;
-      
+
         $model->user_id = $old->user_id;
 
         $model->amount = $old->amount;
@@ -286,7 +286,7 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => User::isAdmin ()
+                        'visible' => User::isAdmin()
                     ];
                 }
                 break;

@@ -21,4 +21,5 @@ return [
     'extBaseUrl' => 'http://192.168.10.33/',
     'bug-report-link' => 'http://192.168.10.33/pms/task/add/1066?type=1',
     'bsVersion' => '4.3.1',
+    'bsDependencyEnabled' => false,  
 ];
