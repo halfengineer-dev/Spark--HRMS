@@ -27,20 +27,10 @@ AppAsset::register($this);
 	href="<?= $this->theme->getUrl('img/favicon.png')?>" type="image/png">
 
 <!-- Global CSS -->
-<link
-	href="<?php echo $this->theme->getUrl('assets/plugins/bootstrap/css/bootstrap.min.css')?>"
-	rel="stylesheet">
+
 <!-- Plugins CSS -->
 <link rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
-<link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('css/pe-icon-7-stroke.css')?>">
-<link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('assets/plugins/animate-css/animate.min.css')?>">
-<link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('assets/plugins/flexslider/flexslider.css')?>">
-
-
 <!-- Theme CSS -->
 <link id="theme-style" rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('assets/css/styles.css')?>">
@@ -102,25 +92,7 @@ AppAsset::register($this);
 		</div>
 	</footer>
 	<!-- Javascript -->
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/plugins/jquery-1.12.3.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/plugins/bootstrap/js/bootstrap.min.js')?>"></script>
 
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/plugins/jquery-inview/jquery.inview.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/plugins/isMobile/isMobile.min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/plugins/back-to-top.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/plugins/jquery-placeholder/jquery.placeholder.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/plugins/FitVids/jquery.fitvids.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/plugins/flexslider/jquery.flexslider-min.js')?>"></script>
-	<script type="text/javascript"
-		src="<?php echo $this->theme->getUrl('assets/js/main.js')?>"></script>
 
 
 	<!--[if !IE]>-->
