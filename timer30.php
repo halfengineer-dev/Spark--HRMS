@@ -38,4 +38,5 @@ if ( $hr == '09' && $min == '30') {
 }
 
 cmd($application, 'timer/user-status');
+cmd($application, 'pms/project/update-status');
 cmd($application, 'clear/email-queue');

@@ -35,7 +35,7 @@ function cmd($application, $cmd)
 cmd($application, 'qa/request/report');
 
 // PMS module
-cmd($application, 'pms/project/update-status');
+
 cmd($application, 'pms/timer/summary');
 
 // Employee
