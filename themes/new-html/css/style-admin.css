@@ -18,7 +18,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-	font-family: 'Oswald-Regular';
+	font-family: 'Oswald-Regular' !important;
 }
 a,button
 {
@@ -249,16 +249,16 @@ ul.pagination {
     background: #fff;
 }
 .badge,.label {
-    display: inline;
-    padding: 0.2em 0.6em 0.3em;
-    font-size: 75%;
+    display: inline !important;
+    padding: 0.2em 0.6em 0.3em !important;
+    font-size: 75% !important;
     font-weight: 700;
     line-height: 1;
     color: #fff !important;
     text-align: center;
     white-space: nowrap;
     vertical-align: baseline;
-    border-radius: 0.25em;
+    border-radius: 0.25em !important;
 }
 
 .btn.btn-default.dropdown-toggle span {
@@ -1814,6 +1814,11 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
     color: #fff !important;
 }
 
+.multiple-delete.btn.btn-info {
+	    color: #fff;
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
 .multiple-delete {
 	background: #e55957;
 	padding: 6px 8px;
@@ -2515,16 +2520,16 @@ div#comments .menu-text a.label {
 }
 
 .badge-success {
-	background-color: #1fae66;
+	background-color: #1fae66 !important;;
 }
 .badge-default {
-    background-color: #777777;
+    background-color: #777777 !important;;
 }
 .badge-primary {
-    background-color: #337ab7;
+    background-color: #337ab7 !important;
 }
 .badge-warning {
-    background-color: #f0ad4e;
+    background-color: #f0ad4e !important;;
 }
 div#team-grid-view ul li a {
 	color: #1fae66;

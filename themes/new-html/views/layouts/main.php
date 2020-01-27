@@ -49,8 +49,10 @@
       <link
          href="<?php echo $this->theme->getUrl('css/style-responsive.css')?>"
          rel="stylesheet">
-      <script src="https://kit.fontawesome.com/a076d05399.js"></script>	
+     
       <link href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>"
+         rel="stylesheet">
+          <link href="<?php echo $this->theme->getUrl('css/all.css')?>"
          rel="stylesheet">
       <link href="<?php echo $this->theme->getUrl('css/glyphicon.css')?>" rel="stylesheet">
    </head>

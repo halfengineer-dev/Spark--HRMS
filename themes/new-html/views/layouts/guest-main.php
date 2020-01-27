@@ -100,11 +100,11 @@
                         </li>
                      </ul>
                      <ul class="social">
-                        <li><a href="<?= Yii::$app->params['twitter']?>"><i
+                        <li><a href="<?= Yii::$app->params['twitter']?>" target="_blank"><i
                            class="fa fa-twitter"></i></a></li>
-                        <li><a href="<?= Yii::$app->params['facebook']?>"><i
+                        <li><a href="<?= Yii::$app->params['facebook']?>" target="_blank"><i
                            class="fa fa-facebook"></i></a></li>
-                        <li><a href="<?= Yii::$app->params['youtube']?>"><i
+                        <li><a href="<?= Yii::$app->params['youtube']?>" target="_blank"><i
                            class="fa fa-youtube"></i></a></li>
                      </ul>
                       <div class="row">
