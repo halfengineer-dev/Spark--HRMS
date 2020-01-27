@@ -156,12 +156,12 @@ class File extends \app\components\TActiveRecord
                 'string',
                 'max' => 128
             ],
-            [
-                [
-                    'name'
-                ],
-                'unique'
-            ],
+//             [
+//                 [
+//                     'name'
+//                 ],
+//                 'unique'
+//             ],
             [
                 [
                     'name',
@@ -348,17 +348,20 @@ class File extends \app\components\TActiveRecord
             if ($data instanceof UploadedFile) {
                 $attachment->name = $data->basename . '.' . $data->extension;
                 $filename = $dir . '/' . $attachment->model_id . '_' . $attachment->name;
+
                 $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
-                if (file_exists(UPLOAD_PATH . $filename))
+                if (is_file(UPLOAD_PATH . $filename)) {
                     unlink(UPLOAD_PATH . $filename);
+                }
                 $data->saveAs(UPLOAD_PATH . $filename);
             } else {
 
                 $attachment->name = basename($filename);
-
+                $filename = $dir . '/' . $filename;
                 $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
-                if (file_exists(UPLOAD_PATH . $filename))
+                if (is_file(UPLOAD_PATH . $filename)){
                     unlink(UPLOAD_PATH . $filename);
+                }
                 @file_put_contents(UPLOAD_PATH . $filename, $data);
             }
         }
