@@ -86,10 +86,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 </div>
 
 <?php
-yii\bootstrap\Modal::begin([
+yii\bootstrap4\Modal::begin([
     'id' => 'modal',
     'size' => 'modal-lg'
 ]);
 echo "<div id='modalContent'></div>";
-yii\bootstrap\Modal::end();
+yii\bootstrap4\Modal::end();
 ?>

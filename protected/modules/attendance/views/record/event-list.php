@@ -179,12 +179,12 @@ $form = TActiveForm::begin([
     ]);
     ?>
     <?php
-    yii\bootstrap\Modal::begin([
+    yii\bootstrap4\Modal::begin([
         'id' => 'modal',
         'size' => 'modal-lg',
-        'header' => '<strong>Update  Attendence</strong>'
+        'title' => 'Update  Attendence'
     ]);
-    yii\bootstrap\Modal::end();
+    yii\bootstrap4\Modal::end();
 
     $this->registerJs("$(function() {
    $('.openModal').click(function(e) {

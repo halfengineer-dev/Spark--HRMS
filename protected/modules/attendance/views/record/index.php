@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use yii\grid\GridView;
 
@@ -7,36 +6,42 @@ use yii\grid\GridView;
 /* @var $searchModel app\modules\attendance\models\search\Record */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-/* $this->title = Yii::t('app', 'Index');*/
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Records'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+/* $this->title = Yii::t('app', 'Index'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Records'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
 ?>
 <div class="wrapper">
-			<div class="card">
-			<div class="record-index">
+	<div class="card">
+		<div class="record-index">
 			<?=  \app\components\PageHeader::widget(); ?>
 			 <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
 			  </div>
-			
-		</div>
-		<div class="card">
-			<header class="card-header head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
-			<div class="card-body">
-				<div class="content-section clearfix">
+
+	</div>
+	<div class="card">
+		<header class="card-header head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+		<div class="card-body">
+			<div class="content-section clearfix">
 					
 		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>
-			</div>
 		</div>
+	</div>
 </div>
 
 <?php
-yii\bootstrap\Modal::begin([
+yii\bootstrap4\Modal::begin([
     'id' => 'modal',
     'size' => 'modal-lg',
-    'header' => '<strong>Update  Attendence</strong>'
+    'title' => 'Update  Attendence'
 ]);
-yii\bootstrap\Modal::end();
+yii\bootstrap4\Modal::end();
 
 $this->registerJs("$(function() {
    $('.openModal').click(function(e) {

@@ -109,13 +109,13 @@ $this->context->endPanel();
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
 </div>
-   <?php
-yii\bootstrap\Modal::begin([
+<?php
+yii\bootstrap4\Modal::begin([
     'id' => 'modal',
     'size' => 'modal-lg',
-    'header' => '<strong>Update  Attendence</strong>'
+    'title' => 'Update  Attendence'
 ]);
-yii\bootstrap\Modal::end();
+yii\bootstrap4\Modal::end();
 
 $this->registerJs("$(function() {
    $('#tool-btn-update').click(function(e) {

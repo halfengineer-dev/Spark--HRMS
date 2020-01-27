@@ -35,6 +35,14 @@ use yii\helpers\ArrayHelper;
 class Claim extends \app\components\TActiveRecord
 {
 
+    const STATE_SUBMITTED = 0;
+
+    const STATE_APPROVED = 1;
+
+    const STATE_CANCELLED = 2;
+
+    const STATE_REJECTED = 3;
+
     public function __toString()
     {
         return (string) $this->title;
@@ -65,9 +73,10 @@ class Claim extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "Unapproved",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Approved"
+            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_APPROVED => "Approved",
+            self::STATE_CANCELLED => "Cancelled",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
@@ -79,7 +88,7 @@ class Claim extends \app\components\TActiveRecord
 
     public function isEditAllowed()
     {
-        if (($this->state_id == self::STATE_INACTIVE || $this->state_id == self::STATE_DELETED) && ! User::isAdmin()) {
+        if (($this->state_id == self::STATE_APPROVED || $this->state_id == self::STATE_CANCELLED || $this->state_id == self::STATE_REJECTED) && ! User::isAdmin()) {
             return false;
         }
 
@@ -89,21 +98,47 @@ class Claim extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "danger",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "success"
+            self::STATE_SUBMITTED => "secondary",
+            self::STATE_APPROVED => "success",
+            self::STATE_CANCELLED => "danger",
+            self::STATE_REJECTED => "info"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+
+        return $allowed_states;
+    }
+
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Approved"
+            self::STATE_SUBMITTED => [
+                self::STATE_APPROVED,
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_APPROVED => [
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_APPROVED,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_CANCELLED => [
+                self::STATE_APPROVED,
+                self::STATE_REJECTED
+            ]
         ];
     }
 

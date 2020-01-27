@@ -37,18 +37,18 @@ class Fine extends \app\components\TActiveRecord
         return (string) $this->title;
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_PENDING = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_PAID = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_UNPAID = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "Wave Off",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Completed"
+            self::STATE_PENDING => "Pending",
+            self::STATE_PAID => "Paid",
+            self::STATE_UNPAID => "Unpaid"
         ];
     }
 
@@ -61,21 +61,40 @@ class Fine extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "danger",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "success"
+            self::STATE_PENDING => "secondary",
+            self::STATE_PAID => "success",
+            self::STATE_UNPAID => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+
+        return $allowed_states;
+    }
+
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Completed"
+            self::STATE_PENDING => [
+                self::STATE_PAID,
+                self::STATE_UNPAID
+            ],
+            self::STATE_PAID => [
+                self::STATE_UNPAID
+            ],
+            self::STATE_UNPAID => [
+                self::STATE_PAID,
+                self::STATE_PENDING
+            ]
         ];
     }
 
@@ -293,29 +312,27 @@ class Fine extends \app\components\TActiveRecord
 
         return true;
     }
-    
+
     public function isAllowed()
     {
-     
         if (User::isAdmin())
             return true;
-        
-            if (User::hasDepartment("HR")) {
-                return true;
-            }
-         
-            if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
-                return true;
-            }
-            
-            if ($this->hasAttribute('user_id') && $this->user_id == Yii::$app->user->id) {
-                return true;
-            }
-            
-            return false;
-       
+
+        if (User::hasDepartment("HR")) {
+            return true;
+        }
+
+        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        if ($this->hasAttribute('user_id') && $this->user_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        return false;
     }
-    
+
     public function asJson($with_relations = false)
     {
         $json = [];

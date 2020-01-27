@@ -10,6 +10,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
+
 /**
  *
  * @var yii\web\View $this
@@ -50,12 +51,12 @@ $form = TActiveForm::begin([
             <?php TActiveForm::end(); ?>
                       
      </div>
-     <div class="col-sm-9">
+	<div class="col-sm-9">
             	 <?php
             $form = TActiveForm::begin([
                 'id' => 'my-submit-form',
-                'options'=>[
-                    'class'=>'row'
+                'options' => [
+                    'class' => 'row'
                 ],
                 'action' => [
                     'export',
@@ -67,9 +68,9 @@ $form = TActiveForm::begin([
     
 	<div class="col-sm-5">
 
-		<label>Month&nbsp;&nbsp;</label> <br>
-		<div class="row">
-			<div class="col-sm-9">
+			<label>Month&nbsp;&nbsp;</label> <br>
+			<div class="row">
+				<div class="col-sm-9">
                  <?php
 
                 echo DatePicker::widget([
@@ -89,7 +90,7 @@ $form = TActiveForm::begin([
                 ]);
                 ?>
             </div>
-			<div class="col-sm-3">
+				<div class="col-sm-3">
                  <?php
 
                 echo '&nbsp; &nbsp';
@@ -99,10 +100,10 @@ $form = TActiveForm::begin([
                 ]);
                 ?>  
             </div>
-		</div>
+			</div>
 
+		</div>
 	</div>
-</div>
 <?php TActiveForm::end(); ?>
         
 </div>
@@ -225,12 +226,12 @@ $form = TActiveForm::begin([
     ]);
     ?>
     <?php
-    yii\bootstrap\Modal::begin([
+    yii\bootstrap4\Modal::begin([
         'id' => 'modal',
         'size' => 'modal-lg',
-        'header' => '<strong>Update  Attendence</strong>'
+        'title' => 'Update  Attendence'
     ]);
-    yii\bootstrap\Modal::end();
+    yii\bootstrap4\Modal::end();
 
     $this->registerJs("$(function() {
    $('.openModal').click(function(e) {

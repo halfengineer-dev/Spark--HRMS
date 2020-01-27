@@ -64,7 +64,6 @@ class FineController extends TController
                             'index',
                             'view',
                             'ajax'
-                           
                         ],
                         'allow' => true,
                         'roles' => [
@@ -122,7 +121,7 @@ class FineController extends TController
     {
         $model = new Fine();
         $model->loadDefaultValues();
-        $model->state_id = Fine::STATE_ACTIVE;
+        $model->state_id = Fine::STATE_PENDING;
 
         $model->checkRelatedData([
             'created_by_id' => User::class
@@ -296,7 +295,7 @@ class FineController extends TController
                         'url' => [
                             'add'
                         ],
-                         'visible' => User::isAdmin () || User::hasDepartment("HR")
+                        'visible' => User::isAdmin() || User::hasDepartment("HR")
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
@@ -362,7 +361,7 @@ class FineController extends TController
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }
