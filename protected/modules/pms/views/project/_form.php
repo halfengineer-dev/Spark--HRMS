@@ -16,11 +16,11 @@ use yii\helpers\Html;
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
         'id' => 'project-form',
-        'options'=>[
-              'class'=>'row'
-          ]
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
-?>
+    ?>
 
 <div class="col-md-12">
     <?php
@@ -29,19 +29,27 @@ use yii\helpers\Html;
 </div>
 
 
-<div class="col-md-9">
+	<div class="col-md-9">
  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
  		 <?php echo $form->field($model, 'manager_id')->dropDownList($model->getManagerOptions(), ['prompt' => '---SELECT---']) ?>
  <?php //echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
 </div>
-<div class="col-md-3">
+	<div class="col-md-3">
 			 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		
  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		
  <?php echo $form->field($model, 'is_public')->checkbox()  ?>
-<?php //echo $form->field($model, 'is_archived')->checkbox() ?>
+ 
+ 
+<?php
+if (Yii::$app->controller->action->id == 'clone') {
+    echo $form->field($model, 'transfer_task')
+        ->checkbox()
+        ->label('Transfer Task');
+}
+?>
  <?php
 
 echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
@@ -76,7 +84,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions()) ?>
 	 	
 	</div>
-<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-right">
 		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
 
 	</div>
