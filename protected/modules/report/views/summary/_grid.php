@@ -3,9 +3,7 @@ use yii\grid\GridView;
 
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class="card"></div>
-		<div class="card ">
+			<div class="card">
 			<div class="card-body">
 				<div class="table-responsive">
 			
@@ -73,4 +71,3 @@ echo GridView::widget([
 
 		</div>
 	</div>
-</div>
