@@ -74,6 +74,8 @@ class Project extends \app\components\TActiveRecord
 
     public $total;
 
+    public $transfer_task;
+
     const STATE_NSY = 0;
 
     const STATE_PLAN = 1;
@@ -360,7 +362,8 @@ class Project extends \app\components\TActiveRecord
                     'actual_end_date',
                     'created_on',
                     'files',
-                    'platform'
+                    'platform',
+                    'transfer_task'
                 ],
                 'safe'
             ],
