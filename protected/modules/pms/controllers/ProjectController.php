@@ -271,6 +271,28 @@ class ProjectController extends TController
     {
         $old = $this->findModel($id);
 
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+
+        $projectTask = $old->getTasks();
+        $projectTask->andWhere([
+            'not in',
+            'state_id',
+            [
+                Task::STATE_CLOSED,
+                Task::STATE_FIXED,
+                Task::STATE_UNDERREVIEW
+            ]
+        ]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $projectTask,
+            'sort' => [
+                'defaultOrder' => [
+                    'state_id' => SORT_ASC
+                ]
+            ]
+        ]);
+
         $model = new Project();
         $model->loadDefaultValues();
         $model->state_id = Project::STATE_NSY;
@@ -289,18 +311,8 @@ class ProjectController extends TController
         $model->progress_id = 0;
         $model->planned_start_date = date('Y-m-d');
         $model->planned_end_date = date('Y-m-d', strtotime("+15 day"));
-        // $model->planned_start_date = $old->planned_start_date;
-
-        // $model->planned_end_date = $old->planned_end_date;
-
-        // $model->actual_start_date = $old->actual_start_date;
-
-        // $model->actual_end_date = $old->actual_end_date;
-
         $model->type_id = $old->type_id;
-
         $model->company_id = $old->company_id;
-
         $model->old_project_id = $old->id;
 
         $post = Yii::$app->request->post();
@@ -308,12 +320,34 @@ class ProjectController extends TController
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            if ($model->save()) {
+                Task::updateAll([
+                    'project_id' => $model->id
+                ], [
+                    'AND',
+                    [
+                        'project_id' => $old->id
+                    ],
+                    [
+                        'not in',
+                        'state_id',
+                        [
+                            Task::STATE_CLOSED,
+                            Task::STATE_FIXED,
+                            Task::STATE_UNDERREVIEW
+                        ]
+                    ]
+                ]);
+
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
-        return $this->render('update', [
-            'model' => $model
+        return $this->render('clone', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 

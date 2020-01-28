@@ -186,11 +186,11 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('qa')) {
-            $nav_left['qa'] = self::addMenu(Yii::t('app', 'QA'), '#', 'key ', User::hasRole('Employee'), [
-                self::addMenu(Yii::t('app', 'Home'), '//qa', 'lock', User::hasRole('Employee')),
+            $nav_left['qa'] = self::addMenu(Yii::t('app', 'QA'), '#', 'key ', User::isUser(), [
+                self::addMenu(Yii::t('app', 'Home'), '//qa', 'lock', User::isUser()),
                 self::addMenu(Yii::t('app', 'All Requests'), '//qa/request/', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Requests'), '//qa/request/my', 'lock', User::hasRole('Employee')),
-                self::addMenu(Yii::t('app', 'Bugs'), '//qa/issue', 'lock', User::hasRole('Employee'))
+                self::addMenu(Yii::t('app', 'Requests'), '//qa/request/my', 'lock', User::isUser()),
+                self::addMenu(Yii::t('app', 'Bugs'), '//qa/issue', 'lock', User::isUser())
             ]);
         }
         if (yii::$app->hasModule('asset')) {
