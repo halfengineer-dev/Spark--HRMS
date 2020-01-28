@@ -29,6 +29,7 @@
    <div class="col-md-6">
       <?php echo $form->field($model, 'name')->textInput(['maxlength' => 255]) ?>
       <?php echo $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
+      <?php echo $form->field($model, 'total_paid')->textInput(['maxlength' => 32]) ?>
       <?php echo $form->field($model, 'phone')->textInput(['maxlength' => 32]) ?>
       <?php echo $form->field($model, 'alternate_email')->textInput(['maxlength' => 255])  ?>
       <?php echo $form->field($model, 'company_name')->textInput(['maxlength' => 512])  ?>

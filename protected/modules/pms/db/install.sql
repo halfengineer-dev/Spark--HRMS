@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `email` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `total_paid` int(11) DEFAULT NULL,
   `phone` varchar(32) COLLATE utf8_unicode_ci NOT NULL,
   `alternate_email` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `company_name` varchar(512) COLLATE utf8_unicode_ci DEFAULT NULL,

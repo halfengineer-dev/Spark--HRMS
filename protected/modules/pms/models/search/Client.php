@@ -26,6 +26,7 @@ class Client extends ClientModel
                 [
                     'id',
                     'state_id',
+                    'total_paid',
                     'phone'
                 ],
                 'integer'
@@ -33,7 +34,7 @@ class Client extends ClientModel
             [
                 [
                     'company_id',
-                    'created_by_id',
+                    'created_by_id'
                 ],
                 'string'
             ],
@@ -78,27 +79,27 @@ class Client extends ClientModel
     public function search($params)
     {
         $query = ClientModel::find()->alias('c')
-        ->joinWith('company as cm')
-        ->joinWith('createdBy as cb');
-        
+            ->joinWith('company as cm')
+            ->joinWith('createdBy as cb');
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-             'sort' => [
+            'sort' => [
                 'defaultOrder' => [
                     'id' => SORT_DESC,
                     'state_id' => SORT_ASC
                 ]
-            ] 
+            ]
         ]);
-        
+
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-        
+
         $query->andFilterWhere([
-            'c.state_id' => $this->state_id,
+            'c.state_id' => $this->state_id
         ]);
-        
+
         $query->andFilterWhere([
             'like',
             'c.id',
@@ -113,6 +114,11 @@ class Client extends ClientModel
             'like',
             'c.email',
             $this->email
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.total_paid',
+            $this->total_paid
         ])
             ->andFilterWhere([
             'like',
@@ -152,14 +158,14 @@ class Client extends ClientModel
             ->andFilterWhere([
             'like',
             'cm.title',
-                $this->company_id
+            $this->company_id
         ])
             ->andFilterWhere([
             'like',
             'cb.full_name',
-                $this->created_by_id
+            $this->created_by_id
         ]);
-        
+
         return $dataProvider;
     }
 }

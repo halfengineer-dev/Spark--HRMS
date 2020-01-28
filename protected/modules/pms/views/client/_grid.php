@@ -35,6 +35,7 @@ use yii\widgets\Pjax;
             'id',
             'name',
             'email:email',
+            'total_paid',
             'phone',
             /* 'alternate_email:email',*/
             'company_name',

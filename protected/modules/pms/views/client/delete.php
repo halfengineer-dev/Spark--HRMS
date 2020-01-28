@@ -40,6 +40,7 @@ echo \app\components\TDetailView::widget([
             'id',
             'name',
             'email:email',
+            'total_paid',
             'phone',
             'alternate_email:email',
             'company_name',

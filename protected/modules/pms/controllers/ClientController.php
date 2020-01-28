@@ -180,6 +180,8 @@ class ClientController extends TController
 
         $model->email = $old->email;
 
+        //$model->total_paid = $old->total_paid;
+
         $model->phone = $old->phone;
 
         $model->alternate_email = $old->alternate_email;
