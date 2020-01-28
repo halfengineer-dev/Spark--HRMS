@@ -146,7 +146,7 @@ class Request extends \app\components\TActiveRecord
             'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-    
+
     public function getActionOptions()
     {
         $states = self::getStateOptions();
@@ -154,44 +154,44 @@ class Request extends \app\components\TActiveRecord
         foreach (self::getStateWorkflow()[$this->state_id] as $id) {
             $allowed_states[$id] = $states[$id];
         }
-        
+
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
             self::STATE_REJECTED => [
                 self::STATE_ASSIGNED,
-                self::STATE_COMPLETED,
+                self::STATE_COMPLETED
             ],
             self::STATE_ASSIGNED => [
                 self::STATE_INPROGRESS,
                 self::STATE_HOLD,
-                self::STATE_COMPLETED,
+                self::STATE_COMPLETED
             ],
             self::STATE_INPROGRESS => [
                 self::STATE_INREVIEW,
                 self::STATE_HOLD,
-                self::STATE_COMPLETED,
+                self::STATE_COMPLETED
             ],
             self::STATE_INREVIEW => [
                 self::STATE_ASSIGNED,
-                self::STATE_COMPLETED,
+                self::STATE_COMPLETED
             ],
             self::STATE_COMPLETED => [
-                self::STATE_ASSIGNED,
+                self::STATE_ASSIGNED
             ],
             self::STATE_HOLD => [
                 self::STATE_ASSIGNED,
-                self::STATE_COMPLETED,
+                self::STATE_COMPLETED
             ],
             self::STATE_CLOSED => [
                 self::STATE_ASSIGNED
             ]
         ];
     }
-    
+
     public static function getResultOptions()
     {
         return [
@@ -810,7 +810,7 @@ class Request extends \app\components\TActiveRecord
         ]);
 
         $query->andWhere([
-            'r.state_id' => self::STATE_CLOSED
+            'r.state_id' => self::STATE_COMPLETED
         ]);
         if ($company_id != null) {
             $query->joinWith('project as p')->andWhere([
