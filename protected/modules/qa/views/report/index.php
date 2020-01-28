@@ -65,7 +65,7 @@ echo Highcharts::widget([
         ),
 
         'title' => [
-            'text' => 'Test Request'
+            'text' => 'Test Requests'
         ],
         'chart' => [
             'type' => 'spline'
@@ -86,7 +86,7 @@ echo Highcharts::widget([
             ],
 
             [
-                'name' => 'Closed',
+                'name' => 'New',
                 'data' => array_values($closed)
             ],
             [

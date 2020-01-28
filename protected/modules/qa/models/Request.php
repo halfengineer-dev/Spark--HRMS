@@ -799,7 +799,22 @@ class Request extends \app\components\TActiveRecord
         }
         return $months;
     }
-
+    public static function getMonthlyOpen($month, $company_id = null)
+    {
+        $query = self::find()->alias('r');
+        $query->where([
+            'like',
+            'start_date',
+            $month
+        ]);
+      
+        if ($company_id != null) {
+            $query->joinWith('project as p')->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        return (int) $query->count();
+    }
     public static function getMonthlyClosed($month, $company_id = null)
     {
         $query = self::find()->alias('r');

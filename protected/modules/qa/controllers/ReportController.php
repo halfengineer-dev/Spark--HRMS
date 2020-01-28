@@ -55,7 +55,7 @@ class ReportController extends TController
         $months = Request::getLast12Months();
 
         foreach ($months as $m) {
-            $closed[$m] = Request::getMonthlyClosed($m, $company_id);
+            $closed[$m] = Request::getMonthlyOpen($m, $company_id);
             $pass[$m] = Request::getMonthlyResult($m, Request::RESULT_PASS, $company_id);
             $fail[$m] = Request::getMonthlyResult($m, Request::RESULT_FAIL, $company_id);
         }
