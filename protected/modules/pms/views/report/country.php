@@ -21,7 +21,14 @@ use yii\widgets\Pjax;
         ],
         'columns' => [
             'country',
-             'count',
+            'count',
+            [
+                'attribute' => 'total_paid_amount ($)',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return '$' . $data->total_paid_country;
+                }
+            ]
         ]
     ]);
     ?>

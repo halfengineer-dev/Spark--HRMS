@@ -34,6 +34,7 @@ echo TGridView::widget([
             'id',
             'name',
             'email:email',
+            'total_paid',
             'phone',
             /* 'alternate_email:email',*/
             'company_name',

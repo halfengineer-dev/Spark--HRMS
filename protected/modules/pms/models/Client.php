@@ -24,6 +24,7 @@ use app\components\World;
  * @property integer $id
  * @property string $name
  * @property string $email
+ * @property string $total_paid
  * @property string $phone
  * @property string $alternate_email
  * @property string $company_name
@@ -43,6 +44,8 @@ class Client extends \app\components\TActiveRecord
 {
 
     public $count = 0;
+
+    public $total_paid_country = 0;
 
     public function __toString()
     {
@@ -153,7 +156,7 @@ class Client extends \app\components\TActiveRecord
                 [
                     'state_id',
                     'company_id',
-                  
+                    'total_paid',
                     'created_by_id'
                 ],
                 'integer'
@@ -161,6 +164,7 @@ class Client extends \app\components\TActiveRecord
             [
                 [
                     'created_on',
+                    'total_paid',
                     'count'
                 ],
                 'safe'
@@ -259,6 +263,7 @@ class Client extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'name' => Yii::t('app', 'Name'),
             'email' => Yii::t('app', 'Email'),
+            'total_paid' => Yii::t('app', 'Total Paid'),
             'phone' => Yii::t('app', 'Phone'),
             'alternate_email' => Yii::t('app', 'Alternate Email'),
             'company_name' => Yii::t('app', 'Company Name'),
@@ -396,6 +401,7 @@ class Client extends \app\components\TActiveRecord
         $json['id'] = $this->id;
         $json['name'] = $this->name;
         $json['email'] = $this->email;
+        $json['total_paid'] = $this->total_paid;
         $json['phone'] = $this->phone;
         $json['alternate_email'] = $this->alternate_email;
         $json['company_name'] = $this->company_name;
@@ -474,6 +480,7 @@ class Client extends \app\components\TActiveRecord
 
             $model->name = $faker->text(10);
             $model->email = $faker->email;
+            $model->total_paid = $faker->total_paid;
             $model->phone = $faker->phoneNumber;
             $model->alternate_email = $faker->email;
             $model->company_name = $faker->company;
@@ -526,20 +533,14 @@ class Client extends \app\components\TActiveRecord
     public static function amountCount($company_id = null)
     {
         $query = self::find()->alias('c');
-       // $query->joinWith('invoices as in');
-       // $query->select(['*','SUM(`in`.`amount`) as count']);
-       // $query->orderBy('count DESC');
-       // $query->groupBy(['in.client_id']);
 
         if ($company_id != null) {
             $query->andWhere([
                 'c.company_id' => $company_id
             ]);
         }
-        // $query->orderBy('count DESC');
+        $query->orderBy('total_paid DESC');
 
-       // echo $query->createCommand()->rawSql;exit;
-        //VarDumper::dump($query->all());exit;
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -555,8 +556,9 @@ class Client extends \app\components\TActiveRecord
     public static function countryCount($company_id = null)
     {
         $query = self::find()->select([
-            '*',
-            'COUNT(id) AS count'
+            'country',
+            'COUNT(id) AS count',
+            'SUM(total_paid) AS total_paid_country'
         ])->groupBy([
             'country'
         ]);
@@ -565,6 +567,7 @@ class Client extends \app\components\TActiveRecord
                 'company_id' => $company_id
             ]);
         }
+        $query->groupBy('country');
         $query->orderBy('count DESC');
 
         $dataProvider = new ActiveDataProvider([
@@ -579,15 +582,21 @@ class Client extends \app\components\TActiveRecord
         return $dataProvider;
     }
 
-    public function getTotalSpend()
+    public function getTotalSpendAmount()
     {
         $query = $this->getInvoices();
 
         $query->where([
             'state_id' => Invoice::STATE_PAID
         ]);
-        return Yii::$app->formatter->asCurrency(Invoice::getTotalAmount($query), 'USD');
+        return Invoice::getTotalAmount($query);
     }
+
+    public function getTotalSpend()
+    {
+        return Yii::$app->formatter->asCurrency(self::getTotalSpendAmount(), 'USD');
+    }
+
     public function getCountry()
     {
         if (! is_numeric($this->country)) {
@@ -602,6 +611,7 @@ class Client extends \app\components\TActiveRecord
         $countries = World::countries();
         return array_combine($countries, $countries);
     }
+
     public function isAllowed()
     {
         if (User::hasRankGreaterThan(10000)) {

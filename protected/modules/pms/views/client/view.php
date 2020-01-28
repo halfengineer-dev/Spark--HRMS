@@ -45,7 +45,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'amount',
                 'format' => 'raw',
-                'value' => $model->getTotalSpend() . ' USD'
+                'value' => $model->getTotalSpend()
             ],
             [
                 'attribute' => 'company_id',

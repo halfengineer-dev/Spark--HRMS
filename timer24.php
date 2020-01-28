@@ -37,6 +37,7 @@ cmd($application, 'qa/request/report');
 // PMS module
 
 cmd($application, 'pms/timer/summary');
+cmd($application, 'pms/client/update-total-paid');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');

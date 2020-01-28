@@ -463,7 +463,7 @@ class Document extends \app\components\TActiveRecord
     public function getEmployeeRelation()
     {
         if (isset($this->employee)) {
-            return ($this->employee->gender_type_id == 0) ? 'S/o' : 'D/o';
+            return ($this->employee->gender_type_id == 0) ? 'S/O' : 'D/O';
         }
         return "{relation}";
     }
