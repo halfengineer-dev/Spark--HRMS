@@ -144,7 +144,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = Yii::$app->user->id;
+                $this->created_by_id = self::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
