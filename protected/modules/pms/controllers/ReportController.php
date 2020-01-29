@@ -206,6 +206,8 @@ class ReportController extends TController
             'DATE(i.invoiced_on)',
             $dates
         ]);
+        $dataProvider->query->orderBy('paid_on DESC');
+        
         $data = [];
         foreach ($asc_dates as $d) {
             $data['paid'][$d] = (int) Invoice::getDailyAmount($d, $company_id);

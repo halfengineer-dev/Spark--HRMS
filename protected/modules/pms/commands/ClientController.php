@@ -16,8 +16,8 @@ class ClientController extends TConsoleController
         ]);
 
         foreach ($query->each() as $client) {
+            $client->total_paid = $client->getTotalSpendAmount();           
             self::log($client . ' ==>Total Paid: ' . $client->total_paid);
-            $client->total_paid = $client->getTotalSpendAmount();
             $client->updateAttributes([
                 'total_paid'
             ]);
