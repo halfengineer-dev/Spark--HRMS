@@ -974,7 +974,7 @@ class Ticket extends \app\components\TActiveRecord
             $html .= '<ul>';
             foreach ($data->each() as $ticket) {
                 $badge = $ticket->getTimerStatus();
-                $html .= '<li>';
+                $html .= '<li title="'.$ticket.'">';
 
                 $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [ ' . date('Y-m-d', strtotime($ticket->start_date)) . ' => ' . date('Y-m-d', strtotime($ticket->start_date)) . ' ] [' . \Yii::$app->formatter->asDuration($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {

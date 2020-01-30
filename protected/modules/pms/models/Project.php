@@ -1679,21 +1679,13 @@ class Project extends \app\components\TActiveRecord
 
     public function getBugsTotalTime()
     {
-        $bugsTask = $this->getTasks()
-            ->select('id')
+        $query = $this->getTasks()
             ->andWhere([
             'type_id' => Task::TYPE_ISSUE
-        ]);
+        ])
+          ->sum('actual_time');
 
-        $timeInSeconds = Timer::find()->where([
-            'in',
-            'task_id',
-            $bugsTask
-        ])->sum('work_time');
-
-        $hours = $timeInSeconds / 3600;
-
-        return round($hours);
+        return $query;
     }
 
     public function getLastReleases($data = false)

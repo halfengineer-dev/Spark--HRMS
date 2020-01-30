@@ -1005,10 +1005,10 @@ class Task extends \app\components\TActiveRecord
 
         $html = '';
         if ($data->count()) {
-            $html .= '<ul>';
+            $html .= '<ul ';
             foreach ($data->each() as $task) {
                 $badge = $task->getTimerStatus();
-                $html .= '<li>';
+                $html .= '<li title="' . $task . '">';
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
@@ -1030,7 +1030,7 @@ class Task extends \app\components\TActiveRecord
             $html .= '<ul>';
             foreach ($request->each() as $request) {
                 $badge = $request->getTimerStatus();
-                $html .= '<li>';
+                $html .= '<li title="' . $request . '">';
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
