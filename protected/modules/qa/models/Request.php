@@ -1080,8 +1080,13 @@ class Request extends \app\components\TActiveRecord
             return true;
         }
 
-        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id)
+        if (User::hasRankGreaterThan(1000)) {
             return true;
+        }
+
+        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
+            return true;
+        }
 
         return parent::isAllowed();
     }
