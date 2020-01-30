@@ -10,6 +10,8 @@ use app\modules\attendance\models\Event;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use yii\helpers\VarDumper;
+use app\models\User;
+use app\modules\attendance\models\AccessCard;
 
 /**
  * attendance module definition class
@@ -63,5 +65,20 @@ class Module extends TModule
         Event::deleteRelatedAll([
             'user_id' => $user_id
         ]);
+    }
+
+    public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)
+    {
+        $data = [];
+
+        if ($softdelete) {
+            $card = AccessCard::find()->where([
+                'user_id' => $from_user_id
+            ])->one();
+
+            $card->state_id = AccessCard::STATE_INACTIVE;
+            $card->save();
+        }
+        return $data;
     }
 }
