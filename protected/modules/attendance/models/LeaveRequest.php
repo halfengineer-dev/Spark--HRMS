@@ -156,16 +156,15 @@ class LeaveRequest extends \app\components\TActiveRecord
         return [
             self::STATE_PENDING => [
                 self::STATE_APPROVED,
-                self::STATE_REJECTED,
-                self::STATE_CANCELLED
+                self::STATE_REJECTED
+                // self::STATE_CANCELLED
             ],
-            self::STATE_APPROVED => [
-                self::STATE_REJECTED,
-                self::STATE_CANCELLED
+            self::STATE_APPROVED => [ // self::STATE_REJECTED,
+                                       // self::STATE_CANCELLED
             ],
             self::STATE_REJECTED => [
-                self::STATE_APPROVED,
-                self::STATE_CANCELLED
+                self::STATE_APPROVED
+                // self::STATE_CANCELLED
             ],
             self::STATE_CANCELLED => []
         ];
@@ -218,18 +217,18 @@ class LeaveRequest extends \app\components\TActiveRecord
             ],
             [
                 [
-                    // 'start_date',
                     'description'
                 ],
                 'string'
             ],
 
-           /* [
+            [
                 [
                     'start_date'
                 ],
-                'validateLeave'
-            ],*/
+                'leaveValidate',
+                'on' => 'add'
+            ],
 
             [
                 [
@@ -241,7 +240,6 @@ class LeaveRequest extends \app\components\TActiveRecord
             [
                 [
                     'is_halfday',
-                    // 'is_shortleave',
                     'type_id',
                     'state_id',
                     'created_by_id'
@@ -285,9 +283,12 @@ class LeaveRequest extends \app\components\TActiveRecord
     public function scenarios()
     {
         $scenarios = parent::scenarios();
-
         $scenarios['update'] = [
             'start_date'
+        ];
+        $scenarios['add'] = [
+            'start_date',
+            'description'
         ];
 
         return $scenarios;
@@ -398,7 +399,6 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (! empty($ids)) {
             $ids = array_unique($ids);
         }
-
         return self::find()->andWhere([
             'in',
             'id',
@@ -521,6 +521,11 @@ class LeaveRequest extends \app\components\TActiveRecord
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        $start_date = explode(',', $this->start_date);
+        if (strtotime($start_date[0]) < strtotime(date('Y-m-d')) && ! User::isAdmin()) {
+            \Yii::$app->session->setFlash('info', 'You are not allowed to update leave after date is passed.');
             return false;
         }
         if (\Yii::$app instanceof yii\console\Application) {
@@ -801,6 +806,37 @@ class LeaveRequest extends \app\components\TActiveRecord
                 if ($this->is_halfday == 1 || $this->is_shortleave == 1) {
                     $this->addError($attribute, $this->getAttributeLabel(" Please apply separately for separate days in case of halfday."));
                     $valid = false;
+                }
+            }
+        }
+        return $valid;
+    }
+
+    public function leaveValidate($attribute, $params)
+    {
+        $valid = true;
+        $dates = explode(',', $this->start_date);
+        foreach ($dates as $date) {
+            $query = self::find()->where([
+                'like',
+                'start_date',
+                $date
+            ])
+                ->andWhere([
+                'created_by_id' => $this->created_by_id
+            ])
+                ->andWhere([
+                'in',
+                'state_id',
+                [
+                    self::STATE_PENDING,
+                    self::STATE_APPROVED
+                ]
+            ]);
+            foreach ($query->each() as $leave) {
+                if ($leave) {
+                    $this->addError($attribute, "Leave already applied for date '" . $date . "' cannot apply for same date again.");
+                    return false;
                 }
             }
         }
