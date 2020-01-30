@@ -303,14 +303,16 @@ class RequestController extends TController
         $requestQuery = $project->getTestRequests()->andWhere([
             'not in',
             'state_id',
-            Request::STATE_COMPLETED
+            [
+                Request::STATE_COMPLETED,
+                Request::STATE_CLOSED
+            ]
         ]);
         if ($requestQuery->count() > 0) {
             $model->addError('project_id', "Test request on this project already exist.");
         }
 
         $tasksQuery = $project->getTasks()->andWhere([
-            'platform_id' => $model->platform_id,
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
 

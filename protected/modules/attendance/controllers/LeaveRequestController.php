@@ -63,6 +63,7 @@ class LeaveRequestController extends TController
                             'ajax',
                             'pending',
                             'monthwise-leave',
+                            'cancel',
                             'monthwise-attendance'
                         ],
                         'allow' => true,
@@ -285,17 +286,6 @@ class LeaveRequestController extends TController
         $model->state_id = LeaveRequest::STATE_PENDING;
         $model->is_shortleave = false;
         $current_date = date('Y-m-d');
-
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
-
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
@@ -309,11 +299,32 @@ class LeaveRequestController extends TController
             $is_halfday = $post['LeaveRequest']['is_halfday'];
             $dates = explode(",", $new_date);
             $count = count($dates);
+            foreach ($dates as $key => $date) {
+                if ($key != 0) {
+                    if (strtotime($date . '-1 day') != strtotime($dates[$key - 1])) {
+                        $previousDay = date('l', strtotime($date . '-1 day'));
+                        if (! in_array($previousDay, [
+                            'Sunday',
+                            'Saturday'
+                        ])) {
+                            if (strtotime($dates[$key - 1]) > strtotime($date)) {
+                                $model->addError('start_date', "You are only allowed to add Leave in Incremental Order Only");
+                                return $this->render('add', [
+                                    'model' => $model
+                                ]);
+                            }
+                            $model->addError('start_date', "You are only allowed to add consecutive Leaves ");
+                            return $this->render('add', [
+                                'model' => $model
+                            ]);
+                        }
+                    }
+                }
+            }
             $end_date = ArrayHelper::getValue($dates, ($count - 1));
             if (! ($is_halfday)) {
                 $havetoapplyon = date('Y-m-d', strtotime($dates[0] . ' - 3 day'));
                 $model->start_date = $new_date;
-
                 $model->end_date = $end_date;
                 if ($model->save()) {
                     if ($current_date <= $havetoapplyon) {
@@ -435,6 +446,28 @@ class LeaveRequestController extends TController
         return $this->render('update', [
             'model' => $model
         ]);
+    }
+
+    /**
+     * Deletes an existing LeaveRequest model.
+     * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionCancel($id)
+    {
+        $model = $this->findModel($id);
+        if ($model->state_id == LeaveRequest::STATE_PENDING && $model->created_by_id == \Yii::$app->user->identity->id) {
+            $model->state_id = LeaveRequest::STATE_CANCELLED;
+
+            if ($model->save()) {
+                $model->updateHistory("Leave request cancelled by" . $model->createdBy . " on " . date('Y-m-d'));
+            }
+            return $this->redirect($model->getUrl('view'));
+        }
+        $model->addError('start_date', 'Approved leave Cannot be updated');
+        return $this->redirect($model->getUrl('view'));
     }
 
     /**

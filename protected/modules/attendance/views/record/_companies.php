@@ -10,6 +10,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\widgets\Pjax;
+use Symfony\Component\VarDumper\Cloner\VarCloner;
 
 /**
  *
@@ -137,7 +138,7 @@ $form = TActiveForm::begin([
         'rowOptions' => function ($model) {
             if ($model->isDelayed()) {
                 return [
-                    'class' => 'danger'
+                    'class' => 'lesshour'
                 ];
             }
         },

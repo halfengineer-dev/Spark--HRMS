@@ -3,6 +3,8 @@ use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Url;
+use yii\helpers\Html;
+use app\modules\attendance\models\LeaveRequest;
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\LeaveRequest */
 
@@ -17,28 +19,28 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-    <div class="card">
+	<div class="card">
 
-        <div class="leave-request-view">
+		<div class="leave-request-view">
             <?=  \app\components\PageHeader::widget(['model' => $model]); ?>
         </div>
-    </div>
+	</div>
 
-    <div class="card">
-        <div class="card-body">
-            <div class="row">
-            <div class="col-md-6">
-                <div class="card-header">
-                    <h4>Description :</h4>
-                </div>
-                <div class="card-body">
-                    <p>
+	<div class="card">
+		<div class="card-body">
+			<div class="row">
+				<div class="col-md-6">
+					<div class="card-header">
+						<h4>Description :</h4>
+					</div>
+					<div class="card-body">
+						<p>
                     <?php  echo $model->description;?>
                 </p>
-                </div>
-            </div>
+					</div>
+				</div>
 
-            <div class="col-md-6">  
+				<div class="col-md-6">  
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -71,27 +73,35 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
+    
+    <?php
+    if ($model->state_id == LeaveRequest::STATE_PENDING) {
+        echo Html::a('Cancel Leave', $model->getUrl('cancel'), [
+            'class' => 'btn btn-danger pull-right'
+        ]);
+    }
+    ?>
 </div>
-</div>
-        </div>
-    </div>
-    <div class="card">
+			</div>
+		</div>
+	</div>
+	<div class="card">
 
 
         <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions(),
-  //  'visible' => User::hasDepartment("HR") || User::hasRankGreaterThan(10000)
-]);
-?>
+        echo UserAction::widget([
+            'model' => $model,
+            'attribute' => 'state_id',
+            'states' => $model->getStateOptions()
+            // 'visible' => User::hasDepartment("HR") || User::hasRankGreaterThan(10000)
+        ]);
+        ?>
 
     </div>
-    <div class="card">
-        <div class="card-body">
-            <div class="leave-request-panel">
+	<div class="card">
+		<div class="card-body">
+			<div class="leave-request-panel">
 
 <?php
 if (User::hasRankGreaterThan(500)) {
@@ -122,8 +132,8 @@ if (User::hasRankGreaterThan(500)) {
 }
 ?>
                 </div>
-        </div>
-    </div>
+		</div>
+	</div>
 
    
         <?php echo CommentsWidget::widget(['model'=>$model]); ?>

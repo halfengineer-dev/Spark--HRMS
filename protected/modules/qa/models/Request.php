@@ -799,6 +799,7 @@ class Request extends \app\components\TActiveRecord
         }
         return $months;
     }
+
     public static function getMonthlyOpen($month, $company_id = null)
     {
         $query = self::find()->alias('r');
@@ -807,7 +808,7 @@ class Request extends \app\components\TActiveRecord
             'start_date',
             $month
         ]);
-      
+
         if ($company_id != null) {
             $query->joinWith('project as p')->andWhere([
                 'p.company_id' => $company_id
@@ -815,6 +816,7 @@ class Request extends \app\components\TActiveRecord
         }
         return (int) $query->count();
     }
+
     public static function getMonthlyClosed($month, $company_id = null)
     {
         $query = self::find()->alias('r');
@@ -1074,11 +1076,9 @@ class Request extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment("QA"))
+        if (User::hasDepartment("QA")) {
             return true;
-
-        if (User::hasRankGreaterThan(1000))
-            return true;
+        }
 
         if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id)
             return true;
