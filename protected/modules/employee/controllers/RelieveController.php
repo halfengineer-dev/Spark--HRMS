@@ -22,6 +22,9 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\components\TPdfWriter;
+use app\modules\company\models\Company;
+use app\models\Department;
 
 /**
  * RelieveController implements the CRUD actions for Relieve model.
@@ -54,6 +57,7 @@ class RelieveController extends TController
                             'index',
                             'add',
                             'view',
+                            'export-pdf',
                             'update',
                             'ajax',
                             'view'
@@ -98,6 +102,57 @@ class RelieveController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
+    }
+
+    public function actionExportPdf($id)
+    {
+        $model = Relieve::find()->where([
+            'id' => $id
+        ])->all();
+
+        $deptIt = Department::find()->select('manager_id')
+            ->where([
+            'id' => '6'
+        ])
+            ->column();
+
+        $user = User::find()->where([
+            'in',
+            'id',
+            $deptIt
+        ])->one();
+
+        $deptHr = Department::find()->select('manager_id')
+            ->where([
+            'id' => '5'
+        ])
+            ->column();
+        $userHr = User::find()->where([
+            'in',
+            'id',
+            $deptHr
+        ])->one();
+
+        $html = $this->renderPartial('export', [
+            'models' => $model,
+            'users' => $user,
+            'news' => $userHr
+        ]);
+
+        $title = "User Exit Checklist";
+        $mpdf = new TPdfWriter([
+            'mode' => 'utf-8',
+            'format' => 'A4-P',
+            'margin_left' => 20,
+            'margin_right' => 20,
+            'margin_top' => 25,
+            'margin_bottom' => 25,
+            'margin_header' => 0,
+            'margin_footer' => 0
+        ]);
+        $mpdf->WriteHTML($html);
+        $mpdf->Output($title . '.pdf', 'I');
+        exit();
     }
 
     /**
@@ -335,6 +390,25 @@ class RelieveController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
+                        $this->menu['ticket'] = [
+                            'label' => '<span class="fas fa-ticket-alt"></span>',
+                            'title' => Yii::t('app', 'Ticket For CleanUp'),
+                            'url' => [
+                                '/helpdesk/ticket/add',
+                                'id' => 6
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['export'] = [
+                            'label' => '<span class="glyphicon glyphicon-user"></span> User Exit Checklist',
+                            'title' => Yii::t('app', 'User Exit Checklist'),
+                            'url' => [
+                                'export-pdf',
+                                'id' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),

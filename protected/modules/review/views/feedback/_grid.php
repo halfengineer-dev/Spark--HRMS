@@ -76,7 +76,13 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('department_id');
                 }
             ],
-            'rating',
+            [
+                'attribute' => 'overall_rating',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getOverallRate();
+                }
+            ],
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

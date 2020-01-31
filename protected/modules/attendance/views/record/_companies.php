@@ -32,7 +32,7 @@ if (User::isAdmin()) {
 }
 ?>
 <div class="row">
-	<div class="col-sm-3">
+	<div class="col-md-3">
 		<?php
 $form = TActiveForm::begin([
     'id' => 'my-submit-form',
@@ -52,7 +52,7 @@ $form = TActiveForm::begin([
             <?php TActiveForm::end(); ?>
                       
      </div>
-	<div class="col-sm-9">
+	<div class="col-md-9">
             	 <?php
             $form = TActiveForm::begin([
                 'id' => 'my-submit-form',
@@ -66,48 +66,47 @@ $form = TActiveForm::begin([
                 ]
             ]);
             ?>
-    
-	<div class="col-sm-5">
+            
+            <div class="col-md-4">
+			<label>Month&nbsp;&nbsp;</label>
+               <?php
 
-			<label>Month&nbsp;&nbsp;</label> <br>
-			<div class="row">
-				<div class="col-sm-9">
-                 <?php
-
-                echo DatePicker::widget([
-                    'name' => 'date',
-                    'attribute' => 'date',
-                    'value' => date('Y-m'),
-                    'dateFormat' => 'yyyy-MM',
-                    'options' => [
-                        'autoclose' => true,
-                        'endDate' => date("Y-m"),
-                        'minViewMode' => 'months'
-                    ],
-                    'clientOptions' => [
-                        'maxDate' => 'yyyy-MM',
-                        'changeYear' => true
-                    ]
-                ]);
-                ?>
+            echo DatePicker::widget([
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => date('Y-m'),
+                'dateFormat' => 'yyyy-MM',
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m"),
+                    'minViewMode' => 'months'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
+            
             </div>
-				<div class="col-sm-3">
-                 <?php
+		<div class="col-md-3 mt-4">
+    		 <?php
 
-                echo '&nbsp; &nbsp';
-                echo Html::submitButton(Yii::t('app', 'Export'), [
-                    'id' => 'my-submit-form-submit',
-                    'class' => 'btn btn-success'
-                ]);
-                ?>  
-            </div>
-			</div>
+    echo '&nbsp; &nbsp';
+    echo Html::submitButton(Yii::t('app', 'Export'), [
+        'id' => 'my-submit-form-submit',
+        'class' => 'btn btn-success'
+    ]);
+    ?>
+    		</div>
 
-		</div>
+
+
 	</div>
-<?php TActiveForm::end(); ?>
-        
 </div>
+<?php TActiveForm::end(); ?>
+
+
 <div class="state-information">
 
 	<ul class="btn-group list-inline">

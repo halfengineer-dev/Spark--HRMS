@@ -15,24 +15,26 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-     'id' => 'feedback-form',
-     'options'=>[
-        'class'=>'row'
-     ]
+        'id' => 'feedback-form',
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
     ?>
     <div class="col-md-12">
-    <?php echo $form->errorSummary($model);
+    <?php
+
+    echo $form->errorSummary($model);
     ?></div>
 
-<div class="col-md-6">
+	<div class="col-md-6">
          <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
          <?php echo  $form->field($model, 'training_required')->textarea(['rows' => 6]);  ?>
          <?php echo $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
 
         
     </div>
-    <div class="col-md-6">
+	<div class="col-md-6">
      <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
 <?php
 echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
@@ -65,34 +67,21 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
     ?> 
             
          <?php
-    echo $form->field($model, 'hardwork')->widget(RangeInput::classname(), [
-        'options' => [
-            'placeholder' => '(0 - 10)'
-        ],
-        'html5Container' => [
-            'style' => '90%'
-        ],
-        'html5Options' => [
-            'min' => 0,
-            'max' => 10
-        ]
-    ]);
-    ?> 
+        echo $form->field($model, 'hardwork')->widget(RangeInput::classname(), [
+            'options' => [
+                'placeholder' => '(0 - 10)'
+            ],
+            'html5Container' => [
+                'style' => '90%'
+            ],
+            'html5Options' => [
+                'min' => 0,
+                'max' => 10
+            ]
+        ]);
+        ?> 
     
-    <?php
-    echo $form->field($model, 'rating')->widget(RangeInput::classname(), [
-        'options' => [
-            'placeholder' => '(0 - 10)'
-        ],
-        'html5Container' => [
-            'style' => '90%'
-        ],
-        'html5Options' => [
-            'min' => 0,
-            'max' => 10
-        ]
-    ]);
-    ?> 
+   
 <?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
      <?php }?>
                 </div>
@@ -100,7 +89,7 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
 
 
 
-    <div class="form-group col-md-12  text-right">
+	<div class="form-group col-md-12  text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
     <?php TActiveForm::end(); ?>

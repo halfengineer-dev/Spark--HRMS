@@ -30,14 +30,12 @@ if (User::isAdmin()) {
 }
 ?>
 <div class="row">
-	<div class="col-sm-3">
-		<label>Company&nbsp;&nbsp;</label>
-            <?php
-
-echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
+	<div class="col-md-3">
+		<label>Company</label>
+         <?php echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
             ?>
         </div>
-        <div class="col-sm-9">
+        <div class="col-md-9">
 				 <?php
     $form = TActiveForm::begin([
         'id' => 'my-submit-form',
@@ -48,41 +46,50 @@ echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()
         'method' => "GET"
     ]);
     ?>
-		<div class="col-sm-6">
+    <div class="row">
+            <div class="col-md-6">
+        		
+        
+        			<label>Month</label> <br>
+                    <?php
+        
+                    echo DatePicker::widget([
+                        'name' => 'date',
+                        'attribute' => 'date',
+                        'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
+                        'dateFormat' => 'yyyy-MM',
+                        'options' => [
+                            'autoclose' => true,
+                            'endDate' => date("Y-m"),
+                            'minViewMode' => 'months'
+                        ],
+                        'clientOptions' => [
+                            'maxDate' => 'yyyy-MM',
+                            'changeYear' => true
+                        ]
+                    ]);
+                    ?>>
+        </div>
+        <div class="col-md-3">
+        
+        	<?php echo '&nbsp; &nbsp';
+                    echo Html::submitButton(Yii::t('app', 'Export'), [
+                        'id' => 'my-submit-form-submit',
+                        'class' => 'btn btn-success'
+                    ]);
+                    ?>   
+              
+        
+        	</div>
+    
+    </div>
 		
 
-			<label>Month&nbsp;&nbsp;</label> <br>
-            <?php
-
-            echo DatePicker::widget([
-                'name' => 'date',
-                'attribute' => 'date',
-                'value' => isset($_GET['date']) && $_GET['date'] != null ? $_GET['date'] : date('Y-m'),
-                'dateFormat' => 'yyyy-MM',
-                'options' => [
-                    'autoclose' => true,
-                    'endDate' => date("Y-m"),
-                    'minViewMode' => 'months'
-                ],
-                'clientOptions' => [
-                    'maxDate' => 'yyyy-MM',
-                    'changeYear' => true
-                ]
-            ]);
-
-            echo '&nbsp; &nbsp';
-            echo Html::submitButton(Yii::t('app', 'Export'), [
-                'id' => 'my-submit-form-submit',
-                'class' => 'btn btn-success'
-            ]);
-            ?>   
-      
-
-	</div>
+</div>
 </div>
 <?php TActiveForm::end(); ?>
         
-</div>
+
 <?php Pjax::begin(['id'=>'record-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
