@@ -29,9 +29,9 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'visible' => User::isAdmin(),
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('manager_id');
+                    return $data->getRelatedDataLink('manager_id');
                 }
-                ],
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -49,7 +49,10 @@ use yii\widgets\Pjax;
                 }
             ],
             [
-                'attribute' => 'rating',
+                'attribute' => 'overall_rating',
+                'value' => function ($data) {
+                    return $data->getOverallRate();
+                },
                 'visible' => User::isAdmin()
             ],
 

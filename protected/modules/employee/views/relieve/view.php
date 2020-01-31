@@ -20,18 +20,18 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-    <div class="card">
+	<div class="card">
 
-        <div class="relieve-view">
+		<div class="relieve-view">
             <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
         </div>
-    </div>
+	</div>
 
-    <div class="card">
-        <div class="card-body">
+	<div class="card">
+		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'relieve-detail-view',
         'model' => $model,
         'options' => [
@@ -43,7 +43,7 @@ echo \app\components\TDetailView::widget([
             [
                 'attribute' => 'employee_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('employee_id')
+                'value' => $model->getRelatedDataLink('employee_id', true)
             ],
             'submit_date:date',
             'reason:html',
@@ -77,21 +77,21 @@ echo \app\components\TDetailView::widget([
 
         <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+        echo UserAction::widget([
+            'model' => $model,
+            'attribute' => 'state_id',
+            'states' => $model->getStateOptions()
+        ]);
+        ?>
 
         </div>
-    </div>
+	</div>
 
 
 
-    <div class="card">
-        <div class="card-body">
-            <div class="relieve-panel">
+	<div class="card">
+		<div class="card-body">
+			<div class="relieve-panel">
 
 <?php
 $this->context->startPanel();
@@ -101,8 +101,8 @@ $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
                 </div>
-        </div>
-    </div>
+		</div>
+	</div>
 
         <?php echo CommentsWidget::widget(['model'=>$model]); ?>
   

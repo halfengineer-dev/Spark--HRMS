@@ -1222,7 +1222,9 @@ a.btn-view-all {
 	text-align: center;
 	font-weight: 500;
 }
-
+.state-overview .green {
+	margin-bottom: 15px;
+}
 .state-overview .purple {
 	background: #1fae66;
 	color: #fff;

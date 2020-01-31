@@ -1,0 +1,144 @@
+<?php
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Visitor Detail</title>
+<link type="text/css" media="print" rel="stylesheet" href="css.css">
+<style type="text/css">
+.pull-right {
+	text-align: right;
+}
+
+img {
+	max-width: 100px;
+}
+
+.main-outer {
+	background-color: #fbfbfb;
+	background-position: center center;
+	background-size: 300px auto;
+	padding: 50px;
+}
+
+.bold {
+	font-weight: 900;
+}
+
+.tg-amwm {
+	font-weight: bold;
+	text-align: center;
+	vertical-align: top
+}
+
+.tg-yw4l {
+	vertical-align: top;
+	text-align: center;
+	font-size: 20px
+}
+</style>
+</head>
+<body>
+	<h3 class="tg-amwm">User Exit Checklist</h3>
+	  <?php
+foreach ($models as $model) {
+
+    ?>
+	<table width="100%" border="1" style="border-collapse: collapse"
+		cellpadding="3">
+		<tr>
+			<td width="50%">Name :  <?php echo $model->employee->full_name;?></td>
+			<td width="50%">Designation :  <?php echo $model->employee->designation;?></td>
+		</tr>
+		<tr>
+			<td width="50%">Emp. Code :  <?php echo $model->employee->emp_code;?></td>
+			<td width="50%">Last Working Day :  <?php echo $model->last_working_date;?></td>
+		</tr>
+	</table>
+	<br>
+	<br>
+
+
+	<table width="100%" border="1" style="border-collapse: collapse"
+		cellpadding="3">
+		<tr>
+			<td width="33.33%">Reason For Leaving The Company</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"><?php echo $model->reason;?></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Notice Period</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"><?php echo $model->employee->notice_period_days;?></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Employee D.O.J</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"><?php echo $model->employee->joining_date;?></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Employee Date Of Leaving</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"><?php echo $model->last_working_date;?></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Offfice Assets
+				<ul>
+					<li>&nbsp;Access/Identity Card</li>
+					<li>&nbsp;Laptop</li>
+					<li>&nbsp;Office Keys</li>
+					<li>&nbsp;Data Cable</li>
+				</ul>
+
+			</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Tasks</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Handed over all the details to Team Lead</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"></td>
+		</tr>
+		<tr>
+			<td width="33.33%">NDA Signed</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"></td>
+		</tr>
+
+
+		<tr>
+			<td width="33.33%">IT Clearance</td>
+			<td width="33.33%"><?= $users->full_name; ?></td>
+			<td width="33.33%"></td>
+		</tr>
+
+		<tr>
+			<td width="33.33%">HR Clearance</td>
+			<td width="33.33%"><?= $news->full_name; ?></td>
+			<td width="33.33%"></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Manager Clearance</td>
+			<td width="33.33%"><?= $model->employee->user->department->manager; ?></td>
+			<td width="33.33%"></td>
+		</tr>
+
+		<tr>
+			<td width="33.33%">Management</td>
+			<td width="33.33%"></td>
+			<td width="33.33%"></td>
+		</tr>
+	</table>
+   <?php
+}
+?>
+	<br>
+
+</body>
+</html>

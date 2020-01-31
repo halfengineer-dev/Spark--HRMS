@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class="card">
 		<div class="card-body">
-		
+		<div class="row">
 			<div class="col-md-6">
                  <p><strong>CONTENT: </strong> <?php  echo $model->content;?></p>
              </div>
@@ -53,6 +53,7 @@ $this->params['breadcrumbs'][] = (string)$model;
         ],
     ]) ?>
 
+</div>
 </div>
 
 		<?php				echo UserAction::widget ( [

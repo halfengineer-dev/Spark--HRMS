@@ -22,16 +22,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-      <div class="card">
-            <div class="feedback-view">
+	<div class="card">
+		<div class="feedback-view">
               <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
             </div>
-      </div>
+	</div>
 
-       <div class="card">
-            <div class="card-body">
+	<div class="card">
+		<div class="card-body">
 
-                 <div class="row">
+			<div class="row">
 
               <?php if (User::isAdmin()) {?>
 
@@ -39,10 +39,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                         <div class="col-md-3">
                           <?php echo $model->getFormattedContent(); ?>    
                         </div>
-                 <?php } 
-                else{?>
-                <div class="col-md-12">
-                </div>
+                 <?php
+
+} else {
+                    ?>
+                <div class="col-md-12"></div>
                 <?php }} ?>
             </div>
 
@@ -91,7 +92,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
                             ],
                             [
-                                'attribute' => 'rating',
+                                'attribute' => 'overall_rating',
+                                'value' => $model->getOverallRate(),
                                 'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
                             ],
 
@@ -139,27 +141,27 @@ $this->params['breadcrumbs'][] = (string) $model;
                         ]
                     ])?>
                 </div>
-      </div>   
+	</div>   
         
    
 
   
     <?php
-if (User::isAdmin()) {
-    echo UserAction::widget([
-        'model' => $model,
-        'attribute' => 'state_id',
-        'states' => $model->getStateOptions()
-    ]);
-}
+    if (User::isAdmin()) {
+        echo UserAction::widget([
+            'model' => $model,
+            'attribute' => 'state_id',
+            'states' => $model->getStateOptions()
+        ]);
+    }
 
-?>
+    ?>
 
      
 
       <div class="card">
-        <div class="card-body">
-          <div class="feedback-panel">
+		<div class="card-body">
+			<div class="feedback-panel">
 
                 <?php
                 $this->context->startPanel();
@@ -170,8 +172,8 @@ if (User::isAdmin()) {
                 $this->context->endPanel();
                 ?>
         </div>
-        </div>
-      </div>
+		</div>
+	</div>
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 

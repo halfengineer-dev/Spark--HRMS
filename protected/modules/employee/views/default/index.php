@@ -23,36 +23,43 @@ $this->params['breadcrumbs'][] = [
 	<!--state overview start-->
 
 	<div class="row state-overview">
-		<?php if(User::isAdmin()){?>
+	<?php if(User::isAdmin()){?>
+		<div class="col-md-3">
 		<a href="<?php echo Url::toRoute(['profile/index']);?>">
-			<div class="col-md-3">
-				<section class="card red ">
-					<div class="symbol">
-						<i class="fa fa-users"></i>
-					</div>
-					<div class="value white">
-						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php echo Profile::find ()->count ();?></h3>
-						<p>Employees</p>
-					</div>
-				</section>
+		<div class="red dashboox widget-overview">
+			<div class="value-view">
+				<h3>
+					<?php echo Profile::find ()->count ();?>	
+				</h3>
+			</div>
+			<div class="content-view">
+				Employees
+				
 			</div>
 
-		</a>	<?php }?>
-		
-		<a href="<?php echo Url::toRoute(['skill/index']);?>">
-			<div class="col-md-2">
-				<section class="card green ">
-					<div class="symbol">
-						<i class="fa fa-home"></i>
-					</div>
-					<div class="value white">
-						<h3 data-speed="1000" data-to="320" data-from="0" class="timer"><?php echo Skill::find ()->count ();?></h3>
-						<p>Skills</p>
-					</div>
-				</section>
-			</div>
-
+		</div>
 		</a>
+	</div>
+	<?php }?>
+	<div class="col-md-3">
+		<a href="<?php echo Url::toRoute(['skill/index']);?>">
+		<div class="bg-primary dashboox widget-overview">
+			<div class="value-view">
+				<h3>
+					<?php echo Skill::find ()->count ();?>
+				</h3>
+			</div>
+			<div class="content-view">
+				Skills
+			</div>
+
+		</div>
+		</a>
+	</div>
+
+	
+
+		
 	</div>
 
 
@@ -70,9 +77,7 @@ $this->params['breadcrumbs'][] = [
 	<div class="card">
 
 		<div class="card-body">
-			<div class="card-header">
-				<span class="tools pull-right"> </span>
-			</div>
+			<div class="row">
 
 			<div class="col-md-6">
 						<?php
@@ -161,6 +166,7 @@ echo Highcharts::widget([
     ]
 ]);
 ?>
+</div>
 					
 							</div>
 		</div>
