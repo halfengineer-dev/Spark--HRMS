@@ -196,28 +196,28 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('asset')) {
             $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
-        if (yii::$app->hasModule('report')) {
-            $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', (User::isAdmin()), [
-                self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Projects'), '//pms/report/project', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Employees'), '//report/user/report', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Tasks'), '//pms/report/task', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Clients'), '//pms/report/client', 'users', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Timers'), '//pms/report/timer', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'lock', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'lock', User::isAdmin())
-            ]);
-        }
+
+        $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', (User::isAdmin()), [
+            self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Missing Payments'), '//pms/report/missing', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Projects'), '//pms/report/project', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Employees'), '//report/user/report', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Tasks'), '//pms/report/task', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Clients'), '//pms/report/client', 'users', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Timers'), '//pms/report/timer', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'lock', User::isAdmin())
+        ]);
 
         if (yii::$app->hasModule('hris')) {
             $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'key ', (! User::isGuest()), [

@@ -21,7 +21,6 @@ use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
-use app\modules\pms\models\search\Client as ClientSearch;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use app\modules\pms\models\search\Project as ProjectSearch;
@@ -47,7 +46,8 @@ class ReportController extends TController
                             'project',
                             'task',
                             'invoice',
-                            'milestone'
+                            'milestone',
+                            'missing'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -71,8 +71,8 @@ class ReportController extends TController
                             'stop-all'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'Directors'
+                        'ranks' => [
+                            '>=10000'
                         ]
                     ]
                 ]
@@ -127,6 +127,83 @@ class ReportController extends TController
             ]);
         }
         return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'company_id' => $company_id,
+            'client_id' => $id
+        ]);
+    }
+
+    /**
+     * Lists all Project Summary.
+     */
+    public function actionMissing($company_id = null, $id = null)
+    {
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $queryInvoice = Invoice::find()->alias('i')->cache();
+
+        $date = date('Y-m-d', strtotime('-1 month'));
+
+        $queryInvoice->where([
+            '>',
+            'i.created_on',
+            $date
+        ]);
+
+        $queryInvoice->joinWith('project as p');
+        $queryInvoice->select('p.id');
+        if ($company_id != null) {
+            $queryInvoice->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        $dataProvider->query->andWhere([
+            'not in',
+            't.id',
+            $queryInvoice
+        ]);
+        $dataProvider->query->andWhere([
+            'not in',
+            't.state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ]);
+        $dataProvider->sort = [
+            'defaultOrder' => [
+                'state_id' => SORT_ASC,
+                'id' => SORT_DESC
+            ]
+        ];
+
+        $dataProvider->pagination->pageSize = 100;
+
+        if ($company_id != null) {
+            $dataProvider->query->andWhere([
+                't.company_id' => $company_id
+            ]);
+        }
+        if ($id != null) {
+            $dataProvider->query->andWhere([
+                'in',
+                't.client_id',
+                [
+                    '1'
+                ]
+            ]);
+        } else {
+            $dataProvider->query->andWhere([
+                'not in',
+                't.client_id',
+                [
+                    '1'
+                ]
+            ]);
+        }
+        return $this->render('missing', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
@@ -207,7 +284,7 @@ class ReportController extends TController
             $dates
         ]);
         $dataProvider->query->orderBy('paid_on DESC');
-        
+
         $data = [];
         foreach ($asc_dates as $d) {
             $data['paid'][$d] = (int) Invoice::getDailyAmount($d, $company_id);
