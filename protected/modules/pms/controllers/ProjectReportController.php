@@ -158,7 +158,7 @@ class ProjectReportController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+            return $this->redirect($model->project->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [

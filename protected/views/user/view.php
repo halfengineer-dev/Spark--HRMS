@@ -152,6 +152,10 @@ if (User::isAdmin()) {
     $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
 }
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
+$this->context->addPanelUrl('PaySlip', Url::toRoute([
+    'payroll/payslip',
+    'id' => $model->id
+]));
 $this->context->endPanel();
 ?>
 				</div>
