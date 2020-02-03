@@ -148,7 +148,7 @@ class ReportController extends TController
 
         $queryInvoice->where([
             '>',
-            'i.created_on',
+            'i.paid_on',
             $date
         ]);
 
