@@ -179,6 +179,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar-o', (User::hasRankGreaterThan(9000))),
                 self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Missing Payments'), '//pms/report/missing', 'lock', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::hasRankGreaterThan(9000)),
