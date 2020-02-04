@@ -59,7 +59,7 @@ class MilestoneController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                           '>=9000'
+                            '>=9000'
                         ]
                     ],
                     [
@@ -82,7 +82,7 @@ class MilestoneController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '@',
+                            '@'
                         ]
                     ]
                 ]
@@ -105,8 +105,7 @@ class MilestoneController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-            if (!$project->isAllowed())
-            {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $searchModel->project_id = $project->id;
@@ -162,12 +161,11 @@ class MilestoneController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            if (!$project->isAllowed())
-            {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $model->project_id = $id;
-            $model->is_extended = $project->client->getProjects()->count() > 1 ? 1:0;
+            $model->is_extended = $project->client->getProjects()->count() > 1 ? 1 : 0;
         }
 
         $model->planned_start_date = date('Y-m-d');
@@ -416,7 +414,7 @@ class MilestoneController extends TController
                         'url' => [
                             'index'
                         ],
-                         'visible' => User::hasRankGreaterThan(9000)
+                        'visible' => User::hasRankGreaterThan(9000)
                     ];
                     if ($model != null) {
 
@@ -427,6 +425,15 @@ class MilestoneController extends TController
                                 'clone',
                                 'id' => $model->id
                             ]
+                        ];
+                        $this->menu['release'] = [
+                            'label' => '<span class="glyphicon glyphicon-th"></span>',
+                            'title' => Yii::t('app', 'Release Sheet'),
+                            'url' => [
+                                '/pms/release-sheet-item/add',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',

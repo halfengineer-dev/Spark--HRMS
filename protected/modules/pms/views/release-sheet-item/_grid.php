@@ -39,6 +39,14 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
+            [
+                'attribute' => 'milestone_id',
+                'format' => 'raw',
+                // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
+                'value' => function ($data) {
+                return isset($data->milestone) ? $data->milestone : '';
+                }
+                ],
             /* 'platform_id',*/
             [
                 'attribute' => 'type_id',
