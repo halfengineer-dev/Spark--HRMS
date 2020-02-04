@@ -15,18 +15,18 @@ use yii\helpers\Html;
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
         'id' => 'release-sheet-item-form',
-             'options'=>[
-                        'class'=>'row'
-                      ]
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
-?>
+    ?>
     <div class="col-md-12">
         <?php
-    echo $form->errorSummary($model);
-    ?>
+        echo $form->errorSummary($model);
+        ?>
     </div>
 
-		<div class="col-md-9">
+	<div class="col-md-9">
 			 <?php
 
     echo $form->field($model, 'release_date')->widget(yii\jui\DatePicker::class, [
@@ -47,14 +47,12 @@ use yii\helpers\Html;
 	<div class="col-md-3">
 		
 		 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => ''])  ?>
+		 
+		  <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
 	 		
-
-
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT----']) ?>
+        <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT----']) ?>
 	 		
-
-
-	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 		
 		</div>
 

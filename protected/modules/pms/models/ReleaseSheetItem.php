@@ -22,6 +22,7 @@ use app\modules\gitlab\models\search\Commit;
  *
  * @property integer $id
  * @property integer $project_id
+ * @property integer $milestone_id
  * @property integer $platform_id
  * @property integer $type_id
  * @property integer $state_id
@@ -85,6 +86,18 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
+    public function getMilestoneOptions()
+    {
+        return self::listData($this->project->getMilestones()->all());
+    }
+
+    public function getMilestone()
+    {
+        return $this->hasOne(Milestone::className(), [
+            'id' => 'milestone_id'
+        ]);
+    }
+
     public function getStateBadge()
     {
         $list = [
@@ -144,6 +157,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 [
                     'project_id',
                     'platform_id',
+                    'milestone_id',
                     'type_id',
                     'state_id',
                     'created_by_id'
@@ -229,6 +243,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'project_id' => Yii::t('app', 'Project'),
+            'milestone_id' => Yii::t('app', 'Milestone'),
             'platform_id' => Yii::t('app', 'Platform'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
@@ -363,6 +378,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $json = [];
         $json['id'] = $this->id;
         $json['project_id'] = $this->project_id;
+        $json['milestone_id'] = $this->milestone_id;
         $json['platform_id'] = $this->platform_id;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
@@ -423,6 +439,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             $model = new self();
 
             $model->project_id = 1;
+            $model->milestone_id = 1;
             $model->platform_id = 1;
             $model->type_id = 0;
             $model->state_id = 0;

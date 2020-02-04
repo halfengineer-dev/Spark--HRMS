@@ -149,7 +149,7 @@ class ReleaseSheetItemController extends TController
             ]
         ]);
         $dataProvider->query->orderBy('project_id ASC');
-       
+
         $this->updateMenuItems($searchModel);
 
         if ($send) {
@@ -276,6 +276,8 @@ class ReleaseSheetItemController extends TController
         $model->state_id = ReleaseSheetItem::STATE_RELEASED;
 
         $model->project_id = $old->project_id;
+
+        $model->milestone_id = $old->milestone_id;
 
         $model->platform_id = $old->platform_id;
 

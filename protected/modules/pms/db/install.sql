@@ -319,6 +319,7 @@ DROP TABLE IF EXISTS `tbl_pms_release_sheet_item`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_release_sheet_item` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `project_id` int(11) NOT NULL,
+  `milestone_id` int(11) DEFAULT NULL,
   `platform_id` int(11) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
