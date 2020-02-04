@@ -168,8 +168,8 @@ class LeaveRequestController extends TController
         }
         $ids = [];
         $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
-        $months[] = date('m');
-        for ($i = 1; $i < $month; $i ++) {
+        $months = [];
+        for ($i = 1; $i <= $month; $i ++) {
             $months[] = date("m", strtotime(" -$i month"));
         }
         $leaves = LeaveRequest::find()->where([
@@ -231,23 +231,12 @@ class LeaveRequestController extends TController
         if ($month == '1') {
             $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
         }
-        $state = [
-            Record::STATE_ABSENT,
-            Record::STATE_LEAVE,
-            Record::STATE_HALFDAY,
-            Record::STATE_UNAPPROVED_HD,
-            Record::STATE_SHORTLEAVE
-        ];
 
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
             '>=',
             'a.day',
             $date
-        ])->andWhere([
-            'in',
-            'a.state_id',
-            $state
         ]);
         $this->updateMenuItems($searchModel);
         return $this->renderAjax('_attendance-list', [
