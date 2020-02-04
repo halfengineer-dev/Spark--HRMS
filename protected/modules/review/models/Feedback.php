@@ -67,7 +67,7 @@ class Feedback extends \app\components\TActiveRecord
      * return true;
      *
      * if (Yii::$app->controller->action->id == 'update')
-     * return $this->goal->user_id != Yii::$app->user->identity->id;
+     * return
      *
      * return parent::isAllowed();
      * }
@@ -79,6 +79,9 @@ class Feedback extends \app\components\TActiveRecord
         }
         if (User::hasRole('GeneralManager')) {
             return true;
+        }
+        if ($this->goal->user_id == Yii::$app->user->identity->id) {
+            return false;
         }
         if (User::hasRankGreaterThan(1000)) {
             return ($this->goal->user->type_id == Yii::$app->user->identity->type_id);

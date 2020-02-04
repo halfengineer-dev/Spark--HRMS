@@ -128,6 +128,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 						<div class=" card-body profile-panel">
 <?php
 $this->context->startPanel();
+
+if (User::isAdmin()) {
+    $this->context->addPanelUrl('Performance', Url::toRoute([
+        'user/summary',
+        'id' => $model->id
+    ]));
+    $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
+    $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
+    $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
+}
 $this->context->addPanelPage('Profile', $model, 'userProfile');
 $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model);
 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
@@ -141,16 +151,6 @@ $this->context->addPanel('Files', 'userFiles', 'File', $model);
 $this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
 $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
 $this->context->addPanel('User Feedback', 'reviewFeedbacks', 'Feedback', $model);
-
-if (User::isAdmin()) {
-    $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
-    $this->context->addPanelUrl('Performance', Url::toRoute([
-        'user/summary',
-        'id' => $model->id
-    ]));
-    $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
-    $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
-}
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->addPanelUrl('PaySlip', Url::toRoute([
     'payroll/payslip',
