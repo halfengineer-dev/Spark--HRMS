@@ -67,6 +67,7 @@ class RecordController extends TController
                             'mark',
                             'download-pdf',
                             'sync-attendence',
+                            'sync-user-attendance',
                             'index',
                             'calendar',
                             'report',
@@ -592,6 +593,15 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                    $this->menu['sync-user-attendance'] = [
+                        'label' => '<span class="glyphicon glyphicon-ok"></span> Sync Record',
+                        'title' => Yii::t('app', 'Sync Record'),
+                        'url' => [
+                            'sync-user-attendance',
+                            'id' => $model->id
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
                     $this->menu['verify'] = [
                         'label' => '<span class="glyphicon glyphicon-ok"></span> Verify',
                         'title' => Yii::t('app', 'Verify'),
@@ -833,8 +843,6 @@ class RecordController extends TController
                     'exit_date' => null
                 ]
             ]);
-            
-          
         }
 
         foreach ($profile->each() as $user) {
@@ -895,6 +903,16 @@ class RecordController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionSyncUserAttendance($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->syncUserAttendance();
+
+        Yii::$app->session->setFlash('info', "Attendance synced sussessfully");
+        $this->redirect($model->getUrl());
     }
 
     public function actionMark($date = null, $user_id = null, $cid = 1)

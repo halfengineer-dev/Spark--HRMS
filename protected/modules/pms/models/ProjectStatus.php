@@ -319,7 +319,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             'task_id' => 'id'
         ]);
     }
-    
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -790,5 +790,41 @@ class ProjectStatus extends \app\components\TActiveRecord
             ]);
         }
         return $dataProvider;
+    }
+
+    public function getProjectCommits()
+    {
+        $query = PmsTimer::find()->alias('m')
+            ->joinWith('task as t')
+            ->where([
+            'm.created_by_id' => \Yii::$app->user->id,
+            't.project_id' => $this->project_id
+        ]);
+
+        $query->andWhere([
+            'like',
+            'DATE(`m`.`created_on`)',
+            date('Y-m-d')
+        ]);
+
+        $tasks = [];
+
+        foreach ($query->each() as $timer) {
+
+            if ($timer->state_id != PmsTimer::STATE_STOP) {
+                $timer->stopTimer();
+            }
+            $tasks[$timer->task->id] = $timer->task;
+        }
+        if (empty($tasks)) {
+            return false;
+        }
+        foreach ($tasks as $task) {
+            if ($task->todaysCommits) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
