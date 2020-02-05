@@ -248,6 +248,7 @@ class Project extends \app\components\TActiveRecord
             ],
             self::STATE_HOLD => [
                 self::STATE_DEV,
+                self::STATE_MAINTANCE,
                 self::STATE_FAILED
             ],
             self::STATE_CLOSED => [
