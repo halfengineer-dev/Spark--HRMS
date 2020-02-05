@@ -828,20 +828,25 @@ class Record extends \app\components\TActiveRecord
         ]);
 
         $count = $query->count();
-        foreach ($query->each() as $key => $event) {
-            if ($key == 0) {
-                $in_time = strtotime($event->date . " " . $event->time);
+        if ($count > 0) {
+            die;
+            foreach ($query->each() as $key => $event) {
+                if ($key == 0) {
+                    $in_time = strtotime($event->date . " " . $event->time);
+                }
+                if (($count - 1) == $key) {
+                    $out_time = strtotime($event->date . " " . $event->time);
+                }
             }
-            if (($count - 1) == $key) {
-                $out_time = strtotime($event->date . " " . $event->time);
-            }
+            $this->in_time = $in_time;
+            $this->out_time = $out_time;
+            $this->total_time = $out_time - $in_time;
+            $this->type_id = self::TYPE_AUTO;
+            $this->state_id = $this->getAttendanceState($this);
+        } else {
+            $this->state_id = self::STATE_ABSENT;
         }
-        $this->in_time = $in_time;
-        $this->out_time = $out_time;
-        $this->total_time = $out_time - $in_time;
-        $this->type_id = self::TYPE_AUTO;
-        $this->state_id = $this->getAttendanceState($this);
-        $this->save(false);
+        $this->save();
 
         return $this;
     }
