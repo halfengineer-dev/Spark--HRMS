@@ -170,7 +170,7 @@ class LeaveRequestController extends TController
         $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
         $months = [];
         for ($i = 1; $i <= $month; $i ++) {
-            $months[] = date("m", strtotime(" -$i month"));
+            $months[] = date("Y-m", strtotime(" -$i month"));
         }
         $leaves = LeaveRequest::find()->where([
             'created_by_id' => $leave->created_by_id
@@ -189,7 +189,7 @@ class LeaveRequestController extends TController
             foreach ($leaves as $leave) {
                 $dates = explode(",", $leave->start_date);
                 foreach ($dates as $leave_date) {
-                    $leave_month = date('m', strtotime($leave_date));
+                    $leave_month = date('Y-m', strtotime($leave_date));
                     if (in_array($leave_month, $months)) {
                         $ids[] = $leave->id;
                     }
@@ -227,7 +227,7 @@ class LeaveRequestController extends TController
             $params['Record']['user_id'] = $user->id;
         }
         $present = date('Y-m');
-        $date = date("Y-m-01", strtotime("-{$month} month", strtotime($present)));
+        $date = date("Y-m-d", strtotime("-{$month} month", strtotime($present)));
         if ($month == '1') {
             $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
         }

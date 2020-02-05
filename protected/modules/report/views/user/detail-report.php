@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ?>
 <div class="wrapper">
 	<div class="card">
-	<header class="card-header head-border"> <?php echo Yii::t('app','Detailed Report');?> </header>
+		<header class="card-header head-border"> <?php echo Yii::t('app','Detailed Report');?> </header>
 		<div class="card-body">
 			    <?php
     echo Tabs::widget([
@@ -27,18 +27,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                 'label' => 'Users Status Sent',
                 'content' => $this->render('_user-status', [
                     'dataProvider' => $dataProvider,
-                    'tab' => 2,
+                    'tab' => 2
                 ])
             ],
             [
                 'label' => 'Users Status Not Sent',
                 'content' => $this->render('_status-notsent', [
                     'dataProvider' => UserStatus::getNotSent($date),
-                    'tab' => 1,
+                    'date' => $date,
+                    'tab' => 1
                 ])
-            ],
-          
-                 
+            ]
         ],
         'options' => [
             'tag' => 'div'

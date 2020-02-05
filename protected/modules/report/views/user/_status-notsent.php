@@ -2,6 +2,7 @@
 use app\components\TGridView;
 use app\models\User;
 use yii\widgets\Pjax;
+use app\modules\attendance\models\Record;
 /**
  *
  * @var yii\web\View $this
@@ -71,8 +72,12 @@ echo TGridView::widget([
             'attribute' => 'User State',
             'format' => 'raw',
             'filter' => isset($searchModel) ? $searchModel->getUserStateOptions() : null,
-            'value' => function ($data) {
-                return $data->getUserStateBadge();
+            'value' => function ($data) use ($date) {
+                $state = Record::find()->where([
+                    'user_id' => $data->id,
+                    'day' => $date
+                ])->one();
+                return ($state) ? $state->getStateBadge()  : '';
             }
         ],
         'created_on:datetime',

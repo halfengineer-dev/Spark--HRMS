@@ -17,6 +17,7 @@ use app\models\UserStatus;
 use Exception;
 use Yii;
 use yii\data\ActiveDataProvider;
+use attendance;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -381,7 +382,9 @@ class Record extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
         if ($this->is_verified && ! User::isAdmin()) {
             return false;
         }
@@ -718,10 +721,12 @@ class Record extends \app\components\TActiveRecord
                 ]);
                 $previousDateDay = date('l', strtotime($previousDate));
                 if ($previousDateDay != "Sunday") {
-
                     if ($attendence != null && ! ($attendence->is_verified)) {
                         self::log("Updating user :$active_user  Attandance date: " . $previousDate);
                         $attendence->getTotalTime();
+                        if ($attendence->total_time > 0 && $attendence->state_id == Record::STATE_ABSENT) {
+                            $attendence->state_id = Record::STATE_PRESENT;
+                        }
                         $attendence->save();
                     }
                 }
@@ -803,10 +808,20 @@ class Record extends \app\components\TActiveRecord
 
     public function syncUserAttendance()
     {
-        $query = Event::find()->where([
-            'user_id' => $this->user_id,
-            'date' => $this->day
-        ])->orderBy('created_on ASC');
+        $start_date = date("Y-m-d 08:00:00", strtotime($this->day));
+        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($this->day)));
+
+        $query = Event::find()->active()
+            ->where([
+
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'between',
+            'created_on',
+            $start_date,
+            $end_date
+        ]);
 
         $count = $query->count();
         foreach ($query->each() as $key => $event) {
@@ -820,11 +835,103 @@ class Record extends \app\components\TActiveRecord
         }
         $this->in_time = $in_time;
         $this->out_time = $out_time;
-        $this->updateAttributes([
-            'in_time',
-            'out_time'
-        ]);
+        $this->total_time = $out_time - $in_time;
+        $this->type_id = self::TYPE_AUTO;
+        $this->save(false);
 
         return true;
     }
+
+    public static function syncMonth($date)
+    {
+        $active_users = User::find()->alias('u')->joinWith('profile as p');
+        $active_users->andWhere([
+            '!=',
+            'u.role_id',
+            User::ROLE_ADMIN
+        ]);
+        // / to ignore user user joined later than this date and exit before this date
+        $active_users->andWhere([
+            '<=',
+            'p.joining_date',
+            $date
+        ]);
+        $active_users->andWhere([
+            'or',
+            [
+                '>=',
+                'p.exit_date',
+                $date
+            ],
+            [
+
+                'p.exit_date' => null
+            ]
+        ]);
+        {
+            // update previous day attendance
+            $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
+            $previousDateDay = date('l', strtotime($previousDate));
+
+            foreach ($active_users->each() as $active_user) {
+
+                $attendence = self::findOne([
+                    'day' => $previousDate,
+                    'user_id' => $active_user->id
+                ]);
+                if (!in_array($previousDateDay,[ 'Sunday','Saturday'])) {
+                    if ($attendence != null) {
+
+                    self::log("Updating user :$active_user  Attandance date: " . $previousDate);
+                    $attendence->getTotalTime();
+                    $attendence->state_id = self::STATE_ABSENT;
+                    $onLeave = LeaveRequest::find()->where([
+                        'created_by_id' => $active_user->id,
+                        'state_id' => LeaveRequest::STATE_APPROVED
+                    ])
+                        ->andWhere(new \yii\db\Expression('FIND_IN_SET(:date,start_date)'))
+                        ->addParams([
+                        ':date' => $previousDate
+                    ])
+                        ->one();
+
+                    if (! empty($onLeave)) {
+                        $attendence->state_id = ($onLeave->is_halfday) ? self::STATE_HALFDAY : self::STATE_LEAVE;
+                    }
+                    if ($attendence->total_time > 0) {
+                        $attendence->state_id = self::STATE_PRESENT;
+                        if ($onLeave) {
+                            $attendence->state_id = self::STATE_HALFDAY;
+                        }
+                        // / mark short leave in moring hour are less than 5:30 hours
+                        if ((int) $attendence->total_time < (int) 19800) {
+                            $attendence->state_id = self::STATE_ABSENT;
+                        }
+                        // // mark short leave in moring hour are less than 7:30 hours
+                        if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
+                            if (! $onLeave) {
+                                $attendence->state_id = self::STATE_UNAPPROVED_HD;
+                            }
+                        }
+
+                        if ((int) $attendence->total_time > 27000 && (int) $attendence->total_time < 34200) {
+                            if (! $onLeave) {
+                                $attendence->state_id = self::STATE_SHORTLEAVE;
+                            }
+                        }
+                    }
+
+                    $holiday = Holiday::find()->where([
+                        'day' => $previousDate
+                    ])->one();
+
+                    if ($holiday) {
+                        $attendence->state_id = self::STATE_OFFICIAL_OFF;
+                    }
+                    $attendence->save();
+                }
+            }
+        }
+    }
+}
 }

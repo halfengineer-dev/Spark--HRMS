@@ -248,6 +248,7 @@ class Project extends \app\components\TActiveRecord
             ],
             self::STATE_HOLD => [
                 self::STATE_DEV,
+                self::STATE_MAINTANCE,
                 self::STATE_FAILED
             ],
             self::STATE_CLOSED => [
@@ -568,6 +569,13 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getReleases()
+    {
+        return $this->hasMany(ReleaseSheetItem::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -649,7 +657,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(ReleaseSheetItem::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ])->cache()->orderBy('release_date DESC');
     }
 
     /**
@@ -1204,10 +1212,15 @@ class Project extends \app\components\TActiveRecord
 
     public function closeTasks()
     {
-        foreach ($this->getTasks()->each() as $model) {
+        $query = $this->getTasks()->andWhere([
+            '!=',
+            'state_id',
+            Task::STATE_CLOSED
+        ]);
+        foreach ($query->each() as $model) {
             $model->state_id = Task::STATE_CLOSED;
-            $model->conclusion = "Task is Completed";
-            $model->save();
+            $model->conclusion = "Project  is Closed";
+            $model->save(false);
         }
     }
 
@@ -1683,7 +1696,7 @@ class Project extends \app\components\TActiveRecord
             ->andWhere([
             'type_id' => Task::TYPE_ISSUE
         ])
-          ->sum('actual_time');
+            ->sum('actual_time');
 
         return $query;
     }

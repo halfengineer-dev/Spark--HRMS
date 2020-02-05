@@ -53,7 +53,7 @@ foreach ($models as $model) {
 		</tr>
 		<tr>
 			<td width="50%">Emp. Code :  <?php echo $model->employee->emp_code;?></td>
-			<td width="50%">Last Working Day :  <?php echo $model->last_working_date;?></td>
+			<td width="50%">Department :  <?php echo $model->employee->user->department;?></td>
 		</tr>
 	</table>
 	<br>
@@ -63,10 +63,11 @@ foreach ($models as $model) {
 	<table width="100%" border="1" style="border-collapse: collapse"
 		cellpadding="3">
 		<tr>
-			<td width="33.33%">Reason For Leaving The Company</td>
+			<td width="33.33%">Last Working Day</td>
 			<td width="33.33%"></td>
-			<td width="33.33%"><?php echo $model->reason;?></td>
+			<td width="33.33%"><?php echo $model->last_working_date;?></td>
 		</tr>
+
 		<tr>
 			<td width="33.33%">Notice Period</td>
 			<td width="33.33%"></td>

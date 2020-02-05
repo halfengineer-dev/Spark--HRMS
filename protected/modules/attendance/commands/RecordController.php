@@ -186,14 +186,16 @@ class RecordController extends TConsoleController
         }
     }
 
-    public function actionSyncMonth($ym = '2019-10')
+    public function actionSyncMonth($ym = '2020-01')
     {
         $date = date('Y-m-d', strtotime($ym));
-
         $i = 0;
         while ($i < 31) {
             self::log("Updating Attendence for date :" . $date);
-            Record::sync($date);
+            if (strtotime($date) == strtotime(date('Y-m-d'))) {
+                return;
+            }
+            Record::syncMonth($date);
             $date = date('Y-m-d', strtotime('+1 day', strtotime($date)));
             $i ++;
         }
@@ -279,38 +281,6 @@ class RecordController extends TConsoleController
         foreach ($leaves->each() as $leave) {
             $leave->state_id = LeaveRequest::STATE_REJECTED;
             $leave->save();
-        }
-    }
-
-    /**
-     * Creating Report for update attendance record of last day
-     */
-    public function actionUpdateReport()
-    {
-        $date = date('Y-m-d', strtotime('-1 day' . date('Y-m-d')));
-
-        $query = Record::find()->where([
-            'day' => $date,
-            'type_id' => Record::TYPE_MANUAL,
-        ]);
-        $updatedRecords = [];
-        foreach ($query->each() as $record) {
-            self::log('Fetching record of ' . $record->user_id . " for " . $date);
-            $updatedRecords[] = $record;
-        }
-
-        if (! empty($updatedRecords)) {
-            $to = \Yii::$app->params['adminEmail'];
-            $sub = '[Attendance]' . "Updated Attendance Report - " . $date;
-            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/updated-attendance.php', [
-                'models' => $updatedRecords,
-                'date' => $date
-            ]);
-            EmailQueue::add([
-                'to' => $to,
-                'subject' => $sub,
-                'html' => $message
-            ], true);
         }
     }
 }

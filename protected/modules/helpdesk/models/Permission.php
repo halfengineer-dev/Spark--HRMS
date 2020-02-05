@@ -771,7 +771,7 @@ class Permission extends \app\components\TActiveRecord
             $html .= '<ul>';
             foreach ($data->each() as $permission) {
                 $badge = $permission->getTimerStatus();
-                $html .= '<li  title="'.$permission.'">';
+                $html .= '<li  title="' . $permission->title . '">';
                 if ($permission->isDelayed()) {
                     $html .= "<span class='badge badge-danger'> Delayed </span> &nbsp;";
                 }

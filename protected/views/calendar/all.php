@@ -28,14 +28,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<div class="card">
 			<div class="card-body">
 				<div class="content-section clearfix">
-						
-						 <?php
-						    $JSEventClick = <<<EOF
-						function(calEvent, jsEvent, view) {
-						 window.location.href = calEvent.url;
-						}
-						EOF;
-						    ?>
 						    
 						    
 							<?php
@@ -48,7 +40,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 							        'ajaxEvents' => Url::to([
 							            '/timetrack/default/jsoncalendar'
 							        ]),
-							        'eventClick' => new JsExpression($JSEventClick)
 							    ]
 							]);
 						?>

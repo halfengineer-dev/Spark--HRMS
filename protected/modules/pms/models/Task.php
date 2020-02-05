@@ -246,7 +246,7 @@ class Task extends \app\components\TActiveRecord
             self::PRIORITY_MEDIUM => "Medium",
             self::PRIORITY_LOW => "Low",
             self::PRIORITY_HIGH => "High",
-            self::PRIORITY_CRITICAL => "Critical"
+            self::PRIORITY_CRITICAL => "Client"
         ];
     }
 
@@ -1008,7 +1008,7 @@ class Task extends \app\components\TActiveRecord
             $html .= '<ul ';
             foreach ($data->each() as $task) {
                 $badge = $task->getTimerStatus();
-                $html .= '<li title="' . $task . '">';
+                $html .= '<li title="' .$task->title . '">';
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
@@ -1030,7 +1030,7 @@ class Task extends \app\components\TActiveRecord
             $html .= '<ul>';
             foreach ($request->each() as $request) {
                 $badge = $request->getTimerStatus();
-                $html .= '<li title="' . $request . '">';
+                $html .= '<li title="' . $request->title . '">';
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
