@@ -85,7 +85,7 @@ echo \app\components\TDetailView::widget([
 	
 		</div>
 		</div>
-		</div>
+	
     
 
 		<?php
