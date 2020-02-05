@@ -17,6 +17,7 @@ use app\models\UserStatus;
 use Exception;
 use Yii;
 use yii\data\ActiveDataProvider;
+use attendance;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -512,6 +513,9 @@ class Record extends \app\components\TActiveRecord
         if ($this->total_time) {
             return Yii::$app->formatter->asDuration($this->total_time);
         }
+        if ($this->in_time) {
+            return \Yii::$app->formatter->asDuration(strtotime(date('Y-m-d H:i:s')) - $this->in_time);
+        }
     }
 
     public function getTotalTime()
@@ -715,44 +719,15 @@ class Record extends \app\components\TActiveRecord
                 ]);
                 $previousDateDay = date('l', strtotime($previousDate));
                 if ($previousDateDay != "Sunday") {
-
                     if ($attendence != null && ! ($attendence->is_verified)) {
                         self::log("Updating user :$active_user  Attandance date: " . $previousDate);
-                        // / if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
-
                         $attendence->getTotalTime();
+                        if ($attendence->total_time > 0 && $attendence->state_id == Record::STATE_ABSENT) {
+                            $attendence->state_id = Record::STATE_PRESENT;
+                        }
                         $attendence->save();
-                        // }
                     }
                 }
-                // if ($previousDateDay == "Sunday") {
-                // if ($attendence->state_id == Record::STATE_ABSENT) {
-                // $getSaturday = date('Y-m-d', strtotime('-2 day', strtotime($previousDate)));
-                // $attendence = Record::findOne([
-                // 'day' => $getSaturday,
-                // 'state_id' =>Record::STATE_ABSENT,
-                // 'user_id' => $active_user->id
-                // ])->one();
-
-                // if($attendence){
-                // $attendence->state_id = '';
-                // }
-                // }
-                // }
-                // elseif ($previousDateDay == "Monday") {
-                // if ($attendence->state_id == Record::STATE_ABSENT) {
-                // $getSaturday = date('Y-m-d', strtotime('-2 day', strtotime($previousDate)));
-                // $attendence = Record::findOne([
-                // 'day' => $getSaturday,
-                // 'state_id' =>Record::STATE_ABSENT,
-                // 'user_id' => $active_user->id
-                // ])->one();
-
-                // if($attendence){
-                // $attendence->state_id = '';
-                // }
-                // }
-                // }
             }
         }
 
@@ -827,5 +802,32 @@ class Record extends \app\components\TActiveRecord
             $date
         ]);
         return $records->count();
+    }
+
+    public function syncUserAttendance()
+    {
+        $query = Event::find()->where([
+            'user_id' => $this->user_id,
+            'date' => $this->day
+        ])->orderBy('created_on ASC');
+
+        $count = $query->count();
+        foreach ($query->each() as $key => $event) {
+            if ($key == 0) {
+                $in_time = strtotime($event->date . " " . $event->time);
+            }
+
+            if (($count - 1) == $key) {
+                $out_time = strtotime($event->date . " " . $event->time);
+            }
+        }
+        $this->in_time = $in_time;
+        $this->out_time = $out_time;
+        $this->updateAttributes([
+            'in_time',
+            'out_time'
+        ]);
+
+        return true;
     }
 }

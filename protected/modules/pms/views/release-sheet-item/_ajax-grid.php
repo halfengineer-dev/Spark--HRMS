@@ -34,6 +34,15 @@ use yii\helpers\Url;
                                 return $data->getRelatedDataLink('project_id');
                             }
                         ],
+
+                        [
+                            'attribute' => 'milestone_id',
+                            'format' => 'raw',
+                            // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
+                            'value' => function ($data) {
+                                return isset($data->milestone) ? $data->milestone : '';
+                            }
+                        ],
                         [
                             'attribute' => 'Manager',
                             'value' => function ($data) {
@@ -99,7 +108,7 @@ use yii\helpers\Url;
                 ]);
                 ?>
             <?php Pjax::end(); ?>
-      
+
 <div class="col-12">
 	<?php
 if (User::hasRankGreaterThan('9000') || User::isAdmin()) {

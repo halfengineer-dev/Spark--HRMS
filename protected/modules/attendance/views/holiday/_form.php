@@ -14,19 +14,21 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-   //     'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'holiday-form',
-         'options'=>[
-          'class'=>'row'
-           ]
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
 
-  ?>
+    ?>
  <div class="col-md-12">
-      <?php echo $form->errorSummary($model);
+      <?php
+
+echo $form->errorSummary($model);
     ?>
  </div>
-<div class="col-md-6">
+	<div class="col-md-6">
 
 		 <?php
 
@@ -37,7 +39,7 @@ echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
     ],
     'clientOptions' => [
         'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+        'maxDate' => date('Y-m-d', strtotime('+332 days')),
         'changeMonth' => true,
         'changeYear' => true
     ]
@@ -48,19 +50,19 @@ echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
  <?php echo $form->field($model, 'is_working')->checkbox()//$form->field($model, 'is_working')->widget(kartik\widgets\SwitchInput::class,[]) ?>
 	 		
 </div>
-<div class="col-md-6">
-			<div class="card task-conclusion">
-				<h3>Guidelines:</h3>
-    			<div class="card-body">
-    				<ul class="pl-0">
-    					<li>Mention day when the holiday occurs..</li>
-            			<li>Mention title of holiday..</li>
-            			<li>Mention whether the office is working or not..</li>
-            			
-            		</ul>
-    			</div>
+	<div class="col-md-6">
+		<div class="card task-conclusion">
+			<h3>Guidelines:</h3>
+			<div class="card-body">
+				<ul class="pl-0">
+					<li>Mention day when the holiday occurs..</li>
+					<li>Mention title of holiday..</li>
+					<li>Mention whether the office is working or not..</li>
+
+				</ul>
 			</div>
-</div>
+		</div>
+	</div>
 
   <?php if(User::isAdmin()){?>	 <?php /*echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) */ ?>
 	 <?php }?>		

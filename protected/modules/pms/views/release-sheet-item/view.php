@@ -39,6 +39,15 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id')
             ],
+
+            [
+                'attribute' => 'milestone_id',
+                'format' => 'raw',
+                // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
+                'value' => function ($data) {
+                    return isset($data->milestone) ? $data->milestone : '';
+                }
+            ],
             [
                 'attribute' => 'platform_id',
                 'value' => $model->getPlatform(),
@@ -85,7 +94,6 @@ $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);
 $this->context->addPanel('Test Requests', 'testRequests', 'Request', $model, null, false);
-
 
 $this->context->endPanel();
 ?>

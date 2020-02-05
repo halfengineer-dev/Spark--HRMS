@@ -67,6 +67,7 @@ class RecordController extends TController
                             'mark',
                             'download-pdf',
                             'sync-attendence',
+                            'sync-user-attendance',
                             'index',
                             'calendar',
                             'report',
@@ -76,7 +77,8 @@ class RecordController extends TController
                             'verify',
                             'absent-report',
                             'attendance-record',
-                            'event-list'
+                            'event-list',
+                            'updation-report'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -535,6 +537,7 @@ class RecordController extends TController
                     ];
                 }
                 break;
+            case "updation-report":
             case 'calendar':
                 {
                     $this->menu['manage'] = [
@@ -589,6 +592,15 @@ class RecordController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['sync-user-attendance'] = [
+                        'label' => '<span class="glyphicon glyphicon-ok"></span> Sync Record',
+                        'title' => Yii::t('app', 'Sync Record'),
+                        'url' => [
+                            'sync-user-attendance',
+                            'id' => $model->id
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
@@ -833,8 +845,6 @@ class RecordController extends TController
                     'exit_date' => null
                 ]
             ]);
-            
-          
         }
 
         foreach ($profile->each() as $user) {
@@ -895,6 +905,16 @@ class RecordController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionSyncUserAttendance($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->syncUserAttendance();
+
+        Yii::$app->session->setFlash('info', "Attendance synced sussessfully");
+        $this->redirect($model->getUrl());
     }
 
     public function actionMark($date = null, $user_id = null, $cid = 1)
@@ -1051,6 +1071,30 @@ class RecordController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'date' => $date
+        ]);
+    }
+
+    /**
+     * Creating Report for update attendance record of last day
+     */
+    public function actionUpdationReport()
+    {
+        $searchModel = new RecordSearch();
+        $dataProvider = $searchModel->searchAttendance(Yii::$app->request->queryParams);
+        $subQuery = Record::find()->select('id')->where([
+            'type_id' => Record::TYPE_MANUAL
+        ]);
+
+        $dataProvider->query->andWhere([
+            'in',
+            'a.id',
+            $subQuery
+        ]);
+
+        $this->updateMenuItems();
+        return $this->render('updation-report', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 }

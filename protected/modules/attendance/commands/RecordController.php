@@ -139,8 +139,7 @@ class RecordController extends TConsoleController
      */
     public function actionBreakReport()
     {
-        
-        self::log( __FUNCTION__. 'Generating Break report');
+        self::log(__FUNCTION__ . 'Generating Break report');
         $date = date("Y-m-d");
         $active_users = User::findActive();
         $attends = [];
@@ -199,29 +198,31 @@ class RecordController extends TConsoleController
             $i ++;
         }
     }
+
     public function actionUnlock()
     {
         self::log(__FUNCTION__ . 'Locking Attendance');
         $date = date('Y-m', strtotime('-30 days'));
-        
+
         $records = Record::find()->where([
             'is_verified' => Record::IS_VERIFIED
         ])->andWhere([
             '>=',
             'day',
-            $date .'-01'
+            $date . '-01'
         ]);
         self::log('Getting Attendance of date ' . $date);
-        
+
         foreach ($records->each() as $record) {
             self::log('Unlock Verify Attendance of user ' . $record->user_id . ' for date ' . $record->day);
             $record->is_verified = Record::IS_NOT_VERIFED;
-            
+
             $record->updateAttributes([
                 'is_verified'
             ]);
         }
     }
+
     /**
      * Auto verify attendance create three day ago
      *
@@ -240,14 +241,20 @@ class RecordController extends TConsoleController
             $date
         ]);
         self::log('Getting Attendance of date ' . $date);
+        $previousDate = date('l', strtotime('-1 day' . date('Y-m-d')));
+        $weeklyOffs = [
+            'Saturaday',
+            'Sunday'
+        ];
+        if (! in_array($previousDate, $weeklyOffs)) {
+            foreach ($records->each() as $record) {
+                self::log('Verify Attendance of user ' . $record->user_id . ' for date ' . $record->day);
+                $record->is_verified = Record::IS_VERIFIED;
 
-        foreach ($records->each() as $record) {
-            self::log('Verify Attendance of user ' . $record->user_id . ' for date ' . $record->day);
-            $record->is_verified = Record::IS_VERIFIED;
-
-            $record->updateAttributes([
-                'is_verified'
-            ]);
+                $record->updateAttributes([
+                    'is_verified'
+                ]);
+            }
         }
     }
 
@@ -274,5 +281,7 @@ class RecordController extends TConsoleController
             $leave->save();
         }
     }
+
+   
 }
 

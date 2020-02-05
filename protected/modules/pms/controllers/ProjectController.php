@@ -55,7 +55,6 @@ class ProjectController extends TController
                             'archived',
                             'delete',
                             'mass',
-                            'mark-fixed',
                             'close-all'
                         ],
                         'allow' => true,
@@ -112,7 +111,7 @@ class ProjectController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
 
-        $tasksQuery = $model->getTasks()->where([
+        $tasksQuery = $model->getTasks()->andWhere([
             'state_id' => Task::STATE_UNDERREVIEW
         ]);
 
@@ -121,7 +120,10 @@ class ProjectController extends TController
         if ($count > 0) {
             foreach ($tasksQuery->each() as $task) {
                 $task->state_id = Task::STATE_CLOSED;
-                $task->save();
+                if  (! $task->save(false))
+                {
+                    $count--;
+                }
             }
             Yii::$app->session->setFlash('success', $count . '  task(s) have been marked closed successfully!');
         } else {
@@ -129,28 +131,6 @@ class ProjectController extends TController
         }
 
         $this->redirect($model->getUrl());
-    }
-
-    public function actionMarkFixed($id)
-    {
-        $model = $this->findModel($id);
-
-        $tasksQuery = Task::find()->where([
-            'project_id' => $model->id,
-            'state_id' => Task::STATE_UNDERREVIEW
-        ]);
-
-        $count = $tasksQuery->count();
-
-        if ($count > 0) {
-            foreach ($tasksQuery->each() as $task) {
-                $task->state_id = Task::STATE_CLOSED;
-                $task->save();
-            }
-            $this->redirect($model->getUrl());
-        } else {
-            Yii::$app->session->setFlash('info', 'No under-review tasks found for this project!');
-        }
     }
 
     public function actionArchived($id, $restore = null)
