@@ -32,8 +32,8 @@ class Module extends TModule
         return TController::addMenu(\Yii::t('app', 'Reviews'), '#', 'key ', User::hasRankGreaterThan('1000'), [
             TController::addMenu(\Yii::t('app', 'Home'), '//review', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Goals'), '//review/goal/manage', 'plug', User::hasDepartment('HR')),
-          TController::addMenu(\Yii::t('app', 'Monthly Feedbacks'), '//review/feedback', 'plug', User::hasRankGreaterThan('1000')),
-       TController::addMenu(\Yii::t('app', ' Feedbacks'), '//review/feedback/team-monthly-review', 'plug', User::hasRankGreaterThan('1000')),     
+            TController::addMenu(\Yii::t('app', 'Monthly Feedbacks'), '//review/feedback', 'plug', User::hasRankGreaterThan('1000')),
+            TController::addMenu(\Yii::t('app', ' Feedbacks'), '//review/feedback/team-monthly-review', 'plug', User::hasRankGreaterThan('1000'))
         ]);
     }
 
@@ -54,12 +54,28 @@ class Module extends TModule
      * ];
      * }
      */
-    
     public static function beforeDelete($user_id)
     {
         Goal::deleteRelatedAll([
             'manager_id' => $user_id
         ]);
-     
-    } 
+    }
+
+    public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)
+    {
+        $data = [];
+
+        if ($softdelete) {
+            $query = Goal::find()->where([
+                'user_id' => $from_user_id,
+                'state_id' => Goal::STATE_DEFINED
+            ]);
+
+            foreach ($query->each() as $goal) {
+                $goal->state_id = Goal::STATE_DELETED;
+                $goal->save();
+            }
+        }
+        return $data;
+    }
 }
