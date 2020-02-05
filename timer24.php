@@ -48,7 +48,6 @@ cmd($application, 'employee/profile/birthday-post');
 cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/verify');
 cmd($application, 'attendance/record/cancel-leave');
-cmd($application, 'attendance/record/update-report');
 
 // Helpdesk
 cmd($application, 'helpdesk/timer/reminder');

@@ -266,6 +266,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Machines'), '//attendance/machine', 'lock', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'lock', User::hasDepartment("HR")),
                 self::addMenu(\Yii::t('app', 'Absent Reports'), '//attendance/record/absent-report', 'lock', User::hasDepartment("HR")),
+                self::addMenu(\Yii::t('app', 'Updation Reports'), '//attendance/record/updation-report', 'lock', User::hasDepartment("HR")),
                 self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'lock', User::hasDepartment("HR"))
             ]);
         }
