@@ -730,7 +730,7 @@ class Record extends \app\components\TActiveRecord
                             $attendence->state_id = self::STATE_OFFICIAL_OFF;
                         }
                         if ($attendence->total_time > 0) {
-                            $attendence->state_id = $this->getAttendanceState($attendence);
+                            $attendence->state_id = $attendence->getAttendanceState($attendence);
                         }
                         $attendence->save();
                     }
