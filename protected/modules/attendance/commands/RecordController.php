@@ -186,14 +186,16 @@ class RecordController extends TConsoleController
         }
     }
 
-    public function actionSyncMonth($ym = '2019-10')
+    public function actionSyncMonth($ym = '2020-01')
     {
         $date = date('Y-m-d', strtotime($ym));
-
         $i = 0;
         while ($i < 31) {
             self::log("Updating Attendence for date :" . $date);
-            Record::sync($date);
+            if (strtotime($date) == strtotime(date('Y-m-d'))) {
+                return;
+            }
+            Record::syncMonth($date);
             $date = date('Y-m-d', strtotime('+1 day', strtotime($date)));
             $i ++;
         }
@@ -281,7 +283,5 @@ class RecordController extends TConsoleController
             $leave->save();
         }
     }
-
-   
 }
 
