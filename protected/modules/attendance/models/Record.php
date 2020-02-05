@@ -879,59 +879,61 @@ class Record extends \app\components\TActiveRecord
                     'day' => $previousDate,
                     'user_id' => $active_user->id
                 ]);
-                if (!in_array($previousDateDay,[ 'Sunday','Saturday'])) {
+                if (! in_array($previousDateDay, [
+                    'Sunday',
+                    'Saturday'
+                ])) {
                     if ($attendence != null) {
 
-                    self::log("Updating user :$active_user  Attandance date: " . $previousDate);
-                    $attendence->getTotalTime();
-                    $attendence->state_id = self::STATE_ABSENT;
-                    $onLeave = LeaveRequest::find()->where([
-                        'created_by_id' => $active_user->id,
-                        'state_id' => LeaveRequest::STATE_APPROVED
-                    ])
-                        ->andWhere(new \yii\db\Expression('FIND_IN_SET(:date,start_date)'))
-                        ->addParams([
-                        ':date' => $previousDate
-                    ])
-                        ->one();
+                        self::log("Updating user :$active_user  Attandance date: " . $previousDate);
+                        $attendence->getTotalTime();
+                        $attendence->state_id = self::STATE_ABSENT;
+                        $onLeave = LeaveRequest::find()->where([
+                            'created_by_id' => $active_user->id,
+                            'state_id' => LeaveRequest::STATE_APPROVED
+                        ])
+                            ->andWhere(new \yii\db\Expression('FIND_IN_SET(:date,start_date)'))
+                            ->addParams([
+                            ':date' => $previousDate
+                        ])
+                            ->one();
 
-                    if (! empty($onLeave)) {
-                        $attendence->state_id = ($onLeave->is_halfday) ? self::STATE_HALFDAY : self::STATE_LEAVE;
-                    }
-                    if ($attendence->total_time > 0) {
-                        $attendence->state_id = self::STATE_PRESENT;
-                        if ($onLeave) {
-                            $attendence->state_id = self::STATE_HALFDAY;
+                        if (! empty($onLeave)) {
+                            $attendence->state_id = ($onLeave->is_halfday) ? self::STATE_HALFDAY : self::STATE_LEAVE;
                         }
-                        // / mark short leave in moring hour are less than 5:30 hours
-                        if ((int) $attendence->total_time < (int) 19800) {
-                            $attendence->state_id = self::STATE_ABSENT;
-                        }
-                        // // mark short leave in moring hour are less than 7:30 hours
-                        if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
-                            if (! $onLeave) {
+                        if ($attendence->total_time > 0) {
+                            if ($onLeave) {
+                                $attendence->state_id = self::STATE_HALFDAY;
+                            }
+                            // / mark short leave in moring hour are less than 5:30 hours
+                            if ((int) $attendence->total_time < (int) 19800) {
+                                $attendence->state_id = self::STATE_ABSENT;
+                            }
+                            // // mark short leave in moring hour are less than 7:30 hours
+                            if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
                                 $attendence->state_id = self::STATE_UNAPPROVED_HD;
                             }
-                        }
 
-                        if ((int) $attendence->total_time > 27000 && (int) $attendence->total_time < 34200) {
-                            if (! $onLeave) {
+                            if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int)34200) {
                                 $attendence->state_id = self::STATE_SHORTLEAVE;
                             }
+
+                            if ((int) $attendence->total_time > (int) 34200) {
+                                $attendence->state_id = self::STATE_PRESENT;
+                            }
                         }
-                    }
 
-                    $holiday = Holiday::find()->where([
-                        'day' => $previousDate
-                    ])->one();
+                        $holiday = Holiday::find()->where([
+                            'day' => $previousDate
+                        ])->one();
 
-                    if ($holiday) {
-                        $attendence->state_id = self::STATE_OFFICIAL_OFF;
+                        if ($holiday) {
+                            $attendence->state_id = self::STATE_OFFICIAL_OFF;
+                        }
+                        $attendence->save();
                     }
-                    $attendence->save();
                 }
             }
         }
     }
-}
 }
