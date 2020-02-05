@@ -45,7 +45,7 @@ class ProjectReport extends \app\components\TActiveRecord
             "Success",
             "Progress",
             "Closure",
-            "Failure",
+            "Failure"
         ];
     }
 
@@ -88,6 +88,37 @@ class ProjectReport extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
+    public function isAllowed($manager = false)
+    {
+        if (User::isAdmin())
+            return true;
+
+        if ($this->isInTeam()) {
+            return true;
+        }
+
+        if (User::hasRankGreaterThan(10000)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function isInTeam()
+    {
+        $query = Team::find()->where([
+            'user_id' => \Yii::$app->user->identity->id
+        ])->andWhere([
+            'project_id' => $this->id
+        ]);
+        $count = $query->count();
+        if ($count > 0) {
+            return true;
+        }
+
+        return false;
+    }
+
     public static function getActionOptions()
     {
         return [
@@ -96,7 +127,6 @@ class ProjectReport extends \app\components\TActiveRecord
             self::STATE_DELETED => "Delete"
         ];
     }
-
 
     public function beforeValidate()
     {
