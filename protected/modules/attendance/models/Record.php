@@ -527,14 +527,16 @@ class Record extends \app\components\TActiveRecord
             $in_time = $this->getInTimeOptions();
             $out_time = $this->getOutTimeOptions();
 
-            if ($out_time) {
+            if ($out_time > $in_time) {
                 $this->total_time = (integer) $out_time - (integer) $in_time;
                 return $this->total_time;
             }
         }
         if ($this->out_time != '00:00') {
-            $this->total_time = $this->out_time - $this->in_time;
-            return $this->total_time;
+            if ($this->out_time > $this->in_time) {
+                $this->total_time = $this->out_time - $this->in_time;
+                return $this->total_time;
+            }
         }
         return 0;
     }
@@ -841,14 +843,17 @@ class Record extends \app\components\TActiveRecord
             }
             $this->in_time = $in_time;
             $this->out_time = $out_time;
-            $this->total_time = $out_time - $in_time;
+            $this->total_time = 0;
+            if ($out_time > $in_time) {
+                $this->total_time = $out_time - $in_time;
+            }
             $this->type_id = self::TYPE_AUTO;
             $this->state_id = $this->getAttendanceState($this);
         } else {
+            $this->total_time = $this->getTotalTime();
             $this->state_id = self::STATE_ABSENT;
         }
         $this->save();
-
         return $this;
     }
 
@@ -950,5 +955,22 @@ class Record extends \app\components\TActiveRecord
         if ((int) $attendence->total_time > (int) 34200) {
             return self::STATE_PRESENT;
         }
+    }
+
+    public function getAverageTime()
+    {
+        $query = Record::find()->where([
+            'user_id' => $this->user_id,
+            'state_id' => Record::STATE_PRESENT
+        ])->andWhere([
+            '>',
+            'day',
+            date('Y-m-d', strtotime('-1 month'))
+        ]);
+        $total = 0;
+        foreach ($query->each() as $record) {
+            $total += (int) $record->total_time;
+        }
+        return Yii::$app->formatter->asDuration($total / $query->count());
     }
 }

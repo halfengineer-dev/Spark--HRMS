@@ -2,6 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use app\base\BasePageHeader;
+use app\modules\attendance\models\Record;
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\Record */
 
@@ -68,9 +69,9 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-
-
-<?php  ?>
+<?php
+   echo "Average Time : ". $model->getAverageTime();
+?>
 </div>
 	</div>
 
