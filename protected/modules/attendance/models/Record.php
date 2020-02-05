@@ -914,10 +914,11 @@ class Record extends \app\components\TActiveRecord
                                 $attendence->state_id = self::STATE_UNAPPROVED_HD;
                             }
 
-                            if ((int) $attendence->total_time > 27000 && (int) $attendence->total_time < 34200) {
+                            if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int)34200) {
                                 $attendence->state_id = self::STATE_SHORTLEAVE;
                             }
-                            if ($attendence->total_time > 34200) {
+
+                            if ((int) $attendence->total_time > (int) 34200) {
                                 $attendence->state_id = self::STATE_PRESENT;
                             }
                         }
