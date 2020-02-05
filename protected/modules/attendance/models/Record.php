@@ -712,7 +712,9 @@ class Record extends \app\components\TActiveRecord
         {
             // update previous day attendance
             $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
-
+            $holiday = Holiday::find()->where([
+                'day' => $previousDate
+            ])->one();
             foreach ($active_users->each() as $active_user) {
 
                 $attendence = Record::findOne([
@@ -724,8 +726,11 @@ class Record extends \app\components\TActiveRecord
                     if ($attendence != null && ! ($attendence->is_verified)) {
                         self::log("Updating user :$active_user  Attandance date: " . $previousDate);
                         $attendence->getTotalTime();
-                        if ($attendence->total_time > 0 && $attendence->state_id == Record::STATE_ABSENT) {
-                            $attendence->state_id = Record::STATE_PRESENT;
+                        if ($holiday) {
+                            $attendence->state_id = self::STATE_OFFICIAL_OFF;
+                        }
+                        if ($attendence->total_time > 0) {
+                            $attendence->state_id = $this->getAttendanceState($attendence);
                         }
                         $attendence->save();
                     }
@@ -813,7 +818,6 @@ class Record extends \app\components\TActiveRecord
 
         $query = Event::find()->active()
             ->where([
-
             'user_id' => $this->user_id
         ])
             ->andWhere([
@@ -828,7 +832,6 @@ class Record extends \app\components\TActiveRecord
             if ($key == 0) {
                 $in_time = strtotime($event->date . " " . $event->time);
             }
-
             if (($count - 1) == $key) {
                 $out_time = strtotime($event->date . " " . $event->time);
             }
@@ -837,9 +840,10 @@ class Record extends \app\components\TActiveRecord
         $this->out_time = $out_time;
         $this->total_time = $out_time - $in_time;
         $this->type_id = self::TYPE_AUTO;
+        $this->state_id = $this->getAttendanceState($this);
         $this->save(false);
 
-        return true;
+        return $this;
     }
 
     public static function syncMonth($date)
@@ -905,22 +909,7 @@ class Record extends \app\components\TActiveRecord
                             if ($onLeave) {
                                 $attendence->state_id = self::STATE_HALFDAY;
                             }
-                            // / mark short leave in moring hour are less than 5:30 hours
-                            if ((int) $attendence->total_time < (int) 19800) {
-                                $attendence->state_id = self::STATE_ABSENT;
-                            }
-                            // // mark short leave in moring hour are less than 7:30 hours
-                            if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
-                                $attendence->state_id = self::STATE_UNAPPROVED_HD;
-                            }
-
-                            if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int)34200) {
-                                $attendence->state_id = self::STATE_SHORTLEAVE;
-                            }
-
-                            if ((int) $attendence->total_time > (int) 34200) {
-                                $attendence->state_id = self::STATE_PRESENT;
-                            }
+                            $attendence->state_id = $attendence->getAttendanceState($attendence);
                         }
 
                         $holiday = Holiday::find()->where([
@@ -934,6 +923,26 @@ class Record extends \app\components\TActiveRecord
                     }
                 }
             }
+        }
+    }
+
+    public function getAttendanceState($attendence)
+    {
+        // / mark short leave in moring hour are less than 5:30 hours
+        if ((int) $attendence->total_time < (int) 19800) {
+            return self::STATE_ABSENT;
+        }
+        // // mark short leave in moring hour are less than 7:30 hours
+        if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
+            return self::STATE_UNAPPROVED_HD;
+        }
+        // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
+        if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int) 34200) {
+            return self::STATE_SHORTLEAVE;
+        }
+        // /// if working hours are 9:30 than Present
+        if ((int) $attendence->total_time > (int) 34200) {
+            return self::STATE_PRESENT;
         }
     }
 }

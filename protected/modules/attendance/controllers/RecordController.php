@@ -74,7 +74,6 @@ class RecordController extends TController
                             'monthly-report',
                             'calendar-events',
                             'preview-report',
-                            'verify',
                             'absent-report',
                             'attendance-record',
                             'event-list',
@@ -84,6 +83,15 @@ class RecordController extends TController
                         'groups' => [
                             'HR',
                             'Directors'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'unlock'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=5000'
                         ]
                     ],
                     [
@@ -184,15 +192,6 @@ class RecordController extends TController
         return $this->render('add', [
             'model' => $model
         ]);
-    }
-
-    public function actionVerify($id)
-    {
-        $model = $this->findModel($id);
-        $model->is_verified = 1;
-        if ($model->save()) {
-            return $this->redirect(\Yii::$app->request->referrer);
-        }
     }
 
     public function actionCalendar()
@@ -410,6 +409,19 @@ class RecordController extends TController
         ]);
     }
 
+    public function actionUnlock($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->is_verified = ($model->is_verified) ? Record::IS_NOT_VERIFED : Record::IS_VERIFIED;
+
+        $model->updateAttributes([
+            'is_verified'
+        ]);
+        \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+        $this->redirect($model->getUrl());
+    }
+
     /**
      * Truncate an existing Record model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -604,14 +616,14 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['verify'] = [
-                        'label' => '<span class="glyphicon glyphicon-ok"></span> Verify',
-                        'title' => Yii::t('app', 'Verify'),
+                    $this->menu['unlock'] = [
+                        'label' => ($model->is_verified) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
+                        'title' => ($model->is_verified) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
                         'url' => [
-                            'verify',
+                            'unlock',
                             'id' => $model->id
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasRankGreaterThan(5000)
                     ];
                     $this->menu['update'] = [
                         'label' => '<span class="glyphicon glyphicon-pencil"></span>',
