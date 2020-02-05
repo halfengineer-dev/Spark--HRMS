@@ -383,12 +383,13 @@ class Record extends \app\components\TActiveRecord
             return false;
         }
         if (\Yii::$app instanceof yii\console\Application) {
+            $this->type_id = self::TYPE_AUTO;
             return true;
         }
         if ($this->is_verified && ! User::isAdmin()) {
             return false;
         }
-        // TODO : start here
+        $this->type_id = self::TYPE_MANUAL;
 
         return true;
     }
@@ -829,7 +830,7 @@ class Record extends \app\components\TActiveRecord
 
         $count = $query->count();
         if ($count > 0) {
-            die;
+            die();
             foreach ($query->each() as $key => $event) {
                 if ($key == 0) {
                     $in_time = strtotime($event->date . " " . $event->time);

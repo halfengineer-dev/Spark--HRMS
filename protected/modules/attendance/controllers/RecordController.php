@@ -91,7 +91,10 @@ class RecordController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=5000'
+                            '>5000'
+                        ],
+                        'groups' => [
+                            'HR'
                         ]
                     ],
                     [
