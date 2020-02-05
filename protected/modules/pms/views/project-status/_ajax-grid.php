@@ -17,7 +17,7 @@ use yii\widgets\Pjax;
 			<div class="col-md-12">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'],[
+    echo Html::a($menu['label'], $menu['url'], [
         'class' => ' btn btn-success'
     ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
@@ -54,13 +54,13 @@ if (! empty($menu))
                                 return $data->getStateBadge();
                             }
                         ],
-/*                         [
+                        [
                             'attribute' => 'type_id',
                             'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                             'value' => function ($data) {
                                 return $data->getType();
                             }
-                        ], */
+                        ],
                         [
                             'attribute' => 'project_id',
                             'format' => 'raw',
@@ -75,7 +75,7 @@ if (! empty($menu))
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('created_by_id');
                             },
-                            'visible' => !empty($menu)
+                            'visible' => ! empty($menu)
                         ],
                         'created_on:datetime',
 

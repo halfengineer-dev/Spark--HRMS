@@ -227,7 +227,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Awards'), '//employee/award-type/index', 'user', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Awards'), '//employee/award/index', 'user', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Warnings'), '//employee/warning', 'user', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Templates'), '//employee/template', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'lock', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),

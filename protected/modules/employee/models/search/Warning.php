@@ -15,18 +15,38 @@ use app\modules\employee\models\Warning as WarningModel;
  */
 class Warning extends WarningModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'employee_id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['title', 'content', 'remark', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'type_id',
+                    'state_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'employee_id',
+                    'content',
+                    'remark',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +54,12 @@ class Warning extends WarningModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -46,33 +69,63 @@ class Warning extends WarningModel
      */
     public function search($params)
     {
-        $query = WarningModel::find();
+        $query = WarningModel::find()->alias('w')->joinWith('employee as emp');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'employee_id' => $this->employee_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'w.type_id' => $this->type_id,
+            'w.state_id' => $this->state_id,
+            'w.created_by_id' => $this->created_by_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'content', $this->content])
-            ->andFilterWhere(['like', 'remark', $this->remark])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'w.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'w.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'w.content',
+            $this->content
+        ])
+            ->andFilterWhere([
+            'like',
+            'w.remark',
+            $this->remark
+        ])
+            ->andFilterWhere([
+            'like',
+            'w.created_on',
+            $this->created_on
+        ]);
+        if (is_numeric($this->employee_id)) {
+            $query->andFilterWhere([
+                'emp.id' => $this->employee_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'emp.full_name',
+                $this->employee_id
+            ]);
+        }
 
         return $dataProvider;
     }

@@ -193,7 +193,7 @@ class ProjectStatusController extends TController
     {
         $model = new ProjectStatus();
         $model->loadDefaultValues();
-
+        $model->type_id = Project::STATE_DEV;
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
         $model->date = date('Y-m-d');
         $model->work_time = "00:00:00";
@@ -210,6 +210,7 @@ class ProjectStatusController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $model->project_id = $id;
+            $model->type_id = $project->state_id;
         }
 
         $today_status = ProjectStatus::find()->where([
