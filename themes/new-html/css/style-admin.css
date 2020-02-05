@@ -1597,7 +1597,7 @@ ul.nav li {
 
 .grid-view .summary {
 	padding: 0px 0px 0px 0px;
-	float: right;
+	text-align:right;
 }
 
 .input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,

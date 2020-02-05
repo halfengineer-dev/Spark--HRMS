@@ -75,6 +75,12 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $this->isAllowed();
     }
 
+    const TYPE_PLAN = 1;
+
+    const TYPE_DEV = 2;
+
+    const TYPE_MAINTENANCE = 3;
+
     const STATE_DRAFT = 0;
 
     const STATE_SUBMITTED = 1;
@@ -125,9 +131,9 @@ class ProjectStatus extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_PLAN => "Planning",
+            self::TYPE_DEV => "Development",
+            self::TYPE_MAINTENANCE => "Maintenance"
         ];
     }
 

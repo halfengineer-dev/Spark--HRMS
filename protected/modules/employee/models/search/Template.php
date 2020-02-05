@@ -33,7 +33,7 @@ class Template extends TemplateModel
                     'id',
                     'company_id',
                     'type_id',
-                    'state_id',
+                    'state_id'
                 ],
                 'integer'
             ],
@@ -73,8 +73,7 @@ class Template extends TemplateModel
      */
     public function search($params)
     {
-        $query = TemplateModel::find()->alias('r')
-        ->joinWith("createdBy as cb");;
+        $query = TemplateModel::find()->alias('r')->joinWith("createdBy as cb");
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -90,22 +89,22 @@ class Template extends TemplateModel
         }
 
         $query->andFilterWhere([
-            'company_id' => $this->company_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
+            'r.company_id' => $this->company_id,
+            'r.type_id' => $this->type_id,
+            'r.state_id' => $this->state_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'r.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'r.title',
             $this->title
         ])
-        ->andFilterWhere ( [
+            ->andFilterWhere([
             'like',
             'cb.full_name',
             $this->created_by_id
@@ -117,7 +116,7 @@ class Template extends TemplateModel
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'r.created_on',
             $this->created_on
         ]);
 

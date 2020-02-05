@@ -13,6 +13,7 @@ namespace app\modules\employee\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
@@ -56,7 +57,8 @@ class WarningController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'view'
+                            'view',
+                            'export-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -136,6 +138,7 @@ class WarningController extends TController
         if (! $employee->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
+        $model->title = 'Warning -' . $employee->full_name;
         $model->employee_id = $employee->id;
 
         $model->checkRelatedData([
@@ -147,7 +150,22 @@ class WarningController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+
+        if ($model->load($post)) {
+
+            $model->updateContent();
+
+            if ($model->save()) {
+                $model->updateAttributes([
+                    'content'
+                ]);
+                return $this->redirect([
+                    'view',
+                    'id' => $model->id
+                ]);
+            } else {
+                \Yii::$app->getSession()->setFlash('error', "Error !!" . $model->getErrorsString());
+            }
             return $this->redirect($employee->getUrl());
         }
         $this->updateMenuItems();
@@ -172,6 +190,7 @@ class WarningController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        $model->updateContent();
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->employee->getUrl());
         }
@@ -179,6 +198,25 @@ class WarningController extends TController
         return $this->render('update', [
             'model' => $model
         ]);
+    }
+
+    public function actionExportPdf($id)
+    {
+        $model = $this->findModel($id);
+        $content = $model->content;
+
+        $mpdf = new TPdfWriter([
+            'mode' => 'c',
+            'format' => 'A4',
+            'fontsize' => '11',
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'margin_top' => 10,
+            'margin_bottom' => 10
+        ]);
+
+        $mpdf->WriteHTML($content);
+        $mpdf->Output($model . '.pdf', 'D');
     }
 
     /**
@@ -329,6 +367,15 @@ class WarningController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
+                        $this->menu['pdf'] = [
+                            'label' => '<span class="fa fa-file-pdf-o">Pdf</span>',
+                            'title' => Yii::t('app', 'pdf'),
+                            'url' => [
+                                'export-pdf',
+                                'id' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

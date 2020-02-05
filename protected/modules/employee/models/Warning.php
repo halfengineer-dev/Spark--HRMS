@@ -14,6 +14,7 @@ namespace app\modules\employee\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use yii\helpers\Html;
 
 /**
  * This is the model class for table "tbl_employee_warning".
@@ -45,10 +46,7 @@ class Warning extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return [
-            "Performance",
-            "Attendance"
-        ];
+        return self::listData(Template::findActive()->all());
     }
 
     public function getType()
@@ -57,18 +55,18 @@ class Warning extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_ACTIVE = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_DELAYED = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_COMPLETED = 2;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELAYED => "Delayed",
+            self::STATE_COMPLETED => "Completed"
         ];
     }
 
@@ -81,10 +79,11 @@ class Warning extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELAYED => "danger",
+            self::STATE_COMPLETED => "success"
         ];
+
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -93,9 +92,9 @@ class Warning extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELAYED => "Delayed",
+            self::STATE_COMPLETED => "Completed"
         ];
     }
 
@@ -130,7 +129,6 @@ class Warning extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'title',
                     'content',
                     'employee_id',
                     'created_on',
@@ -309,6 +307,23 @@ class Warning extends \app\components\TActiveRecord
         return true;
     }
 
+    public function updateContent($template = null)
+    {
+        if ($template == null) {
+            $template = Template::find()->where([
+                'id' => $this->type_id
+            ])->one();
+        }
+        $this->content = preg_replace_callback('/{(\w+)}/', function ($matches) {
+            $name = $matches[1];
+            if ($this->hasProperty($name)) {
+                return $this->{$name};
+            }
+            return $name;
+        }, $template->content);
+        return $this->content;
+    }
+
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -375,6 +390,57 @@ class Warning extends \app\components\TActiveRecord
         }
     }
 
+    public static function getKeys()
+    {
+        return [
+            'full_name' => 'User Full Name',
+            'Date' => 'Today\'s date',
+            'department' => 'User Department',
+            'designation' => 'User Designation'
+        ];
+    }
+
+    public function getfull_name()
+    {
+        $user = $this->employee;
+        return Html::encode($user->full_name);
+    }
+
+    public function getDate()
+    {
+        return date('j<\s\up>S</\s\up>  F Y');
+    }
+
+    public function getdepartment()
+    {
+        $user = User::findOne([
+            'id' => $this->employee_id,
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        if ($user != null) {
+            $salary = $user->lastSalary();
+            if ($salary != null && $user->department != null) {
+                return Html::encode($user->department);
+            }
+        }
+        return $user->profile->department;
+    }
+
+    public function getdesignation()
+    {
+        $user = User::findOne([
+            'id' => $this->employee_id,
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        if ($user != null) {
+            $salary = $user->lastSalary();
+            if ($salary != null && $user->profile->designation != null) {
+                return Html::encode($user->profile->designation);
+            }
+        }
+        return $user->profile->designation;
+    }
+
     public static function addData($data)
     {
         $faker = \Faker\Factory::create();
@@ -398,7 +464,7 @@ class Warning extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {

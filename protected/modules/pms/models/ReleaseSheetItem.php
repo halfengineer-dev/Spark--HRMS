@@ -88,14 +88,19 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function getMilestoneOptions()
     {
-        return self::listData($this->project->getMilestones()->all());
+        return self::listData($this->getMilestone()->all());
     }
 
     public function getMilestone()
     {
-        return $this->hasOne(Milestone::className(), [
-            'id' => 'milestone_id'
+        $new = Milestone::find()->where([
+            'in',
+            'state_id',
+            [
+                Milestone::STATE_ONGOING
+            ]
         ]);
+        return $new;
     }
 
     public function getStateBadge()

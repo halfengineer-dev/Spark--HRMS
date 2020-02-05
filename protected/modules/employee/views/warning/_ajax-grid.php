@@ -32,7 +32,7 @@ if (! empty($menu))
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            // 'title',
+           // 'title',
             /* 'content:html', */
             /*
              * [

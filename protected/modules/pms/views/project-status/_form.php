@@ -58,6 +58,12 @@ use yii\helpers\Html;
         ]
     ])?>
     </div>
+			<div class="col-md-6">
+    	 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
+</div>
+			<div class="col-md-6">
+<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+     <?php }?></div>
 		</div>
      <?php echo  $form->field($model, 'work_done')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'mini' ] ); //$form->field($model, 'work_done')->textarea(['rows' => 6]); ?>
 	 </div>
@@ -79,12 +85,9 @@ use yii\helpers\Html;
 				</ul>
 			</div>
 		</div>
-	
 
-<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-     <?php }?>
-	 	
-</div>
+
+	</div>
 	<div class="form-group col-md-12 text-right">
 	 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-status-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
  </div>
