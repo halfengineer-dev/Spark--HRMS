@@ -282,36 +282,6 @@ class RecordController extends TConsoleController
         }
     }
 
-    /**
-     * Creating Report for update attendance record of last day
-     */
-    public function actionUpdateReport()
-    {
-        $date = date('Y-m-d', strtotime('-1 day' . date('Y-m-d')));
-
-        $query = Record::find()->where([
-            'day' => $date,
-            'type_id' => Record::TYPE_MANUAL,
-        ]);
-        $updatedRecords = [];
-        foreach ($query->each() as $record) {
-            self::log('Fetching record of ' . $record->user_id . " for " . $date);
-            $updatedRecords[] = $record;
-        }
-
-        if (! empty($updatedRecords)) {
-            $to = \Yii::$app->params['adminEmail'];
-            $sub = '[Attendance]' . "Updated Attendance Report - " . $date;
-            $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/updated-attendance.php', [
-                'models' => $updatedRecords,
-                'date' => $date
-            ]);
-            EmailQueue::add([
-                'to' => $to,
-                'subject' => $sub,
-                'html' => $message
-            ], true);
-        }
-    }
+   
 }
 

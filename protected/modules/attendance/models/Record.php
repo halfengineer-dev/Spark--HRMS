@@ -17,6 +17,7 @@ use app\models\UserStatus;
 use Exception;
 use Yii;
 use yii\data\ActiveDataProvider;
+use attendance;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -718,10 +719,12 @@ class Record extends \app\components\TActiveRecord
                 ]);
                 $previousDateDay = date('l', strtotime($previousDate));
                 if ($previousDateDay != "Sunday") {
-
                     if ($attendence != null && ! ($attendence->is_verified)) {
                         self::log("Updating user :$active_user  Attandance date: " . $previousDate);
                         $attendence->getTotalTime();
+                        if ($attendence->total_time > 0 && $attendence->state_id == Record::STATE_ABSENT) {
+                            $attendence->state_id = Record::STATE_PRESENT;
+                        }
                         $attendence->save();
                     }
                 }

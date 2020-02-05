@@ -1211,10 +1211,15 @@ class Project extends \app\components\TActiveRecord
 
     public function closeTasks()
     {
-        foreach ($this->getTasks()->each() as $model) {
+        $query = $this->getTasks()->andWhere([
+            '!=',
+            'state_id',
+            Task::STATE_CLOSED
+        ]);
+        foreach ($query->each() as $model) {
             $model->state_id = Task::STATE_CLOSED;
-            $model->conclusion = "Task is Completed";
-            $model->save();
+            $model->conclusion = "Project  is Closed";
+            $model->save(false);
         }
     }
 
