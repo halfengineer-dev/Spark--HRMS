@@ -246,7 +246,7 @@ class Task extends \app\components\TActiveRecord
             self::PRIORITY_MEDIUM => "Medium",
             self::PRIORITY_LOW => "Low",
             self::PRIORITY_HIGH => "High",
-            self::PRIORITY_CRITICAL => "Critical"
+            self::PRIORITY_CRITICAL => "Client"
         ];
     }
 

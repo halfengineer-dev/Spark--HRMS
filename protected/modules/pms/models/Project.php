@@ -649,7 +649,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(ReleaseSheetItem::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ])->cache()->orderBy('date DESC');
     }
 
     /**
