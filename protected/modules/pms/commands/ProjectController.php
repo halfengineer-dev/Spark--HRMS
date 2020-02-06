@@ -46,8 +46,12 @@ class ProjectController extends TConsoleController
         self::log('Project Status Found: ' . $query->count());
 
         foreach ($query->each() as $projectStatus) {
+            $type = ProjectStatus::TYPE_DEV;
+            if (in_array($projectStatus->project->state_id, $projectStatus->getTypeOptions())) {
+                $type = $projectStatus->project->state_id;
+            }
             self::log('Status: ' . $projectStatus->createdBy);
-            $projectStatus->type_id = $projectStatus->project->state_id;
+            $projectStatus->type_id = $type;
             $projectStatus->save();
         }
     }
