@@ -1,9 +1,9 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
+use app\modules\pms\models\Invoice;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
-use app\modules\pms\models\Invoice;
 /**
  *
  * @var yii\web\View $this
@@ -66,11 +66,11 @@ if (! empty($menu))
                             }
                         ], */
                             [
-                                
-                                'attribute' => 'amountCurrency',
-                                'format' => 'raw',
-                                'footer' => Invoice::getTotal($dataProvider->models, 'amountCurrency')
-                            ],
+
+                            'attribute' => 'amountCurrency',
+                            'format' => 'raw',
+                            'footer' => Invoice::getTotalAmount($dataProvider->query)
+                        ],
                         'transaction',
                         /* 'gst',*/
                         [
@@ -103,7 +103,6 @@ if (! empty($menu))
                                 return $data->getRelatedDataLink('created_by_id');
                             }
                         ],
-
                         [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>'

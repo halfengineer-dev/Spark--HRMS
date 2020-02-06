@@ -58,10 +58,10 @@ if (! empty($menu))
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
                         [
-                            'attribute' => 'amount',
+                            'attribute' => 'amountCurrency',
                             'format' => 'raw',
                             'visible' => User::hasRankGreaterThan(10000),
-                            'footer' => Milestone::getTotal($dataProvider->models, 'amount')
+                            'footer' => Milestone::getTotalAmount($dataProvider->query)
                         ],
                         [
                             'attribute' => 'state_id',
