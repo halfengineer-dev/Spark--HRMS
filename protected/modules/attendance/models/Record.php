@@ -923,6 +923,7 @@ class Record extends \app\components\TActiveRecord
                                 $attendence->state_id = self::STATE_HALFDAY;
                             }
                             $attendence->state_id = $attendence->getAttendanceState($attendence);
+
                             if ($attendence->state_id == self::STATE_UNAPPROVED_HD && $onLeave) {
                                 $attendence->state_id = self::STATE_HALFDAY;
                             }
@@ -958,10 +959,15 @@ class Record extends \app\components\TActiveRecord
         if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int) 34200) {
             return self::STATE_SHORTLEAVE;
         }
-        // /// if working hours are 9:30 than Present
         if ((int) $attendence->total_time > (int) 34200) {
             return self::STATE_PRESENT;
         }
+        if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
+            return self::STATE_PRESENT;
+        }
+
+        return self::STATE_ABSENT;
+        // /// if working hours are 9:30 than Present
     }
 
     public function getAverageTime()
