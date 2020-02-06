@@ -174,11 +174,11 @@ class Feedback extends FeedbackModel
             'cb.full_name',
             $this->created_by_id
         ])
-            ->andFilterWhere([
-            'like',
-            'f.overall_rating',
-            $this->skill + $this->hardwork + $this->performance / 3
-        ])
+//             ->andFilterWhere([
+//             'like',
+//             'f.overall_rating',
+//             $this->skill + $this->hardwork + $this->performance / 3
+//         ])
             ->andFilterWhere([
             'like',
             'd.title',
