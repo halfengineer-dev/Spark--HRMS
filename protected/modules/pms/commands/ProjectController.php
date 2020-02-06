@@ -30,5 +30,26 @@ class ProjectController extends TConsoleController
             $projectStatus->save();
         }
     }
+
+    /**
+     * Update all employee's project status whose project status are in submitted state and no action is performed on these status
+     */
+    public function actionStatusUpdate()
+    {
+        self::log(__FUNCTION__ . ' Updating Project Status');
+        $query = ProjectStatus::find()->where([
+            '!=',
+            'state_id',
+            ProjectStatus::STATE_APPROVED
+        ]);
+
+        self::log('Project Status Found: ' . $query->count());
+
+        foreach ($query->each() as $projectStatus) {
+            self::log('Status: ' . $projectStatus->createdBy);
+            $projectStatus->type_id = $projectStatus->project->state_id;
+            $projectStatus->save();
+        }
+    }
 }
 
