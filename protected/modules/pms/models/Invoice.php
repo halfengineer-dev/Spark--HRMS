@@ -764,15 +764,6 @@ class Invoice extends \app\components\TActiveRecord
         return $msg;
     }
 
-    public static function getTotal($dataprovider, $amountCurrency)
-    {
-        $total = 0;
-        foreach ($dataprovider as $result) {
-
-            $total += $result->currency->getExchanged($result->amount);
-        }
-        return $total;
-    }
 
     public function afterSave($insert, $changedAttributes)
     {

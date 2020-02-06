@@ -1,6 +1,6 @@
 <?php
-use app\modules\pms\models\Task;
-use yii\helpers\VarDumper;
+
+use app\modules\pms\models\Invoice;
 
 /**
  *
@@ -37,10 +37,11 @@ use yii\helpers\VarDumper;
 			<th>Currency</th>
 			<th>Amount</th>
 			<th>Transaction</th>
+			<th>type</th>
 		</tr>
 	</thead>
 	<tbody>
-<tbody>
+
 			<?php
   foreach ($query->each() as $invoice) {
     ?>
@@ -51,11 +52,12 @@ use yii\helpers\VarDumper;
 					<td><?php echo $invoice->currency;?></td>
 				    <td><?php echo $invoice->amount;?></td>
 				    <td><?php echo $invoice->transaction;?></td>
+				    <td><?php echo $invoice->getType();?></td>
 				</tr>
   			<?php } ?>
-		</tbody>
 
-	
+
+Total : <?php  echo Invoice::getTotalAmount($query) ?>	
 						
 		</tbody>
 </table>

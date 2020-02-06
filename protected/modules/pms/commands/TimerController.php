@@ -16,9 +16,7 @@ class TimerController extends TConsoleController
         $date = date('Y-m-d', strtotime('-1 day'));
 
         $query = Invoice::find()->alias('t')
-            ->
-        // ->joinWith('feeds as f')
-        andState(Invoice::STATE_PAID)
+            ->andState(Invoice::STATE_PAID)
             ->andWhere([
             'DATE(t.paid_on)' => $date
         ]);

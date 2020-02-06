@@ -62,6 +62,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'team/index',
                             'id' => $model->id
                         ]));
+                        $this->context->addPanelUrl('Platform [' . $model->getProjectPlatforms()
+                            ->count() . ']', Url::toRoute([
+                                'project-platform/index',
+                                'id' => $model->id
+                            ]));
                         $this->context->addPanelUrl('Files [' . $model->getFiles()
                             ->count() . ']', Url::toRoute([
                             '/file/index',
@@ -103,11 +108,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
                         }
-                        $this->context->addPanelUrl('Platform [' . $model->getProjectPlatforms()
-                            ->count() . ']', Url::toRoute([
-                            'project-platform/index',
-                            'id' => $model->id
-                        ]));
+
                         $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
                             ->count() . ']', Url::toRoute([
                             '/qa/request/project',

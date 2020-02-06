@@ -51,7 +51,7 @@ use app\modules\pms\models\Invoice;
 
                 'attribute' => 'amountCurrency',
                 'format' => 'raw',
-                'footer' => Invoice::getTotal($dataProvider->models, 'amountCurrency')
+                'footer' => Invoice::getTotalAmount($dataProvider->query)
             ],
             'transaction',
 
