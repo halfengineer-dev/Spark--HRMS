@@ -102,23 +102,22 @@ class CalendarController extends TController
             '>=',
             'created_on',
             $lastmonth
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                LeaveRequest::STATE_APPROVED,
-                LeaveRequest::STATE_REJECTED
-            ]
         ]);
 
         foreach ($leaves->each() as $leave) {
             $leavedays = explode(',', $leave);
             foreach ($leavedays as $leaveday) {
+                $color = '';
                 $state = '';
                 if ($leave->state_id == LeaveRequest::STATE_APPROVED) {
                     $state = 'Approved';
-                } else {
+                    $color = '#1fae66';
+                } elseif ($leave->state_id == LeaveRequest::STATE_REJECTED) {
                     $state = 'Rejected';
+                    $color = '#e55957';
+                } elseif ($leave->state_id == LeaveRequest::STATE_CANCELLED) {
+                    $state = "Cancelled";
+                    $color = '#ccc';
                 }
 
                 $records = Record::find()->where([
@@ -135,7 +134,7 @@ class CalendarController extends TController
                 $event->title = $leave->createdBy->full_name . '[ Leave ' . $state . ']';
                 $event->url = $leave->url;
                 $event->start = $leaveday;
-                $event->backgroundColor = ($leave->state_id == LeaveRequest::STATE_APPROVED) ? '#1fae66' : '#e55957';
+                $event->backgroundColor = $color;
                 $events[] = $event;
             }
         }

@@ -36,7 +36,8 @@ class Feedback extends FeedbackModel
                     'manegerial_ability',
                     'type_id',
                     'state_id',
-                    'rating'
+                    'rating',
+                    'overall_rating'
                 ],
                 'integer'
             ],
@@ -46,15 +47,15 @@ class Feedback extends FeedbackModel
                     'created_by_id',
                     'department_id'
                 ],
-                   'string'
+                'string'
             ],
             [
                 'goal_id',
                 'integer',
                 'when' => function ($model) {
-                return is_numeric($model->goal_id);
+                    return is_numeric($model->goal_id);
                 }
-                ],
+            ],
             [
                 [
                     'month_year',
@@ -62,7 +63,7 @@ class Feedback extends FeedbackModel
                     'others',
                     'training_required',
                     'data',
-                    'created_on',
+                    'created_on'
                 ],
                 'safe'
             ]
@@ -94,11 +95,11 @@ class Feedback extends FeedbackModel
     public function search($params)
     {
         $query = FeedbackModel::find()->alias('f')
-        ->joinWith('manager as m')
-        ->joinWith('createdBy as cb')
-        ->joinWith('goal as g')
-        ->joinWith('department as d');
-        
+            ->joinWith('manager as m')
+            ->joinWith('createdBy as cb')
+            ->joinWith('goal as g')
+            ->joinWith('department as d')
+            ->joinWith('goal.user as goalUser');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -175,10 +176,15 @@ class Feedback extends FeedbackModel
         ])
             ->andFilterWhere([
             'like',
+            'f.overall_rating',
+            $this->skill + $this->hardwork + $this->performance / 3
+        ])
+            ->andFilterWhere([
+            'like',
             'd.title',
             $this->department_id
         ]);
-            if (is_numeric($this->goal_id)) {
+        if (is_numeric($this->goal_id)) {
             $query->andFilterWhere([
                 'g.id' => $this->goal_id
             ]);
