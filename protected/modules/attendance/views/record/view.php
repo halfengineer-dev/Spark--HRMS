@@ -60,6 +60,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                     return $data->getTotalWorkHours();
                 }
             ],
+            [
+                'attribute' => 'average_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getAverageTime();
+                }
+            ],
             'is_verified:boolean',
             'created_on:datetime',
             [
@@ -69,9 +76,6 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-<?php
-   echo "Average Time : ". $model->getAverageTime();
-?>
 </div>
 	</div>
 
