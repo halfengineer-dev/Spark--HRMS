@@ -77,7 +77,7 @@ class Record extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->day;
+        return (string) $this->day . " [ " . date('l', strtotime($this->day)) . " ] ";
     }
 
     public static function getUserOptions()
@@ -562,7 +562,6 @@ class Record extends \app\components\TActiveRecord
             ])->one();
 
             if ($attendance == null) {
-
                 $user_model = new Record();
                 $user_model->user_id = $user->id;
                 $dayname = date('l', strtotime($date));
@@ -621,6 +620,11 @@ class Record extends \app\components\TActiveRecord
                 }
 
                 $user_model->save();
+            } else {
+                if ($attendance->state_id == self::STATE_ABSENT && $attendance->in_time > 0 && $attendance->is_verified == Record::IS_NOT_VERIFED) {
+                    $attendance->state_id = self::STATE_PRESENT;
+                    $attendance->save(false);
+                }
             }
         } else {
             $query->andWhere([
@@ -732,11 +736,9 @@ class Record extends \app\components\TActiveRecord
                         if ($holiday) {
                             $attendence->state_id = self::STATE_OFFICIAL_OFF;
                         }
-
                         if ($attendence->total_time > 0) {
                             $attendence->state_id = $attendence->getAttendanceState($attendence);
                         }
-
                         $attendence->save();
                     }
                 }
@@ -900,7 +902,6 @@ class Record extends \app\components\TActiveRecord
                     'Saturday'
                 ])) {
                     if ($attendence != null) {
-
                         self::log("Updating user :$active_user  Attandance date: " . $previousDate);
                         $attendence->getTotalTime();
                         $attendence->state_id = self::STATE_ABSENT;
@@ -922,16 +923,18 @@ class Record extends \app\components\TActiveRecord
                                 $attendence->state_id = self::STATE_HALFDAY;
                             }
                             $attendence->state_id = $attendence->getAttendanceState($attendence);
+                            if ($attendence->state_id == self::STATE_UNAPPROVED_HD && $onLeave) {
+                                $attendence->state_id = self::STATE_HALFDAY;
+                            }
                         }
-
                         $holiday = Holiday::find()->where([
                             'day' => $previousDate
                         ])->one();
-
                         if ($holiday) {
                             $attendence->state_id = self::STATE_OFFICIAL_OFF;
                         }
-                        $attendence->save();
+                        $attendence->type_id = self::TYPE_AUTO;
+                        $attendence->save(false);
                     }
                 }
             }
