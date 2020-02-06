@@ -465,16 +465,6 @@ class Milestone extends \app\components\TActiveRecord
         return $subject;
     }
 
-    public static function getTotal($dataprovider, $amount)
-    {
-        $total = 0;
-        foreach ($dataprovider as $result) {
-
-            $total += $result->amount;
-        }
-        return $total;
-    }
-
     public function getContent($old_state)
     {
         $msg = 'Milestone: [' . $this->id . ']' . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
