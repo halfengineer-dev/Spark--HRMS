@@ -59,7 +59,7 @@ echo TGridView::widget([
             'attribute' => 'work_time',
             'format' => 'raw',
             'value' => function ($data) {
-            return ($data->getWorkTime() != null) ? Yii::$app->formatter->asDuration($data->getWorkTime()) : "";
+            return ($data->getWorkTime() != null) ? gmdate('H:i',$data->getWorkTime()) : "";
             }
         ],
         [

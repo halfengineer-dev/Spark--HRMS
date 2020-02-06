@@ -973,9 +973,17 @@ class Record extends \app\components\TActiveRecord
     public function getAverageTime()
     {
         $query = Record::find()->where([
-            'user_id' => $this->user_id,
-            'state_id' => Record::STATE_PRESENT
-        ])->andWhere([
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_PRESENT,
+                Record::STATE_SHORTLEAVE
+            ]
+        ])
+            ->andWhere([
             '>',
             'day',
             date('Y-m-d', strtotime('-1 month'))
