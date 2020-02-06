@@ -835,7 +835,6 @@ class Record extends \app\components\TActiveRecord
 
         $count = $query->count();
         if ($count > 0) {
-            die();
             foreach ($query->each() as $key => $event) {
                 if ($key == 0) {
                     $in_time = strtotime($event->date . " " . $event->time);
@@ -856,7 +855,8 @@ class Record extends \app\components\TActiveRecord
             $this->total_time = $this->getTotalTime();
             $this->state_id = self::STATE_ABSENT;
         }
-        $this->save();
+        $this->type_id = self::TYPE_AUTO;
+        $this->save(false);
         return $this;
     }
 
@@ -932,6 +932,9 @@ class Record extends \app\components\TActiveRecord
                         ])->one();
                         if ($holiday) {
                             $attendence->state_id = self::STATE_OFFICIAL_OFF;
+                        }
+                        if (strtotime($attendence->day) == strtotime($active_user->profile->joining_date)) {
+                            $attendence->state_id = self::STATE_PRESENT;
                         }
                         $attendence->type_id = self::TYPE_AUTO;
                         $attendence->save(false);
