@@ -13,7 +13,6 @@ namespace app\modules\hris\models;
 
 use app\models\User;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_hris_claim".
@@ -93,6 +92,26 @@ class Claim extends \app\components\TActiveRecord
         }
 
         return $this->isAllowed();
+    }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin())
+            return true;
+
+        if (User::hasDepartment("HR")) {
+            return true;
+        }
+
+        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        if ($this->hasAttribute('user_id') && $this->user_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        return false;
     }
 
     public function getStateBadge()

@@ -460,6 +460,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_warning` (
   `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
   `content` text COLLATE utf8_unicode_ci NOT NULL,
   `employee_id` int(11) NOT NULL,
+  `end_date` datetime DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `remark` text COLLATE utf8_unicode_ci,

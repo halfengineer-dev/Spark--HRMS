@@ -50,6 +50,7 @@ if (! empty($menu))
                     return $data->getType();
                 }
             ],
+            'end_date:date',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
