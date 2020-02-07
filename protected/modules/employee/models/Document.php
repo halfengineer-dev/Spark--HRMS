@@ -451,7 +451,7 @@ class Document extends \app\components\TActiveRecord
         }
         return "{his}";
     }
-    
+
     public function getHim()
     {
         if (isset($this->employee)) {
@@ -570,7 +570,8 @@ class Document extends \app\components\TActiveRecord
     public function getRelievingDate()
     {
         $user_exit = Relieve::findOne([
-            'employee_id' => $this->employee_id
+            'employee_id' => $this->employee_id,
+            'state_id' => Relieve::STATE_ACCEPTED
         ]);
 
         if ($user_exit != null) {
