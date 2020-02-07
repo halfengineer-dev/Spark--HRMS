@@ -128,6 +128,7 @@ class WarningController extends TController
         $model = new Warning();
         $model->loadDefaultValues();
         $model->state_id = Warning::STATE_ACTIVE;
+        $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
 
         if (is_numeric($id)) {
             $employee = Profile::findOne($id);

@@ -1,8 +1,7 @@
 <?php
-
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Warning */
@@ -13,29 +12,44 @@ use app\models\User;
                         </header>
 <div class="card-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'warning-form',
-						 'options'=>[
-						'class'=>'row'
-					  ]
-						]);
-						
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'warning-form',
+        'options' => [
+            'class' => 'row'
+        ]
+    ]);
+
+    ?>
 <div class="col-md-12">
-	<?php					
-	echo $form->errorSummary($model);	
-	?>
+	<?php
+echo $form->errorSummary($model);
+?>
 </div>
 
-<div class="col-md-9">
+	<div class="col-md-9">
  <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
 <?php //echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
  <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); ?>
 </div>
-<div class="col-md-3">
+	<div class="col-md-3">
      <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+     
+		 <?php
+
+echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'maxDate' => date('Y-m-d', strtotime('+328 days')),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 		 <?php //echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>
 	  <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		

@@ -23,6 +23,7 @@ use yii\helpers\Html;
  * @property string $title
  * @property string $content
  * @property integer $employee_id
+ * @property string $end_date
  * @property integer $type_id
  * @property integer $state_id
  * @property string $remark
@@ -154,7 +155,8 @@ class Warning extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'end_date'
                 ],
                 'safe'
             ],
@@ -221,6 +223,7 @@ class Warning extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'content' => Yii::t('app', 'Content'),
             'employee_id' => Yii::t('app', 'Employee'),
+            'end_date' => Yii::t('app', 'End Date'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'remark' => Yii::t('app', 'Remark'),
@@ -331,6 +334,7 @@ class Warning extends \app\components\TActiveRecord
         $json['title'] = $this->title;
         $json['content'] = $this->content;
         $json['employee_id'] = $this->employee_id;
+        $json['end_date'] = $this->end_date;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['remark'] = $this->remark;
@@ -382,6 +386,7 @@ class Warning extends \app\components\TActiveRecord
             $model->title = $faker->text(10);
             $model->content = $faker->text;
             $model->employee_id = $employee[rand(0, count($employee) - 1)];
+            $model->end_date = $faker->dateTime($max = 'now', $timezone = null);
             $model->type_id = $types[rand(0, count($types) - 1)];
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->remark = $faker->text;
@@ -396,7 +401,8 @@ class Warning extends \app\components\TActiveRecord
             'full_name' => 'User Full Name',
             'Date' => 'Today\'s date',
             'department' => 'User Department',
-            'designation' => 'User Designation'
+            'designation' => 'User Designation',
+            'completion_date' => 'Notice Completion date'
         ];
     }
 
@@ -404,6 +410,11 @@ class Warning extends \app\components\TActiveRecord
     {
         $user = $this->employee;
         return Html::encode($user->full_name);
+    }
+
+    public function getCompletion_date()
+    {
+        return Html::encode($this->end_date);
     }
 
     public function getDate()
@@ -454,6 +465,8 @@ class Warning extends \app\components\TActiveRecord
             $model->content = isset($item['content']) ? $item['content'] : $faker->text;
 
             $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
+
+            $model->end_date = isset($item['end_date']) ? $item['end_date'] : $faker->dateTime($max = 'now', $timezone = null);
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;

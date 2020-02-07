@@ -78,7 +78,7 @@ class ClaimController extends TController
     {
         $searchModel = new ClaimSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        if (! User::isAdmin()) {
+        if (! User::isAdmin() && ! User::hasDepartment("HR")) {
             $dataProvider->query->andWhere([
                 'c.created_by_id' => \Yii::$app->user->id
             ]);

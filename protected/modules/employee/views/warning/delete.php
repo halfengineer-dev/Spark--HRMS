@@ -38,6 +38,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('employee_id'),
 			],
+            'end_date:datetime',
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),

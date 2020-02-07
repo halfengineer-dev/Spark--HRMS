@@ -45,6 +45,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
+            'end_date:date',
             [
                 'attribute' => 'employee_id',
                 'format' => 'raw',

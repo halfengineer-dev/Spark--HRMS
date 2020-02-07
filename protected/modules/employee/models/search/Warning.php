@@ -37,6 +37,7 @@ class Warning extends WarningModel
                     'title',
                     'employee_id',
                     'content',
+                    'end_date',
                     'remark',
                     'created_on'
                 ],
@@ -94,6 +95,11 @@ class Warning extends WarningModel
             'like',
             'w.id',
             $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'w.end_date',
+            $this->end_date
         ])
             ->andFilterWhere([
             'like',
