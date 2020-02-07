@@ -365,6 +365,7 @@ class Document extends \app\components\TActiveRecord
             'NoticePeriod' => 'User Notice Period',
             'his' => 'His/Her',
             'him' => 'him/her',
+            'smallHis' => 'his/her',
             'himself' => 'herself/himself',
             'ReferenceNumber' => 'Reference Code'
         ];
@@ -448,6 +449,14 @@ class Document extends \app\components\TActiveRecord
     {
         if (isset($this->employee)) {
             return $this->employee->gender_type_id == 0 ? 'His' : 'Her';
+        }
+        return "{his}";
+    }
+
+    public function getSmallHis()
+    {
+        if (isset($this->employee)) {
+            return $this->employee->gender_type_id == 0 ? 'his' : 'her';
         }
         return "{his}";
     }
