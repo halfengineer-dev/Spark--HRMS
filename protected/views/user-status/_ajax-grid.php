@@ -3,6 +3,7 @@ use app\components\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
 use yii\helpers\Url;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -18,12 +19,14 @@ use yii\helpers\Url;
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 
-echo Html::a('Appove All', Url::toRoute([
-    'user-status/verify-status',
-    'id' => Yii::$app->request->get('id')
-]), [
-    'class' => 'btn btn-primary'
-]);
+if (User::hasDepartment('HR') || User::isAdmin()) {
+    echo Html::a('Appove All', Url::toRoute([
+        'user-status/verify-status',
+        'id' => Yii::$app->request->get('id')
+    ]), [
+        'class' => 'btn btn-primary'
+    ]);
+}
 ?>
 <?php Pjax::begin(['id'=>'user-status-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php

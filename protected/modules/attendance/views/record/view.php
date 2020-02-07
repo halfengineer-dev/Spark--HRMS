@@ -60,19 +60,34 @@ $this->params['breadcrumbs'][] = (string) $model;
                     return $data->getTotalWorkHours();
                 }
             ],
-            [
-                'attribute' => 'average_time',
-                'format' => 'raw',
-                'value' => function ($data) {
-                return $data->getAverageTime();
-                }
-            ],
+
             'is_verified:boolean',
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id')
+            ],
+            [
+                'attribute' => 'average_time (LAST 30 Days)',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getAverageTime();
+                }
+            ],
+            [
+                'attribute' => 'Leaves (LAST 30 Days)',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getUserLeaves();
+                }
+            ],
+            [
+                'attribute' => 'User Status(LAST 30 Days)',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getUserStatusTime();
+                }
             ]
         ]
     ])?>
