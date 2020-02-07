@@ -1190,6 +1190,9 @@ class Project extends \app\components\TActiveRecord
             switch ($this->state_id) {
                 case self::STATE_CLOSED:
                     $this->closeTasks();
+                    $this->closeMilestones();
+                    $this->closeInvoices();
+                    $this->closeReleaseSheetItems();
                     $this->updateStatus();
                     break;
 
@@ -1202,6 +1205,9 @@ class Project extends \app\components\TActiveRecord
 
                 case self::STATE_FAILED:
                     $this->closeTasks();
+                    $this->closeMilestones();
+                    $this->closeInvoices();
+                    $this->closeReleaseSheetItems();
                     break;
 
                 case self::STATE_PLAN:
@@ -1240,6 +1246,41 @@ class Project extends \app\components\TActiveRecord
             $model->state_id = Task::STATE_CLOSED;
             $model->conclusion = "Project  is Closed";
             $model->save(false);
+        }
+    }
+
+    public function closeMilestones()
+    {
+        $query = $this->getMilestones()->andWhere([
+            '!=',
+            'state_id',
+            Milestone::STATE_COMPLETED
+        ]);
+
+        foreach ($query->each() as $model) {
+            $model->state_id = Milestone::STATE_INCOMPLETE;
+            $model->save();
+        }
+    }
+
+    public function closeInvoices()
+    {
+        $query = $this->getInvoices()->andWhere([
+            '!=',
+            'state_id',
+            Invoice::STATE_PAID
+        ]);
+        foreach ($query->each() as $model) {
+            $model->state_id = Invoice::STATE_CANCELLED;
+            $model->save();
+        }
+    }
+
+    public function closeReleaseSheetItems()
+    {
+        $query = $this->getReleaseSheetItems();
+        foreach ($query->each() as $model) {
+            $model->delete();
         }
     }
 
@@ -1861,7 +1902,6 @@ class Project extends \app\components\TActiveRecord
                 self::STATE_DEV
             ]
         ]);
-
         $projects->andWhere([
             'in',
             't.id',
