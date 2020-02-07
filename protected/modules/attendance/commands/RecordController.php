@@ -227,7 +227,7 @@ class RecordController extends TConsoleController
 
     public function actionUnlockAttendance()
     {
-        self::log(__FUNCTION__ . 'Locking Attendance');
+        self::log(__FUNCTION__ . ' UnLocking Attendance');
 
         $records = Record::find()->where([
             'is_verified' => Record::IS_VERIFIED

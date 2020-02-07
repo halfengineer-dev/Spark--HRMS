@@ -985,7 +985,7 @@ class Record extends \app\components\TActiveRecord
     {
         // / mark short leave in moring hour are less than 5:30 hours
         if ((int) $attendence->total_time < (int) 19800) {
-            return self::STATE_ABSENT;
+            return self::STATE_OFFICIAL_OFF;
         }
         // // mark short leave in moring hour are less than 7:30 hours
         if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
@@ -1006,7 +1006,7 @@ class Record extends \app\components\TActiveRecord
         if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
             return self::STATE_EXTRA_PAYABLE;
         }
-        return self::STATE_ABSENT;
+        return self::STATE_OFFICIAL_OFF;
         // /// if working hours are 9:30 than Present
     }
 
