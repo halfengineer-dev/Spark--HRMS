@@ -389,7 +389,6 @@ class Record extends \app\components\TActiveRecord
         if ($this->is_verified && ! User::isAdmin()) {
             return false;
         }
-        $this->type_id = self::TYPE_MANUAL;
 
         return true;
     }
@@ -797,6 +796,14 @@ class Record extends \app\components\TActiveRecord
             } else {
                 if (! ($attendence->is_verified)) {
                     self::log("Updating user :$active_user  Attandance date: " . $date);
+                    $in = $attendence->getInTimeOptions();
+                    if ($in) {
+                        $attendence->state_id = self::STATE_PRESENT;
+                    }
+                    if (strtotime($attendence->day) == strtotime($active_user->profile->joining_date)) {
+                        $attendence->state_id = self::STATE_PRESENT;
+                    }
+                    $attendence->type_id = self::TYPE_AUTO;
                     $attendence->getTotalTime();
                     $attendence->save();
                 }
