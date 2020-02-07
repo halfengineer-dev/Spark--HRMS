@@ -47,7 +47,9 @@ class ReportController extends TController
                             'task',
                             'invoice',
                             'milestone',
-                            'missing'
+                            'missing',
+                            'hold',
+                            'incomplete-milestone'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -91,6 +93,63 @@ class ReportController extends TController
             'not in',
             't.state_id',
             [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED,
+                Project::STATE_HOLD,
+                Project::STATE_MAINTANCE
+            ]
+        ]);
+        $dataProvider->sort = [
+            'defaultOrder' => [
+                'state_id' => SORT_ASC,
+                'id' => SORT_DESC
+            ]
+        ];
+
+        $dataProvider->pagination->pageSize = 100;
+
+        if ($company_id != null) {
+            $dataProvider->query->andWhere([
+                't.company_id' => $company_id
+            ]);
+        }
+        if ($id != null) {
+            $dataProvider->query->andWhere([
+                'in',
+                't.client_id',
+                [
+                    '1'
+                ]
+            ]);
+        } else {
+            $dataProvider->query->andWhere([
+                'not in',
+                't.client_id',
+                [
+                    '1'
+                ]
+            ]);
+        }
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'company_id' => $company_id,
+            'client_id' => $id
+        ]);
+    }
+
+    public function actionHold($company_id = null, $id = null)
+    {
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'not in',
+            't.state_id',
+            [
+
+                Project::STATE_DEV,
+                Project::STATE_NSY,
+                Project::STATE_PLAN,
                 Project::STATE_CLOSED,
                 Project::STATE_FAILED
             ]
@@ -334,6 +393,47 @@ class ReportController extends TController
         $model = new Milestone();
 
         return $this->render('milestone', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'data' => $data,
+            'dates' => $asc_dates,
+            'duration' => $duration,
+            'date' => $date,
+            'company_id' => $company_id
+        ]);
+    }
+
+    public function actionIncompleteMilestone($duration = "7", $company_id = null, $date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $dates = [];
+        for ($i = 0; $i <= $duration; $i ++) {
+            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
+        }
+
+        $asc_dates = array_reverse($dates);
+
+        $searchModel = new MilestoneSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andFilterWhere([
+            'in',
+            'DATE(m.created_on)',
+            $dates
+        ]);
+
+        $data = [];
+        foreach ($asc_dates as $d) {
+            $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, false);
+            $data['extended'][$d] = (int) Milestone::getNewMilestones($d, $company_id, true);
+            $data['failed'][$d] = (int) Milestone::getFailedMilestoneAmount($d, $company_id);
+        }
+        $model = new Milestone();
+
+        return $this->render('incomplete-milestone', [
             'model' => $model,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
