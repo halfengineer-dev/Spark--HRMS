@@ -240,12 +240,9 @@ class RequestController extends TController
         $old_result = is_numeric($model->result) ? $model->getResult() : null;
 
         $model->result = $result;
-        $model->state_id = Request::STATE_COMPLETED;
+        // $model->state_id = Request::STATE_COMPLETED;
 
-        if ($model->save(array(
-            'result',
-            'state_id'
-        ))) {
+        if ($model->save()) {
             $msg = 'Result Updated : To ' . $model->result;
             if ($old_result != null) {
 

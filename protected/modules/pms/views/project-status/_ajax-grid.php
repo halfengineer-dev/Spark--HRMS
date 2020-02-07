@@ -21,13 +21,14 @@ if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], [
         'class' => ' btn btn-success'
     ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
-
-echo Html::a('Appove All', Url::toRoute([
-    'project-status/verify-status',
-    'id' => Yii::$app->request->get('id')
-]), [
-    'class' => 'btn btn-primary'
-]);
+if (User::hasDepartment('HR') || User::isAdmin()) {
+    echo Html::a('Appove All', Url::toRoute([
+        'project-status/verify-status',
+        'id' => Yii::$app->request->get('id')
+    ]), [
+        'class' => 'btn btn-primary'
+    ]);
+}
 ?>
 </div>
 		</div>

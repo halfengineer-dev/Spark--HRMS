@@ -736,7 +736,11 @@ class Record extends \app\components\TActiveRecord
                             $attendence->state_id = self::STATE_OFFICIAL_OFF;
                         }
                         if ($attendence->total_time > 0) {
-                            $attendence->state_id = $attendence->getAttendanceState($attendence);
+                            if ($previousDateDay != 'Saturday') {
+                                $attendence->state_id = $attendence->getAttendanceState($attendence);
+                            } else {
+                                $attendence->state_id = $attendence->getSaturdayAttendanceState($attendence);
+                            }
                         }
                         $attendence->save();
                     }
@@ -795,13 +799,13 @@ class Record extends \app\components\TActiveRecord
                 }
             } else {
                 if (! ($attendence->is_verified)) {
-                    self::log("Updating user :$active_user  Attandance date: " . $date);
-                    $in = $attendence->getInTimeOptions();
-                    if ($in) {
-                        $attendence->state_id = self::STATE_PRESENT;
-                    }
-                    if (strtotime($attendence->day) == strtotime($active_user->profile->joining_date)) {
-                        $attendence->state_id = self::STATE_PRESENT;
+                    self::log("Updating user attendance for : " . $active_user . " Attandance date: " . $date);
+                    if ($attendence->total_time > 0) {
+                        if ($dayname != 'Saturday') {
+                            $attendence->state_id = $attendence->getAttendanceState($attendence);
+                        } else {
+                            $attendence->state_id = $attendence->getSaturdayAttendanceState($attendence);
+                        }
                     }
                     $attendence->type_id = self::TYPE_AUTO;
                     $attendence->getTotalTime();
@@ -945,7 +949,7 @@ class Record extends \app\components\TActiveRecord
                             $attendence->state_id = self::STATE_PRESENT;
                         }
                         $attendence->type_id = self::TYPE_AUTO;
-                        $attendence->save(false);
+                        $attendence->save();
                     }
                 }
             }
@@ -977,6 +981,35 @@ class Record extends \app\components\TActiveRecord
         // /// if working hours are 9:30 than Present
     }
 
+    public function getSaturdayAttendanceState($attendence)
+    {
+        // / mark short leave in moring hour are less than 5:30 hours
+        if ((int) $attendence->total_time < (int) 19800) {
+            return self::STATE_ABSENT;
+        }
+        // // mark short leave in moring hour are less than 7:30 hours
+        if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
+            return self::STATE_EPH;
+        }
+        // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
+        if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int) 34200) {
+            return self::STATE_EPSL;
+        }
+        if ((int) $attendence->total_time > (int) 34200) {
+            return self::STATE_EXTRA_PAYABLE;
+        }
+        // // change week absent for the particular user
+        if ($this->getWeekLeaves($attendence) >= 2) {
+            return self::STATE_ABSENT;
+        }
+        // // checking current day is joining day or not
+        if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
+            return self::STATE_EXTRA_PAYABLE;
+        }
+        return self::STATE_ABSENT;
+        // /// if working hours are 9:30 than Present
+    }
+
     public function getAverageTime()
     {
         $query = Record::find()->where([
@@ -999,6 +1032,61 @@ class Record extends \app\components\TActiveRecord
         foreach ($query->each() as $record) {
             $total += (int) $record->total_time;
         }
-        return Yii::$app->formatter->asDuration($total / $query->count());
+        return gmdate('H:i', $total / $query->count());
+    }
+
+    public function getUserLeaves()
+    {
+        $query = Record::find()->where([
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_ABSENT,
+                Record::STATE_LEAVE
+            ]
+        ])
+            ->andWhere([
+            '>',
+            'day',
+            date('Y-m-d', strtotime('-1 month'))
+        ]);
+        return $query->count();
+    }
+
+    public function getUserStatusTime()
+    {
+        $query = UserStatus::find()->where([
+            'created_by_id' => $this->user_id
+        ])->andWhere([
+            '>',
+            'date',
+            date('Y-m-d', strtotime('-1 month'))
+        ]);
+        return gmdate('H:i', $query->average('work_time'));
+    }
+
+    public function getWeekLeaves($attendance)
+    {
+        $query = self::find()->where([
+            'user_id' => $attendance->user_id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                self::STATE_ABSENT,
+                self::STATE_LEAVE
+            ]
+        ])
+            ->andWhere([
+            '>=',
+            'day',
+            date('Y-m-d', strtotime('-5 days' . $attendance->day))
+        ]);
+
+        return $query->count();
     }
 }
