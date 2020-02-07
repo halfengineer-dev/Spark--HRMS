@@ -110,33 +110,17 @@ class RelieveController extends TController
             'id' => $id
         ])->all();
 
-        $deptIt = Department::find()->select('manager_id')
-            ->where([
-            'id' => '6'
-        ])
-            ->column();
-
-        $user = User::find()->where([
-            'in',
-            'id',
-            $deptIt
+        $it = Department::find()->where([
+            'title' => 'IT'
         ])->one();
 
-        $deptHr = Department::find()->select('manager_id')
-            ->where([
-            'id' => '5'
-        ])
-            ->column();
-        $userHr = User::find()->where([
-            'in',
-            'id',
-            $deptHr
+        $hr = Department::find()->where([
+            'title' => 'HR'
         ])->one();
-
         $html = $this->renderPartial('export', [
             'models' => $model,
-            'users' => $user,
-            'news' => $userHr
+            'dept_it' => $it,
+            'dept_hr' => $hr
         ]);
 
         $title = "User Exit Checklist";
