@@ -111,6 +111,7 @@ foreach ($models as $model) {
 			
 			
 			</td>
+			<td width="33.33%"></td>
 		</tr>
 		<tr>
 			<td width="33.33%">Tasks</td>
