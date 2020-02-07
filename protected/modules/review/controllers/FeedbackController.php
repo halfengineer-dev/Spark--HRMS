@@ -53,7 +53,6 @@ class FeedbackController extends TController
                         'actions' => [
                             'view',
                             'update'
-                           
                         ],
                         'allow' => false,
                         'ranks' => [
@@ -123,6 +122,17 @@ class FeedbackController extends TController
             $params['Feedback']['goal_id'] = $goal->id;
         }
         $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'goalUser.state_id' => User::STATE_ACTIVE
+        ]);
+        if (! User::isAdmin()) {
+            $dataProvider->query->andWhere([
+                '!=',
+                'g.user_id',
+                \Yii::$app->user->identity->id
+            ]);
+        }
+
         $this->updateMenuItems($searchModel);
         if (\yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
@@ -140,11 +150,21 @@ class FeedbackController extends TController
     {
         $searchModel = new FeedbackSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
-        $dataProvider->query->andFilterWhere([
-           'f.department_id' => \Yii::$app->user->identity->type_id 
+
+        $dataProvider->query->andWhere([
+            'goalUser.state_id' => User::STATE_ACTIVE
         ]);
-        
+        if (! User::isAdmin()) {
+            $dataProvider->query->andFilterWhere([
+                'f.department_id' => \Yii::$app->user->identity->type_id
+            ]);
+            $dataProvider->query->andWhere([
+                '!=',
+                'g.user_id',
+                \Yii::$app->user->identity->id
+            ]);
+        }
+
         $this->updateMenuItems();
         return $this->render('team-monthly-review', [
             'searchModel' => $searchModel,
@@ -287,7 +307,7 @@ class FeedbackController extends TController
         $model = $this->findModel($id);
         $model->manager_id = $model->goal->manager_id;
         $model->department_id = $model->goal->user->type_id;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -295,6 +315,7 @@ class FeedbackController extends TController
         }
         if ($model->load($post)) {
             $model->state_id = Feedback::STATE_COMPLETED;
+            $model->created_by_id = \Yii::$app->user->identity->id;
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
@@ -422,7 +443,7 @@ class FeedbackController extends TController
     {
         if (($model = Feedback::findOne($id)) !== null) {
 
-            if ($accessCheck &&  !($model->isAllowed()))
+            if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
@@ -465,14 +486,16 @@ class FeedbackController extends TController
                 break;
             case 'update':
                 {
-                   /*  $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -534,8 +557,8 @@ class FeedbackController extends TController
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update'),
-                          //  'visible' => User::isAdmin()
+                            'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin()
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

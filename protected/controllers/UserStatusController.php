@@ -53,7 +53,8 @@ class UserStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            'all-rejected'
+                            'all-rejected',
+                            'verify-status'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -392,6 +393,30 @@ class UserStatusController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionVerifyStatus($id)
+    {
+        $user = User::findOne($id);
+        if (empty($user)) {
+            throw new NotFoundHttpException('User Not Found.');
+        }
+
+        $query = $user->getUserStatuses()->andWhere([
+            'in',
+            'state_id',
+            [
+                UserStatus::STATE_REJECTED,
+                UserStatus::STATE_SUBMITTED
+            ]
+        ]);
+
+        foreach ($query->each() as $status) {
+            $status->state_id = UserStatus::STATE_APPROVED;
+            $status->save(false);
+        }
+        \Yii::$app->session->setFlash('info', 'All pending status approved');
+        $this->redirect(\Yii::$app->request->referrer);
     }
 
     public function actionMass($action = 'delete')

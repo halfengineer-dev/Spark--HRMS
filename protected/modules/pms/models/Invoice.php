@@ -63,7 +63,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public function getMilestoneOptions()
     {
-        return self::listData($this->project->milestones);
+        return self::listData($this->project->ongoingMilestones);
     }
 
     public static function getClientOptions()
@@ -763,7 +763,6 @@ class Invoice extends \app\components\TActiveRecord
         $msg .= $this->linkify();
         return $msg;
     }
-
 
     public function afterSave($insert, $changedAttributes)
     {

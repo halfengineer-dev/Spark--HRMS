@@ -569,6 +569,22 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOngoingMilestones()
+    {
+        return $this->getMilestones()->andWhere([
+            'in',
+            'state_id',
+            [
+                Milestone::STATE_ONGOING,
+                Milestone::STATE_NSY
+            ]
+        ]);
+    }
+
     public function getReleases()
     {
         return $this->hasMany(ReleaseSheetItem::className(), [
@@ -657,7 +673,9 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(ReleaseSheetItem::className(), [
             'project_id' => 'id'
-        ])->cache()->orderBy('release_date DESC');
+        ])
+            ->cache()
+            ->orderBy('release_date DESC');
     }
 
     /**
@@ -1172,6 +1190,10 @@ class Project extends \app\components\TActiveRecord
             switch ($this->state_id) {
                 case self::STATE_CLOSED:
                     $this->closeTasks();
+                    $this->closeMilestones();
+                    $this->closeInvoices();
+                    $this->closeReleaseSheetItems();
+                    $this->updateStatus();
                     break;
 
                 case self::STATE_MAINTANCE:
@@ -1183,6 +1205,9 @@ class Project extends \app\components\TActiveRecord
 
                 case self::STATE_FAILED:
                     $this->closeTasks();
+                    $this->closeMilestones();
+                    $this->closeInvoices();
+                    $this->closeReleaseSheetItems();
                     break;
 
                 case self::STATE_PLAN:
@@ -1220,6 +1245,50 @@ class Project extends \app\components\TActiveRecord
         foreach ($query->each() as $model) {
             $model->state_id = Task::STATE_CLOSED;
             $model->conclusion = "Project  is Closed";
+            $model->save(false);
+        }
+    }
+
+    public function closeMilestones()
+    {
+        $query = $this->getMilestones()->andWhere([
+            '!=',
+            'state_id',
+            Milestone::STATE_COMPLETED
+        ]);
+
+        foreach ($query->each() as $model) {
+            $model->state_id = Milestone::STATE_INCOMPLETE;
+            $model->save();
+        }
+    }
+
+    public function closeInvoices()
+    {
+        $query = $this->getInvoices()->andWhere([
+            '!=',
+            'state_id',
+            Invoice::STATE_PAID
+        ]);
+        foreach ($query->each() as $model) {
+            $model->state_id = Invoice::STATE_CANCELLED;
+            $model->save();
+        }
+    }
+
+    public function closeReleaseSheetItems()
+    {
+        $query = $this->getReleaseSheetItems();
+        foreach ($query->each() as $model) {
+            $model->delete();
+        }
+    }
+
+    public function updateStatus()
+    {
+        $query = $this->getPendingProjectStatuses(true);
+        foreach ($query->each() as $model) {
+            $model->state_id = ProjectStatus::STATE_REJECTED;
             $model->save(false);
         }
     }
@@ -1760,7 +1829,7 @@ class Project extends \app\components\TActiveRecord
         return implode(',', $list);
     }
 
-    public function getPendingProjectStatuses()
+    public function getPendingProjectStatuses($returnQuery = false)
     {
         $query = $this->getProjectStatuses()->andWhere([
             'in',
@@ -1770,6 +1839,10 @@ class Project extends \app\components\TActiveRecord
                 ProjectStatus::STATE_SUBMITTED
             ]
         ]);
+
+        if ($returnQuery) {
+            return $query;
+        }
 
         return $query->count();
     }
@@ -1829,7 +1902,6 @@ class Project extends \app\components\TActiveRecord
                 self::STATE_DEV
             ]
         ]);
-
         $projects->andWhere([
             'in',
             't.id',

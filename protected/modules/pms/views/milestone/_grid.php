@@ -73,10 +73,10 @@ if (User::isAdmin()) {
             ],
             [
 
-                'attribute' => 'amount',
+                'attribute' => 'amountCurrency',
                 'format' => 'raw',
                 'visible' => User::hasRankGreaterThan(10000),
-                'footer' => Milestone::getTotal($dataProvider->models, 'amount')
+                'footer' => Milestone::getTotalAmount($dataProvider->query)
             ],
             'created_on:datetime',
             [

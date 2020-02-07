@@ -1,40 +1,41 @@
 <?php
+use app\components\TActiveForm;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
+use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\jui\DatePicker;
 
 ?>
 <?php
-
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Performance'),
     'url' => [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Summary');
+$this->params['breadcrumbs'][] = Yii::t('app', 'Performance Summary');
+
 ?>
 <div class="wrapper">
-	<div class="user-index">
-		<div class="card">
-			<header class="card-header head-border">
-		<?php echo Yii::t('app','Performance Summary ');?>
-		<a href="<?php echo Url::toRoute(['user/summary','export'=>true])?>"></a>
-
-			</header>
-			<div class="task-index card-body">
+	<div class="card">
+		<header class="card-header"> <?php echo Yii::t('app','Performance Summary');?> </header>
+		<div class="task-index card-body">
 				
-				<?php
-    echo GridView::widget([
-        'id' => 'export-grid-view',
-        'dataProvider' => new ArrayDataProvider([
-            'allModels' => $items
-        ])
-    ]);
-    ?>
-			</div>
-
-		</div>
+<?php
+echo GridView::widget([
+    'id' => 'export-grid-view',
+    'dataProvider' => new ArrayDataProvider([
+        'allModels' => $items,
+        'pagination' => [
+            'pageSize' => 10
+        ]
+    ])
+]);
+?>
+</div>
 
 	</div>
+
 </div>
+

@@ -45,7 +45,10 @@ class ProjectStatusController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
+                            'mass',
+                            'verify-status',
+                            'rejected',
+                            'index'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -54,13 +57,12 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            'rejected',
-                            'index'
+                            'verify-status'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'HR'
+                        ]
                     ],
                     [
                         'actions' => [
@@ -447,6 +449,23 @@ class ProjectStatusController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
+    }
+
+    public function actionVerifyStatus($id)
+    {
+        $user = User::findOne($id);
+        if (empty($user)) {
+            throw new NotFoundHttpException('User Not Found.');
+        }
+
+        $query = $user->getPendingProjectStatuses();
+
+        foreach ($query->each() as $status) {
+            $status->state_id = ProjectStatus::STATE_APPROVED;
+            $status->save(false);
+        }
+        \Yii::$app->session->setFlash('info', 'All pending status approved');
+        $this->redirect(\Yii::$app->request->referrer);
     }
 
     /**

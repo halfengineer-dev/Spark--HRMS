@@ -16,15 +16,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-    <div class="card">
-        <div class="project-status-view">
+	<div class="card">
+		<div class="project-status-view">
             <?php echo  BasePageHeader::widget(['model'=>$model]); ?>
        </div>
-    </div>
+	</div>
 
 
-    <div class="card">
-        <div class="card-body">
+	<div class="card">
+		<div class="card-body">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -50,11 +50,12 @@ $this->params['breadcrumbs'][] = (string) $model;
              * 'format' => 'raw',
              * 'value' => $model->getStateBadge()
              * ],
-             * [
-             * 'attribute' => 'type_id',
-             * 'value' => $model->getType()
-             * ],
              */
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
+
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -64,21 +65,21 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-    </div>
-    <div class="card">
+	</div>
+	<div class="card">
 
-        <div class="card-header">
-            <h4 class="my-0">Work Done</h4>
-        </div>
-        <div class="card-body">
-            <p>
+		<div class="card-header">
+			<h4 class="my-0">Work Done</h4>
+		</div>
+		<div class="card-body">
+			<p>
                         <?php
                         echo $model->work_done;
                         ?>
                 </p>
-        </div>
+		</div>
 
-    </div>
+	</div>
             
 <?php
 
@@ -91,8 +92,8 @@ echo UserAction::widget([
 ?>
 
 <div class="card">
-        <div class="card-body">
-            <div class="project-status-panel">
+		<div class="card-body">
+			<div class="project-status-panel">
 
 <?php
 $this->context->startPanel();
@@ -102,8 +103,8 @@ $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
                 </div>
-        </div>
-    </div>
+		</div>
+	</div>
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 

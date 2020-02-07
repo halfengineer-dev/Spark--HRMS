@@ -77,7 +77,7 @@ class Record extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->day;
+        return (string) $this->day . " [ " . date('l', strtotime($this->day)) . " ] ";
     }
 
     public static function getUserOptions()
@@ -389,7 +389,6 @@ class Record extends \app\components\TActiveRecord
         if ($this->is_verified && ! User::isAdmin()) {
             return false;
         }
-        $this->type_id = self::TYPE_MANUAL;
 
         return true;
     }
@@ -562,7 +561,6 @@ class Record extends \app\components\TActiveRecord
             ])->one();
 
             if ($attendance == null) {
-
                 $user_model = new Record();
                 $user_model->user_id = $user->id;
                 $dayname = date('l', strtotime($date));
@@ -621,6 +619,11 @@ class Record extends \app\components\TActiveRecord
                 }
 
                 $user_model->save();
+            } else {
+                if ($attendance->state_id == self::STATE_ABSENT && $attendance->in_time > 0 && $attendance->is_verified == Record::IS_NOT_VERIFED) {
+                    $attendance->state_id = self::STATE_PRESENT;
+                    $attendance->save(false);
+                }
             }
         } else {
             $query->andWhere([
@@ -785,7 +788,6 @@ class Record extends \app\components\TActiveRecord
                     }
                 }
                 try {
-
                     $attendence->save();
                 } catch (Exception $e) {
                     self::log($e->getMessage());
@@ -794,6 +796,14 @@ class Record extends \app\components\TActiveRecord
             } else {
                 if (! ($attendence->is_verified)) {
                     self::log("Updating user :$active_user  Attandance date: " . $date);
+                    $in = $attendence->getInTimeOptions();
+                    if ($in) {
+                        $attendence->state_id = self::STATE_PRESENT;
+                    }
+                    if (strtotime($attendence->day) == strtotime($active_user->profile->joining_date)) {
+                        $attendence->state_id = self::STATE_PRESENT;
+                    }
+                    $attendence->type_id = self::TYPE_AUTO;
                     $attendence->getTotalTime();
                     $attendence->save();
                 }
@@ -832,7 +842,6 @@ class Record extends \app\components\TActiveRecord
 
         $count = $query->count();
         if ($count > 0) {
-            die();
             foreach ($query->each() as $key => $event) {
                 if ($key == 0) {
                     $in_time = strtotime($event->date . " " . $event->time);
@@ -853,7 +862,8 @@ class Record extends \app\components\TActiveRecord
             $this->total_time = $this->getTotalTime();
             $this->state_id = self::STATE_ABSENT;
         }
-        $this->save();
+        $this->type_id = self::TYPE_AUTO;
+        $this->save(false);
         return $this;
     }
 
@@ -899,7 +909,6 @@ class Record extends \app\components\TActiveRecord
                     'Saturday'
                 ])) {
                     if ($attendence != null) {
-
                         self::log("Updating user :$active_user  Attandance date: " . $previousDate);
                         $attendence->getTotalTime();
                         $attendence->state_id = self::STATE_ABSENT;
@@ -921,16 +930,22 @@ class Record extends \app\components\TActiveRecord
                                 $attendence->state_id = self::STATE_HALFDAY;
                             }
                             $attendence->state_id = $attendence->getAttendanceState($attendence);
-                        }
 
+                            if ($attendence->state_id == self::STATE_UNAPPROVED_HD && $onLeave) {
+                                $attendence->state_id = self::STATE_HALFDAY;
+                            }
+                        }
                         $holiday = Holiday::find()->where([
                             'day' => $previousDate
                         ])->one();
-
                         if ($holiday) {
                             $attendence->state_id = self::STATE_OFFICIAL_OFF;
                         }
-                        $attendence->save();
+                        if (strtotime($attendence->day) == strtotime($active_user->profile->joining_date)) {
+                            $attendence->state_id = self::STATE_PRESENT;
+                        }
+                        $attendence->type_id = self::TYPE_AUTO;
+                        $attendence->save(false);
                     }
                 }
             }
@@ -951,18 +966,31 @@ class Record extends \app\components\TActiveRecord
         if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int) 34200) {
             return self::STATE_SHORTLEAVE;
         }
-        // /// if working hours are 9:30 than Present
         if ((int) $attendence->total_time > (int) 34200) {
             return self::STATE_PRESENT;
         }
+        if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
+            return self::STATE_PRESENT;
+        }
+
+        return self::STATE_ABSENT;
+        // /// if working hours are 9:30 than Present
     }
 
     public function getAverageTime()
     {
         $query = Record::find()->where([
-            'user_id' => $this->user_id,
-            'state_id' => Record::STATE_PRESENT
-        ])->andWhere([
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                Record::STATE_PRESENT,
+                Record::STATE_SHORTLEAVE
+            ]
+        ])
+            ->andWhere([
             '>',
             'day',
             date('Y-m-d', strtotime('-1 month'))

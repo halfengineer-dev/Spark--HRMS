@@ -2,26 +2,33 @@
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use yii\helpers\Url;
 /**
  *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\models\search\UserStatus $searchModel
  */
-
 ?>
-
+<div class="card">
+	<div class="card-body position-relative">
+		<div class="row mr0">
+			<div class="col-md-12">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+
+echo Html::a('Appove All', Url::toRoute([
+    'user-status/verify-status',
+    'id' => Yii::$app->request->get('id')
+]), [
+    'class' => 'btn btn-primary'
+]);
 ?>
-
-
-
 <?php Pjax::begin(['id'=>'user-status-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'user-status-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -73,3 +80,6 @@ echo TGridView::widget([
     ?>
 <?php Pjax::end(); ?>
 
+		</div>
+		</div>
+	</div>
