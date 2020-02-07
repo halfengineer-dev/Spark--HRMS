@@ -151,14 +151,13 @@ class FeedbackController extends TController
         $searchModel = new FeedbackSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-        $dataProvider->query->andFilterWhere([
-            'f.department_id' => \Yii::$app->user->identity->type_id
-        ]);
-
         $dataProvider->query->andWhere([
             'goalUser.state_id' => User::STATE_ACTIVE
         ]);
         if (! User::isAdmin()) {
+            $dataProvider->query->andFilterWhere([
+                'f.department_id' => \Yii::$app->user->identity->type_id
+            ]);
             $dataProvider->query->andWhere([
                 '!=',
                 'g.user_id',

@@ -77,10 +77,10 @@ use yii\widgets\Pjax;
                 }
             ],
             [
-                'attribute' => 'overall_rating',
+                'attribute' => 'rating',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getOverallRate();
+                    return $data->rating;
                 }
             ],
             [

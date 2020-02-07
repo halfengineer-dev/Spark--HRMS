@@ -36,8 +36,7 @@ class Feedback extends FeedbackModel
                     'manegerial_ability',
                     'type_id',
                     'state_id',
-                    'rating',
-                    'overall_rating'
+                    'rating'
                 ],
                 'integer'
             ],
@@ -174,12 +173,14 @@ class Feedback extends FeedbackModel
             'cb.full_name',
             $this->created_by_id
         ])
-//             ->andFilterWhere([
-//             'like',
-//             'f.overall_rating',
-//             $this->skill + $this->hardwork + $this->performance / 3
-//         ])
-            ->andFilterWhere([
+            ->
+        andFilterWhere([
+            'like',
+            'rating',
+            $this->rating
+        ])
+            ->
+        andFilterWhere([
             'like',
             'd.title',
             $this->department_id
