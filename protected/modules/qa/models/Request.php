@@ -180,15 +180,14 @@ class Request extends \app\components\TActiveRecord
                 self::STATE_COMPLETED
             ],
             self::STATE_COMPLETED => [
-                self::STATE_ASSIGNED
+                self::STATE_ASSIGNED,
+                self::STATE_INREVIEW
             ],
             self::STATE_HOLD => [
                 self::STATE_ASSIGNED,
                 self::STATE_COMPLETED
             ],
-            self::STATE_CLOSED => [
-                self::STATE_ASSIGNED
-            ]
+            self::STATE_CLOSED => []
         ];
     }
 
@@ -613,6 +612,7 @@ class Request extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             if ($old_state == self::STATE_CLOSED) {
@@ -631,6 +631,11 @@ class Request extends \app\components\TActiveRecord
                     break;
                 case self::STATE_HOLD:
                     // $this->start_date = date("Y-m-d");
+                    break;
+                case self::STATE_COMPLETED:
+                    if (! User::hasRankGreaterThan(9000)) {
+                        return false;
+                    }
                     break;
                 case self::STATE_CLOSED:
                     break;

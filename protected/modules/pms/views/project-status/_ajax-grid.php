@@ -3,6 +3,7 @@ use app\components\TGridView;
 use app\models\User;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use yii\helpers\Url;
 /**
  *
  * @var yii\web\View $this
@@ -20,6 +21,13 @@ if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], [
         'class' => ' btn btn-success'
     ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+
+echo Html::a('Appove All', Url::toRoute([
+    'project-status/verify-status',
+    'id' => Yii::$app->request->get('id')
+]), [
+    'class' => 'btn btn-primary'
+]);
 ?>
 </div>
 		</div>
