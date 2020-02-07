@@ -15,7 +15,6 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\qa\models\Request;
 use Yii;
-use app\modules\gitlab\models\search\Commit;
 
 /**
  * This is the model class for table "tbl_pms_release_sheet_item".
@@ -88,19 +87,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function getMilestoneOptions()
     {
-        return self::listData($this->getMilestone()->all());
-    }
-
-    public function getMilestone()
-    {
-        $new = Milestone::find()->where([
-            'in',
-            'state_id',
-            [
-                Milestone::STATE_ONGOING
-            ]
-        ]);
-        return $new;
+        return self::listData($this->project->ongoingMilestones);
     }
 
     public function getStateBadge()
