@@ -1,4 +1,6 @@
 <?php
+use app\modules\asset\models\Log;
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -93,8 +95,22 @@ foreach ($models as $model) {
 				</ul>
 
 			</td>
-			<td width="33.33%"></td>
-			<td width="33.33%"></td>
+			<td width="33.33%">
+			<?php
+    $assets = Log::find()->where([
+        'user_id' => $model->employee_id
+    ])->andWhere([
+        'state_id' => Log::STATE_ACTIVE
+    ]);
+    if ($assets->count > 0) {
+        foreach ($assets->each() as $asset) {
+            echo $asset->device;
+        }
+    }
+    ?>
+			
+			
+			</td>
 		</tr>
 		<tr>
 			<td width="33.33%">Tasks</td>
@@ -103,7 +119,7 @@ foreach ($models as $model) {
 		</tr>
 		<tr>
 			<td width="33.33%">Handed over all the details to Team Lead</td>
-			<td width="33.33%"></td>
+			<td width="33.33%"><?= $model->employee->user->department->manager; ?></td>
 			<td width="33.33%"></td>
 		</tr>
 		<tr>
@@ -115,18 +131,18 @@ foreach ($models as $model) {
 
 		<tr>
 			<td width="33.33%">IT Clearance</td>
-			<td width="33.33%"><?= $users->full_name; ?></td>
+			<td width="33.33%"><?= $dept_it->manager ?></td>
 			<td width="33.33%"></td>
 		</tr>
 
 		<tr>
 			<td width="33.33%">HR Clearance</td>
-			<td width="33.33%"><?= $news->full_name; ?></td>
+			<td width="33.33%"><?= $dept_hr->manager; ?></td>
 			<td width="33.33%"></td>
 		</tr>
 		<tr>
 			<td width="33.33%">Manager Clearance</td>
-			<td width="33.33%"><?= $model->employee->user->department->manager; ?></td>
+			<td width="33.33%"></td>
 			<td width="33.33%"></td>
 		</tr>
 
