@@ -22,7 +22,7 @@ class RequestController extends TConsoleController
 
         $query = Request::find()->where([
             'DATE(update_time)' => $date
-        ])->orderBy('update_time asc');
+        ])->orderBy('state_id asc');
 
         $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/report.php', [
             'query' => $query
