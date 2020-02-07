@@ -102,7 +102,7 @@ foreach ($models as $model) {
     ])->andWhere([
         'state_id' => Log::STATE_ACTIVE
     ]);
-    if ($assets->count > 0) {
+    if ($assets->count() > 0) {
         foreach ($assets->each() as $asset) {
             echo $asset->device;
         }
