@@ -631,6 +631,26 @@ class Milestone extends \app\components\TActiveRecord
         return self::getTotalAmount($query);
     }
 
+    public static function getFailedMilestoneAmount($date, $company_id = null)
+    {
+        $query = self::find()->alias('m')->cache();
+        $query->andWhere([
+            'DATE(`m`.`actual_end_date`)' => $date
+        ]);
+        $query->andWhere([
+            '`m`.`state_id`' => self::STATE_INCOMPLETE
+        ]);
+        $query->sum('amount');
+        if ($company_id != null) {
+            $query->joinWith('project as p');
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        return self::getTotalAmount($query);
+    }
+
     public function getAmountCurrency()
     {
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);

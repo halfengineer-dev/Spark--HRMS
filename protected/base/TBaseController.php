@@ -178,8 +178,10 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar-o', (User::hasRankGreaterThan(9000))),
                 self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Hold Summary'), '//pms/report/hold', 'lock', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Missing Payments'), '//pms/report/missing', 'lock', User::hasRankGreaterThan(10000)),
+                self::addMenu(Yii::t('app', 'Incomplete Milestones'), '//pms/report/incomplete-milestone', 'lock', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'lock', User::hasRankGreaterThan(9000)),
@@ -200,8 +202,10 @@ abstract class TBaseController extends Controller
 
         $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'key ', (User::isAdmin()), [
             self::addMenu(Yii::t('app', 'Projects Summary'), '//pms/report', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Hold Summary'), '//pms/report/hold', 'lock', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Inhouse Summary'), '//pms/report/' . Client::INHOUSE, 'lock', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Missing Payments'), '//pms/report/missing', 'lock', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Incomplete Milestones'), '//pms/report/incomplete-milestone', 'lock', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'lock', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'lock', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
