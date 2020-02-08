@@ -32,8 +32,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'fine-detail-view',
+        'columns' => 2,
         'model' => $model,
         'options' => [
             'class' => 'table table-bordered'
@@ -76,13 +77,13 @@ echo \app\components\TDetailView::widget([
 
     <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions(),
-    'visible' => User::isAdmin() || User::hasDepartment("HR")
-]);
-?>
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions(),
+        'visible' => User::isAdmin() || User::hasDepartment("HR")
+    ]);
+    ?>
 
 
 	<div class="card">

@@ -42,11 +42,11 @@ echo TGridView::widget([
                 }
             ],
             'date:date',
-            /* [
+             [
 			'attribute' => 'user_id',
 			'format'=>'raw',
-			'value' => function ($data) { return $data->getRelatedDataLink('user_id');  },],*/
-            /* 'amount',*/
+			'value' => function ($data) { return $data->getRelatedDataLink('user_id');  },],
+            'amount',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

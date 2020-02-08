@@ -22,28 +22,23 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ;
 ?>
 <div class="wrapper">
-		<div class="card">
+	<div class="card">
 
-			<header class="card-header head-border"> <?php echo Yii::t('app','Projects');?> </header>
+		<header class="card-header head-border"> <?php echo Yii::t('app','Projects');?> </header>
 
-			<div class="project-index card-body">
+		<div class="project-index card-body">
 
-				<div class="mb-20">
+			<div class="mb-20">
 		<?php
 $form = TActiveForm::begin([
-    'action' => [
-        '/pms/report/index',
-        'id' => $client_id
-    ],
     'method' => "GET",
-     'options'=>[
-                'class'=>'row'
-            ]
+    'options' => [
+        'class' => 'row'
+    ]
 ]);
 ?>
-     	
-			<div class="col-sm-6">
-						<label>Company</label>
+    	<div class="col-sm-6">
+					<label>Company</label>
             <?php
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Company---',
@@ -57,7 +52,7 @@ $form = TActiveForm::begin([
   
 </div>
 
-				<div class="content-section clearfix">
+			<div class="content-section clearfix">
 		<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'project-pjax-grid']); ?>
     <?php
 
@@ -213,8 +208,8 @@ $form = TActiveForm::begin([
 <?php Pjax::end(); ?>
 
 				</div>
-			</div>
 		</div>
 	</div>
+</div>
 
 

@@ -35,7 +35,7 @@ use yii\widgets\Pjax;
             'title',
             /* 'description:html',*/
             /* 'end_time:datetime',*/
-            /* 'amount',*/
+            'amount',
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',

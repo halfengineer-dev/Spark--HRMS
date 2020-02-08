@@ -27,6 +27,7 @@ use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
+use yii\data\ActiveDataProvider;
 
 class ReportController extends TController
 {
@@ -46,10 +47,11 @@ class ReportController extends TController
                             'project',
                             'task',
                             'invoice',
+                            'team',
                             'milestone',
                             'missing',
                             'hold',
-                            'incomplete-milestone'
+                            'performance'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -363,6 +365,59 @@ class ReportController extends TController
         ]);
     }
 
+    public function actionTeam($duration = "7", $company_id = null, $date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $dates = [];
+        for ($i = 0; $i <= $duration; $i ++) {
+            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
+        }
+
+        $asc_dates = array_reverse($dates);
+
+        $searchModel = new InvoiceSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andFilterWhere([
+            'in',
+            'DATE(i.invoiced_on)',
+            $dates
+        ]);
+        $dataProvider->query->orderBy('paid_on DESC');
+
+        $pcs = User::getUsersByRank(9000, 10000);
+
+        $series = [];
+
+        foreach ($pcs->each() as $pc) {
+
+            $data = [];
+            foreach ($asc_dates as $d) {
+
+                $data[] = (int) Invoice::getDailyAmount($d, $company_id, $pc->id);
+            }
+
+            $series[] = [
+                'name' => $pc->full_name,
+                'data' => $data
+            ];
+        }
+        $model = new Invoice();
+
+        return $this->render('team', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'series' => $series,
+            'dates' => $asc_dates,
+            'duration' => $duration,
+            'date' => $date,
+            'company_id' => $company_id
+        ]);
+    }
+
     public function actionMilestone($duration = "7", $company_id = null, $date = null)
     {
         if ($date == null) {
@@ -404,44 +459,138 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionIncompleteMilestone($duration = "7", $company_id = null, $date = null)
+    public function actionPerformance($duration = "30", $company_id = null, $id = null, $startDate = null, $date = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
         }
-        $dates = [];
-        for ($i = 0; $i <= $duration; $i ++) {
-            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
-        }
 
-        $asc_dates = array_reverse($dates);
+        $startDate = date('Y-m-d', strtotime('-' . $duration . ' days'));
 
-        $searchModel = new MilestoneSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $searchModel = new ProjectSearch();
 
-        $dataProvider->query->andFilterWhere([
-            'in',
-            'DATE(m.created_on)',
-            $dates
+        $query = Project::find()->alias('t')
+            ->joinWith('type as ty')
+            ->joinWith('company as c');
+
+        $query->joinWith('invoices as ins');
+
+        $query->groupBy([
+            't.id'
         ]);
 
-        $data = [];
-        foreach ($asc_dates as $d) {
-            $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, false);
-            $data['extended'][$d] = (int) Milestone::getNewMilestones($d, $company_id, true);
-            $data['failed'][$d] = (int) Milestone::getFailedMilestoneAmount($d, $company_id);
-        }
-        $model = new Milestone();
+        $query->select([
+            't.id',
+            't.state_id',
+            't.title',
+            't.company_id',
+            't.manager_id',
+            'ins.currency_type_id as currency_type_id',
+            'SUM( ins.amount) as total'
+        ]);
+        $query->andFilterWhere([
+            '>',
+            'DATE(ins.paid_on)',
+            $startDate
+        ]);
 
-        return $this->render('incomplete-milestone', [
-            'model' => $model,
+        $query->groupBy([
+            'ins.id',
+            't.id'
+        ]);
+
+        if ($company_id != null) {
+            $query->andWhere([
+                't.company_id' => $company_id
+            ]);
+        }
+        if ($id != null) {
+            $query->andWhere([
+                'in',
+                't.client_id',
+                [
+                    '1'
+                ]
+            ]);
+        } else {
+            $query->andWhere([
+                'not in',
+                't.client_id',
+                [
+                    '1'
+                ]
+            ]);
+        }
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query
+        ]);
+        if (($searchModel->load(Yii::$app->request->queryParams) /* && $searchModel->validate() */)) {
+
+            $query->andFilterWhere([
+                't.client_id' => $searchModel->client_id,
+                't.is_public' => $searchModel->is_public,
+                't.lead_id' => $searchModel->lead_id,
+                't.old_project_id' => $searchModel->old_project_id,
+                't.state_id' => $searchModel->state_id,
+                't.progress_id' => $searchModel->progress_id
+            ]);
+
+            $query->andFilterWhere([
+                'like',
+                't.id',
+                $searchModel->id
+            ])
+                ->andFilterWhere([
+                'like',
+                't.title',
+                $searchModel->title
+            ])
+                ->andFilterWhere([
+                'like',
+                'c.title',
+                $searchModel->company_id
+            ])
+                ->andFilterWhere([
+                'manager_id' => $searchModel->manager_id
+            ])
+                ->andFilterWhere([
+                'like',
+                't.planned_end_date',
+                $searchModel->planned_end_date
+            ])
+                ->andFilterWhere([
+                'like',
+                'ty.title',
+                $searchModel->type_id
+            ])
+                ->andFilterWhere([
+                'like',
+                't.actual_end_date',
+                $searchModel->actual_end_date
+            ])
+                ->andFilterWhere([
+                'like',
+                't.avg_rate',
+                $searchModel->avg_rate
+            ])
+                ->andFilterWhere([
+                'like',
+                't.created_on',
+                $searchModel->created_on
+            ]);
+        }
+
+        $query->orderBy('total ASC');
+
+        $dataProvider->pagination->pageSize = 100;
+
+        return $this->render('performance', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'data' => $data,
-            'dates' => $asc_dates,
-            'duration' => $duration,
-            'date' => $date,
-            'company_id' => $company_id
+            'company_id' => $company_id,
+            'client_id' => $id,
+            'duration' => $duration
         ]);
     }
 

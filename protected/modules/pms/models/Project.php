@@ -74,6 +74,10 @@ class Project extends \app\components\TActiveRecord
 
     public $total;
 
+    public $mtotal;
+
+    public $currency_type_id;
+
     public $transfer_task;
 
     const STATE_NSY = 0;
@@ -651,11 +655,20 @@ class Project extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getProjectStatuses()
+    public function getProjectStatuses($days = null)
     {
-        return $this->hasMany(ProjectStatus::className(), [
+        $query = $this->hasMany(ProjectStatus::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
+
+        if ($days) {
+            $query->onCondition([
+                '>',
+                'date',
+                date('Y-m-d', strtotime('-' . $days . ' days'))
+            ]);
+        }
+        return $query->cache();
     }
 
     public function getPendingStatuses()
@@ -1751,9 +1764,9 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-    public function getTotalTime()
+    public function getTotalTime($days = null)
     {
-        $query = $this->getProjectStatuses();
+        $query = $this->getProjectStatuses($days);
         $sec = $query->sum('work_time');
         $hours = $sec / 3600;
         return round($hours);

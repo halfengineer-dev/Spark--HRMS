@@ -11,12 +11,12 @@
  */
 namespace app\modules\pms\models;
 
+use app\models\EmailQueue;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\models\EmailQueue;
 
 /**
  * This is the model class for table "tbl_pms_invoice".
@@ -604,7 +604,7 @@ class Invoice extends \app\components\TActiveRecord
         return self::getTotalAmount($query);
     }
 
-    public static function getDailyAmount($date, $company_id = null)
+    public static function getDailyAmount($date, $company_id = null, $user_id = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -616,10 +616,17 @@ class Invoice extends \app\components\TActiveRecord
         $query->andWhere([
             'i.state_id' => self::STATE_PAID
         ]);
+
+        $query->joinWith('project as p');
+
         if ($company_id != null) {
-            $query->joinWith('project as p');
             $query->andWhere([
                 'p.company_id' => $company_id
+            ]);
+        }
+        if ($user_id != null) {
+            $query->andWhere([
+                'p.manager_id' => $user_id
             ]);
         }
 
