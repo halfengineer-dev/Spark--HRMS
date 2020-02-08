@@ -729,7 +729,7 @@ class Record extends \app\components\TActiveRecord
                 ]);
                 $previousDateDay = date('l', strtotime($previousDate));
                 if ($previousDateDay != "Sunday") {
-                    if ($attendence != null && ! ($attendence->is_verified)) {
+                    if ($attendence != null && ! ($attendence->is_verified) && $attendence->type_id == self::TYPE_AUTO) {
                         self::log("Updating user :$active_user  Attandance date: " . $previousDate);
                         $attendence->getTotalTime();
                         if ($holiday) {
