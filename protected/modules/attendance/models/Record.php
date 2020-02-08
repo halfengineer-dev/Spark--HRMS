@@ -77,7 +77,7 @@ class Record extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->day . " [ " . date('l', strtotime($this->day)) . " ] ";
+        return (string) $this->user . " " . $this->day . " [ " . date('l', strtotime($this->day)) . " ] ";
     }
 
     public static function getUserOptions()
@@ -959,43 +959,43 @@ class Record extends \app\components\TActiveRecord
     public function getAttendanceState($attendence)
     {
         // / mark short leave in moring hour are less than 5:30 hours
-        if ((int) $attendence->total_time < (int) 19800) {
+        if ((int) $attendence->total_time < 19800) {
             return self::STATE_ABSENT;
         }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
+        if ((int) $attendence->total_time > 19800 && (int) $attendence->total_time < 27000) {
             return self::STATE_UNAPPROVED_HD;
         }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
-        if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int) 34200) {
+        if ((int) $attendence->total_time > 27000 && (int) $attendence->total_time < 34200 && (int) $attendence->getAverageTime(true) < 34200) {
             return self::STATE_SHORTLEAVE;
         }
-        if ((int) $attendence->total_time > (int) 34200) {
+        if ((int) $attendence->total_time > 34200) {
             return self::STATE_PRESENT;
         }
         if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
             return self::STATE_PRESENT;
         }
 
-        return self::STATE_ABSENT;
+        return self::STATE_PRESENT;
         // /// if working hours are 9:30 than Present
     }
 
     public function getSaturdayAttendanceState($attendence)
     {
         // / mark short leave in moring hour are less than 5:30 hours
-        if ((int) $attendence->total_time < (int) 19800) {
+        if ((int) $attendence->total_time < 19800) {
             return self::STATE_OFFICIAL_OFF;
         }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ((int) $attendence->total_time > (int) 19800 && (int) $attendence->total_time < (int) 27000) {
+        if ((int) $attendence->total_time > 19800 && (int) $attendence->total_time < 27000) {
             return self::STATE_EPH;
         }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
-        if ((int) $attendence->total_time > (int) 27000 && (int) $attendence->total_time < (int) 34200) {
+        if ((int) $attendence->total_time > 27000 && (int) $attendence->total_time < 34200 && (int) $attendence->getAverageTime(true) < 34200) {
             return self::STATE_EPSL;
         }
-        if ((int) $attendence->total_time > (int) 34200) {
+        if ((int) $attendence->total_time > 34200) {
             return self::STATE_EXTRA_PAYABLE;
         }
         // // change week absent for the particular user
@@ -1006,33 +1006,45 @@ class Record extends \app\components\TActiveRecord
         if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
             return self::STATE_EXTRA_PAYABLE;
         }
-        return self::STATE_OFFICIAL_OFF;
+        return self::STATE_EXTRA_PAYABLE;
         // /// if working hours are 9:30 than Present
     }
 
-    public function getAverageTime()
+    public function getAverageTime($time = false)
     {
         $query = Record::find()->where([
-            'user_id' => $this->user_id
+            'user_id' => 533
         ])
             ->andWhere([
             'in',
             'state_id',
             [
-                Record::STATE_PRESENT,
-                Record::STATE_SHORTLEAVE
+                Record::STATE_PRESENT
+                // Record::STATE_SHORTLEAVE
             ]
         ])
             ->andWhere([
             '>',
             'day',
             date('Y-m-d', strtotime('-1 month'))
+        ])
+            ->andWhere([
+            '!=',
+            'DAYNAME(day)',
+            'Saturday'
         ]);
+
         $total = 0;
         foreach ($query->each() as $record) {
             $total += (int) $record->total_time;
         }
-        return gmdate('H:i', $total / $query->count());
+
+        if ($query->count() > 0) {
+            if ($time) {
+                return $total / $query->count();
+            }
+            return \Yii::$app->formatter->asDuration($total / $query->count());
+        }
     }
 
     public function getUserLeaves()
