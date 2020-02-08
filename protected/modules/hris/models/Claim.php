@@ -389,7 +389,20 @@ class Claim extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_APPROVED:
+                    if (! User::isAdmin()) {
+                        return false;
+                    }
+                    break;
+                case self::STATE_DRAFT:
+                case self::STATE_REJECTED:
+                case self::STATE_CANCELLED:
+                    break;
+            }
+        }
 
         return true;
     }

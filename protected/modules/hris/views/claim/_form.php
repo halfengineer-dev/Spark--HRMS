@@ -2,6 +2,9 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
+use app\modules\employee\models\Profile;
+use kartik\select2\Select2;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\Claim */
@@ -54,8 +57,23 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
  <?php echo $form->field($model, 'amount')->textInput()  ?>
 
 <?php if(User::isAdmin() || User::hasDepartment("HR")){?> 
-<?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => ''])  ?>
-	 <?php }?>	
+<?php
+    $data = ArrayHelper::map(User::findActive()->andWhere([
+        '!=',
+        'role_id',
+        User::ROLE_ADMIN
+    ])->all(), 'id', 'full_name');
+    echo $form->field($model, 'user_id')->widget(Select2::classname(), [
+        'data' => $data,
+        'options' => [
+            'placeholder' => 'Select User ...'
+        ],
+        'pluginOptions' => [
+            'allowClear' => true
+        ]
+    ]);
+}
+?>	
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 
