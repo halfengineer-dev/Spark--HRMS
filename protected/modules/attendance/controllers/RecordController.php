@@ -91,7 +91,7 @@ class RecordController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>5000'
+                            '>=5000'
                         ],
                         'groups' => [
                             'HR'
@@ -358,6 +358,9 @@ class RecordController extends TController
             if ($model->out_time != '00:00') {
                 $model->out_time = strtotime($post['Record']['out_time']);
             }
+            $model->total_time = $model->out_time - $model->in_time;
+            $model->state_id = $model->getAttendanceState($model);
+
             $model->type_id = Record::TYPE_MANUAL;
             $model->getTotalTime();
             if ($model->save()) {
