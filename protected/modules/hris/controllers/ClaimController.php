@@ -116,8 +116,8 @@ class ClaimController extends TController
         $user = \Yii::$app->user->identity;
         $model = new Claim();
         $model->loadDefaultValues();
-        $model->state_id = Claim::STATE_DRAFT;
-        $model->benefit_id = Benefit::STATE_ACTIVE;
+        $model->state_id = Claim::STATE_SUBMITTED;
+
         $model->user_id = $user->id;
         $model->checkRelatedData([
             'benefit_id' => Benefit::class,
