@@ -58,11 +58,13 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 
 <?php if(User::isAdmin() || User::hasDepartment("HR")){?> 
 <?php
-    $data = ArrayHelper::map(User::findActive()->andWhere([
+    $data = User::listData(User::findActive()->andWhere([
         '!=',
         'role_id',
         User::ROLE_ADMIN
-    ])->all(), 'id', 'full_name');
+    ])
+        ->orderBy('full_name ASC')
+        ->all());
     echo $form->field($model, 'user_id')->widget(Select2::classname(), [
         'data' => $data,
         'options' => [
