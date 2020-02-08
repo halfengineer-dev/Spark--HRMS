@@ -53,7 +53,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 	 		
  <?php echo $form->field($model, 'amount')->textInput()  ?>
 
-<?php if(User::isAdmin()){?> 
+<?php if(User::isAdmin() || User::hasDepartment("HR")){?> 
 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => ''])  ?>
 	 <?php }?>	
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>

@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'claim-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'claim-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -42,11 +42,14 @@ echo TGridView::widget([
                 }
             ],
             'date:date',
-            /* [
-			'attribute' => 'user_id',
-			'format'=>'raw',
-			'value' => function ($data) { return $data->getRelatedDataLink('user_id');  },],*/
-            /* 'amount',*/
+            [
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('user_id');
+                }
+            ],
+            'amount',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -55,13 +58,13 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-//             [
-//                 'attribute' => 'type_id',
-//                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-//                 'value' => function ($data) {
-//                     return $data->getType();
-//                 }
-//             ],
+            // [
+            // 'attribute' => 'type_id',
+            // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+            // 'value' => function ($data) {
+            // return $data->getType();
+            // }
+            // ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

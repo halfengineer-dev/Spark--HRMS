@@ -542,7 +542,6 @@ class Currency extends \app\components\TActiveRecord
         return $formatter->getSymbol(\NumberFormatter::CURRENCY_SYMBOL);
     }
 
-
     public static function getActiveCurrencies()
     {
         $all = self::find()->where([
@@ -572,6 +571,12 @@ class Currency extends \app\components\TActiveRecord
             }
         }
         return $all;
+    }
+
+    public static function getExchangedWithCurrencyTypes($amount, $typeSrc = 'USD', $type = 'USD')
+    {
+        $currency_model = Currency::getByType($typeSrc);
+        return $currency_model->getExchanged($amount, $type, true);
     }
 
     public function getExchangedWithCurrency($amount, $type = 'USD')

@@ -79,6 +79,8 @@ class Claim extends ClaimModel
     {
         $query = ClaimModel::find()->alias('c')
             ->joinWith('createdBy as cb')
+            ->
+        joinWith('userDetail as u')
             ->joinWith('benefit as b');
 
         $dataProvider = new ActiveDataProvider([
@@ -95,7 +97,6 @@ class Claim extends ClaimModel
         }
 
         $query->andFilterWhere([
-            'c.user_id' => $this->user_id,
             'c.amount' => $this->amount,
             'c.state_id' => $this->state_id,
             'c.type_id' => $this->type_id
@@ -110,6 +111,11 @@ class Claim extends ClaimModel
             'like',
             'c.title',
             $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->user_id
         ])
             ->andFilterWhere([
             'like',

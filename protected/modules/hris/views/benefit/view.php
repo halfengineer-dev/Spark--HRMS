@@ -35,13 +35,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 
     echo \app\components\TDetailView::widget([
         'id' => 'benefit-detail-view',
+        'columns' => 2,
         'model' => $model,
         'options' => [
             'class' => 'table table-bordered'
         ],
         'attributes' => [
             'id',
-            //'title',
+            'title',
             'description:html',
             'terms_and_conditions',
             'validity',
@@ -73,15 +74,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
     <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions(),
-    'visible' => User::isAdmin()
-    // 'visible' => (User::isAdmin() && User::hasDepartment("HR") )
-]);
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions(),
+        'visible' => User::isAdmin()
+        // 'visible' => (User::isAdmin() && User::hasDepartment("HR") )
+    ]);
 
-?>
+    ?>
 
 
 

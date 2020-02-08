@@ -34,17 +34,19 @@ use Yii;
 class Claim extends \app\components\TActiveRecord
 {
 
-    const STATE_SUBMITTED = 0;
+    const STATE_DRAFT = 0;
 
-    const STATE_APPROVED = 1;
+    const STATE_SUBMITTED = 1;
 
-    const STATE_CANCELLED = 2;
+    const STATE_APPROVED = 2;
 
-    const STATE_REJECTED = 3;
+    const STATE_CANCELLED = 3;
+
+    const STATE_REJECTED = 4;
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) $this->user . ' [ Amount :' . $this->amount . ' ]';
     }
 
     public static function getBenefitOptions()
@@ -63,15 +65,10 @@ class Claim extends \app\components\TActiveRecord
         return isset($list[$this->user_id]) ? $list[$this->user_id] : 'Not Defined';
     }
 
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
-
     public static function getStateOptions()
     {
         return [
+            self::STATE_DRAFT => "Draft",
             self::STATE_SUBMITTED => "Submitted",
             self::STATE_APPROVED => "Approved",
             self::STATE_CANCELLED => "Cancelled",
@@ -117,7 +114,8 @@ class Claim extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_SUBMITTED => "secondary",
+            self::STATE_DRAFT => "secondary",
+            self::STATE_SUBMITTED => "info",
             self::STATE_APPROVED => "success",
             self::STATE_CANCELLED => "danger",
             self::STATE_REJECTED => "info"
@@ -141,6 +139,9 @@ class Claim extends \app\components\TActiveRecord
     public static function getStateWorkflow()
     {
         return [
+            self::STATE_DRAFT => [
+                self::STATE_SUBMITTED
+            ],
             self::STATE_SUBMITTED => [
                 self::STATE_APPROVED,
                 self::STATE_REJECTED,

@@ -35,17 +35,18 @@ $this->params['breadcrumbs'][] = (string) $model;
     echo \app\components\TDetailView::widget([
         'id' => 'claim-detail-view',
         'model' => $model,
+        'columns' => 2,
         'options' => [
             'class' => 'table table-bordered'
         ],
         'attributes' => [
             'id',
-            /*'title',*/
+            'title',
             /*'description:html',*/
             [
                 'attribute' => 'benefit_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('benefit_id')
+                'value' => $model->getRelatedDataLink('benefit_id', true)
             ],
             'date:date',
             [
@@ -60,9 +61,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
 //             [
-// 			'attribute' => 'type_id',
-// 			'value' => $model->getType(),
-// 			],
+//                 'attribute' => 'type_id',
+//                 'value' => $model->getType()
+//             ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -72,11 +73,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 
-
 <?php  echo $model->description;?>
-
-
-	
 
 		</div>
 	</div>
@@ -98,6 +95,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Files', 'files', 'files', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
