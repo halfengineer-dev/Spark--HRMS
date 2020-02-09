@@ -40,7 +40,8 @@ use app\modules\helpdesk\models\Timer;
  */
 class ProjectStatus extends \app\components\TActiveRecord
 {
-
+    public $totalAmount;
+    
     public $totalTime;
 
     public $avg_rate;

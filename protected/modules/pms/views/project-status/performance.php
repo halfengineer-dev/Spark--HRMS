@@ -1,0 +1,84 @@
+<?php
+
+/* @var $this yii\web\View */
+/* @var $searchModel app\modules\pms\models\search\ProjectStatus */
+/* @var $dataProvider yii\data\ActiveDataProvider */
+
+/* $this->title = Yii::t('app', 'Index'); */
+use app\components\TGridView;
+use app\models\User;
+use app\modules\finance\models\Currency;
+use yii\widgets\Pjax;
+
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Project Status'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
+?>
+<div class="wrapper">
+	<div class="card">
+		<div class="project-status-index card-body">
+			<?=  \app\components\PageHeader::widget(["title"=> "Project Status"]); ?>
+			 </div>
+	</div>
+	<div class="card">
+
+		<div class="content-section clearfix">
+			<header class="card-header head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+
+			<div class="card-body">
+		<?php Pjax::begin(['id'=>'project-status-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'project-status-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
+        'columns' => [
+
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+            [
+                'attribute' => 'created_by_id',
+                'value' => 'createdBy.department'
+            ],
+            [
+                'header' => '<a>totalAmount</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                    return Currency::getExchangedWithCurrencyTypes($data->totalAmount);
+                }
+            ],
+            [
+                'header' => '<a>totalTime</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                    return $data->totalTime / 3600 . ' hours';
+                }
+            ],
+            [
+                'class' => 'app\components\TActionColumn',
+                'template' => User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
+<?php Pjax::end(); ?>
+</div>
+		</div>
+	</div>
+</div>
+

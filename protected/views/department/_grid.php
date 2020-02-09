@@ -18,10 +18,14 @@ use yii\widgets\Pjax;
 
     echo TGridView::widget([
         'id' => 'department-grid-view',
+        'showFooter' => true,
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
+        ],
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
@@ -65,7 +69,15 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-
+            [
+                'class' => 'app\components\TSumColumn',
+                'attribute' => 'expense',
+                'format' => 'raw',
+                //'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                return $data->getExpense();
+                }
+                ],
             'created_on:datetime',
 
             [

@@ -16,7 +16,6 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
-use app\modules\pms\models\Team;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
@@ -47,6 +46,7 @@ class ProjectStatusController extends TController
                             'delete',
                             'mass',
                             'verify-status',
+                            'performance',
                             'rejected',
                             'index'
                         ],
@@ -164,6 +164,60 @@ class ProjectStatusController extends TController
             ]);
         }
         return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all ProjectStatus models.
+     *
+     * @return mixed
+     */
+    public function actionPerformance($duration = "230", $id, $date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $startDate = date('Y-m-d', strtotime('-' . $duration . ' days'));
+        $searchModel = new ProjectStatusSearch();
+        $params = Yii::$app->request->queryParams;
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            $searchModel->project_id = $project->id;
+            $params['ProjectStatus']['project_id'] = $project->id;
+        }
+
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->joinWith('project.invoices as ins');
+        $dataProvider->query->select([
+            't.created_by_id',
+            'SUM(ins.amount) as totalAmount',
+            'SUM(t.work_time) as totalTime'
+        ]);
+
+        $dataProvider->query->andFilterWhere([
+            '>',
+            'DATE(ins.paid_on)',
+            $startDate
+        ]);
+
+        $dataProvider->query->groupBy([
+            't.created_by_id'
+        ]);
+
+        $dataProvider->sort = false;
+
+        $this->updateMenuItems($searchModel);
+
+        return $this->render('performance', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

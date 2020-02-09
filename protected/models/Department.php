@@ -14,6 +14,7 @@ namespace app\models;
 use app\modules\announcement\models\PostUser;
 use app\modules\training\models\Session as TrainingSession;
 use Yii;
+use app\modules\employee\models\Package;
 
 /**
  * This is the model class for table "tbl_department".
@@ -281,6 +282,14 @@ class Department extends \app\components\TActiveRecord
         ])->andWhere([
             'state_id' => User::STATE_ACTIVE
         ]);
+    }
+
+    public function getExpense()
+    {
+        return Package::find()->active()->andWhere([
+            'employee_id' => $this->getUsers()->select('id')
+        ])
+            ->sum('ctc');
     }
 
     public static function getHasManyRelations()
