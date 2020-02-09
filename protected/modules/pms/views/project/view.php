@@ -27,18 +27,18 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="col-md-12">
 		       <?php if($model->state_id == Project::STATE_HOLD){?>
 		       <div class="alert alert-danger"
-			style="text-align: center; color: red;">
-			<h3>ON HOLD</h3>
-			<p>Please contact Business Team regarding this Project</p>
-		</div>
+				style="text-align: center; color: red;">
+				<h3>ON HOLD</h3>
+				<p>Please contact Business Team regarding this Project</p>
+			</div>
 		   <?php }?>
 		   <?php if($model->is_archived == Project::STATE_ARCHIVED) {?>
 		     <div class="alert alert-danger"
-			style="text-align: center; color: red;">
-			<h3>ARCHIVED</h3>
-			<p>Please contact Business Team regarding this Project</p>
-			<p>Read Only.Please do not create anything.</p>
-		</div>
+				style="text-align: center; color: red;">
+				<h3>ARCHIVED</h3>
+				<p>Please contact Business Team regarding this Project</p>
+				<p>Read Only.Please do not create anything.</p>
+			</div>
 		   <?php }?>
            </div>
 	</div>
@@ -50,6 +50,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 
                         <?php
                         $this->context->startPanel();
+
+                        if (User::isAdmin()) {
+                            $this->context->addPanelPage('Performance', $model, 'performance');
+                        }
+                        
+
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');
                         $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
@@ -64,9 +70,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                         ]));
                         $this->context->addPanelUrl('Platform [' . $model->getProjectPlatforms()
                             ->count() . ']', Url::toRoute([
-                                'project-platform/index',
-                                'id' => $model->id
-                            ]));
+                            'project-platform/index',
+                            'id' => $model->id
+                        ]));
                         $this->context->addPanelUrl('Files [' . $model->getFiles()
                             ->count() . ']', Url::toRoute([
                             '/file/index',
