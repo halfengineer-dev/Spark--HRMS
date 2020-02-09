@@ -1,8 +1,8 @@
 <?php
 use app\base\TBaseDashBox;
+use app\base\TDashboard;
 use app\models\User;
 use app\modules\pms\models\Task;
-use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap\Progress;
 use yii\helpers\Url;
 ?>
@@ -30,6 +30,15 @@ use yii\helpers\Url;
                             ]),
                             'data' => $model->getBugsTotalTime(),
                             'header' => 'Total Bug Hours'
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/pms/task/index',
+                                'Task[project_id]' => $model->id,
+                                'Task[type_id]' => Task::TYPE_ISSUE
+                            ]),
+                            'data' => $model->getTraineeTotalTime(),
+                            'header' => 'Trainee  Hours'
                         ],
                         [
                             'url' => Url::toRoute([
@@ -97,12 +106,15 @@ use yii\helpers\Url;
 </div>
 <div class="card">
 
+	<div class="clearfix"></div>
 <?php
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions(),
-    'visible' => User::hasRankGreaterThan(10000)
+echo TDashboard::widget([
+    'items' => [
+        'team' => [
+            'label' => 'Recent Efforts',
+            'url' => Url::toRoute(['project-status/performance','id'=>$model->id], true)
+        ]
+    ]
 ]);
-?> 	
+?>
 </div>

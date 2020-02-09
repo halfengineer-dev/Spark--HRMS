@@ -12,10 +12,10 @@ use app\modules\pms\models\Task;
 ?>
 <div class="card">
 	<div class="card-body">
-        <div class="row">
-		<div class="col-md-6 admin-comments">
-			<div class="activity-table">
-				<ul class="list-group">
+		<div class="row">
+			<div class="col-md-6 admin-comments">
+				<div class="activity-table">
+					<ul class="list-group">
 					<?php
     /*
      * Pjax::begin([
@@ -32,12 +32,12 @@ use app\modules\pms\models\Task;
     // Pjax::end();
     ?>	
 				</ul>
+				</div>
+				<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/more','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
+
 			</div>
-			<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/more','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
 
-		</div>
-
-		<div class="col-md-6 project-card">
+			<div class="col-md-6 project-card">
                 	<?php
 
                 echo TBaseDashBox::widget([
@@ -46,6 +46,11 @@ use app\modules\pms\models\Task;
                             'url' => $model->getUrl('tasks'),
                             'data' => $model->getPendingTasks(),
                             'header' => 'Pending Tasks'
+                        ],
+                        [
+                            'url' => $model->getUrl('tasks'),
+                            'data' => $model->getPendingTasks(Task::TYPE_ISSUE),
+                            'header' => 'Pending Issues'
                         ],
                         [
                             'url' => Url::toRoute([
@@ -67,54 +72,11 @@ use app\modules\pms\models\Task;
                         ],
                         [
                             'url' => Url::toRoute([
-                        '/qa/request/index',
-                        'id' => $model->id
-                        ]),
-                        'data' => $model->getTestRequests()->count(),
-                        'header' => 'Test-Request'
-                        ],
-                        [
-                            'url' => Url::toRoute([
-                                '/pms/task/index'
+                                '/qa/request/index',
+                                'id' => $model->id
                             ]),
-                            'data' => $model->getTotalTime(),
-                            'header' => 'Total Hours'
-                        ],
-                        [
-                            'url' => Url::toRoute([
-                                '/pms/task/index',
-                                'Task[project_id]' => $model->id,
-                                'Task[type_id]' => Task::TYPE_ISSUE
-                            ]),
-                            'data' => $model->getBugsTotalTime(),
-                            'header' => 'Total Bug Hours'
-                        ],
-                        [
-                            'url' => Url::toRoute([
-                                '/pms/milestone/index'
-                            ]),
-
-                            'data' => $model->getMilestonesTotal() . ' USD',
-                            'header' => 'Total',
-                            'visible' => User::hasRankGreaterThan(9000)
-                        ],
-                        [
-                            'url' => Url::toRoute([
-                                '/pms/invoice/index'
-                            ]),
-
-                            'data' => $model->getPaidInvoices() . ' USD',
-                            'header' => 'Paid',
-                            'visible' => User::hasRankGreaterThan(9000)
-                        ],
-                        [
-                            'url' => Url::toRoute([
-                                '/pms/invoice/index'
-                            ]),
-
-                            'data' => $model->getPendingInvoices() . ' USD',
-                            'header' => 'Expected',
-                            'visible' => User::hasRankGreaterThan(9000)
+                            'data' => $model->getTestRequests()->count(),
+                            'header' => 'Test-Request'
                         ]
                     ]
                 ]);
@@ -132,7 +94,7 @@ use app\modules\pms\models\Task;
                 ?>
 
 					<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
-			<div class="w3-light-grey">
+				<div class="w3-light-grey">
                     	 <?php
                     echo Progress::widget([
                         'percent' => $model->performance,
@@ -142,8 +104,8 @@ use app\modules\pms\models\Task;
                     ]);
                     ?>
     				</div>
+			</div>
 		</div>
-    </div>
 	</div>
 </div>
 <div class="card">

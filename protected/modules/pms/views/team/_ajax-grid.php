@@ -62,24 +62,7 @@ echo TGridView::widget([
             return ($data->getWorkTime() != null) ? gmdate('H:i',$data->getWorkTime()) : "";
             }
         ],
-        [
 
-            'header' => '<a>Average Hourly Rate</a>',
-            'format' => 'raw',
-            'visible' => User::isAdmin(),
-            'value' => function ($data) {
-                return $data->getAvgRate();
-            }
-        ],
-        [
-
-            'header' => '<a>Rate</a>',
-            'format' => 'raw',
-            'visible' => User::isAdmin(),
-            'value' => function ($data) {
-                return $data->getTotalRate();
-            }
-        ],
         [
 
             'header' => '<a>Role Id</a>',

@@ -52,7 +52,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         $this->context->startPanel();
 
                         if (User::isAdmin()) {
-                            $this->context->addPanelPage('Performance', $model, 'performance');
+                            $this->context->addPanelPage('Performance', $model, '_performance');
                         }
                         
 

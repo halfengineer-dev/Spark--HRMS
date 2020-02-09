@@ -22,6 +22,7 @@ use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Invoice;
 
 /**
  * ProjectStatusController implements the CRUD actions for ProjectStatus model.
@@ -174,7 +175,7 @@ class ProjectStatusController extends TController
      *
      * @return mixed
      */
-    public function actionPerformance($duration = "230", $id, $date = null)
+    public function actionPerformance($duration = "30", $id, $date = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -196,18 +197,24 @@ class ProjectStatusController extends TController
         }
 
         $dataProvider = $searchModel->search($params);
-        $dataProvider->query->joinWith('project.invoices as ins');
+        // $dataProvider->query->joinWith('project.invoices as ins');
         $dataProvider->query->select([
             't.created_by_id',
-            'SUM(ins.amount) as totalAmount',
+            // 'SUM(ins.amount) as totalAmount',
             'SUM(t.work_time) as totalTime'
         ]);
 
-        $dataProvider->query->andFilterWhere([
+        $invoiceQuery = $project->getInvoices()->andFilterWhere([
             '>',
-            'DATE(ins.paid_on)',
+            'DATE(paid_on)',
             $startDate
         ]);
+        
+        $amount = Invoice::getTotalAmount($invoiceQuery);
+        
+        $hours = $project->getTotalTime();
+        
+        $rate = (float)$amount / $hours;
 
         $dataProvider->query->groupBy([
             't.created_by_id'
@@ -219,7 +226,8 @@ class ProjectStatusController extends TController
 
         return $this->render('performance', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'rate' => $rate,
         ]);
     }
 

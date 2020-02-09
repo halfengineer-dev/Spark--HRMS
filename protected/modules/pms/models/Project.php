@@ -1450,17 +1450,22 @@ class Project extends \app\components\TActiveRecord
         return $this->getPaidInvoiceAmmountWithStates($states);
     }
 
-    public function getPendingTasks()
+    public function getPendingTasks($type = null)
     {
-        return Task::find()->where([
+        $query = Task::find()->where([
             'project_id' => $this->id
-        ])
-            ->andWhere([
+        ]);
+
+        if ($type !== null) {
+            $query->andWhere([
+                'type_id' => $type
+            ]);
+        }
+        return $query->andWhere([
             '<=',
             'state_id',
             Task::STATE_UNDERREVIEW
-        ])
-            ->count();
+        ])->count();
     }
 
     public static function monthlyReport($state = null, $dateAttribute = 'created_on', $company_id = null)
@@ -1774,13 +1779,34 @@ class Project extends \app\components\TActiveRecord
 
     public function getBugsTotalTime()
     {
-        $query = $this->getTasks()
-            ->andWhere([
+        $query = $this->getTasks()->andWhere([
             'type_id' => Task::TYPE_ISSUE
-        ])
-            ->sum('actual_time');
+        ]);
+        $sec = $query->sum('actual_time');
+        $hours = $sec / 3600;
+        return round($hours);
+    }
 
-        return $query;
+    public function getTraineeTotalTime($days = null)
+    {
+        $query = ProjectStatus::find();
+
+        $query->joinWith('createdBy as user');
+
+        $query->where([
+            'user.role_id' => 6
+        ]);
+
+        if ($days) {
+            $query->andWhere([
+                '>',
+                'date',
+                date('Y-m-d', strtotime('-' . $days . ' days'))
+            ]);
+        }
+        $sec = $query->sum('work_time');
+        $hours = $sec / 3600;
+        return round($hours);
     }
 
     public function getLastReleases($data = false)

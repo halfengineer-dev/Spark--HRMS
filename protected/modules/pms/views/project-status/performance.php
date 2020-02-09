@@ -54,18 +54,26 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'attribute' => 'created_by_id',
                 'value' => 'createdBy.department'
             ],
-            [
-                'header' => '<a>totalAmount</a>',
-                'filter' => false,
-                'value' => function ($data) {
-                    return Currency::getExchangedWithCurrencyTypes($data->totalAmount);
-                }
-            ],
+
             [
                 'header' => '<a>totalTime</a>',
                 'filter' => false,
                 'value' => function ($data) {
-                    return $data->totalTime / 3600 . ' hours';
+                    return floor($data->totalTime / 3600) ;
+                }
+            ],
+            [
+                'header' => '<a>Rate</a>',
+                'filter' => false,
+                'value' => function ($data) use ($rate) {
+                return floor($data->totalTime  * $rate/ 3600 );
+                }
+            ],
+            [
+                'header' => '<a>Cost</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                return Currency::getExchangedWithCurrencyTypes($data->createdBy->getEmployeePackages()->active()->one()->ctc,'INR');
                 }
             ],
             [
