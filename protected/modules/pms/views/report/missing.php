@@ -120,13 +120,13 @@ $form = TActiveForm::begin([
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('company_id');
                 }
-            ], */
+            ], 
             [
                 'attribute' => 'progress_id',
                 'value' => function ($data) {
                     return $data->progress_id;
                 }
-            ],
+            ],*/
             [
                 'header' => '<a>Performance</a>',
                 'value' => function ($data) {
@@ -136,26 +136,16 @@ $form = TActiveForm::begin([
             [
                 'header' => '<a>Total Hours</a>',
                 'value' => function ($data) {
-                    return $data->getTotalTime();
+                    return $data->getTotalTime(30);
                 }
-            ],
-            [
-                'header' => '<a>Open Tasks</a>',
+            ],            [
+                'header' => '<a> Hours on 30 days </a>',
                 'value' => function ($data) {
-                    return $data->getOpenTasksCount();
+                    return $data->getTotalTime(30);
                 }
             ],
-            [
-                'header' => '<a>Project Status</a>',
-                'value' => function ($data) {
-                    return $data->getPendingProjectStatuses();
-                }
-            ],
-            [
-                'attribute' => 'planned_end_date',
-                // 'type' => 'timeago',
-                'filter' => false
-            ],
+          
+          
             [
                 'class' => 'app\components\TSumColumn',
                 'header' => '<a>All (USD)</a>',
@@ -185,15 +175,8 @@ $form = TActiveForm::begin([
 
                     return $data->getPendingInvoices();
                 },
-                'footer' => 0
             ],
-            [
-                'header' => '<a>Releases</a>',
-                'filter' => false,
-                'value' => function ($data) {
-                    return $data->getReleaseCount();
-                }
-            ],
+           
             User::hasRankGreaterThan(9000) ? [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
