@@ -98,7 +98,7 @@ class ReportController extends TController
                 Project::STATE_CLOSED,
                 Project::STATE_FAILED,
                 Project::STATE_HOLD,
-                Project::STATE_MAINTANCE
+                //Project::STATE_MAINTANCE
             ]
         ]);
         $dataProvider->sort = [
@@ -152,6 +152,7 @@ class ReportController extends TController
                 Project::STATE_DEV,
                 Project::STATE_NSY,
                 Project::STATE_PLAN,
+                Project::STATE_MAINTANCE,
                 Project::STATE_CLOSED,
                 Project::STATE_FAILED
             ]
