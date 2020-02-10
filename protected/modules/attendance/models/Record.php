@@ -958,6 +958,9 @@ class Record extends \app\components\TActiveRecord
 
     public function getAttendanceState($attendence)
     {
+        if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
+            return self::STATE_PRESENT;
+        }
         // / mark short leave in moring hour are less than 5:30 hours
         if ((int) $attendence->total_time < 19800) {
             return self::STATE_ABSENT;
@@ -971,9 +974,6 @@ class Record extends \app\components\TActiveRecord
             return self::STATE_SHORTLEAVE;
         }
         if ((int) $attendence->total_time > 34200) {
-            return self::STATE_PRESENT;
-        }
-        if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
             return self::STATE_PRESENT;
         }
 
