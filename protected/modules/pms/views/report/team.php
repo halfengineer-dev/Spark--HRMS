@@ -7,6 +7,7 @@ use yii\bootstrap\Html;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
+use yii\grid\GridView;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -29,7 +30,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 			<div>
 							 <?php
         TActiveForm::begin([
-            'method' => "GET",
+            'method' => "GET"
         ]);
         ?>
         <div class="row">
@@ -99,29 +100,23 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 			<div class='row'>
 				<div class="col-md-12">
 				<?php
-
-    echo Highcharts::widget([
-        'id' => 'Highcharts-' . time(),
-        'options' => [
-            'credits' => array(
-                'enabled' => false
-            ),
-
-            'title' => [
-                'text' => 'Invoice Report'
+    echo GridView::widget([
+        'id' => 'export-grid-view',
+        'dataProvider' => $series,
+        'showFooter' => true,
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
+        ],
+        'columns' => [
+            [
+                'header' => '<a>PC</a>',
+                'value' => 'name'
             ],
-            'chart' => [
-                'type' => 'spline'
-            ],
-            'xAxis' => [
-                'categories' => $dates
-            ],
-            'yAxis' => [
-                'title' => [
-                    'text' => 'Amount (USD)'
-                ]
-            ],
-            'series' => $series
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Income</a>',
+                'value' => 'income'
+            ]
         ]
     ]);
 
