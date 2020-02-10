@@ -478,19 +478,8 @@ class ReportController extends TController
             ->joinWith('type as ty')
             ->joinWith('company as c');
 
-        $query->joinWith('invoices as ins');
-        // $query->joinWith('projectStatuses as status');
 
-        $query->select([
-            't.id',
-            't.state_id',
-            't.title',
-            't.company_id',
-            't.manager_id',
-            'ins.currency_type_id as currency_type_id',
-            // 'SUM( status.work_time) as mtotal',
-            'SUM( ins.amount) as total'
-        ]);
+        
 
         $query->andWhere([
             'not in',
@@ -503,19 +492,8 @@ class ReportController extends TController
             ]
         ]);
 
-        $query->andWhere([
-            '>',
-            'DATE(ins.paid_on)',
-            $startDate
-        ]);
-
-        $query->andWhere([
-            'ins.state_id' => Invoice::STATE_PAID
-        ]);
-        $query->groupBy([
-            't.id'
-        ]);
-        $query->orderBy('t.state_id ASC, total ASC');
+      
+        $query->orderBy('t.state_id ASC');
 
         if ($company_id != null) {
             $query->andWhere([

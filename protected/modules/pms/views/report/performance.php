@@ -157,7 +157,12 @@ $form = TActiveForm::begin([
                     return $data->getRelatedDataLink('company_id');
                 }
             ],
-
+            [
+                'header' => '<a>Performance</a>',
+                'value' => function ($data) {
+                    return $data->getPerformance();
+                }
+            ],
             [
                 'header' => '<a> Hours</a>',
                 'value' => function ($data) use ($duration) {
@@ -167,8 +172,8 @@ $form = TActiveForm::begin([
             [
                 'header' => '<a>Paid</a>',
                 'filter' => false,
-                'value' => function ($data) {
-                    return Currency::getExchangedWithCurrencyTypes($data->total, $data->currency_type_id);
+                'value' => function ($data) use ($duration) {
+                    return $data->getPaidInvoiceAmmountWithDates($duration);
                 }
             ],
             [
@@ -199,7 +204,7 @@ $form = TActiveForm::begin([
                 'value' => function ($data) {
 
                     return $data->getPendingInvoices();
-                },
+                }
             ],
 
             User::hasRankGreaterThan(9000) ? [

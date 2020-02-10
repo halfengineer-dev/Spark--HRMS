@@ -1411,6 +1411,28 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getPaidInvoiceAmmountWithDates($days = null)
+    {
+        $query = $this->getInvoices();
+        $query->andWhere([
+            'in',
+            'state_id',
+            [
+                Invoice::STATE_PAID
+            ]
+        ]);
+        if ($days !== null) {
+            $startDate = date('Y-m-d', strtotime('-' . $days . ' days'));
+            $query->where([
+                '>',
+                'paid_on',
+                $startDate
+            ]);
+        }
+
+        return Invoice::getTotalAmount($query);
+    }
+
     public function getPaidInvoiceAmmountWithStates($states = [
         Invoice::STATE_PAID
     ])
