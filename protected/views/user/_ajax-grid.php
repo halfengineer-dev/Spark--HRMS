@@ -1,6 +1,7 @@
 <?php
 use app\components\TGridView;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -17,6 +18,10 @@ use yii\widgets\Pjax;
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
+        ],
+        'showFooter' => true,
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
@@ -69,6 +74,18 @@ use yii\widgets\Pjax;
                 'value' => function ($data) {
                     return $data->getPendingProjectStatuses()->count();
                 }
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'attribute' => 'expense',
+                'format' => 'raw',
+                // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getEmployeePackages()
+                        ->active()
+                        ->one()->ctc;
+                },
+                'visible' => User::isAdmin()
             ],
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/

@@ -18,12 +18,13 @@ use yii\widgets\Pjax;
 
     echo TGridView::widget([
         'id' => 'department-grid-view',
-        'showFooter' => true,
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
+        
+        'showFooter' => true,
         'footerRowOptions' => [
             'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],
@@ -73,11 +74,12 @@ use yii\widgets\Pjax;
                 'class' => 'app\components\TSumColumn',
                 'attribute' => 'expense',
                 'format' => 'raw',
-                //'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                return $data->getExpense();
-                }
-                ],
+                    return $data->getExpense();
+                },
+                'visible' => User::isAdmin()
+            ],
             'created_on:datetime',
 
             [
