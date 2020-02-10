@@ -2,8 +2,8 @@
 use app\components\TGridView;
 use app\models\User;
 use yii\helpers\Html;
-use yii\widgets\Pjax;
 use yii\helpers\Url;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -26,7 +26,7 @@ if (User::hasDepartment('HR') || User::isAdmin()) {
         'project-status/verify-status',
         'id' => Yii::$app->request->get('id')
     ]), [
-        'class' => 'btn btn-primary'
+        'class' => 'btn btn-primary float-right'
     ]);
 }
 ?>

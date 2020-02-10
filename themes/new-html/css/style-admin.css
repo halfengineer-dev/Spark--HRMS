@@ -260,7 +260,7 @@ ul.pagination {
     vertical-align: baseline;
     border-radius: 0.25em !important;
 }
-
+ .badge-error,.label-error{background-color: #f0ad4e;}
 .btn.btn-default.dropdown-toggle span {
 	color: #000;
 }

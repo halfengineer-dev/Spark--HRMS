@@ -143,13 +143,9 @@ class SummaryController extends TController
             $date = date('Y-m-d');
         }
 
-        $week_no = (int) date('W', strtotime($date));
+        $week_start = $date;
 
-        $year = date('Y', strtotime($date));
-
-        $week_start = date('Y-m-d', strtotime($year . 'W' . $week_no));
-        $week_no ++;
-        $week_end = date('Y-m-d', strtotime($year . 'W' . $week_no));
+        $week_end = date('Y-m-d', strtotime($date . ' +7 days'));
 
         $models = [
             'Project' => 'Project',
@@ -398,8 +394,8 @@ class SummaryController extends TController
             $columns['expense'] = Expense::getExpensesSummary($key, null, $company_id);
             $columns['gross_income'] = Invoice::getInvoiceSummary($key, Invoice::STATE_PAID, $company_id);
             $columns['income'] = round($columns['gross_income'] * 0.9);
-            $columns['new_project'] = Milestone::getNewMilestones($key, $company_id,false);
-            $columns['extended_project'] = Milestone::getNewMilestones($key, $company_id,true);
+            $columns['new_project'] = Milestone::getNewMilestones($key, $company_id, false);
+            $columns['extended_project'] = Milestone::getNewMilestones($key, $company_id, true);
             $columns['projected_projects'] = Projection::getProjectionAmount($key, "project");
             $columns['projected_income'] = Projection::getProjectionAmount($key, "income");
             $columns['projected_expenses'] = Projection::getProjectionAmount($key, "expense");

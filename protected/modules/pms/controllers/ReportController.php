@@ -28,6 +28,7 @@ use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\data\ArrayDataProvider;
 
 class ReportController extends TController
 {
@@ -205,9 +206,8 @@ class ReportController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $queryInvoice = Invoice::find()->alias('i');
-        
+
         $startDate = date('Y-m-d', strtotime('-' . $duration . ' days'));
- 
 
         $queryInvoice->where([
             '>',
@@ -217,7 +217,7 @@ class ReportController extends TController
 
         $queryInvoice->joinWith('project as p');
         $queryInvoice->select('p.id');
-        
+
         if ($company_id != null) {
             $queryInvoice->andWhere([
                 'p.company_id' => $company_id
@@ -272,7 +272,7 @@ class ReportController extends TController
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
             'client_id' => $id,
-            'duration' =>$duration
+            'duration' => $duration
         ]);
     }
 
@@ -396,25 +396,23 @@ class ReportController extends TController
         $series = [];
 
         foreach ($pcs->each() as $pc) {
-
             $data = [];
             foreach ($asc_dates as $d) {
-
                 $data[] = (int) Invoice::getDailyAmount($d, $company_id, $pc->id);
+                $series[$pc->id]['name'] = $pc->full_name;
+                $series[$pc->id]['income'] = array_sum($data);
             }
-
-            $series[] = [
-                'name' => $pc->full_name,
-                'data' => $data
-            ];
         }
+        $pcInvoiceData = new ArrayDataProvider([
+            'allModels' => $series
+        ]);
         $model = new Invoice();
 
         return $this->render('team', [
             'model' => $model,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'series' => $series,
+            'series' => $pcInvoiceData,
             'dates' => $asc_dates,
             'duration' => $duration,
             'date' => $date,
