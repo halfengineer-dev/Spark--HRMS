@@ -129,9 +129,12 @@ class LoginForm extends Model
                 $user->updateAttributes([
                     'password'
                 ]);
+                return true;
             } else if (! $user->validatePassword($this->password)) {
                 $this->addError($attribute, 'Incorrect email or password.');
             }
+
+            return ! $this->hasErrors();
         }
     }
 
