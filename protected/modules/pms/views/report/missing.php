@@ -5,6 +5,7 @@ use app\models\User;
 use app\modules\company\models\Company;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
@@ -37,7 +38,7 @@ $form = TActiveForm::begin([
     ]
 ]);
 ?>
-    	<div class="col-sm-6">
+    	<div class="col-sm-3">
 					<label>Company</label>
             <?php
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
@@ -47,10 +48,24 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-		
+				<div class="col-sm-2">
+                        <?php
+
+                        echo Html::submitButton(Yii::t('app', 'Ok'), [
+                            'id' => 'my-submit-form-submit',
+                            'class' => 'btn btn-success mt-20'
+                        ]);
+                        ?>  
+                    </div>
 <?php TActiveForm::end(); ?>
-  
-</div>
+                   <ul class="nav nav-tabs">
+					<li <?php if($duration == '30'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['missing', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
+
+					<li <?php if($duration == '90'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['missing', 'duration' => '90','company_id'=> $company_id])?>">Quaterly</a></li>
+				</ul>
+			</div>
 
 			<div class="content-section clearfix">
 		<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'project-pjax-grid']); ?>
@@ -136,16 +151,16 @@ $form = TActiveForm::begin([
             [
                 'header' => '<a>Total Hours</a>',
                 'value' => function ($data) {
-                    return $data->getTotalTime(30);
-                }
-            ],            [
-                'header' => '<a> Hours on 30 days </a>',
-                'value' => function ($data) {
-                    return $data->getTotalTime(30);
+                    return $data->getTotalTime();
                 }
             ],
-          
-          
+            [
+                'header' => '<a> Hours in ' . $duration.  ' days </a>',
+                'value' => function ($data) use ($duration){
+                return $data->getTotalTime($duration);
+                }
+            ],
+
             [
                 'class' => 'app\components\TSumColumn',
                 'header' => '<a>All (USD)</a>',
@@ -174,9 +189,9 @@ $form = TActiveForm::begin([
                 'value' => function ($data) {
 
                     return $data->getPendingInvoices();
-                },
+                }
             ],
-           
+
             User::hasRankGreaterThan(9000) ? [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
