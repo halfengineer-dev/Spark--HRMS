@@ -490,6 +490,18 @@ class ReportController extends TController
             // 'SUM( status.work_time) as mtotal',
             'SUM( ins.amount) as total'
         ]);
+        
+        $query->andWhere([
+            'not in',
+            't.state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED,
+                Project::STATE_HOLD
+                // Project::STATE_MAINTANCE
+            ]
+        ]);
+        
         $query->andWhere([
             '>',
             'DATE(ins.paid_on)',
