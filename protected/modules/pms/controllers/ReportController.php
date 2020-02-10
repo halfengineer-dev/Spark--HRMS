@@ -97,8 +97,8 @@ class ReportController extends TController
             [
                 Project::STATE_CLOSED,
                 Project::STATE_FAILED,
-                Project::STATE_HOLD,
-                //Project::STATE_MAINTANCE
+                Project::STATE_HOLD
+                // Project::STATE_MAINTANCE
             ]
         ]);
         $dataProvider->sort = [
@@ -468,18 +468,18 @@ class ReportController extends TController
 
         $startDate = date('Y-m-d', strtotime('-' . $duration . ' days'));
 
+  
+        
         $searchModel = new ProjectSearch();
 
-        $query = Project::find()->alias('t')
+        $query = Project::find()->alias('t')->cache()
             ->joinWith('type as ty')
             ->joinWith('company as c');
 
         $query->joinWith('invoices as ins');
-
-        $query->groupBy([
-            't.id'
-        ]);
-
+        // $query->joinWith('projectStatuses as status');
+        
+  
         $query->select([
             't.id',
             't.state_id',
@@ -487,18 +487,22 @@ class ReportController extends TController
             't.company_id',
             't.manager_id',
             'ins.currency_type_id as currency_type_id',
+            // 'SUM( status.work_time) as mtotal',
             'SUM( ins.amount) as total'
         ]);
-        $query->andFilterWhere([
+        $query->andWhere([
             '>',
             'DATE(ins.paid_on)',
             $startDate
         ]);
 
+        $query->andWhere([
+            'ins.state_id' => Invoice::STATE_PAID
+        ]);
         $query->groupBy([
-            'ins.id',
             't.id'
         ]);
+        $query->orderBy('t.state_id ASC, total ASC');
 
         if ($company_id != null) {
             $query->andWhere([
@@ -522,6 +526,8 @@ class ReportController extends TController
                 ]
             ]);
         }
+
+        // Project::logQuery($query);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query
@@ -582,8 +588,6 @@ class ReportController extends TController
             ]);
         }
 
-        $query->orderBy('total ASC');
-
         $dataProvider->pagination->pageSize = 100;
 
         return $this->render('performance', [
@@ -591,7 +595,8 @@ class ReportController extends TController
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
             'client_id' => $id,
-            'duration' => $duration
+            'duration' => $duration,
+            'date' => $date
         ]);
     }
 

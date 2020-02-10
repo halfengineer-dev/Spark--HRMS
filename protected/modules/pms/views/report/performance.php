@@ -4,8 +4,10 @@ use app\components\TGridView;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
+use dosamigos\datepicker\DatePicker;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
@@ -49,10 +51,49 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-		
+				<div class="col-sm-3">
+					<div class="">
+
+						<label>Month&nbsp;&nbsp;</label> <br>
+            <?php
+
+            echo DatePicker::widget([
+                'id' => 'picker' . time(),
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => $date,
+                // 'dateFormat' => 'yyyy-MM',
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m-d"),
+                    'minViewMode' => 'months'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
+           </div>
+				</div>
+				<div class="col-sm-2">
+                        <?php
+
+                        echo Html::submitButton(Yii::t('app', 'Ok'), [
+                            'id' => 'my-submit-form-submit',
+                            'class' => 'btn btn-success mt-20'
+                        ]);
+                        ?>  
+                    </div>
 <?php TActiveForm::end(); ?>
-  
-</div>
+                 <ul class="nav nav-tabs">
+					<li <?php if($duration == '30'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['performance', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
+
+					<li <?php if($duration == '90'){?> class="active" <?php }?>><a
+						href="<?=Url::to(['performance', 'duration' => '90','company_id'=> $company_id])?>">Quaterly</a></li>
+				</ul>
+			</div>
 
 			<div class="content-section clearfix">
 		<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'project-pjax-grid']); ?>
@@ -118,12 +159,6 @@ $form = TActiveForm::begin([
             ],
 
             [
-                'header' => '<a>Performance</a>',
-                'value' => function ($data) {
-                    return $data->getPerformance();
-                }
-            ],
-            [
                 'header' => '<a> Hours</a>',
                 'value' => function ($data) use ($duration) {
                     return $data->getTotalTime($duration);
@@ -153,7 +188,7 @@ $form = TActiveForm::begin([
                 'visible' => (! $client_id),
                 'value' => function ($data) {
 
-                    return $data->getMilestonesTotal() - $data->getPaidInvoices();
+                    return $data->getPaidInvoices();
                 }
             ],
             [
@@ -165,7 +200,6 @@ $form = TActiveForm::begin([
 
                     return $data->getPendingInvoices();
                 },
-                'footer' => 0
             ],
 
             User::hasRankGreaterThan(9000) ? [
