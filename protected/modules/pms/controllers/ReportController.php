@@ -199,23 +199,25 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionMissing($company_id = null, $id = null)
+    public function actionMissing($duration = "30", $company_id = null, $id = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-        $queryInvoice = Invoice::find()->alias('i')->cache();
-
-        $date = date('Y-m-d', strtotime('-1 month'));
+        $queryInvoice = Invoice::find()->alias('i');
+        
+        $startDate = date('Y-m-d', strtotime('-' . $duration . ' days'));
+ 
 
         $queryInvoice->where([
             '>',
             'i.paid_on',
-            $date
+            $startDate
         ]);
 
         $queryInvoice->joinWith('project as p');
         $queryInvoice->select('p.id');
+        
         if ($company_id != null) {
             $queryInvoice->andWhere([
                 'p.company_id' => $company_id
@@ -269,7 +271,8 @@ class ReportController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
-            'client_id' => $id
+            'client_id' => $id,
+            'duration' =>$duration
         ]);
     }
 
@@ -468,18 +471,16 @@ class ReportController extends TController
 
         $startDate = date('Y-m-d', strtotime('-' . $duration . ' days'));
 
-  
-        
         $searchModel = new ProjectSearch();
 
-        $query = Project::find()->alias('t')->cache()
+        $query = Project::find()->alias('t')
+            ->cache()
             ->joinWith('type as ty')
             ->joinWith('company as c');
 
         $query->joinWith('invoices as ins');
         // $query->joinWith('projectStatuses as status');
-        
-  
+
         $query->select([
             't.id',
             't.state_id',
@@ -490,7 +491,7 @@ class ReportController extends TController
             // 'SUM( status.work_time) as mtotal',
             'SUM( ins.amount) as total'
         ]);
-        
+
         $query->andWhere([
             'not in',
             't.state_id',
@@ -501,7 +502,7 @@ class ReportController extends TController
                 // Project::STATE_MAINTANCE
             ]
         ]);
-        
+
         $query->andWhere([
             '>',
             'DATE(ins.paid_on)',
