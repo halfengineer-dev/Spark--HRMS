@@ -46,7 +46,7 @@ class Claim extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->user . ' [ Amount :' . $this->amount . ' ]';
+        return (string) $this->title . ' [ Amount :' . $this->amount . ' ]';
     }
 
     public static function getBenefitOptions()

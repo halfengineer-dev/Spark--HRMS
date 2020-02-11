@@ -969,7 +969,7 @@ class Record extends \app\components\TActiveRecord
             return self::STATE_ABSENT;
         }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ((int) $attendence->total_time > 19800 && (int) $attendence->total_time < 27000) {
+        if ((int) $attendence->total_time > 18000 && (int) $attendence->total_time < 27000) {
             return self::STATE_UNAPPROVED_HD;
         }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
@@ -995,7 +995,7 @@ class Record extends \app\components\TActiveRecord
             return self::STATE_EPH;
         }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
-        if ((int) $attendence->total_time > 27000 && (int) $attendence->total_time < 34200 && (int) $attendence->getAverageTime(true) < 34200) {
+        if ((int) $attendence->total_time > 18000 && (int) $attendence->total_time < 34200 && (int) $attendence->getAverageTime(true) < 34200) {
             return self::STATE_EPSL;
         }
         if ((int) $attendence->total_time > 34200) {
