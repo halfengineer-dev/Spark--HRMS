@@ -80,7 +80,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'rating',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->rating;
+                    return $data->getOverallRate();
                 }
             ],
             [
