@@ -502,6 +502,92 @@ class Ticket extends \app\components\TActiveRecord
         return $relations;
     }
 
+    public static function getWeeklyTicket($start_date, $end_date, $state = null)
+    {
+        $ticket = self::find();
+        if ($start_date == null || $end_date == null) {
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+        if ($state == null) {
+            $ticket->andWhere([
+                'state_id' => self::STATE_ASSIGNED
+            ])
+                ->andWhere([
+                '>=',
+                'DATE(`created_on`)',
+                $start_date
+            ])
+                ->andWhere([
+                '<=',
+                'DATE(`created_on`)',
+                $end_date
+            ]);
+        } elseif ($state == self::STATE_INPROGRESS) {
+            $ticket->andWhere([
+                'state_id' => self::STATE_INPROGRESS
+            ])
+                ->andWhere([
+                '>=',
+                'DATE(`start_date`)',
+                $start_date
+            ])
+                ->andWhere([
+                '<=',
+                'DATE(`start_date`)',
+                $end_date
+            ]);
+        } elseif ($state == self::STATE_UNDERREVIEW) {
+            $ticket->andWhere([
+                'state_id' => self::STATE_UNDERREVIEW
+            ])
+                ->andWhere([
+                '>=',
+                'DATE(`end_date`)',
+                $start_date
+            ])
+                ->andWhere([
+                '<=',
+                'DATE(`end_date`)',
+                $end_date
+            ]);
+        }
+        return isset($ticket) ? (int) $ticket->count() : 0;
+    }
+
+    public static function getTicketSummary($date, $state = null)
+    {
+        $ticket = self::find()->alias('r');
+        if ($state == null) {
+            $ticket->where([
+                'r.state_id' => self::STATE_ASSIGNED
+            ])->andWhere([
+                'like',
+                'r.created_on',
+                $date
+            ]);
+        } elseif ($state == self::STATE_INPROGRESS) {
+            $ticket->andWhere([
+                'r.state_id' => self::STATE_INPROGRESS
+            ])->andWhere([
+                'like',
+                'r.start_date',
+                $date
+            ]);
+            ;
+        } elseif ($state == self::STATE_UNDERREVIEW) {
+            $ticket->andWhere([
+                'r.state_id' => self::STATE_UNDERREVIEW
+            ])->andWhere([
+                'like',
+                'r.end_date',
+                $date
+            ]);
+        }
+
+        return isset($ticket) ? (int) $ticket->count() : 0;
+    }
+
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
