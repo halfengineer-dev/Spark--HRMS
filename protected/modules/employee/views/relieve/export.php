@@ -1,5 +1,6 @@
 <?php
 use app\modules\asset\models\Log;
+use app\modules\pms\models\Task;
 
 ?>
 <!DOCTYPE html>
@@ -37,18 +38,20 @@ img {
 .tg-yw4l {
 	vertical-align: top;
 	text-align: center;
-	font-size: 20px
+	font-size: 20px;
 }
+.
 </style>
 </head>
 <body>
 	<h3 class="tg-amwm">User Exit Checklist</h3>
+	<span> Date : <?= date('Y-m-d') ?></span>
 	  <?php
 foreach ($models as $model) {
 
     ?>
 	<table width="100%" border="1" style="border-collapse: collapse"
-		cellpadding="3">
+		cellpadding="10">
 		<tr>
 			<td width="50%">Name :  <?php echo $model->employee->full_name;?></td>
 			<td width="50%">Designation :  <?php echo $model->employee->designation;?></td>
@@ -63,27 +66,27 @@ foreach ($models as $model) {
 
 
 	<table width="100%" border="1" style="border-collapse: collapse"
-		cellpadding="3">
+		cellpadding="12">
 		<tr>
 			<td width="33.33%">Last Working Day</td>
-			<td width="33.33%"></td>
 			<td width="33.33%"><?php echo $model->last_working_date;?></td>
+			<td width="33.33%"></td>
 		</tr>
 
 		<tr>
 			<td width="33.33%">Notice Period</td>
-			<td width="33.33%"></td>
 			<td width="33.33%"><?php echo $model->employee->notice_period_days;?></td>
+			<td width="33.33%"></td>
 		</tr>
 		<tr>
 			<td width="33.33%">Employee D.O.J</td>
-			<td width="33.33%"></td>
 			<td width="33.33%"><?php echo $model->employee->joining_date;?></td>
+			<td width="33.33%"></td>
 		</tr>
 		<tr>
 			<td width="33.33%">Employee Date Of Leaving</td>
-			<td width="33.33%"></td>
 			<td width="33.33%"><?php echo $model->last_working_date;?></td>
+			<td width="33.33%"></td>
 		</tr>
 		<tr>
 			<td width="33.33%">Offfice Assets
@@ -115,7 +118,25 @@ foreach ($models as $model) {
 		</tr>
 		<tr>
 			<td width="33.33%">Tasks</td>
-			<td width="33.33%"></td>
+			<td width="33.33%">
+			<?php
+    $query = Task::find()->where([
+        'assign_to_id' => $model->employee_id
+    ])
+        ->andWhere([
+        'in',
+        'state_id',
+        [
+            Task::STATE_ASSIGNED,
+            Task::STATE_INPROGRESS,
+            Task::STATE_NEW
+        ]
+    ])
+        ->count();
+    echo $query;
+    ?>
+    
+			</td>
 			<td width="33.33%"></td>
 		</tr>
 		<tr>
