@@ -620,9 +620,12 @@ class Record extends \app\components\TActiveRecord
 
                 $user_model->save();
             } else {
-                if ($attendance->state_id == self::STATE_ABSENT && $attendance->in_time > 0 && $attendance->is_verified == Record::IS_NOT_VERIFED) {
-                    $attendance->state_id = self::STATE_PRESENT;
-                    $attendance->save(false);
+                if ($attendance->state_id == self::STATE_ABSENT && $attendance->is_verified == Record::IS_NOT_VERIFED) {
+                    if ($attendance->getRecordInTimeOptions() > 0) {
+                        $attendance->state_id = self::STATE_PRESENT;
+                        $attendance->in_time = $attendance->getRecordInTimeOptions();
+                        $attendance->save(false);
+                    }
                 }
             }
         } else {
@@ -1100,5 +1103,19 @@ class Record extends \app\components\TActiveRecord
         ]);
 
         return $query->count();
+    }
+
+    public function getRecordInTimeOptions()
+    {
+        $inTime = 0;
+        $event = $this->getEvents(Event::TYPE_IN)
+            ->orderBy('created_on ASC')
+            ->one();
+        if ($event != null) {
+
+            $inTime = strtotime($event->date . " " . $event->time);
+        }
+
+        return $inTime;
     }
 }
