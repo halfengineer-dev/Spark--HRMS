@@ -285,18 +285,7 @@ class Project extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->planned_start_date)) {
-                $this->planned_start_date = date('Y-m-d');
-            }
-            if (empty($this->planned_end_date)) {
-                $this->planned_end_date = date('Y-m-d');
-            }
-            if (empty($this->actual_start_date)) {
-                $this->actual_start_date = date('Y-m-d');
-            }
-            if (empty($this->actual_end_date)) {
-                $this->actual_end_date = date('Y-m-d');
-            }
+
             if (empty($this->manager_id)) {
                 $this->manager_id = User::getCurrentUser();
             }
@@ -1166,7 +1155,8 @@ class Project extends \app\components\TActiveRecord
                 case self::STATE_NSY:
                     if (! User::isAdmin())
                         return false;
-
+                        $this->actual_end_date = null;
+                        $this->actual_start_date = null;
                     break;
                 case self::STATE_MAINTANCE:
                     $this->actual_end_date = date('Y-m-d H:i:s');
@@ -1185,6 +1175,7 @@ class Project extends \app\components\TActiveRecord
                     break;
                 case self::STATE_DEV:
                 case self::STATE_PLAN:
+                    $this->actual_end_date = null;
                     $this->actual_start_date = date('Y-m-d H:i:s');
                     break;
             }
