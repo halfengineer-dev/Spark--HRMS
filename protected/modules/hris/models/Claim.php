@@ -44,6 +44,8 @@ class Claim extends \app\components\TActiveRecord
 
     const STATE_REJECTED = 4;
 
+    const STATE_PAID = 5;
+
     public function __toString()
     {
         return (string) $this->title . ' [ Amount :' . $this->amount . ' ]';
@@ -72,7 +74,8 @@ class Claim extends \app\components\TActiveRecord
             self::STATE_SUBMITTED => "Submitted",
             self::STATE_APPROVED => "Approved",
             self::STATE_CANCELLED => "Cancelled",
-            self::STATE_REJECTED => "Rejected"
+            self::STATE_REJECTED => "Rejected",
+            self::STATE_PAID => "Paid"
         ];
     }
 
@@ -118,7 +121,8 @@ class Claim extends \app\components\TActiveRecord
             self::STATE_SUBMITTED => "info",
             self::STATE_APPROVED => "success",
             self::STATE_CANCELLED => "danger",
-            self::STATE_REJECTED => "info"
+            self::STATE_REJECTED => "info",
+            self::STATE_PAID => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -149,7 +153,8 @@ class Claim extends \app\components\TActiveRecord
             ],
             self::STATE_APPROVED => [
                 self::STATE_REJECTED,
-                self::STATE_CANCELLED
+                self::STATE_CANCELLED,
+                self::STATE_PAID
             ],
             self::STATE_REJECTED => [
                 self::STATE_APPROVED,
