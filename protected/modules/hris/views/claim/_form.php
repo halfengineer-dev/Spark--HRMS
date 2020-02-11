@@ -47,8 +47,8 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
         'class' => 'form-control'
     ],
     'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('+80 days')),
+        'minDate' => date('Y-m-d', strtotime('-3 months')),
+        'maxDate' => date('Y-m-d'),
         'changeMonth' => true,
         'changeYear' => true
     ]
