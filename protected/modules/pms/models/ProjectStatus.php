@@ -19,6 +19,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use app\modules\gitlab\models\Commit;
 use app\modules\helpdesk\models\Timer;
+use app\models\Department;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -40,8 +41,9 @@ use app\modules\helpdesk\models\Timer;
  */
 class ProjectStatus extends \app\components\TActiveRecord
 {
+
     public $totalAmount;
-    
+
     public $totalTime;
 
     public $avg_rate;
@@ -685,8 +687,35 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($date == null) {
             $date = date('Y-m-d');
         }
+
         $results = self::find()->select('SUM(work_time) as totalTime')->where([
+            'date' => $date,
+            'type_id' => Department::TYPE_TECHNICAL
+        ]);
+
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+    }
+
+    public static function getDailyNonTechnicalTime($date)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+
+        $results = self::find()->select('SUM(work_time) as totalTime')
+            ->where([
             'date' => $date
+        ])
+            ->andWhere([
+            'not in',
+            'type_id',
+            Department::TYPE_TECHNICAL
         ]);
 
         if (! empty($results))
@@ -715,6 +744,42 @@ class ProjectStatus extends \app\components\TActiveRecord
             '<=',
             'DATE(`date`)',
             $end_date
+        ])
+            ->andWhere([
+            'type_id' => Department::TYPE_TECHNICAL
+        ]);
+
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+    }
+
+    public static function getWeeklyNonTechnicalTime($start_date, $end_date)
+    {
+        if ($start_date == null || $end_date == null) {
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
+        }
+
+        $results = self::find()->select('SUM(work_time) as totalTime')
+            ->where([
+            '>=',
+            'DATE(`date`)',
+            $start_date
+        ])
+            ->andWhere([
+            '<=',
+            'DATE(`date`)',
+            $end_date
+        ])
+            ->andWhere([
+            'not in',
+            'type_id',
+            Department::TYPE_TECHNICAL
         ]);
 
         if (! empty($results))
@@ -731,10 +796,40 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($month == null) {
             $month = date('Y-m');
         }
-        $results = self::find()->select('SUM(work_time) as totalTime')->where([
+        $results = self::find()->select('SUM(work_time) as totalTime')
+            ->where([
             'like',
             'date',
             $month
+        ])
+            ->andWhere([
+            'type_id' => Department::TYPE_TECHNICAL
+        ]);
+
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+    }
+
+    public static function getMonthlyNonTechnicalWorkTime($month)
+    {
+        if ($month == null) {
+            $month = date('Y-m');
+        }
+        $results = self::find()->select('SUM(work_time) as totalTime')
+            ->where([
+            'like',
+            'date',
+            $month
+        ])
+            ->andWhere([
+            'not in',
+            'type_id',
+            Department::TYPE_TECHNICAL
         ]);
 
         if (! empty($results))
@@ -751,10 +846,40 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($year == null) {
             $year = date('Y');
         }
-        $results = self::find()->select('SUM(work_time) as totalTime')->where([
+        $results = self::find()->select('SUM(work_time) as totalTime')
+            ->where([
             'like',
             'date',
             $year
+        ])
+            ->andWhere([
+            'type_id' => Department::TYPE_TECHNICAL
+        ]);
+
+        if (! empty($results))
+            foreach ($results->each() as $data) {
+                if (isset($data->totalTime)) {
+                    return round($data->totalTime / 3600);
+                }
+            }
+        return 0;
+    }
+
+    public static function getYearlyNonTechnicalWorkTime($year)
+    {
+        if ($year == null) {
+            $year = date('Y');
+        }
+        $results = self::find()->select('SUM(work_time) as totalTime')
+            ->where([
+            'like',
+            'date',
+            $year
+        ])
+            ->andWhere([
+            'not in',
+            'type_id',
+            Department::TYPE_TECHNICAL
         ]);
 
         if (! empty($results))
