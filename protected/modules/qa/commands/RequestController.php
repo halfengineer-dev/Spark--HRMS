@@ -5,6 +5,7 @@ use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\modules\qa\models\Request;
 use app\components\TConsoleController;
+use app\modules\qa\models\Issue;
 
 class RequestController extends TConsoleController
 {
@@ -16,7 +17,7 @@ class RequestController extends TConsoleController
      */
     public function actionReport()
     {
-        self::log( __FUNCTION__. ' Send QA Report');
+        self::log(__FUNCTION__ . ' Send QA Report');
         $date = date('Y-m-d', strtotime('-1 day'));
         self::log('Report on request :' . $date);
 
@@ -37,6 +38,21 @@ class RequestController extends TConsoleController
             'subject' => $subject,
             'html' => $message
         ], true);
+    }
+
+    /**
+     * Report on request completed today
+     */
+    public function actionRevert()
+    {
+        $query = Issue::find()->active();
+
+        foreach ($query->each() as $issue) {
+            if ($issue->testRequest->state_id == Request::STATE_COMPLETED) {
+                $issue->testRequest->state_id = Request::STATE_INREVIEW;
+                $issue->testRequest->save();
+            }
+        }
     }
 }
 

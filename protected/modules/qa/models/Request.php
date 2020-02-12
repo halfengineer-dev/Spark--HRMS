@@ -636,6 +636,11 @@ class Request extends \app\components\TActiveRecord
                     if (! User::hasRankGreaterThan(9000)) {
                         return false;
                     }
+                    if ($this->getIssues()
+                        ->active()
+                        ->count() > 0) {
+                        return false;
+                    }
                     break;
                 case self::STATE_CLOSED:
                     break;
