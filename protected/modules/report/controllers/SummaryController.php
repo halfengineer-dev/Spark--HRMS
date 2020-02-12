@@ -150,9 +150,9 @@ class SummaryController extends TController
             $date = date('Y-m-d');
         }
 
-        $week_start = $date;
+        $week_end = $date;
 
-        $week_end = date('Y-m-d', strtotime($date . ' -7 days'));
+        $week_start = date('Y-m-d', strtotime($date . ' -7 days'));
 
         $models = [
             'Project' => 'Project',
