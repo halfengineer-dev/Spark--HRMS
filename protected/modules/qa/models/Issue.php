@@ -82,7 +82,7 @@ class Issue extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_ACTIVE => "success",
+            self::STATE_ACTIVE => "secondary",
             self::STATE_DISCARD => "danger",
             self::STATE_ACCEPTED => "success",
             self::STATE_DEFERRED => "warning"
