@@ -1808,7 +1808,7 @@ class Project extends \app\components\TActiveRecord
         $query->where([
             'project_id' => $this->id
         ]);
-        $query->andhere([
+        $query->andwhere([
             'user.role_id' => 6
         ]);
 
