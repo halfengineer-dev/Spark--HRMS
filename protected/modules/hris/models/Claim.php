@@ -163,6 +163,10 @@ class Claim extends \app\components\TActiveRecord
             self::STATE_CANCELLED => [
                 self::STATE_APPROVED,
                 self::STATE_REJECTED
+            ],
+            self::STATE_PAID => [
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED
             ]
         ];
     }
