@@ -5,6 +5,9 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
+use yii\bootstrap\Tabs;
+use app\base\TDashboard;
+use app\base\BasePageHeader;
 
 ?>
 <?php
@@ -21,7 +24,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Performance Summary');
 	<div class="card">
 		<header class="card-header"> <?php echo Yii::t('app','Performance Summary');?> </header>
 		<div class="task-index card-body">
-				
+		
 <?php
 echo GridView::widget([
     'id' => 'export-grid-view',
@@ -33,9 +36,15 @@ echo GridView::widget([
     ])
 ]);
 ?>
+
+
+
 </div>
+
+
 
 	</div>
 
 </div>
+
 
