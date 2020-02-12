@@ -41,7 +41,6 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-            'title',
             /*'description:html',*/
             [
                 'attribute' => 'benefit_id',

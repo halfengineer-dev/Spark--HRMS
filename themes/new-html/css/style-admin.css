@@ -260,7 +260,9 @@ ul.pagination {
     vertical-align: baseline;
     border-radius: 0.25em !important;
 }
- .badge-error,.label-error{background-color: #f0ad4e;}
+ .badge-error,.label-error
+ {background-color: #f0ad4e;
+ }
 .btn.btn-default.dropdown-toggle span {
 	color: #000;
 }
@@ -2131,8 +2133,8 @@ body, .theme-logo-bg {
 .input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
 	.btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled]
 	{
-	background-color: #1fae66;
-	border-color: #1fae66;
+	background-color: #1fae66 !important;
+	border-color: #1fae66 !important;
 }
 
 .ui-widget-header {
@@ -2747,7 +2749,7 @@ div#team-grid-view ul li a {
 	width: auto;
 
 }
-.task-index .nav-tabs li a
+.task-index .nav-tabs li a,.project-index .nav-tabs li a
 {
 	padding:5px 10px;
 }

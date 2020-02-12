@@ -28,6 +28,7 @@ use Yii;
 use app\modules\pms\models\Milestone;
 use app\modules\finance\models\Projection;
 use yii\data\ArrayDataProvider;
+use app\modules\helpdesk\models\Ticket;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -76,6 +77,7 @@ class SummaryController extends TController
             'Invoice' => 'Invoices',
             'Expense' => 'Expenses',
             'Task' => 'Task',
+            'Tickets' => 'Tickets',
             'Inventory & Assets' => 'Inventory & Assets',
             'TestRequest' => 'TestRequest'
         ];
@@ -99,9 +101,9 @@ class SummaryController extends TController
                     break;
 
                 case 'Status':
-                    $columns['first'] = UserStatus::getDailyWorkTime($date) . ' [ Total Working Hours ]';
-                    $columns['second'] = ProjectStatus::getDailyTime($date) . ' [ Total Project Status Working Hours ]';
-                    $columns['third'] = "";
+                    $columns['first'] = UserStatus::getDailyWorkTime($date) . ' [ User Status Hours ]';
+                    $columns['second'] = ProjectStatus::getDailyTime($date) . ' [ Technical Working Hours ]';
+                    $columns['third'] = ProjectStatus::getDailyNonTechnicalTime($date) . ' [ Non-Technical Working Hours ]';
                     break;
                 case 'Invoice':
                     $columns['first'] = Invoice::getInvoiceSummary($date) . ' [ New Invoices (USD) ]';
@@ -117,6 +119,11 @@ class SummaryController extends TController
                     $columns['first'] = Task::getTaskSummary($date) . ' [ New ]';
                     $columns['second'] = Task::getTaskSummary($date, Task::STATE_INPROGRESS) . ' [ InProgress ]';
                     $columns['third'] = Task::getTaskSummary($date, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    break;
+                case 'Tickets':
+                    $columns['first'] = Ticket::getTicketSummary($date) . ' [ New ]';
+                    $columns['second'] = Ticket::getTicketSummary($date, Ticket::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Ticket::getTicketSummary($date, Ticket::STATE_UNDERREVIEW) . ' [ UnderReview ]';
                     break;
                 case 'Inventory & Assets':
                     $columns['first'] = Item::getInventorySummary($date) . ' [ New Inventory ]';
@@ -154,6 +161,7 @@ class SummaryController extends TController
             'Invoice' => 'Invoices',
             'Expense' => 'Expenses',
             'Task' => 'Task',
+            'Tickets' => 'Tickets',
             'Inventory & Assets' => 'Inventory & Assets',
             'TestRequest' => 'TestRequest'
         ];
@@ -177,9 +185,9 @@ class SummaryController extends TController
                     break;
 
                 case 'Status':
-                    $columns['first'] = UserStatus::getWeeklyWorkTime($week_start, $week_end) . ' [ Total Working Hours ]';
-                    $columns['second'] = ProjectStatus::getWeeklyTime($week_start, $week_end) . ' [ Total Project Status Working Hours ]';
-                    $columns['third'] = "";
+                    $columns['first'] = UserStatus::getWeeklyWorkTime($week_start, $week_end) . ' [ User Status Hours ]';
+                    $columns['second'] = ProjectStatus::getWeeklyTime($week_start, $week_end) . ' [ Technical Working Hours ]';
+                    $columns['third'] = ProjectStatus::getWeeklyNonTechnicalTime($week_start, $week_end) . ' [ Non-Technical Working Hours ]';
                     break;
                 case 'Invoice':
                     $columns['first'] = Invoice::getWeeklyNew($week_start, $week_end) . ' [ New Invoices (USD) ]';
@@ -196,6 +204,13 @@ class SummaryController extends TController
                     $columns['second'] = Task::getWeeklyTask($week_start, $week_end, Task::STATE_INPROGRESS) . ' [ InProgress ]';
                     $columns['third'] = Task::getWeeklyTask($week_start, $week_end, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
                     break;
+
+                case 'Tickets':
+                    $columns['first'] = Ticket::getWeeklyTicket($week_start, $week_end) . ' [ New ]';
+                    $columns['second'] = Ticket::getWeeklyTicket($week_start, $week_end, Ticket::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Ticket::getWeeklyTicket($week_start, $week_end, Ticket::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    break;
+
                 case 'Inventory & Assets':
                     $columns['first'] = Item::getWeeklyInventory($week_start, $week_end) . ' [ New Inventory ]';
                     $columns['second'] = Device::getWeeklyAsset($week_start, $week_end) . ' [ New Assets ]';
@@ -231,6 +246,7 @@ class SummaryController extends TController
             'Invoice' => 'Invoices',
             'Expense' => 'Expenses',
             'Task' => 'Task',
+            'Tickets' => 'Tickets',
             'Inventory & Assets' => 'Inventory & Assets',
             'TestRequest' => 'TestRequest'
         ];
@@ -253,9 +269,9 @@ class SummaryController extends TController
                     $columns['third'] = User::getUserReport($month, 10) . ' [ Trainee ]';
                     break;
                 case 'Status':
-                    $columns['first'] = UserStatus::getMonthlyWorkTime($month) . ' [ Total Working Hours ]';
-                    $columns['second'] = ProjectStatus::getMonthlyWorkTime($month) . ' [ Total Project Status Working Hours ]';
-                    $columns['third'] = "";
+                    $columns['first'] = UserStatus::getMonthlyWorkTime($month) . ' [ User Status Hours ]';
+                    $columns['second'] = ProjectStatus::getMonthlyWorkTime($month) . ' [ Technical Working Hours ]';
+                    $columns['third'] = ProjectStatus::getMonthlyNonTechnicalWorkTime($month) . ' [ Non-Technical Working Hours ]';
                     break;
                 case 'Invoice':
                     $columns['first'] = Invoice::getInvoiceSummary($month) . ' [ New Invoices (USD) ]';
@@ -272,6 +288,13 @@ class SummaryController extends TController
                     $columns['second'] = Task::getTaskSummary($month, Task::STATE_INPROGRESS) . ' [ InProgress ]';
                     $columns['third'] = Task::getTaskSummary($month, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
                     break;
+
+                case 'Tickets':
+                    $columns['first'] = Ticket::getTicketSummary($month) . ' [ New ]';
+                    $columns['second'] = Ticket::getTicketSummary($month, Ticket::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Ticket::getTicketSummary($month, Ticket::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    break;
+
                 case 'Inventory & Assets':
                     $columns['first'] = Item::getInventorySummary($month) . ' [ New Inventory ]';
                     $columns['second'] = Device::getReportAsset($month) . ' [ New Assets ]';
@@ -304,6 +327,7 @@ class SummaryController extends TController
             'Invoice' => 'Invoices',
             'Expense' => 'Expenses',
             'Task' => 'Task',
+            'Tickets' => 'Tickets',
             'Inventory & Assets' => 'Inventory & Assets',
             'TestRequest' => 'TestRequest'
         ];
@@ -326,9 +350,9 @@ class SummaryController extends TController
                     $columns['third'] = User::getUserReport($year, 10) . ' [ Trainee ]';
                     break;
                 case 'Status':
-                    $columns['first'] = UserStatus::getYearlyWorkTime($year) . ' [ Total Working Hours ]';
-                    $columns['second'] = ProjectStatus::getYearlyWorkTime($year) . ' [ Total Project Status Working Hours ]';
-                    $columns['third'] = "";
+                    $columns['first'] = UserStatus::getYearlyWorkTime($year) . ' [ User Status Hours ]';
+                    $columns['second'] = ProjectStatus::getYearlyWorkTime($year) . ' [ Technical Working Hours ]';
+                    $columns['third'] = ProjectStatus::getYearlyNonTechnicalWorkTime($year) . ' [ Non-Technical Working Hours ]';
                     break;
                 case 'Invoice':
                     $columns['first'] = Invoice::getInvoiceSummary($year) . ' [ New Invoices (USD) ]';
@@ -344,6 +368,11 @@ class SummaryController extends TController
                     $columns['first'] = Task::getTaskSummary($year) . ' [ New ]';
                     $columns['second'] = Task::getTaskSummary($year, Task::STATE_INPROGRESS) . ' [ InProgress ]';
                     $columns['third'] = Task::getTaskSummary($year, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    break;
+                case 'Tickets':
+                    $columns['first'] = Ticket::getTicketSummary($year) . ' [ New ]';
+                    $columns['second'] = Ticket::getTicketSummary($year, Ticket::STATE_INPROGRESS) . ' [ InProgress ]';
+                    $columns['third'] = Ticket::getTicketSummary($year, Ticket::STATE_UNDERREVIEW) . ' [ UnderReview ]';
                     break;
                 case 'Inventory & Assets':
                     $columns['first'] = Item::getInventorySummary($year) . ' [ New Inventory ]';
