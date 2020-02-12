@@ -4,6 +4,7 @@ use app\models\User;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\bootstrap\Tabs;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
@@ -130,10 +131,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 $this->context->startPanel();
 
 if (User::isAdmin()) {
-    $this->context->addPanelUrl('Performance', Url::toRoute([
+    $this->context->addPanelUrl('Performance ', Url::toRoute([
         'user/summary',
         'id' => $model->id
     ]));
+
+    $this->context->addPanelUrl('Performance - Last 30 Days', Url::toRoute([
+        'user/summary',
+        'id' => $model->id,
+        'date' => 30
+    ]));
+
     $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
     $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
     $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);

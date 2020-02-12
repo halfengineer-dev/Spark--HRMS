@@ -1982,6 +1982,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 $absent_count += 0.5;
             }
         }
+
         return $absent_count;
     }
 
@@ -2228,40 +2229,110 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $count;
     }
 
-    public function getApprovedLeaves()
+    public function getApprovedLeaves($start_date = null, $end_date = null)
     {
-        $leaves = LeaveRequest::find()->where([
-            'created_by_id' => $this->id
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                LeaveRequest::STATE_APPROVED
-            ]
-        ]);
-        return $leaves;
+        if (! empty($start_date) && ! empty($end_date)) {
+            $leaves = LeaveRequest::find()->where([
+                'created_by_id' => $this->id
+            ])->andWhere([
+                'in',
+                'state_id',
+                [
+                    LeaveRequest::STATE_APPROVED
+                ]
+            ]);
+            $leaves->andWhere([
+                '<=',
+                'start_date',
+                $start_date
+            ])->andWhere([
+                '>=',
+                'end_date',
+                $end_date
+            ]);
+
+            return $leaves;
+        } else {
+            $leaves = LeaveRequest::find()->where([
+                'created_by_id' => $this->id
+            ])->andWhere([
+                'in',
+                'state_id',
+                [
+                    LeaveRequest::STATE_APPROVED
+                ]
+            ]);
+            $leaves->andFilterWhere([
+                'between',
+                'day',
+                $start_date,
+                $end_date
+            ]);
+
+            return $leaves;
+        }
     }
 
-    public function getTask()
+    public function getTask($start_date = null, $end_date = null)
     {
-        $task = Task::find()->where([
-            'assign_to_id' => $this->id
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Task::STATE_UNDERREVIEW
-            ]
-        ]);
-        return $task;
+        if (! empty($start_date) && ! empty($end_date)) {
+            $task = Task::find()->where([
+                'assign_to_id' => $this->id
+            ])->andWhere([
+                'in',
+                'state_id',
+                [
+                    Task::STATE_UNDERREVIEW
+                ]
+            ]);
+            $task->andWhere([
+                '<=',
+                'start_date',
+                $start_date
+            ])->andWhere([
+                '>=',
+                'end_date',
+                $end_date
+            ]);
+
+            return $task;
+        } else {
+            $task = Task::find()->where([
+                'assign_to_id' => $this->id
+            ])->andWhere([
+                'in',
+                'state_id',
+                [
+                    Task::STATE_UNDERREVIEW
+                ]
+            ]);
+            return $task;
+        }
     }
 
-    public function getTickets()
+    public function getTickets($start_date = null, $end_date = null)
     {
-        $ticket = Ticket::find()->where([
-            'created_by_id' => $this->id
-        ]);
-        return $ticket;
+        if (! empty($start_date) && ! empty($end_date)) {
+            $ticket = Ticket::find()->where([
+                'created_by_id' => $this->id
+            ]);
+            $ticket->andWhere([
+                '<=',
+                'start_date',
+                $start_date
+            ])->andWhere([
+                '>=',
+                'end_date',
+                $end_date
+            ]);
+            return $ticket;
+        } else {
+
+            $ticket = Ticket::find()->where([
+                'created_by_id' => $this->id
+            ]);
+            return $ticket;
+        }
     }
 
     public static function getWeeklyUserSummary($start_date, $end_date, $rank_id = null)
@@ -2455,20 +2526,43 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $rate;
     }
 
-    public function getTotalWorkingHours()
+    public function getTotalWorkingHours($start_date = null, $end_date = null)
     {
-        $results = UserStatus::find()->select('SUM(final_time) as totalTime')->where([
-            'created_by_id' => $this->id
-        ]);
+        if (! empty($start_date) && ! empty($end_date)) {
+            $results = UserStatus::find()->select('SUM(final_time) as totalTime')
+                ->where([
+                'created_by_id' => $this->id
+            ])
+                ->andWhere([
+                'between',
+                'date',
+                $start_date,
+                $end_date
+            ]);
 
-        if (! empty($results)) {
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
+            if (! empty($results)) {
+                foreach ($results->each() as $data) {
+                    if (isset($data->totalTime)) {
+                        return round($data->totalTime / 3600);
+                    }
                 }
+            } else {
+                return 0;
             }
         } else {
-            return 0;
+            $results = UserStatus::find()->select('SUM(final_time) as totalTime')->where([
+                'created_by_id' => $this->id
+            ]);
+
+            if (! empty($results)) {
+                foreach ($results->each() as $data) {
+                    if (isset($data->totalTime)) {
+                        return round($data->totalTime / 3600);
+                    }
+                }
+            } else {
+                return 0;
+            }
         }
     }
 
