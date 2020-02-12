@@ -741,6 +741,8 @@ class Task extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
+        $sendEmail = true;
+
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
         if (! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
@@ -748,6 +750,7 @@ class Task extends \app\components\TActiveRecord
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NEW:
+                    $sendEmail = false;
                     $sub = 'New Task Created : ' . $this->id . ': ' . $this->title;
                     break;
                 case self::STATE_ASSIGNED:
@@ -763,18 +766,20 @@ class Task extends \app\components\TActiveRecord
                 case self::STATE_HOLD:
                     break;
                 case self::STATE_CLOSED:
+                    $sendEmail = false;
                     break;
             }
-
-            foreach ($this->project->getTeamList() as $user) {
-                EmailQueue::add([
-                    'model' => $this,
-                    'to' => $user->email,
-                    'subject' => $sub,
-                    'html' => $content
-                ], true);
+            if ($sendEmail) {
+                foreach ($this->project->getTeamList() as $user) {
+                    EmailQueue::add([
+                        'model' => $this,
+                        'to' => $user->email,
+                        'subject' => $sub,
+                        'html' => $content
+                    ], true);
+                }
+                $this->updateHistory($sub);
             }
-            $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -1008,7 +1013,7 @@ class Task extends \app\components\TActiveRecord
             $html .= '<ul ';
             foreach ($data->each() as $task) {
                 $badge = $task->getTimerStatus();
-                $html .= '<li title="' .$task->title . '">';
+                $html .= '<li title="' . $task->title . '">';
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
