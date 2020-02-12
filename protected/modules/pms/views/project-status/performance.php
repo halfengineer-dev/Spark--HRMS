@@ -59,21 +59,25 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'header' => '<a>totalTime</a>',
                 'filter' => false,
                 'value' => function ($data) {
-                    return floor($data->totalTime / 3600) ;
+                    return floor($data->totalTime / 3600);
                 }
             ],
             [
-                'header' => '<a>Rate</a>',
+                'header' => '<a>Share</a>',
                 'filter' => false,
                 'value' => function ($data) use ($rate) {
-                return floor($data->totalTime  * $rate/ 3600 );
+                    return floor($data->totalTime * $rate / 3600);
                 }
             ],
             [
                 'header' => '<a>Cost</a>',
                 'filter' => false,
                 'value' => function ($data) {
-                return Currency::getExchangedWithCurrencyTypes($data->createdBy->getEmployeePackages()->active()->one()->ctc,'INR');
+                    $rate = $data->createdBy->getEmployeePackages()
+                        ->active()
+                        ->one()->ctc / (30 * 8);
+                    $salary = $rate * $data->totalTime / 3600;
+                    return Currency::getExchangedWithCurrencyTypes($salary, 'INR');
                 }
             ],
             [

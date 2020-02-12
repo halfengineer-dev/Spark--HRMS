@@ -1155,8 +1155,8 @@ class Project extends \app\components\TActiveRecord
                 case self::STATE_NSY:
                     if (! User::isAdmin())
                         return false;
-                        $this->actual_end_date = null;
-                        $this->actual_start_date = null;
+                    $this->actual_end_date = null;
+                    $this->actual_start_date = null;
                     break;
                 case self::STATE_MAINTANCE:
                     $this->actual_end_date = date('Y-m-d H:i:s');
@@ -1805,12 +1805,14 @@ class Project extends \app\components\TActiveRecord
         $query = ProjectStatus::find();
 
         $query->joinWith('createdBy as user');
-
         $query->where([
+            'project_id' => $this->id
+        ]);
+        $query->andhere([
             'user.role_id' => 6
         ]);
 
-        if ($days) {
+        if ($days !== null) {
             $query->andWhere([
                 '>',
                 'date',
