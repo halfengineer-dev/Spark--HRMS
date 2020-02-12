@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	<div class="card">
 
 		<div class="content-section clearfix">
-			<header class="card-header head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+			<header class="card-header head-border">  Performance during last 30 days </header>
 
 			<div class="card-body">
 		<?php Pjax::begin(['id'=>'project-status-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
@@ -73,9 +73,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'header' => '<a>Cost</a>',
                 'filter' => false,
                 'value' => function ($data) {
-                    $rate = $data->createdBy->getEmployeePackages()
+                $ctc = $data->createdBy->getEmployeePackages()
                         ->active()
-                        ->one()->ctc / (30 * 8);
+                        ->one()->ctc ;
+                    $ctc = (float)$ctc / (22 * 8);
                     $salary = $rate * $data->totalTime / 3600;
                     return Currency::getExchangedWithCurrencyTypes($salary, 'INR');
                 }
