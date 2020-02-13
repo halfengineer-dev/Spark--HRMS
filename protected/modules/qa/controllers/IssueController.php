@@ -123,6 +123,7 @@ class IssueController extends TController
         $model = new Issue();
         $model->loadDefaultValues();
         $model->state_id = Issue::STATE_ACTIVE;
+        $model->frequency = Issue::STATE_SOMETIMES;
 
         if (is_numeric($id)) {
             $request = Request::findOne($id);
@@ -196,6 +197,12 @@ class IssueController extends TController
         $model->type_id = $old->type_id;
 
         $model->state_id = $old->state_id;
+
+        $model->frequency = $old->frequency;
+
+        $model->steps_to_reproduce = $old->steps_to_reproduce;
+
+        $model->url = $old->url;
 
         $model->test_request_id = $old->test_request_id;
 

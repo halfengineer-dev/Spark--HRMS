@@ -119,17 +119,18 @@ foreach ($models as $model) {
 		<tr>
 			<td width="33.33%">Tasks</td>
 			<td width="33.33%">
+			
 			<?php
     $query = Task::find()->where([
         'assign_to_id' => $model->employee_id
     ])
         ->andWhere([
-        'in',
+        'not in',
         'state_id',
         [
-            Task::STATE_ASSIGNED,
-            Task::STATE_INPROGRESS,
-            Task::STATE_NEW
+            Task::STATE_CLOSED,
+            Task::STATE_FIXED,
+            Task::STATE_UNDERREVIEW
         ]
     ])
         ->count();
