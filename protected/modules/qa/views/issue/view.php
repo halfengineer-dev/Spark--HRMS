@@ -32,18 +32,18 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class="card">
 		<div class="card-body">
-            <div class="row">
-			<div class="col-sm-6">
+			<div class="row">
+				<div class="col-sm-6">
 
-				<div class="card-header">
-                    <h4>Description : </h4>
+					<div class="card-header">
+						<h4>Description :</h4>
+					</div>
+					<div class="card-body">
+						<p><?php  echo HtmlPurifier::process($model->description);?></p>
+					</div>
 				</div>
-				<div class="card-body">
-					<p><?php  echo HtmlPurifier::process($model->description);?></p>
-				</div>
-			</div>
 
-			<div class="col-sm-6">
+				<div class="col-sm-6">
 		 <?php
 
 echo \app\components\TDetailView::widget([
@@ -54,6 +54,8 @@ echo \app\components\TDetailView::widget([
     ],
     'attributes' => [
         'id',
+        'url:url',
+        'steps_to_reproduce:html',
             /*'title',*/
             /*'description:html',*/
            /*  [
@@ -70,6 +72,10 @@ echo \app\components\TDetailView::widget([
             'value' => $model->getRelatedDataLink('test_request_id')
         ],
         [
+            'attribute' => 'frequency',
+            'value' => $model->getFrequency()
+        ],
+        [
             'attribute' => 'priority_id',
             'format' => 'raw',
             'value' => $model->getPriority()
@@ -84,18 +90,18 @@ echo \app\components\TDetailView::widget([
 ])?>
 
 </div>
-</div>
+			</div>
 
-</div>
+		</div>
 	</div>
     <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions()
+    ]);
+    ?>
 	<div class="card">
 		<div class="card-body">
 			<div class="issue-panel">

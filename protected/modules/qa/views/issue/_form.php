@@ -16,8 +16,8 @@ use yii\helpers\Html;
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
         'id' => 'issue-form',
-        'options'=>[
-            'class'=>'row'
+        'options' => [
+            'class' => 'row'
         ]
     ]);
 
@@ -27,18 +27,29 @@ use yii\helpers\Html;
    	<div class="col-md-9">
       <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
+	 
+	  <?php echo  $form->field($model, 'steps_to_reproduce')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
 	</div>
 
 	<div class="col-md-3">
 		 <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
         <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-	 <?php }?>		
+	 <?php }?>
+	 
+	          <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>	
+	 
+	   <?php echo $form->field($model, 'url')->textInput(['maxlength' => 255]) ?>
+	 
+	  <?php echo $form->field($model, 'frequency')->dropDownList($model->getFrequencyOptions()) ?>	
+	  
+	
+
 
 
 		 <?php //echo $form->field($model, 'test_request_id')->dropDownList($model->getTestRequestOptions(), ['prompt' => '']) ?>
 	 		
-         <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
+
 </div>
 	<div class="form-group col-md-12 text-right">
 	 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'issue-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
