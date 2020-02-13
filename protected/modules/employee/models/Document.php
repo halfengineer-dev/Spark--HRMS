@@ -93,7 +93,7 @@ class Document extends \app\components\TActiveRecord
 
     public static function getEmployeeOptions()
     {
-        return self::listData(Profile::findActive()->all());
+        return self::listData(Profile::find()->all());
     }
 
     public function beforeValidate()

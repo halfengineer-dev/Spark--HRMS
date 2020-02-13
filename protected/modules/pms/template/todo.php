@@ -18,10 +18,10 @@ use app\modules\pms\models\Task;
 			
 			<tbody>
 			<?php
-			foreach ($query->each() as $user) {
+foreach ($query->each() as $user) {
     ?>
 			<tr>
-					<td><?php echo $user->full_name; ?></td>
+					<td><?php echo $user->full_name ." [ ".$user->isPresentToday()." ]"; ?></td>
 					<td><?php echo Task::getMyTasksFormatted($user->id);?></td>
 				</tr>
   			<?php } ?>
