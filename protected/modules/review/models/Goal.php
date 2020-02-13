@@ -130,7 +130,7 @@ class Goal extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => "New",
-            self::STATE_DEFINED => "Definied",
+            self::STATE_DEFINED => "Defined",
             self::STATE_INREVIEW => "In-Review",
             self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Delete"
