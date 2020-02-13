@@ -22,6 +22,9 @@ use Yii;
  * @property string $description
  * @property integer $type_id
  * @property integer $state_id
+ * @property integer $frequency
+ * @property string $url
+ * @property integer $steps_to_reproduce
  * @property integer $test_request_id
  * @property integer $created_by_id
  * @property string $created_on === Related data ===
@@ -51,6 +54,12 @@ class Issue extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
+    const STATE_ALWAYS = 0;
+
+    const STATE_SOMETIMES = 1;
+
+    const STATE_RARE = 2;
+
     const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;
@@ -77,6 +86,21 @@ class Issue extends \app\components\TActiveRecord
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public static function getFrequencyOptions()
+    {
+        return [
+            self::STATE_ALWAYS => "Always",
+            self::STATE_SOMETIMES => "Sometimes",
+            self::STATE_RARE => "Rare"
+        ];
+    }
+
+    public function getFrequency()
+    {
+        $list = self::getFrequencyOptions();
+        return isset($list[$this->frequency]) ? $list[$this->frequency] : 'Not Defined';
     }
 
     public function getStateBadge()
@@ -192,14 +216,23 @@ class Issue extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'description'
+                    'description',
+                    'steps_to_reproduce'
                 ],
                 'string'
             ],
             [
                 [
+                    'url'
+                ],
+                'string',
+                'max' => 255
+            ],
+            [
+                [
                     'type_id',
                     'state_id',
+                    'frequency',
                     'test_request_id',
                     'created_by_id',
                     'priority_id'
@@ -243,9 +276,17 @@ class Issue extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'title'
+                    'title',
+                    'url'
                 ],
                 'trim'
+            ],
+            [
+                [
+                    'frequency'
+                ],
+                'in',
+                'range' => array_keys(self::getFrequencyOptions())
             ],
             [
                 [
@@ -277,6 +318,9 @@ class Issue extends \app\components\TActiveRecord
             'priority_id' => Yii::t('app', 'Priority'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
+            'steps_to_reproduce' => Yii::t('app', 'Steps To Reproduce'),
+            'url' => Yii::t('app', 'Url'),
+            'frequency' => Yii::t('app', 'Frequency'),
             'test_request_id' => Yii::t('app', 'Test Request'),
             'created_by_id' => Yii::t('app', 'Created By'),
             'created_on' => Yii::t('app', 'Created On')
@@ -373,6 +417,9 @@ class Issue extends \app\components\TActiveRecord
         $json['progress_id'] = $this->progress_id;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
+        $json['frequency'] = $this->frequency;
+        $json['url'] = $this->url;
+        $json['steps_to_reproduce'] = $this->steps_to_reproduce;
         $json['test_request_id'] = $this->test_request_id;
         $json['created_by_id'] = $this->created_by_id;
         $json['created_on'] = $this->created_on;
@@ -421,6 +468,9 @@ class Issue extends \app\components\TActiveRecord
             $model->description = $faker->text;
             $model->priority_id = 1;
             $model->type_id = 0;
+            $model->frequency = 0;
+            $model->url = $faker->text(10);
+            $model->steps_to_reproduce = $faker->text;
             $model->state_id = $states[rand(0, count($states))];
             $model->test_request_id = 1;
             $model->save();
@@ -441,6 +491,10 @@ class Issue extends \app\components\TActiveRecord
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
+            $model->state_id = self::STATE_SOMETIMES;
+            $model->steps_to_reproduce = isset($item['steps_to_reproduce']) ? $item['steps_to_reproduce'] : $faker->text;
+
+            $model->url = isset($item['url']) ? $item['url'] : $faker->text(10);
 
             $model->test_request_id = isset($item['test_request_id']) ? $item['test_request_id'] : 1;
             if (! $model->save()) {

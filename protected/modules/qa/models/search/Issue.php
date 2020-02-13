@@ -47,7 +47,10 @@ class Issue extends IssueModel
             [
                 [
                     'title',
+                    'url',
+                    'frequency',
                     'description',
+                    'steps_to_reproduce',
                     'created_on',
                     'test_request_id'
                 ],
@@ -115,8 +118,23 @@ class Issue extends IssueModel
         ])
             ->andFilterWhere([
             'like',
+            'i.frequency',
+            $this->frequency
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.url',
+            $this->url
+        ])
+            ->andFilterWhere([
+            'like',
             'i.description',
             $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.steps_to_reproduce',
+            $this->steps_to_reproduce
         ])
             ->andFilterWhere([
             'like',

@@ -33,9 +33,13 @@ use yii\widgets\Pjax;
 
             'id',
             'title',
-            /* 'description:html',*/
-           /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },], */
+            'url:url',
+            /*'steps_to_reproduce:html',*/
+            /* 'description:html', */
+            /*
+             * ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+             * 'value' => function ($data) { return $data->getType(); },],
+             */
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -52,13 +56,21 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'frequency',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getFrequencyOptions() : null,
+                'value' => function ($data) {
+                    return $data->getFrequency();
+                }
+            ],
+            [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
                 'value' => function ($data) {
-                return $data->getPriority();
+                    return $data->getPriority();
                 }
-                ],
+            ],
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

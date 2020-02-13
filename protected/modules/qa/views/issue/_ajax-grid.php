@@ -30,6 +30,8 @@ if (! empty($menu))
 
             'id',
             'title',
+            'url:url',
+            /*'steps_to_reproduce:html',*/
             /* 'description:html',*/
            /*  [
                 'attribute' => 'type_id',
@@ -47,6 +49,14 @@ if (! empty($menu))
                 }
             ],
             [
+                'attribute' => 'frequency',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getFrequencyOptions() : null,
+                'value' => function ($data) {
+                    return $data->getFrequency();
+                }
+            ],
+            [
                 'attribute' => 'test_request_id',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -57,15 +67,17 @@ if (! empty($menu))
                 'attribute' => 'priority_id',
                 'format' => 'html',
                 'value' => function ($data) {
-                return $data->getPriority();
+                    return $data->getPriority();
                 }
-                ],
-             [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
-             'created_on:datetime',
+            ],
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+            'created_on:datetime',
 
             [
                 'class' => 'app\components\TActionColumn',
