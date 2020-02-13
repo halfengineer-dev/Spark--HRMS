@@ -56,8 +56,10 @@ use app\modules\pms\models\Invoice;
 				</tr>
   			<?php } ?>
 
-
-Total : <?php  echo Invoice::getTotalAmount($query) ?>	
 						
 		</tbody>
 </table>
+
+
+
+Total : <?php  echo Invoice::getTotalAmount($query) ?>

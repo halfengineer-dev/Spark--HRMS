@@ -597,7 +597,7 @@ class Currency extends \app\components\TActiveRecord
             }
             $xchanged = $amount / $ex_rate;
         }
-        self::log($amount . ' ' . $this->name . ' Exchangeds to :' . $xchanged . ' ' . $currency_model->name);
+        //self::log($amount . ' ' . $this->name . ' Exchangeds to :' . $xchanged . ' ' . $currency_model->name);
 
         if ($showName) {
             return round($xchanged) . ' [' . $currency_model->name . ']';
