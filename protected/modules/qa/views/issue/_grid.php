@@ -34,7 +34,7 @@ use yii\widgets\Pjax;
             'id',
             'title',
             'url:url',
-            'steps_to_reproduce:html',
+            /*'steps_to_reproduce:html',*/
             /* 'description:html', */
             /*
              * ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,

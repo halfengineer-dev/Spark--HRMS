@@ -31,7 +31,7 @@ if (! empty($menu))
             'id',
             'title',
             'url:url',
-            'steps_to_reproduce:html',
+            /*'steps_to_reproduce:html',*/
             /* 'description:html',*/
            /*  [
                 'attribute' => 'type_id',
