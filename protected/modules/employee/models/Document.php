@@ -401,7 +401,7 @@ class Document extends \app\components\TActiveRecord
     public function getdesignation()
     {
         $user = User::findOne([
-            'id' => $this->employee_id,
+            'id' => $this->employee_id
         ]);
         if ($user != null) {
             $salary = $user->lastSalary();
@@ -532,7 +532,7 @@ class Document extends \app\components\TActiveRecord
         $fmt = new \NumberFormatter($locale = 'en_IN', \NumberFormatter::DECIMAL);
 
         $user = User::findOne([
-            'id' => $this->employee_id,
+            'id' => $this->employee_id
         ]);
         if ($user != null) {
             $salary = $user->lastSalary();
@@ -577,8 +577,14 @@ class Document extends \app\components\TActiveRecord
     public function getRelievingDate()
     {
         $user_exit = Relieve::findOne([
-            'employee_id' => $this->employee_id,
-            'state_id' => Relieve::STATE_ACCEPTED
+            'employee_id' => $this->employee_id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Relieve::STATE_ACCEPTED,
+                Relieve::STATE_UNDERCLEARANCE
+            ]
         ]);
 
         if ($user_exit != null) {
@@ -619,7 +625,7 @@ class Document extends \app\components\TActiveRecord
     public function getSalary()
     {
         $user = User::findOne([
-            'id' => $this->employee_id,
+            'id' => $this->employee_id
         ]);
         if ($user != null) {
             $salary = $user->lastSalary();
