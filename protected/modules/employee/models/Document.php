@@ -576,7 +576,7 @@ class Document extends \app\components\TActiveRecord
 
     public function getRelievingDate()
     {
-        $user_exit = Relieve::findOne([
+        $user_exit = Relieve::find()->where([
             'employee_id' => $this->employee_id
         ])->andWhere([
             'in',
@@ -585,7 +585,7 @@ class Document extends \app\components\TActiveRecord
                 Relieve::STATE_ACCEPTED,
                 Relieve::STATE_UNDERCLEARANCE
             ]
-        ]);
+        ])->one();
 
         if ($user_exit != null) {
             return date('j<\s\up>S</\s\up>  F Y', strtotime($user_exit->last_working_date));
