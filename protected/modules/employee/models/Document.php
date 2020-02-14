@@ -402,7 +402,6 @@ class Document extends \app\components\TActiveRecord
     {
         $user = User::findOne([
             'id' => $this->employee_id,
-            'state_id' => User::STATE_ACTIVE
         ]);
         if ($user != null) {
             $salary = $user->lastSalary();
@@ -534,7 +533,6 @@ class Document extends \app\components\TActiveRecord
 
         $user = User::findOne([
             'id' => $this->employee_id,
-            'state_id' => User::STATE_ACTIVE
         ]);
         if ($user != null) {
             $salary = $user->lastSalary();
@@ -622,7 +620,6 @@ class Document extends \app\components\TActiveRecord
     {
         $user = User::findOne([
             'id' => $this->employee_id,
-            'state_id' => User::STATE_ACTIVE
         ]);
         if ($user != null) {
             $salary = $user->lastSalary();
