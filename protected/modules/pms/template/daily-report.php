@@ -32,7 +32,6 @@ use app\modules\pms\models\Invoice;
 	<thead>
 		<tr>
 			<th>Invoice</th>
-			<th>Project</th>
 			<th>Status</th>
 			<th>Currency</th>
 			<th>Amount</th>
@@ -47,7 +46,6 @@ use app\modules\pms\models\Invoice;
     ?>
 			<tr>
 					<td><?php echo $invoice->linkify(); ?></td>
-					<td><?php echo $invoice->project->linkify(); ?></td>
 					<td><?php echo $invoice->getState();?></td>
 					<td><?php echo $invoice->currency;?></td>
 				    <td><?php echo $invoice->amount;?></td>
