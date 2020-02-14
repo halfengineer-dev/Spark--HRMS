@@ -382,6 +382,9 @@ class UserController extends TController
         if ($newModel->load(Yii::$app->request->post()) && $newModel->validate()) {
             $model->setPassword($newModel->password);
             $model->removePasswordResetToken();
+            $model->generateAuthKey();
+            $model->last_password_change = date('Y-m-d H:i:s');
+            
             if ($model->save()) {
                 \Yii::$app->session->setFlash('success', 'New password is saved successfully.');
             } else {
@@ -669,6 +672,7 @@ class UserController extends TController
         if ($newModel->load(Yii::$app->request->post()) && $newModel->validate()) {
             $model->setPassword($newModel->newPassword);
             $model->last_password_change = date('Y-m-d h:i:s');
+            $model->generateAuthKey();
             if ($model->save()) {
                 $msg = 'Password Changed';
                 if (defined('ENABLE_LDAP')) {
