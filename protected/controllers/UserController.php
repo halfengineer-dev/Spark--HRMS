@@ -763,45 +763,36 @@ class UserController extends TController
                     /* 'htmlOptions'=>[], */
                     'visible' => User::isManager()
                         );
-                    $this->menu['add-profile'] = array(
-                        'label' => '<span class="glyphicon glyphicon-plus"></span> Profile',
-                        'title' => Yii::t('app', 'Add Profile'),
-                        'url' => [
-                            '/employee/profile/add',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::isManager()
-                    );
 
                     $this->menu['transfer-user'] = array(
-                        'label' => 'Transfer',
-                        'title' => Yii::t('app', 'Transfer'),
+                        'label' => 'Work Transfer',
+                        'title' => Yii::t('app', 'Work Transfer'),
                         'url' => [
                             'transfer',
                             'id' => $model->id
                         ],
                         'visible' => User::isManager()
                     );
-                    $this->menu['add-access-card'] = array(
-                        'label' => '<span class="glyphicon glyphicon-plus"></span> Access Card',
-                        'title' => Yii::t('app', 'Add Access Card'),
-                        'url' => [
-                            '/attendance/access-card/add',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
-                    );
-                    $this->menu['add-goal'] = array(
-                        'label' => '<span class="glyphicon glyphicon-plus"></span> Goal',
-                        'title' => Yii::t('app', 'Add Goal'),
-                        'url' => [
-                            '/review/goal/add',
-                            'id' => $model->id
-                        ],
-                        'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
-                    );
+                    // $this->menu['add-access-card'] = array(
+                    // 'label' => '<span class="glyphicon glyphicon-plus"></span> Access Card',
+                    // 'title' => Yii::t('app', 'Add Access Card'),
+                    // 'url' => [
+                    // '/attendance/access-card/add',
+                    // 'id' => $model->id
+                    // ],
+                    // 'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
+                    // );
+                    // $this->menu['add-goal'] = array(
+                    // 'label' => '<span class="glyphicon glyphicon-plus"></span> Goal',
+                    // 'title' => Yii::t('app', 'Add Goal'),
+                    // 'url' => [
+                    // '/review/goal/add',
+                    // 'id' => $model->id
+                    // ],
+                    // 'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
+                    // );
                     $this->menu['employee-profile'] = array(
-                        'label' => '<span class="glyphicon glyphicon-eye-open"></span> Employee Profile',
+                        'label' => '<span class="glyphicon glyphicon-eye-open"></span> Profile',
                         'title' => Yii::t('app', 'View Profile'),
                         'url' => [
                             '/employee/profile/view',
