@@ -523,13 +523,14 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
         $start_date = explode(',', $this->start_date);
         if (strtotime($start_date[0]) < strtotime(date('Y-m-d')) && ! User::isAdmin()) {
             \Yii::$app->session->setFlash('info', 'You are not allowed to update leave after date is passed.');
             return false;
-        }
-        if (\Yii::$app instanceof yii\console\Application) {
-            return true;
         }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;

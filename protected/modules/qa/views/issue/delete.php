@@ -23,8 +23,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 		<div class="text-center">
-			  <h4 class="text-danger">Are you sure you want to delete this item? All related data is
-                deleted</h4>
+			<h4 class="text-danger">Are you sure you want to delete this item?
+				All related data is deleted</h4>
 		</div>
 		<div class="issue-view card-body">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
@@ -42,11 +42,17 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
+            'url:url',
+            'steps_to_reproduce:html',
             /*'title',*/
             /*'description:html',*/
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
+            ],
+            [
+                'attribute' => 'frequency',
+                'value' => $model->getFrequency()
             ],
             'priority_id',
             /*[
@@ -80,8 +86,7 @@ echo $form->errorSummary($model);
 ?>
 
 	 <div class="form-group">
-				<div
-					class="col-md-12 mt-2 text-right">
+				<div class="col-md-12 mt-2 text-right">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'issue-form-submit','class' =>'btn btn-success']) ?>
     </div>
