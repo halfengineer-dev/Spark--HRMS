@@ -141,15 +141,15 @@ class Feed extends \app\components\TActiveRecord
             [
                 [
                     'model_type',
-                    'user_ip',
-                    'user_agent',
                     'model_id'
                 ],
                 'required'
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'user_ip',
+                    'user_agent'
                 ],
                 'safe'
             ],
