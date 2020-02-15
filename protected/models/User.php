@@ -58,6 +58,8 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\SkillProject;
+use app\modules\employee\models\Skill;
 
 /**
  * This is the model class for table "tbl_user".
@@ -1411,6 +1413,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function isActive()
     {
         return ($this->state_id == User::STATE_ACTIVE);
+    }
+
+    public function getSkills()
+    {
+        return $this->hasMany(Skill::className(), [
+            'employee_id' => 'id'
+        ]);
     }
 
     public function getFeeds()

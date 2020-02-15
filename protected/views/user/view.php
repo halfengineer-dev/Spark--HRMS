@@ -135,18 +135,14 @@ if (User::isAdmin()) {
         'user/summary',
         'id' => $model->id
     ]));
-
-    $this->context->addPanelUrl('Performance - Last 30 Days', Url::toRoute([
-        'user/summary',
-        'id' => $model->id,
-        'date' => 30
-    ]));
-
+}
+$this->context->addPanelPage('Profile', $model, 'userProfile');
+if (User::isAdmin()) {
     $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
+    $this->context->addPanel('Skills', 'skills', 'Skill', $model, null, false);
     $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
     $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
 }
-$this->context->addPanelPage('Profile', $model, 'userProfile');
 $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model);
 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);

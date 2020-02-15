@@ -176,70 +176,46 @@ class UserController extends TController
         $user = User::findOne($id);
         $dataArray = [];
 
-        if ($date != null) {
-            $week_start = date('Y-m-d');
+        $week_start = date('Y-m-d');
 
-            $month = date('Y-m-d', strtotime($week_start . ' -30 days'));
+        $month = date('Y-m-d', strtotime($week_start . ' -30 days'));
 
-            $year = date('Y-m-d');
-            foreach ($models as $key => $value) {
-                $columns = array();
-                $columns['id'] = $value;
+        $new = date('');
 
-                switch ($key) {
+        $year = date('Y-m-d');
 
-                    case 'Absent':
-                        $columns['first'] = $user->getAbsentDays($month, $year, true);
-                        break;
-                    case 'Leaves':
-                        $columns['first'] = $user->getApprovedLeaves($week_start, $month)->count();
-                        break;
-                    case 'Hours':
-                        $columns['first'] = $user->getTotalWorkingHours($week_start, $month) != null ? $user->getTotalWorkingHours($week_start, $month) : 0;
-                        break;
-                    case 'Salary':
-                        $columns['first'] = $user->lastSalary();
-                        break;
-                    case 'Tasks':
-                        $columns['first'] = $user->getTask($week_start, $month)->count();
-                        break;
-                    case 'Tickets':
-                        $columns['first'] = $user->getTickets($week_start, $month)->count();
-                        break;
-                }
-                $dataArray[] = $columns;
+        foreach ($models as $key => $value) {
+            $columns = array();
+            $columns['id'] = $value;
+
+            switch ($key) {
+
+                case 'Absent':
+                    $columns['Overall'] = $user->getAbsentDays($new, $year, true);
+                    $columns['30 Days'] = $user->getAbsentDays($month, $year, true);
+                    break;
+                case 'Leaves':
+                    $columns['Overall'] = $user->getApprovedLeaves($new, $year)->count();
+                    $columns['30 Days'] = $user->getApprovedLeaves($week_start, $month)->count();
+                    break;
+                case 'Hours':
+                    $columns['Overall'] = $user->getTotalWorkingHours($new, $year) != null ? $user->getTotalWorkingHours($new, $year) : 0;
+                    $columns['30 Days'] = $user->getTotalWorkingHours($week_start, $month) != null ? $user->getTotalWorkingHours($week_start, $month) : 0;
+                    break;
+                case 'Salary':
+                    $columns['Overall'] = $user->lastSalary($new, $year);
+                    $columns['30 Days'] = $user->lastSalary($week_start, $month);
+                    break;
+                case 'Tasks':
+                    $columns['Overall'] = $user->getTask($new, $year)->count();
+                    $columns['30 Days'] = $user->getTask($week_start, $month)->count();
+                    break;
+                case 'Tickets':
+                    $columns['Overall'] = $user->getTickets($new, $year)->count();
+                    $columns['30 Days'] = $user->getTickets($week_start, $month)->count();
+                    break;
             }
-        } else {
-
-            $month = date('');
-            $year = date('');
-            foreach ($models as $key => $value) {
-                $columns = array();
-                $columns['id'] = $value;
-
-                switch ($key) {
-
-                    case 'Absent':
-                        $columns['first'] = $user->getAbsentDays($month, $year, true);
-                        break;
-                    case 'Leaves':
-                        $columns['first'] = $user->getApprovedLeaves()->count();
-                        break;
-                    case 'Hours':
-                        $columns['first'] = $user->getTotalWorkingHours() != null ? $user->getTotalWorkingHours() : 0;
-                        break;
-                    case 'Salary':
-                        $columns['first'] = $user->lastSalary();
-                        break;
-                    case 'Tasks':
-                        $columns['first'] = $user->getTask()->count();
-                        break;
-                    case 'Tickets':
-                        $columns['first'] = $user->getTickets()->count();
-                        break;
-                }
-                $dataArray[] = $columns;
-            }
+            $dataArray[] = $columns;
         }
 
         return $this->render('userPerformance', [
