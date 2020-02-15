@@ -135,6 +135,8 @@
                                return $data->progress_id;
                            }
                        ],*/
+                       
+
                        [
                            'header' => '<a>Performance</a>',
                            'value' => function ($data) {
@@ -142,15 +144,21 @@
                            }
                        ],
                        [
-                           'header' => '<a>Total Hours</a>',
-                           'value' => function ($data) {
-                               return $data->getTotalTime();
-                           }
-                       ],
-                       [
                            'header' => '<a> Hours in ' . $duration.  ' days </a>',
                            'value' => function ($data) use ($duration){
                            return $data->getTotalTime($duration);
+                           }
+                           ],
+                           [
+                               'header' => '<a>Last Payment Date</a>',
+                               'value' => function ($data) {
+                               return $data->getLastPaymentDate();
+                               }
+                               ],
+                       [
+                           'header' => '<a>Total Hours</a>',
+                           'value' => function ($data) {
+                               return $data->getTotalTime();
                            }
                        ],
                

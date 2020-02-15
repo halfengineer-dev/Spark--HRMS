@@ -42,7 +42,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->project_id;
+        return (string) $this->release_date . ' : ' . $this->getPlatform();
     }
 
     public function getPlatformOptions()
