@@ -196,7 +196,7 @@ $form = TActiveForm::begin([
                 'header' => '<a>Releases</a>',
                 'filter' => false,
                 'value' => function ($data) {
-                    return $data->getReleaseCount();
+                    return $data->getLastRelease();
                 }
             ],
             User::hasRankGreaterThan(9000) ? [

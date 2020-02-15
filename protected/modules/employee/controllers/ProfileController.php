@@ -25,6 +25,7 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use app\components\TPdfWriter;
 
 /**
  * ProfileController implements the CRUD actions for Profile model.
@@ -58,6 +59,7 @@ class ProfileController extends TController
                             'add',
                             'view',
                             'update',
+                            'export-pdf',
                             'ajax'
                         ],
                         'allow' => true,
@@ -113,6 +115,32 @@ class ProfileController extends TController
         return $this->render('view', [
             'model' => $model
         ]);
+    }
+
+    public function actionExportPdf($id)
+    {
+        $model = Profile::find()->where([
+            'id' => $id
+        ])->all();
+
+        $html = $this->renderPartial('export', [
+            'models' => $model
+        ]);
+
+        $title = "User Exit Checklist";
+        $mpdf = new TPdfWriter([
+            'mode' => 'utf-8',
+            'format' => 'A4-P',
+            'margin_left' => 20,
+            'margin_right' => 20,
+            'margin_top' => 25,
+            'margin_bottom' => 25,
+            'margin_header' => 0,
+            'margin_footer' => 0
+        ]);
+        $mpdf->WriteHTML($html);
+        $mpdf->Output($title . '.pdf', 'I');
+        exit();
     }
 
     /**
@@ -368,6 +396,16 @@ class ProfileController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
+                        $this->menu['export'] = [
+                            'label' => '<span class="glyphicon glyphicon-user"></span> Responsibility Letter',
+                            'title' => Yii::t('app', 'Responsibility Letter'),
+                            'url' => [
+                                'export-pdf',
+                                'id' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),

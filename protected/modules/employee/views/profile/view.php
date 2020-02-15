@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'profile-detail-view',
         'model' => $model,
         'options' => [
@@ -98,14 +98,15 @@ echo \app\components\TDetailView::widget([
     ])?>
 
 
+
 <?php  ?>
 
+<?php  echo $model->job_description;?>
 
-	
 		</div>
 	</div>
 
-    <?php
+  <?php
 
 echo UserAction::widget([
     'model' => $model,

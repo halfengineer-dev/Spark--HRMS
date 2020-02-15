@@ -578,13 +578,6 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getReleases()
-    {
-        return $this->hasMany(ReleaseSheetItem::className(), [
-            'project_id' => 'id'
-        ]);
-    }
-
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -1358,18 +1351,21 @@ class Project extends \app\components\TActiveRecord
         return round($per);
     }
 
-    public function getReleaseCount()
+    public function getLastRelease()
     {
-        $query = self::find()->alias('t')
-            ->where([
-            't.id' => $this->id
-        ])
-            ->andwhere([
-            't.state_id' => self::STATE_HOLD
+        $query = $this->getReleaseSheetItems()->andwhere([
+            'state_id' => ReleaseSheetItem::STATE_RELEASED
         ]);
-        $query->joinWith('releaseSheetItems as rsi');
 
-        return $query->count();
+        return $query->one();
+    }
+
+    public function getLastPaymentDate()
+    {
+        $query = $this->getReleaseSheetItems()->andwhere([
+            'state_id' => ReleaseSheetItem::STATE_RELEASED
+        ]);
+        return $query->one();
     }
 
     public function getMilestonesTotal()
