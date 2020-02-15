@@ -13,18 +13,18 @@ namespace app\modules\employee\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\Department;
 use app\models\User;
+use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\search\Relieve as RelieveSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\components\TPdfWriter;
-use app\modules\company\models\Company;
-use app\models\Department;
 
 /**
  * RelieveController implements the CRUD actions for Relieve model.
@@ -169,6 +169,10 @@ class RelieveController extends TController
         if (is_numeric($id)) {
             $employee = Profile::findOne($id);
         }
+
+        $package = Package::find()->where([
+            'employee_id' => $id
+        ])->one();
         if (! isset($employee)) {
             throw new NotFoundHttpException('The requested employee does not exist.');
         }
@@ -186,8 +190,18 @@ class RelieveController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($employee->getUrl());
+
+        if ($model->load($post)) {
+
+            if ($package->lock_date >= $model->last_working_date) {
+                Yii::$app->session->setFlash('danger', 'The employee Lock Date Is Greater than Employee Last Working Date.');
+
+                return $this->redirect(Yii::$app->request->referrer);
+            }
+            if ($model->save()) {
+
+                return $this->redirect($employee->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [

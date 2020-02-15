@@ -82,7 +82,7 @@ class Package extends \app\components\TActiveRecord
     {
         return self::listData(Designation::findActive()->all());
     }
-    
+
     public function getDesignation()
     {
         $list = self::getDesignationOptions();
@@ -221,7 +221,8 @@ class Package extends \app\components\TActiveRecord
             [
                 [
                     'effective_from_date',
-                    'next_review_date'
+                    'next_review_date',
+                    'lock_date'
                 ],
                 'string'
             ],
@@ -318,6 +319,15 @@ class Package extends \app\components\TActiveRecord
         return $this->hasOne(Profile::className(), [
             'id' => 'employee_id'
         ]);
+    }
+
+    public function getDocument()
+    {
+        $query = Document::find()->where([
+            'employee_id' => $this->employee->id,
+            'type_id' => 30
+        ]);
+        return $query;
     }
 
     public static function getHasManyRelations()

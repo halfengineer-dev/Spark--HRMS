@@ -15,7 +15,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'feed-pjax-grid']); ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete"])?>
     <?php
-    
+
     echo TGridView::widget([
         'id' => 'feed-grid-view',
         'dataProvider' => $dataProvider,
@@ -32,6 +32,8 @@ use yii\widgets\Pjax;
             ],
             'id',
             'content:html',
+            'user_ip',
+            'user_agent',
             /*  [ 
 										'attribute' => 'state_id',
 										'format' => 'raw',
@@ -64,7 +66,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            
+
             [
                 'class' => 'app\components\TActionColumn',
                 'template' => '{view} {delete}',
