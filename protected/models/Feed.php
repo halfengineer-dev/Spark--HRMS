@@ -7,10 +7,8 @@
 namespace app\models;
 
 use app\modules\pms\models\Project;
-use app\modules\pms\models\Team;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_feed".
@@ -20,6 +18,8 @@ use yii\helpers\VarDumper;
  * @property integer $state_id
  * @property integer $type_id
  * @property string $model_type
+ * @property string $user_ip
+ * @property string $user_agent
  * @property integer $model_id
  * @property integer $project_id
  * @property string $created_on
@@ -147,7 +147,9 @@ class Feed extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'user_ip',
+                    'user_agent'
                 ],
                 'safe'
             ],
@@ -157,6 +159,14 @@ class Feed extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 128
+            ],
+            [
+                [
+                    'user_ip',
+                    'user_agent'
+                ],
+                'string',
+                'max' => 255
             ],
             [
                 [
@@ -217,6 +227,8 @@ class Feed extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'model_type' => Yii::t('app', 'Model Type'),
+            'user_ip' => Yii::t('app', 'User Ip'),
+            'user_agent' => Yii::t('app', 'User Agent'),
             'model_id' => Yii::t('app', 'Model'),
             'project_id' => Yii::t('app', 'Project'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -284,6 +296,8 @@ class Feed extends \app\components\TActiveRecord
         $json['content'] = $this->content;
         $json['model_type'] = $this->model_type;
         $json['model_id'] = $this->model_id;
+        $json['user_ip'] = $this->user_ip;
+        $json['user_agent'] = $this->user_agent;
         $json['project_id'] = $this->project_id;
         $json['state_id'] = $this->state_id;
         $json['type_id'] = $this->type_id;
@@ -324,6 +338,8 @@ class Feed extends \app\components\TActiveRecord
         $class = get_class($obj);
         $model->model_type = $class;
         $model->model_id = $obj->id;
+        $model->user_ip = \Yii::$app->request->getUserIP();
+        $model->user_agent = \Yii::$app->request->getUserAgent();
         $model->content = $content;
         if ($obj->hasAttribute('project_id')) {
             $model->project_id = $obj->project_id;

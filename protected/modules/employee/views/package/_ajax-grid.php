@@ -72,6 +72,7 @@ if (! empty($menu))
                 }
             ],
             'effective_from_date:date',
+            'lock_date:date',
             'next_review_date:date',
             [
                 'attribute' => 'created_by_id',

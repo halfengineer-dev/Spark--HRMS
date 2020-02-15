@@ -74,6 +74,18 @@ use yii\helpers\Url;
             'changeYear' => true
         ]
     ])?>
+    	 <?php
+
+        echo $form->field($model, 'lock_date')->widget(yii\jui\DatePicker::class, [
+            // 'dateFormat' => 'php:Y-m-d',
+            'options' => [
+                'class' => 'form-control'
+            ],
+            'clientOptions' => [
+                'changeMonth' => true,
+                'changeYear' => true
+            ]
+        ])?>
 	     	 <?php
 
         echo $form->field($model, 'next_review_date')->widget(yii\jui\DatePicker::class, [

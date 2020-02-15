@@ -22,6 +22,8 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\employee\models\Document;
+use yii\helpers\Url;
 
 /**
  * PackageController implements the CRUD actions for Package model.
@@ -366,10 +368,21 @@ class PackageController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin ()
+                        ];
+
+                        $this->menu['pdf'] = [
+                            'label' => '<span class="glyphicon glyphicon-file">Increment Letter</span>',
+                            'title' => Yii::t('app', 'pdf'),
+                            'url' => [
+                                'document/export-pdf',
+                                'id' => $model->document->id
+                            ]
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['delete'] = [
