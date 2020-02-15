@@ -321,13 +321,16 @@ class Package extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getDocument()
+    public function getDocuments()
     {
-        $query = Document::find()->where([
-            'employee_id' => $this->employee->id,
+        return $this->hasOne(Document::className(), [
+            'employee_id' => 'employee_id'
+        ])
+            ->cache()
+            ->orderBy('created_by_id DESC')
+            ->onCondition([
             'type_id' => 30
         ]);
-        return $query;
     }
 
     public static function getHasManyRelations()
