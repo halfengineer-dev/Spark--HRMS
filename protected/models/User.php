@@ -2997,7 +2997,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                     break;
             }
         }
-
+        if ($this->state_id != User::STATE_ACTIVE) {
+            $this->generateAuthKey();
+        }
         return true;
     }
 
