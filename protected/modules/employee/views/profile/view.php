@@ -101,7 +101,11 @@ echo \app\components\TDetailView::widget([
 <?php  ?>
 
 
-		<?php
+	
+		</div>
+	</div>
+
+    <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -109,10 +113,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
-	</div>
-
 
 
 	<div class="card">

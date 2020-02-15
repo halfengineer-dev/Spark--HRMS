@@ -10,17 +10,15 @@ $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Categories'), 'url' 
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
 <div class="wrapper">
-
-<div class="todo-index">
-
-<div class="content-section clearfix card">
-    <?php  echo $this->render('_form', ['model' => $model]); ?>
-</div>
-
-<div class="card">
+	<div class="card">
 	<?=  \app\components\PageHeader::widget(); ?>
 </div>
-<div class="card">
+<div class="todo-index">
+	<div class="content-section clearfix card">
+	    <?php  echo $this->render('_form', ['model' => $model]); ?>
+	</div>
+
+	<div class="card">
 			<div class="card-body">
 		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 		</div>

@@ -20,23 +20,24 @@ use app\models\User;
            ]
     ]);
 ?>
-
- <div class="col-md-6 offset-md-3">
- 	<?php
- echo $form->errorSummary($model);
-    ?>
- 	<?php echo $form->field($model, 'announcement_id')->dropDownList($model->getAnnouncementOptions(), ['prompt' => '']) ?>
+<div class="col-md-12">
+    <?php echo $form->errorSummary($model);  ?>
+</div>
+<div class="col-md-6">
+  <?php echo $form->field($model, 'announcement_id')->dropDownList($model->getAnnouncementOptions(), ['prompt' => '']) ?>
+  <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) ?>
+</div>
+<div class="col-md-6">
+   <?php echo $form->field($model, 'department_id')->dropDownList($model->getDepartmentOptions(), ['prompt' => '']) ?>
+  <?php if(User::isAdmin()){?>   <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+     <?php }?>
+</div>
+<?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
-<?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) ?>
- <?php echo $form->field($model, 'department_id')->dropDownList($model->getDepartmentOptions(), ['prompt' => '']) ?>
-<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php }?>		
- <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-	 		
- <div class="form-group text-center">
+ <div class="col-md-12 text-right">
 	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'post-user-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
 </div>
- </div>
+
  <?php TActiveForm::end(); ?>
 
 </div>

@@ -86,15 +86,16 @@
             <strong>DESCRIPTION: </strong>
             <?php  echo $model->description;?> 
          </p>
-         <?php
+        
+      </div>
+   </div>
+    <?php
             echo UserAction::widget([
                 'model' => $model,
                 'attribute' => 'state_id',
                 'states' => $model->getStateOptions()
             ]);
             ?>
-      </div>
-   </div>
    <div class="card">
       <div class="card-body">
          <div class="expense-panel">
