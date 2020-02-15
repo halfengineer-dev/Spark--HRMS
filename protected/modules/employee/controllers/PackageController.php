@@ -376,15 +376,6 @@ class PackageController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
 
-                        $this->menu['pdf'] = [
-                            'label' => '<span class="glyphicon glyphicon-file">Increment Letter</span>',
-                            'title' => Yii::t('app', 'pdf'),
-                            'url' => [
-                                'document/export-pdf',
-                                'id' => $model->document->id
-                            ]
-                            // 'visible' => User::isAdmin ()
-                        ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
