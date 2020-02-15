@@ -1,0 +1,20 @@
+<?php
+ 
+ 
+
+
+use yii\db\Migration;
+
+class m200215_110221_tbl_feed extends Migration{
+    public function safeUp()
+	{
+                                    $this->execute("ALTER TABLE `tbl_feed` ADD `user_agent` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NOT NULL AFTER `user_ip`;");
+                                }
+                
+	public function safeDown()
+	{
+
+		echo "m200215_110221_tbl_feed migrating down by doing nothing....\n";
+
+	}
+}

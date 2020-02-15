@@ -1,7 +1,6 @@
 <?php
-use app\modules\comment\widgets\CommentsWidget;
-
 use app\base\BasePageHeader;
+use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 
 /* @var $this yii\web\View */
@@ -30,14 +29,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class="card">
 		<div class="card-body">
-            <div class="row">
-		<div class="col-md-6">
-		<p> <strong>CONTENT : </strong> <?php echo $model->content;?></p>
-		</div>
-       
-		<div class="col-md-6">
+			<div class="row">
+				<div class="col-md-6">
+					<p>
+						<strong>CONTENT : </strong> <?php echo $model->content;?></p>
+				</div>
+
+				<div class="col-md-6">
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'id' => 'feed-detail-view',
         'model' => $model,
@@ -59,11 +59,13 @@ $this->params['breadcrumbs'][] = (string) $model;
             ], */
             'model_type',
             'model_id',
+            'user_ip',
+            'user_agent',
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
-            
+
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -73,19 +75,19 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 
- 		</div>	
-</div>
+ 		</div>
+			</div>
 		</div>
 
 	</div>
         <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+        echo UserAction::widget([
+            'model' => $model,
+            'attribute' => 'state_id',
+            'states' => $model->getStateOptions()
+        ]);
+        ?>
 
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
