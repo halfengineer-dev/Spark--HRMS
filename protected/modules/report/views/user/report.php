@@ -34,24 +34,24 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
 ;
 ?>
 <div class="wrapper">
-		<div class="card">
-			<header class="card-header head-border"> <?php echo Yii::t('app','Users');?> </header>
-			<div class="task-index card-body">
+	<div class="card">
+		<header class="card-header head-border"> <?php echo Yii::t('app','Users');?> </header>
+		<div class="task-index card-body">
 
 
-		<div class="mb-20 mt-20">
+			<div class="mb-20 mt-20">
 							 <?php
         $form = TActiveForm::begin([
             'action' => Url::toRoute('/report/user/report'),
             'id' => 'user-form',
             'method' => "GET",
-            'options'=>[
-                'class'=>'row'
+            'options' => [
+                'class' => 'row'
             ]
         ]);
         ?>
    			<div class="col-md-3">
-						<label>Company</label>
+					<label>Company</label>
             <?php
 
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
@@ -59,24 +59,27 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
                 'class' => 'form-control'
             ]);
             ?>
-        </div>  	
-			<div class="col-md-3">
-						<label>Durtaion</label>
+        </div>
+				<div class="col-md-3">
+					<label>Durtaion</label>
             <?php
 
-            echo Html::dropDownList('duration', $duration, ['yearly' =>'Yearly','monthly'=>'Monthly'], [
-               // 'prompt' => '---Select ---',
+            echo Html::dropDownList('duration', $duration, [
+                'yearly' => 'Yearly',
+                'monthly' => 'Monthly'
+            ], [
+                // 'prompt' => '---Select ---',
                 'class' => 'form-control'
             ]);
             ?>
         </div>
 
-					<div class="col-md-3">
-						<label><?php echo ($duration == 'yearly')? 'Year':'Month'?></label>
+				<div class="col-md-3">
+					<label><?php echo ($duration == 'yearly')? 'Year':'Month'?></label>
 <?php
 echo DatePicker::widget([
     'name' => 'year',
-    'value' => ($duration == 'yearly') ?$year .'-01-01':$year .'-01',
+    'value' => ($duration == 'yearly') ? $year . '-01-01' : $year . '-01',
     'dateFormat' => ($duration == 'yearly') ? 'yyyy' : 'yyyy-MM',
     'options' => [
         'autoclose' => true,
@@ -91,7 +94,7 @@ echo DatePicker::widget([
 ?>
 
 					</div>
-					<div class="col-md-2">
+				<div class="col-md-2">
         <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
     </div>
 
@@ -134,10 +137,10 @@ echo Highcharts::widget([
     ]
 ]);
 
-$active = User::userReport(User::STATE_ACTIVE, 'created_on', $year, $company_id);
-$inactive = User::userReport(User::STATE_INACTIVE, 'last_visit_time', $year, $company_id);
-$banned = User::userReport(User::STATE_BANNED, 'last_visit_time', $year, $company_id);
-$deleted = User::userReport(User::STATE_DELETED, 'last_visit_time', $year, $company_id);
+$active = User::userReport(User::STATE_ACTIVE, 'created_on', null, $company_id);
+$inactive = User::userReport(User::STATE_INACTIVE, 'last_visit_time', null, $company_id);
+$banned = User::userReport(User::STATE_BANNED, 'last_visit_time', null, $company_id);
+$deleted = User::userReport(User::STATE_DELETED, 'last_visit_time', null, $company_id);
 
 // Todo:start here
 echo Tabs::widget([
@@ -175,7 +178,7 @@ echo Tabs::widget([
 
 ?>      
 </div>
-		</div>
-
 	</div>
+
+</div>
 
