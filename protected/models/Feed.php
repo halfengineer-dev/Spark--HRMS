@@ -338,10 +338,8 @@ class Feed extends \app\components\TActiveRecord
         $class = get_class($obj);
         $model->model_type = $class;
         $model->model_id = $obj->id;
-        if (\Yii::$app instanceof yii\web\Application) {
-            $model->user_ip = \Yii::$app->request->getUserIP();
-            $model->user_agent = \Yii::$app->request->getUserAgent();
-        }
+        $model->user_ip = \Yii::$app->request->getUserIP();
+        $model->user_agent = \Yii::$app->request->getUserAgent();
         $model->content = $content;
         if ($obj->hasAttribute('project_id')) {
             $model->project_id = $obj->project_id;
