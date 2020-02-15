@@ -13,7 +13,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 <div class="wrapper">
 	<div class="card">
 
-		<div class="bank-view card-body">
+		<div class="bank-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 		</div>
 	</div>

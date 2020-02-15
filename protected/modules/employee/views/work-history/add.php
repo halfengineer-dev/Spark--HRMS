@@ -13,7 +13,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 <div class="wrapper">
 	<div class="card">
-		<div class="work-history-create card-body">
+		<div class="work-history-create">
 			<?=  \app\components\PageHeader::widget(); ?>
 		</div>
 

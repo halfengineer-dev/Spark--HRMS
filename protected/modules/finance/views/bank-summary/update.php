@@ -10,9 +10,8 @@ $this->params['breadcrumbs'][] = ['label' => $model->title, 'url' => ['view', 'i
 $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="wrapper">
-	<div class="card-body">
-		<div
-			class="bank-summary-update">
+	<div class="card">
+		<div class="bank-summary-update">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>

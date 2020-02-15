@@ -24,7 +24,7 @@ class Module extends TModule
         return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'key ', Module::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//company', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Identities'), '//company/identity', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Contatcs'), '//company/contact', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Contacts'), '//company/contact', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Banks'), '//company/bank', 'lock', Module::isAdmin())
         ]);
     }

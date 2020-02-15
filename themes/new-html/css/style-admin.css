@@ -203,8 +203,8 @@ ul.pagination {
     z-index: 3;
     color: #fff;
     cursor: default;
-    background-color: #337ab7;
-    border-color: #337ab7;
+    background-color: #1fae66 !important;
+    border-color: #1fae66 !important;
 }
 .pagination > li {
     display: inline;
@@ -2812,10 +2812,14 @@ div#team-grid-view table td h4 {
 }
 div#attendance-grid-view table th,div#attendance-grid-view table td {
     white-space: inherit;
-        padding: 5px;
+    padding: 5px;
 }
-div#attendance-grid-view table th:nth-child(3),div#attendance-grid-view table th:nth-child(2),
-div#attendance-grid-view table td:nth-child(3),div#attendance-grid-view table td:nth-child(2)
+
+.alert.fade.show
 {
-	width: 15%;
+	opacity: 1;
+}
+#workflow-actions-form-approval .btn
+{
+	margin-right: 5px;
 }

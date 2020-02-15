@@ -64,7 +64,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 </div>
 </div>
 
-		<?php
+
+		</div>
+	</div>
+
+        <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -72,10 +76,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
-	</div>
-
 
 
 	<div class="card">
