@@ -16,7 +16,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-		<div class="warning-view card-body">
+		<div class="warning-view">
 						<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
 			</div>
 	</div>
@@ -63,7 +63,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php  echo $model->content;?>
 
 
-		<?php
+	
+
+		</div>
+	</div>
+
+    <?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -71,11 +76,6 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
-	</div>
-
-
 
 	<div class="card">
 		<div class="card-body">

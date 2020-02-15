@@ -27,23 +27,28 @@ use yii\helpers\Html;
 <div class="col-md-6">
      <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '','disabled'=>'true']) ?>
  <?php echo $form->field($model, 'card_id')->textInput(['maxlength' => 256]) ?>
- <?php
 
-echo $form->field($model, 'issue_date')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('+30 days')),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
 </div>
 <div class="col-md-6">
-     <?php
+    <div class="row">
+        <div class="col-md-6"> <?php
+
+            echo $form->field($model, 'issue_date')->widget(yii\jui\DatePicker::class, [
+                // 'dateFormat' => 'php:Y-m-d',
+                'options' => [
+                    'class' => 'form-control'
+                ],
+                'clientOptions' => [
+                    'minDate' => date('Y-m-d'),
+                    'maxDate' => date('Y-m-d', strtotime('+30 days')),
+                    'changeMonth' => true,
+                    'changeYear' => true
+                ]
+            ])?>
+    
+        </div>
+         <div class="col-md-6">
+             <?php
 
 echo $form->field($model, 'valid_till')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -57,6 +62,9 @@ echo $form->field($model, 'valid_till')->widget(yii\jui\DatePicker::class, [
         'changeYear' => true
     ]
 ])?>
+         </div>
+    </div>
+     
 <?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
      <?php }?>
 </div>

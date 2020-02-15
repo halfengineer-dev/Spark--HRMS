@@ -13,55 +13,51 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 ?>
 
 <div class="wrapper">
-	<div class="card clearfix">
+	<div class="card">
 		<header class="card-header"> Please fill out the following fields to
 			change password</header>
-		<div class="col-md-6 col-md-offset-3">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 offset-md-3">
+            <div class="site-changepassword">
+                 <?php
 
-			<div class="site-changepassword">
+                $form = ActiveForm::begin([
+                    'id' => 'changepassword-form',
+                    'enableAjaxValidation' => true,
+                    'options' => [
+                        'class' => 'form-horizontal'
+                    ],
+                    'fieldConfig' => [
+                        'template' => "{label}
+                                    {input}
+                                    {error}",
+                        'labelOptions' => [
+                            'class' => 'control-label'
+                        ]
+                    ]
+                ]);
+                // 'action'=>['api/user/change-password'],
 
-				<br />
-
-	
-  
-    <?php
-
-    $form = ActiveForm::begin([
-        'id' => 'changepassword-form',
-        'enableAjaxValidation' => true,
-        'options' => [
-            'class' => 'form-horizontal'
-        ],
-        'fieldConfig' => [
-            'template' => "{label}\n<div class=\"col-lg-8\">
-                        {input}</div>\n<div class=\"col-md-6 col-md-offset-4\">
-                        {error}</div>",
-            'labelOptions' => [
-                'class' => 'col-lg-4 control-label'
-            ]
-        ]
-    ]);
-    // 'action'=>['api/user/change-password'],
-
-    ?>
+                ?>
         
-     <?php //echo $form->field ( $model, 'oldPassword', [ 'inputOptions' => [ 'placeholder' => '','value' => '' ] ] )->label ()->passwordInput ()?>
+             <?php //echo $form->field ( $model, 'oldPassword', [ 'inputOptions' => [ 'placeholder' => '','value' => '' ] ] )->label ()->passwordInput ()?>
             
             <?=$form->field ( $model, 'newPassword', [ 'inputOptions' => [ 'placeholder' => '','value' => '' ] ] )->label ()->passwordInput ()?>
          
-       
+        
         <?=$form->field ( $model, 'confirm_password', [ 'inputOptions' => [ 'placeholder' => '' ] ] )->label ()->passwordInput ()?>
        
-        <div class="form-group">
-					<div class="col-md-6 col-md-offset-4">
-					      <?=Html::submitButton ( 'Change password', [ 'class' => 'btn btn-success tickt-btn','name' => 'changepassword-button' ] )?>
-                
-            </div>
-				</div>
+        <div class="form-group text-center">
+                 <?=Html::submitButton ( 'Change password', [ 'class' => 'btn btn-success tickt-btn','name' => 'changepassword-button' ] )?>
+       </div>
     <?php ActiveForm::end(); ?>
-    <div class="gap-20"></div>
-			</div>
+    
+            </div>
 
-		</div>
+        </div>
+                </div>
+            </div>
+		
 	</div>
 </div>

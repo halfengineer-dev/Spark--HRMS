@@ -22,11 +22,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 <div class="wrapper">
 	<div class="card">
-	<div class="goal-index card-body">
+	<div class="goal-index">
                		<?=  \app\components\PageHeader::widget(); ?>                
         </div>
 	</div>
-<div class="card ">
+<div class="card">
 <div class="card-body">
 	<div class="content-section clearfix">
 		

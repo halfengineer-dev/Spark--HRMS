@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="wrapper">
 	<div class="card">
-		<div class="project-report-update card-body">
+		<div class="project-report-update">
 	<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 	</div>
 	</div>

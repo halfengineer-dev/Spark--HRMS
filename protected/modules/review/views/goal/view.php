@@ -86,7 +86,7 @@ echo \app\components\TDetailView::widget([
 		</div>
 		</div>
 	
-    
+    </div>
 
 		<?php
 
@@ -117,4 +117,4 @@ $this->context->endPanel();
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
-		</div>
+		

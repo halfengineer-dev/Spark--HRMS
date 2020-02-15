@@ -65,7 +65,7 @@ echo \app\components\TDetailView::widget([
 		</div>
 	</div>
 </div>
-	<div class="card">
+	
 
 <?php
 
@@ -76,7 +76,6 @@ echo UserAction::widget([
 ]);
 ?>
 
-		</div>
 
 	<div class="card">
 		<div class="card-body">

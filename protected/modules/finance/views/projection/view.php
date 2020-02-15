@@ -13,12 +13,8 @@ $this->params['breadcrumbs'][] = (string)$model;
 <div class="wrapper">
 	<div class="card">
 
-		<div
-			class="projection-view">
+		<div class="projection-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
 		</div>
 	</div>
 
@@ -59,18 +55,15 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 <?php  ?>
 
-
-		<?php				echo UserAction::widget ( [
+</div>
+</div>
+ 
+<?php echo UserAction::widget ( [
 						'model' => $model,
 						'attribute' => 'state_id',
 						'states' => $model->getStateOptions ()
 				] );
 				?>
-
-		</div>
-</div>
- 
-
 
 	<div class="card">
 				<div class="card-body">

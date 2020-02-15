@@ -71,6 +71,7 @@ echo TBaseDashBox::widget([
 
 
 			<div class="row">
+                <div class="col-md-12">
 						<?php
 
     $expense = Expense::monthly();
@@ -121,13 +122,11 @@ echo TBaseDashBox::widget([
     ]);
     ?>
 	</div>
-
+</div>
 		</div>
 
 	</div>
-	<div class="clearfix"></div>
-
-	<div class="card">
+<div class="card">
 		<div class="card-body">
 				<?php
     $searchModel = new \app\modules\company\models\search\Company();

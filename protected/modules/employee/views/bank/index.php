@@ -13,13 +13,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 ?>
 <div class="wrapper">
 		<div class="card">
-			<div class="bank-index card-body">
+			<div class="bank-index">
 				<?=  \app\components\PageHeader::widget(); ?>
 				</div>
 			
 		</div>
 		<div class="card">
-		<header class="card-header head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+		<header class="card-header">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
 			<div class="card-body">
 				<div class="content-section clearfix">
 					

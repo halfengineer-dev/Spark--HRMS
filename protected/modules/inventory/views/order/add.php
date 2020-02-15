@@ -15,10 +15,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 <div class="wrapper">
 	<div class="card">
-
-		<div class="order-create card-body">
-	<?=  \app\components\PageHeader::widget(); ?>
-</div>
+		<div class="order-create">
+			<?=  \app\components\PageHeader::widget(); ?>
+		</div>
 
 	</div>
 

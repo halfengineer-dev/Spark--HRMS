@@ -24,8 +24,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
     <div class="card">
-
-        <div class="ticket-view card-body">
+         <div class="ticket-view">
             <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
     </div>
@@ -34,8 +33,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         <div class="card-body">
             <div class="row">
             <div class="col-sm-6">
-                <div class="row">
-                    <div class="col-sm-12">
+               
                 <?php
     if ($model->conclusion != null) {
         ?>      <div class="card-header">
@@ -55,8 +53,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                         <?php  echo HtmlPurifier::process($model->description);?>
                         </div>
 
-                    </div>
-                </div>
             </div>
 
             <div class="col-sm-6">

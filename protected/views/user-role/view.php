@@ -19,10 +19,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		<div class="user-role-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
-
-
-
-		</div>
+        </div>
 	</div>
 
 	<div class="card">
@@ -67,16 +64,17 @@ echo UserAction::widget([
 
 
 	<div class="card">
-		<div class="user-role-panel">
+        <div class="card-body">
+    		<div class="user-role-panel">
+                <?php
+                $this->context->startPanel();
+                $this->context->addPanel('Users', 'users', 'User', $model /* ,null,true */);
+                $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
-<?php
-$this->context->startPanel();
-$this->context->addPanel('Users', 'users', 'User', $model /* ,null,true */);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
-$this->context->endPanel();
-?>
-				</div>
+                $this->context->endPanel();
+                ?>
+    	</div>
+        </div>
 	</div>
 
 
