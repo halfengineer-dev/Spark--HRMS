@@ -1362,9 +1362,11 @@ class Project extends \app\components\TActiveRecord
 
     public function getLastPaymentDate()
     {
-        $query = $this->getReleaseSheetItems()->andwhere([
-            'state_id' => ReleaseSheetItem::STATE_RELEASED
-        ]);
+        $query = $this->getInvoices()
+            ->andwhere([
+            'state_id' => Invoice::STATE_PAID
+        ])
+            ->orderBy('paid_on DESC');
         return $query->one();
     }
 
