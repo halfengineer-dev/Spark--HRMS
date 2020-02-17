@@ -189,7 +189,7 @@ class ReportController extends TController
                 ]
             ]);
         }
-        return $this->render('_hold-report', [
+        return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
