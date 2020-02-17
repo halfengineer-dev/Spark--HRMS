@@ -50,19 +50,21 @@ foreach ($models as $model) {
 	<table width="100%" border="1" style="border-collapse: collapse"
 		cellpadding="10">
 		<tr>
+			<td width="50%">Emp. Code</td>
+			<td width="50%"><?php echo $model->emp_code;?></td>
+		</tr>
+		<tr>
 			<td width="50%">Name</td>
 
 			<td width="50%"><?php echo $model->full_name;?></td>
 		</tr>
+
 		<tr>
 			<td width="50%">Designation</td>
 
 			<td width="50%"><?php echo $model->designation;?></td>
 		</tr>
-		<tr>
-			<td width="50%">Emp. Code</td>
-			<td width="50%"><?php echo $model->emp_code;?></td>
-		</tr>
+
 
 		<tr>
 			<td width="50%">Department</td>
@@ -72,6 +74,10 @@ foreach ($models as $model) {
 		<tr>
 			<td width="33.33%">Working Hours</td>
 			<td width="33.33%"><?php echo $model->getWorkingType();?></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Company</td>
+			<td width="33.33%"><?php echo $model->company->title;?></td>
 		</tr>
 	</table>
    <?php

@@ -11,9 +11,11 @@ use yii\widgets\Pjax;
 
 ?>
  <?php
-   if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
-    ?>
+if (! empty($menu))
+    echo Html::a($menu['label'], $menu['url'], [
+        'class' => 'btn btn-success mt-3'
+    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+?>
       
 
 <?php Pjax::begin(['id'=>'request-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
@@ -71,14 +73,14 @@ use yii\widgets\Pjax;
                 'value' => function ($data) {
                     return $data->platform;
                 }
-            ], 
+            ],
             [
                 'attribute' => 'issues',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getIssues()->count();
+                    return $data->getIssues()->count();
                 }
-                ],
+            ],
             [
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
@@ -90,9 +92,9 @@ use yii\widgets\Pjax;
                 'header' => '<a>Timer Status</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTimerStatus();
+                    return $data->getTimerStatus();
                 }
-                ],
+            ],
             /* 'priority_id',*/
             /* 'progress_id',*/
             /* 'check_date:datetime',*/

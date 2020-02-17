@@ -122,7 +122,7 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-$this->context->addPanel('Increment Document', 'documents', 'Document', $model /* ,null,true */);
+$this->context->addPanel('Increment Document', 'documents', 'Document', $model ,null,false);
 
 $this->context->endPanel();
 ?>
