@@ -213,6 +213,10 @@ class ProjectStatusController extends TController
         $amount = Invoice::getTotalAmount($invoiceQuery);
         
         $hours = $project->getTotalTime();
+        if ( $hours <= 0)
+        {
+            $hours = 1;
+        }
         
         $rate = (float)$amount / $hours;
 
