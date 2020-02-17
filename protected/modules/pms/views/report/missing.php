@@ -144,9 +144,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                         }
                     ],
                     [
-                        'header' => '<a> Hours in ' . $duration . ' days </a>',
-                        'value' => function ($data) use ($duration) {
-                            return $data->getTotalTime($duration);
+                        'header' => '<a> Unbilled Hours </a>',
+                        'value' => function ($data) {
+                            return $data->getTotalUnbilledHours();
                         }
                     ],
                     [

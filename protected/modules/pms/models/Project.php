@@ -638,6 +638,26 @@ class Project extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getProjectStatusesSince($date)
+    {
+        $query = $this->hasMany(ProjectStatus::className(), [
+            'project_id' => 'id'
+        ]);
+
+        if ($date) {
+            $query->onCondition([
+                '>',
+                'date',
+                date('Y-m-d', strtotime($date))
+            ]);
+        }
+        return $query->cache();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getProjectStatuses($days = null)
     {
         $query = $this->hasMany(ProjectStatus::className(), [
@@ -1784,6 +1804,20 @@ class Project extends \app\components\TActiveRecord
     public function getTotalTime($days = null)
     {
         $query = $this->getProjectStatuses($days);
+        $sec = $query->sum('work_time');
+        $hours = $sec / 3600;
+        return round($hours);
+    }
+
+    public function getTotalUnbilledHours($lastPaid = null)
+    {
+        if ($lastPaid == null) {
+
+            $invoice = $this->getLastPaymentDate();
+            $lastPaid = $invoice ? $invoice->paid_on : $this->actual_start_date;
+        }
+
+        $query = $this->getProjectStatusesSince($lastPaid);
         $sec = $query->sum('work_time');
         $hours = $sec / 3600;
         return round($hours);
