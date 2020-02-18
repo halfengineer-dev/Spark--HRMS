@@ -614,10 +614,13 @@ class Client extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
+        if (User::isAdmin())
+            return true;
+        
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
 
-        return parent::isAllowed();
+        return false;
     }
 }

@@ -427,7 +427,7 @@ class ReportController extends TController
         }
         $dates = [];
         for ($i = 0; $i <= $duration; $i ++) {
-            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
+            $dates[] = date('Y-m-d', strtotime(" -$i days", strtotime($date)));
         }
 
         $asc_dates = array_reverse($dates);
@@ -446,6 +446,7 @@ class ReportController extends TController
             $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, false);
             $data['extended'][$d] = (int) Milestone::getNewMilestones($d, $company_id, true);
             $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d, $company_id);
+            $data['failed'][$d] = (int) Milestone::getFailedMilestoneAmount($d, $company_id);
         }
         $model = new Milestone();
 

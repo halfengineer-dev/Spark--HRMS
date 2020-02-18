@@ -95,12 +95,7 @@ class Milestone extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->planned_start_date)) {
-                $this->planned_start_date = date('Y-m-d');
-            }
-            if (empty($this->planned_end_date)) {
-                $this->planned_end_date = date('Y-m-d');
-            }
+
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
@@ -415,6 +410,7 @@ class Milestone extends \app\components\TActiveRecord
                     if (! $this->isAllowed())
                         return false;
                     break;
+                case self::STATE_INCOMPLETE:
                 case self::STATE_COMPLETED:
                     $this->actual_end_date = date('Y-m-d H:i:s');
                     if (! $this->isAllowed())
@@ -575,26 +571,22 @@ class Milestone extends \app\components\TActiveRecord
     public static function getNewMilestones($dates, $company_id = null, $is_extended = null)
     {
         $query = self::find()->alias('m')->cache();
-        $query->where([
+/*         $query->where([
             'not in',
             'm.state_id',
             [
                 self::STATE_INCOMPLETE
             ]
+        ]); */
+        $dates = is_array($dates) ?: [
+            $dates
+        ];
+
+        $query->andWhere([
+            'in',
+            'DATE(m.created_on)',
+            $dates
         ]);
-        if (is_array($dates)) {
-            $query->andWhere([
-                'in',
-                'DATE(m.created_on)',
-                $dates
-            ]);
-        } else {
-            $query->andWhere([
-                'like',
-                'DATE(m.created_on)',
-                $dates
-            ]);
-        }
 
         if ($is_extended !== null) {
             $query->andWhere([
@@ -611,14 +603,14 @@ class Milestone extends \app\components\TActiveRecord
         return self::getTotalAmount($query);
     }
 
-    public static function getCompletedMilestoneAmount($date, $company_id = null)
+    public static function getMilestoneAmountByState($state, $date, $company_id = null)
     {
         $query = self::find()->alias('m')->cache();
         $query->andWhere([
             'DATE(`m`.`actual_end_date`)' => $date
         ]);
         $query->andWhere([
-            '`m`.`state_id`' => self::STATE_COMPLETED
+            '`m`.`state_id`' => $state
         ]);
         $query->sum('amount');
         if ($company_id != null) {
@@ -631,24 +623,14 @@ class Milestone extends \app\components\TActiveRecord
         return self::getTotalAmount($query);
     }
 
+    public static function getCompletedMilestoneAmount($date, $company_id = null)
+    {
+        return self::getMilestoneAmountByState(self::STATE_COMPLETED, $date, $company_id);
+    }
+
     public static function getFailedMilestoneAmount($date, $company_id = null)
     {
-        $query = self::find()->alias('m')->cache();
-        $query->andWhere([
-            'DATE(`m`.`actual_end_date`)' => $date
-        ]);
-        $query->andWhere([
-            '`m`.`state_id`' => self::STATE_INCOMPLETE
-        ]);
-        $query->sum('amount');
-        if ($company_id != null) {
-            $query->joinWith('project as p');
-            $query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
-
-        return self::getTotalAmount($query);
+        return self::getMilestoneAmountByState(self::STATE_INCOMPLETE, $date, $company_id);
     }
 
     public function getAmountCurrency()
@@ -659,16 +641,16 @@ class Milestone extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        $teamMembers = $this->project->teams;
+        if (User::isAdmin())
+            return true;
 
-        foreach ($teamMembers as $teamMember) {
-            if ($teamMember['user_id'] == \Yii::$app->user->identity->id) {
-                return true;
-            }
+        if ($this->project->isInTeam()) {
+            return true;
         }
+
         if (User::hasRankGreaterThan('9000')) {
             return true;
         }
-        return parent::isAllowed();
+        return false;
     }
 }
