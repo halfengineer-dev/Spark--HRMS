@@ -4,7 +4,6 @@ use app\models\User;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\bootstrap\Tabs;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
@@ -139,7 +138,7 @@ if (User::isAdmin()) {
 $this->context->addPanelPage('Profile', $model, 'userProfile');
 if (User::isAdmin()) {
     $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
-    $this->context->addPanel('Skills', 'skills', 'Skill', $model, null, false);
+    $this->context->addPanel('Skills', 'skills', 'Skill', $model);
     $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
     $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
 }

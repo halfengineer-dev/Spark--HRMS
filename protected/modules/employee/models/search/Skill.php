@@ -5,28 +5,43 @@
  */
 namespace app\modules\employee\models\search;
 
-use Yii;
+use app\modules\employee\models\Skill as SkillModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\employee\models\Skill as SkillModel;
 
 /**
  * Skill represents the model behind the search form about `app\modules\employee\models\Skill`.
  */
 class Skill extends SkillModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'employee_id', 'skill_id', 'level_id'], 'integer'],
-            [['created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'employee_id',
+                    'level_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_on',
+                    'skill_id'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +49,12 @@ class Skill extends SkillModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -48,27 +66,34 @@ class Skill extends SkillModel
     {
         $query = SkillModel::find();
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
             'employee_id' => $this->employee_id,
             'skill_id' => $this->skill_id,
-            'level_id' => $this->level_id,
+            'level_id' => $this->level_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ]);
 
         return $dataProvider;
     }

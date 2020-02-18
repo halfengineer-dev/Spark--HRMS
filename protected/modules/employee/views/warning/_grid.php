@@ -1,11 +1,8 @@
 <?php
 use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -19,7 +16,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'warning-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'warning-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -35,7 +32,7 @@ echo TGridView::widget([
             ],
 
             'id',
-           // 'title',
+            'title',
             /* 'content:html',*/
             [
                 'attribute' => 'state_id',

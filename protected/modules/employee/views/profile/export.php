@@ -49,37 +49,45 @@ foreach ($models as $model) {
     ?>
 	<table width="100%" border="1" style="border-collapse: collapse"
 		cellpadding="10">
-		<tr>
-			<td width="50%">Emp. Code</td>
-			<td width="50%"><?php echo $model->emp_code;?></td>
-		</tr>
+
 		<tr>
 			<td width="50%">Name</td>
 
 			<td width="50%"><?php echo $model->full_name;?></td>
 		</tr>
-
 		<tr>
 			<td width="50%">Designation</td>
 
 			<td width="50%"><?php echo $model->designation;?></td>
 		</tr>
-
-
 		<tr>
 			<td width="50%">Department</td>
 			<td width="50%"><?php echo $model->user->department;?></td>
+		</tr>
+		<tr>
+			<td width="33.33%">Date Of Joining</td>
+			<td width="33.33%"><?= $model->joining_date; ?></td>
 		</tr>
 
 		<tr>
 			<td width="33.33%">Working Hours</td>
 			<td width="33.33%"><?php echo $model->getWorkingType();?></td>
 		</tr>
+
 		<tr>
-			<td width="33.33%">Company</td>
-			<td width="33.33%"><?php echo $model->company->title;?></td>
+			<td width="33.33%">Reporting Manager</td>
+			<td width="33.33%"><?= $model->user->department->manager; ?></td>
 		</tr>
+
+	
+
 	</table>
+	<br>
+	<h3 style="text-align:center;"><span style="border-bottom:1px solid #000;">Job Description</span></h3>
+		<?= $model->job_description; ?>
+		
+	
+	
    <?php
 }
 ?>

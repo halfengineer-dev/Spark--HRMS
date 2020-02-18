@@ -21,7 +21,6 @@ use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\TaskType;
-use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\qa\models\Issue;
 use Yii;
@@ -45,6 +44,7 @@ class TaskController extends TController
                 'rules' => [
                     [
                         'actions' => [
+                            'index',
                             'clear',
                             'delete',
                             'mass',
@@ -57,8 +57,6 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-
-                            'index',
                             'update',
                             'clone',
                             'issue',
@@ -112,12 +110,6 @@ class TaskController extends TController
         $params = Yii::$app->request->queryParams;
 
         $dataProvider = $searchModel->search($params);
-
-        $dataProvider->query->andWhere([
-            'in',
-            'p.id',
-            Team::myProjects()
-        ]);
 
         $this->updateMenuItems($searchModel);
 

@@ -287,8 +287,8 @@ abstract class TBaseController extends Controller
             $nav_left['wiki'] = \app\modules\wiki\Module::subNav();
         // if (yii::$app->hasModule('fileshare'))
         // $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
-        // if (yii::$app->hasModule('help'))
-        // $nav_left['help'] = \app\modules\help\Module::subNav();
+        if (yii::$app->hasModule('help'))
+            $nav_left['help'] = \app\modules\help\Module::subNav();
         if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
 

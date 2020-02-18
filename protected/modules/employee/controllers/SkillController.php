@@ -142,13 +142,29 @@ class SkillController extends TController
             'employee_id' => Profile::class,
             'skill_id' => Skill::class
         ]);
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($employee->getUrl());
+
+        if ($model->load($post)) {
+            if (is_array($post['Skill']['skill_id'])) {
+                $skill = $post['Skill']['skill_id'];
+                foreach ($skill as $value) {
+                    $model = new Skill();
+                    $model->skill_id = $value;
+                    $model->employee_id = $id;
+
+                    if (! $model->save()) {
+                        print_r($model->getErrorsString());
+                        exit();
+                        return $this->refresh();
+                    }
+                }
+                return $this->redirect($employee->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
