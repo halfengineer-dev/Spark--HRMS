@@ -83,7 +83,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
             ?>
                   Total Amount : <?php echo ($n + $ex) ?> ( USD ) <br>
                   New Amount : <?php $n; ?> ( USD ) <br>
-                  Extened Amount : <?php echo ex; ?> ( USD ) <br>
+                  Extened Amount : <?php echo $ex; ?> ( USD ) <br>
 				</div>
 			</div>
 
