@@ -127,7 +127,7 @@ class ProfileController extends TController
             'models' => $model
         ]);
 
-        $title = "User Exit Checklist";
+        $title = "Responsibility Letter";
         $mpdf = new TPdfWriter([
             'mode' => 'utf-8',
             'format' => 'A4-P',

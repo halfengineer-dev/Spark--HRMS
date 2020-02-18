@@ -25,8 +25,6 @@ class SkillProject extends SkillProjectModel
             [
                 [
                     'id',
-                    'skill_id',
-                    'project_id',
                     'skill_level'
                 ],
                 'integer'
@@ -39,7 +37,9 @@ class SkillProject extends SkillProjectModel
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'project_id',
+                    'skill_id'
                 ],
                 'safe'
             ]
