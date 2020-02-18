@@ -37,12 +37,12 @@ use yii\helpers\Url;
 </div>
 <?php endif;
    ?>
-   <div class="box-header d-flex align-items-center align-content-center">
+   <div class="d-flex align-items-center align-content-center">
 <div class="container-fluid">
    <div class="row pt-5 pb-5">
-      <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+      <div class="col-md-12 col-lg-12 col-xl-10 offset-xl-1">
           <div class="row">
-              <div class="col-md-12 col-lg-6 col-sm-12 col-xs-12 float-left">
+              <div class="col-md-12 col-lg-6 col-sm-12  order-lg-1 order-2">
                   <div class="login-bg">
                   
                     <h2> <span class="login-title">Welcome To</span> <br>All-In-One Project Management Information System</h2>
@@ -71,7 +71,7 @@ use yii\helpers\Url;
                      </div>
                   </div>
                </div>
-              <div class="col-md-12 col-lg-6 col-sm-12 col-xs-12 float-right">
+              <div class="col-md-12 col-lg-6 col-sm-12 order-lg-2 order-1">
                 <div class="login-box">
                   <h4 id="profile-name" class="profile-name-card">Login</h4>
                   <br>
