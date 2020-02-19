@@ -1938,38 +1938,34 @@ class Project extends \app\components\TActiveRecord
     {
         $count = 0;
 
-        $team_members = $this->getTeamUsers();
+        $team_members = $this->getTeamList();
 
-        if (! empty($team_members)) {
-            foreach ($team_members as $user_id => $team_member) {
-                $count = 0;
-                $user = User::findIdentity($user_id);
-                if ($user->role_id == User::ROLE_ADMIN) {
-                    continue;
-                }
-                $projectTaskTime = $this->getTasks()
-                    ->andWhere([
-                    'assign_to_id' => $user_id
-                ])
-                    ->sum('actual_time');
-                $zero_time = 0;
-                if (($projectTaskTime == $zero_time || $projectTaskTime == null)) {
-                    $count ++;
-                    $userTeam = Team::find()->where([
-                        'project_id' => $this->id,
-                        'user_id' => $user_id
-                    ])->one();
-                    if ($userTeam) {
-                        $userTeam->delete();
-                    }
+        foreach ($team_members as $user) {
+            $count = 0;
+            if ($user->role_id == User::ROLE_ADMIN) {
+                continue;
+            }
+            $projectTaskTime = $this->getTasks()
+                ->andWhere([
+                'assign_to_id' => $user->id
+            ])
+                ->sum('actual_time');
+            if (! $user->isActive() || $projectTaskTime <= 0) {
+                $count ++;
+                $userTeam = Team::find()->where([
+                    'project_id' => $this->id,
+                    'user_id' => $user->id
+                ])->one();
+                if ($userTeam) {
+                    $userTeam->delete();
                 }
             }
+        }
 
-            if ($count > 0) {
-                Yii::$app->session->setFlash('success', 'Team Members with zero working hours are successfully removed from the project team!');
-            } else {
-                Yii::$app->session->setFlash('error', 'No Team member with zero working hour found!');
-            }
+        if ($count > 0) {
+            Yii::$app->session->setFlash('success', 'Team Members are successfully removed !');
+        } else {
+            Yii::$app->session->setFlash('error', 'No Team member removed');
         }
     }
 
