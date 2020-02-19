@@ -156,11 +156,8 @@ class SkillController extends TController
                     $model = new Skill();
                     $model->skill_id = $value;
                     $model->employee_id = $id;
-
                     if (! $model->save()) {
-                        print_r($model->getErrorsString());
-                        exit();
-                        return $this->refresh();
+                        self::log($model->getErrorsString());
                     }
                 }
                 return $this->redirect($employee->getUrl());

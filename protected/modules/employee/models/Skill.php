@@ -36,25 +36,11 @@ class Skill extends \app\components\TActiveRecord
 
     public static function getEmployeeOptions()
     {
-        /*
-         * return [
-         * "TYPE1",
-         * "TYPE2",
-         * "TYPE3"
-         * ];
-         */
         return self::listData(Profile::findActive()->all());
     }
 
     public static function getSkillOptions()
     {
-        /*
-         * return [
-         * "TYPE1",
-         * "TYPE2",
-         * "TYPE3"
-         * ];
-         */
         return self::listData(SkillModel::findActive()->all());
     }
 
@@ -131,14 +117,14 @@ class Skill extends \app\components\TActiveRecord
             [
                 [
                     'employee_id',
-                    'skill_id',
                     'level_id'
                 ],
                 'integer'
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'skill_id'
                 ],
                 'safe'
             ],
@@ -327,7 +313,7 @@ class Skill extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
