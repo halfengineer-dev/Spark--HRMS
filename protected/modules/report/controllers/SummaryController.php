@@ -117,13 +117,13 @@ class SummaryController extends TController
                     break;
                 case 'Task':
                     $columns['first'] = Task::getTaskSummary($date) . ' [ New ]';
-                    $columns['second'] = Task::getTaskSummary($date, Task::STATE_INPROGRESS) . ' [ InProgress ]';
-                    $columns['third'] = Task::getTaskSummary($date, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    $columns['second'] = Task::getTaskSummary($date, Task::STATE_INPROGRESS) . ' [ Pending ]';
+                    $columns['third'] = Task::getTaskSummary($date, Task::STATE_UNDERREVIEW) . ' [ Completed ]';
                     break;
                 case 'Tickets':
                     $columns['first'] = Ticket::getTicketSummary($date) . ' [ New ]';
-                    $columns['second'] = Ticket::getTicketSummary($date, Ticket::STATE_INPROGRESS) . ' [ InProgress ]';
-                    $columns['third'] = Ticket::getTicketSummary($date, Ticket::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    $columns['second'] = Ticket::getTicketSummary($date, Ticket::STATE_INPROGRESS) . ' [ Pending ]';
+                    $columns['third'] = Ticket::getTicketSummary($date, Ticket::STATE_UNDERREVIEW) . ' [ Completed ]';
                     break;
                 case 'Inventory & Assets':
                     $columns['first'] = Item::getInventorySummary($date) . ' [ New Inventory ]';

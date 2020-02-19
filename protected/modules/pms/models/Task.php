@@ -1458,16 +1458,22 @@ class Task extends \app\components\TActiveRecord
         $task = self::find()->alias('t');
         if ($state === null) {
             $task->andWhere([
-                '>=',
+                '=',
                 'DATE(t.created_on)',
                 $date
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
             $task->andWhere([
-                't.state_id' => self::STATE_INPROGRESS
+                'in',
+                't.state_id',
+                [
+                    self::STATE_ASSIGNED,
+                    self::STATE_INPROGRESS,
+                    self::STATE_NEW
+                ]
             ])->andWhere([
-                '>',
-                'DATE(t.start_date)',
+                '>=',
+                'DATE(t.created_on)',
                 $date
             ]);
             ;
