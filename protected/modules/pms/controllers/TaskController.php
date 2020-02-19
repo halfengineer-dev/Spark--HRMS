@@ -110,7 +110,21 @@ class TaskController extends TController
         $params = Yii::$app->request->queryParams;
 
         $dataProvider = $searchModel->search($params);
-
+        
+        $dataProvider->query->andFilterWhere([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW,
+                Task::STATE_UNDERREVIEW,
+                Task::STATE_HOLD
+                // Task::STATE_FIXED,
+                // Task::STATE_CLOSED
+            ]
+        ]);
+        
         $this->updateMenuItems($searchModel);
 
         return $this->render('index', [
@@ -131,7 +145,19 @@ class TaskController extends TController
             'project_id',
             $managedProject
         ]);
-
+        $dataProvider->query->andFilterWhere([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW,
+                Task::STATE_UNDERREVIEW,
+                Task::STATE_HOLD
+                // Task::STATE_FIXED,
+                // Task::STATE_CLOSED
+            ]
+        ]);
         $this->updateMenuItems();
         return $this->render('managed-tasks', [
             'searchModel' => $searchModel,
