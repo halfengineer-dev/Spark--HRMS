@@ -1453,7 +1453,7 @@ class Task extends \app\components\TActiveRecord
         return isset($task) ? (int) $task->count() : 0;
     }
 
-    public static function getTaskSummary($date, $state = null, $company_id = null)
+    public static function getTaskSummaryQuery($date, $state = null, $company_id = null, $client = null)
     {
         $task = self::find()->alias('t');
         if ($state === null) {
@@ -1476,7 +1476,6 @@ class Task extends \app\components\TActiveRecord
                 'DATE(t.created_on)',
                 $date
             ]);
-            ;
         } elseif ($state == self::STATE_UNDERREVIEW) {
             $task->andWhere([
                 'in',
@@ -1492,12 +1491,37 @@ class Task extends \app\components\TActiveRecord
                 $date
             ]);
         }
+        $task->joinWith('project as p');
         if ($company_id != null) {
-            $task->joinWith('project as p');
             $task->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
+        if ($client !== null) {
+            if ($client == 1) {
+                $task->andWhere([
+                    'in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            } else {
+                $task->andWhere([
+                    'not in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            }
+        }
+        return $task;
+    }
+
+    public static function getTaskSummary($date, $state = null, $company_id = null)
+    {
+        $task = self::getTaskSummaryQuery($date, $state, $company_id);
         return isset($task) ? (int) $task->count() : 0;
     }
 
