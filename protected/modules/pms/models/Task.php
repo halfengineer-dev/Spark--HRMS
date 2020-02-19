@@ -1456,29 +1456,33 @@ class Task extends \app\components\TActiveRecord
     public static function getTaskSummary($date, $state = null, $company_id = null)
     {
         $task = self::find()->alias('t');
-        if ($state == null) {
-            $task->where([
-                't.state_id' => self::STATE_ASSIGNED
-            ])->andWhere([
-                'like',
-                't.created_on',
+        if ($state === null) {
+            $task->andWhere([
+                '>=',
+                'DATE(t.created_on)',
                 $date
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
             $task->andWhere([
                 't.state_id' => self::STATE_INPROGRESS
             ])->andWhere([
-                'like',
-                't.start_date',
+                '>',
+                'DATE(t.start_date)',
                 $date
             ]);
             ;
         } elseif ($state == self::STATE_UNDERREVIEW) {
             $task->andWhere([
-                't.state_id' => self::STATE_UNDERREVIEW
+                'in',
+                't.state_id',
+                [
+                    self::STATE_UNDERREVIEW,
+                    self::STATE_FIXED,
+                    self::STATE_CLOSED
+                ]
             ])->andWhere([
-                'like',
-                't.end_date',
+                '=',
+                'DATE(t.end_date)',
                 $date
             ]);
         }
