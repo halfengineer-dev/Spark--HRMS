@@ -42,6 +42,7 @@ class ReportController extends TController
                     'class' => AccessRule::className()
                 ],
                 'rules' => [
+
                     [
                         'actions' => [
                             'index',
@@ -67,6 +68,15 @@ class ReportController extends TController
                         'allow' => true,
                         'ranks' => [
                             '>=1000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'work'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=9000'
                         ]
                     ],
                     [
@@ -298,6 +308,58 @@ class ReportController extends TController
         ]);
     }
 
+    public function actionWork($date = null, $id = null, $company_id = null)
+    {
+        if (! isset($date)) {
+            $date = date('Y-m-d');
+        }
+
+        $models = [
+            'New' => 'New',
+            'Pending' => 'Pending',
+            'Completed' => 'Completed'
+        ];
+
+        $dataArray = [];
+        foreach ($models as $key => $value) {
+            $columns = array();
+            $columns['id'] = $value;
+
+            switch ($key) {
+                case 'New':
+                    $q = Task::getTaskSummaryQuery($date, null, $company_id, 0);
+                    $c = $q->count();
+                    $columns['Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
+                    $q = Task::getTaskSummaryQuery($date, null, $company_id, 1);
+                    $c = $q->count();
+                    $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
+
+                    break;
+                case 'Pending':
+                    $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 0);
+                    $c = $q->count();
+                    $columns['Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
+                    $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 1);
+                    $c = $q->count();
+                    $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
+                    break;
+                case 'Completed':
+                    $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 0);
+                    $c = $q->count();
+                    $columns['Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [' . $c . ']';
+                    $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 1);
+                    $c = $q->count();
+                    $columns['Non-Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [' . $c . ']';
+                    break;
+            }
+            $dataArray[] = $columns;
+        }
+        return $this->render('work', [
+            'items' => $dataArray,
+            'date' => $date
+        ]);
+    }
+
     /**
      * Displays a Tasks Report.
      */
@@ -477,9 +539,6 @@ class ReportController extends TController
             ->joinWith('type as ty')
             ->joinWith('company as c');
 
-
-        
-
         $query->andWhere([
             'not in',
             't.state_id',
@@ -491,7 +550,6 @@ class ReportController extends TController
             ]
         ]);
 
-      
         $query->orderBy('t.state_id ASC');
 
         if ($company_id != null) {

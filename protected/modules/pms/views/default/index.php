@@ -99,7 +99,7 @@ echo Highcharts::widget([
         ],
         'series' => [
             [
-                'name' => 'Projects',
+                'name' => 'Tasks',
                 'data' => array_values($data)
             ]
         ]

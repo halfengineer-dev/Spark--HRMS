@@ -11,23 +11,11 @@
 	text-align: right;
 }
 
-img {
-	max-width: 100px;
-}
-
-.main-outer {
-	background-color: #fbfbfb;
-	background-position: center center;
-	background-size: 300px auto;
-	padding: 50px;
-}
-
 .bold {
 	font-weight: 900;
 }
 
 .tg-amwm {
-	font-weight: bold;
 	text-align: center;
 	vertical-align: top
 }
@@ -45,7 +33,6 @@ img {
 	<span> Date : <?= date('Y-m-d') ?></span>
 	  <?php
 foreach ($models as $model) {
-
     ?>
 	<table width="100%" border="1" style="border-collapse: collapse"
 		cellpadding="10">
@@ -73,20 +60,21 @@ foreach ($models as $model) {
 			<td width="33.33%">Working Hours</td>
 			<td width="33.33%"><?php echo $model->getWorkingType();?></td>
 		</tr>
-
 		<tr>
 			<td width="33.33%">Reporting Manager</td>
 			<td width="33.33%"><?= $model->user->department->manager; ?></td>
 		</tr>
 
-	
-
 	</table>
 	<br>
-	<h3 style="text-align:center;"><span style="border-bottom:1px solid #000;">Job Description</span></h3>
+	<h3 style="text-align: center;">
+		<span style="border-bottom: 1px solid #000;">Job Description</span>
+	</h3>
 		<?= $model->job_description; ?>
-		
-	
+	<br>
+	<p
+		style="text-align: right; position: absolute; bottom: 10%; right: 8%; color: #000; font-size: 16px;">Acceptance
+		& Signature of employee</p>
 	
    <?php
 }
