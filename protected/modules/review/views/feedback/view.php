@@ -40,8 +40,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                           <?php echo $model->getFormattedContent(); ?>    
                         </div>
                  <?php
-
-} else {
+                } else {
                     ?>
                 <div class="col-md-12"></div>
                 <?php }} ?>
@@ -92,10 +91,15 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
                             ],
                             [
-                                'attribute' => 'overall_rating',
-                                'value' => $model->getOverallRate(),
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                                'attribute' => 'rating',
+                                'format' => 'raw',
+                                'value' => function ($data) {
+                                    return $data->getOverallRate();
+                                }
                             ],
+                            'performance',
+                            'skill',
+                            'hardwork',
 
                             [
                                 'attribute' => 'type',
