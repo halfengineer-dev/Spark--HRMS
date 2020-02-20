@@ -1,13 +1,22 @@
 <?php
-
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Document */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Employees'), 'url' => ['/employee']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Documents'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Employees'),
+    'url' => [
+        '/employee'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Documents'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
@@ -20,66 +29,67 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class="card">
 		<div class="card-body">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'document-detail-view',
+    <?php
+
+    echo \app\components\TDetailView::widget([
+        'id' => 'document-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
-           // 'title',
-            /*'content:html',*/
-            /* [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			], */
+            // 'title',
+            /* 'content:html', */
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ], 
            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
             'created_on:datetime',
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ],
             [
-			'attribute' => 'employee_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('employee_id'),
-			],
-        ],
-    ]) ?>
+                'attribute' => 'employee_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('employee_id')
+            ]
+        ]
+    ])?>
 
 
 <?php  echo $model->content;?>
 
 
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 
 		</div>
-</div>
- 
-
-
+	</div>
 	<div class="card">
-				<div class="card-body">
-					<div
-						class="document-panel">
+		<div class="card-body">
+			<div class="document-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
-
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 		<?php echo CommentsWidget::widget(['model'=>$model]); ?>
 	</div>
