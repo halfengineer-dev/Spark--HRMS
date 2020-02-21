@@ -688,25 +688,22 @@ class ProjectStatus extends \app\components\TActiveRecord
             $date = date('Y-m-d');
         }
 
-        $results = self::find()->select('SUM(work_time) as totalTime')->where([
-            'date' => $date,
-            'type_id' => Department::TYPE_TECHNICAL
+        $query = self::find()->cache();
+        $query->where([
+            'like',
+            'date',
+            $date
         ]);
+        $query->joinWith('project as p');
 
-        if (! empty($results))
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
-                }
-            }
-        if ($company_id != null) {
-            $results->andWhere([
+        if ($company_id !== null) {
+            $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
         if ($client !== null) {
             if ($client == 1) {
-                $results->andWhere([
+                $query->andWhere([
                     'in',
                     'p.client_id',
                     [
@@ -714,7 +711,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                     ]
                 ]);
             } else {
-                $results->andWhere([
+                $query->andWhere([
                     'not in',
                     'p.client_id',
                     [
@@ -723,39 +720,38 @@ class ProjectStatus extends \app\components\TActiveRecord
                 ]);
             }
         }
-        return 0;
+        return floor($query->sum('work_time') / 3600);
     }
 
-    public static function getDailyNonTechnicalTime($date, $company_id = null, $client = null)
+    public static function getWeeklyTime($start_date, $end_date, $company_id = null, $client = null)
     {
-        if ($date == null) {
-            $date = date('Y-m-d');
+        if ($start_date == null || $end_date == null) {
+            $start_date = date('Y-m-d', strtotime('monday this week'));
+            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
         }
 
-        $results = self::find()->select('SUM(work_time) as totalTime')
-            ->where([
-            'date' => $date
-        ])
-            ->andWhere([
-            'not in',
-            'type_id',
-            Department::TYPE_TECHNICAL
+        $query = self::find()->cache();
+
+        $query->joinWith('project as p');
+
+        $query->where([
+            '>=',
+            'DATE(`date`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`date`)',
+            $end_date
         ]);
 
-        if (! empty($results))
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
-                }
-            }
-        if ($company_id != null) {
-            $results->andWhere([
+        if ($company_id !== null) {
+            $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
         if ($client !== null) {
             if ($client == 1) {
-                $results->andWhere([
+                $query->andWhere([
                     'in',
                     'p.client_id',
                     [
@@ -763,7 +759,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                     ]
                 ]);
             } else {
-                $results->andWhere([
+                $query->andWhere([
                     'not in',
                     'p.client_id',
                     [
@@ -772,171 +768,92 @@ class ProjectStatus extends \app\components\TActiveRecord
                 ]);
             }
         }
-        return 0;
+        return floor($query->sum('work_time') / 3600);
     }
 
-    public static function getWeeklyTime($start_date, $end_date)
-    {
-        if ($start_date == null || $end_date == null) {
-            $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
-        }
-
-        $results = self::find()->select('SUM(work_time) as totalTime')
-            ->where([
-            '>=',
-            'DATE(`date`)',
-            $start_date
-        ])
-            ->andWhere([
-            '<=',
-            'DATE(`date`)',
-            $end_date
-        ])
-            ->andWhere([
-            'type_id' => Department::TYPE_TECHNICAL
-        ]);
-
-        if (! empty($results))
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
-                }
-            }
-        return 0;
-    }
-
-    public static function getWeeklyNonTechnicalTime($start_date, $end_date)
-    {
-        if ($start_date == null || $end_date == null) {
-            $start_date = date('Y-m-d', strtotime('monday this week'));
-            $end_date = date('Y-m-d', strtotime('+6 days' . $start_date));
-        }
-
-        $results = self::find()->select('SUM(work_time) as totalTime')
-            ->where([
-            '>=',
-            'DATE(`date`)',
-            $start_date
-        ])
-            ->andWhere([
-            '<=',
-            'DATE(`date`)',
-            $end_date
-        ])
-            ->andWhere([
-            'not in',
-            'type_id',
-            Department::TYPE_TECHNICAL
-        ]);
-
-        if (! empty($results))
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
-                }
-            }
-        return 0;
-    }
-
-    public static function getMonthlyWorkTime($month)
+    public static function getMonthlyWorkTime($month, $company_id = null, $client = null)
     {
         if ($month == null) {
             $month = date('Y-m');
         }
-        $results = self::find()->select('SUM(work_time) as totalTime')
-            ->where([
+        $query = self::find()->cache();
+
+        $query->joinWith('project as p');
+
+        $query->where([
             'like',
             'date',
             $month
-        ])
-            ->andWhere([
-            'type_id' => Department::TYPE_TECHNICAL
         ]);
 
-        if (! empty($results))
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
-                }
-            }
-        return 0;
-    }
-
-    public static function getMonthlyNonTechnicalWorkTime($month)
-    {
-        if ($month == null) {
-            $month = date('Y-m');
+        if ($company_id !== null) {
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
         }
-        $results = self::find()->select('SUM(work_time) as totalTime')
-            ->where([
-            'like',
-            'date',
-            $month
-        ])
-            ->andWhere([
-            'not in',
-            'type_id',
-            Department::TYPE_TECHNICAL
-        ]);
-
-        if (! empty($results))
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
-                }
+        if ($client !== null) {
+            if ($client == 1) {
+                $query->andWhere([
+                    'in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            } else {
+                $query->andWhere([
+                    'not in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
             }
-        return 0;
+        }
+        return $query->sum('work_time') / 3600;
     }
 
-    public static function getYearlyWorkTime($year)
+    public static function getYearlyWorkTime($year, $company_id = null, $client = null)
     {
         if ($year == null) {
             $year = date('Y');
         }
-        $results = self::find()->select('SUM(work_time) as totalTime')
-            ->where([
+
+        $query = self::find()->cache();
+
+        $query->joinWith('project as p');
+
+        $query->where([
             'like',
             'date',
             $year
-        ])
-            ->andWhere([
-            'type_id' => Department::TYPE_TECHNICAL
         ]);
 
-        if (! empty($results))
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
-                }
-            }
-        return 0;
-    }
-
-    public static function getYearlyNonTechnicalWorkTime($year)
-    {
-        if ($year == null) {
-            $year = date('Y');
+        if ($company_id !== null) {
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
         }
-        $results = self::find()->select('SUM(work_time) as totalTime')
-            ->where([
-            'like',
-            'date',
-            $year
-        ])
-            ->andWhere([
-            'not in',
-            'type_id',
-            Department::TYPE_TECHNICAL
-        ]);
-
-        if (! empty($results))
-            foreach ($results->each() as $data) {
-                if (isset($data->totalTime)) {
-                    return round($data->totalTime / 3600);
-                }
+        if ($client !== null) {
+            if ($client == 1) {
+                $query->andWhere([
+                    'in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            } else {
+                $query->andWhere([
+                    'not in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
             }
-        return 0;
+        }
+        return $query->sum('work_time') / 3600;
     }
 
     public static function getMy()

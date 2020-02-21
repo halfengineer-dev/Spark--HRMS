@@ -331,32 +331,32 @@ class ReportController extends TController
                 case 'New':
                     $q = Task::getTaskSummaryQuery($date, null, $company_id, 0);
                     $c = $q->count();
-                    $columns['Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
+                    $columns['Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [ ' . $c . ' ]';
                     $q = Task::getTaskSummaryQuery($date, null, $company_id, 1);
                     $c = $q->count();
-                    $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
+                    $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [ ' . $c . ' ]';
                     break;
                 case 'Pending':
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 0);
                     $c = $q->count();
-                    $columns['Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
+                    $columns['Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [ ' . $c . ' ]';
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 1);
                     $c = $q->count();
-                    $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
+                    $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [ ' . $c . ' ]';
                     break;
                 case 'Completed':
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 0);
                     $c = $q->count();
-                    $columns['Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [' . $c . ']';
+                    $columns['Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [ ' . $c . ' ]';
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 1);
                     $c = $q->count();
-                    $columns['Non-Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [' . $c . ']';
+                    $columns['Non-Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [ ' . $c . ' ]';
                     break;
                 case 'Project Status':
                     $q = ProjectStatus::getDailyTime($date, $company_id, 0);
-                    $columns['Technical'] = floor($q) . ' Hours';
-                    $q = ProjectStatus::getDailyNonTechnicalTime($date, $company_id, 1);
-                    $columns['Non-Technical'] = floor($q) . ' Hours';
+                    $columns['Technical'] = $q . ' Hours';
+                    $q = ProjectStatus::getDailyTime($date, $company_id, 1);
+                    $columns['Non-Technical'] = $q . ' Hours';
                     break;
             }
             $dataArray[] = $columns;
