@@ -571,22 +571,29 @@ class Milestone extends \app\components\TActiveRecord
     public static function getNewMilestones($dates, $company_id = null, $is_extended = null)
     {
         $query = self::find()->alias('m')->cache();
-/*         $query->where([
-            'not in',
-            'm.state_id',
-            [
-                self::STATE_INCOMPLETE
-            ]
-        ]); */
-        $dates = is_array($dates) ?: [
-            $dates
-        ];
+        /*
+         * $query->where([
+         * 'not in',
+         * 'm.state_id',
+         * [
+         * self::STATE_INCOMPLETE
+         * ]
+         * ]);
+         */
 
-        $query->andWhere([
-            'in',
-            'DATE(m.created_on)',
-            $dates
-        ]);
+        if (is_array($dates)) {
+            $query->andWhere([
+                'in',
+                'DATE(m.created_on)',
+                $dates
+            ]);
+        } else {
+            $query->andWhere([
+                'like',
+                'm.created_on',
+                $dates
+            ]);
+        }
 
         if ($is_extended !== null) {
             $query->andWhere([
@@ -600,6 +607,8 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
+        self::logQuery($query);
+        exit();
         return self::getTotalAmount($query);
     }
 

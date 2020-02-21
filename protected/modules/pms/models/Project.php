@@ -1938,23 +1938,23 @@ class Project extends \app\components\TActiveRecord
     {
         $count = 0;
 
-        $team_members = $this->getTeamList();
+        $teamQuery = $this->getTeams();
 
-        foreach ($team_members as $user) {
+        foreach ($teamQuery->each() as $team) {
             $count = 0;
-            if ($user->role_id == User::ROLE_ADMIN) {
+            if ($team->user->role_id == User::ROLE_ADMIN) {
                 continue;
             }
             $projectTaskTime = $this->getTasks()
                 ->andWhere([
-                'assign_to_id' => $user->id
+                'assign_to_id' => $team->user_id
             ])
                 ->sum('actual_time');
-            if (! $user->isActive() || $projectTaskTime <= 0) {
+            if (! $team->user->isActive() || $projectTaskTime <= 0) {
                 $count ++;
                 $userTeam = Team::find()->where([
                     'project_id' => $this->id,
-                    'user_id' => $user->id
+                    'user_id' => $team->user_id
                 ])->one();
                 if ($userTeam) {
                     $userTeam->delete();

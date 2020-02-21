@@ -471,16 +471,19 @@ class Projection extends \app\components\TActiveRecord
     public static function getProjectionAmount($date, $attribute)
     {
         $amount = 0;
-        $model = self::find()->where([
+        $query = self::find()->where([
             'like',
             'date',
             $date
-        ])->one();
+        ])->cache();
 
+        $model = $query->one();
         if ($model != null) {
             if ($attribute == "project") {
+
                 $amount = $model->currency->getExchanged($model->expense);
                 $amount = $amount * 2;
+
             } else {
                 $amount = $model->currency->getExchanged($model->$attribute);
             }
