@@ -14,7 +14,10 @@ body {
 
 @font-face {
 	font-family: 'Roboto-Regular';
-	src: url(../fonts/Roboto-Regular.ttf);
+	src: url(../fonts/Roboto-Regular.ttf),
+	 url(../fonts/roboto-regular-webfont.woff),
+	  url(../fonts/roboto-regular-webfont.woff2)
+	;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -778,10 +781,11 @@ h5.left-nav-title {
 .notification-menu {
 	list-style: none;
 	padding-left: 0px;
+	display: block;
 }
 
 .notification-menu>li {
-	float: left;
+	display: inline-block;
 	position: relative;
 }
 
@@ -931,7 +935,6 @@ a.btn-view-all {
 }
 
 .right-notification .notification-menu li a {
-	height: 60px;
 	line-height: 60px;
 	padding: 0 10px;
 	margin-right: 3px;
@@ -971,7 +974,7 @@ a.btn-view-all {
 
 .dropdown .zmdi-apps, .mainicon {
 	font-size: 24px !important;
-	margin-top: 18px;
+	
 }
 
 .right-notification .input-group {
@@ -2374,11 +2377,19 @@ table.table.table-bordered ul li {
 .closing a:hover {
 	color: #1fae66 !important;
 }
-
 .badge.notiCount-quickLink-container {
-	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-family: 'Roboto-Regular' !important;
 }
-
+.zmdi.zmdi-apps.mainicon
+{
+	line-height:60px;
+}
+.zmdi.zmdi-apps.mainicon sup
+{
+	top: -14px;
+	right: 7px;
+	font-size: 15px;
+}
 .pd-0 {
 	padding: 0 !important
 }
@@ -2822,4 +2833,10 @@ div#attendance-grid-view table th,div#attendance-grid-view table td {
 #workflow-actions-form-approval .btn
 {
 	margin-right: 5px;
+}
+#campaign-form .field-groupimportform-groups label:first-child
+{
+	font-size: 20px;
+	color:#000;
+	font-family: 'Oswald-Regular'
 }

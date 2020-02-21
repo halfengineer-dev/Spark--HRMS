@@ -18,17 +18,16 @@ use app\models\User;
 use app\models\UserStatus;
 use app\modules\asset\models\Device;
 use app\modules\finance\models\Expense;
+use app\modules\finance\models\Projection;
+use app\modules\helpdesk\models\Ticket;
 use app\modules\inventory\models\Item;
 use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use app\modules\qa\models\Request;
-use Yii;
-use app\modules\pms\models\Milestone;
-use app\modules\finance\models\Projection;
 use yii\data\ArrayDataProvider;
-use app\modules\helpdesk\models\Ticket;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -201,14 +200,14 @@ class SummaryController extends TController
                     break;
                 case 'Task':
                     $columns['first'] = Task::getWeeklyTask($week_start, $week_end) . ' [ New ]';
-                    $columns['second'] = Task::getWeeklyTask($week_start, $week_end, Task::STATE_INPROGRESS) . ' [ InProgress ]';
-                    $columns['third'] = Task::getWeeklyTask($week_start, $week_end, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    $columns['second'] = Task::getWeeklyTask($week_start, $week_end, Task::STATE_INPROGRESS) . ' [ Pending ]';
+                    $columns['third'] = Task::getWeeklyTask($week_start, $week_end, Task::STATE_UNDERREVIEW) . ' [ Completed ]';
                     break;
 
                 case 'Tickets':
                     $columns['first'] = Ticket::getWeeklyTicket($week_start, $week_end) . ' [ New ]';
-                    $columns['second'] = Ticket::getWeeklyTicket($week_start, $week_end, Ticket::STATE_INPROGRESS) . ' [ InProgress ]';
-                    $columns['third'] = Ticket::getWeeklyTicket($week_start, $week_end, Ticket::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    $columns['second'] = Ticket::getWeeklyTicket($week_start, $week_end, Ticket::STATE_INPROGRESS) . ' [ Pending ]';
+                    $columns['third'] = Ticket::getWeeklyTicket($week_start, $week_end, Ticket::STATE_UNDERREVIEW) . ' [ Completed ]';
                     break;
 
                 case 'Inventory & Assets':
@@ -285,14 +284,14 @@ class SummaryController extends TController
                     break;
                 case 'Task':
                     $columns['first'] = Task::getTaskSummary($month) . ' [ New ]';
-                    $columns['second'] = Task::getTaskSummary($month, Task::STATE_INPROGRESS) . ' [ InProgress ]';
-                    $columns['third'] = Task::getTaskSummary($month, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    $columns['second'] = Task::getTaskSummary($month, Task::STATE_INPROGRESS) . ' [ Pending ]';
+                    $columns['third'] = Task::getTaskSummary($month, Task::STATE_UNDERREVIEW) . ' [ Completed ]';
                     break;
 
                 case 'Tickets':
                     $columns['first'] = Ticket::getTicketSummary($month) . ' [ New ]';
-                    $columns['second'] = Ticket::getTicketSummary($month, Ticket::STATE_INPROGRESS) . ' [ InProgress ]';
-                    $columns['third'] = Ticket::getTicketSummary($month, Ticket::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    $columns['second'] = Ticket::getTicketSummary($month, Ticket::STATE_INPROGRESS) . ' [ Pending ]';
+                    $columns['third'] = Ticket::getTicketSummary($month, Ticket::STATE_UNDERREVIEW) . ' [ Completed ]';
                     break;
 
                 case 'Inventory & Assets':
@@ -366,13 +365,13 @@ class SummaryController extends TController
                     break;
                 case 'Task':
                     $columns['first'] = Task::getTaskSummary($year) . ' [ New ]';
-                    $columns['second'] = Task::getTaskSummary($year, Task::STATE_INPROGRESS) . ' [ InProgress ]';
-                    $columns['third'] = Task::getTaskSummary($year, Task::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    $columns['second'] = Task::getTaskSummary($year, Task::STATE_INPROGRESS) . ' [ Pending ]';
+                    $columns['third'] = Task::getTaskSummary($year, Task::STATE_UNDERREVIEW) . ' [ Completed ]';
                     break;
                 case 'Tickets':
                     $columns['first'] = Ticket::getTicketSummary($year) . ' [ New ]';
-                    $columns['second'] = Ticket::getTicketSummary($year, Ticket::STATE_INPROGRESS) . ' [ InProgress ]';
-                    $columns['third'] = Ticket::getTicketSummary($year, Ticket::STATE_UNDERREVIEW) . ' [ UnderReview ]';
+                    $columns['second'] = Ticket::getTicketSummary($year, Ticket::STATE_INPROGRESS) . ' [ Pending ]';
+                    $columns['third'] = Ticket::getTicketSummary($year, Ticket::STATE_UNDERREVIEW) . ' [ Completed ]';
                     break;
                 case 'Inventory & Assets':
                     $columns['first'] = Item::getInventorySummary($year) . ' [ New Inventory ]';
