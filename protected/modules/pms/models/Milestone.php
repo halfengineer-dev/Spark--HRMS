@@ -608,7 +608,6 @@ class Milestone extends \app\components\TActiveRecord
             ]);
         }
         self::logQuery($query);
-        exit();
         return self::getTotalAmount($query);
     }
 
