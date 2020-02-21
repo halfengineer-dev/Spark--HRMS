@@ -627,11 +627,6 @@ class Milestone extends \app\components\TActiveRecord
             ]);
         }
 
-        $query->andWhere([
-            'in',
-            'DATE(m.created_on)',
-            $dates
-        ]);
 
         if ($is_extended !== null) {
             $query->andWhere([
@@ -645,6 +640,7 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
+        //self::logQuery($query);exit;
         return self::getTotalAmount($query);
     }
 
