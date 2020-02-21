@@ -607,7 +607,7 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        self::logQuery($query);
+        //self::logQuery($query);
         return self::getTotalAmount($query);
     }
 
