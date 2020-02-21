@@ -5,12 +5,10 @@ use app\components\TConsoleController;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
-use app\modules\announcement\models\Post as AnnouncementPost;
-use app\modules\attendance\models\Event;
-use app\modules\attendance\models\Record;
-use app\modules\employee\models\Profile;
-use app\modules\attendance\models\LeaveRequest;
 use app\models\UserStatus;
+use app\modules\attendance\models\Event;
+use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
 
 class RecordController extends TConsoleController
 {
@@ -118,6 +116,7 @@ class RecordController extends TConsoleController
                 'html' => $message
             ], true);
         }
+
         if (! empty($status)) {
             $to = \Yii::$app->params['hr_email'];
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/status-report.php', [
