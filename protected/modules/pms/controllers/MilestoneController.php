@@ -155,6 +155,7 @@ class MilestoneController extends TController
         $model = new Milestone();
         $model->loadDefaultValues();
         $model->state_id = Milestone::STATE_NSY;
+        
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -235,6 +236,8 @@ class MilestoneController extends TController
         $model->state_id = Milestone::STATE_NSY;
 
         $model->title = $old->title;
+
+        $model->type_id = $old->type_id;
 
         $model->project_id = $old->project_id;
 

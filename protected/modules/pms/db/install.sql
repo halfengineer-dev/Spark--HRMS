@@ -218,6 +218,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_milestone` (
   `actual_start_date` datetime DEFAULT NULL,
   `actual_end_date` datetime DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
+  `type_id` int(11) DEFAULT '0', 
+  `estimated_time` int(11) DEFAULT NULL,
   `currency_type_id` int(11) NOT NULL DEFAULT '1',
   `amount` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -225,8 +227,10 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_milestone` (
   PRIMARY KEY (`id`),
   INDEX(`title`),
   KEY `fk_milestone_project` (`project_id`),
+  KEY `fk_milestone_type` (`type_id`),
   KEY `fk_milestone_create_user` (`created_by_id`),
   CONSTRAINT `fk_milestone_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_milestone_type` FOREIGN KEY (`type_id`) REFERENCES `tbl_pms_project_type` (`id`),
   CONSTRAINT `fk_milestone_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 

@@ -17,10 +17,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-		
+
 		<div class="milestone-view card-body">
-              <h4 class="text-danger">Are you sure you want to delete this item? All related data is
-                deleted</h4>
+			<h4 class="text-danger">Are you sure you want to delete this item?
+				All related data is deleted</h4>
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
 	</div>
@@ -44,6 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             /*'description:html',*/
             'planned_start_date:date',
+            'estimated_time',
             'planned_end_date:date',
             'actual_start_date:datetime',
             'actual_end_date:datetime',
@@ -51,6 +52,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
+            ],
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType(),
             ],
             'currency_type_id',
             'amount',
@@ -76,8 +81,7 @@ echo $form->errorSummary($model);
 ?>
 
 	
-				<div
-					class="col-md-12 mt-2 text-right">
+				<div class="col-md-12 mt-2 text-right">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'milestone-form-submit','class' =>'btn btn-success']) ?>
     </div>

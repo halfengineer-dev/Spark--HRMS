@@ -26,6 +26,8 @@ class Milestone extends MilestoneModel
                 [
                     'id',
                     'state_id',
+                    'type_id',
+                    'estimated_time',
                     'currency_type_id',
                     'amount',
                     'code',
@@ -107,6 +109,7 @@ class Milestone extends MilestoneModel
         $query->andFilterWhere([
             'm.state_id' => $this->state_id,
             'm.code' => $this->code,
+            'm.estimated_time' => $this->estimated_time,
             'm.is_extended' => $this->is_extended
         ]);
 

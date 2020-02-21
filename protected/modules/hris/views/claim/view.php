@@ -52,7 +52,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('user_id'),
-                'visible' => User::isAdmin()
+                'visible' => User::isAdmin() || User::hasDepartment("HR")
             ],
             'amount',
             /*[

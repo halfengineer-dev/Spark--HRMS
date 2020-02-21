@@ -1,9 +1,9 @@
 <?php
 use app\components\TGridView;
 use app\models\User;
+use app\modules\pms\models\Milestone;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
-use app\modules\pms\models\Milestone;
 /**
  *
  * @var yii\web\View $this
@@ -44,6 +44,7 @@ if (! empty($menu))
                         'id',
                         'title',
                         'code',
+                     
                       /*   [
                             'attribute' => 'project_id',
                             'format' => 'raw',
@@ -54,6 +55,7 @@ if (! empty($menu))
                         'is_extended:boolean',
                         /* 'description:html',*/
                          'planned_start_date:date',
+                        'estimated_time',
                         'planned_end_date:date',
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
@@ -71,6 +73,13 @@ if (! empty($menu))
                                 return $data->getStateBadge();
                             }
                         ],
+                        [
+                            'attribute' => 'type_id',
+                            'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                            'value' => function ($data) {
+                            return $data->getType();
+                            }
+                            ],
                        
                         /* [
                             'attribute' => 'currency_type_id',
