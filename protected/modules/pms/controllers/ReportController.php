@@ -29,6 +29,7 @@ use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
+use app\modules\pms\models\ProjectStatus;
 
 class ReportController extends TController
 {
@@ -317,7 +318,8 @@ class ReportController extends TController
         $models = [
             'New' => 'New',
             'Pending' => 'Pending',
-            'Completed' => 'Completed'
+            'Completed' => 'Completed',
+            'Project Status' => 'Project Status'
         ];
 
         $dataArray = [];
@@ -333,7 +335,6 @@ class ReportController extends TController
                     $q = Task::getTaskSummaryQuery($date, null, $company_id, 1);
                     $c = $q->count();
                     $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [' . $c . ']';
-
                     break;
                 case 'Pending':
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 0);
@@ -350,6 +351,12 @@ class ReportController extends TController
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 1);
                     $c = $q->count();
                     $columns['Non-Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [' . $c . ']';
+                    break;
+                case 'Project Status':
+                    $q = ProjectStatus::getDailyTime($date, $company_id, 0);
+                    $columns['Technical'] = floor($q) . ' Hours';
+                    $q = ProjectStatus::getDailyNonTechnicalTime($date, $company_id, 1);
+                    $columns['Non-Technical'] = floor($q) . ' Hours';
                     break;
             }
             $dataArray[] = $columns;
