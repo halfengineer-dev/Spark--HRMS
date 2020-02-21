@@ -1471,11 +1471,11 @@ class Task extends \app\components\TActiveRecord
                     self::STATE_INPROGRESS,
                     self::STATE_NEW
                 ]
-            ])->andWhere([
+            ])/* ->andWhere([
                 '>=',
                 'DATE(t.created_on)',
                 $date
-            ]);
+            ]) */;
         } elseif ($state == self::STATE_UNDERREVIEW) {
             $task->andWhere([
                 'in',

@@ -11,15 +11,15 @@
  */
 namespace app\modules\pms\models;
 
+use app\models\Department;
 use app\models\Feed;
 use app\models\User;
+use app\modules\gitlab\models\Commit;
+use app\modules\helpdesk\models\Timer;
 use app\modules\pms\models\Timer as PmsTimer;
 use app\modules\qa\models\Timer as QaTimer;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\modules\gitlab\models\Commit;
-use app\modules\helpdesk\models\Timer;
-use app\models\Department;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -682,7 +682,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $work_time;
     }
 
-    public static function getDailyTime($date)
+    public static function getDailyTime($date, $company_id = null, $client = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -699,10 +699,34 @@ class ProjectStatus extends \app\components\TActiveRecord
                     return round($data->totalTime / 3600);
                 }
             }
+        if ($company_id != null) {
+            $results->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        if ($client !== null) {
+            if ($client == 1) {
+                $results->andWhere([
+                    'in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            } else {
+                $results->andWhere([
+                    'not in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            }
+        }
         return 0;
     }
 
-    public static function getDailyNonTechnicalTime($date)
+    public static function getDailyNonTechnicalTime($date, $company_id = null, $client = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -724,6 +748,30 @@ class ProjectStatus extends \app\components\TActiveRecord
                     return round($data->totalTime / 3600);
                 }
             }
+        if ($company_id != null) {
+            $results->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        if ($client !== null) {
+            if ($client == 1) {
+                $results->andWhere([
+                    'in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            } else {
+                $results->andWhere([
+                    'not in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            }
+        }
         return 0;
     }
 

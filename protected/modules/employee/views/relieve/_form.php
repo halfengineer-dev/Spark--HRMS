@@ -16,18 +16,18 @@ use yii\helpers\Html;
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
         'id' => 'relieve-form',
-        'options'=>[
-         'class'=>'row'
-          ]
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
-?>
+    ?>
 <div class="col-md-12">
     <?php
     echo $form->errorSummary($model);
     ?>
 </div>
 
-<div class="col-md-9">
+	<div class="col-md-9">
  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
  <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
  <?php echo  $form->field($model, 'reason')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'reason')->textarea(['rows' => 6]); ?>
@@ -35,7 +35,7 @@ use yii\helpers\Html;
 	 		
 		 <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); ?>
 </div>
-<div class="col-md-3">
+	<div class="col-md-3">
     	
     	 <?php
 
@@ -61,7 +61,7 @@ use yii\helpers\Html;
         ],
         'clientOptions' => [
             'minDate' => date('Y-m-d', strtotime('-30 days')),
-            'maxDate' => date('Y-m-d', strtotime('+30 days')),
+            'maxDate' => date('Y-m-d', strtotime('+100 days')),
             'changeMonth' => true,
             'changeYear' => true
         ]
@@ -90,7 +90,7 @@ use yii\helpers\Html;
     	 <?php }?>		
 </div>
 
-<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-right">
 	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'relieve-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
  <?php TActiveForm::end(); ?>
