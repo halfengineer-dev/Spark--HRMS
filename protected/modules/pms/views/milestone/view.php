@@ -17,22 +17,22 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-        <div class="milestone-view">
+		<div class="milestone-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
 	</div>
 
 	<div class="card">
 		<div class="card-body">
-            <div class="row">
-			<div class="col-md-6">
-                <div class="card-header">
-                    <h4>Description :</h4>
-                </div>
-				<p>	<?php  echo $model->description;?></p>
-                	</div>
+			<div class="row">
+				<div class="col-md-6">
+					<div class="card-header">
+						<h4>Description :</h4>
+					</div>
+					<p>	<?php  echo $model->description;?></p>
+				</div>
 
-			<div class="col-md-6">
+				<div class="col-md-6">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -44,11 +44,16 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             'code',
+            'estimated_time',
             // 'title',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id',true)
+                'value' => $model->getRelatedDataLink('project_id', true)
+            ],
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType()
             ],
             /*'description:html',*/
             [
@@ -85,7 +90,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-</div>
+			</div>
 		</div>
 	</div>
 

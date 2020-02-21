@@ -27,6 +27,8 @@ use Yii;
  * @property string $actual_start_date
  * @property string $actual_end_date
  * @property integer $state_id
+ * @property integer $type_id
+ * @property integer $estimated_time
  * @property integer $currency_type_id
  * @property integer $amount
  * @property integer $is_extended
@@ -136,6 +138,7 @@ class Milestone extends \app\components\TActiveRecord
                 [
                     'project_id',
                     'state_id',
+                    'type_id',
                     'currency_type_id',
                     'amount',
                     'created_by_id',
@@ -217,6 +220,13 @@ class Milestone extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
                     'state_id'
                 ],
                 'in',
@@ -241,6 +251,8 @@ class Milestone extends \app\components\TActiveRecord
             'actual_start_date' => Yii::t('app', 'Actual Start Date'),
             'actual_end_date' => Yii::t('app', 'Actual End Date'),
             'state_id' => Yii::t('app', 'State'),
+            'type_id' => Yii::t('app', 'Type'),
+            'estimated_time' => Yii::t('app', 'Estimated Time'),
             'currency_type_id' => Yii::t('app', 'Currency Type'),
             'amount' => Yii::t('app', 'Amount'),
             'code' => Yii::t('app', 'Code'),
@@ -299,6 +311,8 @@ class Milestone extends \app\components\TActiveRecord
         ])->cache();
     }
 
+
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -309,6 +323,20 @@ class Milestone extends \app\components\TActiveRecord
             'model_id'
         ];
         return $relations;
+    }
+
+    public static function getTypeOptions()
+    {
+        return [
+            "Fix",
+            "Hourly"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
     public static function getHasOneRelations()
@@ -342,6 +370,8 @@ class Milestone extends \app\components\TActiveRecord
         $json['planned_start_date'] = $this->planned_start_date;
         $json['planned_end_date'] = $this->planned_end_date;
         $json['state_id'] = $this->state_id;
+        $json['type_id'] = $this->type_id;
+        $json['estimated_time'] = $this->estimated_time;
         $json['currency_type_id'] = $this->currency_type_id;
         $json['amount'] = $this->amount;
         $json['is_extended'] = $this->is_extended;
@@ -488,7 +518,9 @@ class Milestone extends \app\components\TActiveRecord
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->type_id = 0;
             $model->currency_type_id = 1;
+            $model->estimated_time = 1;
             $model->amount = $faker->randomDigit;
             $model->is_extended = 1;
             $model->created_by_id = User::getCurrentUser();
@@ -511,6 +543,7 @@ class Milestone extends \app\components\TActiveRecord
             $model->planned_start_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->planned_end_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->state_id = self::STATE_ACTIVE;
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->currency_type_id = $faker->text(10);
             $model->amount = $faker->text(10);
             $model->is_extended = 1;
@@ -580,20 +613,15 @@ class Milestone extends \app\components\TActiveRecord
          * ]
          * ]);
          */
+        $dates = is_array($dates) ?: [
+            $dates
+        ];
 
-        if (is_array($dates)) {
-            $query->andWhere([
-                'in',
-                'DATE(m.created_on)',
-                $dates
-            ]);
-        } else {
-            $query->andWhere([
-                'like',
-                'm.created_on',
-                $dates
-            ]);
-        }
+        $query->andWhere([
+            'in',
+            'DATE(m.created_on)',
+            $dates
+        ]);
 
         if ($is_extended !== null) {
             $query->andWhere([
@@ -607,7 +635,6 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        self::logQuery($query);
         return self::getTotalAmount($query);
     }
 

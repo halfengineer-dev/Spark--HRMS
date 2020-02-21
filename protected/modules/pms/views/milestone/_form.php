@@ -1,6 +1,7 @@
 <?php
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\time\TimePicker;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
@@ -15,33 +16,52 @@ use yii\helpers\Html;
     <?php
     $form = TActiveForm::begin([
         'id' => 'milestone-form',
-         'options'=>[
-             'class'=>'row'
-         ]
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
-?>
+    ?>
 <div class="col-md-12">
 <?php
-    echo $form->errorSummary($model);
-    ?>
+echo $form->errorSummary($model);
+?>
 </div>
-<div class="col-md-9">
+	<div class="col-md-9">
 
 	     <?php echo $form->field($model, 'code')->textInput() ?>
 	
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
 	 	
 		 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] );?>
-	 		
+		 
 
 </div>
 	<div class="col-md-3">
+	
+	
 
  <?php // $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
+	 
+	 		  <?php
+    echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+        'options' => [
+            'placeholder' => 'Enter estimated time...'
+        ],
+        'pluginOptions' => [
+            'format' => 'HH:ii',
+            'autoclose' => true,
+            'showMeridian' => false,
+            'defaultTime' => '00:30'
+        ]
+    ]);
+    ?> 
 			<?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
 	 		<?php echo $form->field($model, 'amount')->textInput() ?>
+	 		
+	 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
+	 		 
 	 		<?php echo $form->field($model, 'is_extended')->checkbox()  ?>
 	 		
 	 		 <?php

@@ -2,9 +2,9 @@
 use app\components\MassAction;
 use app\components\TGridView;
 use app\models\User;
+use app\modules\pms\models\Milestone;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
-use app\modules\pms\models\Milestone;
 /**
  *
  * @var yii\web\View $this
@@ -57,6 +57,7 @@ if (User::isAdmin()) {
                 }
             ],
             'is_extended:boolean',
+            'estimated_time',
             /* 'description:html',*/
             /* 'planned_start_date:date',*/
             'planned_end_date:date',
@@ -69,6 +70,13 @@ if (User::isAdmin()) {
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
+                }
+            ],
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getType();
                 }
             ],
             [
