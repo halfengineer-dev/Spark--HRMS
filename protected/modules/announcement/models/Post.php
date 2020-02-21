@@ -41,7 +41,7 @@ class Post extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->id . '-' . $this->title;
+        return (string)  $this->title;
     }
 
     public static function getTypeOptions()
