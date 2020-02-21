@@ -116,7 +116,7 @@
                <div class="notification-wrap">
                   <!--right notification start-->
                   <div class="right-notification">
-                     <ul class="notification-menu">
+                     <ul class="notification-menu mb-0">
                         <li class="dropdown">
                            <span class="d-none d-xl-block"> 
                            <a href="#" id="show-help" title="Help"><i class="fa fa-question-circle"></i> Help</a>
@@ -155,11 +155,12 @@
                         </li>
                         <li>
                            <a href="javascript:;"
-                              class="btn btn-default dropdown-toggle"
+                              class="btn btn-default dropdown-toggle user-drop"
                               data-toggle="dropdown">
                            <?php echo Yii::$app->user->identity->full_name;?>
                            <span class=" fa fa-angle-down"></span>
                            </a>
+                           
                            <ul class="dropdown-menu dropdown-usermenu purple pull-right">
                               <li><a href="<?php echo $user->getUrl();?>"> <i
                                  class="fa fa-user pull-right"></i> Profile
@@ -199,7 +200,10 @@
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
             <!--body wrapper start-->
             <section class="main_wrapper">
-               <div><?= ShadowWidget::widget ()?>
+               <div>
+                  <div class=" mb-0 mx-3 mt-3">
+                   <?= ShadowWidget::widget ()?>
+                  </div>
                   <?= Workflow::widget()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>			

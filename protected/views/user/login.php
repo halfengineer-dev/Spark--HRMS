@@ -37,7 +37,7 @@ use yii\helpers\Url;
 </div>
 <?php endif;
    ?>
-   <div class="d-flex align-items-center align-content-center">
+   <div class="d-flex align-items-center align-content-center h-100">
 <div class="container-fluid">
    <div class="row pt-5 pb-5">
       <div class="col-md-12 col-lg-12 col-xl-10 offset-xl-1">
