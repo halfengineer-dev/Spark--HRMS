@@ -5,6 +5,25 @@
 	}
 }
 
+@media screen and (min-width: 1024px) and (max-width: 1200px)
+{
+	.search-form form input[type="text"] {
+    width: 100px;
+}
+#timer-run {
+   
+    max-width: 160px;
+    min-width: 150px;
+}
+}
+@media screen and (min-width: 767px) and (max-width: 1024px)
+{
+	#timer-run {
+   
+    max-width: 130px;
+    min-width: 130px;
+}
+}
 @media screen and (max-width: 1024px) {
 	.search-form form input[type="text"]
 		{
@@ -87,15 +106,16 @@
 }
 
 @media screen and (max-width: 767px) {
+	.sticky-header .body-content
+	{
+		padding-top: 120px;
+	}
 	.right-notification
 	{
 		float: left !important;
+		clear: both;
 	}
-		
-			
-	.sticky-header .body-content {
-    padding-top: 120px;
-}
+
 	ul.btn-group.list-inline {
 		position: relative !important;
 	}
@@ -266,6 +286,10 @@
 @media screen and (max-width: 480px) {
 	.compose-mail .compose-options {
 		top: 26px;
+	}
+	.user-drop 
+	{
+		font-size: 12px !important;
 	}
 }
 

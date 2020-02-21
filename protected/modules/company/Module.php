@@ -21,11 +21,11 @@ class Module extends TModule
     public $defaultRoute = 'company';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'key ', Module::isAdmin(), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//company', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Identities'), '//company/identity', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Contacts'), '//company/contact', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Banks'), '//company/bank', 'lock', Module::isAdmin())
+        return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'industry ', Module::isAdmin(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//company', 'industry', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Identities'), '//company/identity', 'id-badge', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Contacts'), '//company/contact', 'id-card', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Banks'), '//company/bank', 'bank', Module::isAdmin())
         ]);
     }
 

@@ -2,7 +2,7 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 ?>
-<div class="wrapper">
+<div class="wrapper py-0">
 	<div class="card widget notice-view">
 		<div class="card-header ">
 			<h3 class="card-title">Summary</h3>

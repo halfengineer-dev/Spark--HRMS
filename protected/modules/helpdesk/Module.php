@@ -34,11 +34,11 @@ class Module extends TModule
 
     public static function subNav()
     {
-        return self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'key ', User::hasRole('Employee'), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'lock', User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'lock', User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'My Tickets'), '//helpdesk/ticket/my', 'lock', User::hasRole('Employee')),
-            TController::addMenu(\Yii::t('app', 'Pending Tickets'), '//helpdesk/ticket/pending', 'lock', (User::hasDepartment('IT') || User::hasDepartment('HR'))),
+        return self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'question-circle ', User::hasRole('Employee'), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'home', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'ticket', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'My Tickets'), '//helpdesk/ticket/my', 'ticket', User::hasRole('Employee')),
+            TController::addMenu(\Yii::t('app', 'Pending Tickets'), '//helpdesk/ticket/pending', 'ticket', (User::hasDepartment('IT') || User::hasDepartment('HR'))),
             // self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
             // self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Permissions'), '//helpdesk/permission', 'lock', User::isAdmin()),
