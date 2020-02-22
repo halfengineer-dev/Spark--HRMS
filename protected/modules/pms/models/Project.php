@@ -1563,6 +1563,7 @@ class Project extends \app\components\TActiveRecord
                 'in',
                 'state_id',
                 [
+                    self::STATE_MAINTANCE,
                     self::STATE_DEV,
                     self::STATE_PLAN
                 ]

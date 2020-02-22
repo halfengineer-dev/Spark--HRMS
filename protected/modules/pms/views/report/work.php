@@ -1,7 +1,7 @@
 <?php
 use app\components\TActiveForm;
+use app\components\TGridView;
 use yii\data\ArrayDataProvider;
-use yii\grid\GridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
@@ -67,7 +67,7 @@ echo DatePicker::widget([
 		</div>
 		<?php
 
-echo GridView::widget([
+echo TGridView::widget([
     'id' => 'export-grid-view',
     'dataProvider' => new ArrayDataProvider([
         'allModels' => $items,

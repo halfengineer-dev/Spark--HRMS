@@ -30,6 +30,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
 use app\modules\pms\models\ProjectStatus;
+use app\models\Department;
 
 class ReportController extends TController
 {
@@ -299,7 +300,7 @@ class ReportController extends TController
         $failedProjects = Project::monthlyReport(Project::STATE_FAILED, 'actual_end_date', $company_id);
         $inprogressProjects = Project::monthlyInprogress($company_id);
 
-        return $this->render('report', [
+        return $this->render('project', [
             'projects' => $projects,
             'inprogressProjects' => $inprogressProjects,
             'failedProjects' => $failedProjects,
@@ -472,29 +473,40 @@ class ReportController extends TController
         $dataProvider->query->andFilterWhere([
             'in',
             'DATE(i.invoiced_on)',
-            $dates
+            $asc_dates
         ]);
         $dataProvider->query->orderBy('paid_on DESC');
 
-        $pcs = User::getUsersByRank(9000, 10000);
+        $pcs = Department::findByTitle('PC')->getUsers();
 
         $series = [];
 
         foreach ($pcs->each() as $pc) {
-            $data = [];
-            foreach ($asc_dates as $d) {
-                $data[] = (int) Invoice::getDailyAmount($d, $company_id, $pc->id);
-                $series[$pc->id]['name'] = $pc->full_name;
-                $series[$pc->id]['income'] = array_sum($data);
-            }
+
+            $series[$pc->id]['name'] = $pc;
+            $series[$pc->id]['income'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
+            $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);
+            $cn = $q->count();
+            $hn = floor($q->sum('estimated_time') / 3600);
+
+            $series[$pc->id]['New tasks'] = $cn . ' [ ' . $hn . ' Hours ]';
+
+            $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_INPROGRESS, $company_id, $pc->id);
+            $cn = $q->count();
+            $hn = floor($q->sum('estimated_time') / 3600);
+
+            $series[$pc->id]['Pending tasks'] = $cn . ' [ ' . $hn . ' Hours ]';
+
+            $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_UNDERREVIEW, $company_id, $pc->id);
+            $cn = $q->count();
+            $hn = floor($q->sum('actual_time') / 3600);
+            $series[$pc->id]['Completed tasks'] = $cn . ' [ ' . $hn . ' Hours ]';
         }
         $pcInvoiceData = new ArrayDataProvider([
             'allModels' => $series
         ]);
-        $model = new Invoice();
 
         return $this->render('team', [
-            'model' => $model,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'series' => $pcInvoiceData,

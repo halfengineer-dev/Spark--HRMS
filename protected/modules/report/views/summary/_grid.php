@@ -1,5 +1,5 @@
 <?php
-use yii\grid\GridView;
+use app\components\TGridView;
 
 ?>
 <div class="wrapper">
@@ -9,7 +9,7 @@ use yii\grid\GridView;
 			
 			<?php
 
-echo GridView::widget([
+echo TGridView::widget([
     'id' => 'export-grid-view',
     'dataProvider' => $items,
     'showFooter' => true,

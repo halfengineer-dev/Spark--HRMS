@@ -86,7 +86,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
          <div class="col-sm-4">
 						<div class="well extended-summary pull-right">
 
-    Total Paid Amount : <?php echo Invoice::last7DaysPaid( $dates,$company_id); ?> ( USD ) <br>
+    Total Paid Amount : <?php echo Invoice::totalPaidonDays( $dates,$company_id); ?> ( USD ) <br>
 
 						</div>
 					</div>

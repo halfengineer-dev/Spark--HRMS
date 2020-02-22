@@ -153,7 +153,7 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'header' => '<a>Project Status</a>',
+                'header' => '<a> Status</a>',
                 'value' => function ($data) {
                     return $data->getPendingProjectStatuses();
                 }

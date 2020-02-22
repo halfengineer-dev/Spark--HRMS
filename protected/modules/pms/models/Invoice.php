@@ -633,7 +633,7 @@ class Invoice extends \app\components\TActiveRecord
         return self::getTotalAmount($query);
     }
 
-    public static function last7DaysPaid($dates, $company_id = null)
+    public static function totalPaidonDays($dates, $company_id = null, $user_id = null)
     {
         $query = self::find()->alias('i')->cache();
 
@@ -653,14 +653,17 @@ class Invoice extends \app\components\TActiveRecord
                 $dates
             ]);
         }
-        $query->sum('amount');
+        $query->joinWith('project as p');
         if ($company_id != null) {
-            $query->joinWith('project as p');
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-
+        if ($user_id != null) {
+            $query->andWhere([
+                'p.manager_id' => $user_id
+            ]);
+        }
         return self::getTotalAmount($query);
     }
 

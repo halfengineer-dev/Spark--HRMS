@@ -8,6 +8,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 use yii\grid\GridView;
+use app\components\TGridView;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -78,13 +79,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                         ?>  
                     </div>
 <?php TActiveForm::end(); ?>
-         <div class="col-sm-4">
-						<div class="well extended-summary pull-right">
-
-    Total Paid Amount : <?php echo Invoice::last7DaysPaid( $dates,$company_id); ?> ( USD ) <br>
-
-						</div>
-					</div>
+         <div class="col-sm-4"></div>
 				</div>
 			</div>
 
@@ -100,13 +95,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 			<div class='row'>
 				<div class="col-md-12">
 				<?php
-    echo GridView::widget([
+    echo TGridView::widget([
         'id' => 'export-grid-view',
         'dataProvider' => $series,
         'showFooter' => true,
         'footerRowOptions' => [
             'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
         ],
+        'enableRowClick' => false,
         'columns' => [
             [
                 'header' => '<a>PC</a>',
@@ -116,11 +112,21 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                 'class' => 'app\components\TSumColumn',
                 'header' => '<a>Income</a>',
                 'value' => 'income'
+            ],
+            [
+                'header' => '<a>New Tasks</a>',
+                'value' => 'New tasks'
+            ],
+            [
+                'header' => '<a>Pending Tasks</a>',
+                'value' => 'Pending tasks'
+            ],
+            [
+                'header' => '<a>Completed Tasks</a>',
+                'value' => 'Completed tasks'
             ]
         ]
-    ]);
-
-    ?>
+    ]);?>
 				</div>
 			</div>
 				

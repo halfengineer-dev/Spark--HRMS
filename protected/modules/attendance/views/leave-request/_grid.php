@@ -1,13 +1,9 @@
 <?php
-use app\components\TGridView;
-use yii\helpers\Html;
-use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
-use yii\widgets\Pjax;
 use app\components\MassAction;
+use app\components\TGridView;
+use app\models\User;
+use yii\helpers\Url;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this

@@ -1453,6 +1453,60 @@ class Task extends \app\components\TActiveRecord
         return isset($task) ? (int) $task->count() : 0;
     }
 
+    public static function getTasksPerUsersQuery($dates, $state = null, $company_id = null, $users = null)
+    {
+        $dates = is_array($dates) ?: $dates;
+        $task = self::find()->alias('t');
+        if ($state === null) {
+            $task->andWhere([
+                'in',
+                'DATE(t.created_on)',
+                $dates
+            ]);
+        } elseif ($state == self::STATE_INPROGRESS) {
+            $task->andWhere([
+                'in',
+                't.state_id',
+                [
+                    self::STATE_ASSIGNED,
+                    self::STATE_INPROGRESS,
+                    self::STATE_NEW
+                ]
+            ]);
+        } elseif ($state == self::STATE_UNDERREVIEW) {
+            $task->andWhere([
+                'in',
+                't.state_id',
+                [
+                    self::STATE_UNDERREVIEW,
+                    self::STATE_FIXED,
+                    self::STATE_CLOSED
+                ]
+            ])->andWhere([
+                'in',
+                'DATE(t.end_date)',
+                $dates
+            ]);
+        }
+        $task->joinWith('project as p');
+        if ($company_id != null) {
+            $task->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        if ($users !== null) {
+            $users = is_array($users) ?: [
+                $users
+            ];
+            $task->andWhere([
+                'in',
+                't.created_by_id',
+                $users
+            ]);
+        }
+        return $task;
+    }
+
     public static function getTaskSummaryQuery($date, $state = null, $company_id = null, $client = null)
     {
         $task = self::find()->alias('t');

@@ -723,6 +723,12 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $query;
     }
 
+    public static function getDailyTime($date, $company_id = null, $client = null)
+    {
+        $q = self::getDailyTimeQuery($date, $company_id, $client);
+        return floor($q->sum('work_time') / 3600);
+    }
+
     public static function getWeeklyTime($start_date, $end_date, $company_id = null, $client = null)
     {
         if ($start_date == null || $end_date == null) {
