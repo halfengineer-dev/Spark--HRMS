@@ -160,7 +160,7 @@ class UserController extends TController
 
     public function actionReport($duration = null, $company_id = null, $year = null)
     {
-        if ($duration != "yearly") {
+        if ($duration == "monthly") {
             $year = isset($year) ? $year : date('Y-m');
             $users = User::daily(null, null, 'created_on', $year);
             $deletedUsers = User::daily([
