@@ -112,32 +112,46 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Income</a>',
+                'header' => '<a>Income (USD)</a>',
                 'value' => 'income'
             ],
             [
+                'class' => 'app\components\TSumColumn',
                 'header' => '<a>New Tasks</a>',
-                'value' => 'New tasks'
+                'value' => 'New (Count)'
             ],
             [
-                'header' => '<a>Pending Tasks</a>',
-                'value' => 'Pending tasks'
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>New Tasks(Hours)</a>',
+                'value' => 'New (Hours)'
             ],
             [
+                'class' => 'app\components\TSumColumn',
                 'header' => '<a>Completed Tasks</a>',
-                'value' => 'Completed tasks'
+                'value' => 'Completed (Count)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Completed Tasks(Hours)</a>',
+                'value' => 'Completed (Hours)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Pending Tasks</a>',
+                'value' => 'Pending (Count)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Pending Tasks(Hours)</a>',
+                'value' => 'Pending (Hours)'
             ]
         ]
     ]);
     ?>
 				</div>
 			</div>
-				
-		<?php echo $this->render('/invoice/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
-				
 
-	
-	
-			</div>
+
+		</div>
 	</div>
 </div>
