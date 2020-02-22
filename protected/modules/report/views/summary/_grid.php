@@ -12,6 +12,7 @@ use app\components\TGridView;
 echo TGridView::widget([
     'id' => 'export-grid-view',
     'dataProvider' => $items,
+    'enableRowClick' =>false,
     'showFooter' => true,
     'footerRowOptions'=>['style'=>'font-weight:bold;color:#ff44ff;font-size:150%'],
     'columns' => [

@@ -79,6 +79,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 
     echo TGridView::widget([
         'id' => 'export-grid-view',
+        'enableRowClick' =>false,
         'dataProvider' => new ArrayDataProvider([
             'allModels' => $items
         ])
