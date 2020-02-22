@@ -455,7 +455,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionTeam($duration = "7", $company_id = null, $date = null)
+    public function actionTeam($duration = '1', $company_id = null, $date = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');

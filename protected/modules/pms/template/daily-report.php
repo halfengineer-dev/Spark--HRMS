@@ -1,5 +1,4 @@
 <?php
-
 use app\modules\pms\models\Invoice;
 
 /**
@@ -37,21 +36,23 @@ use app\modules\pms\models\Invoice;
 			<th>Amount</th>
 			<th>Transaction</th>
 			<th>type</th>
+			<th>by</th>
 		</tr>
 	</thead>
 	<tbody>
 
 			<?php
-  foreach ($query->each() as $invoice) {
+foreach ($query->each() as $invoice) {
     ?>
 			<tr>
-					<td><?php echo $invoice->linkify(); ?></td>
-					<td><?php echo $invoice->getState();?></td>
-					<td><?php echo $invoice->currency;?></td>
-				    <td><?php echo $invoice->amount;?></td>
-				    <td><?php echo $invoice->transaction;?></td>
-				    <td><?php echo $invoice->getType();?></td>
-				</tr>
+			<td><?php echo $invoice->linkify(); ?></td>
+			<td><?php echo $invoice->getState();?></td>
+			<td><?php echo $invoice->currency;?></td>
+			<td><?php echo $invoice->amount;?></td>
+			<td><?php echo $invoice->transaction;?></td>
+			<td><?php echo $invoice->getType();?></td>
+			<td><?php echo $invoice->project->manager->liniky();?></td>
+		</tr>
   			<?php } ?>
 
 						

@@ -78,13 +78,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                         ]);
                         ?>  
                     </div>
-<?php TActiveForm::end(); ?>
+		<?php TActiveForm::end(); ?>
          <div class="col-sm-4"></div>
 				</div>
 			</div>
 
 
 			<ul class="nav nav-tabs">
+				<li <?php if($duration == '1'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['team', 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>
 				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
 					href="<?=Url::to(['team', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
 				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
@@ -126,7 +128,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                 'value' => 'Completed tasks'
             ]
         ]
-    ]);?>
+    ]);
+    ?>
 				</div>
 			</div>
 				
