@@ -330,33 +330,49 @@ class ReportController extends TController
             switch ($key) {
                 case 'New':
                     $q = Task::getTaskSummaryQuery($date, null, $company_id, 0);
-                    $c = $q->count();
-                    $columns['Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [ ' . $c . ' ]';
+                    $ct = $q->count();
+                    $t = floor($q->sum('estimated_time') / 3600);
+                    $columns['Technical'] = $t . ' Hours [ ' . $ct . ' ]';
                     $q = Task::getTaskSummaryQuery($date, null, $company_id, 1);
-                    $c = $q->count();
-                    $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [ ' . $c . ' ]';
+                    $cn = $q->count();
+                    $n = floor($q->sum('estimated_time') / 3600);
+                    $columns['Non-Technical'] = $n . ' Hours [ ' . $cn . ' ]';
+                    $columns['Total'] = ($n + $t) . ' Hours [ ' . ($cn + $ct) . ' ]';
                     break;
                 case 'Pending':
+
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 0);
-                    $c = $q->count();
-                    $columns['Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [ ' . $c . ' ]';
+                    $ct = $q->count();
+                    $t = floor($q->sum('estimated_time') / 3600);
+                    $columns['Technical'] = $t . ' Hours [ ' . $ct . ' ]';
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 1);
-                    $c = $q->count();
-                    $columns['Non-Technical'] = floor($q->sum('estimated_time') / 3600) . ' Hours [ ' . $c . ' ]';
+                    $cn = $q->count();
+                    $n = floor($q->sum('estimated_time') / 3600);
+                    $columns['Non-Technical'] = $n . ' Hours [ ' . $cn . ' ]';
+                    $columns['Total'] = ($n + $t) . ' Hours [ ' . ($cn + $ct) . ' ]';
                     break;
                 case 'Completed':
+
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 0);
-                    $c = $q->count();
-                    $columns['Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [ ' . $c . ' ]';
+                    $ct = $q->count();
+                    $t = floor($q->sum('actual_time') / 3600);
+                    $columns['Technical'] = $t . ' Hours [ ' . $ct . ' ]';
                     $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 1);
-                    $c = $q->count();
-                    $columns['Non-Technical'] = floor($q->sum('actual_time') / 3600) . ' Hours [ ' . $c . ' ]';
+                    $cn = $q->count();
+                    $n = floor($q->sum('actual_time') / 3600);
+                    $columns['Non-Technical'] = $n . ' Hours [ ' . $cn . ' ]';
+                    $columns['Total'] = ($n + $t) . ' Hours [ ' . ($cn + $ct) . ' ]';
                     break;
                 case 'Project Status':
-                    $q = ProjectStatus::getDailyTime($date, $company_id, 0);
-                    $columns['Technical'] = $q . ' Hours';
-                    $q = ProjectStatus::getDailyTime($date, $company_id, 1);
-                    $columns['Non-Technical'] = $q . ' Hours';
+                    $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 0);
+                    $ct = $q->count();
+                    $ht = floor($q->sum('work_time') / 3600);
+                    $columns['Technical'] = $ht . ' Hours [ ' . $ct . ' ]';
+                    $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 1);
+                    $cn = $q->count();
+                    $hn = floor($q->sum('work_time') / 3600);
+                    $columns['Non-Technical'] = $hn . ' Hours [ ' . $cn . ' ]';
+                    $columns['Total'] = ($hn + $ht) . ' Hours [ ' . ($cn + $ct) . ' ]';
                     break;
             }
             $dataArray[] = $columns;

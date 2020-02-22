@@ -682,7 +682,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $work_time;
     }
 
-    public static function getDailyTime($date, $company_id = null, $client = null)
+    public static function getDailyTimeQuery($date, $company_id = null, $client = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -720,7 +720,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 ]);
             }
         }
-        return floor($query->sum('work_time') / 3600);
+        return $query;
     }
 
     public static function getWeeklyTime($start_date, $end_date, $company_id = null, $client = null)
