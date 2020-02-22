@@ -82,6 +82,7 @@ echo DatePicker::widget([
 
 echo TGridView::widget([
     'id' => 'export-grid-view',
+    'enableRowClick' =>false,
     'dataProvider' => new ArrayDataProvider([
         'allModels' => $items,
         'pagination' => [
