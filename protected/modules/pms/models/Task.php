@@ -1455,16 +1455,35 @@ class Task extends \app\components\TActiveRecord
 
     public static function getTasksPerUsersQuery($dates, $state = null, $company_id = null, $users = null)
     {
-        $dates = is_array($dates) ?: $dates;
-        $task = self::find()->alias('t');
+        $dates = is_array($dates) ? $dates : [
+            $dates
+        ];
+        $query = self::find()->alias('t');
+        $query->joinWith('project as p');
+        if ($company_id != null) {
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        if ($users !== null) {
+            $users = is_array($users) ?$users: [
+                $users
+            ];
+            $query->andWhere([
+                'in',
+                't.created_by_id',
+                $users
+            ]);
+        }
+
         if ($state === null) {
-            $task->andWhere([
+            $query->andWhere([
                 'in',
                 'DATE(t.created_on)',
                 $dates
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
-            $task->andWhere([
+            $query->andWhere([
                 'in',
                 't.state_id',
                 [
@@ -1474,7 +1493,7 @@ class Task extends \app\components\TActiveRecord
                 ]
             ]);
         } elseif ($state == self::STATE_UNDERREVIEW) {
-            $task->andWhere([
+            $query->andWhere([
                 'in',
                 't.state_id',
                 [
@@ -1488,36 +1507,22 @@ class Task extends \app\components\TActiveRecord
                 $dates
             ]);
         }
-        $task->joinWith('project as p');
-        if ($company_id != null) {
-            $task->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
-        if ($users !== null) {
-            $users = is_array($users) ?: [
-                $users
-            ];
-            $task->andWhere([
-                'in',
-                't.created_by_id',
-                $users
-            ]);
-        }
-        return $task;
+
+       // self::logQuery($query);
+        return $query;
     }
 
     public static function getTaskSummaryQuery($date, $state = null, $company_id = null, $client = null)
     {
-        $task = self::find()->alias('t');
+        $query = self::find()->alias('t');
         if ($state === null) {
-            $task->andWhere([
+            $query->andWhere([
                 '=',
                 'DATE(t.created_on)',
                 $date
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
-            $task->andWhere([
+            $query->andWhere([
                 'in',
                 't.state_id',
                 [
@@ -1531,7 +1536,7 @@ class Task extends \app\components\TActiveRecord
                 $date
             ]) */;
         } elseif ($state == self::STATE_UNDERREVIEW) {
-            $task->andWhere([
+            $query->andWhere([
                 'in',
                 't.state_id',
                 [
@@ -1545,15 +1550,15 @@ class Task extends \app\components\TActiveRecord
                 $date
             ]);
         }
-        $task->joinWith('project as p');
+        $query->joinWith('project as p');
         if ($company_id != null) {
-            $task->andWhere([
+            $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
         if ($client !== null) {
             if ($client == 1) {
-                $task->andWhere([
+                $query->andWhere([
                     'in',
                     'p.client_id',
                     [
@@ -1561,7 +1566,7 @@ class Task extends \app\components\TActiveRecord
                     ]
                 ]);
             } else {
-                $task->andWhere([
+                $query->andWhere([
                     'not in',
                     'p.client_id',
                     [
@@ -1570,13 +1575,13 @@ class Task extends \app\components\TActiveRecord
                 ]);
             }
         }
-        return $task;
+        return $query;
     }
 
     public static function getTaskSummary($date, $state = null, $company_id = null)
     {
-        $task = self::getTaskSummaryQuery($date, $state, $company_id);
-        return isset($task) ? (int) $task->count() : 0;
+        $query = self::getTaskSummaryQuery($date, $state, $company_id);
+        return isset($query) ? (int) $query->count() : 0;
     }
 
     public function isAllowed($manager = false)

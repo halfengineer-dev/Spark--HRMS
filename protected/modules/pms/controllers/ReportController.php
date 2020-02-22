@@ -31,6 +31,7 @@ use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
 use app\modules\pms\models\ProjectStatus;
 use app\models\Department;
+use yii\helpers\VarDumper;
 
 class ReportController extends TController
 {
@@ -461,7 +462,7 @@ class ReportController extends TController
             $date = date('Y-m-d');
         }
         $dates = [];
-        for ($i = 0; $i <= $duration; $i ++) {
+        for ($i = 0; $i < $duration; $i ++) {
             $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
         }
 
@@ -485,6 +486,7 @@ class ReportController extends TController
             $series[$pc->id]['id'] = $pc->id;
             $series[$pc->id]['name'] = $pc;
             $series[$pc->id]['income'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
+
             $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);
             $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
