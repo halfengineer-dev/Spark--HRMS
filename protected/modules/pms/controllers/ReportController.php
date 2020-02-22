@@ -482,7 +482,7 @@ class ReportController extends TController
         $series = [];
 
         foreach ($pcs->each() as $pc) {
-
+            $series[$pc->id]['id'] = $pc->id;
             $series[$pc->id]['name'] = $pc;
             $series[$pc->id]['income'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
             $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);

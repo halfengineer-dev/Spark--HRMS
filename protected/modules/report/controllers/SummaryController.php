@@ -102,7 +102,7 @@ class SummaryController extends TController
                 case 'Status':
                     $columns['first'] = UserStatus::getDailyWorkTime($date) . ' [ User Status Hours ]';
                     $columns['second'] = ProjectStatus::getDailyTime($date) . ' [ Technical Working Hours ]';
-                    $columns['third'] = ProjectStatus::getDailyNonTechnicalTime($date) . ' [ Non-Technical Working Hours ]';
+                    $columns['third'] = ProjectStatus::getDailyTime($date, null, 1) . ' [ Non-Technical Working Hours ]';
                     break;
                 case 'Invoice':
                     $columns['first'] = Invoice::getInvoiceSummary($date) . ' [ New Invoices (USD) ]';
