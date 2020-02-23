@@ -24,7 +24,6 @@ use app\modules\review\models\search\Feedback as FeedbackSearch;
 use app\modules\review\models\search\Goal as GoalSearch;
 use app\modules\review\models\search\My as MySearch;
 use Yii;
-use yii\data\ActiveDataProvider;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -74,7 +73,7 @@ class GoalController extends TController
                         'groups' => [
                             'HR',
                             'Directors',
-                            'Project Coordinator'
+                            'PC'
                         ]
                     ],
                     [
@@ -214,7 +213,8 @@ class GoalController extends TController
         $model->loadDefaultValues();
         $model->state_id = Goal::STATE_INACTIVE;
         $model->start_date = date('Y-m-d');
-
+        $model->end_date = date('Y-m-d', strtotime('+1 year'));
+        
         if (is_numeric($id)) {
             $user = User::findOne($id);
             if ($user == null) {
@@ -239,7 +239,7 @@ class GoalController extends TController
         $model->checkRelatedData([
             'user_id' => User::class
         ]);
-        $model->title = date('F Y') . ' Review - ' . $user->full_name;
+        $model->title = ' Goal - ' .  $user->full_name . ':'. date('Y-m',strtotime($model->end_date)) ;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

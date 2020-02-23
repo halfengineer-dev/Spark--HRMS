@@ -57,17 +57,17 @@ $this->params['breadcrumbs'][] = (string) $model;
                         ],
                         'attributes' => [
                             'id',
-                            [
-                                'attribute' => 'month_year',
-                                'value' => $model->getMonthYear()
-                            ],
+                            // [
+                            // 'attribute' => 'month_year',
+                            // 'value' => $model->getMonthYear()
+                            // ],
 
                             [
                                 'attribute' => 'goal_id',
                                 'format' => 'raw',
                                 'value' => $model->getRelatedDataLink('goal_id')
                             ],
-
+/*
                             [
                                 'attribute' => 'start_date',
                                 'type' => 'date',
@@ -78,6 +78,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'type' => 'date',
                                 'value' => $model->goal->end_date
                             ],
+                            */
                             [
                                 'attribute' => 'performance',
                                 'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
@@ -93,13 +94,14 @@ $this->params['breadcrumbs'][] = (string) $model;
                             [
                                 'attribute' => 'rating',
                                 'format' => 'raw',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin(),
                                 'value' => function ($data) {
                                     return $data->getOverallRate();
                                 }
                             ],
-                            'performance',
-                            'skill',
-                            'hardwork',
+                            // 'performance',
+                            // 'skill',
+                            // 'hardwork',
 
                             [
                                 'attribute' => 'type',
@@ -120,11 +122,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'attribute' => 'training_required',
                                 'type' => 'html',
                                 'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-
-                            [
-                                'attribute' => 'user_id',
-                                'value' => $model->goal->user->full_name
                             ],
 
                             [

@@ -26,7 +26,6 @@ use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_review_goal".
@@ -170,7 +169,7 @@ class Goal extends \app\components\TActiveRecord
                 $this->start_date = date('Y-m-d');
             }
             if (empty($this->end_date)) {
-                $this->end_date = date('Y-m-d');
+                $this->end_date = date('Y-m-d', strtotime('+1 year'));
             }
             if (empty($this->manager_id)) {
                 $this->manager_id = self::getCurrentUser();
