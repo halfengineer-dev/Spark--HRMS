@@ -410,7 +410,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'id' => SORT_DESC
         ]);
     }
-
+    public function getPendingTasks()
+    {
+        return $this->getTasks()->andWhere([
+            'state_id' => Task::STATE_ASSIGNED,
+            'state_id' => Task::STATE_INPROGRESS,
+            'state_id' => Task::STATE_NEW,
+        ]);
+    }
     public function getProjectsManaged()
     {
         return $this->hasMany(Project::className(), [
@@ -2874,16 +2881,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getPmsTasks()
-    {
-        return $this->hasMany(PmsTask::className(), [
-            'assign_to_id' => 'id'
-        ]);
-    }
 
     /**
      *

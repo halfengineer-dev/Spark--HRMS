@@ -15,7 +15,6 @@ use app\components\TActiveForm;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\search\ReleaseSheetItem as ReleaseSheetItemSearch;
@@ -25,6 +24,8 @@ use yii\web\NotFoundHttpException;
 use app\models\Department;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
+use yii\data\ActiveDataProvider;
+use app\models\User;
 
 /**
  * ReleaseSheetItemController implements the CRUD actions for ReleaseSheetItem model.
@@ -155,6 +156,7 @@ class ReleaseSheetItemController extends TController
         if ($send) {
 
             // $dataProvider->query->groupBy('project_id');
+            $release_users = [];
             foreach ($dataProvider->query->each() as $item) {
                 $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/releaseSheet.php', [
                     'query' => $dataProvider->query
@@ -164,6 +166,10 @@ class ReleaseSheetItemController extends TController
 
                 $users = $item->project->getTeamList();
                 foreach ($users as $to) {
+                    if (! $to->isActive()) {
+                        continue;
+                    }
+                    $release_users[$to->id] = $to;
                     EmailQueue::add([
                         'from' => Yii::$app->user->identity->email,
                         'to' => $to,
@@ -172,8 +178,25 @@ class ReleaseSheetItemController extends TController
                     ], true);
                 }
             }
-            Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Release Sheet has been sent successfully.');
-            return $this->redirect('today');
+
+            $searchModel = new \app\models\search\User();
+            $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+            $query = $dataProvider->query->active();
+            $query->joinWith('department as d')
+                ->andWhere([
+                'd.type_id' => Department::TYPE_TECHNICAL
+            ])
+                ->andWhere([
+                'not in',
+                'u.id',
+                array_keys($release_users)
+            ]);
+            Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Release Sheet has been sent to : ' . count($release_users) . ' successfully.');
+
+            return $this->render('//user/index', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider
+            ]);
         }
 
         return $this->render('today', [

@@ -61,6 +61,13 @@ use app\models\User;
                 }
             ],
             [
+                'header' => 'Pending Tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingTasks()->count();
+                }
+            ],
+            [
                 'header' => 'User Status',
                 'format' => 'raw',
                 'value' => function ($data) {
