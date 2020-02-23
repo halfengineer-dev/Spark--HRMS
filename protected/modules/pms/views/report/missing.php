@@ -175,7 +175,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     ],
                     [
                         'class' => 'app\components\TSumColumn',
-                        'header' => '<a>UnPaid (USD)</a>',
+                        'header' => '<a>Paid (USD)</a>',
                         'filter' => false,
                         'visible' => (! $client_id),
                         'value' => function ($data) {
