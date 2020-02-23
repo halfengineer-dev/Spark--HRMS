@@ -6,6 +6,7 @@ use app\modules\pms\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
+use app\modules\pms\widgets\Release;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -29,10 +30,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="text-red">
 				<h4><?= $message ?></h4>
 			</div>
-			
 
-      </div>
+
+		</div>
 	</div>
+	<?php echo Release::widget(['project'=>$model->project]);?>
 		<?php if ($model->project->state_id == Project::STATE_HOLD) {?>
 			<div class="alert alert-danger"
 		style="text-align: center; color: red;">
@@ -41,30 +43,30 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<?php } ?>
 	<div class="card">
 		<div class="card-body">
-            <div class="row">
-			<div class="col-sm-6">
+			<div class="row">
+				<div class="col-sm-6">
 				<?php
-                if ($model->conclusion != null) {
-                    ?>		<div class="card-header">
-							<h4>Conclusion : </h4>
-						</div>
-						<div class="card-body">
-							<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
-						</div>
+    if ($model->conclusion != null) {
+        ?>		<div class="card-header">
+						<h4>Conclusion :</h4>
+					</div>
+					<div class="card-body">
+						<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+					</div>
 
-						<hr />
+					<hr />
 						<?php }?>
 						
 					
 					<div class="card-header">
-							<h4>Description :</h4>
-						</div>
-						<div class="card-body">
-							<p> <?php  echo HtmlPurifier::process($model->description);?></p>
-						</div>
-		</div>
+						<h4>Description :</h4>
+					</div>
+					<div class="card-body">
+						<p> <?php  echo HtmlPurifier::process($model->description);?></p>
+					</div>
+				</div>
 
-			<div class="col-sm-6">
+				<div class="col-sm-6">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -133,7 +135,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-</div>
+			</div>
 
 		</div>
 	</div>
@@ -152,7 +154,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 $this->context->startPanel();
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
 $this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
-$this->context->addPanel('Commits', 'commits', 'Commit',$model /* ,null,true */);
+$this->context->addPanel('Commits', 'commits', 'Commit', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 

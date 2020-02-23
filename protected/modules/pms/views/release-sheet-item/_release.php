@@ -7,7 +7,6 @@ use yii\widgets\Pjax;
  *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
- * @var app\modules\pms\models\search\ReleaseSheet $searchModel
  */
 
 ?>

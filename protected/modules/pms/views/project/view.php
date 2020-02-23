@@ -4,6 +4,7 @@ use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
 use yii\helpers\Url;
+use app\modules\pms\widgets\Release;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -40,6 +41,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<p>Read Only.Please do not create anything.</p>
 			</div>
 		   <?php }?>
+		  <?php echo Release::widget(['project'=>$model]);?>
            </div>
 	</div>
 
@@ -54,7 +56,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                         if (User::isAdmin()) {
                             $this->context->addPanelPage('Performance', $model, '_performance');
                         }
-                        
 
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');

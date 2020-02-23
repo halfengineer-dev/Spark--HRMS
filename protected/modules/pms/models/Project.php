@@ -694,6 +694,18 @@ class Project extends \app\components\TActiveRecord
             ->orderBy('release_date DESC');
     }
 
+    public function inReleaseToday($release_date = null)
+    {
+        if ($release_date == null) {
+            $release_date = date('Y-m-d');
+        }
+        return $this->getReleaseSheetItems()->andWhere([
+            'like',
+            'release_date',
+            $release_date
+        ]);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery

@@ -86,7 +86,7 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
             'query' => $query,
             'sort' => [
                 'defaultOrder' => [
-                    'id' => SORT_DESC
+                    'release_date' => SORT_DESC
                 ]
             ]
         ]);

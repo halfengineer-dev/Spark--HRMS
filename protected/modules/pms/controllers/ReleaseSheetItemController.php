@@ -153,26 +153,24 @@ class ReleaseSheetItemController extends TController
         $this->updateMenuItems($searchModel);
 
         if ($send) {
-            $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/releaseSheet.php', [
-                'query' => $dataProvider->query
-            ]);
 
-            $subject = "[ReleaseSheet]  [ " . $date . " ]";
+            // $dataProvider->query->groupBy('project_id');
+            foreach ($dataProvider->query->each() as $item) {
+                $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/releaseSheet.php', [
+                    'query' => $dataProvider->query
+                ]);
 
-            $query = Department::find()->active()->andWhere([
-                'in',
-                'type_id',
-                [
-                    Department::TYPE_TECHNICAL
-                ]
-            ]);
-            foreach ($query->each() as $to) {
-                $response = EmailQueue::add([
-                    'from' => Yii::$app->user->identity->email,
-                    'to' => $to,
-                    'subject' => $subject,
-                    'html' => $message
-                ], true);
+                $subject = "[Release Plan ] " . $item->project . ':' . $item->platform;
+
+                $users = $item->project->getTeamList();
+                foreach ($users as $to) {
+                    EmailQueue::add([
+                        'from' => Yii::$app->user->identity->email,
+                        'to' => $to,
+                        'subject' => $subject,
+                        'html' => $message
+                    ], true);
+                }
             }
             Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Release Sheet has been sent successfully.');
             return $this->redirect('today');

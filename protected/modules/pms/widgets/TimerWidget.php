@@ -8,8 +8,6 @@ namespace app\modules\pms\widgets;
 
 use app\components\TBaseWidget;
 use app\modules\pms\models\Task;
-use Yii;
-use yii\helpers\VarDumper;
 
 /**
  * This is just an example.
