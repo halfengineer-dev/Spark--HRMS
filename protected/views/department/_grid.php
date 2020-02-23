@@ -48,6 +48,7 @@ use yii\widgets\Pjax;
             ],
 
             [
+                'class' => 'app\components\TSumColumn',
                 'attribute' => 'users',
                 'format' => 'raw',
                 'value' => function ($data) {
