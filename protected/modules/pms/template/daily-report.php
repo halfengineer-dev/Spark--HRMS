@@ -51,7 +51,7 @@ foreach ($query->each() as $invoice) {
 			<td><?php echo $invoice->amount;?></td>
 			<td><?php echo $invoice->transaction;?></td>
 			<td><?php echo $invoice->getType();?></td>
-			<td><?php echo $invoice->project->manager->liniky();?></td>
+			<td><?php echo $invoice->project->manager->linkify();?></td>
 		</tr>
   			<?php } ?>
 
