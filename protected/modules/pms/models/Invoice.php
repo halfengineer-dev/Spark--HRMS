@@ -11,6 +11,7 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\helpers\TArrayHelper;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\company\models\Company;
@@ -636,21 +637,24 @@ class Invoice extends \app\components\TActiveRecord
     public static function totalPaidonDays($dates, $company_id = null, $user_id = null)
     {
         $query = self::find()->alias('i')->cache();
-
+        $dateStart = TArrayHelper::first($dates);
+        $dateEnd = TArrayHelper::first($dates);
         $query->andWhere([
             'i.state_id' => self::STATE_PAID
         ]);
         if (is_array($dates)) {
             $query->andWhere([
-                'in',
+                'between',
                 'DATE(i.paid_on)',
-                $dates
+                $dateStart,
+                $dateEnd
             ]);
         } else {
             $query->andWhere([
-                'like',
+                'between',
                 'DATE(i.paid_on)',
-                $dates
+                $dateStart,
+                $dateEnd
             ]);
         }
         $query->joinWith('project as p');

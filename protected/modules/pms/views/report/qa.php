@@ -1,0 +1,149 @@
+<?php
+use app\components\TActiveForm;
+use app\components\TGridView;
+use app\modules\company\models\Company;
+use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Url;
+use yii\jui\DatePicker;
+
+/* @var $this yii\web\View */
+/* @var $searchModel app\modules\pms\models\search\Task */
+/* @var $dataProvider yii\data\ActiveDataProvider */
+
+/* $this->title = Yii::t('app', 'Index'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Report'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'QA');
+;
+?>
+<div class="wrapper">
+	<div class="card">
+		<header class="card-header head-border"> <?php echo Yii::t('app','QA Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
+		<div class="task-index card-body">
+			<div>
+							 <?php
+        TActiveForm::begin([
+            'method' => "GET"
+        ]);
+        ?>
+        <div class="row">
+					<div class="col-sm-3">
+						<label>Company&nbsp;&nbsp;</label>
+            <?php
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                'class' => 'form-control'
+            ]);
+            ?>
+        </div>
+					<div class="col-sm-3">
+						<div class="">
+
+							<label>Month&nbsp;&nbsp;</label> <br>
+            <?php
+
+            echo DatePicker::widget([
+                'id' => 'picker' . time(),
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => $date,
+                // 'dateFormat' => 'yyyy-MM',
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m-d"),
+                    'minViewMode' => 'months'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
+           </div>
+					</div>
+					<div class="col-sm-2">
+                        <?php
+
+                        echo Html::submitButton(Yii::t('app', 'Ok'), [
+                            'id' => 'my-submit-form-submit',
+                            'class' => 'btn btn-success mt-20'
+                        ]);
+                        ?>  
+                    </div>
+		<?php TActiveForm::end(); ?>
+         <div class="col-sm-4"></div>
+				</div>
+			</div>
+
+
+			<ul class="nav nav-tabs">
+				<li <?php if($duration == '1'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['qa', 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>
+				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['qa', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
+				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['qa', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
+
+			</ul>
+
+			<div class='row'>
+				<div class="col-md-12">
+				<?php
+    echo TGridView::widget([
+        'id' => 'export-grid-view',
+        'dataProvider' => $series,
+        'showFooter' => true,
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
+        ],
+        'enableRowClick' => false,
+        'columns' => [
+            [
+                'header' => '<a>QA</a>',
+                'value' => 'name'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>New Test-Request</a>',
+                'value' => 'New (Count)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>New Test-Request(Hours)</a>',
+                'value' => 'New (Hours)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Completed Test-Request</a>',
+                'value' => 'Completed (Count)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Completed Test-Request(Hours)</a>',
+                'value' => 'Completed (Hours)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Pending Test-Request</a>',
+                'value' => 'Pending (Count)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Pending Test-Request(Hours)</a>',
+                'value' => 'Pending (Hours)'
+            ]
+        ]
+    ]);
+    ?>
+				</div>
+			</div>
+
+
+		</div>
+	</div>
+</div>

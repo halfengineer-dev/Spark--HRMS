@@ -11,6 +11,7 @@
  */
 namespace app\modules\qa\models;
 
+use app\components\helpers\TArrayHelper;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
@@ -1013,7 +1014,54 @@ class Request extends \app\components\TActiveRecord
         return isset($test) ? (int) $test->count() : 0;
     }
 
-    public static function getTestRequestSummary($date, $state = null, $company_id = null)
+    public static function getTestRequestPerUsersQuery($dates, $state = null, $company_id = null, $users = null)
+    {
+        $dateStart = TArrayHelper::first($dates);
+
+        $dateEnd = TArrayHelper::first($dates);
+        $test = self::find()->alias("r");
+        $test->joinWith('project as p');
+        if ($company_id != null) {
+            $test->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        if ($users !== null) {
+            $users = is_array($users) ? $users : [
+                $users
+            ];
+            $test->andWhere([
+                'in',
+                'r.created_by_id',
+                $users
+            ]);
+        }
+
+        if ($state === null) {
+            $test->andWhere([
+                'between',
+                'DATE(r.created_on)',
+                $dateStart,
+                $dateEnd
+            ]);
+        } elseif ($state == self::STATE_INPROGRESS) {
+            $test->where([
+                'r.state_id' => self::STATE_INPROGRESS
+            ]);
+        } elseif ($state == self::STATE_COMPLETED) {
+            $test->where([
+                'r.state_id' => self::STATE_COMPLETED
+            ])->andWhere([
+                'between',
+                'DATE(r.end_date)',
+                $dateStart,
+                $dateEnd
+            ]);
+        }
+        return $test;
+    }
+
+    public static function getTestRequestQuery($date, $state = null, $company_id = null, $client = null)
     {
         $test = self::find()->alias("r");
 
@@ -1049,7 +1097,32 @@ class Request extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
+        if ($client !== null) {
+            if ($client == 1) {
+                $test->andWhere([
+                    'in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            } else {
+                $test->andWhere([
+                    'not in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            }
+        }
 
+        return $test;
+    }
+
+    public static function getTestRequestSummary($date, $state = null, $company_id = null)
+    {
+        $test = self::getTestRequestQuery($date, $state, $company_id);
         return isset($test) ? (int) $test->count() : 0;
     }
 

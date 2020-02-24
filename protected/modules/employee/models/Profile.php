@@ -14,9 +14,9 @@ namespace app\modules\employee\models;
 use app\models\Department;
 use app\models\File;
 use app\models\User;
+use app\modules\attendance\models\AccessCard;
 use app\modules\company\models\Company;
 use Yii;
-use app\modules\attendance\models\AccessCard;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -502,7 +502,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getHealthCards()
     {
-        return $this->hasMany(HealthCard::className(), [
+        return $this->hasOne(HealthCard::className(), [
             'employee_id' => 'id'
         ]);
     }
