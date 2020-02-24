@@ -88,6 +88,12 @@ foreach ($models as $model) {
 			<td width="33.33%"><?php echo $model->last_working_date;?></td>
 			<td width="33.33%"></td>
 		</tr>
+
+		<tr>
+			<td width="33.33%">Health Insurance Card</td>
+			<td width="33.33%"><?php echo isset($model->employee->healthCards->card) ? $model->employee->healthCards->card : 'NA';?></td>
+		</tr>
+
 		<tr>
 			<td width="33.33%">Offfice Assets
 				<ul>

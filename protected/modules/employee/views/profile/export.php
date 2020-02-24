@@ -64,6 +64,10 @@ foreach ($models as $model) {
 			<td width="33.33%">Reporting Manager</td>
 			<td width="33.33%"><?= $model->user->department->manager; ?></td>
 		</tr>
+		<tr>
+			<td width="33.33%">Lunch Timings</td>
+			<td width="33.33%"></td>
+		</tr>
 
 	</table>
 	<br>
