@@ -683,10 +683,10 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $work_time;
     }
 
-    public static function getDailyTimeQuery($date, $company_id = null, $client = null, $manager_id = null)
+    public static function getDailyTimeQuery($dates, $company_id = null, $client = null, $manager_id = null)
     {
-        $dateStart = TArrayHelper::first($date);
-        $dateEnd = TArrayHelper::first($date);
+        $dateStart = TArrayHelper::first($dates);
+        $dateEnd = TArrayHelper::last($dates);
 
         $query = self::find()->cache();
         $query->where([

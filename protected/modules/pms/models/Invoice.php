@@ -543,8 +543,10 @@ class Invoice extends \app\components\TActiveRecord
                 self::STATE_SUBMITTED
             ]
         ]);
+            
         $dateStart = TArrayHelper::first($dates);
-        $dateEnd = TArrayHelper::first($dates);
+        $dateEnd = TArrayHelper::last($dates);
+        
         $query->andWhere([
             'between',
             'DATE(i.invoiced_on)',
@@ -646,7 +648,7 @@ class Invoice extends \app\components\TActiveRecord
         $query = self::find()->alias('i')->cache();
 
         $dateStart = TArrayHelper::first($dates);
-        $dateEnd = TArrayHelper::first($dates);
+        $dateEnd = TArrayHelper::last($dates);
 
         $query->andWhere([
             'i.state_id' => self::STATE_PAID

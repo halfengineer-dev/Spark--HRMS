@@ -1457,7 +1457,7 @@ class Task extends \app\components\TActiveRecord
     public static function getTasksPerUsersQuery($dates, $state = null, $company_id = null, $users = null)
     {
         $dateStart = TArrayHelper::first($dates);
-        $dateEnd = TArrayHelper::first($dates);
+        $dateEnd = TArrayHelper::last($dates);
         
         $query = self::find()->alias('t');
         $query->joinWith('project as p');
@@ -1511,7 +1511,7 @@ class Task extends \app\components\TActiveRecord
             ]);
         }
 
-        // self::logQuery($query);
+        //self::logQuery($query);exit;
         return $query;
     }
 

@@ -463,23 +463,11 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d');
         }
-        $dates = [
-            $date
-        ];
+        $asc_dates = [];
 
-        $dates[] = date('Y-m-d', strtotime(" -$duration day", strtotime($date)));
+        $asc_dates[] = date('Y-m-d', strtotime("-$duration days", strtotime($date)));
 
-        $asc_dates = array_reverse($dates);
-
-        $searchModel = new InvoiceSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $dataProvider->query->andFilterWhere([
-            'in',
-            'DATE(i.invoiced_on)',
-            $asc_dates
-        ]);
-        $dataProvider->query->orderBy('paid_on DESC');
+        $asc_dates[] = $date;
 
         $pcs = Department::findByTitle('PC')->getUsers();
 
@@ -526,8 +514,6 @@ class ReportController extends TController
         ]);
 
         return $this->render('pc', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
             'series' => $pcInvoiceData,
             'dates' => $asc_dates,
             'duration' => $duration,
@@ -541,13 +527,11 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d');
         }
-        $dates = [
-            $date
-        ];
-        
-        $dates[] = date('Y-m-d', strtotime(" -$duration day", strtotime($date)));
+        $asc_dates = [];
 
-        $asc_dates = array_reverse($dates);
+        $asc_dates[] = date('Y-m-d', strtotime(" -$duration day", strtotime($date)));
+
+        $asc_dates[] = $date;
 
         $searchModel = new RequestSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

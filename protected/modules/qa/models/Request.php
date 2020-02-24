@@ -1017,8 +1017,8 @@ class Request extends \app\components\TActiveRecord
     public static function getTestRequestPerUsersQuery($dates, $state = null, $company_id = null, $users = null)
     {
         $dateStart = TArrayHelper::first($dates);
-
-        $dateEnd = TArrayHelper::first($dates);
+        $dateEnd = TArrayHelper::last($dates);
+        
         $test = self::find()->alias("r");
         $test->joinWith('project as p');
         if ($company_id != null) {
