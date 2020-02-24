@@ -64,14 +64,11 @@ class MilestoneController extends TController
                     ],
                     [
                         'actions' => [
-                            'add',
-                            'update',
-                            'clone',
-                            'index'
+                            'view'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'Marketing'
+                        'roles' => [
+                            '@'
                         ]
                     ]
                 ]
