@@ -73,17 +73,6 @@ class MilestoneController extends TController
                         'groups' => [
                             'Marketing'
                         ]
-                    ],
-                    [
-                        'actions' => [
-                            'view',
-                            'ajax',
-                            'index'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
                     ]
                 ]
             ]
@@ -155,7 +144,6 @@ class MilestoneController extends TController
         $model = new Milestone();
         $model->loadDefaultValues();
         $model->state_id = Milestone::STATE_NSY;
-        
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -354,7 +342,7 @@ class MilestoneController extends TController
                 {
                     if (isset($model->project_id)) {
                         $this->menu['add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
                                 'add',
