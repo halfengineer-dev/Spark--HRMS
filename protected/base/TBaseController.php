@@ -288,8 +288,18 @@ abstract class TBaseController extends Controller
             $nav_left['wiki'] = \app\modules\wiki\Module::subNav();
         // if (yii::$app->hasModule('fileshare'))
         // $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
-        if (yii::$app->hasModule('help'))
-            $nav_left['help'] = \app\modules\help\Module::subNav();
+
+        if (yii::$app->hasModule('help')) {
+            $nav_left['help'] = self::addMenu(\Yii::t('app', 'Help'), '#', 'key ', User::isUser(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//help/default/dashboard', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Content'), '//help/content', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Type'), '//help/type', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Visitors'), '//help/visitor', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Request'), '//help/request', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Feedback'), '//help/feedback', 'lock', User::isUser())
+            ]);
+        }
+
         if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
 
