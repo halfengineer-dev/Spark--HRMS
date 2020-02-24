@@ -71,7 +71,10 @@ class DashboardController extends TController
         if (User::isAdmin()) {
             $items['invoice'] = [
                 'label' => 'invoice',
-                'url' => Url::toRoute('/pms/report/invoice')
+                'url' => Url::toRoute([
+                    '/pms/report/team',
+                    'duration' => 1
+                ])
             ];
             /*
              * $items['balance-sheet'] = [
@@ -85,18 +88,20 @@ class DashboardController extends TController
             'label' => 'TODO',
             'url' => Url::toRoute('/pms/team/my-todo')
         ];
-        $items['leave-request'] = [
-            'label' => 'Leave Request',
-            'url' => Url::toRoute('attendance/leave-request/pending')
-        ];
-        $items['project-status'] = [
-            'label' => 'User Status',
-            'url' => Url::toRoute('pms/project-status/pending')
-        ];
-        $items['user-status'] = [
-            'label' => 'User Status',
-            'url' => Url::toRoute('/user-status/pending')
-        ];
+        if (! User::isAdmin()) {
+            $items['leave-request'] = [
+                'label' => 'Leave Request',
+                'url' => Url::toRoute('attendance/leave-request/pending')
+            ];
+            $items['project-status'] = [
+                'label' => 'User Status',
+                'url' => Url::toRoute('pms/project-status/pending')
+            ];
+            $items['user-status'] = [
+                'label' => 'User Status',
+                'url' => Url::toRoute('/user-status/pending')
+            ];
+        }
         $items['feed'] = [
             'label' => 'Recent Activities',
             'url' => Url::toRoute('/feed/more', true)
