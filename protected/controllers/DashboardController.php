@@ -72,7 +72,7 @@ class DashboardController extends TController
             $items['invoice'] = [
                 'label' => 'invoice',
                 'url' => Url::toRoute([
-                    '/pms/report/team',
+                    '/pms/report/pc',
                     'duration' => 1
                 ])
             ];
