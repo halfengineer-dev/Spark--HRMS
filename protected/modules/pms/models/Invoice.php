@@ -549,7 +549,7 @@ class Invoice extends \app\components\TActiveRecord
         
         $query->andWhere([
             'between',
-            'DATE(i.invoiced_on)',
+            'DATE(i.created_on)',
             $dateStart,
             $dateEnd
         ]);
