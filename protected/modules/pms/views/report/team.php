@@ -1,14 +1,11 @@
 <?php
 use app\components\TActiveForm;
+use app\components\TGridView;
 use app\modules\company\models\Company;
-use app\modules\pms\models\Invoice;
-use miloschuman\highcharts\Highcharts;
 use yii\bootstrap\Html;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
-use yii\grid\GridView;
-use app\components\TGridView;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -21,12 +18,12 @@ $this->params['breadcrumbs'][] = [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
+$this->params['breadcrumbs'][] = Yii::t('app', 'PC');
 ;
 ?>
 <div class="wrapper">
 	<div class="card">
-		<header class="card-header head-border"> <?php echo Yii::t('app','Invoice Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
+		<header class="card-header head-border"> <?php echo Yii::t('app','PC Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
 		<div class="task-index card-body">
 			<div>
 							 <?php
@@ -86,11 +83,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 
 			<ul class="nav nav-tabs">
 				<li <?php if($duration == '1'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['team', 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>
+					href="<?=Url::to(['pc', 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>
 				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['team', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
+					href="<?=Url::to(['pc', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
 				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['team', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
+					href="<?=Url::to(['pc', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
 
 			</ul>
 

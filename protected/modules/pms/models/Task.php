@@ -11,6 +11,7 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\helpers\TArrayHelper;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\Feed;
@@ -1455,9 +1456,9 @@ class Task extends \app\components\TActiveRecord
 
     public static function getTasksPerUsersQuery($dates, $state = null, $company_id = null, $users = null)
     {
-        $dates = is_array($dates) ? $dates : [
-            $dates
-        ];
+        $dateStart = TArrayHelper::first($dates);
+
+        $dateEnd = TArrayHelper::first($dates);
         $query = self::find()->alias('t');
         $query->joinWith('project as p');
         if ($company_id != null) {
@@ -1466,7 +1467,7 @@ class Task extends \app\components\TActiveRecord
             ]);
         }
         if ($users !== null) {
-            $users = is_array($users) ?$users: [
+            $users = is_array($users) ? $users : [
                 $users
             ];
             $query->andWhere([
@@ -1478,9 +1479,10 @@ class Task extends \app\components\TActiveRecord
 
         if ($state === null) {
             $query->andWhere([
-                'in',
+                'between',
                 'DATE(t.created_on)',
-                $dates
+                $dateStart,
+                $dateEnd
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
             $query->andWhere([
@@ -1502,13 +1504,14 @@ class Task extends \app\components\TActiveRecord
                     self::STATE_CLOSED
                 ]
             ])->andWhere([
-                'in',
+                'between',
                 'DATE(t.end_date)',
-                $dates
+                $dateStart,
+                $dateEnd
             ]);
         }
 
-       // self::logQuery($query);
+        // self::logQuery($query);
         return $query;
     }
 

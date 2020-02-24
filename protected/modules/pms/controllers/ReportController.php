@@ -14,11 +14,13 @@ namespace app\modules\pms\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\Department;
 use app\models\User;
 use app\modules\attendance\models\Record;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
@@ -26,12 +28,11 @@ use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Timer as TimerSearch;
+use app\modules\qa\models\Request;
+use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
-use app\modules\pms\models\ProjectStatus;
-use app\models\Department;
-use yii\helpers\VarDumper;
 
 class ReportController extends TController
 {
@@ -52,7 +53,8 @@ class ReportController extends TController
                             'project',
                             'task',
                             'invoice',
-                            'team',
+                            'pc',
+                            'qa',
                             'milestone',
                             'missing',
                             'hold',
@@ -456,7 +458,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionTeam($duration = '1', $company_id = null, $date = null)
+    public function actionPc($duration = '1', $company_id = null, $date = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -494,30 +496,88 @@ class ReportController extends TController
             $series[$pc->id]['New (Count)'] = $cn;
             $series[$pc->id]['New (Hours)'] = $hn;
 
-            
-            //Completed
+            // Completed
             $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_UNDERREVIEW, $company_id, $pc->id);
             $cn = $q->count();
             $hn = floor($q->sum('actual_time') / 3600);
-            
+
             $series[$pc->id]['Completed (Count)'] = $cn;
             $series[$pc->id]['Completed (Hours)'] = $hn;
-            
-            //Pending
+
+            // Pending
             $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_INPROGRESS, $company_id, $pc->id);
             $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
-            
+
             $series[$pc->id]['Pending (Count)'] = $cn;
             $series[$pc->id]['Pending (Hours)'] = $hn;
-
-
         }
         $pcInvoiceData = new ArrayDataProvider([
             'allModels' => $series
         ]);
 
         return $this->render('team', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'series' => $pcInvoiceData,
+            'dates' => $asc_dates,
+            'duration' => $duration,
+            'date' => $date,
+            'company_id' => $company_id
+        ]);
+    }
+
+    public function actionQa($duration = '1', $company_id = null, $date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $dates = [];
+        for ($i = 0; $i < $duration; $i ++) {
+            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
+        }
+
+        $asc_dates = array_reverse($dates);
+
+        $searchModel = new RequestSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $qas = Department::findByTitle('QA')->getUsers();
+
+        $series = [];
+
+        foreach ($qas->each() as $qa) {
+            $series[$qa->id]['id'] = $qa->id;
+            $series[$qa->id]['name'] = $qa;
+
+            $q = Request::getTestRequestPerUsersQuery($asc_dates, null, $company_id, $qa->id);
+            $cn = $q->count();
+            $hn = floor($q->sum('actual_time') / 3600);
+
+            $series[$qa->id]['New (Count)'] = $cn;
+            $series[$qa->id]['New (Hours)'] = $hn;
+
+            // Completed
+            $q = Request::getTestRequestPerUsersQuery($asc_dates, Request::STATE_COMPLETED, $company_id, $qa->id);
+            $cn = $q->count();
+            $hn = floor($q->sum('actual_time') / 3600);
+
+            $series[$qa->id]['Completed (Count)'] = $cn;
+            $series[$qa->id]['Completed (Hours)'] = $hn;
+
+            // Pending
+            $q = Request::getTestRequestPerUsersQuery($asc_dates, Request::STATE_INPROGRESS, $company_id, $qa->id);
+            $cn = $q->count();
+            $hn = floor($q->sum('actual_time') / 3600);
+
+            $series[$qa->id]['Pending (Count)'] = $cn;
+            $series[$qa->id]['Pending (Hours)'] = $hn;
+        }
+        $pcInvoiceData = new ArrayDataProvider([
+            'allModels' => $series
+        ]);
+
+        return $this->render('qa', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'series' => $pcInvoiceData,
